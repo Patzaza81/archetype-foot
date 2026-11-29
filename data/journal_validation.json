@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "genere_le": "2026-11-29T01:40:57Z",
+  "genere_le": "2026-11-29T03:37:51Z",
   "methode": "walk_forward",
   "anti_fuite": true,
   "groupes": {
@@ -4894,8 +4894,13 @@
     "Nacional|double_chance_X2": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "Nacional|1x2_exterieur": {
       "methode": "walk_forward",
@@ -4907,6 +4912,12 @@
           "frequence_apres": 0.0
         }
       }
+    },
+    "Nacional|handicap_exterieur_-0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
     },
     "Nacional|buts_equipe_domicile_1.5_over": {
       "methode": "walk_forward",
@@ -9553,6 +9564,12 @@
         }
       }
     },
+    "Nacional|buts_equipe_domicile_1.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Bolívar|over_under_total_3.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -11182,6 +11199,12 @@
       "observations": 0,
       "par_regime": {}
     },
+    "Nacional|over_under_total_2.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Nacional|cage_inviolee_domicile": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -11197,8 +11220,13 @@
     "O. Petrolero|over_under_total_2.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "A. Bucaraman|handicap_domicile_-0.5": {
       "methode": "walk_forward",
