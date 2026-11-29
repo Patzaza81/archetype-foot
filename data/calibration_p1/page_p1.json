@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-11-29T01:20:11Z",
+ "genere_le": "2026-11-29T03:39:32Z",
  "source": "journal gele data/calibration_p1/parallele/journal.jsonl + scores data/archive_test",
  "mode": "parallele",
  "calibration": {
@@ -9,9 +9,9 @@
   "texte": "Aucune correction validee : P1 calibre = P1 original."
  },
  "journal": {
-  "lignes": 954,
+  "lignes": 962,
   "anomalies": [],
-  "derniere_empreinte": "397f62ed5bea520a39d2d92c7ce3fe5acae16d3205eacf646762541c096812d9"
+  "derniere_empreinte": "63d598b8cb8f1356666f2643cc39018d7034625f835c7a8c59de7f4efaf034da"
  },
  "apprentissage": {
   "matchs_termines": 794,
@@ -407723,6 +407723,398 @@
    }
   },
   {
+   "match_id": "2cwkvahj588pl38ycu8nz5no4",
+   "date": "2026-12-01",
+   "coup_d_envoi_utc": "2026-12-01T20:00:00Z",
+   "competition": "Angleterre : League One",
+   "division": "E2",
+   "domicile": "Reading",
+   "exterieur": "Doncaster",
+   "p1_original": {
+    "dom": 0.5528449413117958,
+    "nul": 0.23103251161174582,
+    "ext": 0.21612254707645823,
+    "o15": 0.7745928328629866,
+    "o25": 0.5385333691683651,
+    "o35": 0.3155618809134055,
+    "btts": 0.5380085163650724
+   },
+   "p1_calibre": {
+    "dom": 0.5528449413117958,
+    "nul": 0.23103251161174582,
+    "ext": 0.21612254707645823,
+    "o15": 0.7745928328629866,
+    "o25": 0.5385333691683651,
+    "o35": 0.3155618809134055,
+    "btts": 0.5380085163650724
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.798894970631009,
+    "buts_attendus_ext": 1.0347743696934304,
+    "k": 20,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 154,
+    "matchs_anterieurs_ext": 106,
+    "fd_dom": "Reading",
+    "fd_ext": "Doncaster"
+   },
+   "gele_le": "2026-11-29T03:39:25Z",
+   "empreinte": "63d598b8cb8f1356666f2643cc39018d7034625f835c7a8c59de7f4efaf034da",
+   "mode": "parallele",
+   "n_historique_competition": 2939,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.6844381190865945,
+     "cote": 1.57,
+     "valeur": 0.07456784696595342
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Reading",
+      "p1": 0.5528449413117958,
+      "cote": 1.61,
+      "valeur": -0.10991964448800862
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.23103251161174582,
+      "cote": 4.3,
+      "valeur": -0.006560200069492983
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Doncaster",
+      "p1": 0.21612254707645823,
+      "cote": 4.81,
+      "valeur": 0.039549451437763894
+     },
+     {
+      "cle": "1N",
+      "libelle": "Reading ou match nul",
+      "p1": 0.7838774529235417,
+      "cote": 1.2,
+      "valeur": -0.05934705649174998
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Doncaster",
+      "p1": 0.44715505868820404,
+      "cote": 2.19,
+      "valeur": -0.020730421472833216
+     },
+     {
+      "cle": "12",
+      "libelle": "Reading ou Doncaster (pas de nul)",
+      "p1": 0.768967488388254,
+      "cote": 1.23,
+      "valeur": -0.05416998928244754
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7745928328629866,
+      "cote": 1.15,
+      "valeur": -0.10921824220756549
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.22540716713701336,
+      "cote": 4.98,
+      "valeur": 0.12252769234232663
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.5385333691683651,
+      "cote": 1.52,
+      "valeur": -0.181429278864085
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.46146663083163486,
+      "cote": 2.42,
+      "valeur": 0.11674924661255637
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.3155618809134055,
+      "cote": 2.31,
+      "valeur": -0.2710520550900333
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.6844381190865945,
+      "cote": 1.57,
+      "valeur": 0.07456784696595342
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5380085163650724,
+      "cote": 1.57,
+      "valeur": -0.15532662930683627
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.4619914836349276,
+      "cote": 2.25,
+      "valeur": 0.03948083817858716
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.61,
+    "N": 4.3,
+    "2": 4.81,
+    "1N": 1.2,
+    "N2": 2.19,
+    "12": 1.23,
+    "o15+": 1.15,
+    "o15-": 4.98,
+    "o25+": 1.52,
+    "o25-": 2.42,
+    "o35+": 2.31,
+    "o35-": 1.57,
+    "btts+": 1.57,
+    "btts-": 2.25
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-21",
+      "adversaire": "Bromley",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Barnsley",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-21",
+      "adversaire": "Leyton Orient",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Bradford",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Notts County",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Blackpool",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-02",
+      "adversaire": "Mansfield",
+      "marques": 5,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-15",
+      "adversaire": "Luton",
+      "marques": 3,
+      "encaisses": 4
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-21",
+      "adversaire": "Bradford",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Milton Keynes Dons",
+      "marques": 1,
+      "encaisses": 6
+     },
+     {
+      "date": "2026-10-27",
+      "adversaire": "Luton",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Leicester",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Peterboro",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "AFC Wimbledon",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-29",
+      "adversaire": "Stevenage",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-15",
+      "adversaire": "Mansfield",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-14",
+      "adversaire": "Stockport",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-04",
+      "adversaire": "Oxford",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Plymouth",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Wigan",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Milton Keynes Dons",
+      "marques": 5,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-26",
+      "adversaire": "Wycombe",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Cambridge",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "AFC Wimbledon",
+      "marques": 0,
+      "encaisses": 0
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-10-24",
+      "adversaire": "Sheffield Weds",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-20",
+      "adversaire": "Stockport",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Burton",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Plymouth",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-09-01",
+      "adversaire": "Notts County",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Barnsley",
+      "marques": 0,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-04-11",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-10-25",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 1
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null,
+   "p1_appris": {
+    "dom": 0.5528449413117958,
+    "nul": 0.23103251161174582,
+    "ext": 0.21612254707645823,
+    "o15": 0.7745928328629866,
+    "o25": 0.5793257195822639,
+    "o35": 0.3155618809134055,
+    "btts": 0.5380085163650724
+   }
+  },
+  {
    "match_id": "52xqxvu7y7hc67mvhinj4cums",
    "date": "2026-12-01",
    "coup_d_envoi_utc": "2026-12-01T20:00:00Z",
@@ -408051,6 +408443,4076 @@
     "o25": 0.6585078800780904,
     "o35": 0.3977639084707678,
     "btts": 0.6190004876995556
+   }
+  },
+  {
+   "match_id": "33xic84iyv8egpgl10vcqm6tw",
+   "date": "2026-12-02",
+   "coup_d_envoi_utc": "2026-12-02T00:30:00Z",
+   "competition": "Brésil : Série A",
+   "division": "BRA",
+   "domicile": "Bahia",
+   "exterieur": "Atl. Mineiro",
+   "p1_original": {
+    "dom": 0.45784789789589764,
+    "nul": 0.2636648606257297,
+    "ext": 0.2784872414783724,
+    "o15": 0.7143428938914255,
+    "o25": 0.45824065293378863,
+    "o35": 0.24413808134792808,
+    "btts": 0.5004229364565415
+   },
+   "p1_calibre": {
+    "dom": 0.45784789789589764,
+    "nul": 0.2636648606257297,
+    "ext": 0.2784872414783724,
+    "o15": 0.7143428938914255,
+    "o25": 0.45824065293378863,
+    "o35": 0.24413808134792808,
+    "btts": 0.5004229364565415
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.443602617987457,
+    "buts_attendus_ext": 1.064410245764989,
+    "k": 20,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 188,
+    "matchs_anterieurs_ext": 226,
+    "fd_dom": "Bahia",
+    "fd_ext": "Atletico-MG"
+   },
+   "gele_le": "2026-11-29T03:39:25Z",
+   "empreinte": "1ed538d931f05d7c41fc98ee9a6d993eaefa2746a0150d0221e7f03eca2d9683",
+   "mode": "parallele",
+   "n_historique_competition": 2262,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.7558619186520719,
+     "cote": 1.5,
+     "valeur": 0.13379287797810768
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Bahia",
+      "p1": 0.45784789789589764,
+      "cote": 1.77,
+      "valeur": -0.18960922072426112
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.2636648606257297,
+      "cote": 3.88,
+      "valeur": 0.023019659227831113
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Atl. Mineiro",
+      "p1": 0.2784872414783724,
+      "cote": 4.23,
+      "valeur": 0.17800103145351542
+     },
+     {
+      "cle": "1N",
+      "libelle": "Bahia ou match nul",
+      "p1": 0.7215127585216273,
+      "cote": 1.24,
+      "valeur": -0.10532417943318206
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Atl. Mineiro",
+      "p1": 0.542152102104102,
+      "cote": 1.97,
+      "valeur": 0.06803964114508099
+     },
+     {
+      "cle": "12",
+      "libelle": "Bahia ou Atl. Mineiro (pas de nul)",
+      "p1": 0.7363351393742701,
+      "cote": 1.27,
+      "valeur": -0.064854372994677
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7143428938914255,
+      "cote": 1.18,
+      "valeur": -0.15707538520811803
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.28565710610857453,
+      "cote": 4.56,
+      "valeur": 0.30259640385509967
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.45824065293378863,
+      "cote": 1.6,
+      "valeur": -0.26681495530593813
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.5417593470662114,
+      "cote": 2.25,
+      "valeur": 0.21895853089897566
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.24413808134792808,
+      "cote": 2.47,
+      "valeur": -0.39697893907061754
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.7558619186520719,
+      "cote": 1.5,
+      "valeur": 0.13379287797810768
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5004229364565415,
+      "cote": 1.58,
+      "valeur": -0.2093317603986644
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.49957706354345854,
+      "cote": 2.25,
+      "valeur": 0.1240483929727818
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.77,
+    "N": 3.88,
+    "2": 4.23,
+    "1N": 1.24,
+    "N2": 1.97,
+    "12": 1.27,
+    "o15+": 1.18,
+    "o15-": 4.56,
+    "o25+": 1.6,
+    "o25-": 2.25,
+    "o35+": 2.47,
+    "o35-": 1.5,
+    "btts+": 1.58,
+    "btts-": 2.25
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-21",
+      "adversaire": "Coritiba",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-29",
+      "adversaire": "Sao Paulo",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-18",
+      "adversaire": "Flamengo RJ",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-11",
+      "adversaire": "Mirassol",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-15",
+      "adversaire": "Remo",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Internacional",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Vasco",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-26",
+      "adversaire": "Corinthians",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-07-17",
+      "adversaire": "Chapecoense-SC",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-05-30",
+      "adversaire": "Botafogo RJ",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-17",
+      "adversaire": "Gremio",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-10",
+      "adversaire": "Cruzeiro",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-25",
+      "adversaire": "Santos",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-05",
+      "adversaire": "Palmeiras",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-02",
+      "adversaire": "Athletico-PR",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-18",
+      "adversaire": "Bragantino",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-11",
+      "adversaire": "Vitoria",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-05",
+      "adversaire": "Fluminense",
+      "marques": 1,
+      "encaisses": 1
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-14",
+      "adversaire": "Mirassol",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-05",
+      "adversaire": "Botafogo RJ",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-26",
+      "adversaire": "Flamengo RJ",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-09",
+      "adversaire": "Athletico-PR",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Sao Paulo",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Internacional",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-08",
+      "adversaire": "Remo",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-07-26",
+      "adversaire": "Palmeiras",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-31",
+      "adversaire": "Vasco",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-05-24",
+      "adversaire": "Corinthians",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-03",
+      "adversaire": "Cruzeiro",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-19",
+      "adversaire": "Coritiba",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-12",
+      "adversaire": "Santos",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-02",
+      "adversaire": "Chapecoense-SC",
+      "marques": 4,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-21",
+      "adversaire": "Fluminense",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-14",
+      "adversaire": "Vitoria",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-02-26",
+      "adversaire": "Gremio",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-02-04",
+      "adversaire": "Bragantino",
+      "marques": 0,
+      "encaisses": 1
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-19",
+      "adversaire": "Gremio",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-06",
+      "adversaire": "Cruzeiro",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Santos",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-09",
+      "adversaire": "Palmeiras",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Athletico-PR",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Bragantino",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Vitoria",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Chapecoense-SC",
+      "marques": 3,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-07-30",
+      "adversaire": "Fluminense",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-21",
+      "adversaire": "Atletico-MG",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-26",
+      "adversaire": "Coritiba",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-05-03",
+      "adversaire": "Sao Paulo",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-19",
+      "adversaire": "Flamengo RJ",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-11",
+      "adversaire": "Mirassol",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-22",
+      "adversaire": "Remo",
+      "marques": 1,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-03-15",
+      "adversaire": "Internacional",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-02-12",
+      "adversaire": "Vasco",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-01-28",
+      "adversaire": "Corinthians",
+      "marques": 2,
+      "encaisses": 1
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-25",
+      "adversaire": "Corinthians",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-29",
+      "adversaire": "Cruzeiro",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Coritiba",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-11",
+      "adversaire": "Santos",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Bragantino",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Chapecoense-SC",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Fluminense",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-29",
+      "adversaire": "Vitoria",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Gremio",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-21",
+      "adversaire": "Bahia",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-16",
+      "adversaire": "Mirassol",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-10",
+      "adversaire": "Botafogo RJ",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-27",
+      "adversaire": "Flamengo RJ",
+      "marques": 0,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-04-05",
+      "adversaire": "Athletico-PR",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-18",
+      "adversaire": "Sao Paulo",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-11",
+      "adversaire": "Internacional",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-02-11",
+      "adversaire": "Remo",
+      "marques": 3,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-01-28",
+      "adversaire": "Palmeiras",
+      "marques": 2,
+      "encaisses": 2
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-07-21",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-11-05",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2025-07-13",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2024-09-15",
+      "domicile": true,
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2024-06-02",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2023-12-07",
+      "domicile": true,
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2023-08-13",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2021-12-02",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2021-07-25",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 3
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null,
+   "p1_appris": {
+    "dom": 0.45784789789589764,
+    "nul": 0.2636648606257297,
+    "ext": 0.2784872414783724,
+    "o15": 0.7143428938914255,
+    "o25": 0.4995347252925091,
+    "o35": 0.24413808134792808,
+    "btts": 0.5004229364565415
+   }
+  },
+  {
+   "match_id": "32foi7534ktvi1314qztqzc44",
+   "date": "2026-12-02",
+   "coup_d_envoi_utc": "2026-12-02T00:30:00Z",
+   "competition": "Brésil : Série A",
+   "division": "BRA",
+   "domicile": "Cruzeiro MG",
+   "exterieur": "Internacional",
+   "p1_original": {
+    "dom": 0.5601953944345792,
+    "nul": 0.2347620938180943,
+    "ext": 0.2050425117473266,
+    "o15": 0.7536147692739473,
+    "o25": 0.5094541268953019,
+    "o35": 0.2886850235537581,
+    "btts": 0.5101577018857723
+   },
+   "p1_calibre": {
+    "dom": 0.5601953944345792,
+    "nul": 0.2347620938180943,
+    "ext": 0.2050425117473266,
+    "o15": 0.7536147692739473,
+    "o25": 0.5094541268953019,
+    "o35": 0.2886850235537581,
+    "btts": 0.5101577018857723
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.7525381172201842,
+    "buts_attendus_ext": 0.960050216314435,
+    "k": 20,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 150,
+    "matchs_anterieurs_ext": 226,
+    "fd_dom": "Cruzeiro",
+    "fd_ext": "Internacional"
+   },
+   "gele_le": "2026-11-29T03:39:25Z",
+   "empreinte": "26f05bd8abc46ad3600162a5f2a25b84faa77dd4a4a287324b942669d3605907",
+   "mode": "parallele",
+   "n_historique_competition": 2262,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.7113149764462419,
+     "cote": 1.47,
+     "valeur": 0.045633015375975416
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Cruzeiro MG",
+      "p1": 0.5601953944345792,
+      "cote": 1.65,
+      "valeur": -0.07567759918294437
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.2347620938180943,
+      "cote": 3.98,
+      "valeur": -0.06564686660398478
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Internacional",
+      "p1": 0.2050425117473266,
+      "cote": 4.93,
+      "valeur": 0.010859582914320098
+     },
+     {
+      "cle": "1N",
+      "libelle": "Cruzeiro MG ou match nul",
+      "p1": 0.7949574882526735,
+      "cote": 1.19,
+      "valeur": -0.05400058897931859
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Internacional",
+      "p1": 0.4398046055654209,
+      "cote": 2.13,
+      "valeur": -0.0632161901456535
+     },
+     {
+      "cle": "12",
+      "libelle": "Cruzeiro MG ou Internacional (pas de nul)",
+      "p1": 0.7652379061819058,
+      "cote": 1.26,
+      "valeur": -0.035800238210798696
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7536147692739473,
+      "cote": 1.19,
+      "valeur": -0.10319842456400274
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.24638523072605267,
+      "cote": 4.39,
+      "valeur": 0.08163116288737116
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.5094541268953019,
+      "cote": 1.63,
+      "valeur": -0.16958977316065793
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.4905458731046981,
+      "cote": 2.19,
+      "valeur": 0.07429546209928883
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.2886850235537581,
+      "cote": 2.56,
+      "valeur": -0.26096633970237926
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.7113149764462419,
+      "cote": 1.47,
+      "valeur": 0.045633015375975416
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5101577018857723,
+      "cote": 1.65,
+      "valeur": -0.1582397918884758
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.48984229811422775,
+      "cote": 2.11,
+      "valeur": 0.033567249021020595
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.65,
+    "N": 3.98,
+    "2": 4.93,
+    "1N": 1.19,
+    "N2": 2.13,
+    "12": 1.26,
+    "o15+": 1.19,
+    "o15-": 4.39,
+    "o25+": 1.63,
+    "o25-": 2.19,
+    "o35+": 2.56,
+    "o35-": 1.47,
+    "btts+": 1.65,
+    "btts-": 2.11
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-18",
+      "adversaire": "Palmeiras",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-06",
+      "adversaire": "Bahia",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-23",
+      "adversaire": "Remo",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-08",
+      "adversaire": "Sao Paulo",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-06",
+      "adversaire": "Athletico-PR",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Flamengo RJ",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Mirassol",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-07-26",
+      "adversaire": "Botafogo RJ",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-06-01",
+      "adversaire": "Fluminense",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-24",
+      "adversaire": "Chapecoense-SC",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-03",
+      "adversaire": "Atletico-MG",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-04-19",
+      "adversaire": "Gremio",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-12",
+      "adversaire": "Bragantino",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-02",
+      "adversaire": "Vitoria",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-22",
+      "adversaire": "Santos",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-15",
+      "adversaire": "Vasco",
+      "marques": 3,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-02-25",
+      "adversaire": "Corinthians",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-06",
+      "adversaire": "Coritiba",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-19",
+      "adversaire": "Vasco",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-28",
+      "adversaire": "Fluminense",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Mirassol",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-11",
+      "adversaire": "Gremio",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Sao Paulo",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Chapecoense-SC",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Bahia",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Palmeiras",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-25",
+      "adversaire": "Athletico-PR",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-05-31",
+      "adversaire": "Bragantino",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-05-23",
+      "adversaire": "Vitoria",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-05-09",
+      "adversaire": "Coritiba",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-25",
+      "adversaire": "Botafogo RJ",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-05",
+      "adversaire": "Corinthians",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-19",
+      "adversaire": "Santos",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-11",
+      "adversaire": "Atletico-MG",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-25",
+      "adversaire": "Remo",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-04",
+      "adversaire": "Flamengo RJ",
+      "marques": 1,
+      "encaisses": 1
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-22",
+      "adversaire": "Chapecoense-SC",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-29",
+      "adversaire": "Atletico-MG",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-18",
+      "adversaire": "Gremio",
+      "marques": 4,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-13",
+      "adversaire": "Bragantino",
+      "marques": 2,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Vitoria",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Santos",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Vasco",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Corinthians",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-07-31",
+      "adversaire": "Coritiba",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-23",
+      "adversaire": "Internacional",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-17",
+      "adversaire": "Palmeiras",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-10",
+      "adversaire": "Bahia",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-25",
+      "adversaire": "Remo",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-04",
+      "adversaire": "Sao Paulo",
+      "marques": 1,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-03-18",
+      "adversaire": "Athletico-PR",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-03-12",
+      "adversaire": "Flamengo RJ",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-02-11",
+      "adversaire": "Mirassol",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-01-30",
+      "adversaire": "Botafogo RJ",
+      "marques": 0,
+      "encaisses": 4
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-23",
+      "adversaire": "Vitoria",
+      "marques": 2,
+      "encaisses": 5
+     },
+     {
+      "date": "2026-11-04",
+      "adversaire": "Coritiba",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Botafogo RJ",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-07",
+      "adversaire": "Corinthians",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-06",
+      "adversaire": "Santos",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Atletico-MG",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-18",
+      "adversaire": "Remo",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-07-29",
+      "adversaire": "Flamengo RJ",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-07-23",
+      "adversaire": "Cruzeiro",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-05-16",
+      "adversaire": "Vasco",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-03",
+      "adversaire": "Fluminense",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-19",
+      "adversaire": "Mirassol",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-12",
+      "adversaire": "Gremio",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-01",
+      "adversaire": "Sao Paulo",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-22",
+      "adversaire": "Chapecoense-SC",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-15",
+      "adversaire": "Bahia",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-13",
+      "adversaire": "Palmeiras",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-01-28",
+      "adversaire": "Athletico-PR",
+      "marques": 0,
+      "encaisses": 1
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-07-23",
+      "domicile": false,
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-08-23",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-04-06",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2024-08-28",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2024-08-25",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2023-11-05",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2023-07-02",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 0
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null,
+   "p1_appris": {
+    "dom": 0.5601953944345792,
+    "nul": 0.2347620938180943,
+    "ext": 0.2050425117473266,
+    "o15": 0.7536147692739473,
+    "o25": 0.5506722729572503,
+    "o35": 0.2886850235537581,
+    "btts": 0.5101577018857723
+   }
+  },
+  {
+   "match_id": "32xry23eiyv6wg9t673vczpxw",
+   "date": "2026-12-02",
+   "coup_d_envoi_utc": "2026-12-02T00:30:00Z",
+   "competition": "Brésil : Série A",
+   "division": "BRA",
+   "domicile": "Grêmio",
+   "exterieur": "Mirassol",
+   "p1_original": {
+    "dom": 0.43598629022857355,
+    "nul": 0.26506250515415913,
+    "ext": 0.2989512046172674,
+    "o15": 0.7177877235132936,
+    "o25": 0.4625750675953947,
+    "o35": 0.24777391136641205,
+    "btts": 0.5082087226243177
+   },
+   "p1_calibre": {
+    "dom": 0.43598629022857355,
+    "nul": 0.26506250515415913,
+    "ext": 0.2989512046172674,
+    "o15": 0.7177877235132936,
+    "o25": 0.4625750675953947,
+    "o35": 0.24777391136641205,
+    "btts": 0.5082087226243177
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.4073840397778232,
+    "buts_attendus_ext": 1.117582703620085,
+    "k": 20,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 188,
+    "matchs_anterieurs_ext": 74,
+    "fd_dom": "Gremio",
+    "fd_ext": "Mirassol"
+   },
+   "gele_le": "2026-11-29T03:39:25Z",
+   "empreinte": "4447ae2c99d45aa6fe2b7a91a5f8331cc287c1e773820aae4020c40a0e99d65a",
+   "mode": "parallele",
+   "n_historique_competition": 2262,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.752226088633588,
+     "cote": 1.38,
+     "valeur": 0.03807200231435126
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Grêmio",
+      "p1": 0.43598629022857355,
+      "cote": 2.42,
+      "valeur": 0.05508682235314799
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.26506250515415913,
+      "cote": 3.36,
+      "valeur": -0.10938998268202538
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Mirassol",
+      "p1": 0.2989512046172674,
+      "cote": 2.87,
+      "valeur": -0.14201004274844264
+     },
+     {
+      "cle": "1N",
+      "libelle": "Grêmio ou match nul",
+      "p1": 0.7010487953827327,
+      "cote": 1.42,
+      "valeur": -0.004510710556519637
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Mirassol",
+      "p1": 0.5640137097714265,
+      "cote": 1.55,
+      "valeur": -0.12577874985428894
+     },
+     {
+      "cle": "12",
+      "libelle": "Grêmio ou Mirassol (pas de nul)",
+      "p1": 0.7349374948458409,
+      "cote": 1.34,
+      "valeur": -0.015183756906573143
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7177877235132936,
+      "cote": 1.23,
+      "valeur": -0.11712110007864895
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.28221227648670644,
+      "cote": 3.89,
+      "valeur": 0.09780575553328807
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.4625750675953947,
+      "cote": 1.78,
+      "valeur": -0.1766163796801975
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.5374249324046053,
+      "cote": 1.97,
+      "valeur": 0.058727116837072435
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.24777391136641205,
+      "cote": 2.88,
+      "valeur": -0.2864111352647333
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.752226088633588,
+      "cote": 1.38,
+      "valeur": 0.03807200231435126
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5082087226243177,
+      "cote": 1.61,
+      "valeur": -0.18178395657484847
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.4917912773756823,
+      "cote": 2.18,
+      "valeur": 0.0721049846789874
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 2.42,
+    "N": 3.36,
+    "2": 2.87,
+    "1N": 1.42,
+    "N2": 1.55,
+    "12": 1.34,
+    "o15+": 1.23,
+    "o15-": 3.89,
+    "o25+": 1.78,
+    "o25-": 1.97,
+    "o35+": 2.88,
+    "o35-": 1.38,
+    "btts+": 1.61,
+    "btts-": 2.18
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-19",
+      "adversaire": "Bahia",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-30",
+      "adversaire": "Athletico-PR",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-18",
+      "adversaire": "Cruzeiro",
+      "marques": 2,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-10-11",
+      "adversaire": "Internacional",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Palmeiras",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Vasco",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Chapecoense-SC",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-08",
+      "adversaire": "Sao Paulo",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-07-26",
+      "adversaire": "Fluminense",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-30",
+      "adversaire": "Corinthians",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-05-23",
+      "adversaire": "Santos",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-05-10",
+      "adversaire": "Flamengo RJ",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-26",
+      "adversaire": "Coritiba",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-06",
+      "adversaire": "Remo",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-19",
+      "adversaire": "Vitoria",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-13",
+      "adversaire": "Bragantino",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-26",
+      "adversaire": "Atletico-MG",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-05",
+      "adversaire": "Botafogo RJ",
+      "marques": 5,
+      "encaisses": 3
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-22",
+      "adversaire": "Fluminense",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-03",
+      "adversaire": "Chapecoense-SC",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-30",
+      "adversaire": "Corinthians",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-11",
+      "adversaire": "Bahia",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-07",
+      "adversaire": "Bragantino",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-06",
+      "adversaire": "Coritiba",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-02",
+      "adversaire": "Flamengo RJ",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Santos",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Cruzeiro",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-07-26",
+      "adversaire": "Vasco",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-30",
+      "adversaire": "Athletico-PR",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-16",
+      "adversaire": "Atletico-MG",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-04-26",
+      "adversaire": "Sao Paulo",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-19",
+      "adversaire": "Internacional",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-01",
+      "adversaire": "Botafogo RJ",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-03-22",
+      "adversaire": "Vitoria",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-15",
+      "adversaire": "Palmeiras",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-04",
+      "adversaire": "Remo",
+      "marques": 2,
+      "encaisses": 2
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-24",
+      "adversaire": "Santos",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-04",
+      "adversaire": "Flamengo RJ",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-26",
+      "adversaire": "Coritiba",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-07",
+      "adversaire": "Remo",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-16",
+      "adversaire": "Botafogo RJ",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-09-08",
+      "adversaire": "Vitoria",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Bragantino",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Atletico-MG",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-07-18",
+      "adversaire": "Mirassol",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-05-17",
+      "adversaire": "Bahia",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-03",
+      "adversaire": "Athletico-PR",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-19",
+      "adversaire": "Cruzeiro",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-12",
+      "adversaire": "Internacional",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-03",
+      "adversaire": "Palmeiras",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-03-22",
+      "adversaire": "Vasco",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-03-16",
+      "adversaire": "Chapecoense-SC",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-12",
+      "adversaire": "Sao Paulo",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-01-28",
+      "adversaire": "Fluminense",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-14",
+      "adversaire": "Atletico-MG",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Sao Paulo",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Internacional",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Botafogo RJ",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Vitoria",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Palmeiras",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Flamengo RJ",
+      "marques": 1,
+      "encaisses": 5
+     },
+     {
+      "date": "2026-07-29",
+      "adversaire": "Remo",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-07-18",
+      "adversaire": "Gremio",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-23",
+      "adversaire": "Fluminense",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-05-10",
+      "adversaire": "Chapecoense-SC",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-04",
+      "adversaire": "Corinthians",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-11",
+      "adversaire": "Bahia",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-06",
+      "adversaire": "Bragantino",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-18",
+      "adversaire": "Coritiba",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-11",
+      "adversaire": "Santos",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-02-11",
+      "adversaire": "Cruzeiro",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-01-29",
+      "adversaire": "Vasco",
+      "marques": 2,
+      "encaisses": 1
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-07-18",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2025-09-13",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-04-16",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 4
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null,
+   "p1_appris": {
+    "dom": 0.43598629022857355,
+    "nul": 0.26506250515415913,
+    "ext": 0.2989512046172674,
+    "o15": 0.7177877235132936,
+    "o25": 0.503896438035304,
+    "o35": 0.24777391136641205,
+    "btts": 0.5082087226243177
+   }
+  },
+  {
+   "match_id": "30xlcyeu70o3vdbxwn4uh9n2s",
+   "date": "2026-12-02",
+   "coup_d_envoi_utc": "2026-12-02T00:30:00Z",
+   "competition": "Brésil : Série A",
+   "division": "BRA",
+   "domicile": "Santos SP",
+   "exterieur": "Botafogo RJ",
+   "p1_original": {
+    "dom": 0.4474773034740196,
+    "nul": 0.25261944876806164,
+    "ext": 0.2999032477579186,
+    "o15": 0.7569515670863018,
+    "o25": 0.513995335114244,
+    "o35": 0.2928052763330742,
+    "btts": 0.5480121148112814
+   },
+   "p1_calibre": {
+    "dom": 0.4474773034740196,
+    "nul": 0.25261944876806164,
+    "ext": 0.2999032477579186,
+    "o15": 0.7569515670863018,
+    "o25": 0.513995335114244,
+    "o35": 0.2928052763330742,
+    "btts": 0.5480121148112814
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.5272258739174411,
+    "buts_attendus_ext": 1.2040075295534614,
+    "k": 20,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 188,
+    "matchs_anterieurs_ext": 188,
+    "fd_dom": "Santos",
+    "fd_ext": "Botafogo RJ"
+   },
+   "gele_le": "2026-11-29T03:39:25Z",
+   "empreinte": "f35f1d1f1cf1f23a3311aa365ec5c30561ad7adf106cc6d14b776f51ca702634",
+   "mode": "parallele",
+   "n_historique_competition": 2262,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.7071947236669258,
+     "cote": 1.51,
+     "valeur": 0.0678640327370581
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Santos SP",
+      "p1": 0.4474773034740196,
+      "cote": 1.88,
+      "valeur": -0.1587426694688432
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.25261944876806164,
+      "cote": 3.74,
+      "valeur": -0.05520326160744937
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Botafogo RJ",
+      "p1": 0.2999032477579186,
+      "cote": 3.84,
+      "valeur": 0.15162847139040747
+     },
+     {
+      "cle": "1N",
+      "libelle": "Santos SP ou match nul",
+      "p1": 0.7000967522420812,
+      "cote": 1.27,
+      "valeur": -0.11087712465255684
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Botafogo RJ",
+      "p1": 0.5525226965259802,
+      "cote": 1.86,
+      "valeur": 0.02769221553832324
+     },
+     {
+      "cle": "12",
+      "libelle": "Santos SP ou Botafogo RJ (pas de nul)",
+      "p1": 0.7473805512319383,
+      "cote": 1.29,
+      "valeur": -0.035879088910799606
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7569515670863018,
+      "cote": 1.17,
+      "valeur": -0.11436666650902694
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.24304843291369815,
+      "cote": 4.64,
+      "valeur": 0.12774472871955944
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.513995335114244,
+      "cote": 1.59,
+      "valeur": -0.18274741716835197
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.486004664885756,
+      "cote": 2.27,
+      "valeur": 0.1032305892906662
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.2928052763330742,
+      "cote": 2.45,
+      "valeur": -0.28262707298396816
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.7071947236669258,
+      "cote": 1.51,
+      "valeur": 0.0678640327370581
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5480121148112814,
+      "cote": 1.54,
+      "valeur": -0.1560613431906266
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.4519878851887186,
+      "cote": 2.32,
+      "valeur": 0.04861189363782703
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.88,
+    "N": 3.74,
+    "2": 3.84,
+    "1N": 1.27,
+    "N2": 1.86,
+    "12": 1.29,
+    "o15+": 1.17,
+    "o15-": 4.64,
+    "o25+": 1.59,
+    "o25-": 2.27,
+    "o35+": 2.45,
+    "o35-": 1.51,
+    "btts+": 1.54,
+    "btts-": 2.32
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-24",
+      "adversaire": "Gremio",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-28",
+      "adversaire": "Palmeiras",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Bahia",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-08",
+      "adversaire": "Flamengo RJ",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Cruzeiro",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Mirassol",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Athletico-PR",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-07-25",
+      "adversaire": "Chapecoense-SC",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-05-31",
+      "adversaire": "Vitoria",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-17",
+      "adversaire": "Coritiba",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-05-10",
+      "adversaire": "Bragantino",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-19",
+      "adversaire": "Fluminense",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-04-12",
+      "adversaire": "Atletico-MG",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-02",
+      "adversaire": "Remo",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-19",
+      "adversaire": "Internacional",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-03-15",
+      "adversaire": "Corinthians",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-26",
+      "adversaire": "Vasco",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-04",
+      "adversaire": "Sao Paulo",
+      "marques": 1,
+      "encaisses": 1
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-19",
+      "adversaire": "Corinthians",
+      "marques": 0,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-10-29",
+      "adversaire": "Remo",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Internacional",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-12",
+      "adversaire": "Coritiba",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Mirassol",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Flamengo RJ",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Vitoria",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-07-26",
+      "adversaire": "Cruzeiro",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-05-30",
+      "adversaire": "Bahia",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-05-23",
+      "adversaire": "Sao Paulo",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-10",
+      "adversaire": "Atletico-MG",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-18",
+      "adversaire": "Chapecoense-SC",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-05",
+      "adversaire": "Vasco",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-29",
+      "adversaire": "Athletico-PR",
+      "marques": 1,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-03-21",
+      "adversaire": "Bragantino",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-18",
+      "adversaire": "Palmeiras",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-02-12",
+      "adversaire": "Fluminense",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-05",
+      "adversaire": "Gremio",
+      "marques": 3,
+      "encaisses": 5
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-18",
+      "adversaire": "Coritiba",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-02",
+      "adversaire": "Bragantino",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-18",
+      "adversaire": "Fluminense",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-11",
+      "adversaire": "Atletico-MG",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Sao Paulo",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Remo",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-06",
+      "adversaire": "Internacional",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Corinthians",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Vasco",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-16",
+      "adversaire": "Botafogo RJ",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-05-23",
+      "adversaire": "Gremio",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-05-02",
+      "adversaire": "Palmeiras",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-25",
+      "adversaire": "Bahia",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-05",
+      "adversaire": "Flamengo RJ",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-03-22",
+      "adversaire": "Cruzeiro",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-11",
+      "adversaire": "Mirassol",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-02-12",
+      "adversaire": "Athletico-PR",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-01-28",
+      "adversaire": "Chapecoense-SC",
+      "marques": 2,
+      "encaisses": 4
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-23",
+      "adversaire": "Sao Paulo",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-05",
+      "adversaire": "Atletico-MG",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Chapecoense-SC",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-08",
+      "adversaire": "Vasco",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-16",
+      "adversaire": "Gremio",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Bragantino",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-06",
+      "adversaire": "Palmeiras",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-25",
+      "adversaire": "Athletico-PR",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Fluminense",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-07-23",
+      "adversaire": "Vitoria",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-16",
+      "adversaire": "Santos",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-17",
+      "adversaire": "Corinthians",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-02",
+      "adversaire": "Remo",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-25",
+      "adversaire": "Internacional",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-12",
+      "adversaire": "Coritiba",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-01",
+      "adversaire": "Mirassol",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-03-14",
+      "adversaire": "Flamengo RJ",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-01-30",
+      "adversaire": "Cruzeiro",
+      "marques": 4,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-07-16",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2025-10-26",
+      "domicile": false,
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2025-06-01",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2023-11-26",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2023-07-23",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2022-11-10",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2022-07-21",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 0
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null,
+   "p1_appris": {
+    "dom": 0.4474773034740196,
+    "nul": 0.25261944876806164,
+    "ext": 0.2999032477579186,
+    "o15": 0.7569515670863018,
+    "o25": 0.5551650821308105,
+    "o35": 0.2928052763330742,
+    "btts": 0.5480121148112814
+   }
+  },
+  {
+   "match_id": "30fop6v2ehioqzql9l8bagf10",
+   "date": "2026-12-02",
+   "coup_d_envoi_utc": "2026-12-02T00:30:00Z",
+   "competition": "Brésil : Série A",
+   "division": "BRA",
+   "domicile": "Vasco Da G.",
+   "exterieur": "Vitoria BA",
+   "p1_original": {
+    "dom": 0.5133865070233328,
+    "nul": 0.24053150750215116,
+    "ext": 0.24608198547451626,
+    "o15": 0.7678283181314436,
+    "o25": 0.5290172434391286,
+    "o35": 0.3066370580314755,
+    "btts": 0.5441886491335505
+   },
+   "p1_calibre": {
+    "dom": 0.5133865070233328,
+    "nul": 0.24053150750215116,
+    "ext": 0.24608198547451626,
+    "o15": 0.7678283181314436,
+    "o25": 0.5290172434391286,
+    "o35": 0.3066370580314755,
+    "btts": 0.5441886491335505
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.6954859889489482,
+    "buts_attendus_ext": 1.098105376453622,
+    "k": 20,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 150,
+    "matchs_anterieurs_ext": 112,
+    "fd_dom": "Vasco",
+    "fd_ext": "Vitoria"
+   },
+   "gele_le": "2026-11-29T03:39:25Z",
+   "empreinte": "c619d19f17875d5e00bff294b479c1158af146336bc7f2d8c122073ee4ccf856",
+   "mode": "parallele",
+   "n_historique_competition": 2262,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.6933629419685245,
+     "cote": 1.49,
+     "valeur": 0.033110783533101484
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Vasco Da G.",
+      "p1": 0.5133865070233328,
+      "cote": 1.41,
+      "valeur": -0.2761250250971008
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.24053150750215116,
+      "cote": 4.85,
+      "valeur": 0.16657781138543304
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Vitoria BA",
+      "p1": 0.24608198547451626,
+      "cote": 6.96,
+      "valeur": 0.7127306189026332
+     },
+     {
+      "cle": "1N",
+      "libelle": "Vasco Da G. ou match nul",
+      "p1": 0.7539180145254839,
+      "cote": 1.12,
+      "valeur": -0.155611823731458
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Vitoria BA",
+      "p1": 0.48661349297666745,
+      "cote": 2.69,
+      "valeur": 0.3089902961072355
+     },
+     {
+      "cle": "12",
+      "libelle": "Vasco Da G. ou Vitoria BA (pas de nul)",
+      "p1": 0.759468492497849,
+      "cote": 1.19,
+      "valeur": -0.09623249392755973
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7678283181314436,
+      "cote": 1.18,
+      "valeur": -0.09396258460489659
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.2321716818685564,
+      "cote": 4.49,
+      "valeur": 0.04245085158981832
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.5290172434391286,
+      "cote": 1.6,
+      "valeur": -0.15357241049739423
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.4709827565608714,
+      "cote": 2.24,
+      "valeur": 0.05500137469635202
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.3066370580314755,
+      "cote": 2.51,
+      "valeur": -0.2303409843409966
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.6933629419685245,
+      "cote": 1.49,
+      "valeur": 0.033110783533101484
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5441886491335505,
+      "cote": 1.81,
+      "valeur": -0.015018545068273603
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.4558113508664495,
+      "cote": 1.9,
+      "valeur": -0.1339584333537459
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.41,
+    "N": 4.85,
+    "2": 6.96,
+    "1N": 1.12,
+    "N2": 2.69,
+    "12": 1.19,
+    "o15+": 1.18,
+    "o15-": 4.49,
+    "o25+": 1.6,
+    "o25-": 2.24,
+    "o35+": 2.51,
+    "o35-": 1.49,
+    "btts+": 1.81,
+    "btts-": 1.9
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-19",
+      "adversaire": "Internacional",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-29",
+      "adversaire": "Flamengo RJ",
+      "marques": 1,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Corinthians",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Remo",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Coritiba",
+      "marques": 5,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Cruzeiro",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Santos",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-07-26",
+      "adversaire": "Mirassol",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-31",
+      "adversaire": "Atletico-MG",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-25",
+      "adversaire": "Bragantino",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-05-11",
+      "adversaire": "Athletico-PR",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-18",
+      "adversaire": "Sao Paulo",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-05",
+      "adversaire": "Botafogo RJ",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-03-22",
+      "adversaire": "Gremio",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-19",
+      "adversaire": "Fluminense",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-03-12",
+      "adversaire": "Palmeiras",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-12",
+      "adversaire": "Bahia",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-05",
+      "adversaire": "Chapecoense-SC",
+      "marques": 1,
+      "encaisses": 1
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-23",
+      "adversaire": "Internacional",
+      "marques": 5,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Coritiba",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-20",
+      "adversaire": "Corinthians",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-11",
+      "adversaire": "Sao Paulo",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Mirassol",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-29",
+      "adversaire": "Atletico-MG",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Flamengo RJ",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-07-26",
+      "adversaire": "Remo",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-07-23",
+      "adversaire": "Botafogo RJ",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-05-31",
+      "adversaire": "Santos",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-05-17",
+      "adversaire": "Bragantino",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-05-09",
+      "adversaire": "Fluminense",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-26",
+      "adversaire": "Athletico-PR",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-04-05",
+      "adversaire": "Chapecoense-SC",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-02",
+      "adversaire": "Cruzeiro",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-03-19",
+      "adversaire": "Gremio",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-03-11",
+      "adversaire": "Bahia",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-05",
+      "adversaire": "Palmeiras",
+      "marques": 1,
+      "encaisses": 5
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-22",
+      "adversaire": "Bragantino",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-14",
+      "adversaire": "Chapecoense-SC",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-04",
+      "adversaire": "Athletico-PR",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-18",
+      "adversaire": "Sao Paulo",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-08",
+      "adversaire": "Botafogo RJ",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Gremio",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-06",
+      "adversaire": "Fluminense",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Palmeiras",
+      "marques": 1,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Bahia",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-16",
+      "adversaire": "Vitoria",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-16",
+      "adversaire": "Internacional",
+      "marques": 1,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-05-03",
+      "adversaire": "Flamengo RJ",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-04-26",
+      "adversaire": "Corinthians",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-11",
+      "adversaire": "Remo",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-02",
+      "adversaire": "Coritiba",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-03-15",
+      "adversaire": "Cruzeiro",
+      "marques": 3,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-02-26",
+      "adversaire": "Santos",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-01-29",
+      "adversaire": "Mirassol",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-19",
+      "adversaire": "Bragantino",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-06",
+      "adversaire": "Fluminense",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Athletico-PR",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-08",
+      "adversaire": "Chapecoense-SC",
+      "marques": 4,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Cruzeiro",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-09-08",
+      "adversaire": "Gremio",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Bahia",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Botafogo RJ",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-30",
+      "adversaire": "Palmeiras",
+      "marques": 0,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-07-16",
+      "adversaire": "Vasco",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-05-23",
+      "adversaire": "Internacional",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-05-02",
+      "adversaire": "Coritiba",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-04-19",
+      "adversaire": "Corinthians",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-11",
+      "adversaire": "Sao Paulo",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-22",
+      "adversaire": "Mirassol",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-03-14",
+      "adversaire": "Atletico-MG",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-02-11",
+      "adversaire": "Flamengo RJ",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-01-28",
+      "adversaire": "Remo",
+      "marques": 2,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-07-16",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-10-05",
+      "domicile": true,
+      "marques": 4,
+      "encaisses": 3
+     },
+     {
+      "date": "2025-05-10",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2024-09-01",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2024-05-12",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 1
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null,
+   "p1_appris": {
+    "dom": 0.5133865070233328,
+    "nul": 0.24053150750215116,
+    "ext": 0.24608198547451626,
+    "o15": 0.7678283181314436,
+    "o25": 0.5699790922499143,
+    "o35": 0.3066370580314755,
+    "btts": 0.5441886491335505
+   }
+  },
+  {
+   "match_id": "53mk1jiw224x1ku63z2bp06j8",
+   "date": "2026-12-02",
+   "coup_d_envoi_utc": "2026-12-02T19:30:00Z",
+   "competition": "Angleterre : Premier League",
+   "division": "E0",
+   "domicile": "Liverpool",
+   "exterieur": "Sunderland",
+   "p1_original": {
+    "dom": 0.6214686688537576,
+    "nul": 0.21745817887415772,
+    "ext": 0.16107315227208488,
+    "o15": 0.7581594339663842,
+    "o25": 0.5156468555786277,
+    "o35": 0.2943106839999658,
+    "btts": 0.4840095219387068
+   },
+   "p1_calibre": {
+    "dom": 0.6214686688537576,
+    "nul": 0.21745817887415772,
+    "ext": 0.16107315227208488,
+    "o15": 0.7581594339663842,
+    "o25": 0.5156468555786277,
+    "o35": 0.2943106839999658,
+    "btts": 0.4840095219387068
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.8948861018886063,
+    "buts_attendus_ext": 0.8431513193056615,
+    "k": 10,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 201,
+    "matchs_anterieurs_ext": 49,
+    "fd_dom": "Liverpool",
+    "fd_ext": "Sunderland"
+   },
+   "gele_le": "2026-11-29T03:39:25Z",
+   "empreinte": "d1e37e4a52da57287ac144225eccf5e66186f781dc3609d0bf5fb6635190dc0d",
+   "mode": "parallele",
+   "n_historique_competition": 2010,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.7056893160000342,
+     "cote": 1.54,
+     "valeur": 0.08676154664005264
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Liverpool",
+      "p1": 0.6214686688537576,
+      "cote": 1.42,
+      "valeur": -0.11751449022766425
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.21745817887415772,
+      "cote": 4.98,
+      "valeur": 0.08294173079330558
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Sunderland",
+      "p1": 0.16107315227208488,
+      "cote": 6.89,
+      "valeur": 0.10979401915466469
+     },
+     {
+      "cle": "1N",
+      "libelle": "Liverpool ou match nul",
+      "p1": 0.8389268477279154,
+      "cote": 1.13,
+      "valeur": -0.052012662067455695
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Sunderland",
+      "p1": 0.3785313311462426,
+      "cote": 2.69,
+      "valeur": 0.018249280783392496
+     },
+     {
+      "cle": "12",
+      "libelle": "Liverpool ou Sunderland (pas de nul)",
+      "p1": 0.7825418211258425,
+      "cote": 1.19,
+      "valeur": -0.06877523286024745
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7581594339663842,
+      "cote": 1.18,
+      "valeur": -0.10537186791966668
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.2418405660336158,
+      "cote": 4.72,
+      "valeur": 0.1414874716786665
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.5156468555786277,
+      "cote": 1.58,
+      "valeur": -0.18527796818576825
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.48435314442137234,
+      "cote": 2.34,
+      "valeur": 0.13338635794601128
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.2943106839999658,
+      "cote": 2.45,
+      "valeur": -0.27893882420008376
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.7056893160000342,
+      "cote": 1.54,
+      "valeur": 0.08676154664005264
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.4840095219387068,
+      "cote": 1.8,
+      "valeur": -0.12878286051032783
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.5159904780612932,
+      "cote": 1.98,
+      "valeur": 0.021661146561360534
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.42,
+    "N": 4.98,
+    "2": 6.89,
+    "1N": 1.13,
+    "N2": 2.69,
+    "12": 1.19,
+    "o15+": 1.18,
+    "o15-": 4.72,
+    "o25+": 1.58,
+    "o25-": 2.34,
+    "o35+": 2.45,
+    "o35-": 1.54,
+    "btts+": 1.8,
+    "btts-": 1.98
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-22",
+      "adversaire": "Man United",
+      "marques": 4,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-01",
+      "adversaire": "Arsenal",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Brighton",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-11",
+      "adversaire": "Man City",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Fulham",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-29",
+      "adversaire": "Nott'm Forest",
+      "marques": 2,
+      "encaisses": 2
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-21",
+      "adversaire": "Aston Villa",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Coventry",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-18",
+      "adversaire": "Bournemouth",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Man City",
+      "marques": 3,
+      "encaisses": 5
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Brentford",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Ipswich",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-08",
+      "adversaire": "Crystal Palace",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Brentford",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Bournemouth",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-04",
+      "adversaire": "Ipswich",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Newcastle",
+      "marques": 2,
+      "encaisses": 2
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-08",
+      "adversaire": "Chelsea",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Leeds",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Brighton",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Arsenal",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Fulham",
+      "marques": 1,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-02-11",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2025-12-03",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 1
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null,
+   "p1_appris": {
+    "dom": 0.6214686688537576,
+    "nul": 0.21745817887415772,
+    "ext": 0.16107315227208488,
+    "o15": 0.7581594339663842,
+    "o25": 0.5567973339655555,
+    "o35": 0.2943106839999658,
+    "btts": 0.4840095219387068
+   }
+  },
+  {
+   "match_id": "51k68t843d19lpl1nszm2fs44",
+   "date": "2026-12-02",
+   "coup_d_envoi_utc": "2026-12-02T20:15:00Z",
+   "competition": "Angleterre : Premier League",
+   "division": "E0",
+   "domicile": "Bournemouth",
+   "exterieur": "Brighton",
+   "p1_original": {
+    "dom": 0.38685073497484374,
+    "nul": 0.250346015111754,
+    "ext": 0.3628032499134024,
+    "o15": 0.7766327230300405,
+    "o25": 0.541429824330297,
+    "o35": 0.3183036901420887,
+    "btts": 0.5759173140457999
+   },
+   "p1_calibre": {
+    "dom": 0.38685073497484374,
+    "nul": 0.250346015111754,
+    "ext": 0.3628032499134024,
+    "o15": 0.7766327230300405,
+    "o25": 0.541429824330297,
+    "o35": 0.3183036901420887,
+    "btts": 0.5759173140457999
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.4496865364618792,
+    "buts_attendus_ext": 1.396274998302803,
+    "k": 10,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 163,
+    "matchs_anterieurs_ext": 201,
+    "fd_dom": "Bournemouth",
+    "fd_ext": "Brighton"
+   },
+   "gele_le": "2026-11-29T03:39:25Z",
+   "empreinte": "0b46ed413b522d3a6f3759ec3b49228dc539f2ec3e0a779c78c3fb0935207bfa",
+   "mode": "parallele",
+   "n_historique_competition": 2010,
+   "pari": {
+    "retenu": {
+     "cle": "2",
+     "libelle": "Victoire Brighton",
+     "p1": 0.3628032499134024,
+     "cote": 2.76,
+     "valeur": 0.001336969760990625
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Bournemouth",
+      "p1": 0.38685073497484374,
+      "cote": 2.45,
+      "valeur": -0.052215699311632835
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.250346015111754,
+      "cote": 3.58,
+      "valeur": -0.10376126589992074
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Brighton",
+      "p1": 0.3628032499134024,
+      "cote": 2.76,
+      "valeur": 0.001336969760990625
+     },
+     {
+      "cle": "1N",
+      "libelle": "Bournemouth ou match nul",
+      "p1": 0.6371967500865977,
+      "cote": 1.45,
+      "valeur": -0.07606471237443335
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Brighton",
+      "p1": 0.6131492650251564,
+      "cote": 1.54,
+      "valeur": -0.0557501318612591
+     },
+     {
+      "cle": "12",
+      "libelle": "Bournemouth ou Brighton (pas de nul)",
+      "p1": 0.7496539848882462,
+      "cote": 1.31,
+      "valeur": -0.017953279796397492
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7766327230300405,
+      "cote": 1.22,
+      "valeur": -0.05250807790335066
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.2233672769699595,
+      "cote": 4.18,
+      "valeur": -0.06632478226556937
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.541429824330297,
+      "cote": 1.71,
+      "valeur": -0.07415500039519218
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.45857017566970304,
+      "cote": 2.11,
+      "valeur": -0.032416929336926636
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.3183036901420887,
+      "cote": 2.72,
+      "valeur": -0.13421396281351872
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.6816963098579113,
+      "cote": 1.44,
+      "valeur": -0.01835731380460781
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5759173140457999,
+      "cote": 1.6,
+      "valeur": -0.07853229752672009
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.42408268595420007,
+      "cote": 2.31,
+      "valeur": -0.020368995445797844
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 2.45,
+    "N": 3.58,
+    "2": 2.76,
+    "1N": 1.45,
+    "N2": 1.54,
+    "12": 1.31,
+    "o15+": 1.22,
+    "o15-": 4.18,
+    "o25+": 1.71,
+    "o25-": 2.11,
+    "o35+": 2.72,
+    "o35-": 1.44,
+    "btts+": 1.6,
+    "btts-": 2.31
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-21",
+      "adversaire": "Nott'm Forest",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Leeds",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-18",
+      "adversaire": "Sunderland",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Liverpool",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Brentford",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-29",
+      "adversaire": "Everton",
+      "marques": 1,
+      "encaisses": 1
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-22",
+      "adversaire": "Hull",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Man City",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Liverpool",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Sunderland",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Coventry",
+      "marques": 5,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Chelsea",
+      "marques": 3,
+      "encaisses": 4
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-08",
+      "adversaire": "Ipswich",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Man United",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Chelsea",
+      "marques": 1,
+      "encaisses": 5
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Newcastle",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Man City",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-08",
+      "adversaire": "Brentford",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-18",
+      "adversaire": "Crystal Palace",
+      "marques": 5,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Arsenal",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Leeds",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Aston Villa",
+      "marques": 4,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-01-19",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-09-13",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-02-25",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2024-11-23",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2024-04-28",
+      "domicile": true,
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2023-09-24",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2023-04-04",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2023-02-04",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 1
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null,
+   "p1_appris": {
+    "dom": 0.38685073497484374,
+    "nul": 0.250346015111754,
+    "ext": 0.3628032499134024,
+    "o15": 0.7766327230300405,
+    "o25": 0.5821647904206262,
+    "o35": 0.3183036901420887,
+    "btts": 0.5759173140457999
    }
   }
  ]
