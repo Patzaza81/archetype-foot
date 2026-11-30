@@ -1,8 +1,8 @@
 {
  "bilan": {
   "avertissement": "Petits échantillons : le taux observé n'est significatif qu'avec beaucoup de paris réglés.",
-  "executions": 203,
-  "genere_le": "2026-11-29T14:21:36.414132+00:00",
+  "executions": 204,
+  "genere_le": "2026-11-30T03:35:46.056484+00:00",
   "par_jour_du_match": {
    "2026-10-09": {
     "cote_moyenne": 1.668,
@@ -413,16 +413,16 @@
     "taux_reussite": 0.6512
    },
    "2026-11-29": {
-    "cote_moyenne": null,
+    "cote_moyenne": 1.429,
     "paris": 54,
-    "proba_moyenne_estimee": null,
-    "regles": 0,
-    "reussis": 0,
-    "taux_reussite": null
+    "proba_moyenne_estimee": 0.7972,
+    "regles": 51,
+    "reussis": 36,
+    "taux_reussite": 0.7059
    },
    "2026-11-30": {
     "cote_moyenne": null,
-    "paris": 5,
+    "paris": 19,
     "proba_moyenne_estimee": null,
     "regles": 0,
     "reussis": 0,
@@ -430,7 +430,7 @@
    },
    "2026-12-01": {
     "cote_moyenne": null,
-    "paris": 12,
+    "paris": 18,
     "proba_moyenne_estimee": null,
     "regles": 0,
     "reussis": 0,
@@ -438,7 +438,15 @@
    },
    "2026-12-02": {
     "cote_moyenne": null,
-    "paris": 3,
+    "paris": 8,
+    "proba_moyenne_estimee": null,
+    "regles": 0,
+    "reussis": 0,
+    "taux_reussite": null
+   },
+   "2026-12-03": {
+    "cote_moyenne": null,
+    "paris": 2,
     "proba_moyenne_estimee": null,
     "regles": 0,
     "reussis": 0,
@@ -447,12 +455,12 @@
   },
   "par_source": {
    "journal": {
-    "cote_moyenne": 1.486,
-    "paris": 991,
-    "proba_moyenne_estimee": 0.7332,
-    "regles": 862,
-    "reussis": 537,
-    "taux_reussite": 0.623
+    "cote_moyenne": 1.484,
+    "paris": 1007,
+    "proba_moyenne_estimee": 0.7354,
+    "regles": 890,
+    "reussis": 559,
+    "taux_reussite": 0.6281
    },
    "moteur_v2_6_10": {
     "cote_moyenne": 1.923,
@@ -463,16 +471,16 @@
     "taux_reussite": 0.4286
    },
    "moteur_v3": {
-    "cote_moyenne": 1.459,
-    "paris": 682,
-    "proba_moyenne_estimee": 0.7915,
-    "regles": 623,
-    "reussis": 394,
-    "taux_reussite": 0.6324
+    "cote_moyenne": 1.458,
+    "paris": 693,
+    "proba_moyenne_estimee": 0.7913,
+    "regles": 646,
+    "reussis": 408,
+    "taux_reussite": 0.6316
    }
   },
-  "paris_distincts": 1701,
-  "paris_regles": 1513
+  "paris_distincts": 1728,
+  "paris_regles": 1564
  },
  "derniere_erreur": null,
  "executions": [
@@ -252942,6 +252950,1229 @@
     "2026-11-29..2026-12-01": 30,
     "2026-11-29..2026-12-02": 30
    }
+  },
+  {
+   "empreinte": "1f36cb5842ed9b5e",
+   "genere_le": "2026-11-30T03:35:45.198804+00:00",
+   "jour_present": "2026-11-30",
+   "paris": [
+    {
+     "competition": "Arménie : 1ère Division",
+     "cote": 1.42,
+     "date": "2026-11-30",
+     "domicile": "Sardarapat",
+     "ev_estime": null,
+     "exterieur": "Ararat-Armenia",
+     "heure": "12:00",
+     "id": "match:2026-11-30|sardarapat|ararat armenia|over_under_total_3.5_under|journal",
+     "journal_observations": 8,
+     "journal_team": "Ararat-Armenia",
+     "journal_wins": 7,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_7_SUR_8",
+     "plages": [
+      "2026-11-30..2026-11-30"
+     ],
+     "probabilite_estimee": 0.754475,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Algérie : Ligue 1",
+     "cote": 1.31,
+     "date": "2026-11-30",
+     "domicile": "US Biskra",
+     "ev_estime": 0.12267,
+     "exterieur": "Rouisset",
+     "heure": "14:00",
+     "id": "match:2026-11-30|us biskra|rouisset|buts_equipe_domicile_1.5_under|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "buts_equipe_domicile_1.5_under",
+     "marche_canonique": "buts_equipe_domicile_1.5_under",
+     "marge_modele": 0.093641,
+     "match_id": "9yhsuyrxz1etz2ybjrtz2u8t0",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-11-30",
+      "2026-11-30..2026-12-01"
+     ],
+     "probabilite_estimee": 0.857,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Serbie : Super Ligue",
+     "cote": 1.32,
+     "date": "2026-11-30",
+     "domicile": "Zemun",
+     "ev_estime": null,
+     "exterieur": "FK Radnicki 1923",
+     "heure": "14:00",
+     "id": "match:2026-11-30|zemun|fk radnicki 1923|over_under_total_3.5_under|journal",
+     "journal_observations": 10,
+     "journal_team": "Zemun",
+     "journal_wins": 9,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_9_SUR_10",
+     "plages": [
+      "2026-11-30..2026-11-30",
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.776032,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Inde : Super Ligue",
+     "cote": 1.42,
+     "date": "2026-11-30",
+     "domicile": "NorthEast Utd",
+     "ev_estime": null,
+     "exterieur": "Punjab FC",
+     "heure": "15:00",
+     "id": "match:2026-11-30|northeast utd|punjab fc|over_under_total_3.5_under|journal",
+     "journal_observations": 7,
+     "journal_team": "NorthEast Utd",
+     "journal_wins": 6,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_6_SUR_7",
+     "plages": [
+      "2026-11-30..2026-11-30"
+     ],
+     "probabilite_estimee": 0.739078,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Turquie : Super Ligue",
+     "cote": 1.34,
+     "date": "2026-11-30",
+     "domicile": "Goztepe",
+     "ev_estime": null,
+     "exterieur": "Trabzonspor",
+     "heure": "17:00",
+     "id": "match:2026-11-30|goztepe|trabzonspor|double_chance_X2|journal",
+     "journal_observations": 9,
+     "journal_team": "Trabzonspor",
+     "journal_wins": 8,
+     "marche": "Ne perd pas (victoire ou nul)",
+     "marche_canonique": "double_chance_X2",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_8_SUR_9",
+     "plages": [
+      "2026-11-30..2026-11-30",
+      "2026-11-30..2026-12-01"
+     ],
+     "probabilite_estimee": 0.738884,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Ukraine : Première Ligue",
+     "cote": 1.52,
+     "date": "2026-11-30",
+     "domicile": "Shakhtar",
+     "ev_estime": null,
+     "exterieur": "Bukovyna",
+     "heure": "17:00",
+     "id": "match:2026-11-30|shakhtar|bukovyna|over_under_total_3.5_under|journal",
+     "journal_observations": 9,
+     "journal_team": "Shakhtar",
+     "journal_wins": 9,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_9_SUR_9",
+     "plages": [
+      "2026-11-30..2026-11-30",
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.862258,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Pologne : 1. Ligue",
+     "cote": 1.54,
+     "date": "2026-11-30",
+     "domicile": "M. Legnica",
+     "ev_estime": null,
+     "exterieur": "Polonia Bytom",
+     "heure": "17:15",
+     "id": "match:2026-11-30|m legnica|polonia bytom|over_under_total_3.5_under|journal",
+     "journal_observations": 9,
+     "journal_team": "M. Legnica",
+     "journal_wins": 8,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_8_SUR_9",
+     "plages": [
+      "2026-11-30..2026-11-30",
+      "2026-11-30..2026-12-01"
+     ],
+     "probabilite_estimee": 0.766451,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Russie : Première Ligue",
+     "cote": 1.33,
+     "date": "2026-11-30",
+     "domicile": "Fakel",
+     "ev_estime": null,
+     "exterieur": "Spartak Moscou",
+     "heure": "17:30",
+     "id": "match:2026-11-30|fakel|spartak moscou|over_under_total_3.5_under|journal",
+     "journal_observations": 10,
+     "journal_team": "Spartak Moscou",
+     "journal_wins": 8,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_8_SUR_10",
+     "plages": [
+      "2026-11-30..2026-11-30"
+     ],
+     "probabilite_estimee": 0.689806,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Italie : Serie A",
+     "cote": 1.54,
+     "date": "2026-11-30",
+     "domicile": "Lecce",
+     "ev_estime": null,
+     "exterieur": "Atalanta",
+     "heure": "18:30",
+     "id": "match:2026-11-30|lecce|atalanta|over_under_total_3.5_under|journal",
+     "journal_observations": 10,
+     "journal_team": "Lecce",
+     "journal_wins": 8,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_8_SUR_10",
+     "plages": [
+      "2026-11-30..2026-11-30"
+     ],
+     "probabilite_estimee": 0.689806,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Portugal : Liga Portugal 2",
+     "cote": 1.3,
+     "date": "2026-11-30",
+     "domicile": "Academica",
+     "ev_estime": null,
+     "exterieur": "Torreense",
+     "heure": "19:00",
+     "id": "match:2026-11-30|academica|torreense|over_under_total_3.5_under|journal",
+     "journal_observations": 7,
+     "journal_team": "Torreense",
+     "journal_wins": 6,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_6_SUR_7",
+     "plages": [
+      "2026-11-30..2026-11-30"
+     ],
+     "probabilite_estimee": 0.739078,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Turquie : Super Ligue",
+     "cote": 1.7,
+     "date": "2026-11-30",
+     "domicile": "Besiktas",
+     "ev_estime": null,
+     "exterieur": "Galatasaray",
+     "heure": "19:00",
+     "id": "match:2026-11-30|besiktas|galatasaray|double_chance_X2|journal",
+     "journal_observations": 10,
+     "journal_team": "Galatasaray",
+     "journal_wins": 9,
+     "marche": "Ne perd pas (victoire ou nul)",
+     "marche_canonique": "double_chance_X2",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_9_SUR_10",
+     "plages": [
+      "2026-11-30..2026-11-30",
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.74812,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Pologne : Ekstraklasa",
+     "cote": 1.38,
+     "date": "2026-11-30",
+     "domicile": "Korona Kielce",
+     "ev_estime": null,
+     "exterieur": "Cracovia",
+     "heure": "19:00",
+     "id": "match:2026-11-30|korona kielce|cracovia|over_under_total_3.5_under|journal",
+     "journal_observations": 10,
+     "journal_team": "Korona Kielce",
+     "journal_wins": 8,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_8_SUR_10",
+     "plages": [
+      "2026-11-30..2026-11-30"
+     ],
+     "probabilite_estimee": 0.689806,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Israël : Ligat Al",
+     "cote": 1.38,
+     "date": "2026-11-30",
+     "domicile": "M. Netanya",
+     "ev_estime": 0.091718,
+     "exterieur": "H Be'er Sheva",
+     "heure": "19:00",
+     "id": "match:2026-11-30|m netanya|h be er sheva|handicap3_domicile_-1_2|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "handicap3_domicile_-1_2",
+     "marche_canonique": "handicap3_domicile_-1_2",
+     "marge_modele": 0.066462,
+     "match_id": "8ekwc9qeyangammi28lkswd1w",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-11-30",
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02"
+     ],
+     "probabilite_estimee": 0.7911,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Roumanie : Liga 1",
+     "cote": 1.68,
+     "date": "2026-11-30",
+     "domicile": "Univ. Craiova",
+     "ev_estime": null,
+     "exterieur": "Dinamo Bucarest",
+     "heure": "19:00",
+     "id": "match:2026-11-30|univ craiova|dinamo bucarest|1x2_domicile|journal",
+     "journal_observations": 9,
+     "journal_team": "Univ. Craiova",
+     "journal_wins": 8,
+     "marche": "Victoire",
+     "marche_canonique": "1x2_domicile",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_8_SUR_9",
+     "plages": [
+      "2026-11-30..2026-11-30"
+     ],
+     "probabilite_estimee": 0.616892,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Italie : Série B",
+     "cote": 1.51,
+     "date": "2026-11-30",
+     "domicile": "Catanzaro",
+     "ev_estime": null,
+     "exterieur": "Avellino",
+     "heure": "20:30",
+     "id": "match:2026-11-30|catanzaro|avellino|double_chance_X2|journal",
+     "journal_observations": 12,
+     "journal_team": "Avellino",
+     "journal_wins": 10,
+     "marche": "Ne perd pas (victoire ou nul)",
+     "marche_canonique": "double_chance_X2",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_10_SUR_12",
+     "plages": [
+      "2026-11-30..2026-11-30",
+      "2026-11-30..2026-12-01"
+     ],
+     "probabilite_estimee": 0.692704,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Italie : Serie A",
+     "cote": 1.35,
+     "date": "2026-11-30",
+     "domicile": "Cagliari",
+     "ev_estime": null,
+     "exterieur": "Milan",
+     "heure": "20:45",
+     "id": "match:2026-11-30|cagliari|milan|over_under_total_3.5_under|journal",
+     "journal_observations": 11,
+     "journal_team": "Cagliari",
+     "journal_wins": 9,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_9_SUR_11",
+     "plages": [
+      "2026-11-30..2026-11-30"
+     ],
+     "probabilite_estimee": 0.705483,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Italie : Série C Girone B",
+     "cote": 1.44,
+     "date": "2026-11-30",
+     "domicile": "Reggiana",
+     "ev_estime": 0.156176,
+     "exterieur": "Ostia Mare",
+     "heure": "20:45",
+     "id": "match:2026-11-30|reggiana|ostia mare|over_under_total_3.5_under|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "over_under_total_3.5_under",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": 0.108456,
+     "match_id": "daif9fcpu30gutnbvip292hhw",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-11-30",
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.8029,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Portugal : Primeira Liga",
+     "cote": 1.31,
+     "date": "2026-11-30",
+     "domicile": "Casa Pia",
+     "ev_estime": null,
+     "exterieur": "Braga",
+     "heure": "21:15",
+     "id": "match:2026-11-30|casa pia|braga|over_under_total_3.5_under|journal",
+     "journal_observations": 9,
+     "journal_team": "Braga",
+     "journal_wins": 8,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_8_SUR_9",
+     "plages": [
+      "2026-11-30..2026-11-30",
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.766451,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Israël : Ligat Al",
+     "cote": 1.42,
+     "date": "2026-12-01",
+     "domicile": "I Tiberias",
+     "ev_estime": 0.097802,
+     "exterieur": "H Ramat Gan",
+     "heure": "18:30",
+     "id": "match:2026-12-01|i tiberias|h ramat gan|over_under_total_3.5_under|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "over_under_total_3.5_under",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": 0.068875,
+     "match_id": "8hka7ygt9wjy80itg26286fx0",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.7731,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Israël : Ligat Al",
+     "cote": 1.56,
+     "date": "2026-12-01",
+     "domicile": "H Jerusalem",
+     "ev_estime": 0.204632,
+     "exterieur": "Hapoel Haifa",
+     "heure": "18:45",
+     "id": "match:2026-12-01|h jerusalem|hapoel haifa|btts_oui|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "btts_oui",
+     "marche_canonique": "btts_oui",
+     "marge_modele": 0.131174,
+     "match_id": "8hwcs641gpyllwlt2wo5ixd04",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-01"
+     ],
+     "probabilite_estimee": 0.7722,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Israël : Ligat Al",
+     "cote": 1.27,
+     "date": "2026-12-01",
+     "domicile": "H Jerusalem",
+     "ev_estime": 0.079754,
+     "exterieur": "Hapoel Haifa",
+     "heure": "18:45",
+     "id": "match:2026-12-01|h jerusalem|hapoel haifa|encaisse_exterieur|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "encaisse_exterieur",
+     "marche_canonique": "encaisse_exterieur",
+     "marge_modele": 0.062798,
+     "match_id": "8hwcs641gpyllwlt2wo5ixd04",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.8502,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P2",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Angleterre : League Two",
+     "cote": 1.62,
+     "date": "2026-12-01",
+     "domicile": "Barnet",
+     "ev_estime": null,
+     "exterieur": "Rotherham Utd",
+     "heure": "20:45",
+     "id": "match:2026-12-01|barnet|rotherham utd|btts_oui|journal",
+     "journal_observations": 12,
+     "journal_team": "Barnet",
+     "journal_wins": 12,
+     "marche": "Les deux équipes marquent",
+     "marche_canonique": "btts_oui",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_12_SUR_12",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.680907,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Angleterre : League One",
+     "cote": 1.53,
+     "date": "2026-12-01",
+     "domicile": "Blackpool",
+     "ev_estime": 0.136484,
+     "exterieur": "Luton",
+     "heure": "20:45",
+     "id": "match:2026-12-01|blackpool|luton|btts_oui|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "btts_oui",
+     "marche_canonique": "btts_oui",
+     "marge_modele": 0.089205,
+     "match_id": "29ozdqhswbvrtan5flybs11jo",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02"
+     ],
+     "probabilite_estimee": 0.7428,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Angleterre : League One",
+     "cote": 1.39,
+     "date": "2026-12-01",
+     "domicile": "Bradford",
+     "ev_estime": null,
+     "exterieur": "Milton Keynes",
+     "heure": "20:45",
+     "id": "match:2026-12-01|bradford|milton keynes|over_under_total_3.5_under|journal",
+     "journal_observations": 12,
+     "journal_team": "Bradford",
+     "journal_wins": 10,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_10_SUR_12",
+     "plages": [
+      "2026-11-30..2026-12-01"
+     ],
+     "probabilite_estimee": 0.718548,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Angleterre : League One",
+     "cote": 1.42,
+     "date": "2026-12-01",
+     "domicile": "Burton Albion",
+     "ev_estime": null,
+     "exterieur": "Wigan Ath",
+     "heure": "20:45",
+     "id": "match:2026-12-01|burton albion|wigan ath|over_under_total_3.5_under|journal",
+     "journal_observations": 13,
+     "journal_team": "Wigan Ath",
+     "journal_wins": 11,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_11_SUR_13",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.729603,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Angleterre : League Two",
+     "cote": 1.71,
+     "date": "2026-12-01",
+     "domicile": "Cheltenham",
+     "ev_estime": 0.141254,
+     "exterieur": "Rochdale",
+     "heure": "20:45",
+     "id": "match:2026-12-01|cheltenham|rochdale|over_under_total_2.5_over|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "over_under_total_2.5_over",
+     "marche_canonique": "over_under_total_2.5_over",
+     "marge_modele": 0.082605,
+     "match_id": "2d8cqjsi6fbqcm6ufd0v5x1ck",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.6674,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Angleterre : League Two",
+     "cote": 1.41,
+     "date": "2026-12-01",
+     "domicile": "Chesterfield",
+     "ev_estime": null,
+     "exterieur": "Exeter City",
+     "heure": "20:45",
+     "id": "match:2026-12-01|chesterfield|exeter city|over_under_total_3.5_under|journal",
+     "journal_observations": 14,
+     "journal_team": "Exeter City",
+     "journal_wins": 14,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_14_SUR_14",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.862258,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Écosse : Première Division",
+     "cote": 1.33,
+     "date": "2026-12-01",
+     "domicile": "Dunfermline",
+     "ev_estime": null,
+     "exterieur": "Arbroath",
+     "heure": "20:45",
+     "id": "match:2026-12-01|dunfermline|arbroath|over_under_total_3.5_under|journal",
+     "journal_observations": 10,
+     "journal_team": "Dunfermline",
+     "journal_wins": 9,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_9_SUR_10",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.776032,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Angleterre : League Two",
+     "cote": 1.42,
+     "date": "2026-12-01",
+     "domicile": "Gillingham",
+     "ev_estime": 0.118818,
+     "exterieur": "Swindon Town",
+     "heure": "20:45",
+     "id": "match:2026-12-01|gillingham|swindon town|over_under_total_3.5_under|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "over_under_total_3.5_under",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": 0.083675,
+     "match_id": "2e87hgdj74mlck90ogiigic5w",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.7879,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Angleterre : League One",
+     "cote": 1.46,
+     "date": "2026-12-01",
+     "domicile": "Mansfield",
+     "ev_estime": 0.129018,
+     "exterieur": "Stockport",
+     "heure": "20:45",
+     "id": "match:2026-12-01|mansfield|stockport|over_under_total_3.5_under|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "over_under_total_3.5_under",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": 0.088368,
+     "match_id": "2bm9oljeh4ums2tn94cub89p0",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.7733,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Angleterre : League Two",
+     "cote": 1.53,
+     "date": "2026-12-01",
+     "domicile": "Newport",
+     "ev_estime": null,
+     "exterieur": "Walsall",
+     "heure": "20:45",
+     "id": "match:2026-12-01|newport|walsall|double_chance_X2|journal",
+     "journal_observations": 12,
+     "journal_team": "Walsall",
+     "journal_wins": 11,
+     "marche": "Ne perd pas (victoire ou nul)",
+     "marche_canonique": "double_chance_X2",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_11_SUR_12",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.761975,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Angleterre : League Two",
+     "cote": 1.38,
+     "date": "2026-12-01",
+     "domicile": "Northampton",
+     "ev_estime": 0.067568,
+     "exterieur": "Fleetwood",
+     "heure": "20:45",
+     "id": "match:2026-12-01|northampton|fleetwood|buts_equipe_exterieur_1.5_under|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "buts_equipe_exterieur_1.5_under",
+     "marche_canonique": "buts_equipe_exterieur_1.5_under",
+     "marge_modele": 0.048962,
+     "match_id": "2f86gqopo5n4i03m6zxmdyolw",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.7736,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Angleterre : League One",
+     "cote": 1.33,
+     "date": "2026-12-01",
+     "domicile": "Notts County",
+     "ev_estime": null,
+     "exterieur": "Wimbledon",
+     "heure": "20:45",
+     "id": "match:2026-12-01|notts county|wimbledon|over_under_total_3.5_under|journal",
+     "journal_observations": 11,
+     "journal_team": "Notts County",
+     "journal_wins": 11,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_11_SUR_11",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.862258,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Angleterre : League One",
+     "cote": 1.37,
+     "date": "2026-12-01",
+     "domicile": "Oxford Utd",
+     "ev_estime": null,
+     "exterieur": "S. Wednesday",
+     "heure": "20:45",
+     "id": "match:2026-12-01|oxford utd|s wednesday|double_chance_1X|journal",
+     "journal_observations": 12,
+     "journal_team": "Oxford Utd",
+     "journal_wins": 12,
+     "marche": "Ne perd pas (victoire ou nul)",
+     "marche_canonique": "double_chance_1X",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_12_SUR_12",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.831245,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Angleterre : League One",
+     "cote": 1.49,
+     "date": "2026-12-01",
+     "domicile": "Oxford Utd",
+     "ev_estime": 0.068926,
+     "exterieur": "S. Wednesday",
+     "heure": "20:45",
+     "id": "match:2026-12-01|oxford utd|s wednesday|over_under_total_3.5_under|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "over_under_total_3.5_under",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": 0.046259,
+     "match_id": "2c9b3huf27f2p7d8dskhk4ahg",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.7174,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Angleterre : Premier League",
+     "cote": 1.66,
+     "date": "2026-12-01",
+     "domicile": "Coventry",
+     "ev_estime": 0.224084,
+     "exterieur": "Ipswich Town",
+     "heure": "21:00",
+     "id": "match:2026-12-01|coventry|ipswich town|over_under_total_2.5_over|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "over_under_total_2.5_over",
+     "marche_canonique": "over_under_total_2.5_over",
+     "marge_modele": 0.13499,
+     "match_id": "52xqxvu7y7hc67mvhinj4cums",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-01",
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.7374,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Colombie : Première A Clôture - Quadrangulaire Groupe A",
+     "cote": 1.37,
+     "date": "2026-12-02",
+     "domicile": "Atl. Nacional",
+     "ev_estime": 0.063942,
+     "exterieur": "Santa Fe",
+     "heure": "02:30",
+     "id": "match:2026-12-02|atl nacional|santa fe|over_under_total_3.5_under|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "over_under_total_3.5_under",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": 0.046673,
+     "match_id": "5dfflz0vzz52wiu5drw9nnl78",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.7766,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Israël : Ligat Al",
+     "cote": 1.47,
+     "date": "2026-12-02",
+     "domicile": "Maccabi Haifa",
+     "ev_estime": null,
+     "exterieur": "Beitar",
+     "heure": "19:30",
+     "id": "match:2026-12-02|maccabi haifa|beitar|double_chance_X2|journal",
+     "journal_observations": 8,
+     "journal_team": "Beitar",
+     "journal_wins": 8,
+     "marche": "Ne perd pas (victoire ou nul)",
+     "marche_canonique": "double_chance_X2",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_8_SUR_8",
+     "plages": [
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.831245,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Angleterre : Premier League",
+     "cote": 1.27,
+     "date": "2026-12-02",
+     "domicile": "Hull City",
+     "ev_estime": 0.129284,
+     "exterieur": "Not. Forest",
+     "heure": "20:30",
+     "id": "match:2026-12-02|hull city|not forest|handicap_domicile_1.5|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "handicap_domicile_1.5",
+     "marche_canonique": "handicap_domicile_1.5",
+     "marge_modele": 0.101798,
+     "match_id": "53a27wjesgizejpszo91w3fo4",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.8892,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Bosnie-Herzégovine : Première Ligue",
+     "cote": 1.35,
+     "date": "2026-12-02",
+     "domicile": "Zrinjski",
+     "ev_estime": null,
+     "exterieur": "Borac BL",
+     "heure": "20:30",
+     "id": "match:2026-12-02|zrinjski|borac bl|double_chance_1X|journal",
+     "journal_observations": 10,
+     "journal_team": "Zrinjski",
+     "journal_wins": 9,
+     "marche": "Ne perd pas (victoire ou nul)",
+     "marche_canonique": "double_chance_1X",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_9_SUR_10",
+     "plages": [
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.74812,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Écosse : Premier Ligue",
+     "cote": 1.5,
+     "date": "2026-12-02",
+     "domicile": "Falkirk FC",
+     "ev_estime": null,
+     "exterieur": "Motherwell FC",
+     "heure": "20:45",
+     "id": "match:2026-12-02|falkirk fc|motherwell fc|over_under_total_3.5_under|journal",
+     "journal_observations": 12,
+     "journal_team": "Falkirk FC",
+     "journal_wins": 11,
+     "marche": "Match à moins de 3,5 buts",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_11_SUR_12",
+     "plages": [
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.790403,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Angleterre : Premier League",
+     "cote": 1.42,
+     "date": "2026-12-02",
+     "domicile": "Aston Villa",
+     "ev_estime": 0.075366,
+     "exterieur": "Everton",
+     "heure": "21:15",
+     "id": "match:2026-12-02|aston villa|everton|buts_equipe_exterieur_1.5_under|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "buts_equipe_exterieur_1.5_under",
+     "marche_canonique": "buts_equipe_exterieur_1.5_under",
+     "marge_modele": 0.053075,
+     "match_id": "51wjt0puoi72ifaitud1stslw",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.7573,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Angleterre : Premier League",
+     "cote": 1.3,
+     "date": "2026-12-02",
+     "domicile": "Aston Villa",
+     "ev_estime": null,
+     "exterieur": "Everton",
+     "heure": "21:15",
+     "id": "match:2026-12-02|aston villa|everton|double_chance_1X|journal",
+     "journal_observations": 10,
+     "journal_team": "Aston Villa",
+     "journal_wins": 9,
+     "marche": "Ne perd pas (victoire ou nul)",
+     "marche_canonique": "double_chance_1X",
+     "marge_modele": null,
+     "match_id": null,
+     "niveau_confiance": "FORME_9_SUR_10",
+     "plages": [
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.74812,
+     "probabilite_source": "JOURNAL_REGULARITE",
+     "rang": null,
+     "source": "journal"
+    },
+    {
+     "competition": "Angleterre : Premier League",
+     "cote": 1.3,
+     "date": "2026-12-02",
+     "domicile": "Brentford",
+     "ev_estime": 0.15648,
+     "exterieur": "Arsenal",
+     "heure": "21:15",
+     "id": "match:2026-12-02|brentford|arsenal|handicap_domicile_1.5|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "handicap_domicile_1.5",
+     "marche_canonique": "handicap_domicile_1.5",
+     "marge_modele": 0.120369,
+     "match_id": "528zl2icfwoc7korh1rbw9d04",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-02",
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.8896,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Colombie : Première A Clôture - Quadrangulaire Groupe A",
+     "cote": 1.37,
+     "date": "2026-12-03",
+     "domicile": "Atl. Nacional",
+     "ev_estime": 0.063942,
+     "exterieur": "Santa Fe",
+     "heure": "02:30",
+     "id": "match:2026-12-03|atl nacional|santa fe|over_under_total_3.5_under|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "over_under_total_3.5_under",
+     "marche_canonique": "over_under_total_3.5_under",
+     "marge_modele": 0.046673,
+     "match_id": "5dfflz0vzz52wiu5drw9nnl78",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.7766,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    },
+    {
+     "competition": "Bulgarie : Parva Liga",
+     "cote": 1.4,
+     "date": "2026-12-03",
+     "domicile": "Levski Sofia",
+     "ev_estime": 0.0829,
+     "exterieur": "Ludogorets",
+     "heure": "17:30",
+     "id": "match:2026-12-03|levski sofia|ludogorets|over_under_total_1.5_over|moteur_v3",
+     "journal_observations": null,
+     "journal_team": null,
+     "journal_wins": null,
+     "marche": "over_under_total_1.5_over",
+     "marche_canonique": "over_under_total_1.5_over",
+     "marge_modele": 0.059214,
+     "match_id": "924o4uzs3qo5u48rxhm38ebkk",
+     "niveau_confiance": "OBSERVE",
+     "plages": [
+      "2026-11-30..2026-12-03"
+     ],
+     "probabilite_estimee": 0.7735,
+     "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
+     "rang": "P1",
+     "source": "moteur_v3"
+    }
+   ],
+   "plages": {
+    "2026-11-30..2026-11-30": 18,
+    "2026-11-30..2026-12-01": 28,
+    "2026-11-30..2026-12-02": 30,
+    "2026-11-30..2026-12-03": 30
+   }
   }
  ],
  "resultats": {
@@ -260509,6 +261740,261 @@
    "regle_le": "2026-11-29T01:18:24.078157+00:00",
    "resultat": "LOSS",
    "score": "2-2"
+  },
+  "match:2026-11-29|a coruna|barcelone|handicap_exterieur_1.5|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-5"
+  },
+  "match:2026-11-29|ado|utrecht|over_under_total_2.5_over|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "3-4"
+  },
+  "match:2026-11-29|aek|paok|over_under_total_2.5_over|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "3-2"
+  },
+  "match:2026-11-29|andijan|bunyodkor|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "3-1"
+  },
+  "match:2026-11-29|antalyaspor|fatih karagumruk|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "3-0"
+  },
+  "match:2026-11-29|antwerp|anderlecht|encaisse_exterieur|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "0-1"
+  },
+  "match:2026-11-29|arzignano|trento|double_chance_X2|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "1-0"
+  },
+  "match:2026-11-29|atromitos|panathinaikos|over_under_total_3.5_under|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "0-4"
+  },
+  "match:2026-11-29|brinje grosuplje|o ljubljana|over_under_total_3.5_under|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-1"
+  },
+  "match:2026-11-29|celta vigo|villarreal|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-2"
+  },
+  "match:2026-11-29|cittadella|pro vercelli|over_under_total_3.5_under|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-0"
+  },
+  "match:2026-11-29|copenhague|midtjylland|double_chance_X2|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-0"
+  },
+  "match:2026-11-29|corum fk|kocaelispor|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-1"
+  },
+  "match:2026-11-29|crystal palace|hull city|handicap_exterieur_1.5|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "2-3"
+  },
+  "match:2026-11-29|dep concepcion|u de chile|over_under_total_3.5_under|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "1-5"
+  },
+  "match:2026-11-29|egnatia|af elbasani|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "2-1"
+  },
+  "match:2026-11-29|fk decic|sutjeska|double_chance_X2|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-0"
+  },
+  "match:2026-11-29|gil vicente|estoril|buts_equipe_exterieur_1.5_under|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "4-1"
+  },
+  "match:2026-11-29|gil vicente|estoril|over_under_total_3.5_under|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "4-1"
+  },
+  "match:2026-11-29|gjilani|kf drita|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-0"
+  },
+  "match:2026-11-29|greuther furth|a bielefeld|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-0"
+  },
+  "match:2026-11-29|karpaty lviv|polessya|double_chance_X2|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-1"
+  },
+  "match:2026-11-29|keciorengucu|kayserispor|double_chance_X2|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-1"
+  },
+  "match:2026-11-29|leopards|tusker|double_chance_1X|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-1"
+  },
+  "match:2026-11-29|lks lodz|lechia gdansk|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "2-1"
+  },
+  "match:2026-11-29|lucerne|lugano|over_under_total_2.5_over|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "2-2"
+  },
+  "match:2026-11-29|m hollyhock|v varen|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-0"
+  },
+  "match:2026-11-29|maysan|al shorta|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-0"
+  },
+  "match:2026-11-29|maysan|al shorta|over_under_total_3.5_under|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-0"
+  },
+  "match:2026-11-29|modene|calcio padova|over_under_total_3.5_under|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "3-0"
+  },
+  "match:2026-11-29|nagoya|fukuoka|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-0"
+  },
+  "match:2026-11-29|negele arsi|sidama|double_chance_1X|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "0-2"
+  },
+  "match:2026-11-29|nejmeh|al hikma|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-1"
+  },
+  "match:2026-11-29|nk koper|nk celje|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-1"
+  },
+  "match:2026-11-29|pafos|aris|handicap3_domicile_-1_2|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-1"
+  },
+  "match:2026-11-29|pendikspor|igdr fk|double_chance_X2|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "3-0"
+  },
+  "match:2026-11-29|puszcza|stal mielec|buts_equipe_exterieur_1.5_under|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "2-3"
+  },
+  "match:2026-11-29|puszcza|stal mielec|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "2-3"
+  },
+  "match:2026-11-29|real murcie|sant andreu|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "0-2"
+  },
+  "match:2026-11-29|ried|hartberg|over_under_total_2.5_over|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "0-0"
+  },
+  "match:2026-11-29|roda|de graafschap|double_chance_1x|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "1-2"
+  },
+  "match:2026-11-29|rome|monza|over_under_total_2.5_over|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "4-0"
+  },
+  "match:2026-11-29|salzbourg|lask|over_under_total_2.5_over|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "1-1"
+  },
+  "match:2026-11-29|shamal|al rayyan|double_chance_X2|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "2-2"
+  },
+  "match:2026-11-29|sport huancayo|universitario|over_under_total_2.5_over|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "0-0"
+  },
+  "match:2026-11-29|strassen|swift|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "2-1"
+  },
+  "match:2026-11-29|sturm graz|wsg tirol|encaisse_domicile|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-2"
+  },
+  "match:2026-11-29|u catolica|huachipato|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "2-1"
+  },
+  "match:2026-11-29|union sg|kaa gent|over_under_total_3.5_under|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "LOSS",
+   "score": "3-1"
+  },
+  "match:2026-11-29|yokohama m|tokyo|double_chance_1X|journal": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "1-1"
+  },
+  "match:2026-11-29|zeleznicar p|ofk|1x2_domicile|moteur_v3": {
+   "regle_le": "2026-11-30T03:35:46.056484+00:00",
+   "resultat": "WIN",
+   "score": "2-0"
   }
  },
  "version": 1

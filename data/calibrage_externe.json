@@ -10,15 +10,39 @@
     "lift_minimal": 0.01
   },
   "compteurs": {
-    "observations_resolues": 5552,
-    "regles_decouvertes": 0,
-    "regles_retenues": 0,
-    "actives": 0,
+    "observations_resolues": 5753,
+    "regles_decouvertes": 1,
+    "regles_retenues": 1,
+    "actives": 1,
     "declinantes": 0,
     "regles_championnat": 0,
     "regles_championnat_actives": 0,
     "regles_avec_historique_precedent": 0,
     "regles_historique_fort": 0
   },
-  "rules": []
+  "rules": [
+    {
+      "id": "edge_band=0.00-0.05 + edv_band=0.05-0.10 + engine=moteur_v2_6_10",
+      "conditions": {
+        "edge_band": "0.00-0.05",
+        "edv_band": "0.05-0.10",
+        "engine": "moteur_v2_6_10"
+      },
+      "observations": 289,
+      "gagnes": 153,
+      "taux_reussite": 0.529412,
+      "borne_basse_95": 0.471857,
+      "roi": 0.000727,
+      "cote_moyenne": 2.2141,
+      "marge_vs_implicite": 0.020206,
+      "lift_vs_parent": null,
+      "observations_recentes": 289,
+      "taux_reussite_recent": 0.529412,
+      "marge_recente_vs_implicite": 0.020206,
+      "lift_recent_vs_parent": null,
+      "statut": "ACTIVE",
+      "specificite": 3,
+      "historique_saison_precedente": null
+    }
+  ]
 }
