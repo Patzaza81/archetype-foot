@@ -1,9 +1,9 @@
 {
  "moteur": "moteur_v3",
  "statut": "PRODUCTION PARALLÈLE — CANDIDAT",
- "genere_le": "2026-12-01T07:49:14Z",
+ "genere_le": "2026-12-01T10:44:06Z",
  "empreinte_code_v3": "9a071e895e08",
- "commit": "73f6611",
+ "commit": "8fdbdd1",
  "calibration": {
   "prete": true,
   "observations": 330481,
@@ -15,39 +15,39 @@
  "bilan": {
   "matchs": 190,
   "statuts": {
-   "EVALUE": 152,
-   "NON_EVALUE": 38
+   "NON_EVALUE": 39,
+   "EVALUE": 151
   },
-  "selections": 35,
+  "selections": 34,
   "matchs_avec_selection": 31,
   "matchs_en_apercu_non_calibre": 0,
   "raisons_de_rejet": {
-   "VALUE_NON_ELIGIBLE": 11802,
-   "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT": 11567,
-   "JUSTIFICATION_INSUFFISANTE": 11567,
-   "COTE_HORS_FENETRE": 10405,
-   "PROBABILITE_INF_60": 9526,
+   "VALUE_NON_ELIGIBLE": 11791,
+   "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT": 11552,
+   "JUSTIFICATION_INSUFFISANTE": 11552,
+   "COTE_HORS_FENETRE": 10397,
+   "PROBABILITE_INF_60": 9503,
    "SURDISPERSION_1_20_1_50_ET_P_INF_67": 3010,
-   "EDV_INSUFFISANTE": 2065,
-   "SURDISPERSION_SUP_1_50": 1403,
-   "N_3_4_CONTROLE_STRICT_NON_SATISFAIT": 589,
-   "N_LIEU_INF_3": 258,
+   "EDV_INSUFFISANTE": 2069,
+   "SURDISPERSION_SUP_1_50": 1455,
+   "N_3_4_CONTROLE_STRICT_NON_SATISFAIT": 577,
+   "N_LIEU_INF_3": 191,
    "PROBABILITE_DEGENEREE": 30
   },
   "couverture": {
-   "marches_cotes_calcules": 12057,
-   "issues_betpawa": 19142,
+   "marches_cotes_calcules": 12041,
+   "issues_betpawa": 19109,
    "groupes_betpawa_non_lus": {
-    "dc_total_3.5": 130,
-    "1x2_btts": 129,
-    "dc_total_2.5": 127,
+    "1x2_btts": 128,
+    "dc_total_3.5": 128,
     "dc_btts": 126,
-    "dc_total_1.5": 119,
-    "dc_total_4.5": 119,
+    "dc_total_2.5": 126,
+    "dc_total_1.5": 118,
+    "dc_total_4.5": 118,
     "1x2_total_2.5": 113,
     "1x2_total_3.5": 113,
-    "1x2_total_1.5": 102,
-    "1x2_total_4.5": 64
+    "1x2_total_1.5": 100,
+    "1x2_total_4.5": 65
    }
   }
  },
@@ -59,223 +59,9 @@
    "competition": "Bulgarie : Parva Liga",
    "domicile": "Dunav",
    "exterieur": "CSKA Sofia",
-   "statut": "EVALUE",
-   "lambda_dom": 0.793,
-   "lambda_ext": 1.849,
-   "n_dom": 7,
-   "n_ext": 8,
-   "couverture": {
-    "issues_betpawa": 0,
-    "marches_cotes_calcules": 22,
-    "groupes_non_lus": [],
-    "groupes_ignores_par_choix": []
-   },
+   "statut": "NON_EVALUE : MATCHS_DOMICILE_OU_EXTERIEUR_ABSENTS",
    "selections": [],
-   "apercu_non_calibre": [],
-   "alternatives_indice": [],
-   "candidats": [
-    {
-     "marche": "1x2_1",
-     "libelle": "Victoire domicile",
-     "cote": 9.0,
-     "probabilite_brute": 0.15516737245641735,
-     "probabilite": 0.1694808309168394,
-     "calibree": true,
-     "edv": 52.5,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "dc_1X",
-     "libelle": "Double chance 1X",
-     "cote": 3.25,
-     "probabilite_brute": 0.37589850888845255,
-     "probabilite": 0.38975072123205046,
-     "calibree": true,
-     "edv": 26.7,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "1x2_X",
-     "libelle": "Match nul",
-     "cote": 4.85,
-     "probabilite_brute": 0.22073113643203524,
-     "probabilite": 0.24001367700635512,
-     "calibree": true,
-     "edv": 16.4,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "under_1_5",
-     "libelle": "Moins de 1,5 buts",
-     "cote": 3.98,
-     "probabilite_brute": 0.2592564536002754,
-     "probabilite": 0.26643720596747755,
-     "calibree": true,
-     "edv": 6.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "under_2_5",
-     "libelle": "Moins de 2,5 buts",
-     "cote": 1.99,
-     "probabilite_brute": 0.5077763483065397,
-     "probabilite": 0.5020611257426086,
-     "calibree": true,
-     "edv": -0.1,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    }
-   ]
-  },
-  {
-   "match_id": "2zk3uq8r8lxiwxy9qxg06qc5w",
-   "date": "2026-12-01",
-   "heure": "11:30",
-   "competition": "Inde : I Ligue",
-   "domicile": "Real Kashmir",
-   "exterieur": "Samaleswari",
-   "statut": "EVALUE",
-   "lambda_dom": 1.849,
-   "lambda_ext": 1.629,
-   "n_dom": 3,
-   "n_ext": 1,
-   "couverture": {
-    "issues_betpawa": 100,
-    "marches_cotes_calcules": 64,
-    "groupes_non_lus": [
-     "1x2_btts",
-     "1x2_total_1.5",
-     "dc_total_1.5",
-     "dc_total_2.5",
-     "dc_total_3.5",
-     "dc_total_4.5"
-    ],
-    "groupes_ignores_par_choix": []
-   },
-   "selections": [],
-   "apercu_non_calibre": [],
-   "alternatives_indice": [],
-   "candidats": [
-    {
-     "marche": "score_0_3",
-     "libelle": "Score exact 0-3",
-     "cote": 80.0,
-     "probabilite_brute": 0.022238464291386734,
-     "probabilite": 0.03396601260887878,
-     "calibree": true,
-     "edv": 171.7,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
-      "N_LIEU_INF_3",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_1_4",
-     "libelle": "Score exact 1-4",
-     "cote": 80.8,
-     "probabilite_brute": 0.016742444212484213,
-     "probabilite": 0.02386578251043005,
-     "calibree": true,
-     "edv": 92.8,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
-      "N_LIEU_INF_3",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "1x2_2",
-     "libelle": "Victoire extérieur",
-     "cote": 5.2,
-     "probabilite_brute": 0.34365539718973687,
-     "probabilite": 0.36887073430593936,
-     "calibree": true,
-     "edv": 91.8,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
-      "N_LIEU_INF_3",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_1_3",
-     "libelle": "Score exact 1-3",
-     "cote": 36.0,
-     "probabilite_brute": 0.041116449534297245,
-     "probabilite": 0.05279120663660725,
-     "calibree": true,
-     "edv": 90.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
-      "N_LIEU_INF_3",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_2_4",
-     "libelle": "Score exact 2-4",
-     "cote": 80.8,
-     "probabilite_brute": 0.015477459538652075,
-     "probabilite": 0.022667481188516705,
-     "calibree": true,
-     "edv": 83.2,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
-      "N_LIEU_INF_3",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    }
-   ]
+   "candidats": []
   },
   {
    "match_id": "2zx5y9gb2f6hvs4zquocp8xsk",
@@ -313,24 +99,6 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "score_1_3",
-     "libelle": "Score exact 1-3",
-     "cote": 80.0,
-     "probabilite_brute": 0.014493337393768319,
-     "probabilite": 0.021181725869813338,
-     "calibree": true,
-     "edv": 69.5,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
-      "N_LIEU_INF_3",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
      "marche": "score_0_2",
      "libelle": "Score exact 0-2",
      "cote": 32.0,
@@ -351,11 +119,29 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 6.68,
+     "cote": 6.47,
      "probabilite_brute": 0.23474077196364482,
      "probabilite": 0.24542986950131854,
      "calibree": true,
-     "edv": 63.9,
+     "edv": 58.8,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
+      "N_LIEU_INF_3",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_1_3",
+     "libelle": "Score exact 1-3",
+     "cote": 72.0,
+     "probabilite_brute": 0.014493337393768319,
+     "probabilite": 0.021181725869813338,
+     "calibree": true,
+     "edv": 52.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -387,11 +173,11 @@
     {
      "marche": "score_1_2",
      "libelle": "Score exact 1-2",
-     "cote": 17.6,
+     "cote": 16.8,
      "probabilite_brute": 0.05268771422900818,
      "probabilite": 0.06920963538149615,
      "calibree": true,
-     "edv": 21.8,
+     "edv": 16.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -779,11 +565,11 @@
     {
      "marche": "under_0_5",
      "libelle": "Moins de 0,5 buts",
-     "cote": 5.08,
+     "cote": 4.88,
      "probabilite_brute": 0.26445277379848076,
      "probabilite": 0.2712671008627211,
      "calibree": true,
-     "edv": 37.8,
+     "edv": 32.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -797,11 +583,11 @@
     {
      "marche": "under_1_5",
      "libelle": "Moins de 1,5 buts",
-     "cote": 2.07,
+     "cote": 2.04,
      "probabilite_brute": 0.6161994493184045,
      "probabilite": 0.6022337734566612,
      "calibree": true,
-     "edv": 24.7,
+     "edv": 22.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -814,29 +600,11 @@
     {
      "marche": "away_under_0_5",
      "libelle": "Extérieur marque moins de 0,5 but",
-     "cote": 2.42,
+     "cote": 2.31,
      "probabilite_brute": 0.4984279187642685,
      "probabilite": 0.49992106439769646,
      "calibree": true,
-     "edv": 21.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_SUP_1_50",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "1x2_X",
-     "libelle": "Match nul",
-     "cote": 2.77,
-     "probabilite_brute": 0.3946833599891293,
-     "probabilite": 0.4137410651471311,
-     "calibree": true,
-     "edv": 14.6,
+     "edv": 15.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -850,13 +618,31 @@
     {
      "marche": "home_under_0_5",
      "libelle": "Domicile marque moins de 0,5 but",
-     "cote": 2.07,
+     "cote": 2.11,
      "probabilite_brute": 0.5305737576942469,
      "probabilite": 0.5283147555420404,
      "calibree": true,
-     "edv": 9.4,
+     "edv": 11.5,
      "raisons": [
       "COTE_HORS_FENETRE",
+      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "1x2_X",
+     "libelle": "Match nul",
+     "cote": 2.66,
+     "probabilite_brute": 0.3946833599891293,
+     "probabilite": 0.4137410651471311,
+     "calibree": true,
+     "edv": 10.1,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
       "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
       "PROBABILITE_INF_60",
       "SURDISPERSION_SUP_1_50",
@@ -879,7 +665,7 @@
    "n_ext": 2,
    "couverture": {
     "issues_betpawa": 137,
-    "marches_cotes_calcules": 83,
+    "marches_cotes_calcules": 80,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -891,7 +677,9 @@
      "dc_total_3.5",
      "dc_total_4.5"
     ],
-    "groupes_ignores_par_choix": []
+    "groupes_ignores_par_choix": [
+     "handicap_3issues_-3"
+    ]
    },
    "selections": [],
    "apercu_non_calibre": [],
@@ -905,25 +693,6 @@
      "probabilite": 0.040608537032531956,
      "calibree": true,
      "edv": 159.9,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
-      "N_LIEU_INF_3",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_SUP_1_50",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "handicap_-1_2",
-     "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
-     "cote": 19.78,
-     "probabilite_brute": 0.10644914685771102,
-     "probabilite": 0.12152982025453189,
-     "calibree": true,
-     "edv": 140.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -976,11 +745,30 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 8.0,
+     "cote": 8.21,
      "probabilite_brute": 0.2466188249330546,
      "probabilite": 0.24897173435422787,
      "calibree": true,
-     "edv": 99.2,
+     "edv": 104.4,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
+      "N_LIEU_INF_3",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "away_over_1_5",
+     "libelle": "Extérieur marque plus de 1,5 but",
+     "cote": 4.3,
+     "probabilite_brute": 0.4056072866754319,
+     "probabilite": 0.415250647990821,
+     "calibree": true,
+     "edv": 78.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -1580,10 +1368,10 @@
     {
      "marche": "btts_yes",
      "libelle": "Les deux équipes marquent",
-     "cote": 1.63,
+     "cote": 1.65,
      "probabilite": 0.7717,
-     "edge": 0.1581871192732548,
-     "edv": 25.8,
+     "edge": 0.16562344572798615,
+     "edv": 27.3,
      "justification": "✓ marquent chacun à son lieu : 80% / 80% ; ✓ encaissent chacun à son lieu : 100% / 100% ; ✓ les deux marquent, chacun à son lieu : 80% / 80% ; ✓ buts attendus de chaque côté (moyennes simples) : 2,10 / 2,10 ; ✓ marquent sur les 6 derniers : 5 / 4 ; ✓ encaissent sur les 6 derniers : 6 / 6 ; ✓ marquent sur les 3 derniers au même lieu : 2 / 2",
      "raisons_saison": [
       "✓ marquent chacun à son lieu : 80% / 80%",
@@ -1656,7 +1444,7 @@
      },
      "explication": {
       "alertes": [
-       "Écart inhabituel avec le marché : +15,8 points.",
+       "Écart inhabituel avec le marché : +16,6 points.",
        "Buts attendus extrêmes : 4,38 buts au total."
       ],
       "blocs": [
@@ -1750,8 +1538,8 @@
        {
         "titre": "Face à la cote",
         "lignes": [
-         "Cote 1,63 → 61,3 % selon le bookmaker ; écart +15,8 points.",
-         "Marge = 1,63 × 0,158 = +25,8 % (seuil 5 % à cette probabilité)."
+         "Cote 1,65 → 60,6 % selon le bookmaker ; écart +16,6 points.",
+         "Marge = 1,65 × 0,166 = +27,3 % (seuil 5 % à cette probabilité)."
         ]
        },
        {
@@ -1767,8 +1555,8 @@
        {
         "titre": "Pourquoi ce marché",
         "lignes": [
-         "Probabilité estimée : 77,2 %, contre 61,3 % selon la cote (écart de +15,8 points).",
-         "Marge estimée : +25,8 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « les deux marquent »."
+         "Probabilité estimée : 77,2 %, contre 60,6 % selon la cote (écart de +16,6 points).",
+         "Marge estimée : +27,3 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « les deux marquent »."
         ]
        },
        {
@@ -1789,30 +1577,28 @@
      }
     },
     {
-     "marche": "clean_away_no",
-     "libelle": "Extérieur encaisse au moins un but",
-     "cote": 1.29,
-     "probabilite": 0.8508,
-     "edge": 0.07562050559447298,
-     "edv": 9.8,
-     "justification": "✓ H Jerusalem marque plus de 0,5 but dans 80% de ses matchs à ce lieu ; ✓ Hapoel Haifa encaisse plus de 0,5 but dans 100% de ses matchs à son lieu ; ✓ H Jerusalem marque plus de 0,5 but dans 82% de ses matchs de la saison ; ✓ buts attendus de H Jerusalem (moyennes simples) : 2,10 ; ✓ H Jerusalem marque plus de 0,5 but dans 5 de ses 6 derniers ; ✓ Hapoel Haifa encaisse plus de 0,5 but dans 6 de ses 6 derniers",
+     "marche": "over_1_5",
+     "libelle": "Plus de 1,5 buts",
+     "cote": 1.26,
+     "probabilite": 0.8883,
+     "edge": 0.09462364066449414,
+     "edv": 11.9,
+     "justification": "✓ +1,5 chacun à son lieu : 100% / 100% ; ✓ saison complète +1,5 : 91% / 91% ; ✓ total attendu (moyennes simples) : 4,20 buts ; ✓ au-dessus de la ligne sur les 6 derniers : 6 (H Jerusalem) / 6 (Hapoel Haifa)",
      "raisons_saison": [
-      "✓ H Jerusalem marque plus de 0,5 but dans 80% de ses matchs à ce lieu",
-      "✓ Hapoel Haifa encaisse plus de 0,5 but dans 100% de ses matchs à son lieu",
-      "✓ H Jerusalem marque plus de 0,5 but dans 82% de ses matchs de la saison",
-      "✓ buts attendus de H Jerusalem (moyennes simples) : 2,10"
+      "✓ +1,5 chacun à son lieu : 100% / 100%",
+      "✓ saison complète +1,5 : 91% / 91%",
+      "✓ total attendu (moyennes simples) : 4,20 buts"
      ],
      "raisons_recent": [
-      "✓ H Jerusalem marque plus de 0,5 but dans 5 de ses 6 derniers",
-      "✓ Hapoel Haifa encaisse plus de 0,5 but dans 6 de ses 6 derniers"
+      "✓ au-dessus de la ligne sur les 6 derniers : 6 (H Jerusalem) / 6 (Hapoel Haifa)"
      ],
      "indice_performance": {
       "version": 4,
-      "indice": 1,
-      "sur": 2,
-      "niveau": "ATTENTION",
-      "libelle": "Attention",
-      "phrase": "Tient en moyenne, mais pas dans le pire match.",
+      "indice": 4,
+      "sur": 4,
+      "niveau": "SUR",
+      "libelle": "Sûr",
+      "phrase": "Validé dans 4 scénarios sur 4.",
       "moyenne_domicile": {
        "marque": 1.6,
        "encaisse": 3.0
@@ -1822,26 +1608,45 @@
        "encaisse": 2.6
       },
       "pire_domicile": {
-       "marque": 0.0,
-       "encaisse": 3.0
+       "marque": 1.0,
+       "encaisse": 1.0
       },
-      "pire_exterieur": null,
+      "pire_exterieur": {
+       "marque": 0.0,
+       "encaisse": 2.0
+      },
       "scenarios": [
        {
         "domicile": "moyen",
-        "exterieur": null,
-        "buts_domicile": 1.6,
-        "buts_exterieur": null,
-        "marge": 1.1,
+        "exterieur": "moyen",
+        "buts_domicile": 2.1,
+        "buts_exterieur": 2.1,
+        "marge": 2.7,
         "valide": true
        },
        {
         "domicile": "pire",
-        "exterieur": null,
-        "buts_domicile": 0.0,
-        "buts_exterieur": null,
-        "marge": -0.5,
-        "valide": false
+        "exterieur": "moyen",
+        "buts_domicile": 1.8,
+        "buts_exterieur": 1.1,
+        "marge": 1.4,
+        "valide": true
+       },
+       {
+        "domicile": "moyen",
+        "exterieur": "pire",
+        "buts_domicile": 1.8,
+        "buts_exterieur": 1.5,
+        "marge": 1.8,
+        "valide": true
+       },
+       {
+        "domicile": "pire",
+        "exterieur": "pire",
+        "buts_domicile": 1.5,
+        "buts_exterieur": 0.5,
+        "marge": 0.5,
+        "valide": true
        }
       ]
      },
@@ -1932,16 +1737,16 @@
        {
         "titre": "Probabilité",
         "lignes": [
-         "Extérieur encaisse au moins un but : 85,1 %.",
-         "Probabilité que le domicile marque.",
+         "Plus de 1,5 buts : 88,8 %.",
+         "Somme des scores avec au moins 2 buts.",
          "Scores les plus probables : 2-2 (7,2 %), 2-1 (6,8 %)."
         ]
        },
        {
         "titre": "Face à la cote",
         "lignes": [
-         "Cote 1,29 → 77,5 % selon le bookmaker ; écart +7,6 points.",
-         "Marge = 1,29 × 0,076 = +9,8 % (seuil 5 % à cette probabilité)."
+         "Cote 1,26 → 79,4 % selon le bookmaker ; écart +9,5 points.",
+         "Marge = 1,26 × 0,095 = +11,9 % (seuil 5 % à cette probabilité)."
         ]
        },
        {
@@ -1949,7 +1754,7 @@
         "lignes": [
          "Cote dans la fenêtre 1,26 – 1,74 : oui.",
          "Dispersion des buts : 1,00 (accepté).",
-         "Double contrôle « Buts domicile - plus de 0.5 » passé : H Jerusalem marque plus de 0,5 but dans 80% de ses matchs à ce lieu ; Hapoel Haifa encaisse plus de 0,5 but dans 100% de ses matchs à son lieu ; H Jerusalem marque plus de 0,5 but dans 82% de ses matchs de la saison ; buts attendus de H Jerusalem (moyennes simples) : 2,10 ; H Jerusalem marque plus de 0,5 but dans 5 de ses 6 derniers ; Hapoel Haifa encaisse plus de 0,5 but dans 6 de ses 6 derniers.",
+         "Double contrôle « Plus de 1.5 buts » passé : +1,5 chacun à son lieu : 100% / 100% ; saison complète +1,5 : 91% / 91% ; total attendu (moyennes simples) : 4,20 buts ; au-dessus de la ligne sur les 6 derniers : 6 (H Jerusalem) / 6 (Hapoel Haifa).",
          "5 matchs au même lieu : échantillon suffisant.",
          "Calibration : prête."
         ]
@@ -1957,19 +1762,21 @@
        {
         "titre": "Pourquoi ce marché",
         "lignes": [
-         "Probabilité estimée : 85,1 %, contre 77,5 % selon la cote (écart de +7,6 points).",
-         "Marge estimée : +9,8 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts du domicile »."
+         "Probabilité estimée : 88,8 %, contre 79,4 % selon la cote (écart de +9,5 points).",
+         "Marge estimée : +11,9 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
         ]
        },
        {
         "titre": "Indice de performance",
         "lignes": [
-         "Indice : Attention. Tient en moyenne, mais pas dans le pire match.",
-         "Ce marché ne dépend que d'une équipe : 2 scénarios (moyen et pire de cette équipe), l'autre équipe n'entre pas.",
-         "H Jerusalem à domicile : moyenne simple 1,60 marqué(s) et 3,00 encaissé(s) ; pire score 0-3.",
+         "Indice 4/4 : Sûr. Le marché est validé dans 4 scénarios sur 4.",
+         "H Jerusalem à domicile : moyenne simple 1,60 marqué(s) et 3,00 encaissé(s) ; pire score 1-1.",
+         "Hapoel Haifa à l'extérieur : moyenne simple 1,20 marqué(s) et 2,60 encaissé(s) ; pire score 2-0.",
          "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-         "H Jerusalem moyen : 1,60 → marge +1,10 but : validé.",
-         "H Jerusalem pire : 0,00 → marge −0,50 but : non validé.",
+         "H Jerusalem moyen : 2,10 / Hapoel Haifa moyen : 2,10 (total 4,20) → marge +2,70 but : validé.",
+         "H Jerusalem pire : 1,80 / Hapoel Haifa moyen : 1,10 (total 2,90) → marge +1,40 but : validé.",
+         "H Jerusalem moyen : 1,80 / Hapoel Haifa pire : 1,50 (total 3,30) → marge +1,80 but : validé.",
+         "H Jerusalem pire : 1,50 / Hapoel Haifa pire : 0,50 (total 2,00) → marge +0,50 but : validé.",
          "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
         ]
        }
@@ -1980,10 +1787,56 @@
    "apercu_non_calibre": [],
    "alternatives_indice": [
     {
+     "marche": "encaisse_exterieur",
+     "marche_moteur": "clean_away_no",
+     "libelle": null,
+     "cote": 1.3,
+     "probabilite": 0.8508143040440853,
+     "indice_performance": {
+      "version": 4,
+      "indice": 1,
+      "sur": 2,
+      "niveau": "ATTENTION",
+      "libelle": "Attention",
+      "phrase": "Tient en moyenne, mais pas dans le pire match.",
+      "moyenne_domicile": {
+       "marque": 1.6,
+       "encaisse": 3.0
+      },
+      "moyenne_exterieur": {
+       "marque": 1.2,
+       "encaisse": 2.6
+      },
+      "pire_domicile": {
+       "marque": 0.0,
+       "encaisse": 3.0
+      },
+      "pire_exterieur": null,
+      "scenarios": [
+       {
+        "domicile": "moyen",
+        "exterieur": null,
+        "buts_domicile": 1.6,
+        "buts_exterieur": null,
+        "marge": 1.1,
+        "valide": true
+       },
+       {
+        "domicile": "pire",
+        "exterieur": null,
+        "buts_domicile": 0.0,
+        "buts_exterieur": null,
+        "marge": -0.5,
+        "valide": false
+       }
+      ]
+     }
+    },
+    {
      "marche": "buts_equipe_domicile_0.5_over",
      "marche_moteur": "home_over_0_5",
      "libelle": null,
-     "cote": 1.28,
+     "cote": 1.29,
      "probabilite": 0.8508143040440853,
      "indice_performance": {
       "version": 4,
@@ -2030,11 +1883,11 @@
     {
      "marche": "exact_goals_6_plus",
      "libelle": "6 buts ou plus",
-     "cote": 12.17,
+     "cote": 13.04,
      "probabilite_brute": 0.2769747154160992,
      "probabilite": 0.27878955427663166,
      "calibree": true,
-     "edv": 239.3,
+     "edv": 263.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2092,13 +1945,13 @@
      ]
     },
     {
-     "marche": "score_3_3",
-     "libelle": "Score exact 3-3",
-     "cote": 50.0,
-     "probabilite_brute": 0.038307615911695334,
-     "probabilite": 0.04927606330802135,
+     "marche": "over_4_5",
+     "libelle": "Plus de 4,5 buts",
+     "cote": 5.72,
+     "probabilite_brute": 0.44527069699896127,
+     "probabilite": 0.443744498542898,
      "calibree": true,
-     "edv": 146.4,
+     "edv": 153.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2126,9 +1979,9 @@
     "marches_cotes_calcules": 71,
     "groupes_non_lus": [
      "1x2_btts",
-     "1x2_total_1.5",
      "1x2_total_2.5",
      "1x2_total_3.5",
+     "1x2_total_4.5",
      "dc_btts",
      "dc_total_1.5",
      "dc_total_2.5",
@@ -2158,13 +2011,29 @@
      ]
     },
     {
+     "marche": "score_4_0",
+     "libelle": "Score exact 4-0",
+     "cote": 37.5,
+     "probabilite_brute": 0.029648196944546703,
+     "probabilite": 0.04134367165157268,
+     "calibree": true,
+     "edv": 55.0,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
      "marche": "handicap_2_1",
      "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
-     "cote": 8.0,
+     "cote": 8.2,
      "probabilite_brute": 0.17834354770653685,
      "probabilite": 0.18468479137413224,
      "calibree": true,
-     "edv": 47.7,
+     "edv": 51.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2176,11 +2045,11 @@
     {
      "marche": "handicap_1_1",
      "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
-     "cote": 3.7,
+     "cote": 3.8,
      "probabilite_brute": 0.35296484731103084,
      "probabilite": 0.3748845361700705,
      "calibree": true,
-     "edv": 38.7,
+     "edv": 42.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2190,29 +2059,13 @@
      ]
     },
     {
-     "marche": "score_4_0",
-     "libelle": "Score exact 4-0",
-     "cote": 33.33,
-     "probabilite_brute": 0.029648196944546703,
-     "probabilite": 0.04134367165157268,
+     "marche": "handicap_1.5_1",
+     "libelle": "Handicap Domicile −1,5 : Domicile gagne par 2 buts ou plus",
+     "cote": 3.72,
+     "probabilite_brute": 0.35296484731103084,
+     "probabilite": 0.3748845361700705,
      "calibree": true,
-     "edv": 37.8,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "exact_goals_6_plus",
-     "libelle": "6 buts ou plus",
-     "cote": 10.43,
-     "probabilite_brute": 0.11785464421067629,
-     "probabilite": 0.1315945450692034,
-     "calibree": true,
-     "edv": 37.3,
+     "edv": 39.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2477,8 +2330,8 @@
    "n_dom": 7,
    "n_ext": 7,
    "couverture": {
-    "issues_betpawa": 137,
-    "marches_cotes_calcules": 83,
+    "issues_betpawa": 139,
+    "marches_cotes_calcules": 85,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -2589,8 +2442,8 @@
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 85,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_2.5",
@@ -2673,13 +2526,13 @@
      ]
     },
     {
-     "marche": "1x2_1",
-     "libelle": "Victoire domicile",
-     "cote": 2.03,
-     "probabilite_brute": 0.5484343218715287,
-     "probabilite": 0.5504959840559223,
+     "marche": "handicap_1.5_1",
+     "libelle": "Handicap Domicile −1,5 : Domicile gagne par 2 buts ou plus",
+     "cote": 3.74,
+     "probabilite_brute": 0.30492160819611674,
+     "probabilite": 0.3018130461348116,
      "calibree": true,
-     "edv": 11.8,
+     "edv": 12.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2703,13 +2556,13 @@
    "n_dom": 7,
    "n_ext": 7,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 85,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
+     "1x2_total_1.5",
      "1x2_total_2.5",
      "1x2_total_3.5",
-     "1x2_total_4.5",
      "dc_btts",
      "dc_total_1.5",
      "dc_total_2.5",
@@ -2725,11 +2578,11 @@
     {
      "marche": "1x2_1",
      "libelle": "Victoire domicile",
-     "cote": 4.49,
+     "cote": 4.58,
      "probabilite_brute": 0.21213901566133866,
      "probabilite": 0.2222599731047536,
      "calibree": true,
-     "edv": -0.2,
+     "edv": 1.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2757,11 +2610,28 @@
      ]
     },
     {
-     "marche": "over_2_5",
-     "libelle": "Plus de 2,5 buts",
-     "cote": 1.76,
-     "probabilite_brute": 0.5342446311472944,
-     "probabilite": 0.5325687827224704,
+     "marche": "1x2_X",
+     "libelle": "Match nul",
+     "cote": 3.91,
+     "probabilite_brute": 0.2309151380206391,
+     "probabilite": 0.243018587410098,
+     "calibree": true,
+     "edv": -5.0,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_-1_1",
+     "libelle": "Handicap 3 choix Domicile +1 (1) : Domicile ne perd pas",
+     "cote": 2.12,
+     "probabilite_brute": 0.44305415368197776,
+     "probabilite": 0.44179193292364305,
      "calibree": true,
      "edv": -6.3,
      "raisons": [
@@ -2774,35 +2644,17 @@
      ]
     },
     {
-     "marche": "1x2_X",
-     "libelle": "Match nul",
-     "cote": 3.82,
-     "probabilite_brute": 0.2309151380206391,
-     "probabilite": 0.243018587410098,
-     "calibree": true,
-     "edv": -7.2,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "away_over_1_5",
-     "libelle": "Extérieur marque plus de 1,5 but",
-     "cote": 1.7,
-     "probabilite_brute": 0.5366711049731687,
-     "probabilite": 0.5460329874679879,
+     "marche": "away_under_2_5",
+     "libelle": "Extérieur marque moins de 2,5 buts",
+     "cote": 1.3,
+     "probabilite_brute": 0.7310637095107008,
+     "probabilite": 0.7140272446306661,
      "calibree": true,
      "edv": -7.2,
      "raisons": [
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "EDV_INSUFFISANTE",
       "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
       "VALUE_NON_ELIGIBLE"
      ]
     }
@@ -2821,8 +2673,8 @@
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 85,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -2841,13 +2693,13 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "under_1_5",
-     "libelle": "Moins de 1,5 buts",
-     "cote": 4.32,
-     "probabilite_brute": 0.2575304270978973,
-     "probabilite": 0.2654605196606076,
+     "marche": "exact_goals_0",
+     "libelle": "Exactement 0 buts",
+     "cote": 14.78,
+     "probabilite_brute": 0.0705205023493228,
+     "probabilite": 0.0813773591932376,
      "calibree": true,
-     "edv": 14.7,
+     "edv": 20.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2857,13 +2709,13 @@
      ]
     },
     {
-     "marche": "exact_goals_0",
-     "libelle": "Exactement 0 buts",
-     "cote": 13.91,
-     "probabilite_brute": 0.0705205023493228,
-     "probabilite": 0.0813773591932376,
+     "marche": "under_1_5",
+     "libelle": "Moins de 1,5 buts",
+     "cote": 4.43,
+     "probabilite_brute": 0.2575304270978973,
+     "probabilite": 0.2654605196606076,
      "calibree": true,
-     "edv": 13.2,
+     "edv": 17.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2875,11 +2727,11 @@
     {
      "marche": "under_2_5",
      "libelle": "Moins de 2,5 buts",
-     "cote": 2.18,
+     "cote": 2.23,
      "probabilite_brute": 0.5054917347274887,
      "probabilite": 0.5004827035833819,
      "calibree": true,
-     "edv": 9.1,
+     "edv": 11.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2891,11 +2743,11 @@
     {
      "marche": "btts_no",
      "libelle": "Les deux équipes ne marquent pas toutes les deux",
-     "cote": 2.03,
+     "cote": 2.12,
      "probabilite_brute": 0.5149269454602734,
      "probabilite": 0.5181383643529921,
      "calibree": true,
-     "edv": 5.2,
+     "edv": 9.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2905,17 +2757,18 @@
      ]
     },
     {
-     "marche": "under_3_5",
-     "libelle": "Moins de 3,5 buts",
-     "cote": 1.47,
-     "probabilite_brute": 0.7246772856692015,
-     "probabilite": 0.7099498254450578,
+     "marche": "away_under_0_5",
+     "libelle": "Extérieur marque moins de 0,5 but",
+     "cote": 2.61,
+     "probabilite_brute": 0.41587678390482263,
+     "probabilite": 0.41995144118079814,
      "calibree": true,
-     "edv": 4.4,
+     "edv": 9.6,
      "raisons": [
+      "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "EDV_INSUFFISANTE",
       "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
       "VALUE_NON_ELIGIBLE"
      ]
     }
@@ -2959,11 +2812,11 @@
     {
      "marche": "score_1_4",
      "libelle": "Score exact 1-4",
-     "cote": 35.7,
+     "cote": 34.41,
      "probabilite_brute": 0.027277456353431512,
      "probabilite": 0.03906891905895161,
      "calibree": true,
-     "edv": 39.5,
+     "edv": 34.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2975,11 +2828,11 @@
     {
      "marche": "score_0_4",
      "libelle": "Score exact 0-4",
-     "cote": 54.96,
+     "cote": 52.35,
      "probabilite_brute": 0.018317918006412033,
      "probabilite": 0.024904964617559686,
      "calibree": true,
-     "edv": 36.9,
+     "edv": 30.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2991,11 +2844,11 @@
     {
      "marche": "score_2_4",
      "libelle": "Score exact 2-4",
-     "cote": 46.26,
+     "cote": 45.13,
      "probabilite_brute": 0.020309612283800748,
      "probabilite": 0.02768099589195751,
      "calibree": true,
-     "edv": 28.1,
+     "edv": 24.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3007,11 +2860,11 @@
     {
      "marche": "handicap_-2_2",
      "libelle": "Handicap 3 choix Domicile +2 (2) : Extérieur gagne par 3 buts ou plus",
-     "cote": 8.98,
+     "cote": 8.65,
      "probabilite_brute": 0.12174086423941236,
      "probabilite": 0.1353186695409364,
      "calibree": true,
-     "edv": 21.5,
+     "edv": 17.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3023,11 +2876,11 @@
     {
      "marche": "score_0_3",
      "libelle": "Score exact 0-3",
-     "cote": 23.83,
+     "cote": 22.93,
      "probabilite_brute": 0.03856631602956786,
      "probabilite": 0.04971792688358981,
      "calibree": true,
-     "edv": 18.5,
+     "edv": 14.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3434,28 +3287,11 @@
     {
      "marche": "score_3_0",
      "libelle": "Score exact 3-0",
-     "cote": 19.14,
+     "cote": 18.45,
      "probabilite_brute": 0.04985971889963107,
      "probabilite": 0.06793141443129509,
      "calibree": true,
-     "edv": 30.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_SUP_1_50",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_4_0",
-     "libelle": "Score exact 4-0",
-     "cote": 48.52,
-     "probabilite_brute": 0.0188135100943389,
-     "probabilite": 0.025231857030618896,
-     "calibree": true,
-     "edv": 22.4,
+     "edv": 25.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3500,13 +3336,30 @@
      ]
     },
     {
-     "marche": "score_2_0",
-     "libelle": "Score exact 2-0",
-     "cote": 10.09,
-     "probabilite_brute": 0.09910397725960282,
-     "probabilite": 0.114224822681744,
+     "marche": "exact_goals_0",
+     "libelle": "Exactement 0 buts",
+     "cote": 11.37,
+     "probabilite_brute": 0.08700838085168784,
+     "probabilite": 0.10293210518877281,
      "calibree": true,
-     "edv": 15.3,
+     "edv": 17.0,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_4_0",
+     "libelle": "Score exact 4-0",
+     "cote": 45.65,
+     "probabilite_brute": 0.0188135100943389,
+     "probabilite": 0.025231857030618896,
+     "calibree": true,
+     "edv": 15.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3572,11 +3425,11 @@
     {
      "marche": "score_4_1",
      "libelle": "Score exact 4-1",
-     "cote": 73.48,
+     "cote": 71.48,
      "probabilite_brute": 0.024706509570284085,
      "probabilite": 0.03780331013539663,
      "calibree": true,
-     "edv": 177.8,
+     "edv": 170.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3588,11 +3441,11 @@
     {
      "marche": "score_3_0",
      "libelle": "Score exact 3-0",
-     "cote": 34.66,
+     "cote": 34.62,
      "probabilite_brute": 0.05561272314322264,
      "probabilite": 0.07018984511085428,
      "calibree": true,
-     "edv": 143.3,
+     "edv": 143.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3604,11 +3457,11 @@
     {
      "marche": "handicap_2_1",
      "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
-     "cote": 16.13,
+     "cote": 15.93,
      "probabilite_brute": 0.13475232854720776,
      "probabilite": 0.14902692615592816,
      "calibree": true,
-     "edv": 140.4,
+     "edv": 137.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3620,11 +3473,11 @@
     {
      "marche": "handicap_1_1",
      "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
-     "cote": 6.25,
+     "cote": 6.2,
      "probabilite_brute": 0.3015103975260122,
      "probabilite": 0.29489329555642296,
      "calibree": true,
-     "edv": 84.3,
+     "edv": 82.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3673,11 +3526,11 @@
     {
      "marche": "score_0_4",
      "libelle": "Score exact 0-4",
-     "cote": 41.49,
+     "cote": 39.83,
      "probabilite_brute": 0.022758260431533592,
      "probabilite": 0.03507928878776149,
      "calibree": true,
-     "edv": 45.5,
+     "edv": 39.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3689,11 +3542,11 @@
     {
      "marche": "score_1_4",
      "libelle": "Score exact 1-4",
-     "cote": 33.54,
+     "cote": 32.63,
      "probabilite_brute": 0.027295864208931955,
      "probabilite": 0.03910144517630211,
      "calibree": true,
-     "edv": 31.1,
+     "edv": 27.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3705,27 +3558,11 @@
     {
      "marche": "score_2_4",
      "libelle": "Score exact 2-4",
-     "cote": 54.09,
+     "cote": 53.39,
      "probabilite_brute": 0.016369093875911973,
      "probabilite": 0.023619520724958248,
      "calibree": true,
-     "edv": 27.8,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_0_3",
-     "libelle": "Score exact 0-3",
-     "cote": 17.77,
-     "probabilite_brute": 0.04957648843444791,
-     "probabilite": 0.06791944361978038,
-     "calibree": true,
-     "edv": 20.7,
+     "edv": 26.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3737,11 +3574,27 @@
     {
      "marche": "score_3_2",
      "libelle": "Score exact 3-2",
-     "cote": 31.86,
+     "cote": 32.68,
      "probabilite_brute": 0.02329141277200297,
      "probabilite": 0.03622117068052127,
      "calibree": true,
-     "edv": 15.4,
+     "edv": 18.4,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_0_3",
+     "libelle": "Score exact 0-3",
+     "cote": 17.28,
+     "probabilite_brute": 0.04957648843444791,
+     "probabilite": 0.06791944361978038,
+     "calibree": true,
+     "edv": 17.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -3765,8 +3618,8 @@
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 85,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_2.5",
@@ -3784,10 +3637,10 @@
     {
      "marche": "over_2_5",
      "libelle": "Plus de 2,5 buts",
-     "cote": 1.71,
+     "cote": 1.69,
      "probabilite": 0.666,
-     "edge": 0.08122176127050518,
-     "edv": 13.9,
+     "edge": 0.07430110657657107,
+     "edv": 12.6,
      "justification": "✓ Cheltenham à domicile : 75% de matchs à +2,5 ; ✓ Rochdale à l'extérieur : 62% de matchs à +2,5 ; ✓ saison complète +2,5 : 71% / 65% ; ✓ total attendu (moyennes simples) : 3,25 buts ; ✓ au-dessus de la ligne sur les 6 derniers : 4 (Cheltenham) / 5 (Rochdale)",
      "raisons_saison": [
       "✓ Cheltenham à domicile : 75% de matchs à +2,5",
@@ -3979,8 +3832,8 @@
        {
         "titre": "Face à la cote",
         "lignes": [
-         "Cote 1,71 → 58,5 % selon le bookmaker ; écart +8,1 points.",
-         "Marge = 1,71 × 0,081 = +13,9 % (seuil 10 % à cette probabilité)."
+         "Cote 1,69 → 59,2 % selon le bookmaker ; écart +7,4 points.",
+         "Marge = 1,69 × 0,074 = +12,6 % (seuil 10 % à cette probabilité)."
         ]
        },
        {
@@ -3996,8 +3849,8 @@
        {
         "titre": "Pourquoi ce marché",
         "lignes": [
-         "Probabilité estimée : 66,6 %, contre 58,5 % selon la cote (écart de +8,1 points).",
-         "Marge estimée : +13,9 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
+         "Probabilité estimée : 66,6 %, contre 59,2 % selon la cote (écart de +7,4 points).",
+         "Marge estimée : +12,6 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
         ]
        },
        {
@@ -4024,11 +3877,11 @@
     {
      "marche": "score_4_2",
      "libelle": "Score exact 4-2",
-     "cote": 50.0,
+     "cote": 41.67,
      "probabilite_brute": 0.02434438851840007,
      "probabilite": 0.03779187377833466,
      "calibree": true,
-     "edv": 89.0,
+     "edv": 57.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4040,11 +3893,11 @@
     {
      "marche": "exact_goals_6_plus",
      "libelle": "6 buts ou plus",
-     "cote": 10.43,
+     "cote": 9.57,
      "probabilite_brute": 0.14219576875136086,
      "probabilite": 0.15735012802837073,
      "calibree": true,
-     "edv": 64.1,
+     "edv": 50.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4056,11 +3909,27 @@
     {
      "marche": "handicap_2_1",
      "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
-     "cote": 8.6,
+     "cote": 8.4,
      "probabilite_brute": 0.16900511585056893,
      "probabilite": 0.1762149828138378,
      "calibree": true,
-     "edv": 51.5,
+     "edv": 48.0,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_4_0",
+     "libelle": "Score exact 4-0",
+     "cote": 37.5,
+     "probabilite_brute": 0.026209621972344128,
+     "probabilite": 0.037850780808655754,
+     "calibree": true,
+     "edv": 41.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4072,27 +3941,11 @@
     {
      "marche": "home_over_2_5",
      "libelle": "Domicile marque plus de 2,5 buts",
-     "cote": 3.84,
+     "cote": 3.74,
      "probabilite_brute": 0.359971015659356,
      "probabilite": 0.377754921546686,
      "calibree": true,
-     "edv": 45.1,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "over_5_5",
-     "libelle": "Plus de 5,5 buts",
-     "cote": 9.04,
-     "probabilite_brute": 0.14219576875136086,
-     "probabilite": 0.15735012802837073,
-     "calibree": true,
-     "edv": 42.2,
+     "edv": 41.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4116,8 +3969,8 @@
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 85,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -4266,22 +4119,6 @@
      ]
     },
     {
-     "marche": "handicap_1_1",
-     "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
-     "cote": 8.0,
-     "probabilite_brute": 0.23715444226365104,
-     "probabilite": 0.24729253638404014,
-     "calibree": true,
-     "edv": 97.8,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
      "marche": "score_4_0",
      "libelle": "Score exact 4-0",
      "cote": 84.17,
@@ -4298,13 +4135,13 @@
      ]
     },
     {
-     "marche": "score_2_0",
-     "libelle": "Score exact 2-0",
-     "cote": 15.0,
-     "probabilite_brute": 0.10079127861892037,
-     "probabilite": 0.11714664508851401,
+     "marche": "handicap_1_1",
+     "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
+     "cote": 7.6,
+     "probabilite_brute": 0.23715444226365104,
+     "probabilite": 0.24729253638404014,
      "calibree": true,
-     "edv": 75.7,
+     "edv": 87.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4314,13 +4151,29 @@
      ]
     },
     {
-     "marche": "1x2_1",
-     "libelle": "Victoire domicile",
-     "cote": 3.52,
-     "probabilite_brute": 0.48961036124424195,
-     "probabilite": 0.4930568597034259,
+     "marche": "away_under_0_5",
+     "libelle": "Extérieur marque moins de 0,5 but",
+     "cote": 4.04,
+     "probabilite_brute": 0.42006741556786953,
+     "probabilite": 0.42306792035324026,
      "calibree": true,
-     "edv": 73.6,
+     "edv": 70.9,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "clean_home",
+     "libelle": "Domicile n'encaisse pas",
+     "cote": 4.0,
+     "probabilite_brute": 0.4200674155678694,
+     "probabilite": 0.42306792035324015,
+     "calibree": true,
+     "edv": 69.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4369,11 +4222,28 @@
     {
      "marche": "score_4_0",
      "libelle": "Score exact 4-0",
-     "cote": 16.97,
+     "cote": 16.46,
      "probabilite_brute": 0.06006855111676835,
      "probabilite": 0.07404696799178447,
      "calibree": true,
-     "edv": 25.7,
+     "edv": 21.9,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "exact_goals_0",
+     "libelle": "Exactement 0 buts",
+     "cote": 11.61,
+     "probabilite_brute": 0.08799832586366595,
+     "probabilite": 0.10396121430298996,
+     "calibree": true,
+     "edv": 20.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4386,37 +4256,6 @@
     {
      "marche": "clean_home",
      "libelle": "Domicile n'encaisse pas",
-     "cote": 1.9,
-     "probabilite_brute": 0.657976634223566,
-     "probabilite": 0.6359923278485332,
-     "calibree": true,
-     "edv": 20.8,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "SURDISPERSION_SUP_1_50",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "exact_goals_0",
-     "libelle": "Exactement 0 buts",
-     "cote": 11.5,
-     "probabilite_brute": 0.08799832586366595,
-     "probabilite": 0.10396121430298996,
-     "calibree": true,
-     "edv": 19.6,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_SUP_1_50",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "away_under_0_5",
-     "libelle": "Extérieur marque moins de 0,5 but",
      "cote": 1.87,
      "probabilite_brute": 0.657976634223566,
      "probabilite": 0.6359923278485332,
@@ -4429,16 +4268,32 @@
      ]
     },
     {
-     "marche": "btts_no",
-     "libelle": "Les deux équipes ne marquent pas toutes les deux",
-     "cote": 1.68,
-     "probabilite_brute": 0.7037191150794379,
-     "probabilite": 0.6951866609854966,
+     "marche": "away_under_0_5",
+     "libelle": "Extérieur marque moins de 0,5 but",
+     "cote": 1.84,
+     "probabilite_brute": 0.657976634223566,
+     "probabilite": 0.6359923278485332,
      "calibree": true,
-     "edv": 16.8,
+     "edv": 17.0,
      "raisons": [
+      "COTE_HORS_FENETRE",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_0_0",
+     "libelle": "Score exact 0-0",
+     "cote": 11.23,
+     "probabilite_brute": 0.08799832586366595,
+     "probabilite": 0.10396121430298996,
+     "calibree": true,
+     "edv": 16.7,
+     "raisons": [
+      "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
       "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
@@ -4481,27 +4336,11 @@
     {
      "marche": "score_3_0",
      "libelle": "Score exact 3-0",
-     "cote": 37.9,
+     "cote": 37.73,
      "probabilite_brute": 0.026526501342483966,
      "probabilite": 0.037860788361664996,
      "calibree": true,
-     "edv": 43.5,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_3_2",
-     "libelle": "Score exact 3-2",
-     "cote": 40.78,
-     "probabilite_brute": 0.021870416247413475,
-     "probabilite": 0.033177743731152905,
-     "calibree": true,
-     "edv": 35.3,
+     "edv": 42.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4513,11 +4352,27 @@
     {
      "marche": "handicap_2_1",
      "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
-     "cote": 19.26,
+     "cote": 18.98,
      "probabilite_brute": 0.054311690498624485,
      "probabilite": 0.06997648007353344,
      "calibree": true,
-     "edv": 34.8,
+     "edv": 32.8,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_3_2",
+     "libelle": "Score exact 3-2",
+     "cote": 39.62,
+     "probabilite_brute": 0.021870416247413475,
+     "probabilite": 0.033177743731152905,
+     "calibree": true,
+     "edv": 31.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4543,13 +4398,13 @@
      ]
     },
     {
-     "marche": "score_3_1",
-     "libelle": "Score exact 3-1",
-     "cote": 27.83,
-     "probabilite_brute": 0.03406304818854873,
-     "probabilite": 0.04213751495000673,
+     "marche": "handicap_1_1",
+     "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
+     "cote": 6.76,
+     "probabilite_brute": 0.1588129744290521,
+     "probabilite": 0.17164407697615292,
      "calibree": true,
-     "edv": 17.3,
+     "edv": 16.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4592,10 +4447,10 @@
     {
      "marche": "under_3_5",
      "libelle": "Moins de 3,5 buts",
-     "cote": 1.4,
+     "cote": 1.42,
      "probabilite": 0.7882,
-     "edge": 0.07389422513662403,
-     "edv": 10.3,
+     "edge": 0.08395458730966221,
+     "edv": 11.9,
      "justification": "✓ -3,5 chacun à son lieu : 75% / 75% ; ✓ total attendu (moyennes simples) : 2,38 buts ; ✓ sous la ligne sur les 6 derniers : 4 (Gillingham) / 4 (Swindon Town)",
      "raisons_saison": [
       "✓ -3,5 chacun à son lieu : 75% / 75%",
@@ -4787,8 +4642,8 @@
        {
         "titre": "Face à la cote",
         "lignes": [
-         "Cote 1,40 → 71,4 % selon le bookmaker ; écart +7,4 points.",
-         "Marge = 1,40 × 0,074 = +10,3 % (seuil 5 % à cette probabilité)."
+         "Cote 1,42 → 70,4 % selon le bookmaker ; écart +8,4 points.",
+         "Marge = 1,42 × 0,084 = +11,9 % (seuil 5 % à cette probabilité)."
         ]
        },
        {
@@ -4804,8 +4659,8 @@
        {
         "titre": "Pourquoi ce marché",
         "lignes": [
-         "Probabilité estimée : 78,8 %, contre 71,4 % selon la cote (écart de +7,4 points).",
-         "Marge estimée : +10,3 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
+         "Probabilité estimée : 78,8 %, contre 70,4 % selon la cote (écart de +8,4 points).",
+         "Marge estimée : +11,9 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
         ]
        },
        {
@@ -4830,6 +4685,23 @@
    "alternatives_indice": [],
    "candidats": [
     {
+     "marche": "under_1_5",
+     "libelle": "Moins de 1,5 buts",
+     "cote": 4.04,
+     "probabilite_brute": 0.34978087046032713,
+     "probabilite": 0.3735800798485311,
+     "calibree": true,
+     "edv": 50.9,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
      "marche": "exact_goals_0",
      "libelle": "Exactement 0 buts",
      "cote": 12.17,
@@ -4847,13 +4719,13 @@
      ]
     },
     {
-     "marche": "under_1_5",
-     "libelle": "Moins de 1,5 buts",
-     "cote": 3.94,
-     "probabilite_brute": 0.34978087046032713,
-     "probabilite": 0.3735800798485311,
+     "marche": "clean_home",
+     "libelle": "Domicile n'encaisse pas",
+     "cote": 2.95,
+     "probabilite_brute": 0.4714926093231181,
+     "probabilite": 0.47239034179331313,
      "calibree": true,
-     "edv": 47.2,
+     "edv": 39.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4866,28 +4738,11 @@
     {
      "marche": "away_under_0_5",
      "libelle": "Extérieur marque moins de 0,5 but",
-     "cote": 2.9,
+     "cote": 2.94,
      "probabilite_brute": 0.4714926093231182,
      "probabilite": 0.47239034179331313,
      "calibree": true,
-     "edv": 37.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "clean_home",
-     "libelle": "Domicile n'encaisse pas",
-     "cote": 2.9,
-     "probabilite_brute": 0.4714926093231181,
-     "probabilite": 0.47239034179331313,
-     "calibree": true,
-     "edv": 37.0,
+     "edv": 38.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4900,11 +4755,11 @@
     {
      "marche": "btts_no",
      "libelle": "Les deux équipes ne marquent pas toutes les deux",
-     "cote": 2.13,
+     "cote": 2.17,
      "probabilite_brute": 0.5932652324530601,
      "probabilite": 0.585471995978324,
      "calibree": true,
-     "edv": 24.7,
+     "edv": 27.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4929,8 +4784,8 @@
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 85,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -4951,11 +4806,11 @@
     {
      "marche": "exact_goals_0",
      "libelle": "Exactement 0 buts",
-     "cote": 15.65,
+     "cote": 16.52,
      "probabilite_brute": 0.06169227441672255,
      "probabilite": 0.0755469775459174,
      "calibree": true,
-     "edv": 18.2,
+     "edv": 24.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4967,27 +4822,11 @@
     {
      "marche": "under_1_5",
      "libelle": "Moins de 1,5 buts",
-     "cote": 4.51,
+     "cote": 4.72,
      "probabilite_brute": 0.23354207092980683,
      "probabilite": 0.2446583799064575,
      "calibree": true,
-     "edv": 10.3,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "under_2_5",
-     "libelle": "Moins de 2,5 buts",
-     "cote": 2.26,
-     "probabilite_brute": 0.4728941846329071,
-     "probabilite": 0.47259851396637276,
-     "calibree": true,
-     "edv": 6.8,
+     "edv": 15.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4999,11 +4838,27 @@
     {
      "marche": "clean_home",
      "libelle": "Domicile n'encaisse pas",
-     "cote": 2.47,
+     "cote": 2.6,
      "probabilite_brute": 0.4253969651805897,
      "probabilite": 0.42703138736777213,
      "calibree": true,
-     "edv": 5.5,
+     "edv": 11.0,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "under_2_5",
+     "libelle": "Moins de 2,5 buts",
+     "cote": 2.34,
+     "probabilite_brute": 0.4728941846329071,
+     "probabilite": 0.47259851396637276,
+     "calibree": true,
+     "edv": 10.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5015,11 +4870,11 @@
     {
      "marche": "away_under_0_5",
      "libelle": "Extérieur marque moins de 0,5 but",
-     "cote": 2.46,
+     "cote": 2.56,
      "probabilite_brute": 0.42539696518058967,
      "probabilite": 0.4270313873677721,
      "calibree": true,
-     "edv": 5.0,
+     "edv": 9.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5068,11 +4923,11 @@
     {
      "marche": "score_1_3",
      "libelle": "Score exact 1-3",
-     "cote": 81.48,
+     "cote": 86.96,
      "probabilite_brute": 0.024069951903249294,
      "probabilite": 0.03778320663483274,
      "calibree": true,
-     "edv": 207.9,
+     "edv": 228.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5084,11 +4939,27 @@
     {
      "marche": "handicap_-1_2",
      "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
-     "cote": 19.17,
+     "cote": 21.06,
      "probabilite_brute": 0.10556969972938471,
      "probabilite": 0.12146139884189672,
      "calibree": true,
-     "edv": 132.8,
+     "edv": 155.8,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_0_2",
+     "libelle": "Score exact 0-2",
+     "cote": 39.23,
+     "probabilite_brute": 0.04478258177500595,
+     "probabilite": 0.05565868232978906,
+     "calibree": true,
+     "edv": 118.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5128,22 +4999,6 @@
       "PROBABILITE_INF_60",
       "VALUE_NON_ELIGIBLE"
      ]
-    },
-    {
-     "marche": "score_0_2",
-     "libelle": "Score exact 0-2",
-     "cote": 35.88,
-     "probabilite_brute": 0.04478258177500595,
-     "probabilite": 0.05565868232978906,
-     "calibree": true,
-     "edv": 99.7,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
     }
    ]
   },
@@ -5160,8 +5015,8 @@
    "n_dom": 7,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 155,
-    "marches_cotes_calcules": 92,
+    "issues_betpawa": 153,
+    "marches_cotes_calcules": 90,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -5417,11 +5272,11 @@
     {
      "marche": "exact_goals_0",
      "libelle": "Exactement 0 buts",
-     "cote": 15.56,
+     "cote": 15.7,
      "probabilite_brute": 0.0962563111414294,
      "probabilite": 0.11055814103681638,
      "calibree": true,
-     "edv": 72.0,
+     "edv": 73.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5434,11 +5289,11 @@
     {
      "marche": "score_0_0",
      "libelle": "Score exact 0-0",
-     "cote": 15.06,
+     "cote": 15.21,
      "probabilite_brute": 0.0962563111414294,
      "probabilite": 0.11055814103681638,
      "calibree": true,
-     "edv": 66.5,
+     "edv": 68.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5451,11 +5306,11 @@
     {
      "marche": "score_1_0",
      "libelle": "Score exact 1-0",
-     "cote": 15.25,
+     "cote": 14.77,
      "probabilite_brute": 0.09212949735287428,
      "probabilite": 0.10825582277163931,
      "calibree": true,
-     "edv": 65.1,
+     "edv": 59.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5468,11 +5323,11 @@
     {
      "marche": "under_1_5",
      "libelle": "Moins de 1,5 buts",
-     "cote": 4.75,
+     "cote": 4.74,
      "probabilite_brute": 0.3215673801835901,
      "probabilite": 0.3304461970632557,
      "calibree": true,
-     "edv": 57.0,
+     "edv": 56.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5483,13 +5338,13 @@
      ]
     },
     {
-     "marche": "under_0_5",
-     "libelle": "Moins de 0,5 buts",
-     "cote": 13.08,
-     "probabilite_brute": 0.09625631114142952,
-     "probabilite": 0.11055814103681645,
+     "marche": "away_under_0_5",
+     "libelle": "Extérieur marque moins de 0,5 but",
+     "cote": 5.49,
+     "probabilite_brute": 0.2506710107057898,
+     "probabilite": 0.25712809865978914,
      "calibree": true,
-     "edv": 44.6,
+     "edv": 41.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5514,8 +5369,8 @@
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 85,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_2.5",
@@ -5534,13 +5389,13 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "under_1_5",
-     "libelle": "Moins de 1,5 buts",
-     "cote": 3.84,
-     "probabilite_brute": 0.35052577444834765,
-     "probabilite": 0.37388526256865623,
+     "marche": "exact_goals_0",
+     "libelle": "Exactement 0 buts",
+     "cote": 12.17,
+     "probabilite_brute": 0.10897174335181795,
+     "probabilite": 0.12270875140757534,
      "calibree": true,
-     "edv": 43.6,
+     "edv": 49.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5551,13 +5406,13 @@
      ]
     },
     {
-     "marche": "exact_goals_0",
-     "libelle": "Exactement 0 buts",
-     "cote": 11.3,
-     "probabilite_brute": 0.10897174335181795,
-     "probabilite": 0.12270875140757534,
+     "marche": "under_1_5",
+     "libelle": "Moins de 1,5 buts",
+     "cote": 3.94,
+     "probabilite_brute": 0.35052577444834765,
+     "probabilite": 0.37388526256865623,
      "calibree": true,
-     "edv": 38.7,
+     "edv": 47.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5570,11 +5425,11 @@
     {
      "marche": "away_under_0_5",
      "libelle": "Extérieur marque moins de 0,5 but",
-     "cote": 3.2,
+     "cote": 3.29,
      "probabilite_brute": 0.38223166740506187,
      "probabilite": 0.39521119554146583,
      "calibree": true,
-     "edv": 26.5,
+     "edv": 30.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5587,11 +5442,11 @@
     {
      "marche": "clean_home",
      "libelle": "Domicile n'encaisse pas",
-     "cote": 3.2,
+     "cote": 3.25,
      "probabilite_brute": 0.3822316674050618,
      "probabilite": 0.3952111955414658,
      "calibree": true,
-     "edv": 26.5,
+     "edv": 28.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5602,18 +5457,17 @@
      ]
     },
     {
-     "marche": "under_0_5",
-     "libelle": "Moins de 0,5 buts",
-     "cote": 9.83,
-     "probabilite_brute": 0.10897174335181792,
-     "probabilite": 0.12270875140757531,
+     "marche": "under_2_5",
+     "libelle": "Moins de 2,5 buts",
+     "cote": 2.03,
+     "probabilite_brute": 0.6182481589136681,
+     "probabilite": 0.6038272221434048,
      "calibree": true,
-     "edv": 20.6,
+     "edv": 22.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
       "SURDISPERSION_1_20_1_50_ET_P_INF_67",
       "VALUE_NON_ELIGIBLE"
      ]
@@ -5633,8 +5487,8 @@
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 137,
-    "marches_cotes_calcules": 83,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -5652,10 +5506,10 @@
     {
      "marche": "away_under_1_5",
      "libelle": "Extérieur marque moins de 1,5 but",
-     "cote": 1.57,
+     "cote": 1.55,
      "probabilite": 0.7732,
-     "edge": 0.13626481168305193,
-     "edv": 21.4,
+     "edge": 0.12804619651970695,
+     "edv": 19.8,
      "justification": "✓ Fleetwood marque moins de 1,5 but dans 75% de ses matchs à ce lieu ; ✓ Northampton encaisse moins de 1,5 but dans 88% de ses matchs à son lieu ; ✓ Fleetwood marque moins de 1,5 but dans 71% de ses matchs de la saison ; ✓ buts attendus de Fleetwood (moyennes simples) : 0,94 ; ✓ Fleetwood marque moins de 1,5 but dans 4 de ses 6 derniers ; ✓ Northampton encaisse moins de 1,5 but dans 4 de ses 6 derniers",
      "raisons_saison": [
       "✓ Fleetwood marque moins de 1,5 but dans 75% de ses matchs à ce lieu",
@@ -5708,7 +5562,7 @@
      },
      "explication": {
       "alertes": [
-       "Écart inhabituel avec le marché : +13,6 points."
+       "Écart inhabituel avec le marché : +12,8 points."
       ],
       "blocs": [
        {
@@ -5831,8 +5685,8 @@
        {
         "titre": "Face à la cote",
         "lignes": [
-         "Cote 1,57 → 63,7 % selon le bookmaker ; écart +13,6 points.",
-         "Marge = 1,57 × 0,136 = +21,4 % (seuil 5 % à cette probabilité)."
+         "Cote 1,55 → 64,5 % selon le bookmaker ; écart +12,8 points.",
+         "Marge = 1,55 × 0,128 = +19,8 % (seuil 5 % à cette probabilité)."
         ]
        },
        {
@@ -5848,8 +5702,8 @@
        {
         "titre": "Pourquoi ce marché",
         "lignes": [
-         "Probabilité estimée : 77,3 %, contre 63,7 % selon la cote (écart de +13,6 points).",
-         "Marge estimée : +21,4 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
+         "Probabilité estimée : 77,3 %, contre 64,5 % selon la cote (écart de +12,8 points).",
+         "Marge estimée : +19,8 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
         ]
        },
        {
@@ -5872,38 +5726,6 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "handicap_1_1",
-     "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
-     "cote": 7.6,
-     "probabilite_brute": 0.21964617250017343,
-     "probabilite": 0.23824858152458528,
-     "calibree": true,
-     "edv": 81.1,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_3_0",
-     "libelle": "Score exact 3-0",
-     "cote": 33.33,
-     "probabilite_brute": 0.04295947559035709,
-     "probabilite": 0.053311422167816674,
-     "calibree": true,
-     "edv": 77.7,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
      "marche": "score_4_0",
      "libelle": "Score exact 4-0",
      "cote": 84.17,
@@ -5920,13 +5742,45 @@
      ]
     },
     {
-     "marche": "1x2_1",
-     "libelle": "Victoire domicile",
-     "cote": 3.28,
-     "probabilite_brute": 0.4723116312434131,
-     "probabilite": 0.47251198889407214,
+     "marche": "handicap_1_1",
+     "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
+     "cote": 6.8,
+     "probabilite_brute": 0.21964617250017343,
+     "probabilite": 0.23824858152458528,
      "calibree": true,
-     "edv": 55.0,
+     "edv": 62.0,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_3_0",
+     "libelle": "Score exact 3-0",
+     "cote": 29.17,
+     "probabilite_brute": 0.04295947559035709,
+     "probabilite": 0.053311422167816674,
+     "calibree": true,
+     "edv": 55.5,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_1.5_1",
+     "libelle": "Handicap Domicile −1,5 : Domicile gagne par 2 buts ou plus",
+     "cote": 6.31,
+     "probabilite_brute": 0.21964617250017343,
+     "probabilite": 0.23824858152458528,
+     "calibree": true,
+     "edv": 50.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5938,11 +5792,11 @@
     {
      "marche": "clean_home",
      "libelle": "Domicile n'encaisse pas",
-     "cote": 3.45,
+     "cote": 3.4,
      "probabilite_brute": 0.4297960674930203,
      "probabilite": 0.4303029015060879,
      "calibree": true,
-     "edv": 48.5,
+     "edv": 46.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -5989,13 +5843,13 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "score_4_2",
-     "libelle": "Score exact 4-2",
-     "cote": 79.04,
-     "probabilite_brute": 0.011872862249101668,
-     "probabilite": 0.017635260933990073,
+     "marche": "score_4_1",
+     "libelle": "Score exact 4-1",
+     "cote": 37.11,
+     "probabilite_brute": 0.02752008393327156,
+     "probabilite": 0.03949763456761886,
      "calibree": true,
-     "edv": 39.4,
+     "edv": 46.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6006,13 +5860,13 @@
      ]
     },
     {
-     "marche": "score_4_1",
-     "libelle": "Score exact 4-1",
-     "cote": 34.47,
-     "probabilite_brute": 0.02752008393327156,
-     "probabilite": 0.03949763456761886,
+     "marche": "score_4_2",
+     "libelle": "Score exact 4-2",
+     "cote": 83.04,
+     "probabilite_brute": 0.011872862249101668,
+     "probabilite": 0.017635260933990073,
      "calibree": true,
-     "edv": 36.1,
+     "edv": 46.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6025,28 +5879,11 @@
     {
      "marche": "score_4_0",
      "libelle": "Score exact 4-0",
-     "cote": 30.01,
+     "cote": 33.13,
      "probabilite_brute": 0.03189437406938731,
      "probabilite": 0.04169465743537565,
      "calibree": true,
-     "edv": 25.1,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_3_2",
-     "libelle": "Score exact 3-2",
-     "cote": 33.03,
-     "probabilite_brute": 0.02585220005852783,
-     "probabilite": 0.03783949285782575,
-     "calibree": true,
-     "edv": 25.0,
+     "edv": 38.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6059,11 +5896,28 @@
     {
      "marche": "exact_goals_6_plus",
      "libelle": "6 buts ou plus",
-     "cote": 17.57,
+     "cote": 18.4,
      "probabilite_brute": 0.056722572335990644,
      "probabilite": 0.0703645111205747,
      "calibree": true,
-     "edv": 23.6,
+     "edv": 29.5,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_3_2",
+     "libelle": "Score exact 3-2",
+     "cote": 33.62,
+     "probabilite_brute": 0.02585220005852783,
+     "probabilite": 0.03783949285782575,
+     "calibree": true,
+     "edv": 27.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6088,8 +5942,8 @@
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 85,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_2.5",
@@ -6110,11 +5964,11 @@
     {
      "marche": "score_4_0",
      "libelle": "Score exact 4-0",
-     "cote": 58.33,
+     "cote": 50.0,
      "probabilite_brute": 0.025673460445530268,
      "probabilite": 0.037833847977406,
      "calibree": true,
-     "edv": 120.7,
+     "edv": 89.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6176,13 +6030,13 @@
      ]
     },
     {
-     "marche": "score_4_2",
-     "libelle": "Score exact 4-2",
-     "cote": 66.67,
-     "probabilite_brute": 0.014605346386790553,
-     "probabilite": 0.021350828819066706,
+     "marche": "handicap_1.5_1",
+     "libelle": "Handicap Domicile −1,5 : Domicile gagne par 2 buts ou plus",
+     "cote": 4.61,
+     "probabilite_brute": 0.31393640164854325,
+     "probabilite": 0.3198954381017303,
      "calibree": true,
-     "edv": 42.3,
+     "edv": 47.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6591,11 +6445,11 @@
     {
      "marche": "score_1_3",
      "libelle": "Score exact 1-3",
-     "cote": 65.83,
+     "cote": 68.26,
      "probabilite_brute": 0.02473738132601318,
      "probabilite": 0.037804285114398296,
      "calibree": true,
-     "edv": 148.9,
+     "edv": 158.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6608,11 +6462,11 @@
     {
      "marche": "handicap_-1_2",
      "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
-     "cote": 17.7,
+     "cote": 18.3,
      "probabilite_brute": 0.10112081327465336,
      "probabilite": 0.11771728514377795,
      "calibree": true,
-     "edv": 108.4,
+     "edv": 115.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6625,11 +6479,11 @@
     {
      "marche": "score_0_2",
      "libelle": "Score exact 0-2",
-     "cote": 41.34,
+     "cote": 42.23,
      "probabilite_brute": 0.03868028470378977,
      "probabilite": 0.049875027315276814,
      "calibree": true,
-     "edv": 106.2,
+     "edv": 110.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6642,11 +6496,11 @@
     {
      "marche": "score_2_3",
      "libelle": "Score exact 2-3",
-     "cote": 61.04,
+     "cote": 63.04,
      "probabilite_brute": 0.020802814296176104,
      "probabilite": 0.031387247944026524,
      "calibree": true,
-     "edv": 91.6,
+     "edv": 97.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6688,8 +6542,8 @@
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 85,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -6710,11 +6564,27 @@
     {
      "marche": "handicap_2_1",
      "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
-     "cote": 6.2,
+     "cote": 6.6,
      "probabilite_brute": 0.3219798807153463,
      "probabilite": 0.3310165293819841,
      "calibree": true,
-     "edv": 105.2,
+     "edv": 118.5,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_2.5_1",
+     "libelle": "Handicap Domicile −2,5 : Domicile gagne par 3 buts ou plus",
+     "cote": 6.26,
+     "probabilite_brute": 0.3219798807153463,
+     "probabilite": 0.3310165293819841,
+     "calibree": true,
+     "edv": 107.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6726,11 +6596,11 @@
     {
      "marche": "score_4_0",
      "libelle": "Score exact 4-0",
-     "cote": 24.17,
+     "cote": 25.0,
      "probabilite_brute": 0.0612367010943197,
      "probabilite": 0.07512611499117569,
      "calibree": true,
-     "edv": 81.6,
+     "edv": 87.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6742,11 +6612,11 @@
     {
      "marche": "handicap_1_1",
      "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
-     "cote": 3.0,
+     "cote": 3.2,
      "probabilite_brute": 0.535067020761733,
      "probabilite": 0.5401938537898526,
      "calibree": true,
-     "edv": 62.1,
+     "edv": 72.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6758,27 +6628,11 @@
     {
      "marche": "score_4_1",
      "libelle": "Score exact 4-1",
-     "cote": 23.33,
+     "cote": 25.0,
      "probabilite_brute": 0.050450977609394265,
      "probabilite": 0.06815344408342894,
      "calibree": true,
-     "edv": 59.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "exact_goals_6_plus",
-     "libelle": "6 buts ou plus",
-     "cote": 11.3,
-     "probabilite_brute": 0.12942877449821238,
-     "probabilite": 0.1388941239395883,
-     "calibree": true,
-     "edv": 57.0,
+     "edv": 70.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -6822,10 +6676,10 @@
     {
      "marche": "over_2_5",
      "libelle": "Plus de 2,5 buts",
-     "cote": 1.68,
+     "cote": 1.7,
      "probabilite": 0.7375,
-     "edge": 0.14229343555062413,
-     "edv": 23.9,
+     "edge": 0.14929623667107228,
+     "edv": 25.4,
      "justification": "✓ Coventry à domicile : 67% de matchs à +2,5 ; ✓ Ipswich Town à l'extérieur : 67% de matchs à +2,5 ; ✓ saison complète +2,5 : 67% / 67% ; ✓ total attendu (moyennes simples) : 3,75 buts ; ✓ au-dessus de la ligne sur les 6 derniers : 5 (Coventry) / 4 (Ipswich Town)",
      "raisons_saison": [
       "✓ Coventry à domicile : 67% de matchs à +2,5",
@@ -6896,7 +6750,7 @@
      },
      "explication": {
       "alertes": [
-       "Écart inhabituel avec le marché : +14,2 points.",
+       "Écart inhabituel avec le marché : +14,9 points.",
        "Buts attendus extrêmes : 4,08 buts au total."
       ],
       "blocs": [
@@ -7000,8 +6854,8 @@
        {
         "titre": "Face à la cote",
         "lignes": [
-         "Cote 1,68 → 59,5 % selon le bookmaker ; écart +14,2 points.",
-         "Marge = 1,68 × 0,142 = +23,9 % (seuil 5 % à cette probabilité)."
+         "Cote 1,70 → 58,8 % selon le bookmaker ; écart +14,9 points.",
+         "Marge = 1,70 × 0,149 = +25,4 % (seuil 5 % à cette probabilité)."
         ]
        },
        {
@@ -7017,8 +6871,8 @@
        {
         "titre": "Pourquoi ce marché",
         "lignes": [
-         "Probabilité estimée : 73,8 %, contre 59,5 % selon la cote (écart de +14,2 points).",
-         "Marge estimée : +23,9 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
+         "Probabilité estimée : 73,8 %, contre 58,8 % selon la cote (écart de +14,9 points).",
+         "Marge estimée : +25,4 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
         ]
        },
        {
@@ -7045,11 +6899,11 @@
     {
      "marche": "score_4_2",
      "libelle": "Score exact 4-2",
-     "cote": 58.67,
+     "cote": 61.25,
      "probabilite_brute": 0.03172455615400917,
      "probabilite": 0.041659979500466154,
      "calibree": true,
-     "edv": 144.4,
+     "edv": 155.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -7061,11 +6915,11 @@
     {
      "marche": "exact_goals_6_plus",
      "libelle": "6 buts ou plus",
-     "cote": 9.95,
+     "cote": 10.24,
      "probabilite_brute": 0.22692773820957526,
      "probabilite": 0.24095271533712762,
      "calibree": true,
-     "edv": 139.7,
+     "edv": 146.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -7077,11 +6931,27 @@
     {
      "marche": "over_5_5",
      "libelle": "Plus de 5,5 buts",
-     "cote": 9.42,
+     "cote": 9.58,
      "probabilite_brute": 0.22692773820957526,
      "probabilite": 0.24095271533712762,
      "calibree": true,
-     "edv": 127.0,
+     "edv": 130.8,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "home_over_3_5",
+     "libelle": "Domicile marque plus de 3,5 buts",
+     "cote": 9.98,
+     "probabilite_brute": 0.20618640679875966,
+     "probabilite": 0.21102441938015107,
+     "calibree": true,
+     "edv": 110.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -7098,22 +6968,6 @@
      "probabilite": 0.025024367461641578,
      "calibree": true,
      "edv": 108.5,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "home_over_3_5",
-     "libelle": "Domicile marque plus de 3,5 buts",
-     "cote": 9.7,
-     "probabilite_brute": 0.20618640679875966,
-     "probabilite": 0.21102441938015107,
-     "calibree": true,
-     "edv": 104.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -7259,8 +7113,8 @@
    "n_dom": 4,
    "n_ext": 6,
    "couverture": {
-    "issues_betpawa": 92,
-    "marches_cotes_calcules": 56,
+    "issues_betpawa": 96,
+    "marches_cotes_calcules": 60,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -7276,13 +7130,13 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "score_3_1",
-     "libelle": "Score exact 3-1",
-     "cote": 80.0,
-     "probabilite_brute": 0.014654863897441727,
-     "probabilite": 0.021425586718989406,
+     "marche": "over_3_5",
+     "libelle": "Plus de 3,5 buts",
+     "cote": 2.48,
+     "probabilite_brute": 0.3915387677471509,
+     "probabilite": 0.4084852329611608,
      "calibree": true,
-     "edv": 71.4,
+     "edv": 1.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -7294,13 +7148,13 @@
      ]
     },
     {
-     "marche": "score_3_2",
-     "libelle": "Score exact 3-2",
-     "cote": 72.0,
-     "probabilite_brute": 0.01602265119453629,
-     "probabilite": 0.02339100722189701,
+     "marche": "handicap_-1_2",
+     "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
+     "cote": 2.42,
+     "probabilite_brute": 0.4138067857851977,
+     "probabilite": 0.41841202981145936,
      "calibree": true,
-     "edv": 68.4,
+     "edv": 1.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -7312,49 +7166,47 @@
      ]
     },
     {
-     "marche": "1x2_1",
-     "libelle": "Victoire domicile",
-     "cote": 8.2,
-     "probabilite_brute": 0.15896325239292664,
-     "probabilite": 0.17173324968770878,
+     "marche": "1x2_2",
+     "libelle": "Victoire extérieur",
+     "cote": 1.56,
+     "probabilite_brute": 0.646735712077,
+     "probabilite": 0.6230970439345751,
      "calibree": true,
-     "edv": 40.8,
+     "edv": -2.8,
      "raisons": [
-      "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "EDV_INSUFFISANTE",
       "JUSTIFICATION_INSUFFISANTE",
       "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
-      "PROBABILITE_INF_60",
       "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
-     "marche": "score_3_3",
-     "libelle": "Score exact 3-3",
-     "cote": 80.8,
-     "probabilite_brute": 0.011678732426239784,
-     "probabilite": 0.017416485974122896,
+     "marche": "over_2_5",
+     "libelle": "Plus de 2,5 buts",
+     "cote": 1.6,
+     "probabilite_brute": 0.6145028548538274,
+     "probabilite": 0.600936310353104,
      "calibree": true,
-     "edv": 40.7,
+     "edv": -3.9,
      "raisons": [
-      "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "EDV_INSUFFISANTE",
       "JUSTIFICATION_INSUFFISANTE",
       "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
-      "PROBABILITE_INF_60",
       "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
-     "marche": "handicap_-1_1",
-     "libelle": "Handicap 3 choix Domicile +1 (1) : Domicile ne perd pas",
-     "cote": 3.1,
-     "probabilite_brute": 0.3532642879230002,
-     "probabilite": 0.37500721520246444,
+     "marche": "over_4_5",
+     "libelle": "Plus de 4,5 buts",
+     "cote": 4.2,
+     "probabilite_brute": 0.21465392530918762,
+     "probabilite": 0.22485782515814556,
      "calibree": true,
-     "edv": 16.3,
+     "edv": -5.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -7437,40 +7289,6 @@
      ]
     },
     {
-     "marche": "clean_home",
-     "libelle": "Domicile n'encaisse pas",
-     "cote": 3.89,
-     "probabilite_brute": 0.28770105757968395,
-     "probabilite": 0.2905306584579771,
-     "calibree": true,
-     "edv": 13.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "away_under_0_5",
-     "libelle": "Extérieur marque moins de 0,5 but",
-     "cote": 3.89,
-     "probabilite_brute": 0.2877010575796839,
-     "probabilite": 0.29053065845797704,
-     "calibree": true,
-     "edv": 13.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
      "marche": "btts_no",
      "libelle": "Les deux équipes ne marquent pas toutes les deux",
      "cote": 2.63,
@@ -7478,6 +7296,39 @@
      "probabilite": 0.42925259449023595,
      "calibree": true,
      "edv": 12.9,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "under_3_5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.6,
+     "probabilite_brute": 0.6768154699790176,
+     "probabilite": 0.6641342062323649,
+     "calibree": true,
+     "edv": 6.3,
+     "raisons": [
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "EDV_INSUFFISANTE",
+      "JUSTIFICATION_INSUFFISANTE",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "clean_home",
+     "libelle": "Domicile n'encaisse pas",
+     "cote": 3.64,
+     "probabilite_brute": 0.28770105757968395,
+     "probabilite": 0.2905306584579771,
+     "calibree": true,
+     "edv": 5.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -7616,8 +7467,8 @@
    "n_dom": 12,
    "n_ext": 12,
    "couverture": {
-    "issues_betpawa": 84,
-    "marches_cotes_calcules": 81,
+    "issues_betpawa": 81,
+    "marches_cotes_calcules": 78,
     "groupes_non_lus": [],
     "groupes_ignores_par_choix": [
      "handicap_3issues_-3"
@@ -7627,23 +7478,6 @@
    "apercu_non_calibre": [],
    "alternatives_indice": [],
    "candidats": [
-    {
-     "marche": "handicap_3.5_1",
-     "libelle": "Handicap Domicile −3,5 : Domicile gagne par 4 buts ou plus",
-     "cote": 7.77,
-     "probabilite_brute": 0.14841456396707592,
-     "probabilite": 0.16373329598089995,
-     "calibree": true,
-     "edv": 27.2,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
     {
      "marche": "clean_home",
      "libelle": "Domicile n'encaisse pas",
@@ -7679,13 +7513,13 @@
      ]
     },
     {
-     "marche": "handicap_2_1",
-     "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
-     "cote": 4.06,
-     "probabilite_brute": 0.30541148411592656,
-     "probabilite": 0.3028067751967985,
+     "marche": "btts_no",
+     "libelle": "Les deux équipes ne marquent pas toutes les deux",
+     "cote": 2.15,
+     "probabilite_brute": 0.5614243679697368,
+     "probabilite": 0.5620263082894982,
      "calibree": true,
-     "edv": 22.9,
+     "edv": 20.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -7696,13 +7530,30 @@
      ]
     },
     {
-     "marche": "handicap_1.5_1",
-     "libelle": "Handicap Domicile −1,5 : Domicile gagne par 2 buts ou plus",
-     "cote": 2.29,
+     "marche": "handicap_1_1",
+     "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
+     "cote": 2.13,
      "probabilite_brute": 0.5273108712565778,
      "probabilite": 0.5276867961274531,
      "calibree": true,
-     "edv": 20.8,
+     "edv": 12.4,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_2_1",
+     "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
+     "cote": 3.68,
+     "probabilite_brute": 0.30541148411592656,
+     "probabilite": 0.3028067751967985,
+     "calibree": true,
+     "edv": 11.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -7905,11 +7756,11 @@
     {
      "marche": "handicap_1_1",
      "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
-     "cote": 4.5,
+     "cote": 4.6,
      "probabilite_brute": 0.31484663895493387,
      "probabilite": 0.32115395224554666,
      "calibree": true,
-     "edv": 44.5,
+     "edv": 47.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -8426,11 +8277,11 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 7.31,
+     "cote": 7.72,
      "probabilite_brute": 0.23095045707478895,
      "probabilite": 0.24304063438349854,
      "calibree": true,
-     "edv": 77.7,
+     "edv": 87.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -8458,11 +8309,11 @@
     {
      "marche": "home_under_0_5",
      "libelle": "Domicile marque moins de 0,5 but",
-     "cote": 5.8,
+     "cote": 5.98,
      "probabilite_brute": 0.27689584213850116,
      "probabilite": 0.27870321921895036,
      "calibree": true,
-     "edv": 61.6,
+     "edv": 66.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -8472,13 +8323,13 @@
      ]
     },
     {
-     "marche": "clean_away",
-     "libelle": "Extérieur n'encaisse pas",
-     "cote": 5.59,
-     "probabilite_brute": 0.27689584213850127,
-     "probabilite": 0.27870321921895047,
+     "marche": "handicap_-1_2",
+     "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
+     "cote": 19.89,
+     "probabilite_brute": 0.07131838360693261,
+     "probabilite": 0.08249712843056482,
      "calibree": true,
-     "edv": 55.8,
+     "edv": 64.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -8598,6 +8449,120 @@
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    }
+   ]
+  },
+  {
+   "match_id": "7bhm7jg7o43p365sgzmzhg7bo",
+   "date": "2026-12-02",
+   "heure": "16:00",
+   "competition": "Jordanie : Division 1",
+   "domicile": "Doqarah",
+   "exterieur": "Al-Baqaa",
+   "statut": "EVALUE",
+   "lambda_dom": 0.976,
+   "lambda_ext": 1.9,
+   "n_dom": 4,
+   "n_ext": 4,
+   "couverture": {
+    "issues_betpawa": 51,
+    "marches_cotes_calcules": 51,
+    "groupes_non_lus": [],
+    "groupes_ignores_par_choix": []
+   },
+   "selections": [],
+   "apercu_non_calibre": [],
+   "alternatives_indice": [],
+   "candidats": [
+    {
+     "marche": "handicap_-2_2",
+     "libelle": "Handicap 3 choix Domicile +2 (2) : Extérieur gagne par 3 buts ou plus",
+     "cote": 13.54,
+     "probabilite_brute": 0.16641918441141196,
+     "probabilite": 0.1752900211530344,
+     "calibree": true,
+     "edv": 137.3,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_-1_2",
+     "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
+     "cote": 5.56,
+     "probabilite_brute": 0.34752450240642774,
+     "probabilite": 0.37253858581119026,
+     "calibree": true,
+     "edv": 107.1,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_-1.5_2",
+     "libelle": "Handicap Extérieur −1,5 : Extérieur gagne par 2 buts ou plus",
+     "cote": 5.26,
+     "probabilite_brute": 0.34752450240642774,
+     "probabilite": 0.37253858581119026,
+     "calibree": true,
+     "edv": 96.0,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "away_over_2_5",
+     "libelle": "Extérieur marque plus de 2,5 buts",
+     "cote": 5.98,
+     "probabilite_brute": 0.2962795644439746,
+     "probabilite": 0.29311873216810425,
+     "calibree": true,
+     "edv": 75.3,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "1x2_2",
+     "libelle": "Victoire extérieur",
+     "cote": 2.55,
+     "probabilite_brute": 0.5897688984782549,
+     "probabilite": 0.5830195874447801,
+     "calibree": true,
+     "edv": 48.7,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "N_3_4_CONTROLE_STRICT_NON_SATISFAIT",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     }
@@ -9214,11 +9179,11 @@
     {
      "marche": "score_0_2",
      "libelle": "Score exact 0-2",
-     "cote": 38.28,
+     "cote": 39.73,
      "probabilite_brute": 0.029421067352643895,
      "probabilite": 0.04131278079894795,
      "calibree": true,
-     "edv": 58.1,
+     "edv": 64.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -9231,28 +9196,11 @@
     {
      "marche": "exact_goals_0",
      "libelle": "Exactement 0 buts",
-     "cote": 13.78,
+     "cote": 14.86,
      "probabilite_brute": 0.08428256760568115,
      "probabilite": 0.0998551252170956,
      "calibree": true,
-     "edv": 37.6,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_0_1",
-     "libelle": "Score exact 0-1",
-     "cote": 16.62,
-     "probabilite_brute": 0.07042276759941357,
-     "probabilite": 0.08124019546702842,
-     "calibree": true,
-     "edv": 35.0,
+     "edv": 48.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -9265,11 +9213,11 @@
     {
      "marche": "score_0_0",
      "libelle": "Score exact 0-0",
-     "cote": 13.34,
+     "cote": 14.37,
      "probabilite_brute": 0.08428256760568115,
      "probabilite": 0.0998551252170956,
      "calibree": true,
-     "edv": 33.2,
+     "edv": 43.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -9280,13 +9228,30 @@
      ]
     },
     {
-     "marche": "1x2_2",
-     "libelle": "Victoire extérieur",
-     "cote": 6.43,
-     "probabilite_brute": 0.19037641405933034,
-     "probabilite": 0.19712212444736057,
+     "marche": "score_0_1",
+     "libelle": "Score exact 0-1",
+     "cote": 17.62,
+     "probabilite_brute": 0.07042276759941357,
+     "probabilite": 0.08124019546702842,
      "calibree": true,
-     "edv": 26.7,
+     "edv": 43.1,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "under_1_5",
+     "libelle": "Moins de 1,5 buts",
+     "cote": 4.43,
+     "probabilite_brute": 0.29276226199425237,
+     "probabilite": 0.2925079168521332,
+     "calibree": true,
+     "edv": 29.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -9333,11 +9298,11 @@
     {
      "marche": "score_1_0",
      "libelle": "Score exact 1-0",
-     "cote": 26.53,
+     "cote": 26.85,
      "probabilite_brute": 0.05178917176274289,
      "probabilite": 0.06878534191507225,
      "calibree": true,
-     "edv": 82.5,
+     "edv": 84.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -9349,11 +9314,11 @@
     {
      "marche": "score_2_0",
      "libelle": "Score exact 2-0",
-     "cote": 42.67,
+     "cote": 43.75,
      "probabilite_brute": 0.03027138120542816,
      "probabilite": 0.04142842808070931,
      "calibree": true,
-     "edv": 76.8,
+     "edv": 81.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -9365,11 +9330,11 @@
     {
      "marche": "exact_goals_0",
      "libelle": "Exactement 0 buts",
-     "cote": 32.04,
+     "cote": 32.18,
      "probabilite_brute": 0.04430122123713894,
      "probabilite": 0.053690145475657904,
      "calibree": true,
-     "edv": 72.0,
+     "edv": 72.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -9381,11 +9346,11 @@
     {
      "marche": "score_0_0",
      "libelle": "Score exact 0-0",
-     "cote": 28.41,
+     "cote": 28.53,
      "probabilite_brute": 0.04430122123713894,
      "probabilite": 0.053690145475657904,
      "calibree": true,
-     "edv": 52.5,
+     "edv": 53.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -9397,11 +9362,11 @@
     {
      "marche": "exact_goals_1",
      "libelle": "Exactement 1 buts",
-     "cote": 9.81,
+     "cote": 9.79,
      "probabilite_brute": 0.13807552957607697,
      "probabilite": 0.1545897718983377,
      "calibree": true,
-     "edv": 51.7,
+     "edv": 51.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10281,11 +10246,11 @@
     {
      "marche": "handicap_2_1",
      "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
-     "cote": 26.38,
+     "cote": 26.04,
      "probabilite_brute": 0.14877825366046077,
      "probabilite": 0.1641065985764916,
      "calibree": true,
-     "edv": 332.9,
+     "edv": 327.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10297,11 +10262,11 @@
     {
      "marche": "score_3_0",
      "libelle": "Score exact 3-0",
-     "cote": 53.75,
+     "cote": 52.75,
      "probabilite_brute": 0.06446642779026437,
      "probabilite": 0.07810976429970742,
      "calibree": true,
-     "edv": 319.8,
+     "edv": 312.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10327,13 +10292,13 @@
      ]
     },
     {
-     "marche": "handicap_1_1",
-     "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
-     "cote": 9.34,
-     "probabilite_brute": 0.32801055184347305,
-     "probabilite": 0.34065065377576154,
+     "marche": "score_4_1",
+     "libelle": "Score exact 4-1",
+     "cote": 83.33,
+     "probabilite_brute": 0.02475999816939169,
+     "probabilite": 0.03780499939017747,
      "calibree": true,
-     "edv": 218.2,
+     "edv": 215.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10343,13 +10308,13 @@
      ]
     },
     {
-     "marche": "score_4_1",
-     "libelle": "Score exact 4-1",
-     "cote": 83.33,
-     "probabilite_brute": 0.02475999816939169,
-     "probabilite": 0.03780499939017747,
+     "marche": "handicap_1_1",
+     "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
+     "cote": 9.22,
+     "probabilite_brute": 0.32801055184347305,
+     "probabilite": 0.34065065377576154,
      "calibree": true,
-     "edv": 215.0,
+     "edv": 214.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10514,11 +10479,11 @@
     {
      "marche": "score_0_3",
      "libelle": "Score exact 0-3",
-     "cote": 76.92,
+     "cote": 76.5,
      "probabilite_brute": 0.02088177714905791,
      "probabilite": 0.031514070876820045,
      "calibree": true,
-     "edv": 142.4,
+     "edv": 141.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10531,11 +10496,11 @@
     {
      "marche": "score_0_2",
      "libelle": "Score exact 0-2",
-     "cote": 28.38,
+     "cote": 28.33,
      "probabilite_brute": 0.05089744671020976,
      "probabilite": 0.06836426764441603,
      "calibree": true,
-     "edv": 94.0,
+     "edv": 93.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10548,11 +10513,11 @@
     {
      "marche": "handicap_-1_2",
      "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
-     "cote": 11.47,
+     "cote": 11.41,
      "probabilite_brute": 0.13339039304990086,
      "probabilite": 0.14601547019675765,
      "calibree": true,
-     "edv": 67.5,
+     "edv": 66.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10565,11 +10530,11 @@
     {
      "marche": "handicap_-2_2",
      "libelle": "Handicap 3 choix Domicile +2 (2) : Extérieur gagne par 3 buts ou plus",
-     "cote": 30.53,
+     "cote": 30.24,
      "probabilite_brute": 0.04397198784014633,
      "probabilite": 0.05359721552171327,
      "calibree": true,
-     "edv": 63.6,
+     "edv": 62.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10582,11 +10547,11 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 4.87,
+     "cote": 4.86,
      "probabilite_brute": 0.31714588628890344,
      "probabilite": 0.32433294224037224,
      "calibree": true,
-     "edv": 58.0,
+     "edv": 57.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10889,11 +10854,11 @@
     {
      "marche": "score_4_1",
      "libelle": "Score exact 4-1",
-     "cote": 40.37,
+     "cote": 40.3,
      "probabilite_brute": 0.026806276940609722,
      "probabilite": 0.03823635945556851,
      "calibree": true,
-     "edv": 54.4,
+     "edv": 54.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10905,11 +10870,11 @@
     {
      "marche": "score_4_2",
      "libelle": "Score exact 4-2",
-     "cote": 56.17,
+     "cote": 56.0,
      "probabilite_brute": 0.018031672545051704,
      "probabilite": 0.02471615718525634,
      "calibree": true,
-     "edv": 38.8,
+     "edv": 38.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10937,11 +10902,11 @@
     {
      "marche": "score_3_0",
      "libelle": "Score exact 3-0",
-     "cote": 23.33,
+     "cote": 23.34,
      "probabilite_brute": 0.04314440176923153,
      "probabilite": 0.05336361973174226,
      "calibree": true,
-     "edv": 24.5,
+     "edv": 24.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -10991,11 +10956,11 @@
     {
      "marche": "score_0_2",
      "libelle": "Score exact 0-2",
-     "cote": 78.09,
+     "cote": 85.22,
      "probabilite_brute": 0.03458623654357099,
      "probabilite": 0.04224435345217812,
      "calibree": true,
-     "edv": 229.9,
+     "edv": 260.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -11008,11 +10973,11 @@
     {
      "marche": "score_1_3",
      "libelle": "Score exact 1-3",
-     "cote": 79.57,
+     "cote": 86.96,
      "probabilite_brute": 0.030019347250384895,
      "probabilite": 0.04139415010003561,
      "calibree": true,
-     "edv": 229.4,
+     "edv": 260.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -11025,28 +10990,11 @@
     {
      "marche": "handicap_-1_2",
      "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
-     "cote": 22.28,
+     "cote": 24.5,
      "probabilite_brute": 0.11656632178721675,
      "probabilite": 0.130359959011489,
      "calibree": true,
-     "edv": 190.4,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_SUP_1_50",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_0_1",
-     "libelle": "Score exact 0-1",
-     "cote": 38.97,
-     "probabilite_brute": 0.051091171454081416,
-     "probabilite": 0.06845574483797709,
-     "calibree": true,
-     "edv": 166.8,
+     "edv": 219.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -11059,11 +11007,28 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 9.61,
+     "cote": 10.48,
      "probabilite_brute": 0.2701966893497713,
      "probabilite": 0.2744633418952402,
      "calibree": true,
-     "edv": 163.8,
+     "edv": 187.6,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_0_1",
+     "libelle": "Score exact 0-1",
+     "cote": 40.67,
+     "probabilite_brute": 0.051091171454081416,
+     "probabilite": 0.06845574483797709,
+     "calibree": true,
+     "edv": 178.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -11785,11 +11750,11 @@
     {
      "marche": "exact_goals_0",
      "libelle": "Exactement 0 buts",
-     "cote": 13.85,
+     "cote": 13.84,
      "probabilite_brute": 0.12500426694098501,
      "probabilite": 0.13656511629634344,
      "calibree": true,
-     "edv": 89.1,
+     "edv": 89.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -11817,11 +11782,11 @@
     {
      "marche": "score_0_0",
      "libelle": "Score exact 0-0",
-     "cote": 12.3,
+     "cote": 12.29,
      "probabilite_brute": 0.12500426694098501,
      "probabilite": 0.13656511629634344,
      "calibree": true,
-     "edv": 68.0,
+     "edv": 67.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12481,11 +12446,11 @@
     {
      "marche": "score_4_0",
      "libelle": "Score exact 4-0",
-     "cote": 52.83,
+     "cote": 52.17,
      "probabilite_brute": 0.02418479789113557,
      "probabilite": 0.0377868336532504,
      "calibree": true,
-     "edv": 99.6,
+     "edv": 97.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12498,11 +12463,11 @@
     {
      "marche": "score_3_0",
      "libelle": "Score exact 3-0",
-     "cote": 23.48,
+     "cote": 23.33,
      "probabilite_brute": 0.05601214128158007,
      "probabilite": 0.07025270479745986,
      "calibree": true,
-     "edv": 65.0,
+     "edv": 63.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12515,28 +12480,11 @@
     {
      "marche": "away_under_0_5",
      "libelle": "Extérieur marque moins de 0,5 but",
-     "cote": 4.25,
+     "cote": 4.26,
      "probabilite_brute": 0.3668997362062999,
      "probabilite": 0.38199194385133356,
      "calibree": true,
-     "edv": 62.3,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "clean_home",
-     "libelle": "Domicile n'encaisse pas",
-     "cote": 4.14,
-     "probabilite_brute": 0.3668997362062999,
-     "probabilite": 0.38199194385133356,
-     "calibree": true,
-     "edv": 58.1,
+     "edv": 62.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12549,11 +12497,28 @@
     {
      "marche": "exact_goals_0",
      "libelle": "Exactement 0 buts",
-     "cote": 20.05,
+     "cote": 20.57,
      "probabilite_brute": 0.06523378704008852,
      "probabilite": 0.07862585866917532,
      "calibree": true,
-     "edv": 57.6,
+     "edv": 61.7,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "clean_home",
+     "libelle": "Domicile n'encaisse pas",
+     "cote": 4.15,
+     "probabilite_brute": 0.3668997362062999,
+     "probabilite": 0.38199194385133356,
+     "calibree": true,
+     "edv": 58.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12578,16 +12543,15 @@
    "n_dom": 7,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 117,
-    "marches_cotes_calcules": 72,
+    "issues_betpawa": 110,
+    "marches_cotes_calcules": 71,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
      "1x2_total_2.5",
      "1x2_total_3.5",
      "1x2_total_4.5",
-     "dc_btts",
-     "dc_total_3.5"
+     "dc_btts"
     ],
     "groupes_ignores_par_choix": [
      "handicap_3issues_-3"
@@ -12598,13 +12562,13 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "handicap_-2_2",
-     "libelle": "Handicap 3 choix Domicile +2 (2) : Extérieur gagne par 3 buts ou plus",
-     "cote": 33.74,
-     "probabilite_brute": 0.06701572329102057,
-     "probabilite": 0.07939848184153683,
+     "marche": "handicap_-1_2",
+     "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
+     "cote": 15.13,
+     "probabilite_brute": 0.1592501395086942,
+     "probabilite": 0.17190348424082524,
      "calibree": true,
-     "edv": 167.9,
+     "edv": 160.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12614,13 +12578,13 @@
      ]
     },
     {
-     "marche": "handicap_-1_2",
-     "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
-     "cote": 14.0,
-     "probabilite_brute": 0.1592501395086942,
-     "probabilite": 0.17190348424082524,
+     "marche": "score_1_3",
+     "libelle": "Score exact 1-3",
+     "cote": 48.58,
+     "probabilite_brute": 0.03826159009113447,
+     "probabilite": 0.04916707964139708,
      "calibree": true,
-     "edv": 140.7,
+     "edv": 138.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12646,13 +12610,13 @@
      ]
     },
     {
-     "marche": "score_1_3",
-     "libelle": "Score exact 1-3",
-     "cote": 44.58,
-     "probabilite_brute": 0.03826159009113447,
-     "probabilite": 0.04916707964139708,
+     "marche": "1x2_2",
+     "libelle": "Victoire extérieur",
+     "cote": 6.81,
+     "probabilite_brute": 0.3149833991110102,
+     "probabilite": 0.32134303984888285,
      "calibree": true,
-     "edv": 119.2,
+     "edv": 118.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12662,13 +12626,13 @@
      ]
     },
     {
-     "marche": "1x2_2",
-     "libelle": "Victoire extérieur",
-     "cote": 6.33,
-     "probabilite_brute": 0.3149833991110102,
-     "probabilite": 0.32134303984888285,
+     "marche": "score_0_2",
+     "libelle": "Score exact 0-2",
+     "cote": 52.92,
+     "probabilite_brute": 0.028126938460302134,
+     "probabilite": 0.040569927945867335,
      "calibree": true,
-     "edv": 103.4,
+     "edv": 114.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12938,11 +12902,11 @@
     {
      "marche": "under_1_5",
      "libelle": "Moins de 1,5 buts",
-     "cote": 3.1,
+     "cote": 3.05,
      "probabilite_brute": 0.3523187023898694,
      "probabilite": 0.3746198144504847,
      "calibree": true,
-     "edv": 16.1,
+     "edv": 14.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12954,11 +12918,43 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 3.46,
+     "cote": 3.62,
      "probabilite_brute": 0.3113089073077347,
      "probabilite": 0.3147698878535921,
      "calibree": true,
-     "edv": 8.9,
+     "edv": 13.9,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_-1_2",
+     "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
+     "cote": 8.6,
+     "probabilite_brute": 0.11689249072743357,
+     "probabilite": 0.13067252333445548,
+     "calibree": true,
+     "edv": 12.4,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_0_3",
+     "libelle": "Score exact 0-3",
+     "cote": 41.67,
+     "probabilite_brute": 0.01922717142410919,
+     "probabilite": 0.025843055291317026,
+     "calibree": true,
+     "edv": 7.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -12975,38 +12971,6 @@
      "probabilite": 0.298794500542759,
      "calibree": true,
      "edv": 7.3,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "handicap_-1_2",
-     "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
-     "cote": 8.2,
-     "probabilite_brute": 0.11689249072743357,
-     "probabilite": 0.13067252333445548,
-     "calibree": true,
-     "edv": 7.2,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "clean_away",
-     "libelle": "Extérieur n'encaisse pas",
-     "cote": 3.55,
-     "probabilite_brute": 0.3034335639645855,
-     "probabilite": 0.29879450054275913,
-     "calibree": true,
-     "edv": 6.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -13792,11 +13756,27 @@
     {
      "marche": "score_1_4",
      "libelle": "Score exact 1-4",
-     "cote": 74.0,
+     "cote": 82.35,
      "probabilite_brute": 0.023534333697411595,
      "probabilite": 0.03674144787906522,
      "calibree": true,
-     "edv": 171.9,
+     "edv": 202.6,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_0_3",
+     "libelle": "Score exact 0-3",
+     "cote": 44.7,
+     "probabilite_brute": 0.0412965984532456,
+     "probabilite": 0.05284205576337862,
+     "calibree": true,
+     "edv": 136.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -13808,11 +13788,11 @@
     {
      "marche": "handicap_-2_2",
      "libelle": "Handicap 3 choix Domicile +2 (2) : Extérieur gagne par 3 buts ou plus",
-     "cote": 17.23,
+     "cote": 18.88,
      "probabilite_brute": 0.11097420885633456,
      "probabilite": 0.12474749194256515,
      "calibree": true,
-     "edv": 114.9,
+     "edv": 135.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -13829,22 +13809,6 @@
      "probabilite": 0.02464032218708982,
      "calibree": true,
      "edv": 114.3,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_0_3",
-     "libelle": "Score exact 0-3",
-     "cote": 40.42,
-     "probabilite_brute": 0.0412965984532456,
-     "probabilite": 0.05284205576337862,
-     "calibree": true,
-     "edv": 113.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -15475,57 +15439,6 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "score_0_3",
-     "libelle": "Score exact 0-3",
-     "cote": 66.67,
-     "probabilite_brute": 0.013072982855978915,
-     "probabilite": 0.019037378930832165,
-     "calibree": true,
-     "edv": 26.9,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "1x2_2",
-     "libelle": "Victoire extérieur",
-     "cote": 4.8,
-     "probabilite_brute": 0.24398261583774963,
-     "probabilite": 0.24785592620888536,
-     "calibree": true,
-     "edv": 19.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "handicap_-1_2",
-     "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
-     "cote": 11.0,
-     "probabilite_brute": 0.08870256769500558,
-     "probabilite": 0.10469331727686769,
-     "calibree": true,
-     "edv": 15.2,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
      "marche": "exact_goals_0",
      "libelle": "Exactement 0 buts",
      "cote": 13.04,
@@ -15543,6 +15456,40 @@
      ]
     },
     {
+     "marche": "1x2_2",
+     "libelle": "Victoire extérieur",
+     "cote": 4.53,
+     "probabilite_brute": 0.24398261583774963,
+     "probabilite": 0.24785592620888536,
+     "calibree": true,
+     "edv": 12.3,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_0_3",
+     "libelle": "Score exact 0-3",
+     "cote": 58.33,
+     "probabilite_brute": 0.013072982855978915,
+     "probabilite": 0.019037378930832165,
+     "calibree": true,
+     "edv": 11.0,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
      "marche": "under_1_5",
      "libelle": "Moins de 1,5 buts",
      "cote": 4.01,
@@ -15550,6 +15497,23 @@
      "probabilite": 0.2737988105991094,
      "calibree": true,
      "edv": 9.8,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "under_2_5",
+     "libelle": "Moins de 2,5 buts",
+     "cote": 2.07,
+     "probabilite_brute": 0.5184066257910258,
+     "probabilite": 0.5262127579371233,
+     "calibree": true,
+     "edv": 8.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -19198,11 +19162,11 @@
     {
      "marche": "score_0_3",
      "libelle": "Score exact 0-3",
-     "cote": 33.33,
+     "cote": 41.67,
      "probabilite_brute": 0.022960985339627694,
      "probabilite": 0.03551347595002781,
      "calibree": true,
-     "edv": 18.4,
+     "edv": 48.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -19217,11 +19181,11 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 3.28,
+     "cote": 3.66,
      "probabilite_brute": 0.33542442912590015,
      "probabilite": 0.35078229245025694,
      "calibree": true,
-     "edv": 15.1,
+     "edv": 28.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -19236,11 +19200,11 @@
     {
      "marche": "handicap_-1_2",
      "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
-     "cote": 6.6,
+     "cote": 7.4,
      "probabilite_brute": 0.14942145520337877,
      "probabilite": 0.16476680096833052,
      "calibree": true,
-     "edv": 8.7,
+     "edv": 21.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -19255,11 +19219,11 @@
     {
      "marche": "score_0_2",
      "libelle": "Score exact 0-2",
-     "cote": 15.83,
+     "cote": 17.5,
      "probabilite_brute": 0.05109450034367701,
      "probabilite": 0.06845731674599355,
      "calibree": true,
-     "edv": 8.4,
+     "edv": 19.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -19272,13 +19236,13 @@
      ]
     },
     {
-     "marche": "under_1_5",
-     "libelle": "Moins de 1,5 buts",
-     "cote": 4.61,
-     "probabilite_brute": 0.21806248573042974,
-     "probabilite": 0.23497032349844524,
+     "marche": "score_1_4",
+     "libelle": "Score exact 1-4",
+     "cote": 66.67,
+     "probabilite_brute": 0.011842125564200438,
+     "probabilite": 0.01760062217057606,
      "calibree": true,
-     "edv": 8.3,
+     "edv": 17.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -21064,7 +21028,7 @@
         "lignes": [
          "P Siedlce à domicile (9) : 1-1, 1-2, 1-0, 2-0, 2-1, 1-3, 3-4, 1-1, 2-1 → marque 1,56, encaisse 1,44 par match.",
          "M. Legnica à l'extérieur (6) : 0-2, 0-3, 2-1, 1-0, 1-1, 1-1 → marque 1,33, encaisse 0,83 par match.",
-         "Classement : P Siedlce non disponible dans les données V3 ; M. Legnica non disponible dans les données V3."
+         "Classement : P Siedlce 13 ; M. Legnica 6."
         ]
        },
        {
@@ -23312,236 +23276,12 @@
    },
    "selections": [
     {
-     "marche": "home_over_1_5",
-     "libelle": "Domicile marque plus de 1,5 but",
-     "cote": 1.7,
-     "probabilite": 0.793,
-     "edge": 0.2047176164275606,
-     "edv": 34.8,
-     "justification": "✓ Helmond marque plus de 1,5 but dans 67% de ses matchs à ce lieu ; ✓ Jong Utrecht encaisse plus de 1,5 but dans 88% de ses matchs à son lieu ; ✓ Helmond marque plus de 1,5 but dans 50% de ses matchs de la saison ; ✓ buts attendus de Helmond (moyennes simples) : 2,42 ; ✓ Helmond marque plus de 1,5 but dans 4 de ses 6 derniers ; ✓ Jong Utrecht encaisse plus de 1,5 but dans 4 de ses 6 derniers",
-     "raisons_saison": [
-      "✓ Helmond marque plus de 1,5 but dans 67% de ses matchs à ce lieu",
-      "✓ Jong Utrecht encaisse plus de 1,5 but dans 88% de ses matchs à son lieu",
-      "✓ Helmond marque plus de 1,5 but dans 50% de ses matchs de la saison",
-      "✓ buts attendus de Helmond (moyennes simples) : 2,42"
-     ],
-     "raisons_recent": [
-      "✓ Helmond marque plus de 1,5 but dans 4 de ses 6 derniers",
-      "✓ Jong Utrecht encaisse plus de 1,5 but dans 4 de ses 6 derniers"
-     ],
-     "indice_performance": {
-      "version": 4,
-      "indice": 1,
-      "sur": 2,
-      "niveau": "ATTENTION",
-      "libelle": "Attention",
-      "phrase": "Tient en moyenne, mais pas dans le pire match.",
-      "moyenne_domicile": {
-       "marque": 2.333,
-       "encaisse": 1.667
-      },
-      "moyenne_exterieur": {
-       "marque": 1.5,
-       "encaisse": 2.5
-      },
-      "pire_domicile": {
-       "marque": 0.0,
-       "encaisse": 2.0
-      },
-      "pire_exterieur": null,
-      "scenarios": [
-       {
-        "domicile": "moyen",
-        "exterieur": null,
-        "buts_domicile": 2.333,
-        "buts_exterieur": null,
-        "marge": 0.833,
-        "valide": true
-       },
-       {
-        "domicile": "pire",
-        "exterieur": null,
-        "buts_domicile": 0.0,
-        "buts_exterieur": null,
-        "marge": -1.5,
-        "valide": false
-       }
-      ]
-     },
-     "explication": {
-      "alertes": [
-       "Écart inhabituel avec le marché : +20,5 points.",
-       "Buts attendus extrêmes : 4,87 buts au total."
-      ],
-      "blocs": [
-       {
-        "titre": "Données",
-        "historiques": [
-         {
-          "equipe": "Helmond",
-          "domicile": true,
-          "matchs": [
-           {
-            "dom": 1,
-            "ext": 1,
-            "res": "N"
-           },
-           {
-            "dom": 1,
-            "ext": 1,
-            "res": "N"
-           },
-           {
-            "dom": 4,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 3,
-            "ext": 1,
-            "res": "V"
-           },
-           {
-            "dom": 2,
-            "ext": 2,
-            "res": "N"
-           },
-           {
-            "dom": 0,
-            "ext": 2,
-            "res": "D"
-           },
-           {
-            "dom": 3,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 2,
-            "ext": 3,
-            "res": "D"
-           },
-           {
-            "dom": 5,
-            "ext": 1,
-            "res": "V"
-           }
-          ]
-         },
-         {
-          "equipe": "Jong Utrecht",
-          "domicile": false,
-          "matchs": [
-           {
-            "dom": 2,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 2,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 2,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 2,
-            "ext": 3,
-            "res": "V"
-           },
-           {
-            "dom": 2,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 6,
-            "ext": 2,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 1,
-            "res": "N"
-           },
-           {
-            "dom": 3,
-            "ext": 2,
-            "res": "D"
-           }
-          ]
-         }
-        ],
-        "lignes": [
-         "Helmond à domicile (9) : 1-1, 1-1, 4-2, 3-1, 2-2, 0-2, 3-2, 2-3, 5-1 → marque 2,33, encaisse 1,67 par match.",
-         "Jong Utrecht à l'extérieur (8) : 2-1, 2-1, 2-1, 2-3, 2-1, 6-2, 1-1, 3-2 → marque 1,50, encaisse 2,50 par match.",
-         "Classement : Helmond 18 ; Jong Utrecht 19."
-        ]
-       },
-       {
-        "titre": "Buts attendus",
-        "lignes": [
-         "Helmond — buts marqués attendus : 3,18 ; buts encaissés attendus : 1,69.",
-         "Jong Utrecht — buts marqués attendus : 1,69 ; buts encaissés attendus : 3,18."
-        ]
-       },
-       {
-        "titre": "Probabilité",
-        "lignes": [
-         "Domicile marque plus de 1,5 but : 79,3 %.",
-         "Probabilité que le domicile marque au moins 2 buts, avec ses seuls buts attendus.",
-         "Scores les plus probables : 3-1 (7,0 %), 2-1 (6,6 %)."
-        ]
-       },
-       {
-        "titre": "Face à la cote",
-        "lignes": [
-         "Cote 1,70 → 58,8 % selon le bookmaker ; écart +20,5 points.",
-         "Marge = 1,70 × 0,205 = +34,8 % (seuil 5 % à cette probabilité)."
-        ]
-       },
-       {
-        "titre": "Contrôles",
-        "lignes": [
-         "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-         "Dispersion des buts : 1,15 (accepté).",
-         "Double contrôle « Buts domicile - plus de 1.5 » passé : Helmond marque plus de 1,5 but dans 67% de ses matchs à ce lieu ; Jong Utrecht encaisse plus de 1,5 but dans 88% de ses matchs à son lieu ; Helmond marque plus de 1,5 but dans 50% de ses matchs de la saison ; buts attendus de Helmond (moyennes simples) : 2,42 ; Helmond marque plus de 1,5 but dans 4 de ses 6 derniers ; Jong Utrecht encaisse plus de 1,5 but dans 4 de ses 6 derniers.",
-         "8 matchs au même lieu : échantillon suffisant.",
-         "Calibration : prête."
-        ]
-       },
-       {
-        "titre": "Pourquoi ce marché",
-        "lignes": [
-         "Probabilité estimée : 79,3 %, contre 58,8 % selon la cote (écart de +20,5 points).",
-         "Marge estimée : +34,8 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts du domicile »."
-        ]
-       },
-       {
-        "titre": "Indice de performance",
-        "lignes": [
-         "Indice : Attention. Tient en moyenne, mais pas dans le pire match.",
-         "Ce marché ne dépend que d'une équipe : 2 scénarios (moyen et pire de cette équipe), l'autre équipe n'entre pas.",
-         "Helmond à domicile : moyenne simple 2,33 marqué(s) et 1,67 encaissé(s) ; pire score 0-2.",
-         "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-         "Helmond moyen : 2,33 → marge +0,83 but : validé.",
-         "Helmond pire : 0,00 → marge −1,50 but : non validé.",
-         "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
-        ]
-       }
-      ]
-     }
-    },
-    {
      "marche": "over_2_5",
      "libelle": "Plus de 2,5 buts",
-     "cote": 1.44,
+     "cote": 1.46,
      "probabilite": 0.8175,
-     "edge": 0.12305718950462985,
-     "edv": 17.7,
+     "edge": 0.13257012709975924,
+     "edv": 19.4,
      "justification": "✓ Helmond à domicile : 67% de matchs à +2,5 ; ✓ Jong Utrecht à l'extérieur : 88% de matchs à +2,5 ; ✓ saison complète +2,5 : 75% / 81% ; ✓ total attendu (moyennes simples) : 4,00 buts ; ✓ au-dessus de la ligne sur les 6 derniers : 5 (Helmond) / 4 (Jong Utrecht)",
      "raisons_saison": [
       "✓ Helmond à domicile : 67% de matchs à +2,5",
@@ -23612,7 +23352,7 @@
      },
      "explication": {
       "alertes": [
-       "Écart inhabituel avec le marché : +12,3 points.",
+       "Écart inhabituel avec le marché : +13,3 points.",
        "Buts attendus extrêmes : 4,87 buts au total."
       ],
       "blocs": [
@@ -23741,8 +23481,8 @@
        {
         "titre": "Face à la cote",
         "lignes": [
-         "Cote 1,44 → 69,4 % selon le bookmaker ; écart +12,3 points.",
-         "Marge = 1,44 × 0,123 = +17,7 % (seuil 5 % à cette probabilité)."
+         "Cote 1,46 → 68,5 % selon le bookmaker ; écart +13,3 points.",
+         "Marge = 1,46 × 0,133 = +19,4 % (seuil 5 % à cette probabilité)."
         ]
        },
        {
@@ -23758,8 +23498,8 @@
        {
         "titre": "Pourquoi ce marché",
         "lignes": [
-         "Probabilité estimée : 81,8 %, contre 69,4 % selon la cote (écart de +12,3 points).",
-         "Marge estimée : +17,7 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
+         "Probabilité estimée : 81,8 %, contre 68,5 % selon la cote (écart de +13,3 points).",
+         "Marge estimée : +19,4 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
         ]
        },
        {
@@ -23781,16 +23521,82 @@
     }
    ],
    "apercu_non_calibre": [],
-   "alternatives_indice": [],
+   "alternatives_indice": [
+    {
+     "marche": "btts_oui",
+     "marche_moteur": "btts_yes",
+     "libelle": null,
+     "cote": 1.41,
+     "probabilite": 0.7505858187866525,
+     "indice_performance": {
+      "version": 4,
+      "indice": 3,
+      "sur": 4,
+      "niveau": "RECOMMANDE",
+      "libelle": "Recommandé",
+      "phrase": "Validé dans 3 scénarios sur 4.",
+      "moyenne_domicile": {
+       "marque": 2.333,
+       "encaisse": 1.667
+      },
+      "moyenne_exterieur": {
+       "marque": 1.5,
+       "encaisse": 2.5
+      },
+      "pire_domicile": {
+       "marque": 0.0,
+       "encaisse": 2.0
+      },
+      "pire_exterieur": {
+       "marque": 1.0,
+       "encaisse": 1.0
+      },
+      "scenarios": [
+       {
+        "domicile": "moyen",
+        "exterieur": "moyen",
+        "buts_domicile": 2.417,
+        "buts_exterieur": 1.583,
+        "marge": 1.083,
+        "valide": true
+       },
+       {
+        "domicile": "pire",
+        "exterieur": "moyen",
+        "buts_domicile": 3.75,
+        "buts_exterieur": 1.25,
+        "marge": 0.75,
+        "valide": true
+       },
+       {
+        "domicile": "moyen",
+        "exterieur": "pire",
+        "buts_domicile": 1.667,
+        "buts_exterieur": 1.333,
+        "marge": 0.833,
+        "valide": true
+       },
+       {
+        "domicile": "pire",
+        "exterieur": "pire",
+        "buts_domicile": 0.5,
+        "buts_exterieur": 1.5,
+        "marge": 0.0,
+        "valide": false
+       }
+      ]
+     }
+    }
+   ],
    "candidats": [
     {
      "marche": "home_over_3_5",
      "libelle": "Domicile marque plus de 3,5 buts",
-     "cote": 7.11,
+     "cote": 7.48,
      "probabilite_brute": 0.39390889643048604,
      "probabilite": 0.4124466364310514,
      "calibree": true,
-     "edv": 193.2,
+     "edv": 208.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -23802,11 +23608,11 @@
     {
      "marche": "score_4_3",
      "libelle": "Score exact 4-3",
-     "cote": 75.74,
+     "cote": 80.26,
      "probabilite_brute": 0.026237765560849013,
      "probabilite": 0.03785166962781021,
      "calibree": true,
-     "edv": 186.7,
+     "edv": 203.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -23818,11 +23624,11 @@
     {
      "marche": "handicap_2_1",
      "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
-     "cote": 8.57,
+     "cote": 8.91,
      "probabilite_brute": 0.31280719339111246,
      "probabilite": 0.31780920937158186,
      "calibree": true,
-     "edv": 172.4,
+     "edv": 183.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -23834,11 +23640,11 @@
     {
      "marche": "score_4_2",
      "libelle": "Score exact 4-2",
-     "cote": 41.09,
+     "cote": 43.21,
      "probabilite_brute": 0.046701093873519284,
      "probabilite": 0.06491916103189994,
      "calibree": true,
-     "edv": 166.8,
+     "edv": 180.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -23850,11 +23656,11 @@
     {
      "marche": "score_4_1",
      "libelle": "Score exact 4-1",
-     "cote": 33.42,
+     "cote": 34.87,
      "probabilite_brute": 0.05541610530630586,
      "probabilite": 0.07015890175995769,
      "calibree": true,
-     "edv": 134.5,
+     "edv": 144.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -25285,9 +25091,9 @@
     "marches_cotes_calcules": 92,
     "groupes_non_lus": [
      "1x2_btts",
-     "1x2_total_1.5",
      "1x2_total_2.5",
      "1x2_total_3.5",
+     "1x2_total_4.5",
      "dc_btts",
      "dc_total_1.5",
      "dc_total_2.5",
@@ -25321,11 +25127,11 @@
     {
      "marche": "handicap_-2_2",
      "libelle": "Handicap 3 choix Domicile +2 (2) : Extérieur gagne par 3 buts ou plus",
-     "cote": 14.78,
+     "cote": 14.05,
      "probabilite_brute": 0.22178411501150963,
      "probabilite": 0.24017324628046802,
      "calibree": true,
-     "edv": 255.0,
+     "edv": 237.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -25337,11 +25143,11 @@
     {
      "marche": "score_1_4",
      "libelle": "Score exact 1-4",
-     "cote": 59.83,
+     "cote": 56.78,
      "probabilite_brute": 0.04334999107418743,
      "probabilite": 0.05342164970323233,
      "calibree": true,
-     "edv": 219.6,
+     "edv": 203.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -25353,11 +25159,11 @@
     {
      "marche": "score_0_3",
      "libelle": "Score exact 0-3",
-     "cote": 37.65,
+     "cote": 35.83,
      "probabilite_brute": 0.061911295378557205,
      "probabilite": 0.0757493109947979,
      "calibree": true,
-     "edv": 185.2,
+     "edv": 171.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -25369,11 +25175,11 @@
     {
      "marche": "score_2_4",
      "libelle": "Score exact 2-4",
-     "cote": 68.52,
+     "cote": 65.91,
      "probabilite_brute": 0.02599661501763771,
      "probabilite": 0.037844053711244455,
      "calibree": true,
-     "edv": 159.3,
+     "edv": 149.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -25438,11 +25244,11 @@
     {
      "marche": "score_2_4",
      "libelle": "Score exact 2-4",
-     "cote": 75.04,
+     "cote": 78.7,
      "probabilite_brute": 0.021845287822811636,
      "probabilite": 0.0331239247926087,
      "calibree": true,
-     "edv": 148.6,
+     "edv": 160.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -25455,11 +25261,11 @@
     {
      "marche": "score_4_3",
      "libelle": "Score exact 4-3",
-     "cote": 55.39,
+     "cote": 56.0,
      "probabilite_brute": 0.03606049375381133,
      "probabilite": 0.0439551454159653,
      "calibree": true,
-     "edv": 143.5,
+     "edv": 146.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -26470,11 +26276,11 @@
     {
      "marche": "score_1_3",
      "libelle": "Score exact 1-3",
-     "cote": 37.28,
+     "cote": 36.87,
      "probabilite_brute": 0.021420961683868475,
      "probabilite": 0.032380059902367815,
      "calibree": true,
-     "edv": 20.7,
+     "edv": 19.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -26487,28 +26293,11 @@
     {
      "marche": "score_0_3",
      "libelle": "Score exact 0-3",
-     "cote": 56.75,
+     "cote": 55.92,
      "probabilite_brute": 0.01454570207457564,
      "probabilite": 0.021260782218078797,
      "calibree": true,
-     "edv": 20.7,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "handicap_-2_2",
-     "libelle": "Handicap 3 choix Domicile +2 (2) : Extérieur gagne par 3 buts ou plus",
-     "cote": 29.35,
-     "probabilite_brute": 0.02698148039546529,
-     "probabilite": 0.03854593859870707,
-     "calibree": true,
-     "edv": 13.1,
+     "edv": 18.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -26521,11 +26310,11 @@
     {
      "marche": "score_2_3",
      "libelle": "Score exact 2-3",
-     "cote": 48.92,
+     "cote": 48.5,
      "probabilite_brute": 0.01577296156312029,
      "probabilite": 0.023113608436870742,
      "calibree": true,
-     "edv": 13.1,
+     "edv": 12.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -26543,6 +26332,23 @@
      "probabilite": 0.03524467778203561,
      "calibree": true,
      "edv": 11.5,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_-2_2",
+     "libelle": "Handicap 3 choix Domicile +2 (2) : Extérieur gagne par 3 buts ou plus",
+     "cote": 28.66,
+     "probabilite_brute": 0.02698148039546529,
+     "probabilite": 0.03854593859870707,
+     "calibree": true,
+     "edv": 10.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -26823,11 +26629,11 @@
     {
      "marche": "exact_goals_0",
      "libelle": "Exactement 0 buts",
-     "cote": 28.99,
+     "cote": 29.28,
      "probabilite_brute": 0.048659157555309036,
      "probabilite": 0.06788067238433537,
      "calibree": true,
-     "edv": 96.8,
+     "edv": 98.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -26839,11 +26645,11 @@
     {
      "marche": "score_0_0",
      "libelle": "Score exact 0-0",
-     "cote": 25.68,
+     "cote": 25.94,
      "probabilite_brute": 0.048659157555309036,
      "probabilite": 0.06788067238433537,
      "calibree": true,
-     "edv": 74.3,
+     "edv": 76.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -26855,11 +26661,11 @@
     {
      "marche": "score_0_1",
      "libelle": "Score exact 0-1",
-     "cote": 37.55,
+     "cote": 36.29,
      "probabilite_brute": 0.031222959431323295,
      "probabilite": 0.04155784786476638,
      "calibree": true,
-     "edv": 56.0,
+     "edv": 50.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -26871,11 +26677,11 @@
     {
      "marche": "exact_goals_1",
      "libelle": "Exactement 1 buts",
-     "cote": 8.38,
+     "cote": 8.37,
      "probabilite_brute": 0.14709257835990291,
      "probabilite": 0.16237636817274712,
      "calibree": true,
-     "edv": 36.1,
+     "edv": 35.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -26885,13 +26691,13 @@
      ]
     },
     {
-     "marche": "1x2_X",
-     "libelle": "Match nul",
-     "cote": 7.89,
-     "probabilite_brute": 0.15672142710816822,
-     "probabilite": 0.17040298386348385,
+     "marche": "under_1_5",
+     "libelle": "Moins de 1,5 buts",
+     "cote": 6.58,
+     "probabilite_brute": 0.1957517359152119,
+     "probabilite": 0.2020384516365711,
      "calibree": true,
-     "edv": 34.4,
+     "edv": 32.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -26913,23 +26719,7 @@
    "exterieur": "CSKA Sofia",
    "moteur_utilise": "moteur_v3",
    "moteur_v3": {
-    "statut": "OK",
-    "moteur": "moteur_v3",
-    "statut_global": "PRODUCTION PARALLÈLE — CANDIDAT",
-    "apercu_non_calibre": false,
-    "selection": {}
-   }
-  },
-  {
-   "match_id": "2zk3uq8r8lxiwxy9qxg06qc5w",
-   "date": "2026-12-01",
-   "heure_cameroun": "11:30",
-   "competition": "Inde : I Ligue",
-   "domicile": "Real Kashmir",
-   "exterieur": "Samaleswari",
-   "moteur_utilise": "moteur_v3",
-   "moteur_v3": {
-    "statut": "OK",
+    "statut": "NON_EVALUE : MATCHS_DOMICILE_OU_EXTERIEUR_ABSENTS",
     "moteur": "moteur_v3",
     "statut_global": "PRODUCTION PARALLÈLE — CANDIDAT",
     "apercu_non_calibre": false,
@@ -27375,9 +27165,9 @@
       "marche_moteur": "btts_yes",
       "libelle": null,
       "probabilite": 0.7717,
-      "cote": 1.63,
-      "edge": 0.1581871192732548,
-      "edv": 0.258,
+      "cote": 1.65,
+      "edge": 0.16562344572798615,
+      "edv": 0.273,
       "niveau": "V3_ECHANTILLON_UTILISABLE",
       "robustesse": null,
       "points_de_vigilance": [
@@ -27445,10 +27235,56 @@
       },
       "alternatives_indice": [
        {
+        "marche": "encaisse_exterieur",
+        "marche_moteur": "clean_away_no",
+        "libelle": null,
+        "cote": 1.3,
+        "probabilite": 0.8508143040440853,
+        "indice_performance": {
+         "version": 4,
+         "indice": 1,
+         "sur": 2,
+         "niveau": "ATTENTION",
+         "libelle": "Attention",
+         "phrase": "Tient en moyenne, mais pas dans le pire match.",
+         "moyenne_domicile": {
+          "marque": 1.6,
+          "encaisse": 3.0
+         },
+         "moyenne_exterieur": {
+          "marque": 1.2,
+          "encaisse": 2.6
+         },
+         "pire_domicile": {
+          "marque": 0.0,
+          "encaisse": 3.0
+         },
+         "pire_exterieur": null,
+         "scenarios": [
+          {
+           "domicile": "moyen",
+           "exterieur": null,
+           "buts_domicile": 1.6,
+           "buts_exterieur": null,
+           "marge": 1.1,
+           "valide": true
+          },
+          {
+           "domicile": "pire",
+           "exterieur": null,
+           "buts_domicile": 0.0,
+           "buts_exterieur": null,
+           "marge": -0.5,
+           "valide": false
+          }
+         ]
+        }
+       },
+       {
         "marche": "buts_equipe_domicile_0.5_over",
         "marche_moteur": "home_over_0_5",
         "libelle": null,
-        "cote": 1.28,
+        "cote": 1.29,
         "probabilite": 0.8508143040440853,
         "indice_performance": {
          "version": 4,
@@ -27492,7 +27328,7 @@
        }
       ],
       "justification": {
-       "resume": "Probabilité calibrée 77 % contre 61 % selon la cote 1,63 · marge +25,8 % · 5 matchs au même lieu.",
+       "resume": "Probabilité calibrée 77 % contre 61 % selon la cote 1,65 · marge +27,3 % · 5 matchs au même lieu.",
        "preuves": [
         {
          "type": "v3_controle_saison",
@@ -27504,13 +27340,13 @@
         },
         {
          "type": "ev_percentage",
-         "valeur": 25.8,
-         "texte": "Le prix proposé laisse 25,8 % de marge par rapport à l'estimation calibrée."
+         "valeur": 27.3,
+         "texte": "Le prix proposé laisse 27,3 % de marge par rapport à l'estimation calibrée."
         }
        ],
        "explication": {
         "alertes": [
-         "Écart inhabituel avec le marché : +15,8 points.",
+         "Écart inhabituel avec le marché : +16,6 points.",
          "Buts attendus extrêmes : 4,38 buts au total."
         ],
         "blocs": [
@@ -27604,8 +27440,8 @@
          {
           "titre": "Face à la cote",
           "lignes": [
-           "Cote 1,63 → 61,3 % selon le bookmaker ; écart +15,8 points.",
-           "Marge = 1,63 × 0,158 = +25,8 % (seuil 5 % à cette probabilité)."
+           "Cote 1,65 → 60,6 % selon le bookmaker ; écart +16,6 points.",
+           "Marge = 1,65 × 0,166 = +27,3 % (seuil 5 % à cette probabilité)."
           ]
          },
          {
@@ -27621,8 +27457,8 @@
          {
           "titre": "Pourquoi ce marché",
           "lignes": [
-           "Probabilité estimée : 77,2 %, contre 61,3 % selon la cote (écart de +15,8 points).",
-           "Marge estimée : +25,8 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « les deux marquent »."
+           "Probabilité estimée : 77,2 %, contre 60,6 % selon la cote (écart de +16,6 points).",
+           "Marge estimée : +27,3 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « les deux marquent »."
           ]
          },
          {
@@ -27643,18 +27479,18 @@
        },
        "donnees_suffisantes": true,
        "bibliotheque": {
-        "ev_percentage": 25.8
+        "ev_percentage": 27.3
        }
       }
      },
      "P2": {
-      "marche": "encaisse_exterieur",
-      "marche_moteur": "clean_away_no",
+      "marche": "over_under_total_1.5_over",
+      "marche_moteur": "over_1_5",
       "libelle": null,
-      "probabilite": 0.8508,
-      "cote": 1.29,
-      "edge": 0.07562050559447298,
-      "edv": 0.098,
+      "probabilite": 0.8883,
+      "cote": 1.26,
+      "edge": 0.09462364066449414,
+      "edv": 0.11900000000000001,
       "niveau": "V3_ECHANTILLON_UTILISABLE",
       "robustesse": null,
       "points_de_vigilance": [
@@ -27664,11 +27500,11 @@
       "apercu_non_calibre": false,
       "indice_performance": {
        "version": 4,
-       "indice": 1,
-       "sur": 2,
-       "niveau": "ATTENTION",
-       "libelle": "Attention",
-       "phrase": "Tient en moyenne, mais pas dans le pire match.",
+       "indice": 4,
+       "sur": 4,
+       "niveau": "SUR",
+       "libelle": "Sûr",
+       "phrase": "Validé dans 4 scénarios sur 4.",
        "moyenne_domicile": {
         "marque": 1.6,
         "encaisse": 3.0
@@ -27678,35 +27514,100 @@
         "encaisse": 2.6
        },
        "pire_domicile": {
-        "marque": 0.0,
-        "encaisse": 3.0
+        "marque": 1.0,
+        "encaisse": 1.0
        },
-       "pire_exterieur": null,
+       "pire_exterieur": {
+        "marque": 0.0,
+        "encaisse": 2.0
+       },
        "scenarios": [
         {
          "domicile": "moyen",
-         "exterieur": null,
-         "buts_domicile": 1.6,
-         "buts_exterieur": null,
-         "marge": 1.1,
+         "exterieur": "moyen",
+         "buts_domicile": 2.1,
+         "buts_exterieur": 2.1,
+         "marge": 2.7,
          "valide": true
         },
         {
          "domicile": "pire",
-         "exterieur": null,
-         "buts_domicile": 0.0,
-         "buts_exterieur": null,
-         "marge": -0.5,
-         "valide": false
+         "exterieur": "moyen",
+         "buts_domicile": 1.8,
+         "buts_exterieur": 1.1,
+         "marge": 1.4,
+         "valide": true
+        },
+        {
+         "domicile": "moyen",
+         "exterieur": "pire",
+         "buts_domicile": 1.8,
+         "buts_exterieur": 1.5,
+         "marge": 1.8,
+         "valide": true
+        },
+        {
+         "domicile": "pire",
+         "exterieur": "pire",
+         "buts_domicile": 1.5,
+         "buts_exterieur": 0.5,
+         "marge": 0.5,
+         "valide": true
         }
        ]
       },
       "alternatives_indice": [
        {
+        "marche": "encaisse_exterieur",
+        "marche_moteur": "clean_away_no",
+        "libelle": null,
+        "cote": 1.3,
+        "probabilite": 0.8508143040440853,
+        "indice_performance": {
+         "version": 4,
+         "indice": 1,
+         "sur": 2,
+         "niveau": "ATTENTION",
+         "libelle": "Attention",
+         "phrase": "Tient en moyenne, mais pas dans le pire match.",
+         "moyenne_domicile": {
+          "marque": 1.6,
+          "encaisse": 3.0
+         },
+         "moyenne_exterieur": {
+          "marque": 1.2,
+          "encaisse": 2.6
+         },
+         "pire_domicile": {
+          "marque": 0.0,
+          "encaisse": 3.0
+         },
+         "pire_exterieur": null,
+         "scenarios": [
+          {
+           "domicile": "moyen",
+           "exterieur": null,
+           "buts_domicile": 1.6,
+           "buts_exterieur": null,
+           "marge": 1.1,
+           "valide": true
+          },
+          {
+           "domicile": "pire",
+           "exterieur": null,
+           "buts_domicile": 0.0,
+           "buts_exterieur": null,
+           "marge": -0.5,
+           "valide": false
+          }
+         ]
+        }
+       },
+       {
         "marche": "buts_equipe_domicile_0.5_over",
         "marche_moteur": "home_over_0_5",
         "libelle": null,
-        "cote": 1.28,
+        "cote": 1.29,
         "probabilite": 0.8508143040440853,
         "indice_performance": {
          "version": 4,
@@ -27750,20 +27651,20 @@
        }
       ],
       "justification": {
-       "resume": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,8 % · 5 matchs au même lieu.",
+       "resume": "Probabilité calibrée 89 % contre 79 % selon la cote 1,26 · marge +11,9 % · 5 matchs au même lieu.",
        "preuves": [
         {
          "type": "v3_controle_saison",
-         "texte": "H Jerusalem marque plus de 0,5 but dans 80% de ses matchs à ce lieu ; Hapoel Haifa encaisse plus de 0,5 but dans 100% de ses matchs à son lieu ; H Jerusalem marque plus de 0,5 but dans 82% de ses matchs de la saison ; buts attendus de H Jerusalem (moyennes simples) : 2,10"
+         "texte": "+1,5 chacun à son lieu : 100% / 100% ; saison complète +1,5 : 91% / 91% ; total attendu (moyennes simples) : 4,20 buts"
         },
         {
          "type": "v3_forme_recente",
-         "texte": "H Jerusalem marque plus de 0,5 but dans 5 de ses 6 derniers ; Hapoel Haifa encaisse plus de 0,5 but dans 6 de ses 6 derniers"
+         "texte": "au-dessus de la ligne sur les 6 derniers : 6 (H Jerusalem) / 6 (Hapoel Haifa)"
         },
         {
          "type": "ev_percentage",
-         "valeur": 9.8,
-         "texte": "Le prix proposé laisse 9,8 % de marge par rapport à l'estimation calibrée."
+         "valeur": 11.9,
+         "texte": "Le prix proposé laisse 11,9 % de marge par rapport à l'estimation calibrée."
         }
        ],
        "explication": {
@@ -27853,16 +27754,16 @@
          {
           "titre": "Probabilité",
           "lignes": [
-           "Extérieur encaisse au moins un but : 85,1 %.",
-           "Probabilité que le domicile marque.",
+           "Plus de 1,5 buts : 88,8 %.",
+           "Somme des scores avec au moins 2 buts.",
            "Scores les plus probables : 2-2 (7,2 %), 2-1 (6,8 %)."
           ]
          },
          {
           "titre": "Face à la cote",
           "lignes": [
-           "Cote 1,29 → 77,5 % selon le bookmaker ; écart +7,6 points.",
-           "Marge = 1,29 × 0,076 = +9,8 % (seuil 5 % à cette probabilité)."
+           "Cote 1,26 → 79,4 % selon le bookmaker ; écart +9,5 points.",
+           "Marge = 1,26 × 0,095 = +11,9 % (seuil 5 % à cette probabilité)."
           ]
          },
          {
@@ -27870,7 +27771,7 @@
           "lignes": [
            "Cote dans la fenêtre 1,26 – 1,74 : oui.",
            "Dispersion des buts : 1,00 (accepté).",
-           "Double contrôle « Buts domicile - plus de 0.5 » passé : H Jerusalem marque plus de 0,5 but dans 80% de ses matchs à ce lieu ; Hapoel Haifa encaisse plus de 0,5 but dans 100% de ses matchs à son lieu ; H Jerusalem marque plus de 0,5 but dans 82% de ses matchs de la saison ; buts attendus de H Jerusalem (moyennes simples) : 2,10 ; H Jerusalem marque plus de 0,5 but dans 5 de ses 6 derniers ; Hapoel Haifa encaisse plus de 0,5 but dans 6 de ses 6 derniers.",
+           "Double contrôle « Plus de 1.5 buts » passé : +1,5 chacun à son lieu : 100% / 100% ; saison complète +1,5 : 91% / 91% ; total attendu (moyennes simples) : 4,20 buts ; au-dessus de la ligne sur les 6 derniers : 6 (H Jerusalem) / 6 (Hapoel Haifa).",
            "5 matchs au même lieu : échantillon suffisant.",
            "Calibration : prête."
           ]
@@ -27878,19 +27779,21 @@
          {
           "titre": "Pourquoi ce marché",
           "lignes": [
-           "Probabilité estimée : 85,1 %, contre 77,5 % selon la cote (écart de +7,6 points).",
-           "Marge estimée : +9,8 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts du domicile »."
+           "Probabilité estimée : 88,8 %, contre 79,4 % selon la cote (écart de +9,5 points).",
+           "Marge estimée : +11,9 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
           ]
          },
          {
           "titre": "Indice de performance",
           "lignes": [
-           "Indice : Attention. Tient en moyenne, mais pas dans le pire match.",
-           "Ce marché ne dépend que d'une équipe : 2 scénarios (moyen et pire de cette équipe), l'autre équipe n'entre pas.",
-           "H Jerusalem à domicile : moyenne simple 1,60 marqué(s) et 3,00 encaissé(s) ; pire score 0-3.",
+           "Indice 4/4 : Sûr. Le marché est validé dans 4 scénarios sur 4.",
+           "H Jerusalem à domicile : moyenne simple 1,60 marqué(s) et 3,00 encaissé(s) ; pire score 1-1.",
+           "Hapoel Haifa à l'extérieur : moyenne simple 1,20 marqué(s) et 2,60 encaissé(s) ; pire score 2-0.",
            "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-           "H Jerusalem moyen : 1,60 → marge +1,10 but : validé.",
-           "H Jerusalem pire : 0,00 → marge −0,50 but : non validé.",
+           "H Jerusalem moyen : 2,10 / Hapoel Haifa moyen : 2,10 (total 4,20) → marge +2,70 but : validé.",
+           "H Jerusalem pire : 1,80 / Hapoel Haifa moyen : 1,10 (total 2,90) → marge +1,40 but : validé.",
+           "H Jerusalem moyen : 1,80 / Hapoel Haifa pire : 1,50 (total 3,30) → marge +1,80 but : validé.",
+           "H Jerusalem pire : 1,50 / Hapoel Haifa pire : 0,50 (total 2,00) → marge +0,50 but : validé.",
            "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
           ]
          }
@@ -27898,7 +27801,7 @@
        },
        "donnees_suffisantes": true,
        "bibliotheque": {
-        "ev_percentage": 9.8
+        "ev_percentage": 11.9
        }
       }
      }
@@ -28376,9 +28279,9 @@
       "marche_moteur": "over_2_5",
       "libelle": null,
       "probabilite": 0.666,
-      "cote": 1.71,
-      "edge": 0.08122176127050518,
-      "edv": 0.139,
+      "cote": 1.69,
+      "edge": 0.07430110657657107,
+      "edv": 0.126,
       "niveau": "V3_ECHANTILLON_SOLIDE",
       "robustesse": null,
       "points_de_vigilance": [
@@ -28446,7 +28349,7 @@
       },
       "alternatives_indice": [],
       "justification": {
-       "resume": "Probabilité calibrée 67 % contre 58 % selon la cote 1,71 · marge +13,9 % · 8 matchs au même lieu.",
+       "resume": "Probabilité calibrée 67 % contre 59 % selon la cote 1,69 · marge +12,6 % · 8 matchs au même lieu.",
        "preuves": [
         {
          "type": "v3_controle_saison",
@@ -28458,8 +28361,8 @@
         },
         {
          "type": "ev_percentage",
-         "valeur": 13.9,
-         "texte": "Le prix proposé laisse 13,9 % de marge par rapport à l'estimation calibrée."
+         "valeur": 12.6,
+         "texte": "Le prix proposé laisse 12,6 % de marge par rapport à l'estimation calibrée."
         }
        ],
        "explication": {
@@ -28585,8 +28488,8 @@
          {
           "titre": "Face à la cote",
           "lignes": [
-           "Cote 1,71 → 58,5 % selon le bookmaker ; écart +8,1 points.",
-           "Marge = 1,71 × 0,081 = +13,9 % (seuil 10 % à cette probabilité)."
+           "Cote 1,69 → 59,2 % selon le bookmaker ; écart +7,4 points.",
+           "Marge = 1,69 × 0,074 = +12,6 % (seuil 10 % à cette probabilité)."
           ]
          },
          {
@@ -28602,8 +28505,8 @@
          {
           "titre": "Pourquoi ce marché",
           "lignes": [
-           "Probabilité estimée : 66,6 %, contre 58,5 % selon la cote (écart de +8,1 points).",
-           "Marge estimée : +13,9 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
+           "Probabilité estimée : 66,6 %, contre 59,2 % selon la cote (écart de +7,4 points).",
+           "Marge estimée : +12,6 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
           ]
          },
          {
@@ -28624,7 +28527,7 @@
        },
        "donnees_suffisantes": true,
        "bibliotheque": {
-        "ev_percentage": 13.9
+        "ev_percentage": 12.6
        }
       }
      }
@@ -28714,9 +28617,9 @@
       "marche_moteur": "under_3_5",
       "libelle": null,
       "probabilite": 0.7882,
-      "cote": 1.4,
-      "edge": 0.07389422513662403,
-      "edv": 0.10300000000000001,
+      "cote": 1.42,
+      "edge": 0.08395458730966221,
+      "edv": 0.11900000000000001,
       "niveau": "V3_ECHANTILLON_SOLIDE",
       "robustesse": null,
       "points_de_vigilance": [
@@ -28784,7 +28687,7 @@
       },
       "alternatives_indice": [],
       "justification": {
-       "resume": "Probabilité calibrée 79 % contre 71 % selon la cote 1,40 · marge +10,3 % · 8 matchs au même lieu.",
+       "resume": "Probabilité calibrée 79 % contre 70 % selon la cote 1,42 · marge +11,9 % · 8 matchs au même lieu.",
        "preuves": [
         {
          "type": "v3_controle_saison",
@@ -28796,8 +28699,8 @@
         },
         {
          "type": "ev_percentage",
-         "valeur": 10.3,
-         "texte": "Le prix proposé laisse 10,3 % de marge par rapport à l'estimation calibrée."
+         "valeur": 11.9,
+         "texte": "Le prix proposé laisse 11,9 % de marge par rapport à l'estimation calibrée."
         }
        ],
        "explication": {
@@ -28925,8 +28828,8 @@
          {
           "titre": "Face à la cote",
           "lignes": [
-           "Cote 1,40 → 71,4 % selon le bookmaker ; écart +7,4 points.",
-           "Marge = 1,40 × 0,074 = +10,3 % (seuil 5 % à cette probabilité)."
+           "Cote 1,42 → 70,4 % selon le bookmaker ; écart +8,4 points.",
+           "Marge = 1,42 × 0,084 = +11,9 % (seuil 5 % à cette probabilité)."
           ]
          },
          {
@@ -28942,8 +28845,8 @@
          {
           "titre": "Pourquoi ce marché",
           "lignes": [
-           "Probabilité estimée : 78,8 %, contre 71,4 % selon la cote (écart de +7,4 points).",
-           "Marge estimée : +10,3 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
+           "Probabilité estimée : 78,8 %, contre 70,4 % selon la cote (écart de +8,4 points).",
+           "Marge estimée : +11,9 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
           ]
          },
          {
@@ -28964,7 +28867,7 @@
        },
        "donnees_suffisantes": true,
        "bibliotheque": {
-        "ev_percentage": 10.3
+        "ev_percentage": 11.9
        }
       }
      }
@@ -29309,9 +29212,9 @@
       "marche_moteur": "away_under_1_5",
       "libelle": null,
       "probabilite": 0.7732,
-      "cote": 1.57,
-      "edge": 0.13626481168305193,
-      "edv": 0.214,
+      "cote": 1.55,
+      "edge": 0.12804619651970695,
+      "edv": 0.198,
       "niveau": "V3_ECHANTILLON_SOLIDE",
       "robustesse": null,
       "points_de_vigilance": [
@@ -29360,7 +29263,7 @@
       },
       "alternatives_indice": [],
       "justification": {
-       "resume": "Probabilité calibrée 77 % contre 64 % selon la cote 1,57 · marge +21,4 % · 8 matchs au même lieu.",
+       "resume": "Probabilité calibrée 77 % contre 65 % selon la cote 1,55 · marge +19,8 % · 8 matchs au même lieu.",
        "preuves": [
         {
          "type": "v3_controle_saison",
@@ -29372,13 +29275,13 @@
         },
         {
          "type": "ev_percentage",
-         "valeur": 21.4,
-         "texte": "Le prix proposé laisse 21,4 % de marge par rapport à l'estimation calibrée."
+         "valeur": 19.8,
+         "texte": "Le prix proposé laisse 19,8 % de marge par rapport à l'estimation calibrée."
         }
        ],
        "explication": {
         "alertes": [
-         "Écart inhabituel avec le marché : +13,6 points."
+         "Écart inhabituel avec le marché : +12,8 points."
         ],
         "blocs": [
          {
@@ -29501,8 +29404,8 @@
          {
           "titre": "Face à la cote",
           "lignes": [
-           "Cote 1,57 → 63,7 % selon le bookmaker ; écart +13,6 points.",
-           "Marge = 1,57 × 0,136 = +21,4 % (seuil 5 % à cette probabilité)."
+           "Cote 1,55 → 64,5 % selon le bookmaker ; écart +12,8 points.",
+           "Marge = 1,55 × 0,128 = +19,8 % (seuil 5 % à cette probabilité)."
           ]
          },
          {
@@ -29518,8 +29421,8 @@
          {
           "titre": "Pourquoi ce marché",
           "lignes": [
-           "Probabilité estimée : 77,3 %, contre 63,7 % selon la cote (écart de +13,6 points).",
-           "Marge estimée : +21,4 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
+           "Probabilité estimée : 77,3 %, contre 64,5 % selon la cote (écart de +12,8 points).",
+           "Marge estimée : +19,8 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
           ]
          },
          {
@@ -29538,7 +29441,7 @@
        },
        "donnees_suffisantes": true,
        "bibliotheque": {
-        "ev_percentage": 21.4
+        "ev_percentage": 19.8
        }
       }
      }
@@ -29904,9 +29807,9 @@
       "marche_moteur": "over_2_5",
       "libelle": null,
       "probabilite": 0.7375,
-      "cote": 1.68,
-      "edge": 0.14229343555062413,
-      "edv": 0.239,
+      "cote": 1.7,
+      "edge": 0.14929623667107228,
+      "edv": 0.254,
       "niveau": "V3_ECHANTILLON_UTILISABLE",
       "robustesse": null,
       "points_de_vigilance": [
@@ -29974,7 +29877,7 @@
       },
       "alternatives_indice": [],
       "justification": {
-       "resume": "Probabilité calibrée 74 % contre 60 % selon la cote 1,68 · marge +23,9 % · 6 matchs au même lieu.",
+       "resume": "Probabilité calibrée 74 % contre 59 % selon la cote 1,70 · marge +25,4 % · 6 matchs au même lieu.",
        "preuves": [
         {
          "type": "v3_controle_saison",
@@ -29986,13 +29889,13 @@
         },
         {
          "type": "ev_percentage",
-         "valeur": 23.9,
-         "texte": "Le prix proposé laisse 23,9 % de marge par rapport à l'estimation calibrée."
+         "valeur": 25.4,
+         "texte": "Le prix proposé laisse 25,4 % de marge par rapport à l'estimation calibrée."
         }
        ],
        "explication": {
         "alertes": [
-         "Écart inhabituel avec le marché : +14,2 points.",
+         "Écart inhabituel avec le marché : +14,9 points.",
          "Buts attendus extrêmes : 4,08 buts au total."
         ],
         "blocs": [
@@ -30096,8 +29999,8 @@
          {
           "titre": "Face à la cote",
           "lignes": [
-           "Cote 1,68 → 59,5 % selon le bookmaker ; écart +14,2 points.",
-           "Marge = 1,68 × 0,142 = +23,9 % (seuil 5 % à cette probabilité)."
+           "Cote 1,70 → 58,8 % selon le bookmaker ; écart +14,9 points.",
+           "Marge = 1,70 × 0,149 = +25,4 % (seuil 5 % à cette probabilité)."
           ]
          },
          {
@@ -30113,8 +30016,8 @@
          {
           "titre": "Pourquoi ce marché",
           "lignes": [
-           "Probabilité estimée : 73,8 %, contre 59,5 % selon la cote (écart de +14,2 points).",
-           "Marge estimée : +23,9 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
+           "Probabilité estimée : 73,8 %, contre 58,8 % selon la cote (écart de +14,9 points).",
+           "Marge estimée : +25,4 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
           ]
          },
          {
@@ -30135,7 +30038,7 @@
        },
        "donnees_suffisantes": true,
        "bibliotheque": {
-        "ev_percentage": 23.9
+        "ev_percentage": 25.4
        }
       }
      }
@@ -30730,6 +30633,22 @@
    "competition": "Bosnie-Herzégovine : Première Ligue",
    "domicile": "BSK Banja Luka",
    "exterieur": "Siroki Brije",
+   "moteur_utilise": "moteur_v3",
+   "moteur_v3": {
+    "statut": "OK",
+    "moteur": "moteur_v3",
+    "statut_global": "PRODUCTION PARALLÈLE — CANDIDAT",
+    "apercu_non_calibre": false,
+    "selection": {}
+   }
+  },
+  {
+   "match_id": "7bhm7jg7o43p365sgzmzhg7bo",
+   "date": "2026-12-02",
+   "heure_cameroun": "16:00",
+   "competition": "Jordanie : Division 1",
+   "domicile": "Doqarah",
+   "exterieur": "Al-Baqaa",
    "moteur_utilise": "moteur_v3",
    "moteur_v3": {
     "statut": "OK",
@@ -36870,7 +36789,7 @@
           "lignes": [
            "P Siedlce à domicile (9) : 1-1, 1-2, 1-0, 2-0, 2-1, 1-3, 3-4, 1-1, 2-1 → marque 1,56, encaisse 1,44 par match.",
            "M. Legnica à l'extérieur (6) : 0-2, 0-3, 2-1, 1-0, 1-1, 1-1 → marque 1,33, encaisse 0,83 par match.",
-           "Classement : P Siedlce non disponible dans les données V3 ; M. Legnica non disponible dans les données V3."
+           "Classement : P Siedlce 13 ; M. Legnica 6."
           ]
          },
          {
@@ -38062,263 +37981,19 @@
     "apercu_non_calibre": false,
     "selection": {
      "P1": {
-      "marche": "buts_equipe_domicile_1.5_over",
-      "marche_moteur": "home_over_1_5",
+      "marche": "over_under_total_2.5_over",
+      "marche_moteur": "over_2_5",
       "libelle": null,
-      "probabilite": 0.793,
-      "cote": 1.7,
-      "edge": 0.2047176164275606,
-      "edv": 0.348,
+      "probabilite": 0.8175,
+      "cote": 1.46,
+      "edge": 0.13257012709975924,
+      "edv": 0.19399999999999998,
       "niveau": "V3_ECHANTILLON_SOLIDE",
       "robustesse": null,
       "points_de_vigilance": [
        "Moteur V3 en production parallèle : candidat, non promu comme moteur principal."
       ],
       "rang": "P1",
-      "apercu_non_calibre": false,
-      "indice_performance": {
-       "version": 4,
-       "indice": 1,
-       "sur": 2,
-       "niveau": "ATTENTION",
-       "libelle": "Attention",
-       "phrase": "Tient en moyenne, mais pas dans le pire match.",
-       "moyenne_domicile": {
-        "marque": 2.333,
-        "encaisse": 1.667
-       },
-       "moyenne_exterieur": {
-        "marque": 1.5,
-        "encaisse": 2.5
-       },
-       "pire_domicile": {
-        "marque": 0.0,
-        "encaisse": 2.0
-       },
-       "pire_exterieur": null,
-       "scenarios": [
-        {
-         "domicile": "moyen",
-         "exterieur": null,
-         "buts_domicile": 2.333,
-         "buts_exterieur": null,
-         "marge": 0.833,
-         "valide": true
-        },
-        {
-         "domicile": "pire",
-         "exterieur": null,
-         "buts_domicile": 0.0,
-         "buts_exterieur": null,
-         "marge": -1.5,
-         "valide": false
-        }
-       ]
-      },
-      "alternatives_indice": [],
-      "justification": {
-       "resume": "Probabilité calibrée 79 % contre 59 % selon la cote 1,70 · marge +34,8 % · 8 matchs au même lieu.",
-       "preuves": [
-        {
-         "type": "v3_controle_saison",
-         "texte": "Helmond marque plus de 1,5 but dans 67% de ses matchs à ce lieu ; Jong Utrecht encaisse plus de 1,5 but dans 88% de ses matchs à son lieu ; Helmond marque plus de 1,5 but dans 50% de ses matchs de la saison ; buts attendus de Helmond (moyennes simples) : 2,42"
-        },
-        {
-         "type": "v3_forme_recente",
-         "texte": "Helmond marque plus de 1,5 but dans 4 de ses 6 derniers ; Jong Utrecht encaisse plus de 1,5 but dans 4 de ses 6 derniers"
-        },
-        {
-         "type": "ev_percentage",
-         "valeur": 34.8,
-         "texte": "Le prix proposé laisse 34,8 % de marge par rapport à l'estimation calibrée."
-        }
-       ],
-       "explication": {
-        "alertes": [
-         "Écart inhabituel avec le marché : +20,5 points.",
-         "Buts attendus extrêmes : 4,87 buts au total."
-        ],
-        "blocs": [
-         {
-          "titre": "Données",
-          "historiques": [
-           {
-            "equipe": "Helmond",
-            "domicile": true,
-            "matchs": [
-             {
-              "dom": 1,
-              "ext": 1,
-              "res": "N"
-             },
-             {
-              "dom": 1,
-              "ext": 1,
-              "res": "N"
-             },
-             {
-              "dom": 4,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 3,
-              "ext": 1,
-              "res": "V"
-             },
-             {
-              "dom": 2,
-              "ext": 2,
-              "res": "N"
-             },
-             {
-              "dom": 0,
-              "ext": 2,
-              "res": "D"
-             },
-             {
-              "dom": 3,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 2,
-              "ext": 3,
-              "res": "D"
-             },
-             {
-              "dom": 5,
-              "ext": 1,
-              "res": "V"
-             }
-            ]
-           },
-           {
-            "equipe": "Jong Utrecht",
-            "domicile": false,
-            "matchs": [
-             {
-              "dom": 2,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 2,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 2,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 2,
-              "ext": 3,
-              "res": "V"
-             },
-             {
-              "dom": 2,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 6,
-              "ext": 2,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 1,
-              "res": "N"
-             },
-             {
-              "dom": 3,
-              "ext": 2,
-              "res": "D"
-             }
-            ]
-           }
-          ],
-          "lignes": [
-           "Helmond à domicile (9) : 1-1, 1-1, 4-2, 3-1, 2-2, 0-2, 3-2, 2-3, 5-1 → marque 2,33, encaisse 1,67 par match.",
-           "Jong Utrecht à l'extérieur (8) : 2-1, 2-1, 2-1, 2-3, 2-1, 6-2, 1-1, 3-2 → marque 1,50, encaisse 2,50 par match.",
-           "Classement : Helmond 18 ; Jong Utrecht 19."
-          ]
-         },
-         {
-          "titre": "Buts attendus",
-          "lignes": [
-           "Helmond — buts marqués attendus : 3,18 ; buts encaissés attendus : 1,69.",
-           "Jong Utrecht — buts marqués attendus : 1,69 ; buts encaissés attendus : 3,18."
-          ]
-         },
-         {
-          "titre": "Probabilité",
-          "lignes": [
-           "Domicile marque plus de 1,5 but : 79,3 %.",
-           "Probabilité que le domicile marque au moins 2 buts, avec ses seuls buts attendus.",
-           "Scores les plus probables : 3-1 (7,0 %), 2-1 (6,6 %)."
-          ]
-         },
-         {
-          "titre": "Face à la cote",
-          "lignes": [
-           "Cote 1,70 → 58,8 % selon le bookmaker ; écart +20,5 points.",
-           "Marge = 1,70 × 0,205 = +34,8 % (seuil 5 % à cette probabilité)."
-          ]
-         },
-         {
-          "titre": "Contrôles",
-          "lignes": [
-           "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-           "Dispersion des buts : 1,15 (accepté).",
-           "Double contrôle « Buts domicile - plus de 1.5 » passé : Helmond marque plus de 1,5 but dans 67% de ses matchs à ce lieu ; Jong Utrecht encaisse plus de 1,5 but dans 88% de ses matchs à son lieu ; Helmond marque plus de 1,5 but dans 50% de ses matchs de la saison ; buts attendus de Helmond (moyennes simples) : 2,42 ; Helmond marque plus de 1,5 but dans 4 de ses 6 derniers ; Jong Utrecht encaisse plus de 1,5 but dans 4 de ses 6 derniers.",
-           "8 matchs au même lieu : échantillon suffisant.",
-           "Calibration : prête."
-          ]
-         },
-         {
-          "titre": "Pourquoi ce marché",
-          "lignes": [
-           "Probabilité estimée : 79,3 %, contre 58,8 % selon la cote (écart de +20,5 points).",
-           "Marge estimée : +34,8 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts du domicile »."
-          ]
-         },
-         {
-          "titre": "Indice de performance",
-          "lignes": [
-           "Indice : Attention. Tient en moyenne, mais pas dans le pire match.",
-           "Ce marché ne dépend que d'une équipe : 2 scénarios (moyen et pire de cette équipe), l'autre équipe n'entre pas.",
-           "Helmond à domicile : moyenne simple 2,33 marqué(s) et 1,67 encaissé(s) ; pire score 0-2.",
-           "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-           "Helmond moyen : 2,33 → marge +0,83 but : validé.",
-           "Helmond pire : 0,00 → marge −1,50 but : non validé.",
-           "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
-          ]
-         }
-        ]
-       },
-       "donnees_suffisantes": true,
-       "bibliotheque": {
-        "ev_percentage": 34.8
-       }
-      }
-     },
-     "P2": {
-      "marche": "over_under_total_2.5_over",
-      "marche_moteur": "over_2_5",
-      "libelle": null,
-      "probabilite": 0.8175,
-      "cote": 1.44,
-      "edge": 0.12305718950462985,
-      "edv": 0.177,
-      "niveau": "V3_ECHANTILLON_SOLIDE",
-      "robustesse": null,
-      "points_de_vigilance": [
-       "Moteur V3 en production parallèle : candidat, non promu comme moteur principal."
-      ],
-      "rang": "P2",
       "apercu_non_calibre": false,
       "indice_performance": {
        "version": 4,
@@ -38378,9 +38053,75 @@
         }
        ]
       },
-      "alternatives_indice": [],
+      "alternatives_indice": [
+       {
+        "marche": "btts_oui",
+        "marche_moteur": "btts_yes",
+        "libelle": null,
+        "cote": 1.41,
+        "probabilite": 0.7505858187866525,
+        "indice_performance": {
+         "version": 4,
+         "indice": 3,
+         "sur": 4,
+         "niveau": "RECOMMANDE",
+         "libelle": "Recommandé",
+         "phrase": "Validé dans 3 scénarios sur 4.",
+         "moyenne_domicile": {
+          "marque": 2.333,
+          "encaisse": 1.667
+         },
+         "moyenne_exterieur": {
+          "marque": 1.5,
+          "encaisse": 2.5
+         },
+         "pire_domicile": {
+          "marque": 0.0,
+          "encaisse": 2.0
+         },
+         "pire_exterieur": {
+          "marque": 1.0,
+          "encaisse": 1.0
+         },
+         "scenarios": [
+          {
+           "domicile": "moyen",
+           "exterieur": "moyen",
+           "buts_domicile": 2.417,
+           "buts_exterieur": 1.583,
+           "marge": 1.083,
+           "valide": true
+          },
+          {
+           "domicile": "pire",
+           "exterieur": "moyen",
+           "buts_domicile": 3.75,
+           "buts_exterieur": 1.25,
+           "marge": 0.75,
+           "valide": true
+          },
+          {
+           "domicile": "moyen",
+           "exterieur": "pire",
+           "buts_domicile": 1.667,
+           "buts_exterieur": 1.333,
+           "marge": 0.833,
+           "valide": true
+          },
+          {
+           "domicile": "pire",
+           "exterieur": "pire",
+           "buts_domicile": 0.5,
+           "buts_exterieur": 1.5,
+           "marge": 0.0,
+           "valide": false
+          }
+         ]
+        }
+       }
+      ],
       "justification": {
-       "resume": "Probabilité calibrée 82 % contre 69 % selon la cote 1,44 · marge +17,7 % · 8 matchs au même lieu.",
+       "resume": "Probabilité calibrée 82 % contre 68 % selon la cote 1,46 · marge +19,4 % · 8 matchs au même lieu.",
        "preuves": [
         {
          "type": "v3_controle_saison",
@@ -38392,13 +38133,13 @@
         },
         {
          "type": "ev_percentage",
-         "valeur": 17.7,
-         "texte": "Le prix proposé laisse 17,7 % de marge par rapport à l'estimation calibrée."
+         "valeur": 19.4,
+         "texte": "Le prix proposé laisse 19,4 % de marge par rapport à l'estimation calibrée."
         }
        ],
        "explication": {
         "alertes": [
-         "Écart inhabituel avec le marché : +12,3 points.",
+         "Écart inhabituel avec le marché : +13,3 points.",
          "Buts attendus extrêmes : 4,87 buts au total."
         ],
         "blocs": [
@@ -38527,8 +38268,8 @@
          {
           "titre": "Face à la cote",
           "lignes": [
-           "Cote 1,44 → 69,4 % selon le bookmaker ; écart +12,3 points.",
-           "Marge = 1,44 × 0,123 = +17,7 % (seuil 5 % à cette probabilité)."
+           "Cote 1,46 → 68,5 % selon le bookmaker ; écart +13,3 points.",
+           "Marge = 1,46 × 0,133 = +19,4 % (seuil 5 % à cette probabilité)."
           ]
          },
          {
@@ -38544,8 +38285,8 @@
          {
           "titre": "Pourquoi ce marché",
           "lignes": [
-           "Probabilité estimée : 81,8 %, contre 69,4 % selon la cote (écart de +12,3 points).",
-           "Marge estimée : +17,7 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
+           "Probabilité estimée : 81,8 %, contre 68,5 % selon la cote (écart de +13,3 points).",
+           "Marge estimée : +19,4 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
           ]
          },
          {
@@ -38566,7 +38307,7 @@
        },
        "donnees_suffisantes": true,
        "bibliotheque": {
-        "ev_percentage": 17.7
+        "ev_percentage": 19.4
        }
       }
      }
