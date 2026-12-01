@@ -1,16 +1,16 @@
 {
- "genere_le": "2026-11-30T03:33:40Z",
+ "genere_le": "2026-12-01T07:52:18Z",
  "avertissement": "Aucun indice n'est présenté comme fiable tant que son statut n'est pas « validé » ET que sa borne basse réelle n'atteint pas son objectif. Les chiffres de l'étude historique sont affichés à part du suivi réel.",
  "alerte_registre": [],
  "global": {
   "paris_distincts": {
-   "matchs": 507,
-   "gagnes": 334,
-   "perdus": 173,
-   "taux": 0.6588,
-   "wilson_bas_95": 0.6165
+   "matchs": 515,
+   "gagnes": 339,
+   "perdus": 176,
+   "taux": 0.6583,
+   "wilson_bas_95": 0.6163
   },
-  "matchs_distincts": 507,
+  "matchs_distincts": 515,
   "matchs_avec_plusieurs_indices": 0,
   "doublons_ecartes": 0,
   "par_semaine": [
@@ -48,11 +48,19 @@
    },
    {
     "semaine": "2026-S48",
-    "matchs": 116,
-    "gagnes": 72,
+    "matchs": 117,
+    "gagnes": 73,
     "perdus": 44,
-    "taux": 0.6207,
-    "wilson_bas_95": 0.5299
+    "taux": 0.6239,
+    "wilson_bas_95": 0.5335
+   },
+   {
+    "semaine": "2026-S49",
+    "matchs": 7,
+    "gagnes": 4,
+    "perdus": 3,
+    "taux": 0.5714,
+    "wilson_bas_95": 0.2505
    }
   ],
   "classement": [
@@ -61,38 +69,38 @@
     "nom": "Victoire à domicile",
     "statut": "en_validation",
     "statut_libelle": "En validation",
-    "matchs": 281,
-    "gagnes": 194,
-    "perdus": 87,
-    "taux": 0.6904,
+    "matchs": 284,
+    "gagnes": 196,
+    "perdus": 88,
+    "taux": 0.6901,
     "wilson_bas_95": 0.6341,
-    "par_jour": 9.24,
+    "par_jour": 9.13,
     "periode": {
      "debut": "2026-10-27",
-     "fin": "2026-12-02",
-     "jours": 37
+     "fin": "2026-12-04",
+     "jours": 39
     },
-    "tendance": "stable",
+    "tendance": "baisse",
     "fiabilite": "non_fiable",
-    "en_attente": 61
+    "en_attente": 72
    },
    {
     "id": "victoire_exterieur",
     "nom": "Victoire à l'extérieur",
     "statut": "en_validation",
     "statut_libelle": "En validation",
-    "matchs": 212,
-    "gagnes": 129,
-    "perdus": 83,
-    "taux": 0.6085,
-    "wilson_bas_95": 0.5414,
-    "par_jour": 6.79,
+    "matchs": 217,
+    "gagnes": 132,
+    "perdus": 85,
+    "taux": 0.6083,
+    "wilson_bas_95": 0.542,
+    "par_jour": 6.74,
     "periode": {
      "debut": "2026-10-27",
-     "fin": "2026-12-03",
-     "jours": 38
+     "fin": "2026-12-04",
+     "jours": 39
     },
-    "tendance": "baisse",
+    "tendance": "stable",
     "fiabilite": "non_fiable",
     "en_attente": 46
    },
@@ -106,19 +114,19 @@
     "perdus": 3,
     "taux": 0.7857,
     "wilson_bas_95": 0.5241,
-    "par_jour": 0.64,
+    "par_jour": 0.61,
     "periode": {
      "debut": "2026-11-01",
-     "fin": "2026-11-28",
-     "jours": 28
+     "fin": "2026-12-01",
+     "jours": 31
     },
     "tendance": "stable",
     "fiabilite": "non_fiable",
-    "en_attente": 4
+    "en_attente": 5
    }
   ],
   "indices_en_baisse": [
-   "victoire_exterieur"
+   "victoire_domicile"
   ],
   "note": "Taux calculé sur des paris distincts (un match n'est compté qu'une fois par indice). Les pourcentages des indices ne sont pas additionnés et le taux global ne remplace pas la lecture marché par marché."
  },
@@ -140,19 +148,19 @@
    },
    "objectif_reussite": 0.7,
    "limites": "Règle issue d'une seule fenêtre de 28 jours. Le suivi réel commence à la première nuit gelée. L'objectif de 7 sur 10 est une cible à confirmer, pas une garantie.",
-   "geles": 342,
-   "en_attente": 61,
-   "matchs": 281,
-   "gagnes": 194,
-   "perdus": 87,
-   "taux": 0.6904,
+   "geles": 356,
+   "en_attente": 72,
+   "matchs": 284,
+   "gagnes": 196,
+   "perdus": 88,
+   "taux": 0.6901,
    "wilson_bas_95": 0.6341,
    "periode": {
     "debut": "2026-10-27",
-    "fin": "2026-12-02",
-    "jours": 37
+    "fin": "2026-12-04",
+    "jours": 39
    },
-   "par_jour": 9.24,
+   "par_jour": 9.13,
    "par_semaine": [
     {
      "semaine": "2026-S44",
@@ -188,11 +196,19 @@
     },
     {
      "semaine": "2026-S48",
-     "matchs": 70,
-     "gagnes": 47,
+     "matchs": 71,
+     "gagnes": 48,
      "perdus": 23,
-     "taux": 0.6714,
-     "wilson_bas_95": 0.555
+     "taux": 0.6761,
+     "wilson_bas_95": 0.5606
+    },
+    {
+     "semaine": "2026-S49",
+     "matchs": 2,
+     "gagnes": 1,
+     "perdus": 1,
+     "taux": 0.5,
+     "wilson_bas_95": 0.0945
     }
    ],
    "cumule_par_semaine": [
@@ -230,19 +246,27 @@
     },
     {
      "semaine": "2026-S48",
-     "matchs": 281,
-     "gagnes": 194,
+     "matchs": 282,
+     "gagnes": 195,
      "perdus": 87,
-     "taux": 0.6904,
+     "taux": 0.6915,
+     "wilson_bas_95": 0.6353
+    },
+    {
+     "semaine": "2026-S49",
+     "matchs": 284,
+     "gagnes": 196,
+     "perdus": 88,
+     "taux": 0.6901,
      "wilson_bas_95": 0.6341
     }
    ],
    "tendance": {
-    "signal": "stable",
-    "semaine": "2026-S48",
-    "taux_semaine": 0.6714,
-    "borne_basse_cumul_precedent": 0.6316,
-    "texte": "Pas de baisse détectée (la dernière semaine reste dans l'intervalle du cumul précédent)."
+    "signal": "baisse",
+    "semaine": "2026-S49",
+    "taux_semaine": 0.5,
+    "borne_basse_cumul_precedent": 0.6353,
+    "texte": "La dernière semaine est sous la borne basse du cumul précédent."
    },
    "reference_rejeu": {
     "nature": "Fenêtre BetPawa observée AVANT le gel de la règle : point de départ, PAS une validation.",
@@ -273,11 +297,11 @@
     }
    ],
    "dont_analyses_par_alpha": {
-    "matchs": 63,
+    "matchs": 64,
     "gagnes": 43,
-    "perdus": 20,
-    "taux": 0.6825,
-    "wilson_bas_95": 0.56
+    "perdus": 21,
+    "taux": 0.6719,
+    "wilson_bas_95": 0.55
    }
   },
   {
@@ -297,19 +321,19 @@
    },
    "objectif_reussite": 0.7,
    "limites": "Règle issue d'une seule fenêtre de 28 jours. Le suivi réel commence à la première nuit gelée. L'objectif de 7 sur 10 est une cible à confirmer, pas une garantie.",
-   "geles": 258,
+   "geles": 263,
    "en_attente": 46,
-   "matchs": 212,
-   "gagnes": 129,
-   "perdus": 83,
-   "taux": 0.6085,
-   "wilson_bas_95": 0.5414,
+   "matchs": 217,
+   "gagnes": 132,
+   "perdus": 85,
+   "taux": 0.6083,
+   "wilson_bas_95": 0.542,
    "periode": {
     "debut": "2026-10-27",
-    "fin": "2026-12-03",
-    "jours": 38
+    "fin": "2026-12-04",
+    "jours": 39
    },
-   "par_jour": 6.79,
+   "par_jour": 6.74,
    "par_semaine": [
     {
      "semaine": "2026-S44",
@@ -350,6 +374,14 @@
      "perdus": 21,
      "taux": 0.5435,
      "wilson_bas_95": 0.4018
+    },
+    {
+     "semaine": "2026-S49",
+     "matchs": 5,
+     "gagnes": 3,
+     "perdus": 2,
+     "taux": 0.6,
+     "wilson_bas_95": 0.2307
     }
    ],
    "cumule_par_semaine": [
@@ -392,14 +424,22 @@
      "perdus": 83,
      "taux": 0.6085,
      "wilson_bas_95": 0.5414
+    },
+    {
+     "semaine": "2026-S49",
+     "matchs": 217,
+     "gagnes": 132,
+     "perdus": 85,
+     "taux": 0.6083,
+     "wilson_bas_95": 0.542
     }
    ],
    "tendance": {
-    "signal": "baisse",
-    "semaine": "2026-S48",
-    "taux_semaine": 0.5435,
-    "borne_basse_cumul_precedent": 0.5508,
-    "texte": "La dernière semaine est sous la borne basse du cumul précédent."
+    "signal": "stable",
+    "semaine": "2026-S49",
+    "taux_semaine": 0.6,
+    "borne_basse_cumul_precedent": 0.5414,
+    "texte": "Pas de baisse détectée (la dernière semaine reste dans l'intervalle du cumul précédent)."
    },
    "reference_rejeu": {
     "nature": "Fenêtre BetPawa observée AVANT le gel de la règle : point de départ, PAS une validation.",
@@ -454,8 +494,8 @@
    },
    "objectif_reussite": 0.8,
    "limites": "Le suivi réel ne compte que les paris entrés dans un ticket gelé (cote connue, créneau de 10 h à minuit) : il est plus petit que le rejeu. Les chiffres du rejeu sont affichés à part.",
-   "geles": 18,
-   "en_attente": 4,
+   "geles": 19,
+   "en_attente": 5,
    "matchs": 14,
    "gagnes": 11,
    "perdus": 3,
@@ -463,10 +503,10 @@
    "wilson_bas_95": 0.5241,
    "periode": {
     "debut": "2026-11-01",
-    "fin": "2026-11-28",
-    "jours": 28
+    "fin": "2026-12-01",
+    "jours": 31
    },
-   "par_jour": 0.64,
+   "par_jour": 0.61,
    "par_semaine": [
     {
      "semaine": "2026-S44",
