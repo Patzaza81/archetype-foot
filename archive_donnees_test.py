@@ -59,6 +59,7 @@ import sys
 
 SCHEMA_VERSION = 2
 DOSSIER = os.path.join("data", "archive_test")
+RAPPORTS = os.path.join("data", "controles")
 FICHIER_HISTORIQUE = "historique_pronostics.json"
 FICHIER_PRECALCUL = "precalcul.json"
 FICHIER_CACHE_SAISON = "cache_equipes_saison.json"
@@ -397,36 +398,246 @@ def lit_genere_le(texte):
         return None
 
 
+class _Archive:
+    """Fichiers de l'archive chargés une fois, avec l'index match_id -> dates des fichiers qui le contiennent.
+    Correctif du 04/12/2026 : un match ne doit exister que dans UN fichier (celui de sa date)."""
+
+    def __init__(self, dossier):
+        self.dossier, self.fichiers, self.modifies, self.index = dossier, {}, set(), {}
+        for chemin in sorted(glob.glob(os.path.join(dossier, "*.json.gz"))):
+            d = os.path.basename(chemin)[:10]
+            self.fichiers[d] = charge_fichier(chemin)
+            for mid in self.fichiers[d]:
+                self.index.setdefault(mid, set()).add(d)
+
+    def get(self, date):
+        return self.fichiers.setdefault(date, {})
+
+    def ecrire(self, date, mid, e):
+        self.get(date)[mid] = e; self.index.setdefault(mid, set()).add(date); self.modifies.add(date)
+
+    def retirer(self, date, mid):
+        self.fichiers[date].pop(mid, None); self.index.get(mid, set()).discard(date); self.modifies.add(date)
+
+    def autres(self, mid, date):
+        return [(d, self.fichiers[d][mid]) for d in sorted(self.index.get(mid, ())) if d != date]
+
+    def sauver(self):
+        for d in sorted(self.modifies):
+            sauve_fichier(_chemin(self.dossier, d), self.fichiers[d])
+        return len(self.modifies)
+
+
+def _refiltre(e, date_match):
+    """Après un changement de date : les matchs d'équipe gardés doivent rester STRICTEMENT avant la nouvelle date
+    (anti-fuite). Rien ne change si la date recule ; si elle avance, les matchs devenus trop récents sont retirés."""
+    for bloc in (e.get("equipe_dom"), e.get("equipe_ext"), (e.get("assemblage") or {}).get("equipe_dom"),
+                 (e.get("assemblage") or {}).get("equipe_ext")):
+        if not isinstance(bloc, dict) or not isinstance(bloc.get("matchs"), list):
+            continue
+        garde = [m for m in bloc["matchs"] if str(m.get("date") or "") < str(date_match)]
+        retire = len(bloc["matchs"]) - len(garde)
+        if retire:
+            bloc["matchs"] = garde
+            bloc["matchs_retires_apres_date"] = (bloc.get("matchs_retires_apres_date") or 0) + retire
+            if "nb_domicile" in bloc:
+                bloc["nb_domicile"] = sum(1 for m in garde if m.get("domicile"))
+                bloc["nb_exterieur"] = sum(1 for m in garde if not m.get("domicile"))
+
+
 def archive_run(signaux, stats_equipes, details, dossier=DOSSIER, maintenant=None, commit=None, assemblage=None,
                 cache_classement=None):
     """Enregistre l'avant-match de chaque match qui a des cotes. Renvoie le bilan du run.
-    assemblage = {"doc": assemblage Football-Data ou None, "statut": raison si None} (voir charge_assemblage_sur)."""
+    assemblage = {"doc": assemblage Football-Data ou None, "statut": raison si None} (voir charge_assemblage_sur).
+
+    Calendrier (correctif du 04/12/2026, Patrick : « problème de date et d'heures ») : la date et l'heure d'un match à
+    venir sont celles de la DERNIÈRE collecte. Un match n'existe que dans le fichier de sa date :
+    - quand il change de date (report, date provisoire, match d'après minuit daté d'abord la veille), l'enregistrement
+      va dans le fichier de la nouvelle date et l'ancienne version est retirée (`deplaces`) ;
+    - si la collecte le donne sans cotes, son enregistrement existant est seulement recalé (date, heure, coup d'envoi ;
+      historiques d'équipe refiltrés avant la nouvelle date) : `recales` ;
+    - une collecte sans heure valide (match en cours ou fini sur la source) ne déplace jamais une version qui a une heure ;
+    - un match déjà joué (score présent) n'est jamais déplacé ni modifié ;
+    - un match à venir d'un jour couvert par la collecte mais absent de celle-ci porte `absent_de_la_collecte`
+      (date de la collecte) : les pages ne le montrent pas comme un match à venir ; le champ disparaît s'il revient."""
     maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc)
     commit = commit if commit is not None else (os.environ.get("GITHUB_SHA") or "")[:7] or None
-    par_date = {}
-    for s in signaux:
-        if s.get("match_id") and s.get("date") and _a_des_cotes(s):
-            par_date.setdefault(s["date"], []).append(s)
-    bilan = {"ecrits": 0, "testables": 0, "avec_football_data": 0, "figes_non_modifies": 0, "fichiers": 0}
-    for date_match, liste in sorted(par_date.items()):
-        chemin = _chemin(dossier, date_match)
-        donnees = charge_fichier(chemin)
-        change = False
-        for s in liste:
-            existant = donnees.get(s["match_id"])
-            coup = coup_d_envoi_utc(date_match, s.get("heure_cameroun"))
+    pris = maintenant.strftime("%Y-%m-%dT%H:%M:%SZ")
+    A = _Archive(dossier)
+    bilan = {"ecrits": 0, "testables": 0, "avec_football_data": 0, "figes_non_modifies": 0, "fichiers": 0,
+             "deplaces": 0, "recales": 0, "absents_de_la_collecte": 0}
+    vus = set()
+    for s in sorted((x for x in signaux if x.get("match_id") and x.get("date")), key=lambda x: (x["date"], x["match_id"])):
+        mid, date_match = s["match_id"], s["date"]
+        vus.add(mid)
+        coup = coup_d_envoi_utc(date_match, s.get("heure_cameroun"))
+        autres = A.autres(mid, date_match)
+        if any(e.get("score") is not None for _, e in autres):
+            bilan["figes_non_modifies"] += 1          # déjà joué à une autre date : jamais déplacé
+            continue
+        # une version ailleurs ne cède sa place qu'à une collecte plus récente, avec une heure valide, avant le coup d'envoi
+        deplacable = [(d, e) for d, e in autres if coup is not None and not _plus_recent(e, maintenant)]
+        if autres and len(deplacable) < len(autres):
+            bilan["figes_non_modifies"] += 1
+            continue
+        existant = A.get(date_match).get(mid)
+        if _a_des_cotes(s):
             if not peut_mettre_a_jour(existant, date_match, coup, maintenant) or _plus_recent(existant, maintenant):
                 bilan["figes_non_modifies"] += 1
                 continue
             e = construit_enregistrement(s, stats_equipes, details, maintenant, commit, assemblage, cache_classement)
-            donnees[s["match_id"]] = e
+            if autres:
+                e["calendrier"] = {"corrige_le": pris, "versions_retirees": [
+                    {"date": x.get("date"), "heure_cameroun": x.get("heure_cameroun"), "pris_le": (x.get("run") or {}).get("pris_le")} for _, x in autres]}
             bilan["ecrits"] += 1
             bilan["testables"] += int(e["testable"])
             bilan["avec_football_data"] += int(e["donnees_football_data"])
-            change = True
-        if change:
-            sauve_fichier(chemin, donnees)
-            bilan["fichiers"] += 1
+        else:
+            # sans cotes : l'enregistrement existant (ici ou à une autre date) est recalé sur le calendrier de la collecte
+            base = existant if existant is not None else (autres[-1][1] if autres else None)
+            if base is None or base.get("score") is not None:
+                continue
+            nouveau = coup.strftime("%Y-%m-%dT%H:%M:%SZ") if coup else None
+            if base.get("date") == date_match and base.get("coup_d_envoi_utc") == nouveau and not autres:
+                if "absent_de_la_collecte" in base:          # de nouveau dans la collecte, même horaire
+                    A.ecrire(date_match, mid, {k: v for k, v in base.items() if k != "absent_de_la_collecte"})
+                continue
+            if coup is None or _plus_recent(base, maintenant) or not maintenant < coup:
+                bilan["figes_non_modifies"] += 1     # jamais recaler sur une heure inconnue ni après le coup d'envoi
+                continue
+            e = json.loads(json.dumps(base))
+            hist = (e.get("calendrier") or {}).get("recalages") or []
+            hist.append({"le": pris, "ancienne_date": base.get("date"), "ancienne_heure": base.get("heure_cameroun")})
+            e["calendrier"] = {**(e.get("calendrier") or {}), "recalages": hist}
+            e.update({"date": date_match, "heure_cameroun": s.get("heure_cameroun"), "coup_d_envoi_utc": nouveau})
+            e.pop("absent_de_la_collecte", None)
+            _refiltre(e, date_match)
+            bilan["recales"] += 1
+        A.ecrire(date_match, mid, e)
+        for d, _ in autres:
+            A.retirer(d, mid); bilan["deplaces"] += 1
+    # match à venir d'un jour couvert par la collecte, mais que la collecte ne donne plus : signalé, jamais supprimé
+    jours = {s["date"] for s in signaux if s.get("date")}
+    for d in sorted(jours):
+        for mid, e in list(A.get(d).items()):
+            if mid in vus or e.get("score") is not None or "absent_de_la_collecte" in e:
+                continue
+            coup = coup_d_envoi_utc(e.get("date"), e.get("heure_cameroun"))
+            if coup is not None and not maintenant < coup:
+                continue
+            A.ecrire(d, mid, {**e, "absent_de_la_collecte": pris}); bilan["absents_de_la_collecte"] += 1
+    bilan["fichiers"] = A.sauver()
+    return bilan
+
+
+def version_retenue(versions):
+    """Parmi plusieurs versions d'un même match, celle qui fait foi : la plus récente qui a une heure de coup d'envoi
+    (une version sans heure a été relevée pendant ou après le match : la source affichait un statut, pas une heure),
+    sinon la plus récente. Le score éventuel d'une autre version lui est reporté par dedoublonner."""
+    pl = lambda e: (e.get("run") or {}).get("pris_le") or ""
+    v = sorted(versions, key=pl)
+    avec_heure = [e for e in v if e.get("coup_d_envoi_utc")]
+    return avec_heure[-1] if avec_heure else v[-1]
+
+
+def calendrier_collecte(fichier_precalcul=FICHIER_PRECALCUL):
+    """Calendrier de la dernière collecte (precalcul.json) : ({match_id: (date, heure_cameroun)}, jours couverts, heure
+    de la collecte). None si le fichier manque ou est illisible."""
+    try:
+        with open(fichier_precalcul, encoding="utf-8") as f:
+            pre = json.load(f)
+    except (OSError, ValueError):
+        return None
+    le = lit_genere_le(pre.get("genere_le"))
+    sig = [s for s in pre.get("signaux") or [] if s.get("match_id") and s.get("date")]
+    if le is None or not sig:
+        return None
+    return {s["match_id"]: (s["date"], s.get("heure_cameroun")) for s in sig}, {s["date"] for s in sig}, le
+
+
+def _selon_collecte(e, collecte):
+    """Même règle que archive_run, appliquée à la lecture : un match sans score suit le calendrier de la dernière collecte
+    si elle est plus récente que lui (date et heure recalées, historiques refiltrés) ; absent d'un jour couvert par la
+    collecte, il est marqué absent_de_la_collecte. Une collecte sans heure valide ne change rien."""
+    if collecte is None or e.get("score") is not None:
+        return e
+    cal, jours, le = collecte
+    if _plus_recent(e, le):
+        return e
+    mid = e.get("match_id")
+    if mid not in cal:
+        coup = coup_d_envoi_utc(e.get("date"), e.get("heure_cameroun"))
+        if e.get("date") in jours and "absent_de_la_collecte" not in e and (coup is None or le < coup):
+            return {**e, "absent_de_la_collecte": le.strftime("%Y-%m-%dT%H:%M:%SZ")}
+        return e
+    date, heure = cal[mid]
+    coup = coup_d_envoi_utc(date, heure)
+    e = {k: v for k, v in e.items() if k != "absent_de_la_collecte"}
+    if coup is None or (e.get("date") == date and e.get("heure_cameroun") == heure) or not le < coup:
+        return e
+    e = json.loads(json.dumps(e))
+    e.update({"date": date, "heure_cameroun": heure, "coup_d_envoi_utc": coup.strftime("%Y-%m-%dT%H:%M:%SZ")})
+    _refiltre(e, date)
+    return e
+
+
+def lire_archive(dossier=DOSSIER, depuis=None, collecte=None):
+    """Lecture sûre de l'archive : UNE version par match (version_retenue), même si un fichier en contient encore une
+    ancienne ; avec collecte (calendrier_collecte()), date et heure des matchs à venir selon la dernière collecte.
+    depuis = « AAAA-MM-JJ » : seulement les matchs datés de ce jour ou après. -> {match_id: enregistrement}."""
+    vers = {}
+    for chemin in sorted(glob.glob(os.path.join(dossier, "*.json.gz"))):
+        for mid, e in charge_fichier(chemin).items():
+            vers.setdefault(mid, []).append(e)
+    out = {}
+    for mid, v in vers.items():
+        e = v[0] if len(v) == 1 else version_retenue(v)
+        if len(v) > 1 and e.get("score") is None:
+            sc = next((x["score"] for x in v if x.get("score") is not None), None)
+            if sc is not None:
+                e = {**e, "score": sc}
+        e = _selon_collecte(e, collecte)
+        if depuis is None or str(e.get("date") or "") >= depuis:
+            out[mid] = e
+    return out
+
+
+def a_venir_confirme(e):
+    """Faux pour un match sans score que la dernière collecte ne donne plus (absent_de_la_collecte) : à ne pas montrer
+    comme un match à venir."""
+    return e.get("score") is not None or "absent_de_la_collecte" not in e
+
+
+def dedoublonner(dossier=DOSSIER, rapport=None, maintenant=None):
+    """Nettoyage unique (04/12/2026) des matchs présents dans plusieurs fichiers : la version retenue reste (avec le score
+    s'il était sur une autre version), les autres sont retirées et listées dans le rapport. -> bilan."""
+    maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc)
+    A = _Archive(dossier); retirees = []; scores_reportes = 0
+    for mid, dates in sorted(A.index.items()):
+        if len(dates) < 2:
+            continue
+        vers = [(d, A.fichiers[d][mid]) for d in sorted(dates)]
+        garde = version_retenue([e for _, e in vers])
+        dg = next(d for d, e in vers if e is garde)
+        if garde.get("score") is None:
+            sc = next((e["score"] for _, e in vers if e.get("score") is not None), None)
+            if sc is not None:
+                garde["score"] = sc; scores_reportes += 1
+        garde["calendrier"] = {**(garde.get("calendrier") or {}), "dedoublonne_le": maintenant.strftime("%Y-%m-%dT%H:%M:%SZ")}
+        A.ecrire(dg, mid, garde)
+        for d, e in vers:
+            if d == dg:
+                continue
+            retirees.append({"match_id": mid, "fichier": d, "date": e.get("date"), "heure_cameroun": e.get("heure_cameroun"),
+                             "pris_le": (e.get("run") or {}).get("pris_le"), "avait_un_score": e.get("score") is not None,
+                             "garde_dans": dg, "heure_gardee": garde.get("heure_cameroun"), "enregistrement": e})
+            A.retirer(d, mid)
+    bilan = {"matchs_dedoublonnes": len({r["match_id"] for r in retirees}), "versions_retirees": len(retirees),
+             "scores_reportes": scores_reportes, "fichiers": A.sauver()}
+    if rapport and retirees:
+        os.makedirs(os.path.dirname(rapport), exist_ok=True)
+        with gzip.open(rapport, "wt", encoding="utf-8") as f:
+            json.dump({"bilan": bilan, "versions_retirees": retirees}, f, ensure_ascii=False)
     return bilan
 
 
@@ -449,11 +660,16 @@ def complete_scores(dossier=DOSSIER, fichier_historique=FICHIER_HISTORIQUE, main
     """Écrit le score des matchs joués. Un score existant n'est jamais modifié ; seulement après le coup d'envoi."""
     maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc)
     scores = scores_de_l_historique(fichier_historique)
-    bilan = {"scores_ecrits": 0, "deja_presents": 0, "sans_score": 0}
+    bilan = {"scores_ecrits": 0, "deja_presents": 0, "sans_score": 0, "versions_ignorees": 0}
+    A = _Archive(dossier)
+    retenue = {mid: version_retenue([A.fichiers[d][mid] for d in dates]) for mid, dates in A.index.items() if len(dates) > 1}
     for chemin in sorted(glob.glob(os.path.join(dossier, "*.json.gz"))):
         donnees = charge_fichier(chemin)
         change = False
         for mid, e in donnees.items():
+            if mid in retenue and (e.get("run") or {}).get("pris_le") != (retenue[mid].get("run") or {}).get("pris_le"):
+                bilan["versions_ignorees"] += 1      # ancienne version d'un match déplacé : jamais de score (04/12/2026)
+                continue
             if e.get("score") is not None:
                 bilan["deja_presents"] += 1
                 continue
@@ -593,6 +809,9 @@ def execution_nocturne(fichier_precalcul=FICHIER_PRECALCUL, fichier_cache=FICHIE
     avant-match des matchs de precalcul.json (s'il existe), puis scores des matchs joués. Renvoie les bilans.
     `maintenant` (heure réelle par défaut) ne sert qu'aux scores ; l'avant-match prend l'heure de precalcul.json."""
     bilan = {}
+    # 04/12/2026 : un match ne doit exister qu'à une seule date ; tout doublon restant est nettoyé (rien si l'archive est propre)
+    jour = (maintenant or datetime.datetime.now(datetime.timezone.utc)).strftime("%Y%m%d")
+    bilan["dedoublonnage"] = dedoublonner(dossier, rapport=os.path.join(RAPPORTS, f"archive_dedoublonnage_{jour}.json.gz"), maintenant=maintenant)
     if os.path.exists(fichier_precalcul):
         bilan["avant_match"] = archive_depuis_fichiers(fichier_precalcul, fichier_cache, dossier,
                                                        fichier_assemblage=fichier_assemblage)
@@ -608,7 +827,10 @@ def main(argv=None):
     p.add_argument("--run", action="store_true", help="enregistrer l'avant-match depuis precalcul.json (après precalcul.py)")
     p.add_argument("--scores", action="store_true", help="remplir les scores des matchs joués")
     p.add_argument("--bilan", action="store_true", help="afficher le bilan de l'archive")
+    p.add_argument("--dedoublonner", action="store_true", help="nettoyage unique des matchs présents à plusieurs dates (04/12/2026)")
     a = p.parse_args(argv)
+    if a.dedoublonner:
+        print(f"archive de test -- dédoublonnage : {dedoublonner(rapport=os.path.join(RAPPORTS, 'archive_dedoublonnage_20261204.json.gz'))}")
     if a.run:
         print(f"archive de test -- avant-match : {archive_depuis_fichiers()}")
     if a.scores:

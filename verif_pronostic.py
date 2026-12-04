@@ -333,13 +333,13 @@ def verifier_journal(chemin=JOURNAL):
 
 def matchs_a_venir(jour_min, maintenant, flux=FLUX):
     """Matchs du flux commun sans score, coup d'envoi futur, avec cotes Betpawa. -> dict du flux."""
+    import archive_donnees_test as ADT                     # une seule version par match, jamais un match que la collecte ne donne plus (04/12/2026)
     res = {}
-    for f in sorted(glob.glob(os.path.join(flux, "*.json.gz"))):
-        if os.path.basename(f)[:10] < jour_min: continue
-        for x in json.load(gzip.open(f)).values():
-            if (x.get("score") or {}).get("buts_dom") is not None: continue
-            if not x.get("coup_d_envoi_utc") or x["coup_d_envoi_utc"] <= maintenant or not x.get("cotes_betpawa"): continue
-            res[x["match_id"]] = x
+    for x in ADT.lire_archive(flux, jour_min, ADT.calendrier_collecte(os.path.join(RACINE, "precalcul.json")) if flux == FLUX else None).values():
+        if not ADT.a_venir_confirme(x): continue
+        if (x.get("score") or {}).get("buts_dom") is not None: continue
+        if not x.get("coup_d_envoi_utc") or x["coup_d_envoi_utc"] <= maintenant or not x.get("cotes_betpawa"): continue
+        res[x["match_id"]] = x
     return list(res.values())
 
 ORDRE = ["TIENT", "TIENT AVEC RÉSERVE", "NE TIENT PAS", "NON ÉVALUABLE", "REFUSÉ"]
@@ -569,12 +569,12 @@ def page_donnees(jours_passes=0, maintenant=None, flux=FLUX, cfg=None):
     """Toutes les fiches (matchs a partir de J - jours_passes, avec cotes et au moins un pari qui passe les filtres). Deterministe, aucune valeur inventee."""
     maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"); cfg = cfg or config()
     depuis = (datetime.date.fromisoformat(maintenant[:10]) - datetime.timedelta(days=jours_passes)).isoformat(); M = []; totaux = totaux_championnats(flux)
-    for f in sorted(glob.glob(os.path.join(flux, "*.json.gz"))):
-        if os.path.basename(f)[:10] < depuis: continue
-        for x in json.load(gzip.open(f)).values():
-            if not x.get("cotes_betpawa"): continue
-            fm = fiche_match(x, maintenant, cfg, totaux)
-            if any(fm["paris"].values()) or fm.get("etude_paris") or fm.get("regle_buts") or fm.get("plus15") or fm.get("plus25") or fm.get("categories"): M.append(fm)       # onglet Étude : un match sans marché retenu par l'étude est écarté
+    import archive_donnees_test as ADT
+    collecte = ADT.calendrier_collecte(os.path.join(RACINE, "precalcul.json")) if flux == FLUX else None      # calendrier de la dernière collecte
+    for x in sorted(ADT.lire_archive(flux, depuis, collecte).values(), key=lambda y: (y.get("date") or "", y.get("match_id") or "")):     # une seule version par match : sa date et son heure les plus récentes (04/12/2026)
+        if not x.get("cotes_betpawa") or not ADT.a_venir_confirme(x): continue                       # match que la dernière collecte ne donne plus : pas montré
+        fm = fiche_match(x, maintenant, cfg, totaux)
+        if any(fm["paris"].values()) or fm.get("etude_paris") or fm.get("regle_buts") or fm.get("plus15") or fm.get("plus25") or fm.get("categories"): M.append(fm)       # onglet Étude : un match sans marché retenu par l'étude est écarté
     import verif_categories as VC
     VC.limiter_bande(M, lambda m: periode_4_jours(m["coup_d_envoi_utc"], maintenant))          # 3 meilleurs de chaque marché sur les 4 jours, dans la bande de cote 1,24-1,25
     M = [m for m in M if any(m["paris"].values()) or m.get("etude_paris") or m.get("regle_buts") or m.get("plus15") or m.get("plus25") or m.get("categories")]       # un match qui n'avait que des paris de bande écartés disparaît

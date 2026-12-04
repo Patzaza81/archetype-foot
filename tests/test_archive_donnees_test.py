@@ -478,3 +478,116 @@ def test_archive_sans_assemblage_ecrit_quand_meme(tmp_path):
     e = adt.charge_fichier(os.path.join(dossier, "2026-09-27.json.gz"))["m1"]
     assert b["testables"] == 1 and e["testable"] is True
     assert e["assemblage"]["statut"] == "ASSEMBLAGE_ABSENT" and e["donnees_football_data"] is False
+
+
+# --- calendrier : un match = un seul enregistrement, date et heure de la dernière collecte (04/12/2026) ---------------
+
+def sig_date(mid, date, heure="17:00", cotes=True):
+    return {**signal(mid, "A", "B", heure=heure, cotes=cotes), "date": date}
+
+
+def _stats():
+    comp = "Italie :\n   Série C"
+    return {("A", comp): stats_ok(), ("B", comp): stats_ok()}
+
+
+def _ou(dossier, mid):
+    import glob as g
+    return {os.path.basename(f)[:10]: adt.charge_fichier(f)[mid] for f in sorted(g.glob(os.path.join(dossier, "*.json.gz")))
+            if mid in adt.charge_fichier(f)}
+
+
+def test_match_qui_change_de_date_n_existe_qu_une_fois(tmp_path):
+    dossier = str(tmp_path / "a")
+    adt.archive_run([sig_date("m1", "2026-09-27", "02:00")], _stats(), {}, dossier=dossier, maintenant=t(26, 10))
+    b = adt.archive_run([sig_date("m1", "2026-09-28", "02:00")], _stats(), {}, dossier=dossier, maintenant=t(27, 10))
+    ou = _ou(dossier, "m1")
+    assert list(ou) == ["2026-09-28"] and b["deplaces"] == 1                  # match d'après minuit daté d'abord la veille
+    assert ou["2026-09-28"]["calendrier"]["versions_retirees"][0]["date"] == "2026-09-27"
+
+
+def test_collecte_sans_heure_ne_deplace_jamais_une_version_qui_a_une_heure(tmp_path):
+    dossier = str(tmp_path / "a")
+    adt.archive_run([sig_date("m1", "2026-09-27", "23:15")], _stats(), {}, dossier=dossier, maintenant=t(27, 10))
+    b = adt.archive_run([sig_date("m1", "2026-09-28", None)], _stats(), {}, dossier=dossier, maintenant=t(28, 1))
+    assert list(_ou(dossier, "m1")) == ["2026-09-27"] and b["figes_non_modifies"] == 1   # source : statut du match, pas une heure
+
+
+def test_match_joue_jamais_deplace(tmp_path):
+    dossier = str(tmp_path / "a")
+    adt.archive_run([sig_date("m1", "2026-09-27", "17:00")], _stats(), {}, dossier=dossier, maintenant=t(26, 10))
+    f = os.path.join(dossier, "2026-09-27.json.gz"); d = adt.charge_fichier(f); d["m1"]["score"] = {"buts_dom": 1, "buts_ext": 0}
+    adt.sauve_fichier(f, d)
+    adt.archive_run([sig_date("m1", "2026-09-29", "17:00")], _stats(), {}, dossier=dossier, maintenant=t(27, 20))
+    assert list(_ou(dossier, "m1")) == ["2026-09-27"]
+
+
+def test_horaire_change_sans_cotes_recale(tmp_path):
+    dossier = str(tmp_path / "a")
+    adt.archive_run([sig_date("m1", "2026-09-28", "18:00")], _stats(), {}, dossier=dossier, maintenant=t(26, 10))
+    b = adt.archive_run([sig_date("m1", "2026-09-28", "15:00", cotes=False)], _stats(), {}, dossier=dossier, maintenant=t(27, 10))
+    e = _ou(dossier, "m1")["2026-09-28"]
+    assert b["recales"] == 1 and e["heure_cameroun"] == "15:00" and e["coup_d_envoi_utc"] == "2026-09-28T14:00:00Z"
+    assert e["calendrier"]["recalages"][0]["ancienne_heure"] == "18:00"
+    assert e["cotes_betpawa"]                                                 # rien d'autre n'est perdu
+
+
+def test_date_avancee_sans_cotes_refiltre_les_historiques(tmp_path):
+    dossier = str(tmp_path / "a")
+    adt.archive_run([sig_date("m1", "2026-09-28", "18:00")], _stats(), {}, dossier=dossier, maintenant=t(9, 10))
+    adt.archive_run([sig_date("m1", "2026-09-12", "18:00", cotes=False)], _stats(), {}, dossier=dossier, maintenant=t(11, 10))
+    e = _ou(dossier, "m1")["2026-09-12"]
+    assert all(x["date"] < "2026-09-12" for x in e["equipe_dom"]["matchs"])   # anti-fuite : rien du 12/09 ou après
+
+
+def test_match_absent_de_la_collecte_signale_puis_rehabilite(tmp_path):
+    dossier = str(tmp_path / "a")
+    adt.archive_run([sig_date("m1", "2026-09-28"), sig_date("m2", "2026-09-28")], _stats(), {}, dossier=dossier, maintenant=t(26, 10))
+    b = adt.archive_run([sig_date("m2", "2026-09-28")], _stats(), {}, dossier=dossier, maintenant=t(27, 10))
+    assert b["absents_de_la_collecte"] == 1 and "absent_de_la_collecte" in _ou(dossier, "m1")["2026-09-28"]
+    assert not adt.a_venir_confirme(_ou(dossier, "m1")["2026-09-28"])
+    adt.archive_run([sig_date("m1", "2026-09-28", cotes=False), sig_date("m2", "2026-09-28")], _stats(), {}, dossier=dossier, maintenant=t(27, 12))
+    assert "absent_de_la_collecte" not in _ou(dossier, "m1")["2026-09-28"]
+
+
+def _deux_versions(dossier, v1, v2):
+    for d, e in (v1, v2):
+        f = os.path.join(dossier, f"{d}.json.gz"); x = adt.charge_fichier(f) if os.path.exists(f) else {}
+        x["m1"] = e; os.makedirs(dossier, exist_ok=True); adt.sauve_fichier(f, x)
+
+
+def v(date, coup, pris, score=None):
+    return {"match_id": "m1", "date": date, "heure_cameroun": coup and coup[11:16], "coup_d_envoi_utc": coup, "run": {"pris_le": pris}, "score": score}
+
+
+def test_dedoublonner_garde_la_version_la_plus_recente_qui_a_une_heure_et_son_score(tmp_path):
+    dossier = str(tmp_path / "a")
+    _deux_versions(dossier, ("2026-09-27", v("2026-09-27", "2026-09-27T22:15:00Z", "2026-09-27T09:00:00Z")),
+                   ("2026-09-28", v("2026-09-28", None, "2026-09-28T01:00:00Z", {"buts_dom": 1, "buts_ext": 1})))
+    b = adt.dedoublonner(dossier, rapport=str(tmp_path / "r.json.gz"))
+    ou = _ou(dossier, "m1")
+    assert list(ou) == ["2026-09-27"] and ou["2026-09-27"]["score"]["buts_dom"] == 1 and b["versions_retirees"] == 1
+    assert os.path.exists(tmp_path / "r.json.gz")                              # la version retirée est gardée dans le rapport
+
+
+def test_lecture_sure_une_version_et_calendrier_de_la_collecte(tmp_path):
+    dossier = str(tmp_path / "a")
+    _deux_versions(dossier, ("2026-09-27", v("2026-09-27", "2026-09-27T00:00:00Z", "2026-09-25T09:00:00Z")),
+                   ("2026-09-28", v("2026-09-28", "2026-09-28T14:00:00Z", "2026-09-26T09:00:00Z")))
+    L = adt.lire_archive(dossier)
+    assert len(L) == 1 and L["m1"]["date"] == "2026-09-28"
+    collecte = ({"m1": ("2026-09-28", "18:00")}, {"2026-09-28"}, t(27, 10))
+    assert adt.lire_archive(dossier, collecte=collecte)["m1"]["coup_d_envoi_utc"] == "2026-09-28T17:00:00Z"
+    absent = ({"autre": ("2026-09-28", "18:00")}, {"2026-09-28"}, t(27, 10))
+    assert not adt.a_venir_confirme(adt.lire_archive(dossier, collecte=absent)["m1"])
+
+
+def test_scores_jamais_ecrits_sur_une_ancienne_version(tmp_path):
+    dossier = str(tmp_path / "a")
+    _deux_versions(dossier, ("2026-09-27", v("2026-09-27", "2026-09-27T10:00:00Z", "2026-09-25T09:00:00Z")),
+                   ("2026-09-28", v("2026-09-28", "2026-09-28T10:00:00Z", "2026-09-26T09:00:00Z")))
+    hist = tmp_path / "h.json"; hist.write_text(json.dumps([{"date": "2026-09-28", "matchs": [{"match_id": "m1", "score": "2-0"}]}]))
+    s = adt.complete_scores(dossier, str(hist), maintenant=t(28, 20))
+    ou = _ou(dossier, "m1")
+    assert s["versions_ignorees"] == 1 and ou["2026-09-27"]["score"] is None and ou["2026-09-28"]["score"]["buts_dom"] == 2
+
