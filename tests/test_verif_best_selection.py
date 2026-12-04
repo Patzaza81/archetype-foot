@@ -23,7 +23,7 @@ def test_catalogue_best_selection_reprend_exactement_les_neuf_types_demandes():
 
 def test_best_selection_est_limitee_a_cinq_par_marche_et_sans_doublons():
     js = (ROOT / "archetype_verif.js").read_text(encoding="utf-8")
-    assert "const dejaPris = new Set()" in js
+    assert "dejaPris = new Set()" in js
     assert "dejaPris.has(x.m.match_id)" in js
     assert "rang >= 5" in js
     assert 'm.statut === "a_venir"' in js
@@ -40,4 +40,4 @@ def test_onglet_reutilise_les_cartes_et_compteurs_analyse_verdict():
 
 def test_version_du_script_est_invalidee_pour_le_deploiement():
     html = (ROOT / "pronostics_verif.html").read_text(encoding="utf-8")
-    assert "archetype_verif.js?v=20261204a" in html
+    assert "archetype_verif.js?v=20261204b" in html

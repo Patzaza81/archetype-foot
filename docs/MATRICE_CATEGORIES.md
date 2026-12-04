@@ -1,0 +1,54 @@
+# Matrice de l'onglet Catégories (Patrick, 04/12/2026)
+
+## Demande de Patrick
+Étudier l'onglet Catégories marché par marché : vérifier les réussites réelles de chaque marché, trouver les critères qui distinguent les pronostics gagnés des perdus, et en faire une **matrice qui recalibre les critères de choix des meilleurs, par type de marché**. Chaque marché a sa spécificité : rien n'est généralisé. Le type de championnat doit être pris en compte. La matrice s'adapte au fur et à mesure que les matchs sont joués. Décision de Patrick (04/12/2026) : la taille des échantillons n'est pas évoquée dans les rapports de cette matrice.
+
+## Décisions de Patrick du 04/12/2026
+- **Double chance 12 (`12`) exclue** de l'onglet jusqu'à ce qu'elle fasse mieux que 3 sur 6 (50 %). Seuls les résultats obtenus **depuis l'exclusion** (04/12/2026) comptent : sur toute la période gelée avant l'exclusion (25/11 au 03/12), le marché faisait 7 sur 11, ce qui l'aurait laissé actif. Pendant l'exclusion, ses paris sont gelés à part (sélection « categories_exclus » du journal des sélections) et le marché revient automatiquement dès que sa réussite depuis l'exclusion dépasse 50 %.
+- **Plus de 1,5 (`total_plus_1.5`) maintenu tel quel** : hors matrice, aucune note, classement de Best sélection inchangé (ancienne formule).
+
+## Données
+UNIQUEMENT les paris de l'onglet Catégories gelés avant le coup d'envoi (journal `data/verif_pronostics/journal_selections.jsonl`, sélections « categories » et « categories_exclus », dernier état avant le coup d'envoi), sur des matchs terminés. Jamais d'archive ni de rejeu.
+- Cote, verdict et taux : ceux du journal gelé.
+- Autres critères : `data/verif_pronostics/categories_criteres.jsonl`, écrit à chaque génération de la page pour chaque pari Catégories d'un match à venir (exclus compris), seulement quand ils changent, jamais réécrit ; seul le dernier état enregistré avant le coup d'envoi compte.
+- Amorçage du 04/12/2026 (`python verif_matrice.py amorcer`, lignes marquées `"amorcage": true`) : critères des paris déjà gelés relus dans `page_verif.json` (fiches calculées avec les seuls matchs précédents) ; pour les paris que la page n'avait plus (25 et 26/11 surtout), seulement le championnat, relu dans le flux.
+
+## Critères
+Taux du match (4 piliers), réussite du domicile et de l'extérieur, matchs observés, cote, distance à la borne de l'intervalle, verdict (TIENT 1, avec réserve 0,5, ne tient pas 0), lecture du xG (confirme 1, limite ou non lisible 0,5, contredit 0), valeurs de la fiche (hM, hC, aM, aC, EH, EA, ET, SM, SC, dE), **type de championnat** : son niveau de buts (`mu`) et le championnat lui-même.
+
+## Calcul (`verif_matrice.py`)
+Pour chaque marché, sur ses seuls résultats réels :
+1. **Poids d'un critère** = corrélation entre ce critère et la réussite du marché (signe compris). La page montre, pour les 3 critères les plus liés, leur moyenne chez les gagnés et chez les perdus.
+2. **Note d'un candidat** = réussite réelle du marché
+   + moyenne, pondérée par la force de chaque critère, de l'écart de réussite que prévoit ce critère (corrélation × écart-type de la réussite × écart du candidat à la moyenne, exprimé en écarts-types et borné à ±2)
+   + **effet du championnat** = réussite réelle du marché dans ce championnat, rapprochée de celle du marché (5 paris fictifs, `lissage_championnat`), elle-même décalée par la réussite de ce championnat tous marchés confondus.
+   La note est affichée entre 1 % et 99 % ; Best sélection classe sur la valeur brute (`score`).
+3. Recalcul à chaque génération de la page (`python verif_pronostic.py page`) : `VM.appliquer(d, VM.recalculer())`, écrit `data/verif_pronostics/matrice_categories.json` et `matrice_categories` dans la page.
+
+## Effet sur la page
+- Onglet Catégories : le marché exclu n'apparaît plus ; chaque marché noté porte une phrase « Matrice (résultats réels de ce marché) : note … ; ce qui pèse le plus : … » ; tableau « Matrice » sous la note de l'onglet (statut, réussite réelle et critères qui distinguent les gagnés, par marché).
+- Best sélection : classement par la note de la matrice à l'intérieur de chaque marché (au lieu de taux + xG + verdict) ; le plus de 1,5 garde l'ancienne formule. La note est affichée dans le titre de la carte.
+- Tableau des sélections réelles : ligne « Catégories : marchés exclus (suivi à part) ».
+
+## Première matrice (04/12/2026, paris gelés du 25/11 au 03/12, 374 paris, 283 réussis)
+
+| Marché | Statut | Réussite réelle | Critères les plus liés à la réussite (corrélation) |
+|---|---|---|---|
+| Moins de 3,5 | actif | 78/102 | niveau de buts du championnat −0,28 ; xG de l'extérieur −0,22 ; écart de xG +0,21 |
+| X1 + moins de 4,5 | actif | 64/81 | buts encaissés du domicile chez lui −0,12 ; distance à la borne +0,12 ; xG de l'extérieur −0,12 |
+| Victoire domicile | actif | 23/34 | cote −0,41 ; buts encaissés de l'extérieur dehors −0,19 ; matchs observés −0,19 |
+| X1 + plus de 1,5 | actif | 20/31 | taux du match +0,43 ; buts marqués du domicile chez lui +0,33 ; réussite de l'extérieur +0,32 |
+| Extérieur marque | actif | 23/28 | cote +0,33 ; matchs observés −0,28 ; réussite du domicile +0,25 |
+| X2 + moins de 4,5 | actif | 18/24 | matchs observés +0,50 ; xG du domicile −0,44 ; cote −0,42 |
+| X2 | actif | 15/20 | buts encaissés cumulés +0,33 ; réussite de l'extérieur −0,33 ; buts encaissés du domicile +0,25 |
+| X2 + plus de 1,5 | actif | 11/13 | buts encaissés du domicile chez lui −0,60 ; buts encaissés cumulés −0,51 |
+| Double chance 12 | **exclu** | 7/11 (avant exclusion) | — |
+| Plus de 1,5 | **fixe** | 11/11 | — |
+| Victoire extérieur | actif | 5/10 | xG du domicile −0,82 ; écart de xG −0,67 ; buts marqués du domicile −0,54 |
+| Domicile marque | actif | 8/9 | taux du match −0,24 ; cote +0,18 |
+
+## Configuration
+`config/matrice_categories.json` : `fixes` (marchés hors matrice), `exclusions` (marché → `depuis`, `reactiver_si_taux_superieur_a`), `lissage_championnat`. Toute nouvelle exclusion ou tout nouveau marché fixe est une décision de Patrick : mettre à jour ce document et `tests/test_verif_matrice.py` en même temps.
+
+## Ce qui ne change pas
+Les intervalles, seuils et cotes minimales de l'onglet Catégories (`docs/CATEGORIES_INTERVALLES.md`) ne sont pas touchés : la matrice ne décide pas si un match est éligible, seulement le classement des éligibles (et l'exclusion décidée par Patrick).

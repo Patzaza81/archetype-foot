@@ -1,0 +1,14 @@
+{
+ "_doc": "Matrice de l'onglet Catégories (Patrick, 04/12/2026) : voir docs/MATRICE_CATEGORIES.md. fixes = marchés gardés tels quels (aucune note de matrice). exclusions = marchés retirés de l'onglet tant que leur réussite réelle depuis la date « depuis » ne dépasse pas le taux indiqué (ils restent gelés à part pour être réactivés). lissage_championnat = nombre de paris fictifs au taux du marché qui rapprochent l'effet d'un championnat de zéro.",
+ "fixes": [
+  "total_plus_1.5"
+ ],
+ "exclusions": {
+  "12": {
+   "depuis": "2026-12-04",
+   "reactiver_si_taux_superieur_a": 0.5,
+   "decision": "Patrick, 04/12/2026 : exclu jusqu'à ce qu'il fasse mieux que 3 sur 6 (50 %) sur les matchs joués depuis l'exclusion"
+  }
+ },
+ "lissage_championnat": 5
+}

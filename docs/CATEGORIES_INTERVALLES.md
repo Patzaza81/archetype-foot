@@ -175,3 +175,6 @@ Règle de Patrick : chaque équipe doit avoir marqué **2 buts ou plus dans au m
 Mesure avec la cote ≥ 1,24 à la fin (2025-26 : cote estimée à partir des cotes 1X2 et plus/moins de 2,5 ; matchs Betpawa de septembre-novembre : cote réelle) : 102 réussis sur 125 (81,6 %, intervalle de Wilson 73,9-87,4 %), contre 71,6 % pour l'ensemble des matchs cotés 1,24 ou plus (3 982 matchs). **Échantillon petit (125 matchs) et variante choisie parmi 54,9 millions de scénarios : à confirmer sur les prochaines semaines (journal gelé « categories »).** La règle seule (sans les encaissés) donne 75,6 % sur 568 matchs à cote ≥ 1,24.
 
 Code : `verif_categories.mesures` (F2h, F2a), `etudes/categories_2026_11/refreeze_plus15_f2.py` (+ `build3_plus15.py`), tests dans `tests/test_verif_categories.py` (section « Plus de 1,5 : règle des 2 buts »).
+
+## Matrice (04/12/2026)
+Le classement des marchés retenus (Best sélection) et l'exclusion de la double chance 12 relèvent de la matrice : `docs/MATRICE_CATEGORIES.md`. Les intervalles et seuils ci-dessus ne changent pas.

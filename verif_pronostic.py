@@ -634,6 +634,7 @@ def selections_page(d):
         out[(m["match_id"], "plus15")] = [court(m["plus15"]["pari"])] if m.get("plus15") else []
         out[(m["match_id"], "plus25")] = [court(m["plus25"]["pari"])] if m.get("plus25") else []
         out[(m["match_id"], "categories")] = [court(p) for p in (m.get("categories") or {}).get("paris") or []]
+        out[(m["match_id"], "categories_exclus")] = [court(p) for p in (m.get("categories") or {}).get("exclus") or []]      # marchés exclus par la matrice (04/12/2026) : gelés à part pour pouvoir être réactivés
     return out, {m["match_id"]: m for m in d.get("matchs") or []}
 
 def geler_selections(d, maintenant=None, chemin=JOURNAL_SELECTIONS):
@@ -677,7 +678,10 @@ if __name__ == "__main__":
     elif cmd == "bilan":
         b = ecrire_bilan(); print(json.dumps({k: {x: round(y, 3) if isinstance(y, float) else y for x, y in v.items()} for k, v in b["par_verdict"].items()}, ensure_ascii=False))
     elif cmd == "page":
-        d = page_donnees(JOURS_PASSES_PAGE); n = geler_selections(d)        # la page garde 7 jours ; le Top 20 et l'onglet Regles sont geles avant le coup d'envoi
+        d = page_donnees(JOURS_PASSES_PAGE)
+        import verif_matrice as VM                                            # matrice de l'onglet Catégories (04/12/2026) : recalculée sur les résultats réels à chaque génération
+        VM.appliquer(d, VM.recalculer()); VM.enregistrer(d, d["genere_le"])
+        n = geler_selections(d)        # la page garde 7 jours ; le Top 20 et l'onglet Regles sont geles avant le coup d'envoi
         try: d["bilan_selections"] = bilan_selections()
         except RuntimeError as err: d["bilan_selections"] = {"erreur": str(err)}
         ecrire_page(d); print(json.dumps({"matchs": d["nb_matchs"], "octets": os.path.getsize(PAGE), "selections_gelees": n}, ensure_ascii=False))
