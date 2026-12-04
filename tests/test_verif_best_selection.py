@@ -36,3 +36,8 @@ def test_onglet_reutilise_les_cartes_et_compteurs_analyse_verdict():
     assert 'onglet === "bestSelection" ? (BEST_SELECTION.has(m.match_id)' in js
     assert 'o === "bestSelection" ? BEST_SELECTION.size' in js
     assert 'if (ONGLET === "bestSelection") L.sort' in js
+
+
+def test_version_du_script_est_invalidee_pour_le_deploiement():
+    html = (ROOT / "pronostics_verif.html").read_text(encoding="utf-8")
+    assert "archetype_verif.js?v=20261204a" in html
