@@ -57,7 +57,7 @@ function calculerBestSelection(d) {
       if (!marche.test(p) || !C || C.taux_vu == null || C.seuil == null || p.verdict === "NE TIENT PAS" || Number(C.taux_vu) < Number(C.seuil)) return;
       L.push({ m, p, score: scoreBest(p) });
     }));
-    L.sort((a, b) => b.score - a.score || Number(b.p.categorie.marge || 0) - Number(a.p.categorie.marge || 0) || Number(b.p.taux || 0) - Number(a.p.taux || 0) || Number(b.p.categorie.vus && b.p.categorie.vus[1] || 0) - Number(a.p.categorie.vus && a.p.categorie.vus[1] || 0));
+    L.sort((a, b) => b.score - a.score || Number(b.p.taux || 0) - Number(a.p.taux || 0) || Number(b.p.categorie.marge || 0) - Number(a.p.categorie.marge || 0) || Number(b.p.categorie.vus && b.p.categorie.vus[1] || 0) - Number(a.p.categorie.vus && a.p.categorie.vus[1] || 0));
     let rang = 0;
     for (const x of L) {
       if (rang >= 5) break;
