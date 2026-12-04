@@ -1,4 +1,5 @@
-"""Matrice de l'onglet Catégories d'Analyse Verdict (Patrick, 04/12/2026).
+"""Matrice de l'onglet « Best sélection » d'Analyse Verdict (Patrick, 04/12/2026). L'onglet Catégories reste intact : la matrice ne fait que
+classer, pour Best sélection, les marchés que Catégories retient.
 
 Pour chaque marché de l'onglet Catégories, la matrice mesure sur les RÉSULTATS RÉELS (paris gelés avant le coup d'envoi, matchs terminés)
 quels critères séparent les pronostics gagnés des perdus, puis note chaque nouveau candidat avec ces critères. Elle est recalculée à chaque
@@ -10,8 +11,8 @@ génération de la page : elle s'adapte au fur et à mesure que les matchs sont 
 - Note d'un candidat = réussite réelle du marché + moyenne des écarts prévus par chaque critère (pondérée par la force du critère, valeur bornée à 2 écarts-types)
   + effet du championnat (réussite réelle dans ce championnat, rapprochée de celle du marché tant que le championnat a peu de paris).
 - Marchés « fixes » (config) : gardés tels quels, aucune note de matrice (plus de 1,5, Patrick 04/12/2026).
-- Marchés exclus (config) : retirés de l'onglet tant que leur réussite réelle DEPUIS L'EXCLUSION ne dépasse pas le taux indiqué ; ils restent gelés à part
-  (sélection « categories_exclus ») pour pouvoir être réactivés automatiquement.
+- Marchés exclus (config) : écartés de Best sélection tant que leur réussite réelle DEPUIS L'EXCLUSION ne dépasse pas le taux indiqué ; ils restent
+  dans l'onglet Catégories (donc gelés et mesurés) et sont réactivés automatiquement.
 Configuration : config/matrice_categories.json. Doc : docs/MATRICE_CATEGORIES.md.
 """
 import json, math, os, glob, gzip
@@ -21,7 +22,7 @@ DOSSIER = os.path.join(RACINE, "data", "verif_pronostics")
 CRITERES = os.path.join(DOSSIER, "categories_criteres.jsonl")
 MATRICE = os.path.join(DOSSIER, "matrice_categories.json")
 CONFIG = os.path.join(RACINE, "config", "matrice_categories.json")
-SELECTIONS = ("categories", "categories_exclus")
+SELECTIONS = ("categories",)
 FICHE = ("hM", "hC", "aM", "aC", "EH", "EA", "ET", "SM", "SC", "dE", "mu")
 NUMERIQUES = ("taux", "tdom", "text", "n", "cote", "dist", "verdict", "xg") + FICHE
 Z_MAX = 2.0
@@ -68,7 +69,7 @@ def _lire(chemin):
 
 
 def enregistrer(d, maintenant, chemin=CRITERES):
-    """Ajoute (sans jamais réécrire) les critères de chaque pari Catégories des matchs À VENIR, exclus compris, seulement quand ils changent. -> lignes ajoutées."""
+    """Ajoute (sans jamais réécrire) les critères de chaque pari Catégories des matchs À VENIR, seulement quand ils changent. -> lignes ajoutées."""
     dernier = {}
     for r in _lire(chemin): dernier[(r["match_id"], r["marche"])] = json.dumps(r["criteres"], sort_keys=True)
     n = 0
@@ -77,7 +78,7 @@ def enregistrer(d, maintenant, chemin=CRITERES):
         for m in d.get("matchs") or []:
             if m.get("statut") != "a_venir" or not m.get("coup_d_envoi_utc") or not m["coup_d_envoi_utc"] > maintenant: continue
             cat = m.get("categories") or {}
-            for p in (cat.get("paris") or []) + (cat.get("exclus") or []):
+            for p in cat.get("paris") or []:
                 c = criteres(m, p); k = (m["match_id"], p["marche"])
                 if dernier.get(k) == json.dumps(c, sort_keys=True): continue
                 f.write(json.dumps({"match_id": m["match_id"], "marche": p["marche"], "competition": m.get("competition"), "coup_d_envoi_utc": m["coup_d_envoi_utc"],
@@ -87,7 +88,7 @@ def enregistrer(d, maintenant, chemin=CRITERES):
 
 
 def lignes(journal=None, chemin=CRITERES, flux=None):
-    """Paris réellement gelés avant le coup d'envoi (onglet Catégories et marchés exclus), matchs terminés, avec leur résultat et leurs critères.
+    """Paris de l'onglet Catégories réellement gelés avant le coup d'envoi, matchs terminés, avec leur résultat et leurs critères.
     Cote, verdict et taux viennent du journal gelé ; les autres critères du fichier des critères (dernier état avant le coup d'envoi)."""
     import verif_pronostic as V, p1_page_donnees as pd
     journal = journal or V.JOURNAL_SELECTIONS; flux = flux or V.FLUX
@@ -137,7 +138,7 @@ def calculer(L, cfg=None):
         M = {"paris": n, "reussis": s, "taux": round(s / n, 4) if n else None, "statut": "actif", "criteres": {}, "championnats": {}}
         if mk in cfg["fixes"]: M["statut"] = "fixe"
         ex = cfg["exclusions"].get(mk)
-        if ex is not None:                       # seuls les résultats obtenus depuis l'exclusion (gelés à part) peuvent réactiver le marché
+        if ex is not None:                       # seuls les résultats obtenus depuis l'exclusion peuvent réactiver le marché
             Rx = [r for r in R if r.get("date", "") >= ex["depuis"]]; sx_ = sum(r["gagne"] for r in Rx)
             M["depuis_exclusion"] = {"depuis": ex["depuis"], "paris": len(Rx), "reussis": sx_}
             if not Rx or sx_ / len(Rx) <= ex["reactiver_si_taux_superieur_a"]: M["statut"] = "exclu"
@@ -180,21 +181,16 @@ def noter(marche, competition, crit, matrice):
 
 
 def appliquer(d, matrice):
-    """Retire de l'onglet les marchés exclus (gardés dans categories.exclus pour le gel à part) et attache la note de matrice aux autres."""
+    """Attache à chaque pari de l'onglet Catégories sa note de matrice, lue seulement par Best sélection. L'onglet Catégories n'est pas modifié :
+    aucun pari retiré, rien d'affiché ; un marché exclu porte seulement {"exclu": True} et Best sélection l'écarte."""
     for m in d.get("matchs") or []:
-        cat = m.get("categories")
-        if not cat: continue
-        garde, exclus = [], []
-        for p in cat.get("paris") or []:
+        for p in (m.get("categories") or {}).get("paris") or []:
             M = (matrice.get("marches") or {}).get(p["marche"]) or {}
-            if M.get("statut") == "exclu": exclus.append(p); continue
-            if M.get("statut") == "fixe": p["matrice"] = {"fixe": True}
+            if M.get("statut") == "exclu": p["matrice"] = {"exclu": True}
+            elif M.get("statut") == "fixe": p["matrice"] = {"fixe": True}
             else:
                 nt = noter(p["marche"], m.get("competition"), criteres(m, p), matrice)
                 if nt: p["matrice"] = nt
-            garde.append(p)
-        cat["paris"] = garde
-        if exclus: cat["exclus"] = exclus
     d["matrice_categories"] = resume(matrice)
     return d
 

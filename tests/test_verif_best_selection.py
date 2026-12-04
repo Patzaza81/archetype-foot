@@ -40,4 +40,4 @@ def test_onglet_reutilise_les_cartes_et_compteurs_analyse_verdict():
 
 def test_version_du_script_est_invalidee_pour_le_deploiement():
     html = (ROOT / "pronostics_verif.html").read_text(encoding="utf-8")
-    assert "archetype_verif.js?v=20261204b" in html
+    assert "archetype_verif.js?v=20261204c" in html

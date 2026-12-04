@@ -44,7 +44,7 @@ const MARCHES_BEST = [
   { id: "moins35", nom: "Moins de 3,5 buts", test: (p) => p.marche === "total_moins_3.5" }
 ];
 function scoreBest(p) {
-  if (p.matrice && p.matrice.score != null) return p.matrice.score;   // matrice de l'onglet Catégories (04/12/2026) : note recalculée sur les résultats réels (verif_matrice.py)
+  if (p.matrice && p.matrice.score != null) return p.matrice.score;   // matrice de Best sélection (04/12/2026) : note recalculée sur les résultats réels (verif_matrice.py)
   const xg = String(p.lecture_xg || "").toLowerCase();
   return Number(p.taux || 0) + (xg.includes("confirme") ? 0.04 : xg.includes("contredit") ? -0.04 : xg.includes("limite") ? 0.01 : 0) + (p.verdict === "TIENT" ? 0.01 : 0);
 }
@@ -55,7 +55,7 @@ function calculerBestSelection(d) {
     const L = [];
     candidats.forEach((m) => (m.categories.paris || []).forEach((p) => {
       const C = p.categorie;
-      if (!marche.test(p) || !C || C.taux_vu == null || C.seuil == null || p.verdict === "NE TIENT PAS" || Number(C.taux_vu) < Number(C.seuil)) return;
+      if (!marche.test(p) || (p.matrice && p.matrice.exclu) || !C || C.taux_vu == null || C.seuil == null || p.verdict === "NE TIENT PAS" || Number(C.taux_vu) < Number(C.seuil)) return;
       L.push({ m, p, score: scoreBest(p) });
     }));
     L.sort((a, b) => b.score - a.score || Number(b.p.taux || 0) - Number(a.p.taux || 0) || Number(b.p.categorie.marge || 0) - Number(a.p.categorie.marge || 0) || Number(b.p.categorie.vus && b.p.categorie.vus[1] || 0) - Number(a.p.categorie.vus && a.p.categorie.vus[1] || 0));
@@ -148,14 +148,14 @@ function noteCategories(d) {
     return `<tr><td style="text-align:left">${e(nom)}</td><td>${e(Math.round(M.seuil * 100))} %</td><td>${e(M.intervalles)}</td><td>${pc(k1, n1)} (${e(n1)})</td><td>${pc(k2, n2)} (${e(n2)})</td></tr>`; }).join("");
   return `<p class="om-info" style="margin:8px 14px">Pour chaque marché, des intervalles de la fiche (buts marqués et encaissés au lieu du match, xG de la saison, moyenne du championnat) ont été cherchés sur les matchs de 2000 à 2016 et gardés seulement s'ils atteignent le seuil de ce marché. ` +
     `Un match n'est montré que s'il tombe dans un intervalle ET que le marché est coté <b>${fr(d.cote_min)}</b> ou plus (1,24 pour le plus de 1,5 ; pour les autres marchés, s'ajoutent les 3 meilleurs sur 4 jours cotés 1,24 ou 1,25). La réussite indiquée est celle des matchs <b>jamais vus pendant la recherche</b> (2017-2020 et saison 2025-26) : un taux passé, pas une probabilité.</p>` +
-    `<details class="om-bloc" style="margin:8px 14px"><summary>Seuils et résultats par marché (intervalles figés le ${e(R.gele_le)})</summary><table class="om-table"><tr><th>Marché</th><th>Seuil</th><th>Intervalles</th><th>2017-2020 (matchs)</th><th>2025-26 (matchs)</th></tr>${lignes}</table></details>` + noteMatrice(d);
+    `<details class="om-bloc" style="margin:8px 14px"><summary>Seuils et résultats par marché (intervalles figés le ${e(R.gele_le)})</summary><table class="om-table"><tr><th>Marché</th><th>Seuil</th><th>Intervalles</th><th>2017-2020 (matchs)</th><th>2025-26 (matchs)</th></tr>${lignes}</table></details>`;
 }
 const pts = (x) => (x >= 0 ? "+" : "−") + Math.abs(Math.round(x * 1000) / 10).toLocaleString("fr-FR") + " pt";
-function phraseMatrice(p) {   // matrice (04/12/2026) : note du pari d'après les résultats réels des pronostics gelés de ce marché
-  const X = p.matrice; if (!X) return "";
-  if (X.fixe) return " Marché maintenu tel quel : hors matrice.";
-  return ` Matrice (résultats réels de ce marché) : note <b>${Math.round(X.note * 100)} %</b> = réussite réelle du marché ${Math.round(X.base * 100)} %, critères ${pts(X.criteres)}, championnat ${pts(X.championnat)}` +
-    (X.principaux && X.principaux.length ? ` ; ce qui pèse le plus : ${X.principaux.map((c) => `${e(c.libelle)} (${pts(c.effet)})`).join(", ")}.` : ".");
+function phraseMatrice(p) {   // matrice de Best sélection (04/12/2026) : note du pari d'après les résultats réels des pronostics gelés de ce marché
+  const X = p.matrice; if (!X || X.exclu) return "";
+  if (X.fixe) return `<div class="om-info">Marché maintenu tel quel : hors matrice.</div>`;
+  return `<div class="om-info">Matrice (résultats réels de ce marché) : note <b>${Math.round(X.note * 100)} %</b> = réussite réelle du marché ${Math.round(X.base * 100)} %, critères ${pts(X.criteres)}, championnat ${pts(X.championnat)}` +
+    (X.principaux && X.principaux.length ? ` ; ce qui pèse le plus : ${X.principaux.map((c) => `${e(c.libelle)} (${pts(c.effet)})`).join(", ")}.</div>` : ".</div>");
 }
 function noteMatrice(d) {
   const R = d.matrice_categories; if (!R) return "";
@@ -167,12 +167,12 @@ function noteMatrice(d) {
 function phraseCategories(m, p) {
   const C = p.categorie; if (!C) return "";
   return `<div class="om-info">Ce match tombe dans un intervalle retenu (seuil ${e(Math.round(C.seuil * 100))} % pour ce marché) : ${C.conditions.map((c) => `${e(c.libelle)} <b>${fr(c.valeur)}</b> (${bornes(c)})`).join(" ; ")}. ` +
-    `Dans cet intervalle, matchs jamais vus : <b>${e(C.vus[0])}</b> réussis sur <b>${e(C.vus[1])}</b> (${C.taux_vu == null ? "—" : Math.round(C.taux_vu * 100) + " %"}, borne basse ${C.marge == null ? "—" : Math.round(C.marge * 100) + " %"}).${C.bande ? " Cote de " + fr(p.cote) + " : l'un des 3 meilleurs sur 4 jours pour ce marché dans la bande 1,24-1,25." : ""}${phraseMatrice(p)}</div>`;
+    `Dans cet intervalle, matchs jamais vus : <b>${e(C.vus[0])}</b> réussis sur <b>${e(C.vus[1])}</b> (${C.taux_vu == null ? "—" : Math.round(C.taux_vu * 100) + " %"}, borne basse ${C.marge == null ? "—" : Math.round(C.marge * 100) + " %"}).${C.bande ? " Cote de " + fr(p.cote) + " : l'un des 3 meilleurs sur 4 jours pour ce marché dans la bande 1,24-1,25." : ""}</div>`;
 }
 function resume(m, onglet) {
   if (onglet === "bestSelection") {
     const B = BEST_SELECTION.get(m.match_id); if (!B) return "";
-    return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Best sélection · ${e(B.marche)} · n° ${B.rang} sur 5${B.pari.matrice && B.pari.matrice.note != null ? " · note " + Math.round(B.pari.matrice.note * 100) + " %" : ""}</div>${ligne(B.pari, m.statut === "termine", true)}${phraseCategories(m, B.pari)}</div>`;
+    return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Best sélection · ${e(B.marche)} · n° ${B.rang} sur 5${B.pari.matrice && B.pari.matrice.note != null ? " · note " + Math.round(B.pari.matrice.note * 100) + " %" : ""}</div>${ligne(B.pari, m.statut === "termine", true)}${phraseCategories(m, B.pari)}${phraseMatrice(B.pari)}</div>`;
   }
   if (onglet === "categories") {
     const L = paris(m, onglet), p = L[0]; if (!p) return "";
@@ -287,7 +287,7 @@ function filtresEtude(d) {
 }
 function barreOnglets(d) {
   const n = (o) => o === "top20" ? TOP.size : o === "bestSelection" ? BEST_SELECTION.size : (d.matchs || []).filter((m) => (o === "etude" ? etudeMatch(m, TOUT) : paris(m, o, TOUT).length)).length;
-  return `<div class="om-onglets vf-onglets" role="tablist">${ONGLETS_PAGE.map(([k, t]) => `<button type="button" class="om-onglet${k === ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === ONGLET}" data-vf="${k}">${t} <small>${n(k)}</small></button>`).join("")}</div>` + (ONGLET === "etude" ? filtresEtude(d) : ONGLET === "plus15" ? noteRegle(d) : ONGLET === "plus25" ? noteRegle25(d) : ONGLET === "categories" ? noteCategories(d) : "");
+  return `<div class="om-onglets vf-onglets" role="tablist">${ONGLETS_PAGE.map(([k, t]) => `<button type="button" class="om-onglet${k === ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === ONGLET}" data-vf="${k}">${t} <small>${n(k)}</small></button>`).join("")}</div>` + (ONGLET === "etude" ? filtresEtude(d) : ONGLET === "plus15" ? noteRegle(d) : ONGLET === "plus25" ? noteRegle25(d) : ONGLET === "categories" ? noteCategories(d) : ONGLET === "bestSelection" ? noteMatrice(d) : "");
 }
 function rendu(d) {
   TOP = top20(d);
@@ -302,7 +302,7 @@ function rendu(d) {
 }
 // Réussite réelle du Top 20 et de l'onglet Règles : leur dernier état gelé avant le coup d'envoi (journal_selections.jsonl), matchs terminés. Rien n'est affiché tant qu'aucun n'est terminé.
 function selectionsGelees(d) {
-  const S = d.bilan_selections || {}, noms = [["top20", "Top 20 (recommandé)"], ["regles", "Onglet Règles"], ["etude", "Onglet Étude"], ["plus15", "Onglet +1,5 buts"], ["regle_buts", "+1,5 : règle remplie"], ["plus25", "Onglet +2,5 buts"], ["categories", "Onglet Catégories"], ["categories_exclus", "Catégories : marchés exclus (suivi à part)"]];
+  const S = d.bilan_selections || {}, noms = [["top20", "Top 20 (recommandé)"], ["regles", "Onglet Règles"], ["etude", "Onglet Étude"], ["plus15", "Onglet +1,5 buts"], ["regle_buts", "+1,5 : règle remplie"], ["plus25", "Onglet +2,5 buts"], ["categories", "Onglet Catégories"]];
   return noms.filter(([k]) => S[k] && S[k].paris).map(([k, t]) => `<tr><td style="text-align:left">${t}</td><td>${e(S[k].paris)}</td><td>${e(S[k].reussis)}</td><td>${Math.round(S[k].taux_reel * 100)} %</td></tr>`).join("");
 }
 function bilan(d) {

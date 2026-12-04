@@ -1,4 +1,5 @@
-"""Matrice de l'onglet Catégories (Patrick, 04/12/2026) : critères appris sur les résultats réels, marché par marché."""
+"""Matrice de Best sélection (Patrick, 04/12/2026) : critères appris sur les résultats réels de l'onglet Catégories, marché par marché.
+L'onglet Catégories reste intact."""
 import json
 from pathlib import Path
 
@@ -63,21 +64,26 @@ def test_marche_12_exclu_tant_qu_il_ne_fait_pas_mieux_que_3_sur_6_depuis_l_exclu
     assert VM.calculer(mieux, CFG)["marches"]["12"]["statut"] == "actif"
 
 
-def test_appliquer_retire_le_marche_exclu_et_note_les_autres():
+def test_appliquer_ne_retire_rien_de_l_onglet_categories_et_note_les_paris():
     mat = VM.calculer([ligne("1", True, taux=0.8), ligne("1", False, taux=0.5)], CFG)
     p = lambda mk: {"marche": mk, "taux": 0.7, "cote": 1.4, "verdict": "TIENT", "reussite_dom": [3, 4], "reussite_ext": [3, 4], "categorie": {"conditions": []}}
     d = {"matchs": [{"match_id": "x", "competition": "A", "statut": "a_venir", "categories": {"mesures": {}, "paris": [p("1"), p("12"), p("total_plus_1.5")]}}]}
     VM.appliquer(d, mat)
     cat = d["matchs"][0]["categories"]
-    assert [q["marche"] for q in cat["paris"]] == ["1", "total_plus_1.5"]
-    assert [q["marche"] for q in cat["exclus"]] == ["12"]
-    assert "note" in cat["paris"][0]["matrice"] and cat["paris"][1]["matrice"] == {"fixe": True}
+    assert [q["marche"] for q in cat["paris"]] == ["1", "12", "total_plus_1.5"]          # onglet Catégories intact
+    assert "exclus" not in cat
+    assert "note" in cat["paris"][0]["matrice"]
+    assert cat["paris"][1]["matrice"] == {"exclu": True} and cat["paris"][2]["matrice"] == {"fixe": True}
     assert "matrice_categories" in d
 
 
-def test_les_marches_exclus_sont_geles_a_part():
-    src = (ROOT / "verif_pronostic.py").read_text(encoding="utf-8")
-    assert '"categories_exclus")] = [court(p) for p in (m.get("categories") or {}).get("exclus")' in src
+def test_l_onglet_categories_n_affiche_rien_de_la_matrice():
+    js = (ROOT / "archetype_verif.js").read_text(encoding="utf-8")
+    assert "categories_exclus" not in js and "categories_exclus" not in (ROOT / "verif_pronostic.py").read_text(encoding="utf-8")
+    debut = js.index("function phraseCategories(m, p)"); fin = js.index("function resume(m, onglet)")
+    assert "phraseMatrice" not in js[debut:fin]                                         # phrase de l'onglet Catégories inchangée
+    assert 'ONGLET === "categories" ? noteCategories(d) : ONGLET === "bestSelection" ? noteMatrice(d)' in js
+    assert "(p.matrice && p.matrice.exclu)" in js                                         # marché exclu : écarté de Best sélection seulement
 
 
 def test_enregistrer_n_ecrit_que_les_matchs_a_venir_et_seulement_quand_ca_change(tmp_path):

@@ -176,5 +176,5 @@ Mesure avec la cote ≥ 1,24 à la fin (2025-26 : cote estimée à partir des co
 
 Code : `verif_categories.mesures` (F2h, F2a), `etudes/categories_2026_11/refreeze_plus15_f2.py` (+ `build3_plus15.py`), tests dans `tests/test_verif_categories.py` (section « Plus de 1,5 : règle des 2 buts »).
 
-## Matrice (04/12/2026)
-Le classement des marchés retenus (Best sélection) et l'exclusion de la double chance 12 relèvent de la matrice : `docs/MATRICE_CATEGORIES.md`. Les intervalles et seuils ci-dessus ne changent pas.
+## Matrice de Best sélection (04/12/2026)
+L'onglet Catégories reste intact (Patrick, 04/12/2026) : la matrice de `docs/MATRICE_CATEGORIES.md` ne sert qu'à l'onglet Best sélection. Les intervalles, seuils, paris retenus et affichages ci-dessus ne changent pas.
