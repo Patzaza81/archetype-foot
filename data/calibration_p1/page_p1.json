@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-03T23:38:43Z",
+ "genere_le": "2026-12-04T13:11:44Z",
  "source": "journal gele data/calibration_p1/parallele/journal.jsonl + scores data/archive_test",
  "mode": "parallele",
  "calibration": {
@@ -9,9 +9,9 @@
   "texte": "Aucune correction validee : P1 calibre = P1 original."
  },
  "journal": {
-  "lignes": 1196,
+  "lignes": 1198,
   "anomalies": [],
-  "derniere_empreinte": "596e895cd21d1ff0d22513b5a95fa6e42ae0201c2e1051d1edc658033db7fd8c"
+  "derniere_empreinte": "f08d7c00c6bffa9fdf558127185be2fb71e8e6c90b73516eb929d6ab0a27c51d"
  },
  "apprentissage": {
   "matchs_termines": 929,
@@ -429202,7 +429202,7 @@
      }
     ]
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -429596,7 +429596,7 @@
     ],
     "h2h": []
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -429990,7 +429990,7 @@
     ],
     "h2h": []
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -430445,7 +430445,7 @@
      }
     ]
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -501965,6 +501965,419 @@
    "evaluation": null
   },
   {
+   "match_id": "e95wspgnl2rtg84utuhxu1ous",
+   "date": "2026-12-06",
+   "coup_d_envoi_utc": "2026-12-06T15:45:00Z",
+   "competition": "Pays-Bas : Eerste Divisie",
+   "division": "N2",
+   "domicile": "NAC",
+   "exterieur": "Volendam",
+   "p1_original": {
+    "dom": 0.4795386851551853,
+    "nul": 0.20658846640489964,
+    "ext": 0.31387284843991503,
+    "o15": 0.8983921379147777,
+    "o25": 0.7421694446438009,
+    "o35": 0.5406599424926931,
+    "btts": 0.7254064950241125
+   },
+   "p1_calibre": {
+    "dom": 0.4795386851551853,
+    "nul": 0.20658846640489964,
+    "ext": 0.31387284843991503,
+    "o15": 0.8983921379147777,
+    "o25": 0.7421694446438009,
+    "o35": 0.5406599424926931,
+    "btts": 0.7254064950241125
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 2.147551683483845,
+    "buts_attendus_ext": 1.7221070312378075,
+    "k": 10,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 169,
+    "matchs_anterieurs_ext": 130,
+    "fd_dom": "Nac",
+    "fd_ext": "Volendam"
+   },
+   "gele_le": "2026-12-04T13:11:32Z",
+   "empreinte": "a29a71cf9a28078b3024c3f4be87dcf921af05f99cd157163949be0631b1e0ce",
+   "mode": "parallele",
+   "n_historique_competition": 2064,
+   "pari": {
+    "retenu": {
+     "cle": "btts+",
+     "libelle": "Les deux équipes marquent",
+     "p1": 0.7254064950241125,
+     "cote": 1.47,
+     "valeur": 0.06634754768544537
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire NAC",
+      "p1": 0.4795386851551853,
+      "cote": 1.35,
+      "valeur": -0.3526227750404999
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.20658846640489964,
+      "cote": 5.76,
+      "valeur": 0.18994956649222194
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Volendam",
+      "p1": 0.31387284843991503,
+      "cote": 6.76,
+      "valeur": 1.1217804554538255
+     },
+     {
+      "cle": "1N",
+      "libelle": "NAC ou match nul",
+      "p1": 0.6861271515600849,
+      "cote": 1.13,
+      "valeur": -0.22467631873710414
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Volendam",
+      "p1": 0.5204613148448147,
+      "cote": 2.87,
+      "valeur": 0.4937239736046184
+     },
+     {
+      "cle": "12",
+      "libelle": "NAC ou Volendam (pas de nul)",
+      "p1": 0.7934115335951003,
+      "cote": 1.16,
+      "valeur": -0.07964262102968367
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.8983921379147777,
+      "cote": 1.07,
+      "valeur": -0.038720412431187845
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.10160786208522232,
+      "cote": 7.44,
+      "valeur": -0.24403750608594588
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.7421694446438009,
+      "cote": 1.29,
+      "valeur": -0.042601416409496884
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.25783055535619914,
+      "cote": 3.42,
+      "valeur": -0.11821950068179898
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.5406599424926931,
+      "cote": 1.74,
+      "valeur": -0.05925170006271396
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.4593400575073069,
+      "cote": 2.02,
+      "valeur": -0.07213308383524009
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.7254064950241125,
+      "cote": 1.47,
+      "valeur": 0.06634754768544537
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.2745935049758875,
+      "cote": 2.51,
+      "valeur": -0.3107703025105224
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.35,
+    "N": 5.76,
+    "2": 6.76,
+    "1N": 1.13,
+    "N2": 2.87,
+    "12": 1.16,
+    "o15+": 1.07,
+    "o15-": 7.44,
+    "o25+": 1.29,
+    "o25-": 3.42,
+    "o35+": 1.74,
+    "o35-": 2.02,
+    "btts+": 1.47,
+    "btts-": 2.51
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-27",
+      "adversaire": "Den Bosch",
+      "marques": 6,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-14",
+      "adversaire": "Fc Emmen",
+      "marques": 4,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-23",
+      "adversaire": "Heracles",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-09",
+      "adversaire": "Mvv",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-26",
+      "adversaire": "Fc Eindhoven",
+      "marques": 4,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-11",
+      "adversaire": "Jong Utrecht",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Jong Ajax",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-14",
+      "adversaire": "Vvv",
+      "marques": 0,
+      "encaisses": 2
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-14",
+      "adversaire": "Roda",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-06",
+      "adversaire": "Helmond",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-18",
+      "adversaire": "Waalwijk",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Almere City",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-18",
+      "adversaire": "Jong Az",
+      "marques": 1,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-09-04",
+      "adversaire": "Fc Emmen",
+      "marques": 3,
+      "encaisses": 5
+     },
+     {
+      "date": "2026-08-21",
+      "adversaire": "Mvv",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-10",
+      "adversaire": "Jong Psv",
+      "marques": 2,
+      "encaisses": 3
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-20",
+      "adversaire": "Almere City",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-06",
+      "adversaire": "Fc Dordrecht",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-02",
+      "adversaire": "Jong Psv",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-16",
+      "adversaire": "Helmond",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Vitesse",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "De Graafschap",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-04",
+      "adversaire": "Waalwijk",
+      "marques": 2,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-08-28",
+      "adversaire": "Roda",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-07",
+      "adversaire": "Top Oss",
+      "marques": 2,
+      "encaisses": 1
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-20",
+      "adversaire": "Jong Ajax",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-30",
+      "adversaire": "De Graafschap",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-23",
+      "adversaire": "Jong Utrecht",
+      "marques": 6,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-09",
+      "adversaire": "Vitesse",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-26",
+      "adversaire": "Vvv",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Den Bosch",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-28",
+      "adversaire": "Fc Dordrecht",
+      "marques": 6,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-15",
+      "adversaire": "Top Oss",
+      "marques": 3,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2022-01-14",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2021-10-18",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2021-03-19",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2020-12-18",
+      "domicile": true,
+      "marques": 3,
+      "encaisses": 0
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
    "match_id": "b4zctz9h5i1fnrb3jd5ox1iqc",
    "date": "2026-12-06",
    "coup_d_envoi_utc": "2026-12-06T15:45:00Z",
@@ -512361,6 +512774,449 @@
      }
     ],
     "h2h": []
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
+   "match_id": "2k7jx4rgv70g09gmfyzupwidw",
+   "date": "2026-12-07",
+   "coup_d_envoi_utc": "2026-12-07T20:00:00Z",
+   "competition": "Écosse : Premier Ligue",
+   "division": "SC0",
+   "domicile": "Hibernian",
+   "exterieur": "Glasgow Rangers",
+   "p1_original": {
+    "dom": 0.2676153462692399,
+    "nul": 0.23530707301985473,
+    "ext": 0.49707758071090524,
+    "o15": 0.7964904847095362,
+    "o25": 0.5702996822212203,
+    "o35": 0.34628929244338025,
+    "btts": 0.5827935659978513
+   },
+   "p1_calibre": {
+    "dom": 0.2676153462692399,
+    "nul": 0.23530707301985473,
+    "ext": 0.49707758071090524,
+    "o15": 0.7964904847095362,
+    "o25": 0.5702996822212203,
+    "o35": 0.34628929244338025,
+    "btts": 0.5827935659978513
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.2229937131784878,
+    "buts_attendus_ext": 1.7480871704849166,
+    "k": 5,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 206,
+    "matchs_anterieurs_ext": 206,
+    "fd_dom": "Hibernian",
+    "fd_ext": "Rangers"
+   },
+   "gele_le": "2026-12-04T13:11:32Z",
+   "empreinte": "f08d7c00c6bffa9fdf558127185be2fb71e8e6c90b73516eb929d6ab0a27c51d",
+   "mode": "parallele",
+   "n_historique_competition": 1235,
+   "pari": {
+    "retenu": {
+     "cle": "1N",
+     "libelle": "Hibernian ou match nul",
+     "p1": 0.5029224192890946,
+     "cote": 2.1,
+     "valeur": 0.05613708050709887
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Hibernian",
+      "p1": 0.2676153462692399,
+      "cote": 4.52,
+      "valeur": 0.20962136513696406
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.23530707301985473,
+      "cote": 4.16,
+      "valeur": -0.021122576237404322
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Glasgow Rangers",
+      "p1": 0.49707758071090524,
+      "cote": 1.67,
+      "valeur": -0.16988044021278825
+     },
+     {
+      "cle": "1N",
+      "libelle": "Hibernian ou match nul",
+      "p1": 0.5029224192890946,
+      "cote": 2.1,
+      "valeur": 0.05613708050709887
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Glasgow Rangers",
+      "p1": 0.73238465373076,
+      "cote": 1.22,
+      "valeur": -0.1064907224484728
+     },
+     {
+      "cle": "12",
+      "libelle": "Hibernian ou Glasgow Rangers (pas de nul)",
+      "p1": 0.7646929269801451,
+      "cote": 1.25,
+      "valeur": -0.044133841274818564
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7964904847095362,
+      "cote": 1.17,
+      "valeur": -0.06810613288984269
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.2035095152904638,
+      "cote": 4.66,
+      "valeur": -0.05164565874643867
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.5702996822212203,
+      "cote": 1.58,
+      "valeur": -0.09892650209047193
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.4297003177787797,
+      "cote": 2.29,
+      "valeur": -0.01598627228659444
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.34628929244338025,
+      "cote": 2.43,
+      "valeur": -0.158517019362586
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.6537107075566198,
+      "cote": 1.52,
+      "valeur": -0.006359724513937959
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5827935659978513,
+      "cote": 1.59,
+      "valeur": -0.07335823006341646
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.41720643400214874,
+      "cote": 2.21,
+      "valeur": -0.0779737808552513
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 4.52,
+    "N": 4.16,
+    "2": 1.67,
+    "1N": 2.1,
+    "N2": 1.22,
+    "12": 1.25,
+    "o15+": 1.17,
+    "o15-": 4.66,
+    "o25+": 1.58,
+    "o25-": 2.29,
+    "o35+": 2.43,
+    "o35-": 1.52,
+    "btts+": 1.59,
+    "btts-": 2.21
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-24",
+      "adversaire": "Dundee",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-21",
+      "adversaire": "Dundee United",
+      "marques": 0,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Celtic",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Falkirk",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Aberdeen",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-15",
+      "adversaire": "Kilmarnock",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-03",
+      "adversaire": "Hearts",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-02",
+      "adversaire": "Motherwell",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-21",
+      "adversaire": "Motherwell",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-07",
+      "adversaire": "St Mirren",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-28",
+      "adversaire": "Hearts",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Dundee",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Celtic",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-02",
+      "adversaire": "Falkirk",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Aberdeen",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-31",
+      "adversaire": "Dundee United",
+      "marques": 1,
+      "encaisses": 1
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-12-02",
+      "adversaire": "Kilmarnock",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-28",
+      "adversaire": "Motherwell",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-07",
+      "adversaire": "Aberdeen",
+      "marques": 4,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-28",
+      "adversaire": "St Mirren",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Dundee United",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-06",
+      "adversaire": "St Johnstone",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Dundee",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Rangers",
+      "marques": 2,
+      "encaisses": 1
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-12-02",
+      "adversaire": "Dundee United",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-28",
+      "adversaire": "Falkirk",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-24",
+      "adversaire": "Aberdeen",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "St Johnstone",
+      "marques": 4,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Kilmarnock",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-09",
+      "adversaire": "St Mirren",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Motherwell",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Hibernian",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-08-09",
+      "domicile": false,
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-05-13",
+      "domicile": false,
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-02-01",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2025-12-15",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-10-29",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-05-17",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2025-04-05",
+      "domicile": false,
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2025-01-05",
+      "domicile": true,
+      "marques": 3,
+      "encaisses": 3
+     },
+     {
+      "date": "2024-09-29",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2024-03-30",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 3
+     }
+    ]
    },
    "statut": "a_venir",
    "resultat": null,
