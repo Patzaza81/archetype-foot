@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "genere_le": "2026-12-04T06:12:51Z",
+  "genere_le": "2026-12-04T13:47:34Z",
   "source": "data/archive_test",
-  "observations": 61844,
+  "observations": 61870,
   "team_market": {
     "07 Vestur|1x2_exterieur": {
       "equipe": "07 Vestur",
@@ -202499,24 +202499,25 @@
     "Cerro Porteño|1x2_domicile": {
       "equipe": "Cerro Porteño",
       "marche": "1x2_domicile",
-      "echantillon": 5,
-      "frequence": 0.4,
+      "echantillon": 6,
+      "frequence": 0.3333,
       "sequence": {
         "sequence": [
           "O",
           "N",
           "N",
           "N",
-          "O"
+          "O",
+          "N"
         ],
-        "longueur": 5,
-        "issue_dernier": "O",
+        "longueur": 6,
+        "issue_dernier": "N",
         "serie_actuelle": 1,
-        "type_serie": "SUCCES",
-        "rupture": false,
+        "type_serie": "ECHEC",
+        "rupture": true,
         "reprise": false,
-        "avant": null,
-        "apres": null
+        "avant": 1.0,
+        "apres": 0.2
       },
       "prix": {
         "2.00-2.49": {
@@ -202528,13 +202529,14 @@
           "frequence": 0.6667
         },
         "3.00+": {
-          "echantillon": 1,
+          "echantillon": 2,
           "frequence": 0.0
         }
       },
       "persistance": {
-        "+1": 0.25,
-        "+3": 0.5
+        "+1": 0.2,
+        "+3": 0.3333,
+        "+5": 0.0
       }
     },
     "Cerro Porteño|1x2_exterieur": {
@@ -202570,16 +202572,17 @@
     "Cerro Porteño|1x2_nul": {
       "equipe": "Cerro Porteño",
       "marche": "1x2_nul",
-      "echantillon": 1,
-      "frequence": 1.0,
+      "echantillon": 2,
+      "frequence": 0.5,
       "sequence": {
         "sequence": [
-          "O"
+          "O",
+          "N"
         ],
-        "longueur": 1,
-        "issue_dernier": "O",
+        "longueur": 2,
+        "issue_dernier": "N",
         "serie_actuelle": 1,
-        "type_serie": "SUCCES",
+        "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
         "avant": null,
@@ -202587,11 +202590,13 @@
       },
       "prix": {
         "3.00+": {
-          "echantillon": 1,
-          "frequence": 1.0
+          "echantillon": 2,
+          "frequence": 0.5
         }
       },
-      "persistance": {}
+      "persistance": {
+        "+1": 0.0
+      }
     },
     "Cerro Porteño|btts_non": {
       "equipe": "Cerro Porteño",
@@ -202651,16 +202656,17 @@
     "Cerro Porteño|buts_equipe_domicile_0.5_over": {
       "equipe": "Cerro Porteño",
       "marche": "buts_equipe_domicile_0.5_over",
-      "echantillon": 1,
-      "frequence": 0.0,
+      "echantillon": 2,
+      "frequence": 0.5,
       "sequence": {
         "sequence": [
-          "N"
+          "N",
+          "O"
         ],
-        "longueur": 1,
-        "issue_dernier": "N",
+        "longueur": 2,
+        "issue_dernier": "O",
         "serie_actuelle": 1,
-        "type_serie": "ECHEC",
+        "type_serie": "SUCCES",
         "rupture": false,
         "reprise": false,
         "avant": null,
@@ -202668,11 +202674,13 @@
       },
       "prix": {
         "1.50-1.74": {
-          "echantillon": 1,
-          "frequence": 0.0
+          "echantillon": 2,
+          "frequence": 0.5
         }
       },
-      "persistance": {}
+      "persistance": {
+        "+1": 1.0
+      }
     },
     "Cerro Porteño|buts_equipe_domicile_0.5_under": {
       "equipe": "Cerro Porteño",
@@ -202707,17 +202715,18 @@
     "Cerro Porteño|buts_equipe_domicile_1.5_over": {
       "equipe": "Cerro Porteño",
       "marche": "buts_equipe_domicile_1.5_over",
-      "echantillon": 3,
-      "frequence": 0.3333,
+      "echantillon": 4,
+      "frequence": 0.5,
       "sequence": {
         "sequence": [
           "N",
           "N",
+          "O",
           "O"
         ],
-        "longueur": 3,
+        "longueur": 4,
         "issue_dernier": "O",
-        "serie_actuelle": 1,
+        "serie_actuelle": 2,
         "type_serie": "SUCCES",
         "rupture": false,
         "reprise": false,
@@ -202734,12 +202743,13 @@
           "frequence": 1.0
         },
         "3.00+": {
-          "echantillon": 1,
-          "frequence": 0.0
+          "echantillon": 2,
+          "frequence": 0.5
         }
       },
       "persistance": {
-        "+1": 0.5
+        "+1": 0.6667,
+        "+3": 1.0
       }
     },
     "Cerro Porteño|buts_equipe_domicile_1.5_under": {
@@ -202783,18 +202793,19 @@
     "Cerro Porteño|buts_equipe_exterieur_0.5_under": {
       "equipe": "Cerro Porteño",
       "marche": "buts_equipe_exterieur_0.5_under",
-      "echantillon": 3,
-      "frequence": 0.3333,
+      "echantillon": 4,
+      "frequence": 0.25,
       "sequence": {
         "sequence": [
           "N",
           "N",
-          "O"
+          "O",
+          "N"
         ],
-        "longueur": 3,
-        "issue_dernier": "O",
+        "longueur": 4,
+        "issue_dernier": "N",
         "serie_actuelle": 1,
-        "type_serie": "SUCCES",
+        "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
         "avant": null,
@@ -202802,27 +202813,29 @@
       },
       "prix": {
         "3.00+": {
-          "echantillon": 3,
-          "frequence": 0.3333
+          "echantillon": 4,
+          "frequence": 0.25
         }
       },
       "persistance": {
-        "+1": 0.5
+        "+1": 0.3333,
+        "+3": 0.0
       }
     },
     "Cerro Porteño|buts_equipe_exterieur_1.5_under": {
       "equipe": "Cerro Porteño",
       "marche": "buts_equipe_exterieur_1.5_under",
-      "echantillon": 1,
-      "frequence": 1.0,
+      "echantillon": 2,
+      "frequence": 0.5,
       "sequence": {
         "sequence": [
-          "O"
+          "O",
+          "N"
         ],
-        "longueur": 1,
-        "issue_dernier": "O",
+        "longueur": 2,
+        "issue_dernier": "N",
         "serie_actuelle": 1,
-        "type_serie": "SUCCES",
+        "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
         "avant": null,
@@ -202832,23 +202845,30 @@
         "1.30-1.49": {
           "echantillon": 1,
           "frequence": 1.0
+        },
+        "2.00-2.49": {
+          "echantillon": 1,
+          "frequence": 0.0
         }
       },
-      "persistance": {}
+      "persistance": {
+        "+1": 0.0
+      }
     },
     "Cerro Porteño|cage_inviolee_domicile": {
       "equipe": "Cerro Porteño",
       "marche": "cage_inviolee_domicile",
-      "echantillon": 1,
-      "frequence": 1.0,
+      "echantillon": 2,
+      "frequence": 0.5,
       "sequence": {
         "sequence": [
-          "O"
+          "O",
+          "N"
         ],
-        "longueur": 1,
-        "issue_dernier": "O",
+        "longueur": 2,
+        "issue_dernier": "N",
         "serie_actuelle": 1,
-        "type_serie": "SUCCES",
+        "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
         "avant": null,
@@ -202856,11 +202876,13 @@
       },
       "prix": {
         "3.00+": {
-          "echantillon": 1,
-          "frequence": 1.0
+          "echantillon": 2,
+          "frequence": 0.5
         }
       },
-      "persistance": {}
+      "persistance": {
+        "+1": 0.0
+      }
     },
     "Cerro Porteño|cage_inviolee_exterieur": {
       "equipe": "Cerro Porteño",
@@ -202891,19 +202913,20 @@
     "Cerro Porteño|double_chance_1X": {
       "equipe": "Cerro Porteño",
       "marche": "double_chance_1X",
-      "echantillon": 4,
-      "frequence": 0.5,
+      "echantillon": 5,
+      "frequence": 0.4,
       "sequence": {
         "sequence": [
           "O",
           "N",
           "N",
-          "O"
+          "O",
+          "N"
         ],
-        "longueur": 4,
-        "issue_dernier": "O",
+        "longueur": 5,
+        "issue_dernier": "N",
         "serie_actuelle": 1,
-        "type_serie": "SUCCES",
+        "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
         "avant": null,
@@ -202921,11 +202944,15 @@
         "1.75-1.99": {
           "echantillon": 1,
           "frequence": 0.0
+        },
+        "2.00-2.49": {
+          "echantillon": 1,
+          "frequence": 0.0
         }
       },
       "persistance": {
-        "+1": 0.3333,
-        "+3": 1.0
+        "+1": 0.25,
+        "+3": 0.5
       }
     },
     "Cerro Porteño|double_chance_X2": {
@@ -202965,24 +202992,25 @@
     "Cerro Porteño|handicap_domicile_-0.5": {
       "equipe": "Cerro Porteño",
       "marche": "handicap_domicile_-0.5",
-      "echantillon": 5,
-      "frequence": 0.4,
+      "echantillon": 6,
+      "frequence": 0.3333,
       "sequence": {
         "sequence": [
           "O",
           "N",
           "N",
           "N",
-          "O"
+          "O",
+          "N"
         ],
-        "longueur": 5,
-        "issue_dernier": "O",
+        "longueur": 6,
+        "issue_dernier": "N",
         "serie_actuelle": 1,
-        "type_serie": "SUCCES",
-        "rupture": false,
+        "type_serie": "ECHEC",
+        "rupture": true,
         "reprise": false,
-        "avant": null,
-        "apres": null
+        "avant": 1.0,
+        "apres": 0.2
       },
       "prix": {
         "2.00-2.49": {
@@ -202994,13 +203022,14 @@
           "frequence": 0.6667
         },
         "3.00+": {
-          "echantillon": 1,
+          "echantillon": 2,
           "frequence": 0.0
         }
       },
       "persistance": {
-        "+1": 0.25,
-        "+3": 0.5
+        "+1": 0.2,
+        "+3": 0.3333,
+        "+5": 0.0
       }
     },
     "Cerro Porteño|handicap_domicile_-1.5": {
@@ -203036,19 +203065,20 @@
     "Cerro Porteño|handicap_domicile_0.5": {
       "equipe": "Cerro Porteño",
       "marche": "handicap_domicile_0.5",
-      "echantillon": 4,
-      "frequence": 0.5,
+      "echantillon": 5,
+      "frequence": 0.4,
       "sequence": {
         "sequence": [
           "O",
           "N",
           "N",
-          "O"
+          "O",
+          "N"
         ],
-        "longueur": 4,
-        "issue_dernier": "O",
+        "longueur": 5,
+        "issue_dernier": "N",
         "serie_actuelle": 1,
-        "type_serie": "SUCCES",
+        "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
         "avant": null,
@@ -203066,38 +203096,49 @@
         "1.75-1.99": {
           "echantillon": 1,
           "frequence": 0.0
+        },
+        "2.00-2.49": {
+          "echantillon": 1,
+          "frequence": 0.0
         }
       },
       "persistance": {
-        "+1": 0.3333,
-        "+3": 1.0
+        "+1": 0.25,
+        "+3": 0.5
       }
     },
     "Cerro Porteño|handicap_domicile_1.5": {
       "equipe": "Cerro Porteño",
       "marche": "handicap_domicile_1.5",
-      "echantillon": 1,
-      "frequence": 0.0,
+      "echantillon": 2,
+      "frequence": 0.5,
       "sequence": {
         "sequence": [
-          "N"
+          "N",
+          "O"
         ],
-        "longueur": 1,
-        "issue_dernier": "N",
+        "longueur": 2,
+        "issue_dernier": "O",
         "serie_actuelle": 1,
-        "type_serie": "ECHEC",
+        "type_serie": "SUCCES",
         "rupture": false,
         "reprise": false,
         "avant": null,
         "apres": null
       },
       "prix": {
+        "1.30-1.49": {
+          "echantillon": 1,
+          "frequence": 1.0
+        },
         "<1.30": {
           "echantillon": 1,
           "frequence": 0.0
         }
       },
-      "persistance": {}
+      "persistance": {
+        "+1": 1.0
+      }
     },
     "Cerro Porteño|handicap_exterieur_-0.5": {
       "equipe": "Cerro Porteño",
@@ -203247,17 +203288,18 @@
     "Cerro Porteño|over_under_total_1.5_under": {
       "equipe": "Cerro Porteño",
       "marche": "over_under_total_1.5_under",
-      "echantillon": 3,
+      "echantillon": 4,
       "frequence": 0.0,
       "sequence": {
         "sequence": [
           "N",
           "N",
+          "N",
           "N"
         ],
-        "longueur": 3,
+        "longueur": 4,
         "issue_dernier": "N",
-        "serie_actuelle": 3,
+        "serie_actuelle": 4,
         "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
@@ -203266,12 +203308,13 @@
       },
       "prix": {
         "3.00+": {
-          "echantillon": 3,
+          "echantillon": 4,
           "frequence": 0.0
         }
       },
       "persistance": {
-        "+1": 0.0
+        "+1": 0.0,
+        "+3": 0.0
       }
     },
     "Cerro Porteño|over_under_total_2.5_over": {
@@ -203306,18 +203349,19 @@
     "Cerro Porteño|over_under_total_2.5_under": {
       "equipe": "Cerro Porteño",
       "marche": "over_under_total_2.5_under",
-      "echantillon": 3,
-      "frequence": 0.6667,
+      "echantillon": 4,
+      "frequence": 0.5,
       "sequence": {
         "sequence": [
           "N",
           "O",
-          "O"
+          "O",
+          "N"
         ],
-        "longueur": 3,
-        "issue_dernier": "O",
-        "serie_actuelle": 2,
-        "type_serie": "SUCCES",
+        "longueur": 4,
+        "issue_dernier": "N",
+        "serie_actuelle": 1,
+        "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
         "avant": null,
@@ -203329,12 +203373,13 @@
           "frequence": 0.5
         },
         "2.00-2.49": {
-          "echantillon": 1,
-          "frequence": 1.0
+          "echantillon": 2,
+          "frequence": 0.5
         }
       },
       "persistance": {
-        "+1": 1.0
+        "+1": 0.6667,
+        "+3": 0.0
       }
     },
     "Cerro Porteño|over_under_total_3.5_over": {
@@ -696048,24 +696093,25 @@
     "Rubio NU|1x2_domicile": {
       "equipe": "Rubio NU",
       "marche": "1x2_domicile",
-      "echantillon": 5,
-      "frequence": 0.2,
+      "echantillon": 6,
+      "frequence": 0.1667,
       "sequence": {
         "sequence": [
           "N",
           "N",
           "O",
           "N",
+          "N",
           "N"
         ],
-        "longueur": 5,
+        "longueur": 6,
         "issue_dernier": "N",
-        "serie_actuelle": 2,
+        "serie_actuelle": 3,
         "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
-        "avant": null,
-        "apres": null
+        "avant": 0.0,
+        "apres": 0.2
       },
       "prix": {
         "2.00-2.49": {
@@ -696077,27 +696123,55 @@
           "frequence": 0.5
         },
         "3.00+": {
-          "echantillon": 2,
+          "echantillon": 3,
           "frequence": 0.0
         }
       },
       "persistance": {
-        "+1": 0.25,
-        "+3": 0.0
+        "+1": 0.2,
+        "+3": 0.0,
+        "+5": 0.0
       }
+    },
+    "Rubio NU|1x2_nul": {
+      "equipe": "Rubio NU",
+      "marche": "1x2_nul",
+      "echantillon": 1,
+      "frequence": 0.0,
+      "sequence": {
+        "sequence": [
+          "N"
+        ],
+        "longueur": 1,
+        "issue_dernier": "N",
+        "serie_actuelle": 1,
+        "type_serie": "ECHEC",
+        "rupture": false,
+        "reprise": false,
+        "avant": null,
+        "apres": null
+      },
+      "prix": {
+        "3.00+": {
+          "echantillon": 1,
+          "frequence": 0.0
+        }
+      },
+      "persistance": {}
     },
     "Rubio NU|buts_equipe_domicile_0.5_over": {
       "equipe": "Rubio NU",
       "marche": "buts_equipe_domicile_0.5_over",
-      "echantillon": 1,
+      "echantillon": 2,
       "frequence": 1.0,
       "sequence": {
         "sequence": [
+          "O",
           "O"
         ],
-        "longueur": 1,
+        "longueur": 2,
         "issue_dernier": "O",
-        "serie_actuelle": 1,
+        "serie_actuelle": 2,
         "type_serie": "SUCCES",
         "rupture": false,
         "reprise": false,
@@ -696108,25 +696182,32 @@
         "1.30-1.49": {
           "echantillon": 1,
           "frequence": 1.0
+        },
+        "1.50-1.74": {
+          "echantillon": 1,
+          "frequence": 1.0
         }
       },
-      "persistance": {}
+      "persistance": {
+        "+1": 1.0
+      }
     },
     "Rubio NU|buts_equipe_domicile_1.5_over": {
       "equipe": "Rubio NU",
       "marche": "buts_equipe_domicile_1.5_over",
-      "echantillon": 3,
-      "frequence": 0.3333,
+      "echantillon": 4,
+      "frequence": 0.5,
       "sequence": {
         "sequence": [
           "N",
           "O",
-          "N"
+          "N",
+          "O"
         ],
-        "longueur": 3,
-        "issue_dernier": "N",
+        "longueur": 4,
+        "issue_dernier": "O",
         "serie_actuelle": 1,
-        "type_serie": "ECHEC",
+        "type_serie": "SUCCES",
         "rupture": false,
         "reprise": false,
         "avant": null,
@@ -696138,28 +696219,30 @@
           "frequence": 0.0
         },
         "3.00+": {
-          "echantillon": 2,
-          "frequence": 0.5
+          "echantillon": 3,
+          "frequence": 0.6667
         }
       },
       "persistance": {
-        "+1": 0.5
+        "+1": 0.6667,
+        "+3": 1.0
       }
     },
     "Rubio NU|buts_equipe_exterieur_0.5_under": {
       "equipe": "Rubio NU",
       "marche": "buts_equipe_exterieur_0.5_under",
-      "echantillon": 3,
-      "frequence": 0.3333,
+      "echantillon": 4,
+      "frequence": 0.25,
       "sequence": {
         "sequence": [
           "O",
           "N",
+          "N",
           "N"
         ],
-        "longueur": 3,
+        "longueur": 4,
         "issue_dernier": "N",
-        "serie_actuelle": 2,
+        "serie_actuelle": 3,
         "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
@@ -696168,27 +696251,29 @@
       },
       "prix": {
         "3.00+": {
-          "echantillon": 3,
-          "frequence": 0.3333
+          "echantillon": 4,
+          "frequence": 0.25
         }
       },
       "persistance": {
-        "+1": 0.0
+        "+1": 0.0,
+        "+3": 0.0
       }
     },
     "Rubio NU|buts_equipe_exterieur_1.5_under": {
       "equipe": "Rubio NU",
       "marche": "buts_equipe_exterieur_1.5_under",
-      "echantillon": 2,
+      "echantillon": 3,
       "frequence": 0.0,
       "sequence": {
         "sequence": [
           "N",
+          "N",
           "N"
         ],
-        "longueur": 2,
+        "longueur": 3,
         "issue_dernier": "N",
-        "serie_actuelle": 2,
+        "serie_actuelle": 3,
         "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
@@ -696203,6 +696288,10 @@
         "1.75-1.99": {
           "echantillon": 1,
           "frequence": 0.0
+        },
+        "2.00-2.49": {
+          "echantillon": 1,
+          "frequence": 0.0
         }
       },
       "persistance": {
@@ -696212,16 +696301,17 @@
     "Rubio NU|cage_inviolee_domicile": {
       "equipe": "Rubio NU",
       "marche": "cage_inviolee_domicile",
-      "echantillon": 2,
+      "echantillon": 3,
       "frequence": 0.0,
       "sequence": {
         "sequence": [
           "N",
+          "N",
           "N"
         ],
-        "longueur": 2,
+        "longueur": 3,
         "issue_dernier": "N",
-        "serie_actuelle": 2,
+        "serie_actuelle": 3,
         "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
@@ -696230,7 +696320,7 @@
       },
       "prix": {
         "3.00+": {
-          "echantillon": 2,
+          "echantillon": 3,
           "frequence": 0.0
         }
       },
@@ -696241,18 +696331,19 @@
     "Rubio NU|double_chance_1X": {
       "equipe": "Rubio NU",
       "marche": "double_chance_1X",
-      "echantillon": 4,
-      "frequence": 0.5,
+      "echantillon": 5,
+      "frequence": 0.4,
       "sequence": {
         "sequence": [
           "N",
           "O",
           "O",
+          "N",
           "N"
         ],
-        "longueur": 4,
+        "longueur": 5,
         "issue_dernier": "N",
-        "serie_actuelle": 1,
+        "serie_actuelle": 2,
         "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
@@ -696269,36 +696360,37 @@
           "frequence": 1.0
         },
         "2.00-2.49": {
-          "echantillon": 1,
+          "echantillon": 2,
           "frequence": 0.0
         }
       },
       "persistance": {
-        "+1": 0.6667,
+        "+1": 0.5,
         "+3": 0.0
       }
     },
     "Rubio NU|handicap_domicile_-0.5": {
       "equipe": "Rubio NU",
       "marche": "handicap_domicile_-0.5",
-      "echantillon": 5,
-      "frequence": 0.2,
+      "echantillon": 6,
+      "frequence": 0.1667,
       "sequence": {
         "sequence": [
           "N",
           "N",
           "O",
           "N",
+          "N",
           "N"
         ],
-        "longueur": 5,
+        "longueur": 6,
         "issue_dernier": "N",
-        "serie_actuelle": 2,
+        "serie_actuelle": 3,
         "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
-        "avant": null,
-        "apres": null
+        "avant": 0.0,
+        "apres": 0.2
       },
       "prix": {
         "2.00-2.49": {
@@ -696310,13 +696402,14 @@
           "frequence": 0.5
         },
         "3.00+": {
-          "echantillon": 2,
+          "echantillon": 3,
           "frequence": 0.0
         }
       },
       "persistance": {
-        "+1": 0.25,
-        "+3": 0.0
+        "+1": 0.2,
+        "+3": 0.0,
+        "+5": 0.0
       }
     },
     "Rubio NU|handicap_domicile_-1.5": {
@@ -696351,18 +696444,19 @@
     "Rubio NU|handicap_domicile_0.5": {
       "equipe": "Rubio NU",
       "marche": "handicap_domicile_0.5",
-      "echantillon": 4,
-      "frequence": 0.5,
+      "echantillon": 5,
+      "frequence": 0.4,
       "sequence": {
         "sequence": [
           "N",
           "O",
           "O",
+          "N",
           "N"
         ],
-        "longueur": 4,
+        "longueur": 5,
         "issue_dernier": "N",
-        "serie_actuelle": 1,
+        "serie_actuelle": 2,
         "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
@@ -696379,27 +696473,28 @@
           "frequence": 1.0
         },
         "2.00-2.49": {
-          "echantillon": 1,
+          "echantillon": 2,
           "frequence": 0.0
         }
       },
       "persistance": {
-        "+1": 0.6667,
+        "+1": 0.5,
         "+3": 0.0
       }
     },
     "Rubio NU|handicap_domicile_1.5": {
       "equipe": "Rubio NU",
       "marche": "handicap_domicile_1.5",
-      "echantillon": 1,
+      "echantillon": 2,
       "frequence": 1.0,
       "sequence": {
         "sequence": [
+          "O",
           "O"
         ],
-        "longueur": 1,
+        "longueur": 2,
         "issue_dernier": "O",
-        "serie_actuelle": 1,
+        "serie_actuelle": 2,
         "type_serie": "SUCCES",
         "rupture": false,
         "reprise": false,
@@ -696408,24 +696503,27 @@
       },
       "prix": {
         "1.30-1.49": {
-          "echantillon": 1,
+          "echantillon": 2,
           "frequence": 1.0
         }
       },
-      "persistance": {}
+      "persistance": {
+        "+1": 1.0
+      }
     },
     "Rubio NU|over_under_total_1.5_under": {
       "equipe": "Rubio NU",
       "marche": "over_under_total_1.5_under",
-      "echantillon": 1,
+      "echantillon": 2,
       "frequence": 0.0,
       "sequence": {
         "sequence": [
+          "N",
           "N"
         ],
-        "longueur": 1,
+        "longueur": 2,
         "issue_dernier": "N",
-        "serie_actuelle": 1,
+        "serie_actuelle": 2,
         "type_serie": "ECHEC",
         "rupture": false,
         "reprise": false,
@@ -696436,9 +696534,15 @@
         "2.50-2.99": {
           "echantillon": 1,
           "frequence": 0.0
+        },
+        "3.00+": {
+          "echantillon": 1,
+          "frequence": 0.0
         }
       },
-      "persistance": {}
+      "persistance": {
+        "+1": 0.0
+      }
     },
     "Rubio NU|over_under_total_2.5_over": {
       "equipe": "Rubio NU",
@@ -696460,6 +696564,32 @@
       },
       "prix": {
         "1.75-1.99": {
+          "echantillon": 1,
+          "frequence": 0.0
+        }
+      },
+      "persistance": {}
+    },
+    "Rubio NU|over_under_total_2.5_under": {
+      "equipe": "Rubio NU",
+      "marche": "over_under_total_2.5_under",
+      "echantillon": 1,
+      "frequence": 0.0,
+      "sequence": {
+        "sequence": [
+          "N"
+        ],
+        "longueur": 1,
+        "issue_dernier": "N",
+        "serie_actuelle": 1,
+        "type_serie": "ECHEC",
+        "rupture": false,
+        "reprise": false,
+        "avant": null,
+        "apres": null
+      },
+      "prix": {
+        "2.00-2.49": {
           "echantillon": 1,
           "frequence": 0.0
         }
