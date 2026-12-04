@@ -35,9 +35,9 @@ def test_onglet_reutilise_les_cartes_et_compteurs_analyse_verdict():
     js = (ROOT / "archetype_verif.js").read_text(encoding="utf-8")
     assert 'onglet === "bestSelection" ? (BEST_SELECTION.has(m.match_id)' in js
     assert 'o === "bestSelection" ? BEST_SELECTION.size' in js
-    assert 'if (ONGLET === "bestSelection") L.sort' in js
+    assert 'if (ONGLET === "bestSelection") L.sort' not in js          # ordre chronologique, comme l'onglet Catégories (04/12/2026)
 
 
 def test_version_du_script_est_invalidee_pour_le_deploiement():
     html = (ROOT / "pronostics_verif.html").read_text(encoding="utf-8")
-    assert "archetype_verif.js?v=20261204c" in html
+    assert "archetype_verif.js?v=20261204d" in html

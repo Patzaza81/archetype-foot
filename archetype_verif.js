@@ -293,7 +293,7 @@ function rendu(d) {
   TOP = top20(d);
   BEST_SELECTION = calculerBestSelection(d);
   let L = (d.matchs || []).filter((m) => (ONGLET === "etude" ? etudeMatch(m) : paris(m, ONGLET).length));
-  if (ONGLET === "bestSelection") L.sort((a, b) => BEST_SELECTION.get(a.match_id).ordre - BEST_SELECTION.get(b.match_id).ordre || BEST_SELECTION.get(a.match_id).rang - BEST_SELECTION.get(b.match_id).rang);
+  // Best sélection : même ordre que l'onglet Catégories, date et heure du coup d'envoi (Patrick, 04/12/2026) ; aucun tri propre à l'onglet.
   if (ONGLET === "top20") L = L.filter((m) => TOP.has(m.match_id)).sort((a, b) => String(a.coup_d_envoi_utc).slice(0, 10) === String(b.coup_d_envoi_utc).slice(0, 10) && 0 || (horaire(a.coup_d_envoi_utc).date === horaire(b.coup_d_envoi_utc).date ? TOP.get(a.match_id).rang - TOP.get(b.match_id).rang : String(a.coup_d_envoi_utc).localeCompare(b.coup_d_envoi_utc)));
   if (ONGLET === "plus15") { const jours = []; const cle = (m) => { const j = horaire(m.coup_d_envoi_utc).date; if (!jours.includes(j)) jours.push(j); return jours.indexOf(j); }; L = L.map((m, i) => [cle(m), m.plus15 && m.plus15.regle_remplie ? 0 : 1, i, m]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map((t) => t[3]); }   // règle remplie d'abord, sans mélanger les jours
   const av = L.filter((m) => m.statut === "a_venir"), ec = L.filter((m) => m.statut === "en_cours_ou_resultat_attendu"), tm = L.filter((m) => m.statut === "termine").reverse();

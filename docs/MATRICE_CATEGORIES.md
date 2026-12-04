@@ -29,7 +29,7 @@ Pour chaque marché, sur ses seuls résultats réels :
 
 ## Effet sur la page
 - Onglet Catégories : **aucun changement** (les paris portent une clé `matrice` dans les données, que cet onglet ne lit pas).
-- Onglet Best sélection : classement par la note de la matrice à l'intérieur de chaque marché (au lieu de taux + xG + verdict) ; le plus de 1,5 garde l'ancienne formule ; un marché exclu est écarté. Chaque carte montre la note dans son titre et la phrase « Matrice (résultats réels de ce marché) : note … ; ce qui pèse le plus : … » ; tableau « Matrice » en tête de l'onglet (statut, réussite réelle et critères qui distinguent les gagnés, par marché).
+- Onglet Best sélection : **affichage dans l'ordre des dates et heures des matchs, comme l'onglet Catégories** (Patrick, 04/12/2026) ; la note sert à choisir les 5 retenus de chaque marché, pas à ordonner l'affichage. Choix par la note de la matrice à l'intérieur de chaque marché (au lieu de taux + xG + verdict) ; le plus de 1,5 garde l'ancienne formule ; un marché exclu est écarté. Chaque carte montre la note dans son titre et la phrase « Matrice (résultats réels de ce marché) : note … ; ce qui pèse le plus : … » ; tableau « Matrice » en tête de l'onglet (statut, réussite réelle et critères qui distinguent les gagnés, par marché).
 
 ## Première matrice (04/12/2026, paris gelés du 25/11 au 03/12, 374 paris, 283 réussis)
 
