@@ -157,7 +157,7 @@ function phraseCategories(m, p) {
 function resume(m, onglet) {
   if (onglet === "bestSelection") {
     const B = BEST_SELECTION.get(m.match_id); if (!B) return "";
-    return \`<div class="om-bloc vf-famille"><div class="om-bloc-titre">Best sélection · \${e(B.marche)} · n° \${B.rang} sur 5</div>\${ligne(B.pari, m.statut === "termine", true)}\${phraseCategories(m, B.pari)}</div>\`;
+    return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Best sélection · ${e(B.marche)} · n° ${B.rang} sur 5</div>${ligne(B.pari, m.statut === "termine", true)}${phraseCategories(m, B.pari)}</div>`;
   }
   if (onglet === "categories") {
     const L = paris(m, onglet), p = L[0]; if (!p) return "";
