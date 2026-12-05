@@ -48,14 +48,30 @@ function scoreBest(p) {
   const xg = String(p.lecture_xg || "").toLowerCase();
   return Number(p.taux || 0) + (xg.includes("confirme") ? 0.04 : xg.includes("contredit") ? -0.04 : xg.includes("limite") ? 0.01 : 0) + (p.verdict === "TIENT" ? 0.01 : 0);
 }
+function candidatBest(p) {   // pari de Catégories valable pour Best sélection (marché exclu, « ne tient pas » ou intervalle sous son seuil : non)
+  const C = p.categorie;
+  return !(p.matrice && p.matrice.exclu) && !!C && C.taux_vu != null && C.seuil != null && p.verdict !== "NE TIENT PAS" && Number(C.taux_vu) >= Number(C.seuil);
+}
+// Tendance du match (Patrick, 05/12/2026) : le marché principal reste affiché ; si un AUTRE marché du même match, valable pour Best sélection,
+// a une note de matrice plus haute que le principal, le meilleur d'entre eux (un seul) est montré quand on déplie la plaque, pour lire deux tendances fortes
+// (ex. « ou nul + moins de 4,5 » et « moins de 3,5 » -> « ou nul + moins de 3,5 »). Il ne prend aucune place et n'est pas suivi comme pronostic de Best sélection.
+function tendanceMatch(m, principal) {
+  const n0 = principal.matrice && principal.matrice.note; if (n0 == null) return null;
+  let T = null;
+  (m.categories.paris || []).forEach((q) => {
+    const n = q.matrice && q.matrice.note;
+    if (q === principal || n == null || n <= n0 || !MARCHES_BEST.some((x) => x.test(q)) || !candidatBest(q)) return;
+    if (!T || n > T.matrice.note) T = q;
+  });
+  return T;
+}
 function calculerBestSelection(d) {
   const resultat = new Map(), dejaPris = new Set();
   const candidats = (d.matchs || []).filter((m) => m.statut === "a_venir" && horaire(m.coup_d_envoi_utc).date && m.categories && Array.isArray(m.categories.paris));   // sans heure de coup d'envoi connue, le jour du match n'est pas sûr : hors Best sélection (05/12/2026)
   MARCHES_BEST.forEach((marche, ordre) => {
     const L = [];
     candidats.forEach((m) => (m.categories.paris || []).forEach((p) => {
-      const C = p.categorie;
-      if (!marche.test(p) || (p.matrice && p.matrice.exclu) || !C || C.taux_vu == null || C.seuil == null || p.verdict === "NE TIENT PAS" || Number(C.taux_vu) < Number(C.seuil)) return;
+      if (!marche.test(p) || !candidatBest(p)) return;
       L.push({ m, p, score: scoreBest(p) });
     }));
     L.sort((a, b) => b.score - a.score || Number(b.p.taux || 0) - Number(a.p.taux || 0) || Number(b.p.categorie.marge || 0) - Number(a.p.categorie.marge || 0) || Number(b.p.categorie.vus && b.p.categorie.vus[1] || 0) - Number(a.p.categorie.vus && a.p.categorie.vus[1] || 0));
@@ -64,7 +80,7 @@ function calculerBestSelection(d) {
       const jour = horaire(x.m.coup_d_envoi_utc).date;
       if ((parJour[jour] || 0) >= 5 || dejaPris.has(x.m.match_id)) continue;
       dejaPris.add(x.m.match_id); const rang = parJour[jour] = (parJour[jour] || 0) + 1;
-      resultat.set(x.m.match_id, { pari: x.p, marche: marche.nom, ordre, rang, jour, score: x.score });
+      resultat.set(x.m.match_id, { pari: x.p, marche: marche.nom, ordre, rang, jour, score: x.score, tendance: tendanceMatch(x.m, x.p) });
     }
   });
   return resultat;
@@ -172,7 +188,8 @@ function phraseCategories(m, p) {
 function resume(m, onglet) {
   if (onglet === "bestSelection") {
     const B = BEST_SELECTION.get(m.match_id); if (!B) return "";
-    return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Best sélection · ${e(B.marche)} · n° ${B.rang} sur 5 du jour${B.pari.matrice && B.pari.matrice.note != null ? " · note " + Math.round(B.pari.matrice.note * 100) + " %" : ""}</div>${ligne(B.pari, m.statut === "termine", true)}${phraseCategories(m, B.pari)}${phraseMatrice(B.pari)}</div>`;
+    return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Best sélection · ${e(B.marche)} · n° ${B.rang} sur 5 du jour${B.pari.matrice && B.pari.matrice.note != null ? " · note " + Math.round(B.pari.matrice.note * 100) + " %" : ""}</div>${ligne(B.pari, m.statut === "termine", true)}${phraseCategories(m, B.pari)}${phraseMatrice(B.pari)}</div>` +
+      (B.tendance ? `<div class="om-bloc vf-famille vf-tendance"><div class="om-bloc-titre">Autre tendance forte du match · note ${Math.round(B.tendance.matrice.note * 100)} % (marché principal : ${Math.round(B.pari.matrice.note * 100)} %)</div>${ligne(B.tendance, m.statut === "termine")}</div>` : "");
   }
   if (onglet === "categories") {
     const L = paris(m, onglet), p = L[0]; if (!p) return "";

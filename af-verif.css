@@ -27,6 +27,7 @@
 .vf-filtre-titre{flex:0 0 100%;font-size:11px;font-weight:700;opacity:.7;margin-top:4px}
 /* onglet Étude : carte repliée = le meilleur marché ; dépliée = tous les marchés retenus (le meilleur y figure déjà) */
 .ax-carte:not(.ax-replie) .vf-meilleur{display:none}
+.ax-carte.ax-replie .vf-tendance{display:none}   /* Best sélection : autre tendance forte du match, visible seulement plaque dépliée (05/12/2026) */
 
 /* onglet Catégories (25/11/2026) : le nom du marché retenu se repère au premier regard, sobrement (fond clair, sans bordure) */
 .vf-cat-marches{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:10px 0 6px}
