@@ -65,6 +65,28 @@ function tendanceMatch(m, principal) {
   });
   return T;
 }
+// Combiné des deux tendances (Patrick, 05/12/2026) : c'est lui la cible, là où la cote est plus intéressante. Chaque marché = une issue (1, N, 2, 1N, N2, 12) et/ou une ligne de buts ;
+// le combiné garde les deux à la fois (issue commune, ligne la plus serrée) et prend la cote Betpawa de ce marché (1x2_total_L ou dc_total_L). Aucune note : les deux tendances sont liées.
+function lireMarche(code) {
+  const r = { issues: null, plus: null, moins: null };
+  for (const x of String(code).split("&")) {
+    const t = x.match(/^total_(plus|moins)_(\d+(?:\.\d+)?)$/);
+    if (t) r[t[1]] = Number(t[2]); else if (["1", "N", "2", "1N", "N2", "12"].includes(x)) r.issues = x.split(""); else return null;
+  }
+  return r;
+}
+function combineTendances(m, a, b) {
+  const A = lireMarche(a.marche), B = lireMarche(b.marche); if (!A || !B) return null;
+  const issues = A.issues && B.issues ? A.issues.filter((x) => B.issues.includes(x)) : (A.issues || B.issues);
+  const plus = Math.max(A.plus || 0, B.plus || 0) || null, moins = Math.min(A.moins || Infinity, B.moins || Infinity);
+  const ligne = moins !== Infinity ? moins : plus, sens = moins !== Infinity ? "moins" : "plus";
+  if (!issues || !issues.length || issues.length > 2 || ligne == null || (plus && moins !== Infinity)) return null;   // issue impossible, sans issue, sans ligne de buts ou fourchette : pas de marché Betpawa
+  const code = issues.length === 2 ? ["1N", "N2", "12"].find((c) => c.split("").every((x) => issues.includes(x))) : issues[0];
+  const marche = (code.length === 2 ? "dc_total_" : "1x2_total_") + ligne, cote = ((m.cotes_combines || {})[marche] || {})[code + "|" + sens];
+  if (cote == null || [a.marche, b.marche].includes(code + "&total_" + sens + "_" + ligne)) return null;
+  const issue = { 1: m.domicile + " gagne", 2: m.exterieur + " gagne", N: "Match nul", "1N": m.domicile + " ou nul", N2: m.exterieur + " ou nul", 12: m.domicile + " ou " + m.exterieur }[code];
+  return { libelle: `${issue} + ${sens} de ${String(ligne).replace(".", ",")} buts`, cote: Number(cote) };
+}
 function calculerBestSelection(d) {
   const resultat = new Map(), dejaPris = new Set();
   const candidats = (d.matchs || []).filter((m) => m.statut === "a_venir" && horaire(m.coup_d_envoi_utc).date && m.categories && Array.isArray(m.categories.paris));   // sans heure de coup d'envoi connue, le jour du match n'est pas sûr : hors Best sélection (05/12/2026)
@@ -81,6 +103,7 @@ function calculerBestSelection(d) {
       if ((parJour[jour] || 0) >= 5 || dejaPris.has(x.m.match_id)) continue;
       dejaPris.add(x.m.match_id); const rang = parJour[jour] = (parJour[jour] || 0) + 1;
       resultat.set(x.m.match_id, { pari: x.p, marche: marche.nom, ordre, rang, jour, score: x.score, tendance: tendanceMatch(x.m, x.p) });
+      const B = resultat.get(x.m.match_id); B.combine = B.tendance ? combineTendances(x.m, x.p, B.tendance) : null;
     }
   });
   return resultat;
@@ -189,7 +212,9 @@ function resume(m, onglet) {
   if (onglet === "bestSelection") {
     const B = BEST_SELECTION.get(m.match_id); if (!B) return "";
     return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Best sélection · ${e(B.marche)} · n° ${B.rang} sur 5 du jour${B.pari.matrice && B.pari.matrice.note != null ? " · note " + Math.round(B.pari.matrice.note * 100) + " %" : ""}</div>${ligne(B.pari, m.statut === "termine", true)}${phraseCategories(m, B.pari)}${phraseMatrice(B.pari)}</div>` +
-      (B.tendance ? `<div class="om-bloc vf-famille vf-tendance"><div class="om-bloc-titre">Autre tendance forte du match · note ${Math.round(B.tendance.matrice.note * 100)} % (marché principal : ${Math.round(B.pari.matrice.note * 100)} %)</div>${ligne(B.tendance, m.statut === "termine")}</div>` : "");
+      (B.tendance ? `<div class="om-bloc vf-famille vf-tendance">` +
+        (B.combine ? `<div class="om-bloc-titre">Combiné des deux tendances du match</div><div class="om-ligne vf-combine"><span><b>${e(B.combine.libelle)}</b><small class="om-sous">${e(B.pari.libelle)} (note ${Math.round(B.pari.matrice.note * 100)} %) et ${e(B.tendance.libelle)} (note ${Math.round(B.tendance.matrice.note * 100)} %) à la fois ; pas de note propre : les deux tendances sont liées</small></span><span class="om-cote">Cote ${fr(B.combine.cote)}</span></div>` : `<div class="om-info">Combiné de ces deux tendances : pas de cote Betpawa pour ce marché.</div>`) +
+        `<div class="om-bloc-titre">Autre tendance forte du match · note ${Math.round(B.tendance.matrice.note * 100)} % (marché principal : ${Math.round(B.pari.matrice.note * 100)} %)</div>${ligne(B.tendance, m.statut === "termine")}</div>` : "");
   }
   if (onglet === "categories") {
     const L = paris(m, onglet), p = L[0]; if (!p) return "";
