@@ -50,7 +50,7 @@ function scoreBest(p) {
 }
 function calculerBestSelection(d) {
   const resultat = new Map(), dejaPris = new Set();
-  const candidats = (d.matchs || []).filter((m) => m.statut === "a_venir" && m.categories && Array.isArray(m.categories.paris));
+  const candidats = (d.matchs || []).filter((m) => m.statut === "a_venir" && horaire(m.coup_d_envoi_utc).date && m.categories && Array.isArray(m.categories.paris));   // sans heure de coup d'envoi connue, le jour du match n'est pas sûr : hors Best sélection (05/12/2026)
   MARCHES_BEST.forEach((marche, ordre) => {
     const L = [];
     candidats.forEach((m) => (m.categories.paris || []).forEach((p) => {
@@ -59,12 +59,12 @@ function calculerBestSelection(d) {
       L.push({ m, p, score: scoreBest(p) });
     }));
     L.sort((a, b) => b.score - a.score || Number(b.p.taux || 0) - Number(a.p.taux || 0) || Number(b.p.categorie.marge || 0) - Number(a.p.categorie.marge || 0) || Number(b.p.categorie.vus && b.p.categorie.vus[1] || 0) - Number(a.p.categorie.vus && a.p.categorie.vus[1] || 0));
-    let rang = 0;
+    const parJour = {};   // 5 meilleurs PAR JOUR (jour de Douala) et par marché, jamais forcés : un jour sans assez de candidats en garde moins (Patrick, 05/12/2026)
     for (const x of L) {
-      if (rang >= 5) break;
-      if (dejaPris.has(x.m.match_id)) continue;
-      dejaPris.add(x.m.match_id); rang += 1;
-      resultat.set(x.m.match_id, { pari: x.p, marche: marche.nom, ordre, rang, score: x.score });
+      const jour = horaire(x.m.coup_d_envoi_utc).date;
+      if ((parJour[jour] || 0) >= 5 || dejaPris.has(x.m.match_id)) continue;
+      dejaPris.add(x.m.match_id); const rang = parJour[jour] = (parJour[jour] || 0) + 1;
+      resultat.set(x.m.match_id, { pari: x.p, marche: marche.nom, ordre, rang, jour, score: x.score });
     }
   });
   return resultat;
@@ -172,7 +172,7 @@ function phraseCategories(m, p) {
 function resume(m, onglet) {
   if (onglet === "bestSelection") {
     const B = BEST_SELECTION.get(m.match_id); if (!B) return "";
-    return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Best sélection · ${e(B.marche)} · n° ${B.rang} sur 5${B.pari.matrice && B.pari.matrice.note != null ? " · note " + Math.round(B.pari.matrice.note * 100) + " %" : ""}</div>${ligne(B.pari, m.statut === "termine", true)}${phraseCategories(m, B.pari)}${phraseMatrice(B.pari)}</div>`;
+    return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Best sélection · ${e(B.marche)} · n° ${B.rang} sur 5 du jour${B.pari.matrice && B.pari.matrice.note != null ? " · note " + Math.round(B.pari.matrice.note * 100) + " %" : ""}</div>${ligne(B.pari, m.statut === "termine", true)}${phraseCategories(m, B.pari)}${phraseMatrice(B.pari)}</div>`;
   }
   if (onglet === "categories") {
     const L = paris(m, onglet), p = L[0]; if (!p) return "";

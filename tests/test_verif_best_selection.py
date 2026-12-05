@@ -21,12 +21,15 @@ def test_catalogue_best_selection_reprend_exactement_les_neuf_types_demandes():
         assert marche in js
 
 
-def test_best_selection_est_limitee_a_cinq_par_marche_et_sans_doublons():
+def test_best_selection_est_limitee_a_cinq_par_marche_et_par_jour_sans_doublons():
     js = (ROOT / "archetype_verif.js").read_text(encoding="utf-8")
     assert "dejaPris = new Set()" in js
     assert "dejaPris.has(x.m.match_id)" in js
-    assert "rang >= 5" in js
+    assert "const jour = horaire(x.m.coup_d_envoi_utc).date;" in js            # 5 par jour de Douala et par marché (Patrick, 05/12/2026)
+    assert "if ((parJour[jour] || 0) >= 5 || dejaPris.has(x.m.match_id)) continue;" in js
+    assert "rang >= 5) break" not in js                                           # plus de plafond de 5 sur toute la période ; rien n'est forcé
     assert 'm.statut === "a_venir"' in js
+    assert 'm.statut === "a_venir" && horaire(m.coup_d_envoi_utc).date' in js     # jour inconnu (pas d'heure) : hors Best sélection
     assert 'p.verdict === "NE TIENT PAS"' in js
     assert "Number(C.taux_vu) < Number(C.seuil)" in js
 
@@ -40,4 +43,28 @@ def test_onglet_reutilise_les_cartes_et_compteurs_analyse_verdict():
 
 def test_version_du_script_est_invalidee_pour_le_deploiement():
     html = (ROOT / "pronostics_verif.html").read_text(encoding="utf-8")
-    assert "archetype_verif.js?v=20261204d" in html
+    assert "archetype_verif.js?v=20261205a" in html
+
+
+def test_cinq_par_jour_jamais_forces_sur_des_donnees(tmp_path):
+    """Patrick (05/12/2026) : 5 meilleurs par marché ET par jour ; un jour sans assez de candidats en garde moins."""
+    import json, shutil, subprocess
+    if not shutil.which("node"):
+        import pytest
+        pytest.skip("node absent")
+    js = (ROOT / "archetype_verif.js").read_text(encoding="utf-8")
+    pick = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+    code = "\n".join([pick("function jourFr", "function horaire"), pick("function horaire", "const ONGLETS_PAGE"), pick("const MARCHES_BEST", "const pariTotalEtude")])
+    pari = lambda taux: {"marche": "total_moins_3.5", "taux": taux, "verdict": "TIENT", "cote": 1.4, "categorie": {"taux_vu": 0.8, "seuil": 0.75}}
+    matchs = [{"match_id": f"a{i}", "statut": "a_venir", "coup_d_envoi_utc": "2026-12-05T15:00:00Z", "categories": {"paris": [pari(0.9 - i / 100)]}} for i in range(7)]
+    matchs += [{"match_id": f"b{i}", "statut": "a_venir", "coup_d_envoi_utc": "2026-12-06T23:30:00Z", "categories": {"paris": [pari(0.5)]}} for i in range(2)]   # 00:30 le 07 à Douala
+    matchs += [{"match_id": "sans_heure", "statut": "a_venir", "coup_d_envoi_utc": None, "categories": {"paris": [pari(0.99)]}}]
+    f = tmp_path / "t.js"
+    f.write_text(code + "\nconst R = calculerBestSelection(" + json.dumps({"matchs": matchs}) + ");\nconsole.log(JSON.stringify([...R].map(([id, B]) => [id, B.jour, B.rang])));", encoding="utf-8")
+    R = json.loads(subprocess.run(["node", str(f)], capture_output=True, text=True, check=True).stdout)
+    jours = {}
+    for _, j, _r in R:
+        jours[j] = jours.get(j, 0) + 1
+    assert sorted(jours.values()) == [2, 5]                    # 5 le samedi (sur 7 candidats), 2 le lundi (rien de forcé)
+    assert [x[0] for x in R if x[2] <= 5 and x[0].startswith("a")] == ["a0", "a1", "a2", "a3", "a4"]   # les 5 meilleurs du jour
+    assert "sans_heure" not in [x[0] for x in R]
