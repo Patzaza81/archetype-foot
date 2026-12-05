@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-05T02:04:49Z",
+ "genere_le": "2026-12-05T04:30:46Z",
  "source": "journal gele data/calibration_p1/parallele/journal.jsonl + scores data/archive_test",
  "mode": "parallele",
  "calibration": {
@@ -9,9 +9,9 @@
   "texte": "Aucune correction validee : P1 calibre = P1 original."
  },
  "journal": {
-  "lignes": 1240,
+  "lignes": 1243,
   "anomalies": [],
-  "derniere_empreinte": "aeea108ad83a734a3644a06d8920e55225d710bf578b9dabf0c986257adb8efa"
+  "derniere_empreinte": "5fe740cc6f65ec6ec82530698777da9244948c8d45150a3fad5c71393f3fd18a"
  },
  "apprentissage": {
   "matchs_termines": 960,
@@ -524900,6 +524900,340 @@
    "evaluation": null
   },
   {
+   "match_id": "bhr06dpwgew34ms5hsd2k5rf8",
+   "date": "2026-12-08",
+   "coup_d_envoi_utc": "2026-12-08T14:00:00Z",
+   "competition": "Portugal : Liga Portugal 2",
+   "division": "PT2",
+   "domicile": "Amarante",
+   "exterieur": "AVS",
+   "p1_original": {
+    "dom": 0.3430669377236705,
+    "nul": 0.2703378256019973,
+    "ext": 0.3865952366743325,
+    "o15": 0.710645039937309,
+    "o25": 0.45362019940734405,
+    "o35": 0.24028923987571144,
+    "btts": 0.5064301373852518
+   },
+   "p1_calibre": {
+    "dom": 0.3430669377236705,
+    "nul": 0.2703378256019973,
+    "ext": 0.3865952366743325,
+    "o15": 0.710645039937309,
+    "o25": 0.45362019940734405,
+    "o35": 0.24028923987571144,
+    "btts": 0.5064301373852518
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.199402171536889,
+    "buts_attendus_ext": 1.2906018190318167,
+    "k": 10,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 12,
+    "matchs_anterieurs_ext": 46,
+    "fd_dom": "Amarante",
+    "fd_ext": "Avs"
+   },
+   "gele_le": "2026-12-05T04:30:34Z",
+   "empreinte": "5fe740cc6f65ec6ec82530698777da9244948c8d45150a3fad5c71393f3fd18a",
+   "mode": "parallele",
+   "n_historique_competition": 1330,
+   "pari": {
+    "retenu": {
+     "cle": "N2",
+     "libelle": "Match nul ou AVS",
+     "p1": 0.6569330622763299,
+     "cote": 1.74,
+     "valeur": 0.14306352836081393
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Amarante",
+      "p1": 0.3430669377236705,
+      "cote": 1.92,
+      "valeur": -0.34131147957055274
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.2703378256019973,
+      "cote": 3.37,
+      "valeur": -0.08896152772126897
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire AVS",
+      "p1": 0.3865952366743325,
+      "cote": 3.81,
+      "valeur": 0.4729278517292068
+     },
+     {
+      "cle": "1N",
+      "libelle": "Amarante ou match nul",
+      "p1": 0.6134047633256678,
+      "cote": 1.25,
+      "valeur": -0.23324404584291525
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou AVS",
+      "p1": 0.6569330622763299,
+      "cote": 1.74,
+      "valeur": 0.14306352836081393
+     },
+     {
+      "cle": "12",
+      "libelle": "Amarante ou AVS (pas de nul)",
+      "p1": 0.729662174398003,
+      "cote": 1.29,
+      "valeur": -0.05873579502657611
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.710645039937309,
+      "cote": 1.27,
+      "valeur": -0.09748079927961761
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.289354960062691,
+      "cote": 3.38,
+      "valeur": -0.02198023498810442
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.45362019940734405,
+      "cote": 1.9,
+      "valeur": -0.1381216211260463
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.5463798005926559,
+      "cote": 1.8,
+      "valeur": -0.016516358933219344
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.24028923987571144,
+      "cote": 3.24,
+      "valeur": -0.2214628628026949
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.7597107601242885,
+      "cote": 1.3,
+      "valeur": -0.01237601183842485
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5064301373852518,
+      "cote": 1.74,
+      "valeur": -0.11881156094966194
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.4935698626147482,
+      "cote": 1.91,
+      "valeur": -0.05728156240583093
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.92,
+    "N": 3.37,
+    "2": 3.81,
+    "1N": 1.25,
+    "N2": 1.74,
+    "12": 1.29,
+    "o15+": 1.27,
+    "o15-": 3.38,
+    "o25+": 1.9,
+    "o25-": 1.8,
+    "o35+": 3.24,
+    "o35-": 1.3,
+    "btts+": 1.74,
+    "btts-": 1.91
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-15",
+      "adversaire": "Felgueiras",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Porto II",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Portimonense",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Uniao De Leiria",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Benfica II",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Lourosa",
+      "marques": 0,
+      "encaisses": 1
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-12-02",
+      "adversaire": "Benfica II",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Uniao De Leiria",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-09",
+      "adversaire": "Penafiel",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-07",
+      "adversaire": "Lourosa",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Chaves",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-17",
+      "adversaire": "Felgueiras",
+      "marques": 1,
+      "encaisses": 1
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-28",
+      "adversaire": "Sporting CP II",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-07",
+      "adversaire": "Academica",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-26",
+      "adversaire": "Torreense",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-06",
+      "adversaire": "Leixoes",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Vizela",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-08",
+      "adversaire": "Tondela",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-28",
+      "adversaire": "Leixoes",
+      "marques": 3,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-06",
+      "adversaire": "Vizela",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Tondela",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Farense",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Feirense",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Sporting CP II",
+      "marques": 0,
+      "encaisses": 1
+     }
+    ],
+    "h2h": []
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
    "match_id": "efzrcjrsee8lbi8xrq2zs05xw",
    "date": "2026-12-08",
    "coup_d_envoi_utc": "2026-12-08T16:15:00Z",
@@ -525581,6 +525915,455 @@
       "domicile": false,
       "marques": 2,
       "encaisses": 0
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
+   "match_id": "9902nbgpoy6sgv4c43btyoems",
+   "date": "2026-12-08",
+   "coup_d_envoi_utc": "2026-12-08T19:00:00Z",
+   "competition": "Angleterre : Ligue Nationale",
+   "division": "EC",
+   "domicile": "Boreham Wood",
+   "exterieur": "Sutton Utd",
+   "p1_original": {
+    "dom": 0.6790195047090504,
+    "nul": 0.17951656529843746,
+    "ext": 0.14146392999251228,
+    "o15": 0.8457353042361072,
+    "o25": 0.6477616254757178,
+    "o35": 0.42761156169953213,
+    "btts": 0.5660751813662857
+   },
+   "p1_calibre": {
+    "dom": 0.6790195047090504,
+    "nul": 0.17951656529843746,
+    "ext": 0.14146392999251228,
+    "o15": 0.8457353042361072,
+    "o25": 0.6477616254757178,
+    "o35": 0.42761156169953213,
+    "btts": 0.5660751813662857
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 2.3538968987652327,
+    "buts_attendus_ext": 0.9821536078675707,
+    "k": 10,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 202,
+    "matchs_anterieurs_ext": 112,
+    "fd_dom": "Boreham Wood",
+    "fd_ext": "Sutton"
+   },
+   "gele_le": "2026-12-05T04:30:34Z",
+   "empreinte": "8e922f1d295333692c2b345c204acd0a8790fa5ebc18d3e64bf4e4241248f2d4",
+   "mode": "parallele",
+   "n_historique_competition": 2949,
+   "pari": {
+    "retenu": {
+     "cle": "N2",
+     "libelle": "Match nul ou Sutton Utd",
+     "p1": 0.32098049529094974,
+     "cote": 3.5,
+     "valeur": 0.12343173351832415
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Boreham Wood",
+      "p1": 0.6790195047090504,
+      "cote": 1.28,
+      "valeur": -0.1308550339724155
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.17951656529843746,
+      "cote": 5.57,
+      "valeur": -9.273128770326267e-05
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Sutton Utd",
+      "p1": 0.14146392999251228,
+      "cote": 8.47,
+      "valeur": 0.19819948703657908
+     },
+     {
+      "cle": "1N",
+      "libelle": "Boreham Wood ou match nul",
+      "p1": 0.8585360700074878,
+      "cote": 1.1,
+      "valeur": -0.05561032299176338
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Sutton Utd",
+      "p1": 0.32098049529094974,
+      "cote": 3.5,
+      "valeur": 0.12343173351832415
+     },
+     {
+      "cle": "12",
+      "libelle": "Boreham Wood ou Sutton Utd (pas de nul)",
+      "p1": 0.8204834347015626,
+      "cote": 1.17,
+      "valeur": -0.040034381399171814
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.8457353042361072,
+      "cote": 1.13,
+      "valeur": -0.0443191062131989
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.1542646957638928,
+      "cote": 5.11,
+      "valeur": -0.21170740464650784
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.6477616254757178,
+      "cote": 1.47,
+      "valeur": -0.047790410550694884
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.3522383745242822,
+      "cote": 2.51,
+      "valeur": -0.11588167994405174
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.42761156169953213,
+      "cote": 2.18,
+      "valeur": -0.06780679549501989
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.5723884383004678,
+      "cote": 1.61,
+      "valeur": -0.07845461433624679
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5660751813662857,
+      "cote": 1.74,
+      "valeur": -0.015029184422662989
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.43392481863371435,
+      "cote": 1.91,
+      "valeur": -0.17120359640960559
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.28,
+    "N": 5.57,
+    "2": 8.47,
+    "1N": 1.1,
+    "N2": 3.5,
+    "12": 1.17,
+    "o15+": 1.13,
+    "o15-": 5.11,
+    "o25+": 1.47,
+    "o25-": 2.51,
+    "o35+": 2.18,
+    "o35-": 1.61,
+    "btts+": 1.74,
+    "btts-": 1.91
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-28",
+      "adversaire": "Gateshead",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-25",
+      "adversaire": "Aldershot",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Hartlepool",
+      "marques": 4,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Fylde",
+      "marques": 4,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Altrincham",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-29",
+      "adversaire": "Kidderminster",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Harrogate",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Carlisle",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-27",
+      "adversaire": "Boston Utd",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-08",
+      "adversaire": "Tamworth",
+      "marques": 3,
+      "encaisses": 3
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-28",
+      "adversaire": "Carlisle",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-24",
+      "adversaire": "Hornchurch",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Worthing",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Harrogate",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Kidderminster",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-30",
+      "adversaire": "Tamworth",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Halifax",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Barrow",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-28",
+      "adversaire": "Gateshead",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-08",
+      "adversaire": "Woking",
+      "marques": 3,
+      "encaisses": 0
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-20",
+      "adversaire": "Southend",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-14",
+      "adversaire": "Yeovil",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-27",
+      "adversaire": "Woking",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-09",
+      "adversaire": "Sutton",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-26",
+      "adversaire": "Solihull",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-16",
+      "adversaire": "Scunthorpe",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Eastleigh",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-31",
+      "adversaire": "Worthing",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Forest Green",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-15",
+      "adversaire": "Halifax",
+      "marques": 3,
+      "encaisses": 1
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-21",
+      "adversaire": "Boston Utd",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-14",
+      "adversaire": "Solihull",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-28",
+      "adversaire": "Aldershot",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-09",
+      "adversaire": "Boreham Wood",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-26",
+      "adversaire": "Forest Green",
+      "marques": 3,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-09-15",
+      "adversaire": "Eastleigh",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Scunthorpe",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-31",
+      "adversaire": "Wealdstone",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Hartlepool",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-15",
+      "adversaire": "Altrincham",
+      "marques": 1,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-10-09",
+      "domicile": false,
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-04-25",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2025-09-03",
+      "domicile": false,
+      "marques": 4,
+      "encaisses": 3
      }
     ]
    },
@@ -529350,6 +530133,443 @@
       "domicile": false,
       "marques": 0,
       "encaisses": 1
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
+   "match_id": "97dfjz678ret0zy0nnk76olqs",
+   "date": "2026-12-08",
+   "coup_d_envoi_utc": "2026-12-08T19:45:00Z",
+   "competition": "Angleterre : Ligue Nationale",
+   "division": "EC",
+   "domicile": "Kidderminster",
+   "exterieur": "Carlisle",
+   "p1_original": {
+    "dom": 0.2890389645114189,
+    "nul": 0.26245580169371574,
+    "ext": 0.44850523379486507,
+    "o15": 0.7223559813979636,
+    "o25": 0.46836834400369975,
+    "o35": 0.2526718069826692,
+    "btts": 0.5107040928016291
+   },
+   "p1_calibre": {
+    "dom": 0.2890389645114189,
+    "nul": 0.26245580169371574,
+    "ext": 0.44850523379486507,
+    "o15": 0.7223559813979636,
+    "o25": 0.46836834400369975,
+    "o35": 0.2526718069826692,
+    "btts": 0.5107040928016291
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.1043599926026784,
+    "buts_attendus_ext": 1.4433609031928039,
+    "k": 10,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 66,
+    "matchs_anterieurs_ext": 66,
+    "fd_dom": "Kidderminster",
+    "fd_ext": "Carlisle"
+   },
+   "gele_le": "2026-12-05T04:30:34Z",
+   "empreinte": "89e160b2c8e7ffcb03749f284be25bb71ec60e38946533e69137800c7d463640",
+   "mode": "parallele",
+   "n_historique_competition": 2949,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.7473281930173308,
+     "cote": 1.37,
+     "valeur": 0.023839624433743323
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Kidderminster",
+      "p1": 0.2890389645114189,
+      "cote": 4.26,
+      "valeur": 0.23130598881864461
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.26245580169371574,
+      "cote": 3.78,
+      "valeur": -0.007917069597754511
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Carlisle",
+      "p1": 0.44850523379486507,
+      "cote": 1.72,
+      "valeur": -0.22857099787283208
+     },
+     {
+      "cle": "1N",
+      "libelle": "Kidderminster ou match nul",
+      "p1": 0.5514947662051346,
+      "cote": 2.1,
+      "valeur": 0.15813900903078282
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Carlisle",
+      "p1": 0.7109610354885808,
+      "cote": 1.24,
+      "valeur": -0.1184083159941598
+     },
+     {
+      "cle": "12",
+      "libelle": "Kidderminster ou Carlisle (pas de nul)",
+      "p1": 0.737544198306284,
+      "cote": 1.3,
+      "valeur": -0.04119254220183077
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7223559813979636,
+      "cote": 1.19,
+      "valeur": -0.14039638213642336
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.27764401860203636,
+      "cote": 4.11,
+      "valeur": 0.14111691645436952
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.46836834400369975,
+      "cote": 1.72,
+      "valeur": -0.1944064483136364
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.5316316559963002,
+      "cote": 2.01,
+      "valeur": 0.06857962855256328
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.2526718069826692,
+      "cote": 2.88,
+      "valeur": -0.27230519588991264
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.7473281930173308,
+      "cote": 1.37,
+      "valeur": 0.023839624433743323
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5107040928016291,
+      "cote": 1.63,
+      "valeur": -0.16755232873334458
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.4892959071983709,
+      "cote": 2.06,
+      "valeur": 0.007949568828644171
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 4.26,
+    "N": 3.78,
+    "2": 1.72,
+    "1N": 2.1,
+    "N2": 1.24,
+    "12": 1.3,
+    "o15+": 1.19,
+    "o15-": 4.11,
+    "o25+": 1.72,
+    "o25-": 2.01,
+    "o35+": 2.88,
+    "o35-": 1.37,
+    "btts+": 1.63,
+    "btts-": 2.06
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-21",
+      "adversaire": "Fylde",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-14",
+      "adversaire": "Halifax",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Worthing",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Sutton",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-26",
+      "adversaire": "Yeovil",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-16",
+      "adversaire": "Gateshead",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-11",
+      "adversaire": "Hartlepool",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-31",
+      "adversaire": "Barrow",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Aldershot",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-15",
+      "adversaire": "Eastleigh",
+      "marques": 1,
+      "encaisses": 0
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-21",
+      "adversaire": "Barrow",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Altrincham",
+      "marques": 4,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Solihull",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Aldershot",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-29",
+      "adversaire": "Fylde",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Eastleigh",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Boreham Wood",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-28",
+      "adversaire": "Wealdstone",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-15",
+      "adversaire": "Yeovil",
+      "marques": 1,
+      "encaisses": 1
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-28",
+      "adversaire": "Boston Utd",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-25",
+      "adversaire": "Harrogate",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Solihull",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-27",
+      "adversaire": "Altrincham",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Carlisle",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-29",
+      "adversaire": "Boreham Wood",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Woking",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Wealdstone",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-28",
+      "adversaire": "Southend",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-08",
+      "adversaire": "Hornchurch",
+      "marques": 0,
+      "encaisses": 3
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-28",
+      "adversaire": "Sutton",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-24",
+      "adversaire": "Tamworth",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-14",
+      "adversaire": "Boston Utd",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-28",
+      "adversaire": "Harrogate",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Kidderminster",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-26",
+      "adversaire": "Woking",
+      "marques": 2,
+      "encaisses": 5
+     },
+     {
+      "date": "2026-09-15",
+      "adversaire": "Forest Green",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Southend",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-31",
+      "adversaire": "Scunthorpe",
+      "marques": 4,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Hornchurch",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-08",
+      "adversaire": "Worthing",
+      "marques": 2,
+      "encaisses": 3
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-10-10",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 0
      }
     ]
    },
