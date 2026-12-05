@@ -93,6 +93,18 @@ function combineTendances(m, a, b) {
   const issue = { 1: m.domicile + " gagne", 2: m.exterieur + " gagne", N: "Match nul", "1N": m.domicile + " ou nul", N2: m.exterieur + " ou nul", 12: m.domicile + " ou " + m.exterieur }[code];
   return { libelle: `${issue} + ${sens} de ${String(ligne).replace(".", ",")} buts`, cote: Number(cote) };
 }
+// Combiné cherché dès que deux tendances du match atteignent chacune la norme de leur marché, quelle que soit la plus haute (Patrick, 05/12/2026) ;
+// s'il y en a plusieurs, le partenaire le mieux noté. Sans combiné, la seconde tendance n'est montrée que si elle dépasse le principal (tendanceMatch).
+function meilleurCombine(m, principal) {
+  if (!normeCombine(principal)) return null;
+  let M = null;
+  (m.categories.paris || []).forEach((q) => {
+    if (q === principal || !MARCHES_BEST.some((x) => x.test(q)) || !candidatBest(q) || !normeCombine(q)) return;
+    const c = combineTendances(m, principal, q);
+    if (c && (!M || q.matrice.note > M.tendance.matrice.note)) M = { tendance: q, combine: c };
+  });
+  return M;
+}
 function calculerBestSelection(d) {
   const resultat = new Map(), dejaPris = new Set();
   const candidats = (d.matchs || []).filter((m) => m.statut === "a_venir" && horaire(m.coup_d_envoi_utc).date && m.categories && Array.isArray(m.categories.paris));   // sans heure de coup d'envoi connue, le jour du match n'est pas sûr : hors Best sélection (05/12/2026)
@@ -108,8 +120,7 @@ function calculerBestSelection(d) {
       const jour = horaire(x.m.coup_d_envoi_utc).date;
       if ((parJour[jour] || 0) >= 5 || dejaPris.has(x.m.match_id)) continue;
       dejaPris.add(x.m.match_id); const rang = parJour[jour] = (parJour[jour] || 0) + 1;
-      resultat.set(x.m.match_id, { pari: x.p, marche: marche.nom, ordre, rang, jour, score: x.score, tendance: tendanceMatch(x.m, x.p) });
-      const B = resultat.get(x.m.match_id); B.combine = B.tendance ? combineTendances(x.m, x.p, B.tendance) : null;
+      resultat.set(x.m.match_id, { pari: x.p, marche: marche.nom, ordre, rang, jour, score: x.score, ...(meilleurCombine(x.m, x.p) || { tendance: tendanceMatch(x.m, x.p), combine: null }) });
     }
   });
   return resultat;
@@ -220,7 +231,7 @@ function resume(m, onglet) {
     return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Best sélection · ${e(B.marche)} · n° ${B.rang} sur 5 du jour${B.pari.matrice && B.pari.matrice.note != null ? " · note " + Math.round(B.pari.matrice.note * 100) + " %" : ""}</div>${ligne(B.pari, m.statut === "termine", true)}${phraseCategories(m, B.pari)}${phraseMatrice(B.pari)}</div>` +
       (B.tendance ? `<div class="om-bloc vf-famille vf-tendance">` +
         (B.combine ? `<div class="om-bloc-titre">Combiné des deux tendances du match</div><div class="om-ligne vf-combine"><span><b>${e(B.combine.libelle)}</b><small class="om-sous">${e(B.pari.libelle)} (note ${Math.round(B.pari.matrice.note * 100)} %) et ${e(B.tendance.libelle)} (note ${Math.round(B.tendance.matrice.note * 100)} %) à la fois ; pas de note propre : les deux tendances sont liées</small></span><span class="om-cote">Cote ${fr(B.combine.cote)}</span></div>` : `<div class="om-info">Pas de combiné : ${normeCombine(B.pari) && normeCombine(B.tendance) ? "Betpawa ne cote pas ce marché" : "les deux tendances n'atteignent pas chacune la norme de leur marché"}.</div>`) +
-        `<div class="om-bloc-titre">Autre tendance forte du match · note ${Math.round(B.tendance.matrice.note * 100)} % (marché principal : ${Math.round(B.pari.matrice.note * 100)} %)</div>${ligne(B.tendance, m.statut === "termine")}</div>` : "");
+        `<div class="om-bloc-titre">${B.combine ? "Seconde tendance du combiné" : "Autre tendance forte du match"} · note ${Math.round(B.tendance.matrice.note * 100)} % (marché principal : ${Math.round(B.pari.matrice.note * 100)} %)</div>${ligne(B.tendance, m.statut === "termine")}</div>` : "");
   }
   if (onglet === "categories") {
     const L = paris(m, onglet), p = L[0]; if (!p) return "";

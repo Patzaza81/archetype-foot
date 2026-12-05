@@ -43,7 +43,7 @@ def test_onglet_reutilise_les_cartes_et_compteurs_analyse_verdict():
 
 def test_version_du_script_est_invalidee_pour_le_deploiement():
     html = (ROOT / "pronostics_verif.html").read_text(encoding="utf-8")
-    assert "archetype_verif.js?v=20261205e" in html and "af-verif.css?v=20261205b" in html
+    assert "archetype_verif.js?v=20261205f" in html and "af-verif.css?v=20261205b" in html
 
 
 def test_cinq_par_jour_jamais_forces_sur_des_donnees(tmp_path):
@@ -110,6 +110,7 @@ def test_combine_des_deux_tendances_avec_la_cote_betpawa(tmp_path):
               m("victoire_plus", p("2", 0.51), p("N2&total_plus_1.5", 0.99)),           # victoire extérieur : pas de norme, pas de combiné
               m("modene", p("1", 0.77), p("1N&total_moins_4.5", 0.89), dict(cotes, **{"1x2_total_4.5": {"1|moins": 1.67}})),
               m("sous_norme", p("1", 0.74), p("1N&total_moins_4.5", 0.93)),              # victoire domicile 74 % < 75 %
+              m("principal_plus_haut", p("1N&total_moins_4.5", 0.97), p("total_moins_3.5", 0.92)),   # principal mieux noté : combiné quand même (normes atteintes)
               m("non_cote", p("1", 0.80), p("1N&total_moins_4.5", 0.93)),          # normes atteintes, mais combiné absent chez Betpawa
               m("fourchette", p("total_plus_1.5", None), p("total_moins_3.5", 0.97))]
     matchs[3]["categories"]["paris"][0]["matrice"] = {"fixe": True}
@@ -117,6 +118,7 @@ def test_combine_des_deux_tendances_avec_la_cote_betpawa(tmp_path):
     assert R["dc_moins"] == {"libelle": "A ou nul + moins de 3,5 buts", "cote": 1.91}
     assert R["victoire_plus"] is None and R["sous_norme"] is None
     assert R["modene"] == {"libelle": "A gagne + moins de 4,5 buts", "cote": 1.67}
+    assert R["principal_plus_haut"] == {"libelle": "A ou nul + moins de 3,5 buts", "cote": 1.91}
     assert R["non_cote"] is None and R["fourchette"] is None
     assert "Betpawa ne cote pas ce marché" in (ROOT / "archetype_verif.js").read_text(encoding="utf-8")
 
