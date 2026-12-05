@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "genere_le": "2026-12-05T01:42:12.200829+00:00",
+  "genere_le": "2026-12-05T04:04:12.715081+00:00",
   "graine_tirage": "2026-12-05|2026-12-05..2026-12-08",
   "journal_calibrage": "regularites",
   "maximum_matchs": 12,
@@ -18,7 +18,7 @@
   "principe": "Deux sources : V3 et Journal (V2.6.10 est exclu depuis le 09/10/2026). Le générateur trie chaque source (paris jouables, classement) et retient 15 paris au maximum par source, 30 au total, sans doublon de pari. Ces 30 sont à égalité : les tickets sont tirés au hasard (graine = date du jour), sans règle de diversification de marchés, sans jamais réutiliser un match dans les tickets du jour. Aucun quota n'est rempli de force. La cote totale est choisie par le parieur, entre 2 et 20.",
   "avertissement": "La cote totale d'un combiné est exacte comme produit des cotes observées ; la probabilité indépendante affichée n'est pas une probabilité jointe garantie.",
   "candidats_total": 30,
-  "candidats_receptionnes": 776,
+  "candidats_receptionnes": 777,
   "candidats_retenus": 30,
   "sources": {
     "moteur_v3": 15,
@@ -473,12 +473,12 @@
       "domicile": "Charlton",
       "exterieur": "Birmingham",
       "marche": "over_under_total_3.5_under",
-      "cote": 1.33,
+      "cote": 1.37,
       "probabilite": 0.8492,
       "probabilite_estimee": 0.8492,
-      "ev_estime": 0.129436,
-      "marge_modele": 0.09732,
-      "marge_succes": -0.13631,
+      "ev_estime": 0.163404,
+      "marge_modele": 0.119273,
+      "marge_succes": -0.114357,
       "niveau_confiance": "OBSERVE",
       "historique_observations": 196,
       "calibrage_externe": {
@@ -503,7 +503,7 @@
       "source": "moteur_v3",
       "moteur": "moteur_v3",
       "rang": "P1",
-      "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+      "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
       "betpawa_url": null,
       "aussi_propose_par": [],
       "journal_calibrage": null
@@ -1928,12 +1928,12 @@
       "domicile": "Charlton",
       "exterieur": "Birmingham",
       "marche": "over_under_total_3.5_under",
-      "cote": 1.33,
+      "cote": 1.37,
       "probabilite": 0.8492,
       "probabilite_estimee": 0.8492,
-      "ev_estime": 0.129436,
-      "marge_modele": 0.09732,
-      "marge_succes": -0.13631,
+      "ev_estime": 0.163404,
+      "marge_modele": 0.119273,
+      "marge_succes": -0.114357,
       "niveau_confiance": "OBSERVE",
       "historique_observations": 196,
       "calibrage_externe": {
@@ -1958,7 +1958,7 @@
       "source": "moteur_v3",
       "moteur": "moteur_v3",
       "rang": "P1",
-      "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+      "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
       "betpawa_url": null,
       "aussi_propose_par": [],
       "journal_calibrage": null
@@ -2972,12 +2972,12 @@
           "domicile": "Charlton",
           "exterieur": "Birmingham",
           "marche": "over_under_total_3.5_under",
-          "cote": 1.33,
+          "cote": 1.37,
           "probabilite": 0.8492,
           "probabilite_estimee": 0.8492,
-          "ev_estime": 0.129436,
-          "marge_modele": 0.09732,
-          "marge_succes": -0.13631,
+          "ev_estime": 0.163404,
+          "marge_modele": 0.119273,
+          "marge_succes": -0.114357,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 196,
           "calibrage_externe": {
@@ -3002,7 +3002,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+          "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [],
           "journal_calibrage": null
@@ -3102,13 +3102,13 @@
       ],
       "metrics": {
         "matchs": 4,
-        "cote_totale": 4.2526,
+        "cote_totale": 4.3805,
         "ecart_objectif": null,
         "marge_succes_min": -0.153661,
-        "marge_succes_moyenne": -0.084882,
-        "marge_modele_moyenne": 0.107298,
+        "marge_succes_moyenne": -0.079394,
+        "marge_modele_moyenne": 0.112787,
         "probabilite_independante_theorique": 0.423072,
-        "ev_theorique": 0.7992,
+        "ev_theorique": 0.8533,
         "sources": [
           "moteur_v3"
         ],
@@ -3141,7 +3141,7 @@
                 "choisie": true,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.4231,
-                "esperance_gain": 0.7992
+                "esperance_gain": 0.8533
               }
             ],
             "composition": [
@@ -3152,16 +3152,16 @@
                   2,
                   3
                 ],
-                "cote": 4.2526,
+                "cote": 4.3805,
                 "probabilite": 0.423072,
                 "mise": 1.0
               }
             ],
-            "retour_garanti": 4.2526,
+            "retour_garanti": 4.3805,
             "gagnants_requis": 1,
             "erreurs_garanties": 0,
             "proba_profit": 0.4231,
-            "esperance_gain": 0.7992
+            "esperance_gain": 0.8533
           },
           {
             "nom": "TICKETS_2X2",
@@ -3177,21 +3177,21 @@
                 "choisie": false,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8787,
-                "esperance_gain": 0.3378
+                "esperance_gain": 0.3593
               },
               {
                 "strategie": "SECURITE_EQUILIBREE",
                 "choisie": false,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8785,
-                "esperance_gain": 0.3349
+                "esperance_gain": 0.3526
               },
               {
                 "strategie": "SECURITE_GROUPEE",
                 "choisie": true,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8844,
-                "esperance_gain": 0.3274
+                "esperance_gain": 0.3506
               }
             ],
             "composition": [
@@ -3200,9 +3200,9 @@
                   1,
                   2
                 ],
-                "cote": 1.729,
+                "cote": 1.781,
                 "probabilite": 0.719103,
-                "mise": 0.5872
+                "mise": 0.58
               },
               {
                 "paris": [
@@ -3211,14 +3211,14 @@
                 ],
                 "cote": 2.4596,
                 "probabilite": 0.588333,
-                "mise": 0.4128
+                "mise": 0.42
               }
             ],
-            "retour_garanti": 1.0153,
+            "retour_garanti": 1.033,
             "gagnants_requis": 1,
             "erreurs_garanties": 1,
             "proba_profit": 0.8844,
-            "esperance_gain": 0.3274
+            "esperance_gain": 0.3506
           },
           {
             "nom": "SIMPLES",
@@ -3236,21 +3236,21 @@
                 "choisie": true,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8324,
-                "esperance_gain": 0.1532
+                "esperance_gain": 0.1623
               },
               {
                 "strategie": "SECURITE_EQUILIBREE",
                 "choisie": false,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8324,
-                "esperance_gain": 0.1532
+                "esperance_gain": 0.1623
               },
               {
                 "strategie": "SECURITE_GROUPEE",
                 "choisie": false,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8324,
-                "esperance_gain": 0.1532
+                "esperance_gain": 0.1623
               }
             ],
             "composition": [
@@ -3260,7 +3260,7 @@
                 ],
                 "cote": 1.72,
                 "probabilite": 0.7406,
-                "mise": 0.2075
+                "mise": 0.2091
               },
               {
                 "paris": [
@@ -3268,15 +3268,15 @@
                 ],
                 "cote": 1.43,
                 "probabilite": 0.7944,
-                "mise": 0.2496
+                "mise": 0.2516
               },
               {
                 "paris": [
                   1
                 ],
-                "cote": 1.33,
+                "cote": 1.37,
                 "probabilite": 0.8492,
-                "mise": 0.2684
+                "mise": 0.2626
               },
               {
                 "paris": [
@@ -3284,14 +3284,14 @@
                 ],
                 "cote": 1.3,
                 "probabilite": 0.8468,
-                "mise": 0.2745
+                "mise": 0.2767
               }
             ],
-            "retour_garanti": 0.3569,
+            "retour_garanti": 0.3597,
             "gagnants_requis": 3,
             "erreurs_garanties": 1,
             "proba_profit": 0.8324,
-            "esperance_gain": 0.1532
+            "esperance_gain": 0.1623
           }
         ],
         "meilleur_plan": "COMBINE",
@@ -5169,7 +5169,7 @@
         "2026-12-05"
       ],
       "candidats_total": 30,
-      "candidats_receptionnes": 408,
+      "candidats_receptionnes": 409,
       "candidats_retenus": 30,
       "sources": {
         "moteur_v3": 15,
@@ -5430,12 +5430,12 @@
           "domicile": "Charlton",
           "exterieur": "Birmingham",
           "marche": "over_under_total_3.5_under",
-          "cote": 1.33,
+          "cote": 1.37,
           "probabilite": 0.8492,
           "probabilite_estimee": 0.8492,
-          "ev_estime": 0.129436,
-          "marge_modele": 0.09732,
-          "marge_succes": -0.13631,
+          "ev_estime": 0.163404,
+          "marge_modele": 0.119273,
+          "marge_succes": -0.114357,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 196,
           "calibrage_externe": {
@@ -5460,7 +5460,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+          "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [],
           "journal_calibrage": null
@@ -7257,12 +7257,12 @@
               "domicile": "Charlton",
               "exterieur": "Birmingham",
               "marche": "over_under_total_3.5_under",
-              "cote": 1.33,
+              "cote": 1.37,
               "probabilite": 0.8492,
               "probabilite_estimee": 0.8492,
-              "ev_estime": 0.129436,
-              "marge_modele": 0.09732,
-              "marge_succes": -0.13631,
+              "ev_estime": 0.163404,
+              "marge_modele": 0.119273,
+              "marge_succes": -0.114357,
               "niveau_confiance": "OBSERVE",
               "historique_observations": 196,
               "calibrage_externe": {
@@ -7287,7 +7287,7 @@
               "source": "moteur_v3",
               "moteur": "moteur_v3",
               "rang": "P1",
-              "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+              "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
               "betpawa_url": null,
               "aussi_propose_par": [],
               "journal_calibrage": null
@@ -7295,13 +7295,13 @@
           ],
           "metrics": {
             "matchs": 4,
-            "cote_totale": 3.1895,
+            "cote_totale": 3.2854,
             "ecart_objectif": null,
             "marge_succes_min": -0.159624,
-            "marge_succes_moyenne": -0.133331,
-            "marge_modele_moyenne": 0.095474,
+            "marge_succes_moyenne": -0.127843,
+            "marge_modele_moyenne": 0.100962,
             "probabilite_independante_theorique": 0.50676,
-            "ev_theorique": 0.6163,
+            "ev_theorique": 0.6649,
             "sources": [
               "moteur_v3"
             ],
@@ -7334,7 +7334,7 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.5068,
-                    "esperance_gain": 0.6163
+                    "esperance_gain": 0.6649
                   }
                 ],
                 "composition": [
@@ -7345,16 +7345,16 @@
                       2,
                       3
                     ],
-                    "cote": 3.1895,
+                    "cote": 3.2854,
                     "probabilite": 0.50676,
                     "mise": 1.0
                   }
                 ],
-                "retour_garanti": 3.1895,
+                "retour_garanti": 3.2854,
                 "gagnants_requis": 1,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.5068,
-                "esperance_gain": 0.6163
+                "esperance_gain": 0.6649
               },
               {
                 "nom": "TICKETS_2X2",
@@ -7370,14 +7370,14 @@
                     "choisie": false,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.5068,
-                    "esperance_gain": 0.2707
+                    "esperance_gain": 0.2902
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.5068,
-                    "esperance_gain": 0.2724
+                    "esperance_gain": 0.292
                   }
                 ],
                 "composition": [
@@ -7386,9 +7386,9 @@
                       1,
                       3
                     ],
-                    "cote": 1.7157,
+                    "cote": 1.7673,
                     "probabilite": 0.753325,
-                    "mise": 0.52
+                    "mise": 0.5126
                   },
                   {
                     "paris": [
@@ -7397,14 +7397,14 @@
                     ],
                     "cote": 1.859,
                     "probabilite": 0.672698,
-                    "mise": 0.48
+                    "mise": 0.4874
                   }
                 ],
-                "retour_garanti": 0.8922,
+                "retour_garanti": 0.906,
                 "gagnants_requis": 2,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.5068,
-                "esperance_gain": 0.2724
+                "esperance_gain": 0.292
               },
               {
                 "nom": "SIMPLES",
@@ -7422,21 +7422,21 @@
                     "choisie": true,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8841,
-                    "esperance_gain": 0.1275
+                    "esperance_gain": 0.1358
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8841,
-                    "esperance_gain": 0.1275
+                    "esperance_gain": 0.1358
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8841,
-                    "esperance_gain": 0.1275
+                    "esperance_gain": 0.1358
                   }
                 ],
                 "composition": [
@@ -7446,15 +7446,15 @@
                     ],
                     "cote": 1.43,
                     "probabilite": 0.7944,
-                    "mise": 0.2334
+                    "mise": 0.2352
                   },
                   {
                     "paris": [
                       3
                     ],
-                    "cote": 1.33,
+                    "cote": 1.37,
                     "probabilite": 0.8492,
-                    "mise": 0.251
+                    "mise": 0.2455
                   },
                   {
                     "paris": [
@@ -7462,7 +7462,7 @@
                     ],
                     "cote": 1.3,
                     "probabilite": 0.8468,
-                    "mise": 0.2568
+                    "mise": 0.2587
                   },
                   {
                     "paris": [
@@ -7470,14 +7470,14 @@
                     ],
                     "cote": 1.29,
                     "probabilite": 0.8871,
-                    "mise": 0.2588
+                    "mise": 0.2607
                   }
                 ],
-                "retour_garanti": 0.3338,
+                "retour_garanti": 0.3363,
                 "gagnants_requis": 3,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8841,
-                "esperance_gain": 0.1275
+                "esperance_gain": 0.1358
               }
             ],
             "meilleur_plan": "COMBINE",
@@ -9350,7 +9350,7 @@
         "2026-12-06"
       ],
       "candidats_total": 30,
-      "candidats_receptionnes": 682,
+      "candidats_receptionnes": 683,
       "candidats_retenus": 30,
       "sources": {
         "moteur_v3": 15,
@@ -9752,12 +9752,12 @@
           "domicile": "Charlton",
           "exterieur": "Birmingham",
           "marche": "over_under_total_3.5_under",
-          "cote": 1.33,
+          "cote": 1.37,
           "probabilite": 0.8492,
           "probabilite_estimee": 0.8492,
-          "ev_estime": 0.129436,
-          "marge_modele": 0.09732,
-          "marge_succes": -0.13631,
+          "ev_estime": 0.163404,
+          "marge_modele": 0.119273,
+          "marge_succes": -0.114357,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 196,
           "calibrage_externe": {
@@ -9782,7 +9782,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+          "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [],
           "journal_calibrage": null
@@ -11878,12 +11878,12 @@
               "domicile": "Charlton",
               "exterieur": "Birmingham",
               "marche": "over_under_total_3.5_under",
-              "cote": 1.33,
+              "cote": 1.37,
               "probabilite": 0.8492,
               "probabilite_estimee": 0.8492,
-              "ev_estime": 0.129436,
-              "marge_modele": 0.09732,
-              "marge_succes": -0.13631,
+              "ev_estime": 0.163404,
+              "marge_modele": 0.119273,
+              "marge_succes": -0.114357,
               "niveau_confiance": "OBSERVE",
               "historique_observations": 196,
               "calibrage_externe": {
@@ -11908,7 +11908,7 @@
               "source": "moteur_v3",
               "moteur": "moteur_v3",
               "rang": "P1",
-              "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+              "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
               "betpawa_url": null,
               "aussi_propose_par": [],
               "journal_calibrage": null
@@ -11916,13 +11916,13 @@
           ],
           "metrics": {
             "matchs": 5,
-            "cote_totale": 4.8611,
+            "cote_totale": 5.0073,
             "ecart_objectif": null,
             "marge_succes_min": -0.153661,
-            "marge_succes_moyenne": -0.114365,
-            "marge_modele_moyenne": 0.089965,
+            "marge_succes_moyenne": -0.109974,
+            "marge_modele_moyenne": 0.094356,
             "probabilite_independante_theorique": 0.368118,
-            "ev_theorique": 0.7895,
+            "ev_theorique": 0.8433,
             "sources": [
               "moteur_v3"
             ],
@@ -11956,7 +11956,7 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.3681,
-                    "esperance_gain": 0.7895
+                    "esperance_gain": 0.8433
                   }
                 ],
                 "composition": [
@@ -11968,16 +11968,16 @@
                       3,
                       4
                     ],
-                    "cote": 4.8611,
+                    "cote": 5.0073,
                     "probabilite": 0.368118,
                     "mise": 1.0
                   }
                 ],
-                "retour_garanti": 4.8611,
+                "retour_garanti": 5.0073,
                 "gagnants_requis": 1,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.3681,
-                "esperance_gain": 0.7895
+                "esperance_gain": 0.8433
               },
               {
                 "nom": "TICKETS_2_DE_2_A_3",
@@ -11993,21 +11993,21 @@
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8465,
-                    "esperance_gain": 0.3282
+                    "esperance_gain": 0.3504
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": true,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8533,
-                    "esperance_gain": 0.3029
+                    "esperance_gain": 0.3172
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8454,
-                    "esperance_gain": 0.3244
+                    "esperance_gain": 0.3412
                   }
                 ],
                 "composition": [
@@ -12017,9 +12017,9 @@
                       3,
                       4
                     ],
-                    "cote": 2.8544,
+                    "cote": 2.9403,
                     "probabilite": 0.540894,
-                    "mise": 0.3737
+                    "mise": 0.3668
                   },
                   {
                     "paris": [
@@ -12028,14 +12028,14 @@
                     ],
                     "cote": 1.703,
                     "probabilite": 0.680573,
-                    "mise": 0.6263
+                    "mise": 0.6332
                   }
                 ],
-                "retour_garanti": 1.0666,
+                "retour_garanti": 1.0784,
                 "gagnants_requis": 1,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8533,
-                "esperance_gain": 0.3029
+                "esperance_gain": 0.3172
               },
               {
                 "nom": "SIMPLES",
@@ -12054,21 +12054,21 @@
                     "choisie": true,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.7784,
-                    "esperance_gain": 0.1233
+                    "esperance_gain": 0.13
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.7784,
-                    "esperance_gain": 0.1233
+                    "esperance_gain": 0.13
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.7784,
-                    "esperance_gain": 0.1233
+                    "esperance_gain": 0.13
                   }
                 ],
                 "composition": [
@@ -12078,7 +12078,7 @@
                     ],
                     "cote": 1.47,
                     "probabilite": 0.8537,
-                    "mise": 0.1864
+                    "mise": 0.1875
                   },
                   {
                     "paris": [
@@ -12086,15 +12086,15 @@
                     ],
                     "cote": 1.46,
                     "probabilite": 0.7461,
-                    "mise": 0.1877
+                    "mise": 0.1888
                   },
                   {
                     "paris": [
                       4
                     ],
-                    "cote": 1.33,
+                    "cote": 1.37,
                     "probabilite": 0.8492,
-                    "mise": 0.206
+                    "mise": 0.2012
                   },
                   {
                     "paris": [
@@ -12102,7 +12102,7 @@
                     ],
                     "cote": 1.31,
                     "probabilite": 0.8037,
-                    "mise": 0.2092
+                    "mise": 0.2104
                   },
                   {
                     "paris": [
@@ -12110,14 +12110,14 @@
                     ],
                     "cote": 1.3,
                     "probabilite": 0.8468,
-                    "mise": 0.2108
+                    "mise": 0.212
                   }
                 ],
-                "retour_garanti": 0.274,
+                "retour_garanti": 0.2757,
                 "gagnants_requis": 4,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.7784,
-                "esperance_gain": 0.1233
+                "esperance_gain": 0.13
               }
             ],
             "meilleur_plan": "COMBINE",
@@ -13546,7 +13546,7 @@
         "2026-12-07"
       ],
       "candidats_total": 30,
-      "candidats_receptionnes": 747,
+      "candidats_receptionnes": 748,
       "candidats_retenus": 30,
       "sources": {
         "moteur_v3": 15,
@@ -13948,12 +13948,12 @@
           "domicile": "Charlton",
           "exterieur": "Birmingham",
           "marche": "over_under_total_3.5_under",
-          "cote": 1.33,
+          "cote": 1.37,
           "probabilite": 0.8492,
           "probabilite_estimee": 0.8492,
-          "ev_estime": 0.129436,
-          "marge_modele": 0.09732,
-          "marge_succes": -0.13631,
+          "ev_estime": 0.163404,
+          "marge_modele": 0.119273,
+          "marge_succes": -0.114357,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 196,
           "calibrage_externe": {
@@ -13978,7 +13978,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+          "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [],
           "journal_calibrage": null
@@ -15277,12 +15277,12 @@
               "domicile": "Charlton",
               "exterieur": "Birmingham",
               "marche": "over_under_total_3.5_under",
-              "cote": 1.33,
+              "cote": 1.37,
               "probabilite": 0.8492,
               "probabilite_estimee": 0.8492,
-              "ev_estime": 0.129436,
-              "marge_modele": 0.09732,
-              "marge_succes": -0.13631,
+              "ev_estime": 0.163404,
+              "marge_modele": 0.119273,
+              "marge_succes": -0.114357,
               "niveau_confiance": "OBSERVE",
               "historique_observations": 196,
               "calibrage_externe": {
@@ -15307,7 +15307,7 @@
               "source": "moteur_v3",
               "moteur": "moteur_v3",
               "rang": "P1",
-              "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+              "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
               "betpawa_url": null,
               "aussi_propose_par": [],
               "journal_calibrage": null
@@ -15361,13 +15361,13 @@
           ],
           "metrics": {
             "matchs": 3,
-            "cote_totale": 2.5807,
+            "cote_totale": 2.6583,
             "ecart_objectif": null,
             "marge_succes_min": -0.142006,
-            "marge_succes_moyenne": -0.114339,
-            "marge_modele_moyenne": 0.116591,
+            "marge_succes_moyenne": -0.107022,
+            "marge_modele_moyenne": 0.123908,
             "probabilite_independante_theorique": 0.606503,
-            "ev_theorique": 0.5652,
+            "ev_theorique": 0.6123,
             "sources": [
               "moteur_v3"
             ],
@@ -15399,7 +15399,7 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.6065,
-                    "esperance_gain": 0.5652
+                    "esperance_gain": 0.6123
                   }
                 ],
                 "composition": [
@@ -15409,16 +15409,16 @@
                       1,
                       2
                     ],
-                    "cote": 2.5807,
+                    "cote": 2.6583,
                     "probabilite": 0.606503,
                     "mise": 1.0
                   }
                 ],
-                "retour_garanti": 2.5807,
+                "retour_garanti": 2.6583,
                 "gagnants_requis": 1,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.6065,
-                "esperance_gain": 0.5652
+                "esperance_gain": 0.6123
               },
               {
                 "nom": "SIMPLES",
@@ -15435,14 +15435,14 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.6065,
-                    "esperance_gain": 0.1597
+                    "esperance_gain": 0.1715
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": false,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.6065,
-                    "esperance_gain": 0.1597
+                    "esperance_gain": 0.1715
                   }
                 ],
                 "composition": [
@@ -15452,15 +15452,15 @@
                     ],
                     "cote": 1.47,
                     "probabilite": 0.8537,
-                    "mise": 0.3107
+                    "mise": 0.3138
                   },
                   {
                     "paris": [
                       1
                     ],
-                    "cote": 1.33,
+                    "cote": 1.37,
                     "probabilite": 0.8492,
-                    "mise": 0.3434
+                    "mise": 0.3367
                   },
                   {
                     "paris": [
@@ -15468,14 +15468,14 @@
                     ],
                     "cote": 1.32,
                     "probabilite": 0.8366,
-                    "mise": 0.346
+                    "mise": 0.3495
                   }
                 ],
-                "retour_garanti": 0.4567,
+                "retour_garanti": 0.4613,
                 "gagnants_requis": 3,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.6065,
-                "esperance_gain": 0.1597
+                "esperance_gain": 0.1715
               }
             ],
             "meilleur_plan": "COMBINE",
@@ -17793,7 +17793,7 @@
         "2026-12-08"
       ],
       "candidats_total": 30,
-      "candidats_receptionnes": 776,
+      "candidats_receptionnes": 777,
       "candidats_retenus": 30,
       "sources": {
         "moteur_v3": 15,
@@ -18248,12 +18248,12 @@
           "domicile": "Charlton",
           "exterieur": "Birmingham",
           "marche": "over_under_total_3.5_under",
-          "cote": 1.33,
+          "cote": 1.37,
           "probabilite": 0.8492,
           "probabilite_estimee": 0.8492,
-          "ev_estime": 0.129436,
-          "marge_modele": 0.09732,
-          "marge_succes": -0.13631,
+          "ev_estime": 0.163404,
+          "marge_modele": 0.119273,
+          "marge_succes": -0.114357,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 196,
           "calibrage_externe": {
@@ -18278,7 +18278,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+          "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [],
           "journal_calibrage": null
@@ -19802,12 +19802,12 @@
               "domicile": "Charlton",
               "exterieur": "Birmingham",
               "marche": "over_under_total_3.5_under",
-              "cote": 1.33,
+              "cote": 1.37,
               "probabilite": 0.8492,
               "probabilite_estimee": 0.8492,
-              "ev_estime": 0.129436,
-              "marge_modele": 0.09732,
-              "marge_succes": -0.13631,
+              "ev_estime": 0.163404,
+              "marge_modele": 0.119273,
+              "marge_succes": -0.114357,
               "niveau_confiance": "OBSERVE",
               "historique_observations": 196,
               "calibrage_externe": {
@@ -19832,7 +19832,7 @@
               "source": "moteur_v3",
               "moteur": "moteur_v3",
               "rang": "P1",
-              "justification": "Probabilité calibrée 85 % contre 75 % selon la cote 1,33 · marge +12,9 % · 9 matchs au même lieu.",
+              "justification": "Probabilité calibrée 85 % contre 73 % selon la cote 1,37 · marge +16,3 % · 9 matchs au même lieu.",
               "betpawa_url": null,
               "aussi_propose_par": [],
               "journal_calibrage": null
@@ -19932,13 +19932,13 @@
           ],
           "metrics": {
             "matchs": 4,
-            "cote_totale": 4.2526,
+            "cote_totale": 4.3805,
             "ecart_objectif": null,
             "marge_succes_min": -0.153661,
-            "marge_succes_moyenne": -0.084882,
-            "marge_modele_moyenne": 0.107298,
+            "marge_succes_moyenne": -0.079394,
+            "marge_modele_moyenne": 0.112787,
             "probabilite_independante_theorique": 0.423072,
-            "ev_theorique": 0.7992,
+            "ev_theorique": 0.8533,
             "sources": [
               "moteur_v3"
             ],
@@ -19971,7 +19971,7 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.4231,
-                    "esperance_gain": 0.7992
+                    "esperance_gain": 0.8533
                   }
                 ],
                 "composition": [
@@ -19982,16 +19982,16 @@
                       2,
                       3
                     ],
-                    "cote": 4.2526,
+                    "cote": 4.3805,
                     "probabilite": 0.423072,
                     "mise": 1.0
                   }
                 ],
-                "retour_garanti": 4.2526,
+                "retour_garanti": 4.3805,
                 "gagnants_requis": 1,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.4231,
-                "esperance_gain": 0.7992
+                "esperance_gain": 0.8533
               },
               {
                 "nom": "TICKETS_2X2",
@@ -20007,21 +20007,21 @@
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8787,
-                    "esperance_gain": 0.3378
+                    "esperance_gain": 0.3593
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8785,
-                    "esperance_gain": 0.3349
+                    "esperance_gain": 0.3526
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": true,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8844,
-                    "esperance_gain": 0.3274
+                    "esperance_gain": 0.3506
                   }
                 ],
                 "composition": [
@@ -20030,9 +20030,9 @@
                       1,
                       2
                     ],
-                    "cote": 1.729,
+                    "cote": 1.781,
                     "probabilite": 0.719103,
-                    "mise": 0.5872
+                    "mise": 0.58
                   },
                   {
                     "paris": [
@@ -20041,14 +20041,14 @@
                     ],
                     "cote": 2.4596,
                     "probabilite": 0.588333,
-                    "mise": 0.4128
+                    "mise": 0.42
                   }
                 ],
-                "retour_garanti": 1.0153,
+                "retour_garanti": 1.033,
                 "gagnants_requis": 1,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8844,
-                "esperance_gain": 0.3274
+                "esperance_gain": 0.3506
               },
               {
                 "nom": "SIMPLES",
@@ -20066,21 +20066,21 @@
                     "choisie": true,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8324,
-                    "esperance_gain": 0.1532
+                    "esperance_gain": 0.1623
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8324,
-                    "esperance_gain": 0.1532
+                    "esperance_gain": 0.1623
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8324,
-                    "esperance_gain": 0.1532
+                    "esperance_gain": 0.1623
                   }
                 ],
                 "composition": [
@@ -20090,7 +20090,7 @@
                     ],
                     "cote": 1.72,
                     "probabilite": 0.7406,
-                    "mise": 0.2075
+                    "mise": 0.2091
                   },
                   {
                     "paris": [
@@ -20098,15 +20098,15 @@
                     ],
                     "cote": 1.43,
                     "probabilite": 0.7944,
-                    "mise": 0.2496
+                    "mise": 0.2516
                   },
                   {
                     "paris": [
                       1
                     ],
-                    "cote": 1.33,
+                    "cote": 1.37,
                     "probabilite": 0.8492,
-                    "mise": 0.2684
+                    "mise": 0.2626
                   },
                   {
                     "paris": [
@@ -20114,14 +20114,14 @@
                     ],
                     "cote": 1.3,
                     "probabilite": 0.8468,
-                    "mise": 0.2745
+                    "mise": 0.2767
                   }
                 ],
-                "retour_garanti": 0.3569,
+                "retour_garanti": 0.3597,
                 "gagnants_requis": 3,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8324,
-                "esperance_gain": 0.1532
+                "esperance_gain": 0.1623
               }
             ],
             "meilleur_plan": "COMBINE",
