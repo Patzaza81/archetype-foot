@@ -207,7 +207,7 @@ function noteMatrice(d) {
   const st = { actif: "actif", fixe: "maintenu tel quel", exclu: "exclu" };
   const lignes = Object.entries(R).sort((a, b) => b[1].paris - a[1].paris).map(([mk, M]) => `<tr><td style="text-align:left">${e(mk)}</td><td>${e(st[M.statut] || M.statut)}</td><td>${e(M.reussis)}/${e(M.paris)}${M.taux == null ? "" : " (" + Math.round(M.taux * 100) + " %)"}</td>` +
     `<td style="text-align:left">${M.criteres.map((c) => `${e(c.libelle)} : gagnés ${fr(c.moyenne_gagnes)}, perdus ${fr(c.moyenne_perdus)}`).join("<br>") || "—"}</td></tr>`).join("");
-  return `<details class="om-bloc" style="margin:8px 14px"><summary>Matrice : ce qui distingue les pronostics gagnés, marché par marché (résultats réels, recalculée à chaque mise à jour)</summary><table class="om-table"><tr><th>Marché</th><th>Statut</th><th>Réussite réelle</th><th>Critères les plus liés à la réussite</th></tr>${lignes}</table></details>`;
+  return `<details class="om-bloc" style="margin:8px 14px"><summary>Matrice : ce qui distingue les pronostics gagnés, marché par marché (résultats réels du 25/11 au 03/12 ; matrice figée le 05/12/2026, elle ne change plus d'elle-même)</summary><table class="om-table"><tr><th>Marché</th><th>Statut</th><th>Réussite réelle</th><th>Critères les plus liés à la réussite</th></tr>${lignes}</table></details>`;
 }
 function phraseCategories(m, p) {
   const C = p.categorie; if (!C) return "";

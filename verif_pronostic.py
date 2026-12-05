@@ -681,7 +681,7 @@ if __name__ == "__main__":
     elif cmd == "page":
         d = page_donnees(JOURS_PASSES_PAGE)
         import verif_matrice as VM                                            # matrice de Best sélection (04/12/2026) : recalculée sur les résultats réels à chaque génération ; l'onglet Catégories reste intact
-        VM.appliquer(d, VM.recalculer()); VM.enregistrer(d, d["genere_le"])
+        VM.recalculer(); VM.appliquer(d, VM.matrice_figee()); VM.enregistrer(d, d["genere_le"])      # Best sélection : matrice FIGÉE (Patrick, 05/12/2026) ; la matrice recalculée est seulement écrite, pour lecture
         n = geler_selections(d)        # la page garde 7 jours ; le Top 20 et l'onglet Regles sont geles avant le coup d'envoi
         try: d["bilan_selections"] = bilan_selections()
         except RuntimeError as err: d["bilan_selections"] = {"erreur": str(err)}

@@ -102,4 +102,14 @@ def test_la_page_utilise_la_note_de_la_matrice_pour_best_selection():
     assert "if (p.matrice && p.matrice.score != null) return p.matrice.score;" in js
     assert "function noteMatrice(d)" in js
     src = (ROOT / "verif_pronostic.py").read_text(encoding="utf-8")
-    assert "VM.appliquer(d, VM.recalculer()); VM.enregistrer(d, d[\"genere_le\"])" in src
+    assert "VM.recalculer(); VM.appliquer(d, VM.matrice_figee()); VM.enregistrer(d, d[\"genere_le\"])" in src      # matrice FIGÉE (05/12/2026)
+
+
+def test_best_selection_utilise_la_matrice_figee_qui_ne_change_plus_d_elle_meme():
+    """Patrick (05/12/2026) : plus aucun recalcul automatique des notes de Best sélection ; matrice figée sur les résultats du 25/11 au 03/12."""
+    F = json.loads((ROOT / "config" / "matrice_best_figee.json").read_text(encoding="utf-8"))
+    assert F["fige_le"] == "2026-12-05" and F["resultats_jusqu_au"] == "2026-12-03"
+    M = VM.matrice_figee()
+    assert M == F["matrice"] and M["marches"]["12"]["statut"] == "exclu" and M["marches"]["total_plus_1.5"]["statut"] == "fixe"
+    src = (ROOT / "verif_pronostic.py").read_text(encoding="utf-8")
+    assert "VM.appliquer(d, VM.recalculer())" not in src

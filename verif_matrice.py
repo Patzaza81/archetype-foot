@@ -3,7 +3,9 @@ classer, pour Best sélection, les marchés que Catégories retient.
 
 Pour chaque marché de l'onglet Catégories, la matrice mesure sur les RÉSULTATS RÉELS (paris gelés avant le coup d'envoi, matchs terminés)
 quels critères séparent les pronostics gagnés des perdus, puis note chaque nouveau candidat avec ces critères. Elle est recalculée à chaque
-génération de la page : elle s'adapte au fur et à mesure que les matchs sont joués. Rien n'est appris sur l'archive.
+génération de la page (data/verif_pronostics/matrice_categories.json, pour lecture seulement). DEPUIS LE 05/12/2026 (Patrick), Best sélection
+n'utilise plus cette matrice recalculée mais la matrice FIGÉE config/matrice_best_figee.json (matrice_figee) : les notes ne changent plus
+automatiquement ; une nouvelle matrice figée (figer) est une décision de Patrick. Rien n'est appris sur l'archive.
 
 - Critères : taux du match, réussite du domicile et de l'extérieur, nombre de matchs observés, cote, distance à la borne de l'intervalle,
   verdict, lecture du xG, valeurs de la fiche (hM, hC, aM, aC, EH, EA, ET, SM, SC, dE), niveau de buts du championnat (mu) et le championnat lui-même.
@@ -22,6 +24,7 @@ DOSSIER = os.path.join(RACINE, "data", "verif_pronostics")
 CRITERES = os.path.join(DOSSIER, "categories_criteres.jsonl")
 MATRICE = os.path.join(DOSSIER, "matrice_categories.json")
 CONFIG = os.path.join(RACINE, "config", "matrice_categories.json")
+FIGEE = os.path.join(RACINE, "config", "matrice_best_figee.json")   # matrice FIGÉE utilisée par Best sélection (Patrick, 05/12/2026)
 SELECTIONS = ("categories",)
 FICHE = ("hM", "hC", "aM", "aC", "EH", "EA", "ET", "SM", "SC", "dE", "mu")
 NUMERIQUES = ("taux", "tdom", "text", "n", "cote", "dist", "verdict", "xg") + FICHE
@@ -203,6 +206,23 @@ def resume(matrice):
         out[mk] = {"paris": M["paris"], "reussis": M["reussis"], "taux": M["taux"], "statut": M["statut"],
                    "criteres": [{"critere": k, "libelle": LIBELLES[k], "corr": w["corr"], "moyenne_gagnes": w["moyenne_gagnes"], "moyenne_perdus": w["moyenne_perdus"]} for k, w in top]}
     return out
+
+
+def matrice_figee(chemin=FIGEE):
+    """Matrice FIGÉE de Best sélection (Patrick, 05/12/2026) : plus aucun recalcul automatique des notes ; calculée une fois sur les paris
+    Catégories gelés du 25/11 au 03/12 (les normes des combinés ont été trouvées avec ces notes). Toute nouvelle matrice est une décision de Patrick."""
+    with open(chemin, encoding="utf-8") as f:
+        return json.load(f)["matrice"]
+
+
+def figer(fin, chemin=FIGEE, fige_le=None, **kw):
+    """Écrit la matrice figée calculée sur les résultats réels jusqu'au jour `fin` inclus (à lancer seulement sur décision de Patrick)."""
+    import datetime
+    L = [r for r in lignes(**kw) if r["date"] <= fin]
+    m = calculer(L)
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump({"fige_le": fige_le or datetime.date.today().isoformat(), "resultats_jusqu_au": fin, "matrice": m}, f, ensure_ascii=False, indent=1)
+    return m
 
 
 def recalculer(ecrire=True, **kw):

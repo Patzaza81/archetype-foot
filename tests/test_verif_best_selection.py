@@ -43,7 +43,7 @@ def test_onglet_reutilise_les_cartes_et_compteurs_analyse_verdict():
 
 def test_version_du_script_est_invalidee_pour_le_deploiement():
     html = (ROOT / "pronostics_verif.html").read_text(encoding="utf-8")
-    assert "archetype_verif.js?v=20261205d" in html and "af-verif.css?v=20261205b" in html
+    assert "archetype_verif.js?v=20261205e" in html and "af-verif.css?v=20261205b" in html
 
 
 def test_cinq_par_jour_jamais_forces_sur_des_donnees(tmp_path):
