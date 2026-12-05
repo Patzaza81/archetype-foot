@@ -43,7 +43,7 @@ def test_onglet_reutilise_les_cartes_et_compteurs_analyse_verdict():
 
 def test_version_du_script_est_invalidee_pour_le_deploiement():
     html = (ROOT / "pronostics_verif.html").read_text(encoding="utf-8")
-    assert "archetype_verif.js?v=20261205c" in html and "af-verif.css?v=20261205b" in html
+    assert "archetype_verif.js?v=20261205d" in html and "af-verif.css?v=20261205b" in html
 
 
 def test_cinq_par_jour_jamais_forces_sur_des_donnees(tmp_path):
@@ -105,19 +105,29 @@ def test_combine_des_deux_tendances_avec_la_cote_betpawa(tmp_path):
     p = lambda mk, note: {"marche": mk, "taux": 0.8, "verdict": "TIENT", "cote": 1.4, "matrice": {"note": note, "score": note}, "categorie": {"taux_vu": 0.8, "seuil": 0.75}}
     ko = "2026-12-05T06:00:00Z"
     cotes = {"dc_total_3.5": {"1N|moins": 1.91}, "1x2_total_1.5": {"2|plus": 1.85}}
-    m = lambda i, a, b: {"match_id": i, "domicile": "A", "exterieur": "B", "statut": "a_venir", "coup_d_envoi_utc": ko, "cotes_combines": cotes, "categories": {"paris": [a, b]}}
+    m = lambda i, a, b, c=cotes: {"match_id": i, "domicile": "A", "exterieur": "B", "statut": "a_venir", "coup_d_envoi_utc": ko, "cotes_combines": c, "categories": {"paris": [a, b]}}
     matchs = [m("dc_moins", p("1N&total_moins_4.5", 0.92), p("total_moins_3.5", 0.97)),
-              m("victoire_plus", p("2", 0.51), p("N2&total_plus_1.5", 0.99)),
-              m("non_cote", p("1", 0.74), p("1N&total_moins_4.5", 0.93)),          # 1x2_total_4.5 absent chez Betpawa
+              m("victoire_plus", p("2", 0.51), p("N2&total_plus_1.5", 0.99)),           # victoire extérieur : pas de norme, pas de combiné
+              m("modene", p("1", 0.77), p("1N&total_moins_4.5", 0.89), dict(cotes, **{"1x2_total_4.5": {"1|moins": 1.67}})),
+              m("sous_norme", p("1", 0.74), p("1N&total_moins_4.5", 0.93)),              # victoire domicile 74 % < 75 %
+              m("non_cote", p("1", 0.80), p("1N&total_moins_4.5", 0.93)),          # normes atteintes, mais combiné absent chez Betpawa
               m("fourchette", p("total_plus_1.5", None), p("total_moins_3.5", 0.97))]
     matchs[3]["categories"]["paris"][0]["matrice"] = {"fixe": True}
     R = dict(_executer(tmp_path, matchs, "[...R].map(([id, B]) => [id, B.combine])"))
     assert R["dc_moins"] == {"libelle": "A ou nul + moins de 3,5 buts", "cote": 1.91}
-    assert R["victoire_plus"] == {"libelle": "B gagne + plus de 1,5 buts", "cote": 1.85}
+    assert R["victoire_plus"] is None and R["sous_norme"] is None
+    assert R["modene"] == {"libelle": "A gagne + moins de 4,5 buts", "cote": 1.67}
     assert R["non_cote"] is None and R["fourchette"] is None
-    assert "pas de cote Betpawa pour ce marché" in (ROOT / "archetype_verif.js").read_text(encoding="utf-8")
+    assert "Betpawa ne cote pas ce marché" in (ROOT / "archetype_verif.js").read_text(encoding="utf-8")
 
 
 def test_la_page_garde_les_cotes_des_combines_pour_best_selection():
     src = (ROOT / "verif_pronostic.py").read_text(encoding="utf-8")
     assert 'fm["cotes_combines"] = {k: v for k, v in x["cotes_betpawa"].items() if k.startswith(("1x2_total_", "dc_total_"))}' in src
+
+
+def test_normes_des_combines_figees_marche_par_marche():
+    """Patrick (05/12/2026) : normes trouvées par simulation, gardées telles quelles ; aucun changement automatique."""
+    js = (ROOT / "archetype_verif.js").read_text(encoding="utf-8")
+    assert 'const NORMES_COMBINE = { "1": 0.75, "1N&total_plus_1.5": 0.80, "1N&total_moins_4.5": 0.80, "total_moins_3.5": 0.90 };' in js
+    assert "if (!normeCombine(a) || !normeCombine(b)) return null;" in js
