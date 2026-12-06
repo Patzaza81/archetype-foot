@@ -68,7 +68,14 @@ Saisons 2021-24 (période d'où viennent les seuils) : 82,9 % sur 492 ; 2024-26 
 
 ## Onglet +1,5 buts (sélection de l'onglet Catégories)
 
-`moteur_elites/plus15.py` ne réimplémente rien : il lit l'archive du jour comme Analyse Verdict (`archetype_donnees_test.lire_archive`) et appelle `verif_categories`/`fiche_match` sur chaque match à venir ; un match est retenu quand la fiche contient un pari `total_plus_1.5` dans `categories.paris`. Mêmes conditions (intervalle de `data/verif_pronostics/categories_zones.json` : 5 matchs minimum par équipe à son lieu, part de matchs à 2 buts marqués ou plus, buts encaissés des deux équipes), même cote minimale (1,24 ou plus), même version. Si l'onglet Catégories change, Élites suit.
+`moteur_elites/plus15.py` ne réimplémente rien : il lit l'archive du jour comme Analyse Verdict (`archetype_donnees_test.lire_archive`) et appelle `verif_categories`/`fiche_match` sur chaque match à venir ; un match est retenu quand la fiche contient un pari `total_plus_1.5` dans `categories.paris`. Mêmes conditions (intervalle de `data/verif_pronostics/categories_zones.json`), même cote minimale, même version :
+- 5 matchs minimum par équipe à son lieu (`n_dom`, `n_ext`, saison en cours, avant le match) ;
+- `F2h` ≥ 0,4706 : l'équipe à domicile a marqué 2 buts ou plus dans au moins 47 % de ses matchs à domicile (3 sur 5, 3 sur 6, 4 sur 7, 4 sur 8) ;
+- `F2a` ≥ 0,4375 : l'équipe à l'extérieur a marqué 2 buts ou plus dans au moins 44 % de ses matchs à l'extérieur (3 sur 5, 3 sur 6, 4 sur 7, 4 sur 8, 4 sur 9) ;
+- `hC` ≥ 0,857 : buts encaissés par match du domicile, à domicile ; `aC` ≥ 1,0 : buts encaissés par match de l'extérieur, dehors ;
+- cote BetPawa du plus de 1,5 ≥ 1,24.
+
+Les seuils 47 % / 44 % sont ceux appris par l'étude de Catégories : plus stricts que les 40 % de départ (2 sur 5 ne suffit pas). Si l'onglet Catégories change, Élites suit.
 
 Chiffres de l'étude (repris de Catégories, affichés à part) : 79,2 % sur 664 matchs jamais vus (2017-2020), 82,0 % sur 815 (2025-26), 81,6 % sur 125 avec la cote 1,24 ou plus.
 

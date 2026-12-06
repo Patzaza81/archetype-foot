@@ -122,8 +122,12 @@ function elRegleVD(p) {
     `<li>elle encaisse au moins <b>${elNb(Math.abs(p.ecart_encaisses_max))}</b> but de moins par match ;</li>` +
     `<li>elle gagne au moins <b>${elPct(p.victoires_domicile_min)}</b> de ses matchs à domicile ;</li><li>la cote BetPawa est <b>sous ${elNb(p.cote_max_exclue)}</b>.</li></ul>`;
 }
-const EL_REGLE_P15 = `<ul class="el-regle"><li>même sélection que l'onglet <b>Catégories</b> d'Analyse Verdict pour le plus de 1,5 buts ;</li>` +
-  `<li>chaque équipe a marqué <b>2 buts ou plus</b> dans environ <b>45 %</b> de ses matchs à son lieu (5 matchs minimum), et les deux défenses encaissent (domicile 0,86 ou plus chez lui, extérieur 1 ou plus dehors) ;</li>` +
+const EL_REGLE_P15 = `<ul class="el-regle"><li>même sélection que l'onglet <b>Catégories</b> d'Analyse Verdict pour le plus de 1,5 buts (saison en cours, matchs avant celui-ci) ;</li>` +
+  `<li>chaque équipe a joué <b>au moins 5 matchs</b> à son lieu (le domicile chez lui, l'extérieur dehors) ;</li>` +
+  `<li>l'équipe à domicile a marqué <b>2 buts ou plus</b> dans au moins <b>47 %</b> de ses matchs à domicile (3 sur 5, 3 sur 6, 4 sur 7, 4 sur 8) ;</li>` +
+  `<li>l'équipe à l'extérieur a marqué <b>2 buts ou plus</b> dans au moins <b>44 %</b> de ses matchs à l'extérieur (3 sur 5, 3 sur 6, 4 sur 7, 4 sur 8, 4 sur 9) ;</li>` +
+  `<li>l'équipe à domicile encaisse en moyenne <b>0,86 but ou plus</b> par match à domicile ;</li>` +
+  `<li>l'équipe à l'extérieur encaisse en moyenne <b>1 but ou plus</b> par match à l'extérieur ;</li>` +
   `<li>la cote BetPawa est de <b>1,24 ou plus</b>.</li></ul>`;
 function elVerdict(d) {
   const n = elGroupes(d.a_venir, EL_ONGLET).length, p = d.parametres || {};
