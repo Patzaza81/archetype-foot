@@ -165,6 +165,13 @@ jobs:
         continue-on-error: true
         run: python -m megapower.suivi pipeline
 
+      # AJOUT 06/12/2026 : moteur Élites (victoire à domicile seulement ; règle à seuils : écarts de buts, victoires à domicile, cote < 1,40).
+      # Autonome, hors tickets, journal gelé avant le coup d'envoi (data/elites/), page pronostics_elites.html. Voir docs/MOTEUR_ELITES.md.
+      - name: Moteur Élites (pronostics et journal gelé, hors tickets)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
+        continue-on-error: true
+        run: python -m moteur_elites.suivi pipeline
+
       # AJOUT 11/11/2026 : mesure des sources de calendrier de secours (ESPN, openfootball) face à Matchendirect. Lecture seule : rien n'alimente le système.
       - name: Sources de calendrier de secours (mesure seulement)
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')

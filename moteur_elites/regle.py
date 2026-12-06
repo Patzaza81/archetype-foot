@@ -1,0 +1,75 @@
+"""Règle du moteur Élites (victoire à domicile). Aucune probabilité estimée : une règle à seuils, testée sur Football-Data (`etude.py`).
+
+Pour un match, avec les matchs de la saison en cours, même compétition, STRICTEMENT avant le jour du match (anti-fuite) :
+- l'équipe qui reçoit : ses `fenetre` derniers matchs À DOMICILE ; l'équipe qui se déplace : ses `fenetre` derniers matchs À L'EXTÉRIEUR ;
+- au moins `min_matchs` matchs de chaque côté, sinon « données insuffisantes » (aucun pari) ;
+- écart de buts marqués  = moyenne marqués du domicile  − moyenne marqués de l'extérieur  ≥ `ecart_marques_min` ;
+- écart de buts encaissés = moyenne encaissés du domicile − moyenne encaissés de l'extérieur ≤ `ecart_encaisses_max` ;
+- part de victoires de l'équipe qui reçoit, chez elle (même fenêtre) ≥ `victoires_domicile_min` ;
+- cote BetPawa de la victoire à domicile < `cote_max_exclue` (sans cote : aucun pari).
+Les trois premières conditions forment le « profil » ; la cote vient en dernier. Toutes les comparaisons se font sur les valeurs exactes (non arrondies).
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+PARAMS = Path(__file__).with_name("parametres.json")
+EPS = 1e-9
+
+
+def charger_parametres(chemin: Path = PARAMS) -> dict[str, Any]:
+    return json.loads(chemin.read_text(encoding="utf-8"))
+
+
+def _buts_ok(m: dict) -> bool:
+    return isinstance(m.get("buts_marques"), int) and isinstance(m.get("buts_encaisses"), int) and not isinstance(m.get("buts_marques"), bool)
+
+
+def serie(matchs: list[dict] | None, domicile: bool, jour: str, fenetre: int) -> list[dict]:
+    """Matchs au lieu demandé, strictement avant `jour`, du plus ancien au plus récent, `fenetre` derniers au plus."""
+    ms = [m for m in (matchs or []) if bool(m.get("domicile")) is bool(domicile) and str(m.get("date") or "")[:10] < jour[:10] and _buts_ok(m)]
+    ms.sort(key=lambda m: str(m["date"])[:10])
+    return ms[-fenetre:]
+
+
+def resume(ms: list[dict]) -> dict[str, Any]:
+    n = len(ms)
+    if not n:
+        return {"n": 0}
+    return {"n": n,
+            "marques": sum(m["buts_marques"] for m in ms) / n,
+            "encaisses": sum(m["buts_encaisses"] for m in ms) / n,
+            "victoires": sum(m["buts_marques"] > m["buts_encaisses"] for m in ms) / n,
+            "nuls": sum(m["buts_marques"] == m["buts_encaisses"] for m in ms) / n}
+
+
+def evaluer(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, jour: str, cote_1: float | None,
+            p: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Décision du moteur pour un match. `statut` : « retenu », « ecarte » ou « donnees_insuffisantes »."""
+    p = p or charger_parametres()
+    dom = resume(serie(dom_matchs, True, jour, p["fenetre"]))
+    ext = resume(serie(ext_matchs, False, jour, p["fenetre"]))
+    out: dict[str, Any] = {"dom": dom, "ext": ext, "cote": cote_1}
+    if dom["n"] < p["min_matchs"] or ext["n"] < p["min_matchs"]:
+        return {**out, "statut": "donnees_insuffisantes", "profil": False,
+                "raisons": [f"moins de {p['min_matchs']} matchs au même lieu ({dom['n']} à domicile, {ext['n']} à l'extérieur)"]}
+    em = dom["marques"] - ext["marques"]
+    ee = dom["encaisses"] - ext["encaisses"]
+    c = {"ecart_marques": em >= p["ecart_marques_min"] - EPS,
+         "ecart_encaisses": ee <= p["ecart_encaisses_max"] + EPS,
+         "victoires_domicile": dom["victoires"] >= p["victoires_domicile_min"] - EPS,
+         "cote": cote_1 is not None and cote_1 < p["cote_max_exclue"]}
+    raisons = []
+    if not c["ecart_marques"]:
+        raisons.append(f"écart de buts marqués {em:+.2f} (il faut {p['ecart_marques_min']:+.2f} ou plus)")
+    if not c["ecart_encaisses"]:
+        raisons.append(f"écart de buts encaissés {ee:+.2f} (il faut {p['ecart_encaisses_max']:+.2f} ou moins)")
+    if not c["victoires_domicile"]:
+        raisons.append(f"victoires à domicile {dom['victoires']:.0%} (il faut {p['victoires_domicile_min']:.0%} ou plus)")
+    if not c["cote"]:
+        raisons.append("pas de cote de victoire à domicile" if cote_1 is None else f"cote {cote_1:.2f} (il faut moins de {p['cote_max_exclue']:.2f})")
+    return {**out, "ecart_marques": em, "ecart_encaisses": ee, "conditions": c,
+            "profil": c["ecart_marques"] and c["ecart_encaisses"],
+            "statut": "retenu" if all(c.values()) else "ecarte", "raisons": raisons}
