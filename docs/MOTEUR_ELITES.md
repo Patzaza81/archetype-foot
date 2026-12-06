@@ -93,9 +93,10 @@ Limites : cotes Football-Data (moyenne du marché), pas BetPawa ; championnats e
 
 ## Onglet 1X −4,5 buts (combiné, demande de Patrick du 07/12/2026)
 
-Règle (`regle.evaluer_1x45`, paramètres `un_x_moins45`, version `elites-1x45-1` ; 12 derniers matchs au même lieu, 5 minimum) :
+Règle (`regle.evaluer_1x45`, paramètres `un_x_moins45`, version `elites-1x45-2` du 07/12/2026 ; 12 derniers matchs au même lieu, 5 minimum) :
 - écart de buts encaissés (domicile − extérieur) ≤ −0,5 ; victoires de l'équipe qui reçoit, chez elle ≥ 50 % ;
 - buts encaissés par match de l'équipe qui reçoit, chez elle ≤ 0,9 ;
+- buts marqués par match de l'équipe qui reçoit, chez elle ≤ 1,7 (version 2, voir plus bas) ;
 - moyenne de buts des deux équipes, chacune à son lieu ((marqués + encaissés du domicile + marqués + encaissés de l'extérieur) / 2) ≤ 2,75 ;
 - cote BetPawa de la victoire à domicile < 1,60 ; cote BetPawa du plus de 2,5 buts ≥ 1,70 ;
 - production : sans cote BetPawa du combiné (`dc_total_4.5`, « 1N|moins »), aucun pari.
@@ -109,10 +110,12 @@ Pourquoi pas les écarts de la victoire à domicile : sur ce marché les matchs 
 | Profil (écart encaissés ≤ −0,5, victoires à domicile ≥ 50 %) | 6 186 | 67,4 % |
 | + encaissés à domicile ≤ 0,9 et moyenne de buts ≤ 2,75 | 2 470 | 70,2 % |
 | + cote victoire domicile < 1,60 | 874 | 77,8 % |
-| + cote plus de 2,5 buts ≥ 1,70 | **483** | **82,6 %** |
+| + cote plus de 2,5 buts ≥ 1,70 (version 1) | 483 | 82,6 % |
+| + buts marqués à domicile ≤ 1,7 (version 2) | **258** | **86,4 %** |
 
-Par saison : 80,2 / 82,1 / 81,8 / 81,0 / 87,4 % ; 21-22 à 23-24 : 81,4 % sur 280 ; 24-25 et 25-26 : 84,2 % sur 203. Pire série : 4 échecs d'affilée. Environ 97 matchs par saison. Matchs perdus : 44 défaites, 40 matchs à 5 buts ou plus.
-Rejeu sur l'archive ARCHETYPE avec les cotes BetPawa et la cote du combiné exigée : 20 sur 25 (80,0 %) du 30/10 au 05/12/2026, cote moyenne du combiné 1,26. Rejeu, pas un bilan réel.
+Par saison : 87,9 / 84,7 / 81,6 / 87,5 / 90,5 % ; 21-22 à 23-24 : 85,2 % sur 176 ; 24-25 et 25-26 : 89,0 % sur 82. Pire série : 3 échecs d'affilée. Environ 52 matchs par saison. Matchs perdus : 15 défaites, 20 matchs à 5 buts ou plus.
+Version 2 (« on peut faire mieux ? », 07/12/2026) : sur les 483 matchs de la version 1, chaque variable a été coupée à plusieurs seuils, seule et par paires (réussite exigée sur 21-22 à 23-24 ET sur 24-25 à 25-26). La plus simple qui tient : l'équipe qui reçoit ne marque pas trop chez elle (1,7 but ou moins par match) ; une attaque trop forte fait les matchs à 5 buts. Une variante à deux conditions (écart de buts marqués ≤ 1,0 et l'extérieur perd au moins 40 % de ses matchs dehors : 263 matchs, 87,1 %) a été écartée : 7 sur 10 seulement sur les cotes BetPawa. Ces seuils viennent d'une recherche parmi beaucoup de combinaisons : à confirmer sur le journal réel.
+Rejeu sur l'archive ARCHETYPE avec les cotes BetPawa et la cote du combiné exigée : 12 sur 14 (85,7 %) du 30/10 au 05/12/2026, cote moyenne du combiné 1,26 (version 1 : 20 sur 25, 80,0 %). Rejeu, pas un bilan réel.
 Limites : cotes Football-Data (moyenne du marché), pas BetPawa (la marge de BetPawa rend la cote du plus de 2,5 un peu plus basse : la condition « 1,70 ou plus » y est un peu plus stricte) ; championnats européens seulement ; seuils choisis en regardant toutes les saisons.
 
 ## Onglet +1,5 buts (sélection de l'onglet Catégories)

@@ -61,7 +61,7 @@ function elPhrase(f) {           // la règle remplie, en une phrase (même pré
   if (f.marche === "dc_moins_4_5") {
     const r = p.un_x_moins45 || {}, x = f.ext || {};
     return `<div class="om-info">Ce match remplit la règle Élites du combiné : écart de buts encaissés <b>${elSigne(f.ecart_encaisses)}</b> (${elSigne(r.ecart_encaisses_max)} ou moins) ; ` +
-      `${elE(f.domicile)} gagne chez lui <b>${elPct(c.victoires)}</b> (${elPct(r.victoires_domicile_min)} ou plus) et y encaisse <b>${fr(c.encaisses)}</b> but par match (${fr(r.encaisses_domicile_max)} ou moins) ; ` +
+      `${elE(f.domicile)} gagne chez lui <b>${elPct(c.victoires)}</b> (${elPct(r.victoires_domicile_min)} ou plus), y encaisse <b>${fr(c.encaisses)}</b> but par match (${fr(r.encaisses_domicile_max)} ou moins) et y marque <b>${fr(c.marques)}</b> buts par match (${fr(r.marques_domicile_max)} ou moins) ; ` +
       `moyenne de buts des deux équipes <b>${fr(f.moyenne_buts)}</b> (${fr(r.moyenne_buts_max)} ou moins) ; cote de la victoire à domicile <b>${fr(f.cote_domicile)}</b> (sous ${fr(r.cote_domicile_max_exclue)}) ; ` +
       `cote du plus de 2,5 buts <b>${fr(f.cote_plus_2_5)}</b> (${fr(r.cote_plus_2_5_min)} ou plus).${etude(elEtude1x45(), "1X et moins de 4,5")}</div>`;
   }
@@ -191,7 +191,7 @@ function elRegle1x15(p) {
 function elRegle1x45(p) {
   const r = p.un_x_moins45 || {};
   return `<ul class="el-regle"><li>l'équipe qui reçoit encaisse au moins <b>${fr(Math.abs(r.ecart_encaisses_max))}</b> but de moins par match que la visiteuse, et au plus <b>${fr(r.encaisses_domicile_max)}</b> but par match chez elle ;</li>` +
-    `<li>elle gagne au moins <b>${elPct(r.victoires_domicile_min)}</b> de ses matchs à domicile ;</li>` +
+    `<li>elle gagne au moins <b>${elPct(r.victoires_domicile_min)}</b> de ses matchs à domicile, sans trop marquer : <b>${fr(r.marques_domicile_max)} buts ou moins</b> par match chez elle ;</li>` +
     `<li>les matchs des deux équipes (chacune à son lieu) font en moyenne <b>${fr(r.moyenne_buts_max)} buts ou moins</b> ;</li>` +
     `<li>cote BetPawa de la victoire à domicile <b>sous ${fr(r.cote_domicile_max_exclue)}</b> et du plus de 2,5 buts <b>${fr(r.cote_plus_2_5_min)} ou plus</b> ; BetPawa doit coter le combiné.</li></ul>` +
     `<p>Gagné si l'équipe qui reçoit ne perd pas <b>et</b> s'il y a 4 buts ou moins.</p>`;

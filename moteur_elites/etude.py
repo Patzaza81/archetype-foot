@@ -188,13 +188,15 @@ def etude_1x45(tous: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
     e1 = [m for m in tous if ok(m, "ecart_encaisses", "victoires_domicile")]
     e2 = [m for m in e1 if ok(m, "encaisses_domicile", "moyenne_buts")]
     e3 = [m for m in e2 if ok(m, "cote")]
+    e4 = [m for m in e3 if ok(m, "cote_plus_2_5")]
     ret = [m for m in tous if m["retenu_1x45"]]
     out = _suite(tous, ret, k, [
         {"regle": "Tous les matchs jugeables", **_groupe(tous, k)},
         {"regle": "Profil (écart de buts encaissés, victoires à domicile)", **_groupe(e1, k)},
         {"regle": "+ défense à domicile et match peu prolifique", **_groupe(e2, k)},
         {"regle": "+ cote victoire domicile", **_groupe(e3, k)},
-        {"regle": "Élites 1X −4,5 (+ cote du plus de 2,5 buts)", **_groupe(ret, k)},
+        {"regle": "+ cote du plus de 2,5 buts", **_groupe(e4, k)},
+        {"regle": "Élites 1X −4,5 (+ attaque à domicile pas trop forte)", **_groupe(ret, k)},
     ], q)
     out["issues_perdues"] = {"defaite": sum(m["score"][0] < m["score"][1] for m in ret), "cinq_buts": sum(m["score"][0] >= m["score"][1] and sum(m["score"]) >= 5 for m in ret)}
     return out

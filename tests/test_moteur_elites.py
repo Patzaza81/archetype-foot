@@ -95,8 +95,8 @@ def test_1x15_matchs_a_deux_buts_domicile():
 
 
 # ---------- combiné 1X et moins de 4,5 ----------
-# Domicile : 2-0 chez lui (encaisse 0, gagne tout) ; extérieur : 0-1 dehors (encaisse 1) ; moyenne de buts (2 + 0 + 0 + 1) / 2 = 1,5.
-DOM_SOLIDE = _serie([(2, 0)] * 8, True)
+# Domicile : 1-0 chez lui (marque 1, encaisse 0, gagne tout) ; extérieur : 0-1 dehors (encaisse 1) ; moyenne de buts (1 + 0 + 0 + 1) / 2 = 1.
+DOM_SOLIDE = _serie([(1, 0)] * 8, True)
 EXT_SEC = _serie([(0, 1)] * 8, False)
 
 
@@ -111,6 +111,13 @@ def test_1x45_retenu_et_bornes():
 def test_1x45_match_trop_prolifique_et_defense():
     e = regle.evaluer_1x45(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, 1.85, P)          # (3 + 0 + 1 + 2) / 2 = 3 buts de moyenne
     assert e["statut"] == "ecarte" and not e["conditions"]["moyenne_buts"] and e["moyenne_buts"] == pytest.approx(3.0)
+    trop_fort = _serie([(2, 0)] * 8, True)                                    # marque 2 chez lui (il faut 1,7 ou moins)
+    e = regle.evaluer_1x45(trop_fort, EXT_SEC, JOUR, 1.45, 1.85, P)
+    assert e["statut"] == "ecarte" and [k for k, v in e["conditions"].items() if not v] == ["marques_domicile"]
+    juste = _serie([(2, 0)] * 7 + [(1, 0)] * 3, True)                        # (14 + 3) / 10 = 1,7 : borne incluse
+    assert regle.evaluer_1x45(juste, EXT_SEC, JOUR, 1.45, 1.85, P)["statut"] == "retenu"
+    passoire = _serie([(1, 1)] * 2 + [(1, 0)] * 6, True)                     # gagne 75 %, encaisse 0,25 : passe ; puis 1-1 partout : encaisse 1
+    assert regle.evaluer_1x45(passoire, EXT_SEC, JOUR, 1.45, 1.85, P)["conditions"]["encaisses_domicile"]
     passoire = _serie([(2, 1)] * 8, True)                                     # encaisse 1 chez lui (il faut 0,9 ou moins)
     e = regle.evaluer_1x45(passoire, _serie([(0, 2)] * 8, False), JOUR, 1.45, 1.85, P)
     assert not e["conditions"]["encaisses_domicile"] and e["conditions"]["ecart_encaisses"]

@@ -17,6 +17,7 @@ Combiné « 1X et moins de 4,5 buts » (`evaluer_1x45`, paramètres `un_x_moins4
 solide derrière, dans un match peu prolifique, nettement favorite sans l'être à l'excès :
 - écart de buts encaissés (domicile − extérieur) ≤ `ecart_encaisses_max` ; victoires de l'équipe qui reçoit, chez elle ≥ `victoires_domicile_min` ;
 - buts encaissés par match de l'équipe qui reçoit, chez elle ≤ `encaisses_domicile_max` ;
+- buts marqués par match de l'équipe qui reçoit, chez elle ≤ `marques_domicile_max` (version 2 : une attaque trop forte fait les matchs à 5 buts) ;
 - moyenne de buts des deux équipes (chacune à son lieu : (marqués + encaissés du domicile + marqués + encaissés de l'extérieur) / 2) ≤ `moyenne_buts_max` ;
 - cote BetPawa de la victoire à domicile < `cote_domicile_max_exclue` ; cote BetPawa du plus de 2,5 buts ≥ `cote_plus_2_5_min` (sans cote : aucun pari).
 Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 4 buts ou moins.
@@ -129,6 +130,7 @@ def evaluer_1x45(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, j
          "victoires_domicile": dom["victoires"] >= q["victoires_domicile_min"] - EPS,
          "encaisses_domicile": dom["encaisses"] <= q["encaisses_domicile_max"] + EPS,
          "moyenne_buts": mb <= q["moyenne_buts_max"] + EPS,
+         "marques_domicile": dom["marques"] <= q["marques_domicile_max"] + EPS,
          "cote": cote_1 is not None and cote_1 < q["cote_domicile_max_exclue"],
          "cote_plus_2_5": cote_plus25 is not None and cote_plus25 >= q["cote_plus_2_5_min"] - EPS}
     raisons = []
@@ -140,6 +142,8 @@ def evaluer_1x45(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, j
         raisons.append(f"buts encaissés à domicile {dom['encaisses']:.2f} (il faut {q['encaisses_domicile_max']:.2f} ou moins)")
     if not c["moyenne_buts"]:
         raisons.append(f"moyenne de buts {mb:.2f} (il faut {q['moyenne_buts_max']:.2f} ou moins)")
+    if not c["marques_domicile"]:
+        raisons.append(f"buts marqués à domicile {dom['marques']:.2f} (il faut {q['marques_domicile_max']:.2f} ou moins)")
     if not c["cote"]:
         raisons.append("pas de cote de victoire à domicile" if cote_1 is None else f"cote {cote_1:.2f} (il faut moins de {q['cote_domicile_max_exclue']:.2f})")
     if not c["cote_plus_2_5"]:
