@@ -8,6 +8,11 @@ Pour un match, avec les matchs de la saison en cours, même compétition, STRICT
 - part de victoires de l'équipe qui reçoit, chez elle (même fenêtre) ≥ `victoires_domicile_min` ;
 - cote BetPawa de la victoire à domicile < `cote_max_exclue` (sans cote : aucun pari).
 Les trois premières conditions forment le « profil » ; la cote vient en dernier. Toutes les comparaisons se font sur les valeurs exactes (non arrondies).
+
+Combiné « 1X et plus de 1,5 buts » (`evaluer_1x15`, paramètres `un_x_plus15`) : les 4 conditions de la victoire à domicile, PLUS
+- part des matchs de l'équipe qui reçoit, chez elle (même fenêtre), avec 2 buts ou plus au total ≥ `matchs_2_buts_domicile_min` ;
+- cote BetPawa du plus de 2,5 buts < `cote_plus_2_5_max_exclue` (sans cote : aucun pari).
+Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus.
 """
 from __future__ import annotations
 
@@ -42,7 +47,8 @@ def resume(ms: list[dict]) -> dict[str, Any]:
             "marques": sum(m["buts_marques"] for m in ms) / n,
             "encaisses": sum(m["buts_encaisses"] for m in ms) / n,
             "victoires": sum(m["buts_marques"] > m["buts_encaisses"] for m in ms) / n,
-            "nuls": sum(m["buts_marques"] == m["buts_encaisses"] for m in ms) / n}
+            "nuls": sum(m["buts_marques"] == m["buts_encaisses"] for m in ms) / n,
+            "deux_buts": sum(m["buts_marques"] + m["buts_encaisses"] >= 2 for m in ms) / n}
 
 
 def evaluer(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, jour: str, cote_1: float | None,
@@ -73,3 +79,23 @@ def evaluer(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, jour: 
     return {**out, "ecart_marques": em, "ecart_encaisses": ee, "conditions": c,
             "profil": c["ecart_marques"] and c["ecart_encaisses"],
             "statut": "retenu" if all(c.values()) else "ecarte", "raisons": raisons}
+
+
+def evaluer_1x15(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, jour: str, cote_1: float | None, cote_plus25: float | None,
+                 p: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Combiné 1X et plus de 1,5 buts : la décision de la victoire à domicile, plus 2 conditions (voir l'en-tête)."""
+    p = p or charger_parametres()
+    q = p["un_x_plus15"]
+    e = evaluer(dom_matchs, ext_matchs, jour, cote_1, p)
+    e = {**e, "cote_1": cote_1, "cote_plus_2_5": cote_plus25}
+    if e["statut"] == "donnees_insuffisantes":
+        return e
+    d2 = e["dom"]["deux_buts"]
+    c = {**e["conditions"], "matchs_2_buts_domicile": d2 >= q["matchs_2_buts_domicile_min"] - EPS,
+         "cote_plus_2_5": cote_plus25 is not None and cote_plus25 < q["cote_plus_2_5_max_exclue"]}
+    raisons = list(e["raisons"])
+    if not c["matchs_2_buts_domicile"]:
+        raisons.append(f"matchs à 2 buts ou plus à domicile {d2:.0%} (il faut {q['matchs_2_buts_domicile_min']:.0%} ou plus)")
+    if not c["cote_plus_2_5"]:
+        raisons.append("pas de cote du plus de 2,5 buts" if cote_plus25 is None else f"cote du plus de 2,5 buts {cote_plus25:.2f} (il faut moins de {q['cote_plus_2_5_max_exclue']:.2f})")
+    return {**e, "conditions": c, "statut": "retenu" if all(c.values()) else "ecarte", "raisons": raisons}

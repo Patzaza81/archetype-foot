@@ -1,8 +1,9 @@
 # Moteur Élites (06/12/2026, demande de Patrick)
 
-Un marché par onglet, chacun avec sa propre règle à seuils (sans probabilité estimée). Onglets de la page : **Tout** (une carte par match, un bandeau par marché retenu), **Victoire domicile**, **+1,5 buts** (07/12/2026).
+Un marché par onglet, chacun avec sa propre règle à seuils (sans probabilité estimée). Onglets de la page : **Tout** (une carte par match, un bandeau par marché retenu), **Victoire domicile**, **+1,5 buts**, **1X +1,5 buts** (07/12/2026).
 
 - Victoire domicile : l'équipe qui reçoit domine nettement l'équipe qui se déplace, et la cote BetPawa le confirme (règle ci-dessous).
+- 1X +1,5 buts : combiné « l'équipe qui reçoit ne perd pas ET 2 buts ou plus », règle propre à Élites trouvée par une étude semblable à celle de la victoire à domicile (section dédiée).
 - +1,5 buts : **exactement la sélection de l'onglet Catégories d'Analyse Verdict** pour le marché « Plus de 1,5 » (`docs/CATEGORIES_INTERVALLES.md`), voir la section dédiée.
 
 Code : `moteur_elites/` (`regle.py` la règle victoire domicile, `etude.py` son étude, `plus15.py` la sélection +1,5, `suivi.py` le journal et la page). Paramètres : `moteur_elites/parametres.json`. Page : `pronostics_elites.html` (+ `archetype_elites.js` ; cartes construites comme celles de Megapower et Omega : même en-tête, même repli, même historique des équipes, drapeaux), qui lit `data/elites/pronostics.json` sans rien calculer. Autonome : aucun lien avec les autres moteurs, le Journal ni le générateur de tickets.
@@ -66,6 +67,29 @@ Saisons 2021-24 (période d'où viennent les seuils) : 82,9 % sur 492 ; 2024-26 
 
 `python -m moteur_elites.suivi rejeu` : la règle rejouée sur les matchs joués de `data/archive_test` (cotes BetPawa prises avant le coup d'envoi). Au 06/12/2026 : **65 victoires à domicile sur 75 matchs (86,7 %)**, du 11/10 au 05/12/2026, cote moyenne 1,225. Rejeu, pas un bilan réel.
 
+## Onglet 1X +1,5 buts (combiné, demande de Patrick du 07/12/2026)
+
+Règle (`regle.evaluer_1x15`, paramètres `un_x_plus15` de `parametres.json`, version `elites-1x15-1`) : les **4 conditions de la victoire à domicile** (mêmes paramètres), plus
+- au moins **80 %** des 12 derniers matchs de l'équipe qui reçoit, chez elle, avec **2 buts ou plus au total** (5 matchs minimum, borne incluse) ;
+- cote BetPawa du **plus de 2,5 buts sous 1,60** (1,60 exclu ; sans cote, aucun pari).
+Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus. Cote affichée : celle du combiné BetPawa (`dc_total_1.5`, « 1N|plus »), pour information ; absente si BetPawa ne la propose pas (le match reste retenu).
+
+Étude (mêmes 28 350 matchs Football-Data, `etude.py` → `un_x_plus15` de `docs/elites_etude.json`) :
+
+| Étape | Matchs | 1X et +1,5 réussi |
+|---|---|---|
+| Tous les matchs jugeables | 28 350 | 52,3 % |
+| Profil (écart marqués ≥ +1,1, encaissés ≤ −0,5) | 1 755 | 73,1 % |
+| + victoires à domicile ≥ 65 % | 1 224 | 75,2 % |
+| + cote victoire domicile < 1,40 (= Élites victoire domicile) | 766 | 83,3 % |
+| + cote plus de 2,5 buts < 1,60 | 607 | 85,2 % |
+| + matchs à 2 buts ou plus à domicile ≥ 80 % | **476** | **87,6 %** |
+
+Par saison : 85,7 / 89,4 / 86,5 / 87,6 / 89,2 % ; 21-22 à 23-24 : 87,2 % sur 304 ; 24-25 et 25-26 : 88,4 % sur 172. Pire série : 2 échecs d'affilée. Environ 95 matchs par saison.
+Ce qu'avaient en commun les matchs perdus à l'étape 607 : surtout des victoires 1-0 (44, un seul but) et des défaites (35) ; l'équipe qui reçoit jouait chez elle des matchs moins riches en buts (84 % de matchs à 2 buts ou plus contre 88 % pour les gagnés ; 76 % de réussite dans le quart le plus bas) et sa cote était plus haute. D'où la dernière condition. Sur les 476 : 32 victoires 1-0, 7 nuls 0-0, 20 défaites.
+Rejeu sur l'archive ARCHETYPE avec les cotes BetPawa (11/10 → 05/12/2026, `python -m moteur_elites.suivi rejeu`) : 37 sur 42 (88,1 %), cote moyenne du combiné 1,21 (quand BetPawa la donne). Rejeu, pas un bilan réel.
+Limites : cotes Football-Data (moyenne du marché), pas BetPawa ; championnats européens seulement ; seuils choisis en regardant toutes les saisons. Tout match retenu ici est aussi retenu en victoire à domicile.
+
 ## Onglet +1,5 buts (sélection de l'onglet Catégories)
 
 `moteur_elites/plus15.py` ne réimplémente rien : il lit l'archive du jour comme Analyse Verdict (`archetype_donnees_test.lire_archive`) et appelle `verif_categories`/`fiche_match` sur chaque match à venir ; un match est retenu quand la fiche contient un pari `total_plus_1.5` dans `categories.paris`. Mêmes conditions (intervalle de `data/verif_pronostics/categories_zones.json`), même cote minimale, même version :
@@ -79,7 +103,7 @@ Les seuils 47 % / 44 % sont ceux appris par l'étude de Catégories : plus stric
 
 Chiffres de l'étude (repris de Catégories, affichés à part) : 79,2 % sur 664 matchs jamais vus (2017-2020), 82,0 % sur 815 (2025-26), 81,6 % sur 125 avec la cote 1,24 ou plus.
 
-Journal : une ligne par match ET par marché (`marche` = `victoire_domicile` ou `plus_1_5` ; une ancienne ligne sans `marche` vaut victoire domicile). Un +1,5 déjà gelé qui n'est plus retenu avant le coup d'envoi reçoit une ligne « ecarte ». Gagné : victoire domicile si buts domicile > buts extérieur ; +1,5 si 2 buts ou plus. Bilan réel par onglet (`tout`, `victoire_domicile`, `plus_1_5`).
+Journal : une ligne par match ET par marché (`marche` = `victoire_domicile`, `plus_1_5` ou `dc_plus_1_5` ; une ancienne ligne sans `marche` vaut victoire domicile). Un +1,5 déjà gelé qui n'est plus retenu avant le coup d'envoi reçoit une ligne « ecarte ». Gagné : victoire domicile si buts domicile > buts extérieur ; +1,5 si 2 buts ou plus ; 1X +1,5 si buts domicile ≥ buts extérieur et 2 buts ou plus. Bilan réel par onglet (`tout`, `victoire_domicile`, `plus_1_5`, `dc_plus_1_5`).
 
 ## Production : journal gelé (`data/elites/journal.jsonl`)
 
@@ -89,4 +113,4 @@ Journal : une ligne par match ET par marché (`marche` = `victoire_domicile` ou 
 - `resultats` : une ligne « resultat » par match dont la dernière décision avant le coup d'envoi est « retenu » et dont le score est connu ; jamais modifiée.
 - `page` : à venir, en cours (6 h), réglés (7 jours), **bilan réel** (seulement les pronostics gelés avant le match) et l'étude, affichée à part.
 
-Tests : `tests/test_moteur_elites.py` (règle : cas retenus et écartés, bornes, anti-fuite, fenêtre ; journal : gel avant le coup d'envoi seulement, match écarté avant le coup d'envoi, règlement unique, bilan ; +1,5 gelé puis réglé, +1,5 abandonné avant le coup d'envoi, ancienne ligne sans marché ; page : onglets ; étude sur un snapshot minimal).
+Tests : `tests/test_moteur_elites.py` (règle : cas retenus et écartés, bornes, anti-fuite, fenêtre ; journal : gel avant le coup d'envoi seulement, match écarté avant le coup d'envoi, règlement unique, bilan ; +1,5 gelé puis réglé, +1,5 abandonné avant le coup d'envoi, ancienne ligne sans marché ; combiné 1X +1,5 : règle, bornes, gel, sortie avant le coup d'envoi, 1-0 perdu ; page : onglets ; étude sur un snapshot minimal).

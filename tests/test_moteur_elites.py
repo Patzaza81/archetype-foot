@@ -71,6 +71,29 @@ def test_bornes_incluses():
     assert regle.evaluer(dom, ext_juste_au_dessus, JOUR, 1.39, p)["statut"] == "ecarte"
 
 
+# ---------- combiné 1X et plus de 1,5 ----------
+
+def test_1x15_retenu_et_cote_plus25():
+    assert regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, 1.50, P)["statut"] == "retenu"
+    for c25 in (1.60, 1.75, None):                             # 1,60 exclu ; sans cote : aucun pari
+        e = regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, c25, P)
+        assert e["statut"] == "ecarte" and not e["conditions"]["cote_plus_2_5"]
+
+
+def test_1x15_reprend_la_victoire_domicile():
+    e = regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.45, 1.50, P)    # cote de la victoire à domicile trop haute
+    assert e["statut"] == "ecarte" and not e["conditions"]["cote"]
+    assert regle.evaluer_1x15(DOM_FORT[:4], EXT_FAIBLE, JOUR, 1.25, 1.50, P)["statut"] == "donnees_insuffisantes"
+
+
+def test_1x15_matchs_a_deux_buts_domicile():
+    dom = _serie([(4, 0)] * 4 + [(1, 0)] * 4, True)            # gagne tout, marque 2,5 en moyenne, mais 50 % de matchs à 2 buts ou plus
+    e = regle.evaluer_1x15(dom, EXT_FAIBLE, JOUR, 1.25, 1.50, P)
+    assert e["statut"] == "ecarte" and not e["conditions"]["matchs_2_buts_domicile"] and e["conditions"]["ecart_marques"]
+    juste = _serie([(3, 0)] * 8 + [(1, 0)] * 2, True)           # 8 sur 10 = 80 % : borne incluse
+    assert regle.evaluer_1x15(juste, EXT_FAIBLE, JOUR, 1.25, 1.50, P)["statut"] == "retenu"
+
+
 def test_anti_fuite_et_fenetre():
     # Un match le jour même (défaite 0-5) ne compte pas ; seuls les 12 derniers comptent (les 3 plus anciens, des défaites, sont ignorés).
     dom = _serie([(0, 4)] * 3 + [(3, 0)] * 12, True) + [{"date": JOUR, "domicile": True, "buts_marques": 0, "buts_encaisses": 5}]
@@ -85,9 +108,14 @@ def test_matchs_de_l_autre_lieu_ignores():
 
 # ---------- journal gelé ----------
 
-def _match(mid="m1", cote=1.25, ko="2026-12-06T18:00:00Z", h=None, a=None, dom=DOM_FORT, ext=EXT_FAIBLE):
+def _match(mid="m1", cote=1.25, ko="2026-12-06T18:00:00Z", h=None, a=None, dom=DOM_FORT, ext=EXT_FAIBLE, plus25=None, combo=None):
+    cotes = {"1x2": {"1": cote}}
+    if plus25:
+        cotes["over_under_2.5"] = {"plus": plus25, "moins": 2.4}
+    if combo:
+        cotes["dc_total_1.5"] = {"1N|plus": combo, "1N|moins": 6.0}
     return {"id": f"archetype|{mid}", "match_id": mid, "jour": JOUR, "heure": "19:00", "coup_d_envoi_utc": ko, "competition": "Test : D1",
-            "domicile": "Fort", "exterieur": "Faible", "dom_matchs": dom, "ext_matchs": ext, "h": h, "a": a, "cotes": {"1x2": {"1": cote}}}
+            "domicile": "Fort", "exterieur": "Faible", "dom_matchs": dom, "ext_matchs": ext, "h": h, "a": a, "cotes": cotes}
 
 
 def _p15(mid="m1", cote=1.27, ko="2026-12-06T18:00:00Z"):
@@ -153,6 +181,20 @@ def test_plus15_sort_avant_coup_d_envoi(tmp_path):
     assert suivi.bilan(suivi._lire(j))["plus_1_5"] == {"matchs": 0}
 
 
+def test_1x15_gele_et_regle(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    ms = [_match("m1", plus25=1.45, combo=1.18), _match("m2", plus25=1.50)]       # m2 : pas de cote du combiné chez BetPawa
+    assert suivi.geler(AVANT, j, ms, plus15=RIEN) == 4
+    f = {suivi.cle_de(l): l["fiche"] for l in suivi._lire(j)}
+    assert f["m1|dc_plus_1_5"]["cote"] == 1.18 and f["m1|dc_plus_1_5"]["cote_plus_2_5"] == 1.45 and f["m2|dc_plus_1_5"]["cote"] is None
+    assert suivi.geler(AVANT + timedelta(hours=1), j, [_match("m1", plus25=1.62, combo=1.18), ms[1]], plus15=RIEN) == 1   # plus de 2,5 monte : m1 sort
+    # m2 : 1-0 -> victoire à domicile gagnée, combiné perdu (1 seul but)
+    assert suivi.resultats(j, [_match("m1", h=2, a=1), _match("m2", h=1, a=0)]) == 3
+    b = suivi.bilan(suivi._lire(j))
+    assert b["dc_plus_1_5"] == {**b["dc_plus_1_5"], "matchs": 1, "gagnes": 0, "cote_moyenne": None}
+    assert b["victoire_domicile"]["gagnes"] == 2 and b["tout"]["matchs"] == 3
+
+
 def test_ancienne_ligne_sans_marche():
     assert suivi.marche_de({"match_id": "x"}) == "victoire_domicile" and suivi.cle_de({"match_id": "x"}) == "x|victoire_domicile"
 
@@ -164,7 +206,7 @@ def test_page(tmp_path):
     out = suivi.page(APRES, j, s, tmp_path / "absent.json")
     assert [(f["match_id"], f["marche"]) for f in out["a_venir"]] == [("m2", "victoire_domicile"), ("m2", "plus_1_5")]
     assert out["reglees"][0]["resultat"] == "WIN" and out["etude"] is None
-    assert [o["cle"] for o in out["onglets"]] == ["tout", "victoire_domicile", "plus_1_5"]
+    assert [o["cle"] for o in out["onglets"]] == ["tout", "victoire_domicile", "plus_1_5", "dc_plus_1_5"]
     assert json.loads(s.read_text(encoding="utf-8"))["bilan"]["victoire_domicile"]["matchs"] == 1
 
 
@@ -173,14 +215,17 @@ def test_page(tmp_path):
 def test_etude_sur_snapshot_minimal(tmp_path):
     raw = tmp_path / "2122" / "raw"
     raw.mkdir(parents=True)
-    lignes = ["Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,AvgH"]
+    lignes = ["Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,AvgH,Avg>2.5"]
     for i in range(6):                                         # 6 matchs d'historique : A fort chez lui, B faible dehors
-        lignes.append(f"T1,0{i + 1}/08/2021,A,X{i},3,0,H,1.2")
-        lignes.append(f"T1,0{i + 1}/08/2021,Y{i},B,2,1,H,1.5")
-    lignes.append("T1,20/08/2021,A,B,2,0,H,1.20")             # retenu, gagné
+        lignes.append(f"T1,0{i + 1}/08/2021,A,X{i},3,0,H,1.2,1.5")
+        lignes.append(f"T1,0{i + 1}/08/2021,Y{i},B,2,1,H,1.5,1.7")
+    lignes.append("T1,20/08/2021,A,B,2,0,H,1.20,1.55")        # retenu (victoire domicile et combiné), gagné
     lignes.append("T1,21/08/2021,A,Z,1,1,D,1.20")             # Z sans historique : non jugeable
     (raw / "T1.csv").write_text("\n".join(lignes), encoding="latin1")
     ms = etude.matchs_evalues(P, tmp_path, ["2122"])
     ret = [m for m in ms if m["retenu"]]
     assert len(ret) == 1 and ret[0]["domicile"] == "A" and ret[0]["exterieur"] == "B" and ret[0]["gagne"]
+    assert ret[0]["retenu_1x15"] and ret[0]["gagne_1x15"] and ret[0]["plus25_ok"] and ret[0]["deux_buts_ok"]
+    e = etude.etude_1x15(ms, P)
+    assert e["etapes"][-1]["n"] == 1 and e["etapes"][-1]["gagnes"] == 1
     assert all(m["date"] != "2021-08-21" for m in ms)

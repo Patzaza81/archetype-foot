@@ -1,4 +1,4 @@
-// Page du moteur ÉLITES (onglets Tout, Victoire domicile, +1,5 buts) : lecture seule de data/elites/pronostics.json (écrit par `python -m moteur_elites.suivi`).
+// Page du moteur ÉLITES (onglets Tout, Victoire domicile, +1,5 buts, 1X +1,5 buts) : lecture seule de data/elites/pronostics.json (écrit par `python -m moteur_elites.suivi`).
 // Cartes construites comme celles des autres moteurs (Megapower, Omega) : même en-tête, même repli, même historique des équipes. Aucun calcul ici.
 const EL_CLE_THEME = "archetype_theme_nuit";
 function elE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -16,7 +16,7 @@ function elHoraire(ko) {          // coup d'envoi UTC -> heure du Cameroun (UTC+
 }
 function elLigne(f) {
   const badge = f.resultat ? `<span class="om-badge om-${elE(f.resultat)}">${f.resultat === "WIN" ? "GAGNÉ" : "PERDU"}</span>` : "";
-  const nom = f.marche === "plus_1_5" ? "Plus de 1,5 buts" : `Victoire ${elE(f.domicile)}`;
+  const nom = f.marche === "plus_1_5" ? "Plus de 1,5 buts" : f.marche === "dc_plus_1_5" ? `${elE(f.domicile)} ou nul, et plus de 1,5 buts` : `Victoire ${elE(f.domicile)}`;
   return `<div class="mp-pari-fort"><span class="mp-pari-nom">${nom}</span><span class="mp-pari-droite">${badge}<b class="mp-cote">${elNb(f.cote)}</b></span></div>`;
 }
 function elRes(m, e) { return m > e ? ["V", "om-v"] : m < e ? ["D", "om-d"] : ["N", "om-n"]; }
@@ -58,6 +58,25 @@ function elDetail(f) {
   return elTable("Victoire à domicile : les 4 conditions", "", ["Condition", "Ce match", "Exigé", ""], lignes) +
     elTable("Les moyennes", `${p.fenetre || 12} derniers matchs de la saison au même lieu, avant le match.`, ["Équipe", "Matchs", "Marqués", "Encaissés", "Victoires"], moy);
 }
+function elDetail1x15(f) {
+  const p = EL_PARAMS || {}, q = p.un_x_plus15 || {}, c = f.conditions || {}, d = f.dom || {}, x = f.ext || {};
+  const ok = (v) => (v ? `<span class="el-ok">✓</span>` : `<span class="el-non">✗</span>`);
+  const lignes = [
+    `<tr><td style="text-align:left">Écart de buts marqués</td><td>${elSigne(f.ecart_marques)}</td><td>${elSigne(p.ecart_marques_min)} ou plus</td><td>${ok(c.ecart_marques)}</td></tr>`,
+    `<tr><td style="text-align:left">Écart de buts encaissés</td><td>${elSigne(f.ecart_encaisses)}</td><td>${elSigne(p.ecart_encaisses_max)} ou moins</td><td>${ok(c.ecart_encaisses)}</td></tr>`,
+    `<tr><td style="text-align:left">${elE(f.domicile)} gagne chez lui</td><td>${elPct(d.victoires)}</td><td>${elPct(p.victoires_domicile_min)} ou plus</td><td>${ok(c.victoires_domicile)}</td></tr>`,
+    `<tr><td style="text-align:left">Matchs de ${elE(f.domicile)} chez lui avec 2 buts ou plus</td><td>${elPct(d.deux_buts)}</td><td>${elPct(q.matchs_2_buts_domicile_min)} ou plus</td><td>${ok(c.matchs_2_buts_domicile)}</td></tr>`,
+    `<tr><td style="text-align:left">Cote BetPawa victoire ${elE(f.domicile)}</td><td>${elNb(f.cote_domicile)}</td><td>moins de ${elNb(p.cote_max_exclue)}</td><td>${ok(c.cote)}</td></tr>`,
+    `<tr><td style="text-align:left">Cote BetPawa plus de 2,5 buts</td><td>${elNb(f.cote_plus_2_5)}</td><td>moins de ${elNb(q.cote_plus_2_5_max_exclue)}</td><td>${ok(c.cote_plus_2_5)}</td></tr>`,
+  ];
+  const moy = [
+    `<tr><td style="text-align:left">${elE(f.domicile)} à domicile</td><td>${d.n ?? "—"}</td><td>${elNb(d.marques)}</td><td>${elNb(d.encaisses)}</td><td>${elPct(d.victoires)}</td><td>${elPct(d.deux_buts)}</td></tr>`,
+    `<tr><td style="text-align:left">${elE(f.exterieur)} à l'extérieur</td><td>${x.n ?? "—"}</td><td>${elNb(x.marques)}</td><td>${elNb(x.encaisses)}</td><td>${elPct(x.victoires)}</td><td>${elPct(x.deux_buts)}</td></tr>`,
+  ];
+  const note = f.cote ? `Cote BetPawa du combiné « 1X et plus de 1,5 » : ${elNb(f.cote)}.` : `BetPawa ne proposait pas la cote du combiné « 1X et plus de 1,5 » à la dernière analyse.`;
+  return elTable("1X et plus de 1,5 buts : les 6 conditions", note, ["Condition", "Ce match", "Exigé", ""], lignes) +
+    elTable("Les moyennes", `${p.fenetre || 12} derniers matchs de la saison au même lieu, avant le match.`, ["Équipe", "Matchs", "Marqués", "Encaissés", "Victoires", "2 buts ou plus"], moy);
+}
 function elBorne(c) {
   const b = c.bas != null ? `${elNb(c.bas)} ou plus` : "", h = c.haut != null ? `moins de ${elNb(c.haut)}` : "";
   return b && h ? `${b}, ${h}` : b || h;
@@ -76,7 +95,7 @@ function elCarte(groupe) {
   const L = Array.isArray(groupe) ? groupe : [groupe], f = L[0];
   const h = elHoraire(f.coup_d_envoi_utc);
   const hist = L.map((x) => ({ x, n: ((x.derniers_matchs || x.derniers || {}).dom || []).length })).sort((a, b) => b.n - a.n)[0].x;
-  const details = L.map((x) => (x.marche === "plus_1_5" ? elDetailPlus15(x) : elDetail(x))).join("");
+  const details = L.map((x) => (x.marche === "plus_1_5" ? elDetailPlus15(x) : x.marche === "dc_plus_1_5" ? elDetail1x15(x) : elDetail(x))).join("");
   const score = L.find((x) => x.score);
   const s = document.createElement("section");
   s.className = "ax-carte ax-replie";
@@ -129,16 +148,24 @@ const EL_REGLE_P15 = `<ul class="el-regle"><li>même sélection que l'onglet <b>
   `<li>l'équipe à domicile encaisse en moyenne <b>0,86 but ou plus</b> par match à domicile ;</li>` +
   `<li>l'équipe à l'extérieur encaisse en moyenne <b>1 but ou plus</b> par match à l'extérieur ;</li>` +
   `<li>la cote BetPawa est de <b>1,24 ou plus</b>.</li></ul>`;
+function elRegle1x15(p) {
+  const q = p.un_x_plus15 || {};
+  return `<ul class="el-regle"><li>les <b>4 conditions de la victoire à domicile</b> d'Élites (écarts de buts, victoires chez elle, cote sous ${elNb(p.cote_max_exclue)}) ;</li>` +
+    `<li>au moins <b>${elPct(q.matchs_2_buts_domicile_min)}</b> des matchs de l'équipe qui reçoit, chez elle, ont eu <b>2 buts ou plus</b> (au total) ;</li>` +
+    `<li>la cote BetPawa du <b>plus de 2,5 buts</b> est <b>sous ${elNb(q.cote_plus_2_5_max_exclue)}</b>.</li></ul>` +
+    `<p>Gagné si l'équipe qui reçoit ne perd pas <b>et</b> s'il y a 2 buts ou plus.</p>`;
+}
 function elVerdict(d) {
   const n = elGroupes(d.a_venir, EL_ONGLET).length, p = d.parametres || {};
   const regle = EL_ONGLET === "victoire_domicile" ? `<p>La règle :</p>${elRegleVD(p)}` : EL_ONGLET === "plus_1_5" ? `<p>La règle :</p>${EL_REGLE_P15}`
-    : `<p><b>Victoire domicile</b> :</p>${elRegleVD(p)}<p><b>+1,5 buts</b> :</p>${EL_REGLE_P15}`;
+    : EL_ONGLET === "dc_plus_1_5" ? `<p>La règle :</p>${elRegle1x15(p)}`
+    : `<p><b>Victoire domicile</b> :</p>${elRegleVD(p)}<p><b>+1,5 buts</b> :</p>${EL_REGLE_P15}<p><b>1X +1,5 buts</b> :</p>${elRegle1x15(p)}`;
   if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} match${n > 1 ? "s" : ""} retenu${n > 1 ? "s" : ""}</b>${regle}</div>`;
   return `<div class="mp-verdict"><b class="mp-gros">Aucun match retenu pour l'instant</b><p>Le moteur est rare par construction.</p>${regle}</div>`;
 }
 function elChiffres(d) {
   const B = d.bilan || {}, e = d.etude, e15 = d.etude_plus15, blocs = [], O = EL_ONGLET;
-  const lignes = [["tout", "Tous les marchés"], ["victoire_domicile", "Victoire domicile"], ["plus_1_5", "+1,5 buts"]].filter(([k]) => O === "tout" || k === O);
+  const lignes = [["tout", "Tous les marchés"], ["victoire_domicile", "Victoire domicile"], ["plus_1_5", "+1,5 buts"], ["dc_plus_1_5", "1X +1,5 buts"]].filter(([k]) => O === "tout" || k === O);
   const avec = lignes.filter(([k]) => B[k] && B[k].matchs > 0);
   if (avec.length) {
     const du = avec.map(([k]) => B[k].du).sort()[0], au = avec.map(([k]) => B[k].au).sort().slice(-1)[0];
@@ -148,7 +175,7 @@ function elChiffres(d) {
   } else {
     blocs.push(`<div class="om-bloc"><div class="om-bloc-titre">Résultats réels d'Élites</div><div class="om-info">Aucun match terminé avec un pronostic enregistré à l'avance pour l'instant.</div></div>`);
   }
-  if (e && O !== "plus_1_5") {
+  if (e && (O === "tout" || O === "victoire_domicile")) {
     const nb = e.etapes.length;
     blocs.push(elTable(`Victoire domicile : étude sur 5 saisons (${elE(elJourLong(e.du))} → ${elE(elJourLong(e.au))})`,
       `${e.divisions} championnats européens (Football-Data). Matchs rejoués après coup : ce n'est pas un résultat réel. Environ ${e.par_saison_moyenne} matchs retenus par saison ; pire série : ${e.pire_serie_echecs} échecs d'affilée.`,
@@ -162,7 +189,22 @@ function elChiffres(d) {
       blocs.push(`<div class="om-bloc"><div class="om-info">${(e.avertissements || []).map(elE).join("<br>")}</div></div>`);
     }
   }
-  if (e15 && O !== "victoire_domicile") {
+  const x = e && e.un_x_plus15;
+  if (x && (O === "tout" || O === "dc_plus_1_5")) {
+    const nb = x.etapes.length, pp = x.issues_perdues || {};
+    blocs.push(elTable(`1X +1,5 buts : étude sur 5 saisons (${elE(elJourLong(e.du))} → ${elE(elJourLong(e.au))})`,
+      `Mêmes matchs que l'étude de la victoire à domicile (${e.divisions} championnats européens, Football-Data), rejoués après coup : ce n'est pas un résultat réel. Environ ${x.par_saison_moyenne} matchs retenus par saison ; pire série : ${x.pire_serie_echecs} échecs d'affilée.`,
+      ["Règle", "Matchs", "1X et +1,5 réussi"],
+      x.etapes.map((y, i) => `<tr${i === nb - 1 ? ' class="el-fort"' : ""}><td style="text-align:left">${elE(y.regle)}</td><td>${y.n}</td><td>${elPct(y.reussite, 1)}</td></tr>`)));
+    if (O === "dc_plus_1_5") {
+      blocs.push(elTable("1X +1,5 buts : réussite par saison", `Saisons 21-22 à 23-24 : ${elPct(x.choix.reussite, 1)} sur ${x.choix.n} ; 24-25 et 25-26 : ${elPct(x.verification.reussite, 1)} sur ${x.verification.n}.`, ["Saison", "Matchs", "Réussite"],
+        x.par_saison.map((y) => `<tr><td>${elE(y.saison.slice(0, 2))}-${elE(y.saison.slice(2))}</td><td>${y.n}</td><td>${elPct(y.reussite, 1)}</td></tr>`)));
+      blocs.push(elTable("1X +1,5 buts : réussite par championnat", "Championnats avec 20 matchs retenus ou plus.", ["Championnat", "Matchs", "Réussite"],
+        x.par_championnat.map((y) => `<tr><td style="text-align:left">${elE(y.nom)}</td><td>${y.n}</td><td>${elPct(y.reussite, 1)}</td></tr>`)));
+      blocs.push(`<div class="om-bloc"><div class="om-info">Matchs perdus de l'étude : ${pp.un_zero} victoires 1-0 (un seul but), ${pp.nul_zero} nuls 0-0, ${pp.defaite} défaites de l'équipe qui reçoit.<br>Cotes : moyenne du marché (Football-Data), pas BetPawa. Championnats européens seulement.</div></div>`);
+    }
+  }
+  if (e15 && (O === "tout" || O === "plus_1_5")) {
     const l = (e15.periodes || []).map((x) => `<tr><td style="text-align:left">${elE(x.periode)}</td><td>${x.n}</td><td>${elPct(x.reussite, 1)}</td></tr>`);
     if (e15.avec_cote) l.push(`<tr class="el-fort"><td style="text-align:left">Avec la cote 1,24 ou plus</td><td>${e15.avec_cote.n}</td><td>${elPct(e15.avec_cote.reussite, 1)}</td></tr>`);
     blocs.push(elTable("+1,5 buts : étude de l'onglet Catégories", `Seuil du marché : ${elPct(e15.seuil)}. Chiffres de l'étude d'Analyse Verdict (docs/CATEGORIES_INTERVALLES.md), pas un résultat réel d'Élites.`,

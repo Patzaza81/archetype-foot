@@ -6,6 +6,8 @@ Usage : python -m moteur_elites.etude   →   écrit `docs/elites_etude.json`.
   même division joués AVANT lui (anti-fuite). Le résultat compté est la victoire à domicile (score final).
 - Cote : moyenne du marché à la clôture (AvgCH), sinon la première colonne disponible parmi AvgH, B365CH, B365H, BbAvH.
   Ce n'est pas une cote BetPawa (décision de Patrick du 19/10/2026 : les cotes Football-Data servent à l'évaluation seulement).
+- Combiné « 1X et plus de 1,5 buts » (`regle.evaluer_1x15`) : même lecture ; cote du plus de 2,5 buts = AvgC>2.5, sinon Avg>2.5, B365C>2.5, B365>2.5.
+  Résultat compté : l'équipe qui reçoit ne perd pas ET 2 buts ou plus.
 - Ce sont des matchs rejoués (étude), pas des pronostics gelés avant le match : le bilan réel est celui du journal (`suivi.py`).
 """
 from __future__ import annotations
@@ -28,6 +30,7 @@ SORTIE = ROOT / "docs" / "elites_etude.json"
 SAISONS = ["2122", "2223", "2324", "2425", "2526"]
 SAISONS_CHOIX = ["2122", "2223", "2324"]
 COLONNES_COTE = ["AvgCH", "AvgH", "B365CH", "B365H", "BbAvH"]
+COLONNES_PLUS25 = ["AvgC>2.5", "Avg>2.5", "B365C>2.5", "B365>2.5", "BbAv>2.5"]
 NOMS = {"B1": "Belgique D1", "D1": "Allemagne D1", "D2": "Allemagne D2", "E0": "Angleterre D1", "E1": "Angleterre D2",
         "E2": "Angleterre D3", "E3": "Angleterre D4", "EC": "Angleterre D5", "F1": "France D1", "F2": "France D2", "G1": "Grèce D1",
         "I1": "Italie D1", "I2": "Italie D2", "N1": "Pays-Bas D1", "P1": "Portugal D1", "SC0": "Écosse D1", "SC1": "Écosse D2",
@@ -65,12 +68,14 @@ def lire_division(chemin: str) -> list[dict[str, Any]]:
     if not lignes:
         return []
     col = next((c for c in COLONNES_COTE if c in lignes[0]), None)
+    col25 = [c for c in COLONNES_PLUS25 if c in lignes[0]]
     out = []
     for r in lignes:
         d, hg, ag = _date(r.get("Date") or ""), _entier(r.get("FTHG")), _entier(r.get("FTAG"))
         if not d or hg is None or ag is None or not r.get("HomeTeam") or not r.get("AwayTeam") or not r.get("FTR"):
             continue
-        out.append({"date": d, "domicile": r["HomeTeam"], "exterieur": r["AwayTeam"], "h": hg, "a": ag, "cote": _cote(r.get(col)) if col else None})
+        out.append({"date": d, "domicile": r["HomeTeam"], "exterieur": r["AwayTeam"], "h": hg, "a": ag, "cote": _cote(r.get(col)) if col else None,
+                    "cote_plus25": next((v for v in (_cote(r.get(c)) for c in col25) if v), None)})
     out.sort(key=lambda m: m["date"])                          # tri stable : l'ordre du fichier départage un même jour
     return out
 
@@ -85,20 +90,29 @@ def matchs_evalues(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS,
             hist: dict[str, list[dict]] = defaultdict(list)
             for m in lire_division(f):
                 e = regle.evaluer(hist[m["domicile"]], hist[m["exterieur"]], m["date"], m["cote"], p)
+                x = regle.evaluer_1x15(hist[m["domicile"]], hist[m["exterieur"]], m["date"], m["cote"], m["cote_plus25"], p) if "un_x_plus15" in p else None
                 if e["statut"] != "donnees_insuffisantes":
                     res.append({"saison": saison, "division": div, "date": m["date"], "domicile": m["domicile"], "exterieur": m["exterieur"],
                                 "score": [m["h"], m["a"]], "gagne": m["h"] > m["a"], "nul": m["h"] == m["a"], "cote": m["cote"],
                                 "profil": e["profil"], "victoires_ok": e["conditions"]["victoires_domicile"],
-                                "cote_ok": e["conditions"]["cote"], "retenu": e["statut"] == "retenu"})
+                                "cote_ok": e["conditions"]["cote"], "retenu": e["statut"] == "retenu",
+                                "gagne_1x15": m["h"] >= m["a"] and m["h"] + m["a"] >= 2,
+                                "plus25_ok": bool(x and x["conditions"]["cote_plus_2_5"]),
+                                "deux_buts_ok": bool(x and x["conditions"]["matchs_2_buts_domicile"]),
+                                "retenu_1x15": bool(x and x["statut"] == "retenu")})
                 hist[m["domicile"]].append({"date": m["date"], "domicile": True, "buts_marques": m["h"], "buts_encaisses": m["a"]})
                 hist[m["exterieur"]].append({"date": m["date"], "domicile": False, "buts_marques": m["a"], "buts_encaisses": m["h"]})
     return res
 
 
-def _groupe(ms: list[dict[str, Any]]) -> dict[str, Any]:
+def _groupe(ms: list[dict[str, Any]], cle: str = "gagne") -> dict[str, Any]:
     n = len(ms)
     if not n:
         return {"n": 0}
+    if cle != "gagne":
+        g = sum(m[cle] for m in ms)
+        t = g / n
+        return {"n": n, "gagnes": g, "reussite": round(t, 4), "marge_95": round(1.96 * math.sqrt(t * (1 - t) / n), 4)}
     g = sum(m["gagne"] for m in ms)
     t = g / n
     cotes = sorted(m["cote"] for m in ms if m["cote"])
@@ -107,10 +121,10 @@ def _groupe(ms: list[dict[str, Any]]) -> dict[str, Any]:
             "cote_mediane": cotes[len(cotes) // 2] if cotes else None}
 
 
-def pire_serie(ms: list[dict[str, Any]]) -> int:
+def pire_serie(ms: list[dict[str, Any]], cle: str = "gagne") -> int:
     pire = cours = 0
     for m in sorted(ms, key=lambda m: m["date"]):
-        cours = 0 if m["gagne"] else cours + 1
+        cours = 0 if m[cle] else cours + 1
         pire = max(pire, cours)
     return pire
 
@@ -146,6 +160,37 @@ def etude(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS) -> dict[
             "Championnats européens seulement ; les autres championnats du moteur ne sont pas couverts par cette étude.",
             "Seuils choisis en regardant toutes les saisons : la séparation choix / vérification n'est pas une validation stricte.",
         ],
+        "un_x_plus15": etude_1x15(tous, p) if "un_x_plus15" in p else None,
+    }
+
+
+def etude_1x15(tous: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
+    """Combiné 1X et plus de 1,5 buts : les étapes de l'étude (07/12/2026), mêmes matchs que la victoire à domicile."""
+    k, q = "gagne_1x15", p["un_x_plus15"]
+    vd = [m for m in tous if m["profil"] and m["victoires_ok"] and m["cote_ok"]]
+    ret = [m for m in tous if m["retenu_1x15"]]
+    par_div = defaultdict(list)
+    for m in ret:
+        par_div[m["division"]].append(m)
+    return {
+        "version": q.get("version"), "parametres": q,
+        "etapes": [
+            {"regle": "Tous les matchs jugeables", **_groupe(tous, k)},
+            {"regle": "Profil (écarts de buts)", **_groupe([m for m in tous if m["profil"]], k)},
+            {"regle": "Profil + victoires à domicile", **_groupe([m for m in tous if m["profil"] and m["victoires_ok"]], k)},
+            {"regle": "+ cote victoire domicile (= Élites victoire domicile)", **_groupe(vd, k)},
+            {"regle": "+ cote du plus de 2,5 buts", **_groupe([m for m in vd if m["plus25_ok"]], k)},
+            {"regle": "Élites 1X +1,5 (+ matchs à 2 buts ou plus à domicile)", **_groupe(ret, k)},
+        ],
+        "par_saison": [{"saison": s, **_groupe([m for m in ret if m["saison"] == s], k)} for s in SAISONS],
+        "choix": _groupe([m for m in ret if m["saison"] in SAISONS_CHOIX], k),
+        "verification": _groupe([m for m in ret if m["saison"] not in SAISONS_CHOIX], k),
+        "par_championnat": sorted(({"division": d, "nom": NOMS.get(d, d), **_groupe(v, k)} for d, v in par_div.items() if len(v) >= 20),
+                                  key=lambda x: -x["reussite"]),
+        "pire_serie_echecs": pire_serie(ret, k),
+        "par_saison_moyenne": round(len(ret) / len(SAISONS)),
+        "issues_perdues": {"un_zero": sum(m["score"] == [1, 0] for m in ret), "nul_zero": sum(m["score"] == [0, 0] for m in ret),
+                           "defaite": sum(m["score"][0] < m["score"][1] for m in ret)},
     }
 
 
@@ -157,5 +202,5 @@ def ecrire(sortie: Path = SORTIE) -> dict[str, Any]:
 
 if __name__ == "__main__":
     e = ecrire()
-    for x in e["etapes"]:
-        print(f"{x['regle']:48s} {x['n']:6d} matchs  {x['reussite']:.1%}")
+    for x in e["etapes"] + (e["un_x_plus15"] or {}).get("etapes", []):
+        print(f"{x['regle']:55s} {x['n']:6d} matchs  {x['reussite']:.1%}")

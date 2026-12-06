@@ -2,7 +2,9 @@
 
 Marchés (un onglet chacun sur la page, plus l'onglet « Tout ») :
 - victoire_domicile : règle propre à Élites (`regle.py`, étude `etude.py`) ;
-- plus_1_5 : la sélection de l'onglet Catégories d'Analyse Verdict pour le plus de 1,5 buts, reprise telle quelle (`plus15.py`).
+- plus_1_5 : la sélection de l'onglet Catégories d'Analyse Verdict pour le plus de 1,5 buts, reprise telle quelle (`plus15.py`) ;
+- dc_plus_1_5 : combiné « 1X et plus de 1,5 buts », règle propre à Élites (`regle.evaluer_1x15`, étude `etude.py`) ; cote affichée = cote
+  BetPawa du combiné (« 1N|plus » de `dc_total_1.5`), seulement pour information (la règle utilise les cotes 1 et plus de 2,5).
 Chaque ligne du journal porte son marché ; un match peut être retenu pour plusieurs marchés (une ligne par marché).
 
 - geler()     : pour chaque match à venir de l'archive ARCHETYPE (`data/archive_test`, coup d'envoi > maintenant), décision de la règle
@@ -37,6 +39,7 @@ JOURS_REGLES_AFFICHES = 7
 MARCHES = {
     "victoire_domicile": {"libelle": "Victoire à domicile", "onglet": "Victoire domicile", "gagne": lambda h, a: h > a},
     "plus_1_5": {"libelle": "Plus de 1,5 buts", "onglet": "+1,5 buts", "gagne": lambda h, a: h + a >= 2},
+    "dc_plus_1_5": {"libelle": "1X et plus de 1,5 buts", "onglet": "1X +1,5 buts", "gagne": lambda h, a: h >= a and h + a >= 2},
 }
 
 
@@ -85,12 +88,24 @@ def charger_matchs(avec_futurs: bool = True) -> list[dict[str, Any]]:
     return matchs
 
 
-def cote_domicile(m: dict[str, Any]) -> float | None:
+def _cote_de(m: dict[str, Any], marche: str, issue: str) -> float | None:
     try:
-        c = float(((m.get("cotes") or {}).get("1x2") or {}).get("1"))
+        c = float(((m.get("cotes") or {}).get(marche) or {}).get(issue))
     except (TypeError, ValueError):
         return None
     return c if c > 1 else None
+
+
+def cote_domicile(m: dict[str, Any]) -> float | None:
+    return _cote_de(m, "1x2", "1")
+
+
+def cote_plus25(m: dict[str, Any]) -> float | None:
+    return _cote_de(m, "over_under_2.5", "plus")
+
+
+def cote_1x15(m: dict[str, Any]) -> float | None:
+    return _cote_de(m, "dc_total_1.5", "1N|plus")
 
 
 def _arrondi(r: dict[str, Any]) -> dict[str, Any]:
@@ -115,8 +130,14 @@ def fiche(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any]) -> dict[str, 
                          "ext": derniers_matchs(m.get("ext_matchs"), False, m["jour"], p["fenetre"])}}
 
 
+def fiche_1x15(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any]) -> dict[str, Any]:
+    f = fiche(m, e, p)
+    return {**f, "marche": "dc_plus_1_5", "cote": cote_1x15(m), "cote_domicile": e.get("cote_1"), "cote_plus_2_5": e.get("cote_plus_2_5"),
+            "cles": [e.get("cote_1"), e.get("cote_plus_2_5")]}
+
+
 def _cle(f: dict[str, Any]) -> str:
-    return json.dumps([f["statut"], f["cote"]])
+    return json.dumps([f["statut"], f["cote"]] + ([f["cles"]] if "cles" in f else []))
 
 
 def _ligne(f: dict[str, Any], marche: str, maintenant: datetime, version: Any) -> dict[str, Any]:
@@ -141,7 +162,8 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, matchs: l
             return
         if dernier.get(c) == _cle(f):
             return
-        nouveaux.append(_ligne(f, marche, maintenant, p.get("version") if marche == "victoire_domicile" else "categories"))
+        version = {"victoire_domicile": p.get("version"), "dc_plus_1_5": (p.get("un_x_plus15") or {}).get("version")}.get(marche, "categories")
+        nouveaux.append(_ligne(f, marche, maintenant, version))
         dernier[c] = _cle(f)
 
     for m in matchs:                                            # victoire à domicile : règle d'Élites
@@ -150,6 +172,9 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, matchs: l
             continue
         e = regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), p)
         proposer(fiche(m, e, p), "victoire_domicile")
+        if "un_x_plus15" in p:                                   # combiné 1X et plus de 1,5 : règle d'Élites
+            x = regle.evaluer_1x15(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), cote_plus25(m), p)
+            proposer(fiche_1x15(m, x, p), "dc_plus_1_5")
     if plus15 is None:                                          # plus de 1,5 : sélection de l'onglet Catégories
         try:
             from . import plus15 as P15
@@ -204,7 +229,8 @@ def _stats(res: list[dict[str, Any]], gels: dict[str, dict[str, Any]]) -> dict[s
         return {"matchs": 0}
     g = sum(l["gagne"] for l in res)
     jours = sorted(gels[cle_de(l)]["fiche"]["jour"] for l in res)
-    return {"matchs": len(res), "gagnes": g, "reussite": round(g / len(res), 4), "cote_moyenne": round(sum(l["cote"] for l in res) / len(res), 3),
+    cotes = [l["cote"] for l in res if l.get("cote")]
+    return {"matchs": len(res), "gagnes": g, "reussite": round(g / len(res), 4), "cote_moyenne": round(sum(cotes) / len(cotes), 3) if cotes else None,
             "du": jours[0], "au": jours[-1]}
 
 
@@ -272,17 +298,23 @@ def rejeu(matchs: list[dict] | None = None, p: dict[str, Any] | None = None) -> 
     """Information (pas un bilan réel) : la règle rejouée sur les matchs joués de l'archive, cotes BetPawa prises avant le coup d'envoi."""
     p = p or regle.charger_parametres()
     matchs = charger_matchs(avec_futurs=False) if matchs is None else matchs
-    ret = []
+    ret, ret15 = [], []
     for m in matchs:
         if m.get("h") is None:
             continue
         e = regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), p)
         if e["statut"] == "retenu":
             ret.append({"jour": m["jour"], "match": f"{m['domicile']} - {m['exterieur']}", "score": [m["h"], m["a"]], "gagne": m["h"] > m["a"], "cote": e["cote"]})
-    g = sum(x["gagne"] for x in ret)
-    jours = sorted(x["jour"] for x in ret)
-    return {"matchs": len(ret), "gagnes": g, "reussite": round(g / len(ret), 4) if ret else None, "du": jours[0] if jours else None,
-            "au": jours[-1] if jours else None, "cote_moyenne": round(sum(x["cote"] for x in ret) / len(ret), 3) if ret else None}
+        if "un_x_plus15" in p and regle.evaluer_1x15(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), cote_plus25(m), p)["statut"] == "retenu":
+            ret15.append({"jour": m["jour"], "gagne": m["h"] >= m["a"] and m["h"] + m["a"] >= 2, "cote": cote_1x15(m)})
+
+    def res(L: list[dict]) -> dict[str, Any]:
+        g = sum(x["gagne"] for x in L)
+        jours = sorted(x["jour"] for x in L)
+        cotes = [x["cote"] for x in L if x["cote"]]
+        return {"matchs": len(L), "gagnes": g, "reussite": round(g / len(L), 4) if L else None, "du": jours[0] if jours else None,
+                "au": jours[-1] if jours else None, "cote_moyenne": round(sum(cotes) / len(cotes), 3) if cotes else None}
+    return {**res(ret), "dc_plus_1_5": res(ret15)}
 
 
 def pipeline() -> None:
