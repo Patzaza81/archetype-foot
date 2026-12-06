@@ -178,3 +178,7 @@ Code : `verif_categories.mesures` (F2h, F2a), `etudes/categories_2026_11/refreez
 
 ## Matrice de Best sélection (04/12/2026)
 L'onglet Catégories reste intact (Patrick, 04/12/2026) : la matrice de `docs/MATRICE_CATEGORIES.md` ne sert qu'à l'onglet Best sélection. Les intervalles, seuils, paris retenus et affichages ci-dessus ne changent pas.
+
+## Réutilisation
+
+Le moteur Élites (onglet « +1,5 buts », `moteur_elites/plus15.py`) reprend telle quelle la sélection de cet onglet pour le marché « Plus de 1,5 » : toute modification ici change aussi Élites (voir `docs/MOTEUR_ELITES.md`).

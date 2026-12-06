@@ -1,4 +1,4 @@
-// Page du moteur ÉLITES (victoire à domicile seulement) : lecture seule de data/elites/pronostics.json (écrit par `python -m moteur_elites.suivi`).
+// Page du moteur ÉLITES (onglets Tout, Victoire domicile, +1,5 buts) : lecture seule de data/elites/pronostics.json (écrit par `python -m moteur_elites.suivi`).
 // Cartes construites comme celles des autres moteurs (Megapower, Omega) : même en-tête, même repli, même historique des équipes. Aucun calcul ici.
 const EL_CLE_THEME = "archetype_theme_nuit";
 function elE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -16,7 +16,8 @@ function elHoraire(ko) {          // coup d'envoi UTC -> heure du Cameroun (UTC+
 }
 function elLigne(f) {
   const badge = f.resultat ? `<span class="om-badge om-${elE(f.resultat)}">${f.resultat === "WIN" ? "GAGNÉ" : "PERDU"}</span>` : "";
-  return `<div class="mp-pari-fort"><span class="mp-pari-nom">Victoire ${elE(f.domicile)}</span><span class="mp-pari-droite">${badge}<b class="mp-cote">${elNb(f.cote)}</b></span></div>`;
+  const nom = f.marche === "plus_1_5" ? "Plus de 1,5 buts" : `Victoire ${elE(f.domicile)}`;
+  return `<div class="mp-pari-fort"><span class="mp-pari-nom">${nom}</span><span class="mp-pari-droite">${badge}<b class="mp-cote">${elNb(f.cote)}</b></span></div>`;
 }
 function elRes(m, e) { return m > e ? ["V", "om-v"] : m < e ? ["D", "om-d"] : ["N", "om-n"]; }
 function elJourCourt(iso) { const d = new Date(`${iso}T12:00:00`); return Number.isNaN(d.getTime()) ? elE(iso || "") : elE(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }).replace(/\./g, "")); }
@@ -54,11 +55,29 @@ function elDetail(f) {
     `<tr><td style="text-align:left">${elE(f.domicile)} à domicile</td><td>${d.n ?? "—"}</td><td>${elNb(d.marques)}</td><td>${elNb(d.encaisses)}</td><td>${elPct(d.victoires)}</td></tr>`,
     `<tr><td style="text-align:left">${elE(f.exterieur)} à l'extérieur</td><td>${x.n ?? "—"}</td><td>${elNb(x.marques)}</td><td>${elNb(x.encaisses)}</td><td>${elPct(x.victoires)}</td></tr>`,
   ];
-  return elTable("Les 4 conditions", "", ["Condition", "Ce match", "Exigé", ""], lignes) +
+  return elTable("Victoire à domicile : les 4 conditions", "", ["Condition", "Ce match", "Exigé", ""], lignes) +
     elTable("Les moyennes", `${p.fenetre || 12} derniers matchs de la saison au même lieu, avant le match.`, ["Équipe", "Matchs", "Marqués", "Encaissés", "Victoires"], moy);
 }
-function elCarte(f) {
+function elBorne(c) {
+  const b = c.bas != null ? `${elNb(c.bas)} ou plus` : "", h = c.haut != null ? `moins de ${elNb(c.haut)}` : "";
+  return b && h ? `${b}, ${h}` : b || h;
+}
+function elDetailPlus15(f) {
+  const cat = f.categorie || {}, conds = cat.conditions || [];
+  const ok = `<span class="el-ok">✓</span>`;
+  const lignes = conds.map((c) => `<tr><td style="text-align:left">${elE(c.libelle || c.variable)}</td><td>${elNb(c.valeur)}</td><td>${elE(elBorne(c))}</td><td>${ok}</td></tr>`);
+  lignes.push(`<tr><td style="text-align:left">Cote BetPawa</td><td>${elNb(f.cote)}</td><td>1,24 ou plus</td><td>${ok}</td></tr>`);
+  const vus = cat.vus || [];
+  const note = `Sélection de l'onglet Catégories d'Analyse Verdict, reprise telle quelle.` + (vus.length ? ` Sur les matchs jamais vus de son étude : ${vus[0]} réussis sur ${vus[1]} (${elPct(cat.taux_vu, 1)}).` : "") +
+    (f.verdict ? ` Verdict Analyse Verdict : ${elE(String(f.verdict).toLowerCase())}.` : "");
+  return elTable("Plus de 1,5 buts : la règle", note, ["Condition", "Ce match", "Exigé", ""], lignes);
+}
+function elCarte(groupe) {
+  const L = Array.isArray(groupe) ? groupe : [groupe], f = L[0];
   const h = elHoraire(f.coup_d_envoi_utc);
+  const hist = L.map((x) => ({ x, n: ((x.derniers_matchs || x.derniers || {}).dom || []).length })).sort((a, b) => b.n - a.n)[0].x;
+  const details = L.map((x) => (x.marche === "plus_1_5" ? elDetailPlus15(x) : elDetail(x))).join("");
+  const score = L.find((x) => x.score);
   const s = document.createElement("section");
   s.className = "ax-carte ax-replie";
   s.setAttribute("aria-expanded", "false");
@@ -66,8 +85,8 @@ function elCarte(f) {
     `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${elE(f.domicile)}</span>` +
     `<div class="ax-horaire"><strong>${elE(h.heure)}</strong><span>${elE(h.jour)}</span><span>${elE(h.date)}</span></div><span class="ax-equipe ax-ext">${elE(f.exterieur)}</span></div>` +
     `<div class="ax-match-bas"><p class="ax-competition">${elE(String(f.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
-    `<div class="om-corps">` + (f.score ? `<div class="om-info">Score final <strong>${elE(f.score.join("-"))}</strong></div>` : "") + elLigne(f) + `</div>` +
-    `<details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${elHistorique(f)}${elDetail(f)}</div></details>`;
+    `<div class="om-corps">` + (score ? `<div class="om-info">Score final <strong>${elE(score.score.join("-"))}</strong></div>` : "") + L.map(elLigne).join("") + `</div>` +
+    `<details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${elHistorique(hist)}${details}</div></details>`;
   s.addEventListener("click", (e) => {      // carte repliée au départ ; un toucher n'importe où la déplie ou la replie
     if (e.target.closest("button, a, summary")) return;
     const sel = window.getSelection && window.getSelection();
@@ -81,49 +100,92 @@ function elCarte(f) {
   });
   return s;
 }
+// Onglets : « tout » = une carte par match (un bandeau par marché retenu) ; sinon une carte par match pour le seul marché de l'onglet.
+let EL_ONGLET = "tout", EL_DONNEES = null;
+function elGroupes(liste, onglet) {
+  const L = (liste || []).filter((f) => onglet === "tout" || f.marche === onglet), g = new Map();
+  L.forEach((f) => { const k = f.match_id; if (!g.has(k)) g.set(k, []); g.get(k).push(f); });
+  return [...g.values()];
+}
+function elBarre(d) {
+  const n = (o) => elGroupes(d.a_venir, o).length;
+  return `<div class="om-onglets el-onglets" role="tablist">${(d.onglets || []).map((o) => `<button type="button" class="om-onglet${o.cle === EL_ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${o.cle === EL_ONGLET}" data-el="${elE(o.cle)}">${elE(o.titre)} <small>${n(o.cle)}</small></button>`).join("")}</div>`;
+}
 function elListe(id, liste, vide) {
   const el = document.getElementById(id); if (!el) return;
   el.innerHTML = "";
-  if (liste && liste.length) liste.forEach((f) => el.appendChild(elCarte(f)));
+  if (liste && liste.length) liste.forEach((g) => el.appendChild(elCarte(g)));
   else el.innerHTML = `<p class="om-vide">${elE(vide)}</p>`;
 }
-function elVerdict(d) {
-  const n = (d.a_venir || []).length, p = d.parametres || {};
-  const regle = `<ul class="el-regle"><li>l'équipe à domicile marque au moins <b>${elSigne(p.ecart_marques_min)}</b> but de plus par match que la visiteuse ;</li>` +
+function elRegleVD(p) {
+  return `<ul class="el-regle"><li>l'équipe à domicile marque au moins <b>${elSigne(p.ecart_marques_min)}</b> but de plus par match que la visiteuse ;</li>` +
     `<li>elle encaisse au moins <b>${elNb(Math.abs(p.ecart_encaisses_max))}</b> but de moins par match ;</li>` +
     `<li>elle gagne au moins <b>${elPct(p.victoires_domicile_min)}</b> de ses matchs à domicile ;</li><li>la cote BetPawa est <b>sous ${elNb(p.cote_max_exclue)}</b>.</li></ul>`;
-  if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} match${n > 1 ? "s" : ""} remplissant les 4 conditions</b><p>La règle :</p>${regle}</div>`;
-  return `<div class="mp-verdict"><b class="mp-gros">Aucun match ne remplit les 4 conditions pour l'instant</b><p>Le moteur est rare par construction. La règle :</p>${regle}</div>`;
+}
+const EL_REGLE_P15 = `<ul class="el-regle"><li>même sélection que l'onglet <b>Catégories</b> d'Analyse Verdict pour le plus de 1,5 buts ;</li>` +
+  `<li>chaque équipe a marqué <b>2 buts ou plus</b> dans environ <b>45 %</b> de ses matchs à son lieu (5 matchs minimum), et les deux défenses encaissent (domicile 0,86 ou plus chez lui, extérieur 1 ou plus dehors) ;</li>` +
+  `<li>la cote BetPawa est de <b>1,24 ou plus</b>.</li></ul>`;
+function elVerdict(d) {
+  const n = elGroupes(d.a_venir, EL_ONGLET).length, p = d.parametres || {};
+  const regle = EL_ONGLET === "victoire_domicile" ? `<p>La règle :</p>${elRegleVD(p)}` : EL_ONGLET === "plus_1_5" ? `<p>La règle :</p>${EL_REGLE_P15}`
+    : `<p><b>Victoire domicile</b> :</p>${elRegleVD(p)}<p><b>+1,5 buts</b> :</p>${EL_REGLE_P15}`;
+  if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} match${n > 1 ? "s" : ""} retenu${n > 1 ? "s" : ""}</b>${regle}</div>`;
+  return `<div class="mp-verdict"><b class="mp-gros">Aucun match retenu pour l'instant</b><p>Le moteur est rare par construction.</p>${regle}</div>`;
 }
 function elChiffres(d) {
-  const b = d.bilan || {}, e = d.etude, blocs = [];
-  if (b.matchs > 0) {
-    blocs.push(elTable("Résultats réels d'Élites", `Pronostics enregistrés avant le coup d'envoi, matchs terminés (${elE(elJourLong(b.du))} → ${elE(elJourLong(b.au))}).` + (b.matchs < 100 ? " Petit échantillon." : ""),
-      ["Matchs", "Gagnés", "Réussite", "Cote moyenne"], [`<tr><td>${b.matchs}</td><td>${b.gagnes}</td><td>${elPct(b.reussite, 1)}</td><td>${elNb(b.cote_moyenne)}</td></tr>`]));
+  const B = d.bilan || {}, e = d.etude, e15 = d.etude_plus15, blocs = [], O = EL_ONGLET;
+  const lignes = [["tout", "Tous les marchés"], ["victoire_domicile", "Victoire domicile"], ["plus_1_5", "+1,5 buts"]].filter(([k]) => O === "tout" || k === O);
+  const avec = lignes.filter(([k]) => B[k] && B[k].matchs > 0);
+  if (avec.length) {
+    const du = avec.map(([k]) => B[k].du).sort()[0], au = avec.map(([k]) => B[k].au).sort().slice(-1)[0];
+    blocs.push(elTable("Résultats réels d'Élites", `Pronostics enregistrés avant le coup d'envoi, matchs terminés (${elE(elJourLong(du))} → ${elE(elJourLong(au))}).`,
+      ["Marché", "Pronostics", "Gagnés", "Réussite", "Cote moyenne"],
+      avec.map(([k, t]) => `<tr${k === "tout" ? ' class="el-fort"' : ""}><td style="text-align:left">${t}</td><td>${B[k].matchs}</td><td>${B[k].gagnes}</td><td>${elPct(B[k].reussite, 1)}</td><td>${elNb(B[k].cote_moyenne)}</td></tr>`)));
   } else {
     blocs.push(`<div class="om-bloc"><div class="om-bloc-titre">Résultats réels d'Élites</div><div class="om-info">Aucun match terminé avec un pronostic enregistré à l'avance pour l'instant.</div></div>`);
   }
-  if (e) {
+  if (e && O !== "plus_1_5") {
     const nb = e.etapes.length;
-    blocs.push(elTable(`Étude sur 5 saisons (${elE(elJourLong(e.du))} → ${elE(elJourLong(e.au))})`,
+    blocs.push(elTable(`Victoire domicile : étude sur 5 saisons (${elE(elJourLong(e.du))} → ${elE(elJourLong(e.au))})`,
       `${e.divisions} championnats européens (Football-Data). Matchs rejoués après coup : ce n'est pas un résultat réel. Environ ${e.par_saison_moyenne} matchs retenus par saison ; pire série : ${e.pire_serie_echecs} échecs d'affilée.`,
       ["Règle", "Matchs", "Victoire à domicile"],
       e.etapes.map((x, i) => `<tr${i === nb - 1 ? ' class="el-fort"' : ""}><td style="text-align:left">${elE(x.regle)}</td><td>${x.n}</td><td>${elPct(x.reussite, 1)}</td></tr>`)));
-    blocs.push(elTable("Réussite par saison", "", ["Saison", "Matchs", "Réussite"],
-      e.par_saison.map((x) => `<tr><td>${elE(x.saison.slice(0, 2))}-${elE(x.saison.slice(2))}</td><td>${x.n}</td><td>${elPct(x.reussite, 1)}</td></tr>`)));
-    blocs.push(elTable("Réussite par championnat", "Championnats avec 20 matchs retenus ou plus.", ["Championnat", "Matchs", "Réussite"],
-      e.par_championnat.map((x) => `<tr><td style="text-align:left">${elE(x.nom)}</td><td>${x.n}</td><td>${elPct(x.reussite, 1)}</td></tr>`)));
-    blocs.push(`<div class="om-bloc"><div class="om-info">${(e.avertissements || []).map(elE).join("<br>")}</div></div>`);
+    if (O === "victoire_domicile") {
+      blocs.push(elTable("Victoire domicile : réussite par saison", "", ["Saison", "Matchs", "Réussite"],
+        e.par_saison.map((x) => `<tr><td>${elE(x.saison.slice(0, 2))}-${elE(x.saison.slice(2))}</td><td>${x.n}</td><td>${elPct(x.reussite, 1)}</td></tr>`)));
+      blocs.push(elTable("Victoire domicile : réussite par championnat", "Championnats avec 20 matchs retenus ou plus.", ["Championnat", "Matchs", "Réussite"],
+        e.par_championnat.map((x) => `<tr><td style="text-align:left">${elE(x.nom)}</td><td>${x.n}</td><td>${elPct(x.reussite, 1)}</td></tr>`)));
+      blocs.push(`<div class="om-bloc"><div class="om-info">${(e.avertissements || []).map(elE).join("<br>")}</div></div>`);
+    }
+  }
+  if (e15 && O !== "victoire_domicile") {
+    const l = (e15.periodes || []).map((x) => `<tr><td style="text-align:left">${elE(x.periode)}</td><td>${x.n}</td><td>${elPct(x.reussite, 1)}</td></tr>`);
+    if (e15.avec_cote) l.push(`<tr class="el-fort"><td style="text-align:left">Avec la cote 1,24 ou plus</td><td>${e15.avec_cote.n}</td><td>${elPct(e15.avec_cote.reussite, 1)}</td></tr>`);
+    blocs.push(elTable("+1,5 buts : étude de l'onglet Catégories", `Seuil du marché : ${elPct(e15.seuil)}. Chiffres de l'étude d'Analyse Verdict (docs/CATEGORIES_INTERVALLES.md), pas un résultat réel d'Élites.`,
+      ["Période", "Matchs", "Plus de 1,5 réussi"], l));
   }
   return blocs.join("<br>");
 }
-function elAffiche(d) {
-  EL_PARAMS = d.parametres || null;
+function elRendu() {
+  const d = EL_DONNEES;
+  document.getElementById("el-onglets").innerHTML = elBarre(d);
   document.getElementById("el-verdict").innerHTML = elVerdict(d);
-  elListe("el-avenir", d.a_venir, "Aucun match à venir ne remplit la règle.");
-  elListe("el-encours", d.en_cours, "Aucun match en cours.");
-  elListe("el-regles", d.reglees, "Aucun pronostic réglé ces 7 derniers jours.");
+  elListe("el-avenir", elGroupes(d.a_venir, EL_ONGLET), "Aucun match à venir pour cet onglet.");
+  elListe("el-encours", elGroupes(d.en_cours, EL_ONGLET), "Aucun match en cours.");
+  elListe("el-regles", elGroupes(d.reglees, EL_ONGLET), "Aucun pronostic réglé ces 7 derniers jours.");
   document.getElementById("el-chiffres").innerHTML = elChiffres(d);
+}
+function elAffiche(d) {
+  EL_DONNEES = d; EL_PARAMS = d.parametres || null;
+  const voulu = (location.hash || "").slice(1);
+  if ((d.onglets || []).some((o) => o.cle === voulu)) EL_ONGLET = voulu;
+  document.getElementById("el-onglets").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-el]"); if (!b) return;
+    EL_ONGLET = b.getAttribute("data-el");
+    try { history.replaceState(null, "", "#" + EL_ONGLET); } catch (e) { /* ignoré */ }
+    elRendu();
+  });
+  elRendu();
   const g = d.genere_le ? new Date(d.genere_le) : null;
   document.getElementById("maj").textContent = g && !Number.isNaN(g.getTime())
     ? `Dernière analyse du moteur Élites : ${g.toLocaleDateString("fr-FR")} à ${g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : "";
@@ -153,4 +215,4 @@ if (typeof document !== "undefined") {
       .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
   }
 }
-if (typeof module !== "undefined") module.exports = { elCarte, elHistorique, elVerdict, elChiffres, elLigne, elHoraire };
+if (typeof module !== "undefined") module.exports = { elCarte, elHistorique, elVerdict, elChiffres, elLigne, elHoraire, elGroupes };

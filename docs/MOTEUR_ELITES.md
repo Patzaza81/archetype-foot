@@ -1,8 +1,11 @@
 # Moteur Élites (06/12/2026, demande de Patrick)
 
-Un seul marché : **la victoire à domicile**. Une règle à seuils, sans probabilité estimée : le moteur retient un match quand l'équipe qui reçoit domine nettement l'équipe qui se déplace, et que la cote BetPawa le confirme.
+Un marché par onglet, chacun avec sa propre règle à seuils (sans probabilité estimée). Onglets de la page : **Tout** (une carte par match, un bandeau par marché retenu), **Victoire domicile**, **+1,5 buts** (07/12/2026).
 
-Code : `moteur_elites/` (`regle.py` la règle, `etude.py` l'étude, `suivi.py` le journal et la page). Paramètres : `moteur_elites/parametres.json`. Page : `pronostics_elites.html` (+ `archetype_elites.js` ; cartes construites comme celles de Megapower et Omega : même en-tête, même repli, même historique des équipes, drapeaux), qui lit `data/elites/pronostics.json` sans rien calculer. Autonome : aucun lien avec les autres moteurs, le Journal ni le générateur de tickets.
+- Victoire domicile : l'équipe qui reçoit domine nettement l'équipe qui se déplace, et la cote BetPawa le confirme (règle ci-dessous).
+- +1,5 buts : **exactement la sélection de l'onglet Catégories d'Analyse Verdict** pour le marché « Plus de 1,5 » (`docs/CATEGORIES_INTERVALLES.md`), voir la section dédiée.
+
+Code : `moteur_elites/` (`regle.py` la règle victoire domicile, `etude.py` son étude, `plus15.py` la sélection +1,5, `suivi.py` le journal et la page). Paramètres : `moteur_elites/parametres.json`. Page : `pronostics_elites.html` (+ `archetype_elites.js` ; cartes construites comme celles de Megapower et Omega : même en-tête, même repli, même historique des équipes, drapeaux), qui lit `data/elites/pronostics.json` sans rien calculer. Autonome : aucun lien avec les autres moteurs, le Journal ni le générateur de tickets.
 
 ## La règle (valeurs de Patrick, version `elites-1`)
 
@@ -63,6 +66,14 @@ Saisons 2021-24 (période d'où viennent les seuils) : 82,9 % sur 492 ; 2024-26 
 
 `python -m moteur_elites.suivi rejeu` : la règle rejouée sur les matchs joués de `data/archive_test` (cotes BetPawa prises avant le coup d'envoi). Au 06/12/2026 : **65 victoires à domicile sur 75 matchs (86,7 %)**, du 11/10 au 05/12/2026, cote moyenne 1,225. Rejeu, pas un bilan réel.
 
+## Onglet +1,5 buts (sélection de l'onglet Catégories)
+
+`moteur_elites/plus15.py` ne réimplémente rien : il lit l'archive du jour comme Analyse Verdict (`archetype_donnees_test.lire_archive`) et appelle `verif_categories`/`fiche_match` sur chaque match à venir ; un match est retenu quand la fiche contient un pari `total_plus_1.5` dans `categories.paris`. Mêmes conditions (intervalle de `data/verif_pronostics/categories_zones.json` : 5 matchs minimum par équipe à son lieu, part de matchs à 2 buts marqués ou plus, buts encaissés des deux équipes), même cote minimale (1,24 ou plus), même version. Si l'onglet Catégories change, Élites suit.
+
+Chiffres de l'étude (repris de Catégories, affichés à part) : 79,2 % sur 664 matchs jamais vus (2017-2020), 82,0 % sur 815 (2025-26), 81,6 % sur 125 avec la cote 1,24 ou plus.
+
+Journal : une ligne par match ET par marché (`marche` = `victoire_domicile` ou `plus_1_5` ; une ancienne ligne sans `marche` vaut victoire domicile). Un +1,5 déjà gelé qui n'est plus retenu avant le coup d'envoi reçoit une ligne « ecarte ». Gagné : victoire domicile si buts domicile > buts extérieur ; +1,5 si 2 buts ou plus. Bilan réel par onglet (`tout`, `victoire_domicile`, `plus_1_5`).
+
 ## Production : journal gelé (`data/elites/journal.jsonl`)
 
 Étape « Moteur Élites » de `pipeline.yml` (`continue-on-error`, après Megapower) : `python -m moteur_elites.suivi pipeline`.
@@ -71,4 +82,4 @@ Saisons 2021-24 (période d'où viennent les seuils) : 82,9 % sur 492 ; 2024-26 
 - `resultats` : une ligne « resultat » par match dont la dernière décision avant le coup d'envoi est « retenu » et dont le score est connu ; jamais modifiée.
 - `page` : à venir, en cours (6 h), réglés (7 jours), **bilan réel** (seulement les pronostics gelés avant le match) et l'étude, affichée à part.
 
-Tests : `tests/test_moteur_elites.py` (règle : cas retenus et écartés, bornes, anti-fuite, fenêtre ; journal : gel avant le coup d'envoi seulement, match écarté avant le coup d'envoi, règlement unique, bilan ; étude sur un snapshot minimal).
+Tests : `tests/test_moteur_elites.py` (règle : cas retenus et écartés, bornes, anti-fuite, fenêtre ; journal : gel avant le coup d'envoi seulement, match écarté avant le coup d'envoi, règlement unique, bilan ; +1,5 gelé puis réglé, +1,5 abandonné avant le coup d'envoi, ancienne ligne sans marché ; page : onglets ; étude sur un snapshot minimal).

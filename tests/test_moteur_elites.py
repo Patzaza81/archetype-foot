@@ -90,45 +90,82 @@ def _match(mid="m1", cote=1.25, ko="2026-12-06T18:00:00Z", h=None, a=None, dom=D
             "domicile": "Fort", "exterieur": "Faible", "dom_matchs": dom, "ext_matchs": ext, "h": h, "a": a, "cotes": {"1x2": {"1": cote}}}
 
 
+def _p15(mid="m1", cote=1.27, ko="2026-12-06T18:00:00Z"):
+    """Fiche « plus de 1,5 » telle que la rend plus15.selection (sélection de l'onglet Catégories)."""
+    return {"match_id": mid, "jour": JOUR, "heure": "19:00", "coup_d_envoi_utc": ko, "competition": "Test : D1", "domicile": "Fort", "exterieur": "Faible",
+            "statut": "retenu", "cote": cote, "verdict": "TIENT", "categorie": {"seuil": 0.77}, "mesures": {}, "raisons": [], "derniers_matchs": {"dom": [], "ext": []}}
+
+
+RIEN = ({}, {})
 AVANT = datetime(2026, 12, 6, 10, 0, tzinfo=timezone.utc)
 APRES = datetime(2026, 12, 6, 20, 0, tzinfo=timezone.utc)
 
 
 def test_gel_avant_coup_d_envoi_seulement(tmp_path):
     j = tmp_path / "journal.jsonl"
-    assert suivi.geler(AVANT, j, [_match()]) == 1
-    assert suivi.geler(AVANT, j, [_match()]) == 0                # rien n'a changé : aucune ligne
-    assert suivi.geler(APRES, j, [_match(cote=1.10)]) == 0       # après le coup d'envoi : jamais
-    assert suivi.geler(AVANT, j, [_match(mid="m2", cote=1.80)]) == 0   # jamais retenu : rien n'est gelé
+    assert suivi.geler(AVANT, j, [_match()], plus15=RIEN) == 1
+    assert suivi.geler(AVANT, j, [_match()], plus15=RIEN) == 0                # rien n'a changé : aucune ligne
+    assert suivi.geler(APRES, j, [_match(cote=1.10)], plus15=RIEN) == 0       # après le coup d'envoi : jamais
+    assert suivi.geler(AVANT, j, [_match(mid="m2", cote=1.80)], plus15=RIEN) == 0   # jamais retenu : rien n'est gelé
+    assert suivi._lire(j)[0]["marche"] == "victoire_domicile"
 
 
 def test_match_ecarte_avant_coup_d_envoi(tmp_path):
     j = tmp_path / "journal.jsonl"
-    suivi.geler(AVANT, j, [_match()])
-    assert suivi.geler(AVANT + timedelta(hours=1), j, [_match(cote=1.50)]) == 1   # la cote monte : le match sort
+    suivi.geler(AVANT, j, [_match()], plus15=RIEN)
+    assert suivi.geler(AVANT + timedelta(hours=1), j, [_match(cote=1.50)], plus15=RIEN) == 1   # la cote monte : le match sort
     suivi.resultats(j, [_match(h=2, a=0)])
     lignes = suivi._lire(j)
     assert not [l for l in lignes if l["type"] == "resultat"]  # dernière décision avant le match = écarté : aucun pari réglé
-    assert suivi.bilan(lignes) == {"matchs": 0}
+    assert suivi.bilan(lignes)["tout"] == {"matchs": 0}
 
 
 def test_resultats_et_bilan(tmp_path):
     j = tmp_path / "journal.jsonl"
-    suivi.geler(AVANT, j, [_match("m1"), _match("m2", cote=1.30)])
+    suivi.geler(AVANT, j, [_match("m1"), _match("m2", cote=1.30)], plus15=RIEN)
     assert suivi.resultats(j, [_match("m1", h=2, a=0), _match("m2", cote=1.30, h=1, a=1)]) == 2
     assert suivi.resultats(j, [_match("m1", h=2, a=0)]) == 0    # jamais réglé deux fois
-    b = suivi.bilan(suivi._lire(j))
+    b = suivi.bilan(suivi._lire(j))["victoire_domicile"]
     assert b["matchs"] == 2 and b["gagnes"] == 1 and b["reussite"] == 0.5 and b["cote_moyenne"] == pytest.approx(1.275)
+
+
+def test_plus15_gele_et_regle(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    # m1 retenu pour les deux marchés, m3 pour le plus de 1,5 seulement, m4 évalué mais non retenu
+    p15 = ({"m1": _p15("m1"), "m3": _p15("m3", 1.30)}, {"m1": 1.27, "m3": 1.30, "m4": 1.40})
+    assert suivi.geler(AVANT, j, [_match("m1")], plus15=p15) == 3
+    lignes = suivi._lire(j)
+    assert sorted(suivi.cle_de(l) for l in lignes) == ["m1|plus_1_5", "m1|victoire_domicile", "m3|plus_1_5"]
+    # 1-0 : victoire à domicile gagnée, plus de 1,5 perdu ; 1-1 : plus de 1,5 gagné
+    assert suivi.resultats(j, [_match("m1", h=1, a=0), _match("m3", h=1, a=1)]) == 3
+    b = suivi.bilan(suivi._lire(j))
+    assert b["victoire_domicile"]["gagnes"] == 1 and b["plus_1_5"]["matchs"] == 2 and b["plus_1_5"]["gagnes"] == 1
+    assert b["tout"]["matchs"] == 3 and b["tout"]["gagnes"] == 2
+
+
+def test_plus15_sort_avant_coup_d_envoi(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    suivi.geler(AVANT, j, [], plus15=({"m1": _p15("m1")}, {"m1": 1.27}))
+    assert suivi.geler(AVANT + timedelta(hours=1), j, [], plus15=({}, {"m1": 1.22})) == 1      # l'onglet Catégories ne le retient plus
+    assert suivi.geler(AVANT + timedelta(hours=2), j, [], plus15=({}, {"m1": 1.22})) == 0      # déjà écarté : rien de plus
+    assert suivi.geler(AVANT + timedelta(hours=3), j, [], plus15=({}, {"m9": 1.22})) == 0      # jamais retenu : rien
+    suivi.resultats(j, [_match("m1", h=3, a=0)])
+    assert suivi.bilan(suivi._lire(j))["plus_1_5"] == {"matchs": 0}
+
+
+def test_ancienne_ligne_sans_marche():
+    assert suivi.marche_de({"match_id": "x"}) == "victoire_domicile" and suivi.cle_de({"match_id": "x"}) == "x|victoire_domicile"
 
 
 def test_page(tmp_path):
     j, s = tmp_path / "journal.jsonl", tmp_path / "pronostics.json"
-    suivi.geler(AVANT, j, [_match("m1"), _match("m2", ko="2026-12-07T18:00:00Z")])
+    suivi.geler(AVANT, j, [_match("m1"), _match("m2", ko="2026-12-07T18:00:00Z")], plus15=({"m2": _p15("m2", ko="2026-12-07T18:00:00Z")}, {"m2": 1.27}))
     suivi.resultats(j, [_match("m1", h=3, a=1)])
     out = suivi.page(APRES, j, s, tmp_path / "absent.json")
-    assert [f["match_id"] for f in out["a_venir"]] == ["m2"]
+    assert [(f["match_id"], f["marche"]) for f in out["a_venir"]] == [("m2", "victoire_domicile"), ("m2", "plus_1_5")]
     assert out["reglees"][0]["resultat"] == "WIN" and out["etude"] is None
-    assert json.loads(s.read_text(encoding="utf-8"))["bilan"]["matchs"] == 1
+    assert [o["cle"] for o in out["onglets"]] == ["tout", "victoire_domicile", "plus_1_5"]
+    assert json.loads(s.read_text(encoding="utf-8"))["bilan"]["victoire_domicile"]["matchs"] == 1
 
 
 # ---------- étude ----------

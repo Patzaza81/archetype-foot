@@ -43,9 +43,10 @@
 <div class="ax-conteneur">
   <div class="ax-entete">
     <h1>MOTEUR ÉLITES</h1>
-    <div class="om-intro"><span class="om-intro-ico" aria-hidden="true">👑</span><p>Un seul pronostic : la victoire à domicile. Élites ne garde que les matchs où l'équipe qui reçoit domine nettement : elle marque beaucoup plus, encaisse beaucoup moins, gagne souvent chez elle, et la cote BetPawa est basse.</p></div>
+    <div class="om-intro"><span class="om-intro-ico" aria-hidden="true">👑</span><p>Élites ne garde que les matchs les plus sûrs, marché par marché, chacun avec sa propre règle. Onglet « Tout » : tous les matchs retenus ; puis un onglet par marché.</p></div>
   </div>
   <p id="maj" class="ax-maj" role="status" aria-live="polite">Chargement…</p>
+  <section id="el-onglets"></section>
   <section id="el-verdict"></section>
   <main class="ax-liste-matchs om-tout">
     <h2 class="om-titre">Pronostics à venir</h2>
@@ -172,9 +173,18 @@
 .el-ok{color:#1E7B4F;font-weight:800}.el-non{color:#B3261E;font-weight:800}
 .theme-nuit .el-ok{color:#7BD88F}.theme-nuit .el-non{color:#F28B82}
 .el-fort td{font-weight:800}
+.om-onglets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.om-onglet{appearance:none;cursor:pointer;min-height:32px;padding:6px 12px;border-radius:999px;border:1px solid rgba(8,127,120,.35);background:#fff;color:#174743;font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.om-onglet-actif{background:#087F78;border-color:#087F78;color:#fff}
+.om-dm-panneau[hidden]{display:none}
+.theme-nuit .om-onglet{background:#24272E;border-color:rgba(21,152,141,.4);color:#CFE9E5}
+.theme-nuit .om-onglet-actif{background:#15988D;border-color:#15988D;color:#fff}
+.el-onglets{position:sticky;top:0;z-index:5;margin:10px 0;padding:8px 4px;background:var(--ax-fond,#F7F1E7);flex-wrap:nowrap;overflow-x:auto}
+.el-onglets .om-onglet{flex:0 0 auto}.el-onglets small{font-weight:600;opacity:.75;margin-left:2px}
+.theme-nuit .el-onglets{background:#15171B}
 .el-regle{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45}
 </style>
-<script src="archetype_elites.js?v=20261207a"></script>
+<script src="archetype_elites.js?v=20261207b"></script>
 <script src="drapeaux.js"></script>
 <script src="af-repli-carte.js?v=20261027a"></script>
 <script src="af-drapeaux-cartes.js"></script>
