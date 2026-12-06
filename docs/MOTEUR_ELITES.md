@@ -2,7 +2,7 @@
 
 Un seul marché : **la victoire à domicile**. Une règle à seuils, sans probabilité estimée : le moteur retient un match quand l'équipe qui reçoit domine nettement l'équipe qui se déplace, et que la cote BetPawa le confirme.
 
-Code : `moteur_elites/` (`regle.py` la règle, `etude.py` l'étude, `suivi.py` le journal et la page). Paramètres : `moteur_elites/parametres.json`. Page : `pronostics_elites.html` (+ `archetype_elites.js`, `af-elites.css`), qui lit `data/elites/pronostics.json` sans rien calculer. Autonome : aucun lien avec les autres moteurs, le Journal ni le générateur de tickets.
+Code : `moteur_elites/` (`regle.py` la règle, `etude.py` l'étude, `suivi.py` le journal et la page). Paramètres : `moteur_elites/parametres.json`. Page : `pronostics_elites.html` (+ `archetype_elites.js` ; cartes construites comme celles de Megapower et Omega : même en-tête, même repli, même historique des équipes, drapeaux), qui lit `data/elites/pronostics.json` sans rien calculer. Autonome : aucun lien avec les autres moteurs, le Journal ni le générateur de tickets.
 
 ## La règle (valeurs de Patrick, version `elites-1`)
 

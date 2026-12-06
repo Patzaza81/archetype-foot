@@ -93,7 +93,7 @@ def fiche(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any]) -> dict[str, 
             "ecart_marques": round(e["ecart_marques"], 4) if "ecart_marques" in e else None,
             "ecart_encaisses": round(e["ecart_encaisses"], 4) if "ecart_encaisses" in e else None,
             "conditions": e.get("conditions"), "raisons": e.get("raisons", []),
-            "derniers": {"dom": derniers_matchs(m.get("dom_matchs"), True, m["jour"], p["fenetre"]),
+            "derniers_matchs": {"dom": derniers_matchs(m.get("dom_matchs"), True, m["jour"], p["fenetre"]),
                          "ext": derniers_matchs(m.get("ext_matchs"), False, m["jour"], p["fenetre"])}}
 
 
