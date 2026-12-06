@@ -5,6 +5,8 @@ Marchés (un onglet chacun sur la page, plus l'onglet « Tout ») :
 - plus_1_5 : la sélection de l'onglet Catégories d'Analyse Verdict pour le plus de 1,5 buts, reprise telle quelle (`plus15.py`) ;
 - dc_plus_1_5 : combiné « 1X et plus de 1,5 buts », règle propre à Élites (`regle.evaluer_1x15`, étude `etude.py`) ; cote affichée = cote
   BetPawa du combiné (« 1N|plus » de `dc_total_1.5`) ; sans elle, le match n'est pas retenu (`regle.exiger_cote_combine`).
+- dc_moins_4_5 : combiné « 1X et moins de 4,5 buts », règle propre à Élites (`regle.evaluer_1x45`) ; cote = « 1N|moins » de `dc_total_4.5`,
+  exigée elle aussi.
 Chaque fiche porte aussi `vf` : la carte d'Analyse Verdict du match (tableau des équipes, derniers matchs, ligne de pari), pour une carte identique.
 Chaque ligne du journal porte son marché ; un match peut être retenu pour plusieurs marchés (une ligne par marché).
 
@@ -41,7 +43,9 @@ MARCHES = {
     "victoire_domicile": {"libelle": "Victoire à domicile", "onglet": "Victoire domicile", "gagne": lambda h, a: h > a},
     "plus_1_5": {"libelle": "Plus de 1,5 buts", "onglet": "+1,5 buts", "gagne": lambda h, a: h + a >= 2},
     "dc_plus_1_5": {"libelle": "1X et plus de 1,5 buts", "onglet": "1X +1,5 buts", "gagne": lambda h, a: h >= a and h + a >= 2},
+    "dc_moins_4_5": {"libelle": "1X et moins de 4,5 buts", "onglet": "1X −4,5 buts", "gagne": lambda h, a: h >= a and h + a <= 4},
 }
+COMBINES = {"dc_plus_1_5": ("un_x_plus15", "evaluer_1x15"), "dc_moins_4_5": ("un_x_moins45", "evaluer_1x45")}
 
 
 def marche_de(l: dict[str, Any]) -> str:
@@ -109,6 +113,19 @@ def cote_1x15(m: dict[str, Any]) -> float | None:
     return _cote_de(m, "dc_total_1.5", "1N|plus")
 
 
+def cote_1x45(m: dict[str, Any]) -> float | None:
+    return _cote_de(m, "dc_total_4.5", "1N|moins")
+
+
+COTE_COMBINE = {"dc_plus_1_5": cote_1x15, "dc_moins_4_5": cote_1x45}
+
+
+def evaluer_combine(m: dict[str, Any], marche: str, p: dict[str, Any]) -> dict[str, Any]:
+    """Décision d'un combiné d'Élites en production : sa règle, puis la cote BetPawa du combiné exigée."""
+    e = getattr(regle, COMBINES[marche][1])(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), cote_plus25(m), p)
+    return regle.exiger_cote_combine(e, COTE_COMBINE[marche](m))
+
+
 def _arrondi(r: dict[str, Any]) -> dict[str, Any]:
     return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()}
 
@@ -131,10 +148,16 @@ def fiche(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any]) -> dict[str, 
                          "ext": derniers_matchs(m.get("ext_matchs"), False, m["jour"], p["fenetre"])}}
 
 
-def fiche_1x15(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any]) -> dict[str, Any]:
+def fiche_combine(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any], marche: str = "dc_plus_1_5") -> dict[str, Any]:
     f = fiche(m, e, p)
-    return {**f, "marche": "dc_plus_1_5", "cote": cote_1x15(m), "cote_domicile": e.get("cote_1"), "cote_plus_2_5": e.get("cote_plus_2_5"),
-            "cles": [e.get("cote_1"), e.get("cote_plus_2_5")]}
+    out = {**f, "marche": marche, "cote": COTE_COMBINE[marche](m), "cote_domicile": e.get("cote_1"), "cote_plus_2_5": e.get("cote_plus_2_5"),
+           "cles": [e.get("cote_1"), e.get("cote_plus_2_5")]}
+    if "moyenne_buts" in e:
+        out["moyenne_buts"] = round(e["moyenne_buts"], 4)
+    return out
+
+
+fiche_1x15 = fiche_combine
 
 
 def _cle(f: dict[str, Any]) -> str:
@@ -171,7 +194,7 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, matchs: l
             return
         if dernier.get(c) == _cle(f) and not ("vf" in f and "vf" not in (derniere_fiche.get(c) or {})):
             return                                              # même décision ; seule exception : la carte d'Analyse Verdict arrive (une ligne de plus)
-        version = {"victoire_domicile": p.get("version"), "dc_plus_1_5": (p.get("un_x_plus15") or {}).get("version")}.get(marche, "categories")
+        version = {"victoire_domicile": p.get("version"), **{k: (p.get(v[0]) or {}).get("version") for k, v in COMBINES.items()}}.get(marche, "categories")
         nouveaux.append(_ligne(f, marche, maintenant, version))
         dernier[c] = _cle(f)
         derniere_fiche[c] = f
@@ -191,9 +214,9 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, matchs: l
             continue
         e = regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), p)
         proposer(_avec_vf(fiche(m, e, p), "victoire_domicile", cartes), "victoire_domicile")
-        if "un_x_plus15" in p:                                   # combiné 1X et plus de 1,5 : règle d'Élites, cote du combiné exigée
-            x = regle.exiger_cote_combine(regle.evaluer_1x15(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), cote_plus25(m), p), cote_1x15(m))
-            proposer(_avec_vf(fiche_1x15(m, x, p), "dc_plus_1_5", cartes), "dc_plus_1_5")
+        for marche, (cle_p, _) in COMBINES.items():              # combinés 1X : règle d'Élites, cote du combiné exigée
+            if cle_p in p:
+                proposer(_avec_vf(fiche_combine(m, evaluer_combine(m, marche, p), p, marche), marche, cartes), marche)
     for mid, cote in evalues.items():
         if mid in retenus:
             proposer(_avec_vf(retenus[mid], "plus_1_5", cartes), "plus_1_5")
@@ -309,15 +332,16 @@ def rejeu(matchs: list[dict] | None = None, p: dict[str, Any] | None = None) -> 
     """Information (pas un bilan réel) : la règle rejouée sur les matchs joués de l'archive, cotes BetPawa prises avant le coup d'envoi."""
     p = p or regle.charger_parametres()
     matchs = charger_matchs(avec_futurs=False) if matchs is None else matchs
-    ret, ret15 = [], []
+    ret, comb = [], {k: [] for k in COMBINES}
     for m in matchs:
         if m.get("h") is None:
             continue
         e = regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), p)
         if e["statut"] == "retenu":
             ret.append({"jour": m["jour"], "match": f"{m['domicile']} - {m['exterieur']}", "score": [m["h"], m["a"]], "gagne": m["h"] > m["a"], "cote": e["cote"]})
-        if "un_x_plus15" in p and regle.exiger_cote_combine(regle.evaluer_1x15(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), cote_plus25(m), p), cote_1x15(m))["statut"] == "retenu":
-            ret15.append({"jour": m["jour"], "gagne": m["h"] >= m["a"] and m["h"] + m["a"] >= 2, "cote": cote_1x15(m)})
+        for marche, (cle_p, _) in COMBINES.items():
+            if cle_p in p and evaluer_combine(m, marche, p)["statut"] == "retenu":
+                comb[marche].append({"jour": m["jour"], "gagne": bool(MARCHES[marche]["gagne"](m["h"], m["a"])), "cote": COTE_COMBINE[marche](m)})
 
     def res(L: list[dict]) -> dict[str, Any]:
         g = sum(x["gagne"] for x in L)
@@ -325,7 +349,7 @@ def rejeu(matchs: list[dict] | None = None, p: dict[str, Any] | None = None) -> 
         cotes = [x["cote"] for x in L if x["cote"]]
         return {"matchs": len(L), "gagnes": g, "reussite": round(g / len(L), 4) if L else None, "du": jours[0] if jours else None,
                 "au": jours[-1] if jours else None, "cote_moyenne": round(sum(cotes) / len(cotes), 3) if cotes else None}
-    return {**res(ret), "dc_plus_1_5": res(ret15)}
+    return {**res(ret), **{k: res(v) for k, v in comb.items()}}
 
 
 def pipeline() -> None:

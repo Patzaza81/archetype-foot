@@ -13,6 +13,14 @@ Combiné « 1X et plus de 1,5 buts » (`evaluer_1x15`, paramètres `un_x_plus15`
 - part des matchs de l'équipe qui reçoit, chez elle (même fenêtre), avec 2 buts ou plus au total ≥ `matchs_2_buts_domicile_min` ;
 - cote BetPawa du plus de 2,5 buts < `cote_plus_2_5_max_exclue` (sans cote : aucun pari).
 Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus.
+Combiné « 1X et moins de 4,5 buts » (`evaluer_1x45`, paramètres `un_x_moins45`, même fenêtre et même minimum de matchs) : une équipe qui reçoit
+solide derrière, dans un match peu prolifique, nettement favorite sans l'être à l'excès :
+- écart de buts encaissés (domicile − extérieur) ≤ `ecart_encaisses_max` ; victoires de l'équipe qui reçoit, chez elle ≥ `victoires_domicile_min` ;
+- buts encaissés par match de l'équipe qui reçoit, chez elle ≤ `encaisses_domicile_max` ;
+- moyenne de buts des deux équipes (chacune à son lieu : (marqués + encaissés du domicile + marqués + encaissés de l'extérieur) / 2) ≤ `moyenne_buts_max` ;
+- cote BetPawa de la victoire à domicile < `cote_domicile_max_exclue` ; cote BetPawa du plus de 2,5 buts ≥ `cote_plus_2_5_min` (sans cote : aucun pari).
+Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 4 buts ou moins.
+
 En production (`exiger_cote_combine`, Patrick, 07/12/2026) : sans cote BetPawa du combiné « 1X et plus de 1,5 », le match n'est pas retenu.
 L'étude (Football-Data) n'a pas cette cote : la condition ne s'y applique pas.
 """
@@ -101,6 +109,44 @@ def evaluer_1x15(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, j
     if not c["cote_plus_2_5"]:
         raisons.append("pas de cote du plus de 2,5 buts" if cote_plus25 is None else f"cote du plus de 2,5 buts {cote_plus25:.2f} (il faut moins de {q['cote_plus_2_5_max_exclue']:.2f})")
     return {**e, "conditions": c, "statut": "retenu" if all(c.values()) else "ecarte", "raisons": raisons}
+
+
+def evaluer_1x45(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, jour: str, cote_1: float | None, cote_plus25: float | None,
+                 p: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Combiné 1X et moins de 4,5 buts (voir l'en-tête)."""
+    p = p or charger_parametres()
+    q = p["un_x_moins45"]
+    dom = resume(serie(dom_matchs, True, jour, p["fenetre"]))
+    ext = resume(serie(ext_matchs, False, jour, p["fenetre"]))
+    out: dict[str, Any] = {"dom": dom, "ext": ext, "cote": cote_1, "cote_1": cote_1, "cote_plus_2_5": cote_plus25}
+    if dom["n"] < p["min_matchs"] or ext["n"] < p["min_matchs"]:
+        return {**out, "statut": "donnees_insuffisantes", "profil": False,
+                "raisons": [f"moins de {p['min_matchs']} matchs au même lieu ({dom['n']} à domicile, {ext['n']} à l'extérieur)"]}
+    em = dom["marques"] - ext["marques"]
+    ee = dom["encaisses"] - ext["encaisses"]
+    mb = (dom["marques"] + dom["encaisses"] + ext["marques"] + ext["encaisses"]) / 2
+    c = {"ecart_encaisses": ee <= q["ecart_encaisses_max"] + EPS,
+         "victoires_domicile": dom["victoires"] >= q["victoires_domicile_min"] - EPS,
+         "encaisses_domicile": dom["encaisses"] <= q["encaisses_domicile_max"] + EPS,
+         "moyenne_buts": mb <= q["moyenne_buts_max"] + EPS,
+         "cote": cote_1 is not None and cote_1 < q["cote_domicile_max_exclue"],
+         "cote_plus_2_5": cote_plus25 is not None and cote_plus25 >= q["cote_plus_2_5_min"] - EPS}
+    raisons = []
+    if not c["ecart_encaisses"]:
+        raisons.append(f"écart de buts encaissés {ee:+.2f} (il faut {q['ecart_encaisses_max']:+.2f} ou moins)")
+    if not c["victoires_domicile"]:
+        raisons.append(f"victoires à domicile {dom['victoires']:.0%} (il faut {q['victoires_domicile_min']:.0%} ou plus)")
+    if not c["encaisses_domicile"]:
+        raisons.append(f"buts encaissés à domicile {dom['encaisses']:.2f} (il faut {q['encaisses_domicile_max']:.2f} ou moins)")
+    if not c["moyenne_buts"]:
+        raisons.append(f"moyenne de buts {mb:.2f} (il faut {q['moyenne_buts_max']:.2f} ou moins)")
+    if not c["cote"]:
+        raisons.append("pas de cote de victoire à domicile" if cote_1 is None else f"cote {cote_1:.2f} (il faut moins de {q['cote_domicile_max_exclue']:.2f})")
+    if not c["cote_plus_2_5"]:
+        raisons.append("pas de cote du plus de 2,5 buts" if cote_plus25 is None else f"cote du plus de 2,5 buts {cote_plus25:.2f} (il faut {q['cote_plus_2_5_min']:.2f} ou plus)")
+    return {**out, "ecart_marques": em, "ecart_encaisses": ee, "moyenne_buts": mb, "conditions": c,
+            "profil": c["ecart_encaisses"] and c["victoires_domicile"],
+            "statut": "retenu" if all(c.values()) else "ecarte", "raisons": raisons}
 
 
 def exiger_cote_combine(e: dict[str, Any], cote: float | None) -> dict[str, Any]:

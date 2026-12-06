@@ -90,6 +90,7 @@ def matchs_evalues(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS,
             hist: dict[str, list[dict]] = defaultdict(list)
             for m in lire_division(f):
                 e = regle.evaluer(hist[m["domicile"]], hist[m["exterieur"]], m["date"], m["cote"], p)
+                y = regle.evaluer_1x45(hist[m["domicile"]], hist[m["exterieur"]], m["date"], m["cote"], m["cote_plus25"], p) if "un_x_moins45" in p else None
                 x = regle.evaluer_1x15(hist[m["domicile"]], hist[m["exterieur"]], m["date"], m["cote"], m["cote_plus25"], p) if "un_x_plus15" in p else None
                 if e["statut"] != "donnees_insuffisantes":
                     res.append({"saison": saison, "division": div, "date": m["date"], "domicile": m["domicile"], "exterieur": m["exterieur"],
@@ -99,7 +100,9 @@ def matchs_evalues(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS,
                                 "gagne_1x15": m["h"] >= m["a"] and m["h"] + m["a"] >= 2,
                                 "plus25_ok": bool(x and x["conditions"]["cote_plus_2_5"]),
                                 "deux_buts_ok": bool(x and x["conditions"]["matchs_2_buts_domicile"]),
-                                "retenu_1x15": bool(x and x["statut"] == "retenu")})
+                                "retenu_1x15": bool(x and x["statut"] == "retenu"),
+                                "gagne_1x45": m["h"] >= m["a"] and m["h"] + m["a"] <= 4,
+                                "c45": (y or {}).get("conditions") or {}, "retenu_1x45": bool(y and y["statut"] == "retenu")})
                 hist[m["domicile"]].append({"date": m["date"], "domicile": True, "buts_marques": m["h"], "buts_encaisses": m["a"]})
                 hist[m["exterieur"]].append({"date": m["date"], "domicile": False, "buts_marques": m["a"], "buts_encaisses": m["h"]})
     return res
@@ -161,7 +164,40 @@ def etude(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS) -> dict[
             "Seuils choisis en regardant toutes les saisons : la séparation choix / vérification n'est pas une validation stricte.",
         ],
         "un_x_plus15": etude_1x15(tous, p) if "un_x_plus15" in p else None,
+        "un_x_moins45": etude_1x45(tous, p) if "un_x_moins45" in p else None,
     }
+
+
+def _suite(tous: list[dict[str, Any]], ret: list[dict[str, Any]], k: str, etapes: list[dict[str, Any]], q: dict[str, Any]) -> dict[str, Any]:
+    par_div = defaultdict(list)
+    for m in ret:
+        par_div[m["division"]].append(m)
+    return {"version": q.get("version"), "parametres": q, "etapes": etapes,
+            "par_saison": [{"saison": s, **_groupe([m for m in ret if m["saison"] == s], k)} for s in SAISONS],
+            "choix": _groupe([m for m in ret if m["saison"] in SAISONS_CHOIX], k),
+            "verification": _groupe([m for m in ret if m["saison"] not in SAISONS_CHOIX], k),
+            "par_championnat": sorted(({"division": d, "nom": NOMS.get(d, d), **_groupe(v, k)} for d, v in par_div.items() if len(v) >= 20),
+                                      key=lambda x: -x["reussite"]),
+            "pire_serie_echecs": pire_serie(ret, k), "par_saison_moyenne": round(len(ret) / len(SAISONS))}
+
+
+def etude_1x45(tous: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
+    """Combiné 1X et moins de 4,5 buts : les étapes de l'étude (07/12/2026), mêmes matchs que la victoire à domicile."""
+    k, q = "gagne_1x45", p["un_x_moins45"]
+    ok = lambda m, *cs: all(m["c45"].get(c) for c in cs)
+    e1 = [m for m in tous if ok(m, "ecart_encaisses", "victoires_domicile")]
+    e2 = [m for m in e1 if ok(m, "encaisses_domicile", "moyenne_buts")]
+    e3 = [m for m in e2 if ok(m, "cote")]
+    ret = [m for m in tous if m["retenu_1x45"]]
+    out = _suite(tous, ret, k, [
+        {"regle": "Tous les matchs jugeables", **_groupe(tous, k)},
+        {"regle": "Profil (écart de buts encaissés, victoires à domicile)", **_groupe(e1, k)},
+        {"regle": "+ défense à domicile et match peu prolifique", **_groupe(e2, k)},
+        {"regle": "+ cote victoire domicile", **_groupe(e3, k)},
+        {"regle": "Élites 1X −4,5 (+ cote du plus de 2,5 buts)", **_groupe(ret, k)},
+    ], q)
+    out["issues_perdues"] = {"defaite": sum(m["score"][0] < m["score"][1] for m in ret), "cinq_buts": sum(m["score"][0] >= m["score"][1] and sum(m["score"]) >= 5 for m in ret)}
+    return out
 
 
 def etude_1x15(tous: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
@@ -202,5 +238,5 @@ def ecrire(sortie: Path = SORTIE) -> dict[str, Any]:
 
 if __name__ == "__main__":
     e = ecrire()
-    for x in e["etapes"] + (e["un_x_plus15"] or {}).get("etapes", []):
+    for x in e["etapes"] + (e["un_x_plus15"] or {}).get("etapes", []) + (e["un_x_moins45"] or {}).get("etapes", []):
         print(f"{x['regle']:55s} {x['n']:6d} matchs  {x['reussite']:.1%}")

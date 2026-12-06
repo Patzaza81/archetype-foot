@@ -12,6 +12,15 @@
    "version": "elites-1x15-1",
    "cote_plus_2_5_max_exclue": 1.6,
    "matchs_2_buts_domicile_min": 0.8
+  },
+  "un_x_moins45": {
+   "version": "elites-1x45-1",
+   "ecart_encaisses_max": -0.5,
+   "victoires_domicile_min": 0.5,
+   "encaisses_domicile_max": 0.9,
+   "moyenne_buts_max": 2.75,
+   "cote_domicile_max_exclue": 1.6,
+   "cote_plus_2_5_min": 1.7
   }
  },
  "source": "Football-Data, saisons terminées (snapshots)",
@@ -488,6 +497,200 @@
    "un_zero": 32,
    "nul_zero": 7,
    "defaite": 20
+  }
+ },
+ "un_x_moins45": {
+  "version": "elites-1x45-1",
+  "parametres": {
+   "version": "elites-1x45-1",
+   "ecart_encaisses_max": -0.5,
+   "victoires_domicile_min": 0.5,
+   "encaisses_domicile_max": 0.9,
+   "moyenne_buts_max": 2.75,
+   "cote_domicile_max_exclue": 1.6,
+   "cote_plus_2_5_min": 1.7
+  },
+  "etapes": [
+   {
+    "regle": "Tous les matchs jugeables",
+    "n": 28350,
+    "gagnes": 17177,
+    "reussite": 0.6059,
+    "marge_95": 0.0057
+   },
+   {
+    "regle": "Profil (écart de buts encaissés, victoires à domicile)",
+    "n": 6186,
+    "gagnes": 4169,
+    "reussite": 0.6739,
+    "marge_95": 0.0117
+   },
+   {
+    "regle": "+ défense à domicile et match peu prolifique",
+    "n": 2470,
+    "gagnes": 1735,
+    "reussite": 0.7024,
+    "marge_95": 0.018
+   },
+   {
+    "regle": "+ cote victoire domicile",
+    "n": 874,
+    "gagnes": 680,
+    "reussite": 0.778,
+    "marge_95": 0.0276
+   },
+   {
+    "regle": "Élites 1X −4,5 (+ cote du plus de 2,5 buts)",
+    "n": 483,
+    "gagnes": 399,
+    "reussite": 0.8261,
+    "marge_95": 0.0338
+   }
+  ],
+  "par_saison": [
+   {
+    "saison": "2122",
+    "n": 91,
+    "gagnes": 73,
+    "reussite": 0.8022,
+    "marge_95": 0.0818
+   },
+   {
+    "saison": "2223",
+    "n": 123,
+    "gagnes": 101,
+    "reussite": 0.8211,
+    "marge_95": 0.0677
+   },
+   {
+    "saison": "2324",
+    "n": 66,
+    "gagnes": 54,
+    "reussite": 0.8182,
+    "marge_95": 0.0931
+   },
+   {
+    "saison": "2425",
+    "n": 100,
+    "gagnes": 81,
+    "reussite": 0.81,
+    "marge_95": 0.0769
+   },
+   {
+    "saison": "2526",
+    "n": 103,
+    "gagnes": 90,
+    "reussite": 0.8738,
+    "marge_95": 0.0641
+   }
+  ],
+  "choix": {
+   "n": 280,
+   "gagnes": 228,
+   "reussite": 0.8143,
+   "marge_95": 0.0455
+  },
+  "verification": {
+   "n": 203,
+   "gagnes": 171,
+   "reussite": 0.8424,
+   "marge_95": 0.0501
+  },
+  "par_championnat": [
+   {
+    "division": "SP2",
+    "nom": "Espagne D2",
+    "n": 45,
+    "gagnes": 42,
+    "reussite": 0.9333,
+    "marge_95": 0.0729
+   },
+   {
+    "division": "G1",
+    "nom": "Grèce D1",
+    "n": 36,
+    "gagnes": 32,
+    "reussite": 0.8889,
+    "marge_95": 0.1027
+   },
+   {
+    "division": "E1",
+    "nom": "Angleterre D2",
+    "n": 51,
+    "gagnes": 45,
+    "reussite": 0.8824,
+    "marge_95": 0.0884
+   },
+   {
+    "division": "E2",
+    "nom": "Angleterre D3",
+    "n": 50,
+    "gagnes": 43,
+    "reussite": 0.86,
+    "marge_95": 0.0962
+   },
+   {
+    "division": "F2",
+    "nom": "France D2",
+    "n": 21,
+    "gagnes": 18,
+    "reussite": 0.8571,
+    "marge_95": 0.1497
+   },
+   {
+    "division": "EC",
+    "nom": "Angleterre D5",
+    "n": 23,
+    "gagnes": 19,
+    "reussite": 0.8261,
+    "marge_95": 0.1549
+   },
+   {
+    "division": "I2",
+    "nom": "Italie D2",
+    "n": 23,
+    "gagnes": 19,
+    "reussite": 0.8261,
+    "marge_95": 0.1549
+   },
+   {
+    "division": "I1",
+    "nom": "Italie D1",
+    "n": 51,
+    "gagnes": 42,
+    "reussite": 0.8235,
+    "marge_95": 0.1046
+   },
+   {
+    "division": "E3",
+    "nom": "Angleterre D4",
+    "n": 39,
+    "gagnes": 31,
+    "reussite": 0.7949,
+    "marge_95": 0.1267
+   },
+   {
+    "division": "SP1",
+    "nom": "Espagne D1",
+    "n": 30,
+    "gagnes": 23,
+    "reussite": 0.7667,
+    "marge_95": 0.1514
+   },
+   {
+    "division": "F1",
+    "nom": "France D1",
+    "n": 23,
+    "gagnes": 17,
+    "reussite": 0.7391,
+    "marge_95": 0.1795
+   }
+  ],
+  "pire_serie_echecs": 4,
+  "par_saison_moyenne": 97,
+  "issues_perdues": {
+   "defaite": 44,
+   "cinq_buts": 40
   }
  }
 }

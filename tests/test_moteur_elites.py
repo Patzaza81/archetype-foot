@@ -94,6 +94,28 @@ def test_1x15_matchs_a_deux_buts_domicile():
     assert regle.evaluer_1x15(juste, EXT_FAIBLE, JOUR, 1.25, 1.50, P)["statut"] == "retenu"
 
 
+# ---------- combiné 1X et moins de 4,5 ----------
+# Domicile : 2-0 chez lui (encaisse 0, gagne tout) ; extérieur : 0-1 dehors (encaisse 1) ; moyenne de buts (2 + 0 + 0 + 1) / 2 = 1,5.
+DOM_SOLIDE = _serie([(2, 0)] * 8, True)
+EXT_SEC = _serie([(0, 1)] * 8, False)
+
+
+def test_1x45_retenu_et_bornes():
+    assert regle.evaluer_1x45(DOM_SOLIDE, EXT_SEC, JOUR, 1.45, 1.85, P)["statut"] == "retenu"
+    assert regle.evaluer_1x45(DOM_SOLIDE, EXT_SEC, JOUR, 1.45, 1.70, P)["statut"] == "retenu"        # 1,70 inclus
+    for c1, c25 in ((1.60, 1.85), (1.45, 1.69), (None, 1.85), (1.45, None)):                       # 1,60 exclu ; sans cote : aucun pari
+        assert regle.evaluer_1x45(DOM_SOLIDE, EXT_SEC, JOUR, c1, c25, P)["statut"] == "ecarte"
+    assert regle.evaluer_1x45(DOM_SOLIDE[:4], EXT_SEC, JOUR, 1.45, 1.85, P)["statut"] == "donnees_insuffisantes"
+
+
+def test_1x45_match_trop_prolifique_et_defense():
+    e = regle.evaluer_1x45(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, 1.85, P)          # (3 + 0 + 1 + 2) / 2 = 3 buts de moyenne
+    assert e["statut"] == "ecarte" and not e["conditions"]["moyenne_buts"] and e["moyenne_buts"] == pytest.approx(3.0)
+    passoire = _serie([(2, 1)] * 8, True)                                     # encaisse 1 chez lui (il faut 0,9 ou moins)
+    e = regle.evaluer_1x45(passoire, _serie([(0, 2)] * 8, False), JOUR, 1.45, 1.85, P)
+    assert not e["conditions"]["encaisses_domicile"] and e["conditions"]["ecart_encaisses"]
+
+
 def test_anti_fuite_et_fenetre():
     # Un match le jour même (défaite 0-5) ne compte pas ; seuls les 12 derniers comptent (les 3 plus anciens, des défaites, sont ignorés).
     dom = _serie([(0, 4)] * 3 + [(3, 0)] * 12, True) + [{"date": JOUR, "domicile": True, "buts_marques": 0, "buts_encaisses": 5}]
@@ -203,6 +225,19 @@ def test_1x15_gele_et_regle(tmp_path):
     assert b["victoire_domicile"]["gagnes"] == 3 and b["tout"]["matchs"] == 4
 
 
+def test_1x45_gele_et_regle(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    m = _match("m1", cote=1.45, plus25=1.85, dom=DOM_SOLIDE, ext=EXT_SEC)
+    m["cotes"]["dc_total_4.5"] = {"1N|moins": 1.22, "1N|plus": 9.0}
+    sans = _match("m2", cote=1.45, plus25=1.85, dom=DOM_SOLIDE, ext=EXT_SEC)                   # pas de cote du combiné : pas retenu
+    assert suivi.geler(AVANT, j, [m, sans], plus15=RIEN) == 1
+    l = suivi._lire(j)[0]
+    assert suivi.cle_de(l) == "m1|dc_moins_4_5" and l["fiche"]["cote"] == 1.22 and l["version"] == P["un_x_moins45"]["version"]
+    assert suivi.resultats(j, [{**m, "h": 3, "a": 2}]) == 1                    # 5 buts : perdu
+    b = suivi.bilan(suivi._lire(j))["dc_moins_4_5"]
+    assert b["matchs"] == 1 and b["gagnes"] == 0
+
+
 def test_carte_analyse_verdict_jointe(tmp_path):
     j = tmp_path / "journal.jsonl"
     pari = {"marche": "1", "libelle": "Fort gagne", "cote": 1.25, "reussite_dom": [8, 8], "reussite_ext": [8, 8], "taux": 1.0, "verdict": "TIENT", "lecture_xg": "le xG confirme"}
@@ -223,7 +258,7 @@ def test_page(tmp_path):
     out = suivi.page(APRES, j, s, tmp_path / "absent.json")
     assert [(f["match_id"], f["marche"]) for f in out["a_venir"]] == [("m2", "victoire_domicile"), ("m2", "plus_1_5")]
     assert out["reglees"][0]["resultat"] == "WIN" and out["etude"] is None
-    assert [o["cle"] for o in out["onglets"]] == ["tout", "victoire_domicile", "plus_1_5", "dc_plus_1_5"]
+    assert [o["cle"] for o in out["onglets"]] == ["tout", "victoire_domicile", "plus_1_5", "dc_plus_1_5", "dc_moins_4_5"]
     assert json.loads(s.read_text(encoding="utf-8"))["bilan"]["victoire_domicile"]["matchs"] == 1
 
 
@@ -245,6 +280,7 @@ def test_etude_sur_snapshot_minimal(tmp_path):
     assert ret[0]["retenu_1x15"] and ret[0]["gagne_1x15"] and ret[0]["plus25_ok"] and ret[0]["deux_buts_ok"]
     e = etude.etude_1x15(ms, P)
     assert e["etapes"][-1]["n"] == 1 and e["etapes"][-1]["gagnes"] == 1
+    assert "un_x_moins45" in P and etude.etude_1x45(ms, P)["etapes"][0]["n"] == len(ms)
     assert all(m["date"] != "2021-08-21" for m in ms)
 
 
