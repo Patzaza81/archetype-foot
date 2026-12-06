@@ -1,6 +1,6 @@
 {
  "moteur": "moteur_europe",
- "genere_le": "2026-12-05T14:47:06Z",
+ "genere_le": "2026-12-06T14:46:53Z",
  "calibration": {
   "prete": true,
   "observations": 8152,
@@ -10,10 +10,10 @@
   "raison": "OK"
  },
  "bilan": {
-  "genere_le": "2026-12-05",
-  "matchs_a_venir": 40,
-  "evalues": 23,
-  "selections": 5,
+  "genere_le": "2026-12-06",
+  "matchs_a_venir": 47,
+  "evalues": 29,
+  "selections": 6,
   "calibration": {
    "prete": true,
    "raison": "OK",
@@ -542,6 +542,102 @@
      }
     }
    }
+  },
+  {
+   "match_id": "664uioef1dj8i8xpn9i08ek9g",
+   "date": "2026-12-09",
+   "heure_cameroun": "21:00",
+   "competition": "Europe : Ligue des Champions Phase de Ligue - des équipes Françaises",
+   "domicile": "Stuttgart",
+   "exterieur": "Lille",
+   "moteur_utilise": "moteur_europe",
+   "moteur_europe": {
+    "statut": "OK",
+    "moteur": "moteur_europe",
+    "statut_global": "PRODUCTION PARALLÈLE — CANDIDAT",
+    "apercu_non_calibre": false,
+    "selection": {
+     "P1": {
+      "marche": "buts_equipe_domicile_2.5_under",
+      "marche_moteur": "home_under_2_5",
+      "libelle": null,
+      "probabilite": 0.7601,
+      "cote": 1.43,
+      "edge": 0.06080753147622742,
+      "edv": 0.087,
+      "niveau": "V3_ECHANTILLON_UTILISABLE",
+      "robustesse": null,
+      "points_de_vigilance": [
+       "Moteur V3 en production parallèle : candidat, non promu comme moteur principal."
+      ],
+      "rang": "P1",
+      "apercu_non_calibre": false,
+      "indice_performance": {
+       "version": 4,
+       "indice": 1,
+       "sur": 2,
+       "niveau": "ATTENTION",
+       "libelle": "Attention",
+       "phrase": "Tient en moyenne, mais pas dans le pire match.",
+       "moyenne_domicile": {
+        "marque": 2.0,
+        "encaisse": 1.333
+       },
+       "moyenne_exterieur": {
+        "marque": 0.517,
+        "encaisse": 1.35
+       },
+       "pire_domicile": {
+        "marque": 4.0,
+        "encaisse": 1.0
+       },
+       "pire_exterieur": null,
+       "scenarios": [
+        {
+         "domicile": "moyen",
+         "exterieur": null,
+         "buts_domicile": 2.0,
+         "buts_exterieur": null,
+         "marge": 0.5,
+         "valide": true
+        },
+        {
+         "domicile": "pire",
+         "exterieur": null,
+         "buts_domicile": 4.0,
+         "buts_exterieur": null,
+         "marge": -1.5,
+         "valide": false
+        }
+       ]
+      },
+      "alternatives_indice": [],
+      "justification": {
+       "resume": "Probabilité calibrée 76 % contre 70 % selon la cote 1,43 · marge +8,7 % · 6 matchs au même lieu.",
+       "preuves": [
+        {
+         "type": "v3_controle_saison",
+         "texte": "Stuttgart marque moins de 2,5 buts dans 100% de ses matchs à ce lieu ; Lille encaisse moins de 2,5 buts dans 80% de ses matchs à son lieu ; Stuttgart marque moins de 2,5 buts dans 83% de ses matchs de la saison ; buts attendus de Stuttgart (moyennes simples) : 1,30"
+        },
+        {
+         "type": "v3_forme_recente",
+         "texte": "Stuttgart marque moins de 2,5 buts dans 5 de ses 6 derniers ; Lille encaisse moins de 2,5 buts dans 6 de ses 6 derniers"
+        },
+        {
+         "type": "ev_percentage",
+         "valeur": 8.7,
+         "texte": "Le prix proposé laisse 8,7 % de marge par rapport à l'estimation calibrée."
+        }
+       ],
+       "explication": null,
+       "donnees_suffisantes": true,
+       "bibliotheque": {
+        "ev_percentage": 8.7
+       }
+      }
+     }
+    }
+   }
   }
  ],
  "autres": [
@@ -906,10 +1002,10 @@
    "exterieur": "Feyenoord",
    "etat": "Évalué : aucun marché ne passe tous les filtres",
    "lignes": [
-    "Buts attendus : 3.167 – 1.563",
-    "Double chance 12 · cote 1,27 · probabilité 83 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)",
-    "Plus de 2,5 buts · cote 1,37 · probabilité 83 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)",
-    "Double chance 1X · cote 1,55 · probabilité 82 % · refusé : résultats trop irréguliers (dispersion > 1,50)"
+    "Buts attendus : 3.129 – 1.453",
+    "Double chance 12 · cote 1,28 · probabilité 83 % · refusé : résultats trop irréguliers (dispersion > 1,50)",
+    "Double chance 1X · cote 1,54 · probabilité 83 % · refusé : résultats trop irréguliers (dispersion > 1,50)",
+    "Handicap 3 choix Domicile +1 (1) : Domicile ne perd pas · cote 1,53 · probabilité 83 % · refusé : résultats trop irréguliers (dispersion > 1,50)"
    ]
   },
   {
@@ -921,10 +1017,10 @@
    "exterieur": "Sabah",
    "etat": "Évalué : aucun marché ne passe tous les filtres",
    "lignes": [
-    "Buts attendus : 1.499 – 1.84",
-    "Domicile marque moins de 3,5 buts · cote 1,55 · probabilité 91 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification",
-    "Extérieur marque plus de 0,5 but · cote 1,59 · probabilité 82 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification",
-    "Domicile encaisse au moins un but · cote 1,59 · probabilité 82 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification"
+    "Buts attendus : 1.523 – 1.794",
+    "Domicile marque moins de 3,5 buts · cote 1,55 · probabilité 91 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)",
+    "Extérieur marque plus de 0,5 but · cote 1,59 · probabilité 82 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)",
+    "Domicile encaisse au moins un but · cote 1,59 · probabilité 82 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)"
    ]
   },
   {
@@ -963,10 +1059,10 @@
    "exterieur": "Man City",
    "etat": "Évalué : aucun marché ne passe tous les filtres",
    "lignes": [
-    "Buts attendus : 2.366 – 1.464",
-    "Moins de 5,5 buts · cote 1,26 · probabilité 80 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification",
-    "Double chance 1X · cote 1,32 · probabilité 74 % · refusé : marge insuffisante",
-    "Handicap Domicile +0,5 : Domicile ne perd pas · cote 1,31 · probabilité 74 % · refusé : marge insuffisante"
+    "Buts attendus : 2.299 – 1.379",
+    "Moins de 5,5 buts · cote 1,26 · probabilité 82 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification",
+    "Double chance 1X · cote 1,34 · probabilité 77 % · refusé : marge insuffisante",
+    "Handicap Domicile +0,5 : Domicile ne perd pas · cote 1,33 · probabilité 77 % · refusé : marge insuffisante"
    ]
   },
   {
@@ -1021,8 +1117,95 @@
    "lignes": [
     "Buts attendus : 1.837 – 1.265",
     "Moins de 4,5 buts · cote 1,29 · probabilité 79 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)",
-    "Domicile marque moins de 2,5 buts · cote 1,53 · probabilité 67 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)",
-    "Extérieur marque plus de 0,5 but · cote 1,37 · probabilité 66 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)"
+    "Domicile marque moins de 2,5 buts · cote 1,54 · probabilité 67 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)",
+    "Extérieur marque plus de 0,5 but · cote 1,39 · probabilité 66 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)"
+   ]
+  },
+  {
+   "match_id": "63y0emj76tieigudf4etpj3mc",
+   "date": "2026-12-09",
+   "heure": "18:45",
+   "competition": "Europe : Ligue des Champions Phase de Ligue",
+   "domicile": "S. Bratislava",
+   "exterieur": "Shakhtar",
+   "etat": "Évalué : aucun marché ne passe tous les filtres",
+   "lignes": [
+    "Buts attendus : 1.198 – 1.502",
+    "Extérieur marque moins de 2,5 buts · cote 1,39 · probabilité 80 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification",
+    "Handicap Domicile +1,5 : Domicile ne perd pas par 2 buts ou plus · cote 1,46 · probabilité 78 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification",
+    "Handicap 3 choix Domicile +2 (1) : Domicile ne perd pas par 2 buts ou plus · cote 1,45 · probabilité 78 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification"
+   ]
+  },
+  {
+   "match_id": "65i87i68uf273xpm2n1et6oes",
+   "date": "2026-12-09",
+   "heure": "21:00",
+   "competition": "Europe : Ligue des Champions Phase de Ligue",
+   "domicile": "Arsenal",
+   "exterieur": "Real Madrid",
+   "etat": "Évalué : aucun marché ne passe tous les filtres",
+   "lignes": [
+    "Buts attendus : 1.787 – 1.391",
+    "Double chance 12 · cote 1,27 · probabilité 74 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)",
+    "Double chance 1X · cote 1,42 · probabilité 65 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)",
+    "Handicap Domicile +0,5 : Domicile ne perd pas · cote 1,41 · probabilité 65 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification ; résultats trop irréguliers (dispersion > 1,50)"
+   ]
+  },
+  {
+   "match_id": "656wrfly0l2s56edjyrq11tsk",
+   "date": "2026-12-09",
+   "heure": "21:00",
+   "competition": "Europe : Ligue des Champions Phase de Ligue",
+   "domicile": "Dortmund",
+   "exterieur": "Inter",
+   "etat": "Évalué : aucun marché ne passe tous les filtres",
+   "lignes": [
+    "Buts attendus : 1.745 – 1.56",
+    "Double chance 12 · cote 1,29 · probabilité 74 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification",
+    "Moins de 4,5 buts · cote 1,32 · probabilité 74 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification",
+    "Domicile marque moins de 2,5 buts · cote 1,27 · probabilité 73 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification"
+   ]
+  },
+  {
+   "match_id": "649bzfsjdlwve4crlwpdxbf2s",
+   "date": "2026-12-09",
+   "heure": "21:00",
+   "competition": "Europe : Ligue des Champions Phase de Ligue",
+   "domicile": "LASK",
+   "exterieur": "Fenerbahce",
+   "etat": "Non évalué : historique insuffisant",
+   "lignes": [
+    "LASK : 2 matchs européen à domicile (3 minimum)"
+   ]
+  },
+  {
+   "match_id": "64vp2dllery7ddy5drw3jwis4",
+   "date": "2026-12-09",
+   "heure": "21:00",
+   "competition": "Europe : Ligue des Champions Phase de Ligue",
+   "domicile": "Liverpool",
+   "exterieur": "FC Porto",
+   "etat": "Évalué : aucun marché ne passe tous les filtres",
+   "lignes": [
+    "Buts attendus : 1.632 – 1.497",
+    "Moins de 4,5 buts · cote 1,27 · probabilité 79 % · refusé : double contrôle non passé ou marché non couvert ; marge insuffisante ; pas de justification",
+    "Handicap Extérieur +1,5 : Extérieur ne perd pas par 2 buts ou plus · cote 1,62 · probabilité 79 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification",
+    "Handicap 3 choix Domicile −2 (2) : Extérieur ne perd pas par 2 buts ou plus · cote 1,61 · probabilité 79 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification"
+   ]
+  },
+  {
+   "match_id": "65tlrhsa675ucn2erma528owk",
+   "date": "2026-12-09",
+   "heure": "21:00",
+   "competition": "Europe : Ligue des Champions Phase de Ligue",
+   "domicile": "PSV Eindhoven",
+   "exterieur": "Atl. Madrid",
+   "etat": "Évalué : aucun marché ne passe tous les filtres",
+   "lignes": [
+    "Buts attendus : 1.904 – 1.627",
+    "Handicap Domicile +1,5 : Domicile ne perd pas par 2 buts ou plus · cote 1,32 · probabilité 82 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification",
+    "Handicap 3 choix Domicile +2 (1) : Domicile ne perd pas par 2 buts ou plus · cote 1,31 · probabilité 82 % · refusé : double contrôle non passé ou marché non couvert ; pas de justification",
+    "Double chance 12 · cote 1,27 · probabilité 78 % · refusé : marge insuffisante"
    ]
   }
  ]
