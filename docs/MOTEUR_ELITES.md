@@ -6,7 +6,7 @@ Un marché par onglet, chacun avec sa propre règle à seuils (sans probabilité
 - 1X +1,5 buts : combiné « l'équipe qui reçoit ne perd pas ET 2 buts ou plus », règle propre à Élites trouvée par une étude semblable à celle de la victoire à domicile (section dédiée).
 - +1,5 buts : **exactement la sélection de l'onglet Catégories d'Analyse Verdict** pour le marché « Plus de 1,5 » (`docs/CATEGORIES_INTERVALLES.md`), voir la section dédiée.
 
-Code : `moteur_elites/` (`regle.py` la règle victoire domicile, `etude.py` son étude, `plus15.py` la sélection +1,5, `suivi.py` le journal et la page). Paramètres : `moteur_elites/parametres.json`. Page : `pronostics_elites.html` (+ `archetype_elites.js` ; cartes construites comme celles de Megapower et Omega : même en-tête, même repli, même historique des équipes, drapeaux), qui lit `data/elites/pronostics.json` sans rien calculer. Autonome : aucun lien avec les autres moteurs, le Journal ni le générateur de tickets.
+Code : `moteur_elites/` (`regle.py` la règle victoire domicile, `etude.py` son étude, `plus15.py` la sélection +1,5, `suivi.py` le journal et la page). Paramètres : `moteur_elites/parametres.json`. Page : `pronostics_elites.html` (+ `archetype_elites.js` ; cartes **identiques à celles d'Analyse Verdict, onglet Catégories** (Patrick, 07/12/2026) : bandeau des marchés retenus avec leur cote, la règle remplie en une phrase, la ligne de pari « réussi k sur n » avec sa jauge, puis, carte dépliée, le tableau « Les deux équipes » (xG) et « Derniers matchs » avec les onglets À domicile / À l'extérieur / H2H ; mêmes feuilles de style `af-p1.css` et `af-verif.css`), qui lit `data/elites/pronostics.json` sans rien calculer. Autonome : aucun lien avec les autres moteurs, le Journal ni le générateur de tickets.
 
 ## La règle (valeurs de Patrick, version `elites-1`)
 
@@ -72,7 +72,7 @@ Saisons 2021-24 (période d'où viennent les seuils) : 82,9 % sur 492 ; 2024-26 
 Règle (`regle.evaluer_1x15`, paramètres `un_x_plus15` de `parametres.json`, version `elites-1x15-1`) : les **4 conditions de la victoire à domicile** (mêmes paramètres), plus
 - au moins **80 %** des 12 derniers matchs de l'équipe qui reçoit, chez elle, avec **2 buts ou plus au total** (5 matchs minimum, borne incluse) ;
 - cote BetPawa du **plus de 2,5 buts sous 1,60** (1,60 exclu ; sans cote, aucun pari).
-Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus. Cote affichée : celle du combiné BetPawa (`dc_total_1.5`, « 1N|plus »), pour information ; absente si BetPawa ne la propose pas (le match reste retenu).
+Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus. Cote affichée : celle du combiné BetPawa (`dc_total_1.5`, « 1N|plus »). **Sans cote BetPawa du combiné, le match n'est pas retenu** (Patrick, 07/12/2026 ; `regle.exiger_cote_combine`, en production seulement : Football-Data n'a pas cette cote, l'étude ne l'applique pas).
 
 Étude (mêmes 28 350 matchs Football-Data, `etude.py` → `un_x_plus15` de `docs/elites_etude.json`) :
 
@@ -87,7 +87,7 @@ Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus. Cote aff
 
 Par saison : 85,7 / 89,4 / 86,5 / 87,6 / 89,2 % ; 21-22 à 23-24 : 87,2 % sur 304 ; 24-25 et 25-26 : 88,4 % sur 172. Pire série : 2 échecs d'affilée. Environ 95 matchs par saison.
 Ce qu'avaient en commun les matchs perdus à l'étape 607 : surtout des victoires 1-0 (44, un seul but) et des défaites (35) ; l'équipe qui reçoit jouait chez elle des matchs moins riches en buts (84 % de matchs à 2 buts ou plus contre 88 % pour les gagnés ; 76 % de réussite dans le quart le plus bas) et sa cote était plus haute. D'où la dernière condition. Sur les 476 : 32 victoires 1-0, 7 nuls 0-0, 20 défaites.
-Rejeu sur l'archive ARCHETYPE avec les cotes BetPawa (11/10 → 05/12/2026, `python -m moteur_elites.suivi rejeu`) : 37 sur 42 (88,1 %), cote moyenne du combiné 1,21 (quand BetPawa la donne). Rejeu, pas un bilan réel.
+Rejeu sur l'archive ARCHETYPE avec les cotes BetPawa (`python -m moteur_elites.suivi rejeu`) : 23 sur 25 (92,0 %) du 25/10 au 05/12/2026 avec la cote du combiné exigée, cote moyenne 1,21 (37 sur 42 sans exiger cette cote). Rejeu, pas un bilan réel.
 Limites : cotes Football-Data (moyenne du marché), pas BetPawa ; championnats européens seulement ; seuils choisis en regardant toutes les saisons. Tout match retenu ici est aussi retenu en victoire à domicile.
 
 ## Onglet +1,5 buts (sélection de l'onglet Catégories)
@@ -104,6 +104,10 @@ Les seuils 47 % / 44 % sont ceux appris par l'étude de Catégories : plus stric
 Chiffres de l'étude (repris de Catégories, affichés à part) : 79,2 % sur 664 matchs jamais vus (2017-2020), 82,0 % sur 815 (2025-26), 81,6 % sur 125 avec la cote 1,24 ou plus.
 
 Journal : une ligne par match ET par marché (`marche` = `victoire_domicile`, `plus_1_5` ou `dc_plus_1_5` ; une ancienne ligne sans `marche` vaut victoire domicile). Un +1,5 déjà gelé qui n'est plus retenu avant le coup d'envoi reçoit une ligne « ecarte ». Gagné : victoire domicile si buts domicile > buts extérieur ; +1,5 si 2 buts ou plus ; 1X +1,5 si buts domicile ≥ buts extérieur et 2 buts ou plus. Bilan réel par onglet (`tout`, `victoire_domicile`, `plus_1_5`, `dc_plus_1_5`).
+
+## Cartes (données d'Analyse Verdict)
+
+`plus15.selection` passe chaque match à venir par `verif_pronostic.fiche_match` ; pour chacun il garde la carte d'Analyse Verdict (`equipes`, `buts_attendus`, `xg_source`, `derniers_matchs` avec H2H) et la ligne de pari au format d'Analyse Verdict (`constat`) pour la victoire à domicile (`1`) et le combiné (`1N&total_plus_1.5`) ; le +1,5 reprend la ligne de l'onglet Catégories. Ces données sont gelées dans la fiche (`vf`, `pari`). Une fiche déjà gelée sans carte reçoit UNE ligne de plus quand la carte arrive (même décision) ; la décision ne dépend jamais de la carte.
 
 ## Production : journal gelé (`data/elites/journal.jsonl`)
 

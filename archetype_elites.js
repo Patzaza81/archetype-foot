@@ -1,126 +1,151 @@
 // Page du moteur ÉLITES (onglets Tout, Victoire domicile, +1,5 buts, 1X +1,5 buts) : lecture seule de data/elites/pronostics.json (écrit par `python -m moteur_elites.suivi`).
-// Cartes construites comme celles des autres moteurs (Megapower, Omega) : même en-tête, même repli, même historique des équipes. Aucun calcul ici.
+// Cartes construites exactement comme celles d'Analyse Verdict (onglet Catégories). Aucun calcul ici.
 const EL_CLE_THEME = "archetype_theme_nuit";
+let EL_DONNEES = null;
 function elE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function elPct(x, d = 0) { const n = Number(x); return x != null && Number.isFinite(n) ? (n * 100).toFixed(d).replace(".", ",") + " %" : "—"; }
 function elNb(x, d = 2) { const n = Number(x); return x != null && Number.isFinite(n) ? n.toFixed(d).replace(".", ",") : "—"; }
 function elSigne(x) { const n = Number(x); return x != null && Number.isFinite(n) ? (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(2).replace(".", ",") : "—"; }
 function elJourLong(iso) { if (!iso) return ""; const [a, m, j] = String(iso).split("-"); return `${j}/${m}/${a}`; }
-function elHoraire(ko) {          // coup d'envoi UTC -> heure du Cameroun (UTC+1)
-  const d = new Date(ko);
-  if (Number.isNaN(d.getTime())) return { heure: "", date: "", jour: "" };
-  const l = new Date(d.getTime() + 3600000);
-  const p = (n) => String(n).padStart(2, "0");
-  const jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
-  return { heure: `${p(l.getUTCHours())}:${p(l.getUTCMinutes())}`, date: `${p(l.getUTCDate())}/${p(l.getUTCMonth() + 1)}`, jour: jours[l.getUTCDay()] };
-}
-function elLigne(f) {
-  const badge = f.resultat ? `<span class="om-badge om-${elE(f.resultat)}">${f.resultat === "WIN" ? "GAGNÉ" : "PERDU"}</span>` : "";
-  const nom = f.marche === "plus_1_5" ? "Plus de 1,5 buts" : f.marche === "dc_plus_1_5" ? `${elE(f.domicile)} ou nul, et plus de 1,5 buts` : `Victoire ${elE(f.domicile)}`;
-  return `<div class="mp-pari-fort"><span class="mp-pari-nom">${nom}</span><span class="mp-pari-droite">${badge}<b class="mp-cote">${elNb(f.cote)}</b></span></div>`;
-}
-function elRes(m, e) { return m > e ? ["V", "om-v"] : m < e ? ["D", "om-d"] : ["N", "om-n"]; }
-function elJourCourt(iso) { const d = new Date(`${iso}T12:00:00`); return Number.isNaN(d.getTime()) ? elE(iso || "") : elE(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }).replace(/\./g, "")); }
-function elEquipe(nom, lieu, liste, domicile) {
-  const l = Array.isArray(liste) ? liste : [];
-  const moy = (k) => (l.length ? (l.reduce((a, x) => a + Number(x[k] || 0), 0) / l.length).toFixed(1).replace(".", ",") : "—");
-  const lignes = l.map((x) => {
-    const [lettre, cls] = elRes(x.marques, x.encaisses), m = Number(x.marques), e = Number(x.encaisses);
-    const score = domicile ? `<b>${m}</b> – ${e}` : `${e} – <b>${m}</b>`;
-    return `<li class="om-dm"><span class="om-dm-date">${elJourCourt(x.date)}</span><span class="om-dm-adv">${elE(x.adversaire || "Adversaire inconnu")}</span><span class="om-dm-score">${score}</span><span class="om-dm-res ${cls}">${lettre}</span></li>`;
-  }).join("");
-  return `<div class="om-dm-eq"><div class="om-dm-tete"><span class="om-dm-nom">${elE(nom)}</span><span class="om-dm-lieu">${lieu} · ${l.length} match${l.length > 1 ? "s" : ""}</span></div>` +
-    (l.length ? `<div class="om-dm-puces"><span>Marque <b>${moy("marques")}</b></span><span>Encaisse <b>${moy("encaisses")}</b></span></div><ul class="om-dm-liste">${lignes}</ul>` : `<p class="om-info">Matchs indisponibles.</p>`) + `</div>`;
-}
-function elHistorique(f) {
-  const d = f.derniers_matchs || f.derniers || {};
-  if (!(d.dom && d.dom.length) && !(d.ext && d.ext.length)) return "";
-  return `<div class="om-bloc"><div class="om-bloc-titre">Historique des équipes</div><div class="om-dm-grille">` +
-    elEquipe(f.domicile, "À domicile", d.dom, true) + elEquipe(f.exterieur, "À l'extérieur", d.ext, false) + `</div></div>`;
-}
 function elTable(titre, note, entetes, lignes) {
   return `<div class="om-bloc"><div class="om-bloc-titre">${titre}</div>${note ? `<div class="om-info">${note}</div>` : ""}<div class="mp-table-zone"><table class="om-table"><tr>${entetes.map((e) => `<th>${e}</th>`).join("")}</tr>${lignes.join("")}</table></div></div>`;
 }
 let EL_PARAMS = null;
-function elDetail(f) {
-  const p = EL_PARAMS || {}, c = f.conditions || {}, d = f.dom || {}, x = f.ext || {};
-  const ok = (v) => (v ? `<span class="el-ok">✓</span>` : `<span class="el-non">✗</span>`);
-  const lignes = [
-    `<tr><td style="text-align:left">Écart de buts marqués</td><td>${elSigne(f.ecart_marques)}</td><td>${elSigne(p.ecart_marques_min)} ou plus</td><td>${ok(c.ecart_marques)}</td></tr>`,
-    `<tr><td style="text-align:left">Écart de buts encaissés</td><td>${elSigne(f.ecart_encaisses)}</td><td>${elSigne(p.ecart_encaisses_max)} ou moins</td><td>${ok(c.ecart_encaisses)}</td></tr>`,
-    `<tr><td style="text-align:left">${elE(f.domicile)} gagne chez lui</td><td>${elPct(d.victoires)}</td><td>${elPct(p.victoires_domicile_min)} ou plus</td><td>${ok(c.victoires_domicile)}</td></tr>`,
-    `<tr><td style="text-align:left">Cote BetPawa</td><td>${elNb(f.cote)}</td><td>moins de ${elNb(p.cote_max_exclue)}</td><td>${ok(c.cote)}</td></tr>`,
-  ];
-  const moy = [
-    `<tr><td style="text-align:left">${elE(f.domicile)} à domicile</td><td>${d.n ?? "—"}</td><td>${elNb(d.marques)}</td><td>${elNb(d.encaisses)}</td><td>${elPct(d.victoires)}</td></tr>`,
-    `<tr><td style="text-align:left">${elE(f.exterieur)} à l'extérieur</td><td>${x.n ?? "—"}</td><td>${elNb(x.marques)}</td><td>${elNb(x.encaisses)}</td><td>${elPct(x.victoires)}</td></tr>`,
-  ];
-  return elTable("Victoire à domicile : les 4 conditions", "", ["Condition", "Ce match", "Exigé", ""], lignes) +
-    elTable("Les moyennes", `${p.fenetre || 12} derniers matchs de la saison au même lieu, avant le match.`, ["Équipe", "Matchs", "Marqués", "Encaissés", "Victoires"], moy);
+// ---------- Cartes : construites EXACTEMENT comme celles d'Analyse Verdict (archetype_verif.js : carte, ligne, tableau, derniers ; onglet Catégories) ----------
+// Les données de carte (tableau des équipes, derniers matchs avec H2H, ligne de pari « réussi k sur n ») sont calculées par le code d'Analyse Verdict
+// au moment du gel (moteur_elites/plus15.py) et lues ici telles quelles (fiche.vf, fiche.pari).
+const fr = (x, d) => (x != null && Number.isFinite(Number(x)) ? Number(x).toFixed(d == null ? 2 : d).replace(".", ",") : "—");
+const maj1 = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
+function jourFr(iso) {
+  const d = new Date(`${iso}T12:00:00`); if (Number.isNaN(d.getTime())) return iso || "";
+  const t = d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").trim(); return t.charAt(0).toUpperCase() + t.slice(1);
 }
-function elDetail1x15(f) {
-  const p = EL_PARAMS || {}, q = p.un_x_plus15 || {}, c = f.conditions || {}, d = f.dom || {}, x = f.ext || {};
-  const ok = (v) => (v ? `<span class="el-ok">✓</span>` : `<span class="el-non">✗</span>`);
-  const lignes = [
-    `<tr><td style="text-align:left">Écart de buts marqués</td><td>${elSigne(f.ecart_marques)}</td><td>${elSigne(p.ecart_marques_min)} ou plus</td><td>${ok(c.ecart_marques)}</td></tr>`,
-    `<tr><td style="text-align:left">Écart de buts encaissés</td><td>${elSigne(f.ecart_encaisses)}</td><td>${elSigne(p.ecart_encaisses_max)} ou moins</td><td>${ok(c.ecart_encaisses)}</td></tr>`,
-    `<tr><td style="text-align:left">${elE(f.domicile)} gagne chez lui</td><td>${elPct(d.victoires)}</td><td>${elPct(p.victoires_domicile_min)} ou plus</td><td>${ok(c.victoires_domicile)}</td></tr>`,
-    `<tr><td style="text-align:left">Matchs de ${elE(f.domicile)} chez lui avec 2 buts ou plus</td><td>${elPct(d.deux_buts)}</td><td>${elPct(q.matchs_2_buts_domicile_min)} ou plus</td><td>${ok(c.matchs_2_buts_domicile)}</td></tr>`,
-    `<tr><td style="text-align:left">Cote BetPawa victoire ${elE(f.domicile)}</td><td>${elNb(f.cote_domicile)}</td><td>moins de ${elNb(p.cote_max_exclue)}</td><td>${ok(c.cote)}</td></tr>`,
-    `<tr><td style="text-align:left">Cote BetPawa plus de 2,5 buts</td><td>${elNb(f.cote_plus_2_5)}</td><td>moins de ${elNb(q.cote_plus_2_5_max_exclue)}</td><td>${ok(c.cote_plus_2_5)}</td></tr>`,
-  ];
-  const moy = [
-    `<tr><td style="text-align:left">${elE(f.domicile)} à domicile</td><td>${d.n ?? "—"}</td><td>${elNb(d.marques)}</td><td>${elNb(d.encaisses)}</td><td>${elPct(d.victoires)}</td><td>${elPct(d.deux_buts)}</td></tr>`,
-    `<tr><td style="text-align:left">${elE(f.exterieur)} à l'extérieur</td><td>${x.n ?? "—"}</td><td>${elNb(x.marques)}</td><td>${elNb(x.encaisses)}</td><td>${elPct(x.victoires)}</td><td>${elPct(x.deux_buts)}</td></tr>`,
-  ];
-  const note = f.cote ? `Cote BetPawa du combiné « 1X et plus de 1,5 » : ${elNb(f.cote)}.` : `BetPawa ne proposait pas la cote du combiné « 1X et plus de 1,5 » à la dernière analyse.`;
-  return elTable("1X et plus de 1,5 buts : les 6 conditions", note, ["Condition", "Ce match", "Exigé", ""], lignes) +
-    elTable("Les moyennes", `${p.fenetre || 12} derniers matchs de la saison au même lieu, avant le match.`, ["Équipe", "Matchs", "Marqués", "Encaissés", "Victoires", "2 buts ou plus"], moy);
+function jourCourt(iso) {
+  const d = new Date(`${iso}T12:00:00`); if (Number.isNaN(d.getTime())) return elE(iso || "");
+  return elE(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }).replace(/\./g, ""));
 }
-function elBorne(c) {
-  const b = c.bas != null ? `${elNb(c.bas)} ou plus` : "", h = c.haut != null ? `moins de ${elNb(c.haut)}` : "";
-  return b && h ? `${b}, ${h}` : b || h;
+function horaire(ko) {           // UTC -> heure du Cameroun (UTC+1)
+  const d = ko ? new Date(ko) : null; if (!d || Number.isNaN(d.getTime())) return { heure: "—", date: "" };
+  const c = new Date(d.getTime() + 3600000); return { heure: c.toISOString().slice(11, 16).replace(":", "h"), date: jourFr(c.toISOString().slice(0, 10)) };
 }
-function elDetailPlus15(f) {
-  const cat = f.categorie || {}, conds = cat.conditions || [];
-  const ok = `<span class="el-ok">✓</span>`;
-  const lignes = conds.map((c) => `<tr><td style="text-align:left">${elE(c.libelle || c.variable)}</td><td>${elNb(c.valeur)}</td><td>${elE(elBorne(c))}</td><td>${ok}</td></tr>`);
-  lignes.push(`<tr><td style="text-align:left">Cote BetPawa</td><td>${elNb(f.cote)}</td><td>1,24 ou plus</td><td>${ok}</td></tr>`);
-  const vus = cat.vus || [];
-  const note = `Sélection de l'onglet Catégories d'Analyse Verdict, reprise telle quelle.` + (vus.length ? ` Sur les matchs jamais vus de son étude : ${vus[0]} réussis sur ${vus[1]} (${elPct(cat.taux_vu, 1)}).` : "") +
-    (f.verdict ? ` Verdict Analyse Verdict : ${elE(String(f.verdict).toLowerCase())}.` : "");
-  return elTable("Plus de 1,5 buts : la règle", note, ["Condition", "Ce match", "Exigé", ""], lignes);
+const EL_LIBELLES = { victoire_domicile: (f) => `${f.domicile} gagne`, plus_1_5: () => "Plus de 1,5 buts", dc_plus_1_5: (f) => `${f.domicile} ou nul et Plus de 1,5 buts` };
+function elPari(f) {             // ligne de pari au format d'Analyse Verdict ; la cote et le résultat sont ceux qu'Élites a gelés
+  const p = { ...(f.pari || {}), libelle: (f.pari && f.pari.libelle) || EL_LIBELLES[f.marche](f), cote: f.cote };
+  if (f.resultat) p.gagne = f.resultat === "WIN";
+  return p;
+}
+function elLigne(p, fini) {
+  const badge = fini && p.gagne != null ? `<span class="om-badge om-${p.gagne ? "WIN" : "LOSS"}">${p.gagne ? "GAGNÉ" : "PERDU"}</span>` : "";
+  const R = Array.isArray(p.reussite_dom) && Array.isArray(p.reussite_ext), pct = R ? Math.round(Number(p.taux) * 100) : null;
+  const sous = R ? `<small class="om-sous">Réussi ${p.reussite_dom[0]} sur ${p.reussite_dom[1]} (domicile) et ${p.reussite_ext[0]} sur ${p.reussite_ext[1]} (extérieur)${p.lecture_xg ? " · " + elE(maj1(p.lecture_xg)) : ""}</small>` : "";
+  return `<div class="vf-pari"><div class="om-ligne"><span>${elE(p.libelle)}${sous}</span>` +
+    `<span class="vf-droite"><span class="om-cote">Cote ${fr(p.cote)}</span> ${badge}</span></div>` +
+    (R ? `<div class="vf-taux"><div class="om-jauge"><i style="width:${pct}%"></i></div><span>${pct} %</span></div>` : "") + `</div>`;
+}
+const bornes = (c) => (c.bas != null && c.haut != null ? `entre ${fr(c.bas)} et ${fr(c.haut)}` : c.bas != null ? `à partir de ${fr(c.bas)}` : `sous ${fr(c.haut)}`);
+function elEtudeVD() { const e = EL_DONNEES && EL_DONNEES.etude; return e && e.etapes ? e.etapes[e.etapes.length - 1] : null; }
+function elEtude1x15() { const e = EL_DONNEES && EL_DONNEES.etude && EL_DONNEES.etude.un_x_plus15; return e && e.etapes ? e.etapes[e.etapes.length - 1] : null; }
+function elTauxEtude(marche) {   // réussite de l'étude de chaque marché : ordonne les marchés d'une carte, du plus sûr au moins sûr
+  const x = marche === "victoire_domicile" ? elEtudeVD() : marche === "dc_plus_1_5" ? elEtude1x15() : EL_DONNEES && EL_DONNEES.etude_plus15 && EL_DONNEES.etude_plus15.avec_cote;
+  return x ? Number(x.reussite) : 0;
+}
+function elPhrase(f) {           // la règle remplie, en une phrase (même présentation que l'onglet Catégories)
+  const p = EL_PARAMS || {}, q = p.un_x_plus15 || {}, c = f.dom || {};
+  if (f.marche === "plus_1_5") {
+    const C = (f.pari && f.pari.categorie) || f.categorie; if (!C) return "";
+    return `<div class="om-info">Ce match tombe dans un intervalle retenu (seuil ${elE(Math.round(C.seuil * 100))} % pour ce marché) : ${(C.conditions || []).map((k) => `${elE(k.libelle)} <b>${fr(k.valeur)}</b> (${bornes(k)})`).join(" ; ")}. ` +
+      `Dans cet intervalle, matchs jamais vus : <b>${elE((C.vus || [])[0])}</b> réussis sur <b>${elE((C.vus || [])[1])}</b> (${C.taux_vu == null ? "—" : Math.round(C.taux_vu * 100) + " %"}, borne basse ${C.marge == null ? "—" : Math.round(C.marge * 100) + " %"}).</div>`;
+  }
+  const base = `écart de buts marqués <b>${elSigne(f.ecart_marques)}</b> (à partir de ${elSigne(p.ecart_marques_min)}) ; écart de buts encaissés <b>${elSigne(f.ecart_encaisses)}</b> (${elSigne(p.ecart_encaisses_max)} ou moins) ; ` +
+    `${elE(f.domicile)} gagne chez lui <b>${elPct(c.victoires)}</b> (${elPct(p.victoires_domicile_min)} ou plus) ; cote de la victoire à domicile <b>${fr(f.marche === "dc_plus_1_5" ? f.cote_domicile : f.cote)}</b> (sous ${fr(p.cote_max_exclue)})`;
+  const etude = (x, n) => (x ? ` Dans l'étude sur 5 saisons, ${n} : <b>${elE(x.gagnes)}</b> réussis sur <b>${elE(x.n)}</b> (${Math.round(x.reussite * 100)} %).` : "");
+  if (f.marche === "dc_plus_1_5") {
+    return `<div class="om-info">Ce match remplit la règle Élites du combiné : ${base} ; matchs de ${elE(f.domicile)} chez lui avec 2 buts ou plus <b>${elPct(c.deux_buts)}</b> (${elPct(q.matchs_2_buts_domicile_min)} ou plus) ; ` +
+      `cote du plus de 2,5 buts <b>${fr(f.cote_plus_2_5)}</b> (sous ${fr(q.cote_plus_2_5_max_exclue)}).${etude(elEtude1x15(), "1X et plus de 1,5")}</div>`;
+  }
+  return `<div class="om-info">Ce match remplit la règle Élites de la victoire à domicile : ${base}.${etude(elEtudeVD(), "victoire à domicile")}</div>`;
+}
+function elResume(m, L) {        // carte repliée : les marchés retenus (bandeau), la règle du plus sûr, sa ligne de pari
+  const fini = m.statut === "termine", P = L.map(elPari), p = P[0];
+  const badge = (q) => (fini && q.gagne != null ? ` <span class="om-badge om-${q.gagne ? "WIN" : "LOSS"}">${q.gagne ? "GAGNÉ" : "PERDU"}</span>` : "");
+  const bandeau = `<div class="vf-cat-marches" role="list" aria-label="Marchés retenus pour ce match">${P.map((q) => `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${elE(q.libelle)}</span><span class="vf-cat-cote">Cote ${fr(q.cote)}</span>${badge(q)}</span>`).join("")}</div>`;
+  return bandeau + elPhrase(L[0]) + `<div class="om-bloc vf-famille vf-meilleur"><div class="om-bloc-titre">Marché le plus sûr d'Élites</div>${elLigne(p, fini)}</div>`;
+}
+function elListes(m, L) {        // carte dépliée : tous les marchés retenus du match, du plus sûr au moins sûr
+  return L.length > 1 ? `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Marchés retenus par Élites (${L.length}) · du plus sûr au moins sûr</div>${L.map((f) => elLigne(elPari(f), m.statut === "termine") + elPhrase(f)).join("")}</div>` : "";
+}
+function tableau(m) {
+  const q = m.equipes; if (!q) return "";
+  const d = q.dom || {}, x = q.ext || {}, c = q.championnat || {};
+  const estime = m.xg_source === "estimé", ap = (q, v) => (v == null ? "—" : (q.xg_est ? "≈ " : "") + fr(v));
+  const xgChamp = c.xg != null ? (c.xg_est ? "≈ " : "") + fr(c.xg) : "—";
+  const signe = (q) => (q.ecart_xg == null ? "—" : (q.xg_est ? "≈ " : "") + (q.ecart_xg >= 0 ? "+" : "−") + fr(Math.abs(q.ecart_xg)));
+  let h = `<div class="om-bloc"><div class="om-bloc-titre">Les deux équipes (saison entière, ${elE(d.n ?? "—")} et ${elE(x.n ?? "—")} matchs)</div><table class="om-table"><tr><th></th><th>${elE(m.domicile)}</th><th>${elE(m.exterieur)}</th><th>Moyenne du championnat</th></tr>` +
+    `<tr><td>xG créés par match</td><td>${ap(d, d.xg_cree)}</td><td>${ap(x, x.xg_cree)}</td><td>${xgChamp}</td></tr>` +
+    `<tr><td>xG concédés par match</td><td>${ap(d, d.xg_concede)}</td><td>${ap(x, x.xg_concede)}</td><td>—</td></tr>` +
+    `<tr><td>Buts marqués par match</td><td>${fr(d.buts_marques, 1)}</td><td>${fr(x.buts_marques, 1)}</td><td>${fr(c.buts, 1)}</td></tr>` +
+    `<tr><td>Buts encaissés par match</td><td>${fr(d.buts_encaisses, 1)}</td><td>${fr(x.buts_encaisses, 1)}</td><td>${fr(c.buts, 1)}</td></tr>` +
+    `<tr><td>Écart xG (créés − concédés)</td><td><b>${signe(d)}</b></td><td><b>${signe(x)}</b></td><td></td></tr></table>`;
+  if (m.buts_attendus) h += `<div class="om-info">${estime ? "xG estimé avec les buts de la saison (Matchendirect), formule apprise sur Football-Data" : "Buts attendus d'après le xG de la saison"}, avantage du terrain compris : <b>${fr(m.buts_attendus[0], 1)} – ${fr(m.buts_attendus[1], 1)}</b>.</div>`;
+  else h += `<div class="om-info">xG indisponible : trop peu de matchs pour l'estimer.</div>`;
+  if (estime || d.xg_est || x.xg_est) h += `<div class="om-info">≈ = xG estimé (le xG manque) : formule apprise sur les équipes Football-Data, appliquée aux buts de la saison.</div>`;
+  return h + `</div>`;
+}
+const ONGLETS_DM = [["dom", "À domicile"], ["ext", "À l'extérieur"], ["h2h", "H2H"]];
+function derniers(m) {
+  const d = m.derniers_matchs || {}, L = (k) => (Array.isArray(d[k]) ? d[k] : []);
+  if (!["dom", "ext", "dom_ext", "ext_dom", "h2h"].some((k) => L(k).length)) return "";
+  const lignes = (l) => l.map((x) => {
+    const a = Number(x.marques), b = Number(x.encaisses), lettre = a > b ? "V" : a < b ? "D" : "N", cls = a > b ? "om-v" : a < b ? "om-d" : "om-n";
+    const score = x.dom ? `<b>${a}</b> – ${b}` : `${b} – <b>${a}</b>`;
+    return `<li class="om-dm" data-date="${elE(x.date)}"><span class="om-dm-date">${jourCourt(x.date)}</span><span class="om-dm-adv">${elE(x.adv || "Adversaire inconnu")}</span><span class="om-dm-score">${score}</span><span class="om-dm-res ${cls}">${lettre}</span></li>`;
+  }).join("");
+  const panneau = (l, vide) => {
+    const moy = (k) => (l.length ? l.reduce((s, x) => s + Number(x[k] || 0), 0) / l.length : NaN);
+    return l.length ? `<div class="om-dm-puces"><span>Marque <b>${fr(moy("marques"), 1)}</b></span><span>Encaisse <b>${fr(moy("encaisses"), 1)}</b></span><span>${l.length} match${l.length > 1 ? "s" : ""}</span></div><ul class="om-dm-liste">${lignes(l)}</ul>` : `<p class="om-vide">${vide}</p>`;
+  };
+  const eq = (nom, defaut, ens) => `<div class="om-dm-eq"><div class="om-dm-tete"><span class="om-dm-nom">${elE(nom)}</span></div>` +
+    `<div class="om-onglets" role="tablist">${ONGLETS_DM.map(([k, t]) => `<button type="button" class="om-onglet${k === defaut ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === defaut}" data-onglet="${k}">${t}</button>`).join("")}</div>` +
+    ONGLETS_DM.map(([k]) => `<div class="om-dm-panneau" data-panneau="${k}"${k === defaut ? "" : " hidden"}>${panneau(ens[k], k === "h2h" ? "Aucune confrontation trouvée dans les données." : "Matchs indisponibles.")}</div>`).join("") + `</div>`;
+  const li = (liste, dom) => liste.map((x) => ({ date: x.date, adv: x.adversaire, marques: x.marques, encaisses: x.encaisses, dom }));
+  const h2h = L("h2h");
+  const ensDom = { dom: li(L("dom"), true), ext: li(L("dom_ext"), false), h2h: h2h.map((x) => ({ date: x.date, adv: m.exterieur, marques: x.marques, encaisses: x.encaisses, dom: x.domicile })) };
+  const ensExt = { dom: li(L("ext_dom"), true), ext: li(L("ext"), false), h2h: h2h.map((x) => ({ date: x.date, adv: m.domicile, marques: x.encaisses, encaisses: x.marques, dom: !x.domicile })) };
+  return `<div class="om-bloc"><div class="om-bloc-titre">Derniers matchs</div><div class="om-dm-grille">${eq(m.domicile, "dom", ensDom)}${eq(m.exterieur, "ext", ensExt)}</div></div>`;
+}
+function elMatch(L) {            // le « match » d'Analyse Verdict, reconstruit à partir des fiches gelées d'Élites (vf = carte d'Analyse Verdict)
+  const f = L[0], vf = (L.find((x) => x.vf) || {}).vf || {}, avec = L.find((x) => x.score);
+  return { domicile: f.domicile, exterieur: f.exterieur, competition: f.competition, coup_d_envoi_utc: f.coup_d_envoi_utc,
+    statut: avec ? "termine" : EL_DONNEES && L.some((x) => (EL_DONNEES.en_cours || []).includes(x)) ? "en_cours_ou_resultat_attendu" : "a_venir",
+    resultat: avec ? { buts_dom: avec.score[0], buts_ext: avec.score[1] } : null,
+    equipes: vf.equipes, buts_attendus: vf.buts_attendus, xg_source: vf.xg_source, derniers_matchs: vf.derniers_matchs || (f.derniers_matchs || f.derniers || {}) };
 }
 function elCarte(groupe) {
-  const L = Array.isArray(groupe) ? groupe : [groupe], f = L[0];
-  const h = elHoraire(f.coup_d_envoi_utc);
-  const hist = L.map((x) => ({ x, n: ((x.derniers_matchs || x.derniers || {}).dom || []).length })).sort((a, b) => b.n - a.n)[0].x;
-  const details = L.map((x) => (x.marche === "plus_1_5" ? elDetailPlus15(x) : x.marche === "dc_plus_1_5" ? elDetail1x15(x) : elDetail(x))).join("");
-  const score = L.find((x) => x.score);
-  const s = document.createElement("section");
-  s.className = "ax-carte ax-replie";
-  s.setAttribute("aria-expanded", "false");
-  s.innerHTML =
-    `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${elE(f.domicile)}</span>` +
-    `<div class="ax-horaire"><strong>${elE(h.heure)}</strong><span>${elE(h.jour)}</span><span>${elE(h.date)}</span></div><span class="ax-equipe ax-ext">${elE(f.exterieur)}</span></div>` +
-    `<div class="ax-match-bas"><p class="ax-competition">${elE(String(f.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
-    `<div class="om-corps">` + (score ? `<div class="om-info">Score final <strong>${elE(score.score.join("-"))}</strong></div>` : "") + L.map(elLigne).join("") + `</div>` +
-    `<details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${elHistorique(hist)}${details}</div></details>`;
-  s.addEventListener("click", (e) => {      // carte repliée au départ ; un toucher n'importe où la déplie ou la replie
-    if (e.target.closest("button, a, summary")) return;
-    const sel = window.getSelection && window.getSelection();
-    if (sel && String(sel).length) return;
-    const avant = s.getBoundingClientRect().top;
-    const replie = !s.classList.contains("ax-replie");
-    s.classList.toggle("ax-replie", replie);
-    s.setAttribute("aria-expanded", String(!replie));
-    const apres = s.getBoundingClientRect().top;
-    if (Math.abs(apres - avant) > 1) window.scrollBy(0, apres - avant);
+  const L = (Array.isArray(groupe) ? groupe : [groupe]).slice().sort((a, b) => elTauxEtude(b.marche) - elTauxEtude(a.marche));
+  const m = elMatch(L), h = horaire(m.coup_d_envoi_utc), fin = m.statut === "termine" && m.resultat;
+  const section = document.createElement("section"); section.className = "ax-carte ax-replie"; section.setAttribute("aria-expanded", "false");
+  let corps = elResume(m, L); if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
+  section.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${elE(m.domicile)}</span><div class="ax-horaire"><strong>${fin ? elE(m.resultat.buts_dom + " - " + m.resultat.buts_ext) : elE(h.heure)}</strong><span>${elE(h.date)}</span></div><span class="ax-equipe ax-ext">${elE(m.exterieur)}</span></div>` +
+    `<div class="ax-match-bas"><p class="ax-competition">${elE(String(m.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
+    `<div class="om-corps">${corps}</div><details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${elListes(m, L)}${tableau(m)}${derniers(m)}</div></details>`;
+  section.addEventListener("click", (ev2) => {
+    const bo = ev2.target.closest(".om-onglet");
+    if (bo) {
+      const eq = bo.closest(".om-dm-eq");
+      eq.querySelectorAll(".om-onglet").forEach((x) => { x.classList.toggle("om-onglet-actif", x === bo); x.setAttribute("aria-selected", String(x === bo)); });
+      eq.querySelectorAll(".om-dm-panneau").forEach((x) => { x.hidden = x.dataset.panneau !== bo.dataset.onglet; });
+      return;
+    }
+    if (ev2.target.closest("button, a, summary")) return;
+    const sel = window.getSelection && window.getSelection(); if (sel && String(sel).length) return;
+    const avant = section.getBoundingClientRect().top, replie = !section.classList.contains("ax-replie");
+    section.classList.toggle("ax-replie", replie); section.setAttribute("aria-expanded", String(!replie));
+    const apres = section.getBoundingClientRect().top; if (Math.abs(apres - avant) > 1) window.scrollBy(0, apres - avant);
   });
-  return s;
+  return section;
 }
 // Onglets : « tout » = une carte par match (un bandeau par marché retenu) ; sinon une carte par match pour le seul marché de l'onglet.
-let EL_ONGLET = "tout", EL_DONNEES = null;
+let EL_ONGLET = "tout";
 function elGroupes(liste, onglet) {
   const L = (liste || []).filter((f) => onglet === "tout" || f.marche === onglet), g = new Map();
   L.forEach((f) => { const k = f.match_id; if (!g.has(k)) g.set(k, []); g.get(k).push(f); });
@@ -261,4 +286,4 @@ if (typeof document !== "undefined") {
       .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
   }
 }
-if (typeof module !== "undefined") module.exports = { elCarte, elHistorique, elVerdict, elChiffres, elLigne, elHoraire, elGroupes };
+if (typeof module !== "undefined") module.exports = { elCarte, elVerdict, elChiffres, elLigne, horaire, elGroupes };

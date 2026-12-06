@@ -13,6 +13,8 @@ Combiné « 1X et plus de 1,5 buts » (`evaluer_1x15`, paramètres `un_x_plus15`
 - part des matchs de l'équipe qui reçoit, chez elle (même fenêtre), avec 2 buts ou plus au total ≥ `matchs_2_buts_domicile_min` ;
 - cote BetPawa du plus de 2,5 buts < `cote_plus_2_5_max_exclue` (sans cote : aucun pari).
 Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus.
+En production (`exiger_cote_combine`, Patrick, 07/12/2026) : sans cote BetPawa du combiné « 1X et plus de 1,5 », le match n'est pas retenu.
+L'étude (Football-Data) n'a pas cette cote : la condition ne s'y applique pas.
 """
 from __future__ import annotations
 
@@ -99,3 +101,12 @@ def evaluer_1x15(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, j
     if not c["cote_plus_2_5"]:
         raisons.append("pas de cote du plus de 2,5 buts" if cote_plus25 is None else f"cote du plus de 2,5 buts {cote_plus25:.2f} (il faut moins de {q['cote_plus_2_5_max_exclue']:.2f})")
     return {**e, "conditions": c, "statut": "retenu" if all(c.values()) else "ecarte", "raisons": raisons}
+
+
+def exiger_cote_combine(e: dict[str, Any], cote: float | None) -> dict[str, Any]:
+    """Production : sans cote BetPawa du combiné, aucun pari (le match est écarté, avec la raison)."""
+    if e["statut"] == "donnees_insuffisantes":
+        return {**e, "cote_combine": cote}
+    c = {**e["conditions"], "cote_combine": cote is not None}
+    raisons = list(e["raisons"]) + ([] if cote is not None else ["BetPawa ne propose pas la cote du combiné « 1X et plus de 1,5 »"])
+    return {**e, "cote_combine": cote, "conditions": c, "raisons": raisons, "statut": "retenu" if all(c.values()) else "ecarte"}

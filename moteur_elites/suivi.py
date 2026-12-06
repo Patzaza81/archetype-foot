@@ -4,7 +4,8 @@ Marchés (un onglet chacun sur la page, plus l'onglet « Tout ») :
 - victoire_domicile : règle propre à Élites (`regle.py`, étude `etude.py`) ;
 - plus_1_5 : la sélection de l'onglet Catégories d'Analyse Verdict pour le plus de 1,5 buts, reprise telle quelle (`plus15.py`) ;
 - dc_plus_1_5 : combiné « 1X et plus de 1,5 buts », règle propre à Élites (`regle.evaluer_1x15`, étude `etude.py`) ; cote affichée = cote
-  BetPawa du combiné (« 1N|plus » de `dc_total_1.5`), seulement pour information (la règle utilise les cotes 1 et plus de 2,5).
+  BetPawa du combiné (« 1N|plus » de `dc_total_1.5`) ; sans elle, le match n'est pas retenu (`regle.exiger_cote_combine`).
+Chaque fiche porte aussi `vf` : la carte d'Analyse Verdict du match (tableau des équipes, derniers matchs, ligne de pari), pour une carte identique.
 Chaque ligne du journal porte son marché ; un match peut être retenu pour plusieurs marchés (une ligne par marché).
 
 - geler()     : pour chaque match à venir de l'archive ARCHETYPE (`data/archive_test`, coup d'envoi > maintenant), décision de la règle
@@ -145,9 +146,17 @@ def _ligne(f: dict[str, Any], marche: str, maintenant: datetime, version: Any) -
             "commit": _commit(), "version": version, "fiche": {**f, "marche": marche}}
 
 
+def _avec_vf(f: dict[str, Any], marche: str, cartes: dict[str, dict]) -> dict[str, Any]:
+    c = cartes.get(f["match_id"])
+    if not c:
+        return f
+    return {**f, "vf": {k: v for k, v in c.items() if k != "paris"}, "pari": (c.get("paris") or {}).get(marche)}
+
+
 def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, matchs: list[dict] | None = None, p: dict[str, Any] | None = None,
-          plus15: tuple[dict, dict] | None = None) -> int:
-    """`plus15` = (fiches retenues, cotes des matchs évalués) de `plus15.selection` ; None = calculé ici (une erreur n'empêche jamais la victoire à domicile)."""
+          plus15: tuple | None = None) -> int:
+    """`plus15` = (fiches retenues, cotes des matchs évalués[, cartes d'Analyse Verdict]) de `plus15.selection` ; None = calculé ici
+    (une erreur n'empêche jamais la victoire à domicile ni le combiné)."""
     maintenant = maintenant or datetime.now(timezone.utc)
     p = p or regle.charger_parametres()
     matchs = charger_matchs() if matchs is None else matchs
@@ -160,32 +169,34 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, matchs: l
         c = f"{f['match_id']}|{marche}"
         if f["statut"] != "retenu" and c not in dernier:          # jamais retenu : rien à geler
             return
-        if dernier.get(c) == _cle(f):
-            return
+        if dernier.get(c) == _cle(f) and not ("vf" in f and "vf" not in (derniere_fiche.get(c) or {})):
+            return                                              # même décision ; seule exception : la carte d'Analyse Verdict arrive (une ligne de plus)
         version = {"victoire_domicile": p.get("version"), "dc_plus_1_5": (p.get("un_x_plus15") or {}).get("version")}.get(marche, "categories")
         nouveaux.append(_ligne(f, marche, maintenant, version))
         dernier[c] = _cle(f)
+        derniere_fiche[c] = f
 
-    for m in matchs:                                            # victoire à domicile : règle d'Élites
-        ko = _ko(m.get("coup_d_envoi_utc"))
-        if ko is None or ko <= maintenant or m.get("h") is not None:
-            continue
-        e = regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), p)
-        proposer(fiche(m, e, p), "victoire_domicile")
-        if "un_x_plus15" in p:                                   # combiné 1X et plus de 1,5 : règle d'Élites
-            x = regle.evaluer_1x15(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), cote_plus25(m), p)
-            proposer(fiche_1x15(m, x, p), "dc_plus_1_5")
-    if plus15 is None:                                          # plus de 1,5 : sélection de l'onglet Catégories
+    if plus15 is None:                                          # plus de 1,5 : sélection de l'onglet Catégories (+ cartes d'Analyse Verdict)
         try:
             from . import plus15 as P15
             plus15 = P15.selection(maintenant)
         except Exception as err:                               # noqa: BLE001
             print(f"élites : plus de 1,5 non évalué ({err})")
-            plus15 = ({}, {})
-    retenus, evalues = plus15
+            plus15 = ({}, {}, {})
+    retenus, evalues = plus15[0], plus15[1]
+    cartes = plus15[2] if len(plus15) > 2 else {}
+    for m in matchs:                                            # victoire à domicile : règle d'Élites
+        ko = _ko(m.get("coup_d_envoi_utc"))
+        if ko is None or ko <= maintenant or m.get("h") is not None:
+            continue
+        e = regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), p)
+        proposer(_avec_vf(fiche(m, e, p), "victoire_domicile", cartes), "victoire_domicile")
+        if "un_x_plus15" in p:                                   # combiné 1X et plus de 1,5 : règle d'Élites, cote du combiné exigée
+            x = regle.exiger_cote_combine(regle.evaluer_1x15(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), cote_plus25(m), p), cote_1x15(m))
+            proposer(_avec_vf(fiche_1x15(m, x, p), "dc_plus_1_5", cartes), "dc_plus_1_5")
     for mid, cote in evalues.items():
         if mid in retenus:
-            proposer(retenus[mid], "plus_1_5")
+            proposer(_avec_vf(retenus[mid], "plus_1_5", cartes), "plus_1_5")
         elif f"{mid}|plus_1_5" in derniere_fiche:              # retenu plus tôt, plus maintenant : le match sort avant le coup d'envoi
             ancien = derniere_fiche[f"{mid}|plus_1_5"]
             if _ko(ancien.get("coup_d_envoi_utc")) and _ko(ancien["coup_d_envoi_utc"]) > maintenant:
@@ -305,7 +316,7 @@ def rejeu(matchs: list[dict] | None = None, p: dict[str, Any] | None = None) -> 
         e = regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), p)
         if e["statut"] == "retenu":
             ret.append({"jour": m["jour"], "match": f"{m['domicile']} - {m['exterieur']}", "score": [m["h"], m["a"]], "gagne": m["h"] > m["a"], "cote": e["cote"]})
-        if "un_x_plus15" in p and regle.evaluer_1x15(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), cote_plus25(m), p)["statut"] == "retenu":
+        if "un_x_plus15" in p and regle.exiger_cote_combine(regle.evaluer_1x15(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), cote_plus25(m), p), cote_1x15(m))["statut"] == "retenu":
             ret15.append({"jour": m["jour"], "gagne": m["h"] >= m["a"] and m["h"] + m["a"] >= 2, "cote": cote_1x15(m)})
 
     def res(L: list[dict]) -> dict[str, Any]:

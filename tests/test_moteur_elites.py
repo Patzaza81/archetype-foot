@@ -181,18 +181,35 @@ def test_plus15_sort_avant_coup_d_envoi(tmp_path):
     assert suivi.bilan(suivi._lire(j))["plus_1_5"] == {"matchs": 0}
 
 
+def test_1x15_sans_cote_du_combine_non_retenu():
+    e = regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, 1.50, P)
+    assert regle.exiger_cote_combine(e, 1.18)["statut"] == "retenu"
+    x = regle.exiger_cote_combine(e, None)
+    assert x["statut"] == "ecarte" and not x["conditions"]["cote_combine"] and "combiné" in x["raisons"][-1]
+
+
 def test_1x15_gele_et_regle(tmp_path):
     j = tmp_path / "journal.jsonl"
-    ms = [_match("m1", plus25=1.45, combo=1.18), _match("m2", plus25=1.50)]       # m2 : pas de cote du combiné chez BetPawa
-    assert suivi.geler(AVANT, j, ms, plus15=RIEN) == 4
+    # m2 : BetPawa ne cote pas le combiné -> pas retenu pour le combiné (mais retenu en victoire à domicile)
+    ms = [_match("m1", plus25=1.45, combo=1.18), _match("m2", plus25=1.50), _match("m3", plus25=1.50, combo=1.20)]
+    assert suivi.geler(AVANT, j, ms, plus15=RIEN) == 5
     f = {suivi.cle_de(l): l["fiche"] for l in suivi._lire(j)}
-    assert f["m1|dc_plus_1_5"]["cote"] == 1.18 and f["m1|dc_plus_1_5"]["cote_plus_2_5"] == 1.45 and f["m2|dc_plus_1_5"]["cote"] is None
-    assert suivi.geler(AVANT + timedelta(hours=1), j, [_match("m1", plus25=1.62, combo=1.18), ms[1]], plus15=RIEN) == 1   # plus de 2,5 monte : m1 sort
-    # m2 : 1-0 -> victoire à domicile gagnée, combiné perdu (1 seul but)
-    assert suivi.resultats(j, [_match("m1", h=2, a=1), _match("m2", h=1, a=0)]) == 3
+    assert "m2|dc_plus_1_5" not in f and f["m1|dc_plus_1_5"]["cote"] == 1.18 and f["m1|dc_plus_1_5"]["cote_plus_2_5"] == 1.45
+    assert suivi.geler(AVANT + timedelta(hours=1), j, [_match("m1", plus25=1.62, combo=1.18)] + ms[1:], plus15=RIEN) == 1   # plus de 2,5 monte : m1 sort
+    # m3 : 1-0 -> victoire à domicile gagnée, combiné perdu (1 seul but)
+    assert suivi.resultats(j, [_match("m1", h=2, a=1), _match("m2", h=1, a=0), _match("m3", h=1, a=0)]) == 4
     b = suivi.bilan(suivi._lire(j))
-    assert b["dc_plus_1_5"] == {**b["dc_plus_1_5"], "matchs": 1, "gagnes": 0, "cote_moyenne": None}
-    assert b["victoire_domicile"]["gagnes"] == 2 and b["tout"]["matchs"] == 3
+    assert b["dc_plus_1_5"]["matchs"] == 1 and b["dc_plus_1_5"]["gagnes"] == 0 and b["dc_plus_1_5"]["cote_moyenne"] == 1.2
+    assert b["victoire_domicile"]["gagnes"] == 3 and b["tout"]["matchs"] == 4
+
+
+def test_carte_analyse_verdict_jointe(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    pari = {"marche": "1", "libelle": "Fort gagne", "cote": 1.25, "reussite_dom": [8, 8], "reussite_ext": [8, 8], "taux": 1.0, "verdict": "TIENT", "lecture_xg": "le xG confirme"}
+    cartes = {"m1": {"equipes": {"dom": {"n": 8}}, "buts_attendus": [2.1, 0.8], "xg_source": "réel", "derniers_matchs": {"h2h": []}, "paris": {"victoire_domicile": pari}}}
+    suivi.geler(AVANT, j, [_match("m1")], plus15=({}, {}, cartes))
+    f = suivi._lire(j)[0]["fiche"]
+    assert f["pari"] == pari and f["vf"]["buts_attendus"] == [2.1, 0.8] and "paris" not in f["vf"]
 
 
 def test_ancienne_ligne_sans_marche():
@@ -229,3 +246,12 @@ def test_etude_sur_snapshot_minimal(tmp_path):
     e = etude.etude_1x15(ms, P)
     assert e["etapes"][-1]["n"] == 1 and e["etapes"][-1]["gagnes"] == 1
     assert all(m["date"] != "2021-08-21" for m in ms)
+
+
+def test_carte_qui_arrive_apres_le_gel(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    cartes = {"m1": {"equipes": {}, "buts_attendus": None, "xg_source": None, "derniers_matchs": {}, "paris": {}}}
+    assert suivi.geler(AVANT, j, [_match("m1")], plus15=RIEN) == 1
+    assert suivi.geler(AVANT, j, [_match("m1")], plus15=({}, {}, cartes)) == 1     # même décision, la carte d'Analyse Verdict s'ajoute
+    assert suivi.geler(AVANT, j, [_match("m1")], plus15=({}, {}, cartes)) == 0
+    assert suivi.geler(AVANT, j, [_match("m1")], plus15=RIEN) == 0                 # carte momentanément absente : rien de plus
