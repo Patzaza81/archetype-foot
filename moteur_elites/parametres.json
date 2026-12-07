@@ -16,5 +16,77 @@
   "cote_plus_2_5_min": 1.7,
   "marques_domicile_max": 1.7,
   "cote_combine_min": 1.26
+ },
+ "marches_regles": {
+  "double_chance_1x": {
+   "version": "elites-1x-1",
+   "cote": [
+    "handicap_0.5",
+    "domicile"
+   ],
+   "cote_min": 1.26,
+   "cote_max": 1.29,
+   "conditions": [
+    [
+     "dom_nuls",
+     ">=",
+     0.43
+    ]
+   ],
+   "test": [
+    0.881,
+    0.818
+   ]
+  },
+  "moins_3_5": {
+   "version": "elites-m35-1",
+   "cote": [
+    "over_under_3.5",
+    "moins"
+   ],
+   "cote_min": 1.26,
+   "cote_max": 1.28,
+   "conditions": [
+    [
+     "ext_marques",
+     ">=",
+     1.5
+    ],
+    [
+     "ext_victoires",
+     "<=",
+     0.42
+    ]
+   ],
+   "test": [
+    0.886,
+    0.848
+   ]
+  },
+  "double_chance_x2": {
+   "version": "elites-x2-1",
+   "cote": [
+    "double_chance",
+    "N2"
+   ],
+   "cote_min": 1.26,
+   "cote_max": 1.33,
+   "conditions": [
+    [
+     "proba_nul",
+     ">=",
+     0.3
+    ],
+    [
+     "dom_2_buts_marques",
+     ">=",
+     0.14
+    ]
+   ],
+   "test": [
+    0.75,
+    0.838
+   ]
+  }
  }
 }

@@ -102,7 +102,10 @@ def matchs_evalues(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS,
                                 "cote_ok": e["conditions"]["cote"], "retenu": e["statut"] == "retenu",
                                 "gagne_1x45": m["h"] >= m["a"] and m["h"] + m["a"] <= 4,
                                 "c45": (y or {}).get("conditions") or {}, "retenu_1x45": bool(y and y["statut"] == "retenu"),
-                                "cotes": [m["cote"], m.get("cote_n"), m.get("cote_2"), m["cote_plus25"], m.get("cote_moins25")]})
+                                "cotes": [m["cote"], m.get("cote_n"), m.get("cote_2"), m["cote_plus25"], m.get("cote_moins25")],
+                                "mes": regle.mesures(hist[m["domicile"]], hist[m["exterieur"]], m["date"], p["fenetre"],
+                                                     [m["cote"], m.get("cote_n"), m.get("cote_2")], [m["cote_plus25"], m.get("cote_moins25")])
+                                if p.get("marches_regles") else {}})
                 hist[m["domicile"]].append({"date": m["date"], "domicile": True, "buts_marques": m["h"], "buts_encaisses": m["a"]})
                 hist[m["exterieur"]].append({"date": m["date"], "domicile": False, "buts_marques": m["a"], "buts_encaisses": m["h"]})
     return res
@@ -164,6 +167,7 @@ def etude(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS) -> dict[
             "Seuils choisis en regardant toutes les saisons : la séparation choix / vérification n'est pas une validation stricte.",
         ],
         "un_x_moins45": etude_1x45(tous, p) if "un_x_moins45" in p else None,
+        "marches_regles": {k: etude_regle(tous, p, k) for k in (p.get("marches_regles") or {})},
     }
 
 
@@ -222,6 +226,37 @@ def etude_1x45(tous: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _seuil(mesure: str, op: str, seuil: float) -> str:
+    v = f"{seuil:.2f}".replace(".", ",") if mesure in regle.MESURES_EN_BUTS else f"{seuil:.0%}".replace("%", " %")
+    return f"{regle.MESURES[mesure]} {'≥' if op == '>=' else '≤'} {v}"
+
+
+def etude_regle(tous: list[dict[str, Any]], p: dict[str, Any], marche: str) -> dict[str, Any]:
+    """Marché à règle de conditions (1X, moins de 3,5, X2 ; 07/12/2026) : chaque condition, puis la cote BetPawa ESTIMÉE dans l'intervalle."""
+    from . import cotes_estimees as CE
+    from .suivi import MARCHES
+    q, gagne, k = p["marches_regles"][marche], MARCHES[marche]["gagne"], "gagne_regle"
+    ms = [{**m, k: bool(gagne(*m["score"]))} for m in tous]
+    etapes, sel = [{"regle": "Tous les matchs jugeables", **_groupe(ms, k)}], ms
+    for mesure, op, seuil in q["conditions"]:
+        sel = [m for m in sel if (v := m["mes"].get(mesure)) is not None and (v >= seuil - 1e-9 if op == ">=" else v <= seuil + 1e-9)]
+        etapes.append({"regle": "+ " + _seuil(mesure, op, seuil), **_groupe(sel, k)})
+    ret = []
+    for m in sel:
+        c = CE.cote_estimee(marche, *m["cotes"])
+        if c is not None and q["cote_min"] - 1e-9 <= c <= q["cote_max"] + 1e-9:
+            ret.append({**m, "cote_estimee": c})
+    etapes.append({"regle": f"+ cote BetPawa estimée entre {q['cote_min']:.2f} et {q['cote_max']:.2f}".replace(".", ","), **_groupe(ret, k)})
+    out = _suite(ms, ret, k, etapes, q)
+    perdus = defaultdict(int)
+    for m in ret:
+        if not m[k]:
+            perdus[f"{m['score'][0]}-{m['score'][1]}"] += 1
+    out["scores_perdus"] = sorted(([s, n] for s, n in perdus.items()), key=lambda x: -x[1])[:6]
+    out["cote_moyenne_estimee"] = round(sum(m["cote_estimee"] for m in ret) / len(ret), 3) if ret else None
+    return out
+
+
 def ecrire(sortie: Path = SORTIE) -> dict[str, Any]:
     e = etude()
     sortie.write_text(json.dumps(e, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -230,5 +265,5 @@ def ecrire(sortie: Path = SORTIE) -> dict[str, Any]:
 
 if __name__ == "__main__":
     e = ecrire()
-    for x in e["etapes"] + (e["un_x_moins45"] or {}).get("etapes", []):
+    for x in e["etapes"] + (e["un_x_moins45"] or {}).get("etapes", []) + [y for r in (e.get("marches_regles") or {}).values() for y in r["etapes"]]:
         print(f"{x['regle']:55s} {x['n']:6d} matchs  {x['reussite']:.1%}")

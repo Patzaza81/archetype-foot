@@ -1,6 +1,6 @@
 # Moteur Élites (06/12/2026, demande de Patrick)
 
-Un marché par onglet, chacun avec sa propre règle à seuils (sans probabilité estimée). Onglets de la page : **Tout** (une carte par match, un bandeau par marché retenu), **Victoire domicile**, **+1,5 buts**, **1X −4,5 buts** (07/12/2026 ; l'onglet 1X +1,5 buts a été retiré le même jour, voir plus bas).
+Un marché par onglet, chacun avec sa propre règle à seuils (sans probabilité estimée). Onglets de la page : **Tout** (une carte par match, un bandeau par marché retenu), **Victoire domicile**, **+1,5 buts**, **1X −4,5 buts**, **1X**, **−3,5 buts**, **X2** (07/12/2026 ; l'onglet 1X +1,5 buts a été retiré le même jour, voir plus bas).
 
 - Victoire domicile : l'équipe qui reçoit domine nettement l'équipe qui se déplace, et la cote BetPawa le confirme (règle ci-dessous).
 - 1X −4,5 buts : combiné « l'équipe qui reçoit ne perd pas ET 4 buts ou moins », règle propre à Élites (section dédiée).
@@ -135,3 +135,25 @@ Journal : une ligne par match ET par marché (`marche` = `victoire_domicile`, `p
 - `page` : à venir, en cours (6 h), réglés (7 jours), **bilan réel** (seulement les pronostics gelés avant le match) et l'étude, affichée à part.
 
 Tests : `tests/test_moteur_elites.py` (règle : cas retenus et écartés, bornes, anti-fuite, fenêtre ; journal : gel avant le coup d'envoi seulement, match écarté avant le coup d'envoi, règlement unique, bilan ; +1,5 gelé puis réglé, +1,5 abandonné avant le coup d'envoi, ancienne ligne sans marché ; combiné 1X −4,5 : règle, bornes, match trop prolifique, défense, cote du combiné absente ou sous 1,26, gel, 5 buts perdu ; cote estimée ; page : onglets ; étude sur un snapshot minimal).
+
+
+## Tous les marchés BetPawa à 1,26 ou plus ; onglets 1X, −3,5 buts, X2 (Patrick, 07/12/2026)
+
+Demande : tester tous les marchés proposés par BetPawa, avec la même rigueur, cote minimale 1,26.
+
+Méthode :
+- 71 issues de marché, toutes celles que BetPawa cote assez souvent dans l'archive ARCHETYPE (1X2, double chance, plus/moins de 0,5 à 5,5 au total, pour l'équipe qui reçoit et pour celle qui se déplace, les deux marquent, pair/impair, cages inviolées, handicaps à 2 et 3 issues, combinés 1X2 ou double chance avec un total ou « les deux marquent »). Scores exacts et nombre exact de buts laissés de côté (cotes toujours hautes).
+- Football-Data n'a pas ces cotes : probabilité tirée d'un modèle de Poisson ajusté aux cotes 1X2 et plus/moins de 2,5, puis cote BetPawa estimée par une droite (log cote contre log probabilité) calée sur les vraies cotes BetPawa de l'archive. Décision « 1,26 ou plus » identique à la vraie cote dans 95 % des matchs ou plus pour la plupart des marchés. Environ 8 % des cotes « double chance + total 2,5 / 3,5 » de l'archive sont incohérentes (défaut de collecte probable).
+- Pour chaque issue, matchs à cote estimée 1,26 à 1,80 ; recherche gloutonne de 3 conditions au plus (statistiques des 12 derniers matchs au même lieu, cotes sans marge) maximisant la pire saison ; choix sur 21-22 à 23-24, test sur 24-25 et 25-26, puis l'inverse (choix 23-26, test 21-23).
+
+Constat : à cote 1,26 ou plus, la réussite suit la cote (marché seul : 62 % en moyenne sur 1,26-1,80). Les règles trouvées font 82 % sur les saisons de choix et 68-71 % en moyenne sur les saisons de test : aucune n'atteint 80 % dans les deux sens à la première recherche. Les trois marchés les plus solides (1X, moins de 3,5, X2) ont été repris avec des mesures plus simples (cotes sans marge, sans probabilité du modèle) ; ce sont les trois onglets ajoutés.
+
+Règles (`regle.evaluer_regle`, paramètres `marches_regles`, mesures `regle.mesures`, étude `etude.etude_regle`, cote estimée `cotes_estimees.CALAGE`) — choisies sur les 5 saisons ; « test » = recherche refaite sur 3 saisons puis testée sur les 2 autres, dans les deux sens (le taux à attendre) :
+
+| Onglet | Cote BetPawa jouée | Conditions | Étude 5 saisons | Test (21-24 → 24-26 / 23-26 → 21-23) | Archive, vraies cotes |
+|---|---|---|---|---|---|
+| 1X | handicap +0,5 domicile, 1,26 à 1,29 | nuls de l'équipe qui reçoit, chez elle ≥ 43 % | 161 matchs, 82,0 % | 88,1 % / 81,8 % | 25 sur 25 |
+| −3,5 buts | moins de 3,5 buts, 1,26 à 1,28 | l'équipe qui se déplace marque ≥ 1,50 but par match dehors et y gagne ≤ 42 % | 152 matchs, 88,8 % | 88,6 % / 84,8 % | 14 sur 19 |
+| X2 | double chance X2, 1,26 à 1,33 | chance du nul (cote BetPawa sans marge) ≥ 30 % ; l'équipe qui reçoit marque 2 buts ou plus dans ≥ 14 % de ses matchs chez elle | 171 matchs, 86,0 % | 75,0 % / 83,8 % | 7 sur 8 |
+
+1X joué en handicap +0,5 domicile : c'est la cote étudiée ; avec la cote de la double chance 1X (souvent un peu plus haute), la règle tenait moins bien (test 85,2 % / 72,5 %, archive 23 sur 33). Environ 30 matchs par saison et par marché sur les championnats de l'étude. Sans la cote BetPawa du marché, ou hors de l'intervalle, aucun pari.

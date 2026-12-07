@@ -139,3 +139,93 @@ def exiger_cote_combine(e: dict[str, Any], cote: float | None, cote_min: float |
     if not ok:
         raisons.append("BetPawa ne propose pas la cote du combiné" if cote is None else f"cote du combiné {cote:.2f} (il faut {cote_min:.2f} ou plus)")
     return {**e, "cote_combine": cote, "conditions": c, "raisons": raisons, "statut": "retenu" if all(c.values()) else "ecarte"}
+
+
+# ---------- Marchés à règle de conditions (1X, moins de 3,5 buts, X2 ; Patrick, 07/12/2026) ----------
+# Paramètres `marches_regles` de `parametres.json` : pour chaque marché, la cote BetPawa jouée ([marché, issue] du flux), son intervalle
+# [cote_min, cote_max] (bornes incluses) et des conditions [mesure, ">=" ou "<=", seuil] sur les mesures ci-dessous (mêmes fenêtres que la
+# victoire à domicile : 12 derniers matchs au même lieu, 5 minimum, matchs strictement avant le jour du match).
+
+MESURES = {
+    "dom_marques": "buts marqués par match de l'équipe qui reçoit, chez elle",
+    "dom_encaisses": "buts encaissés par match de l'équipe qui reçoit, chez elle",
+    "dom_victoires": "victoires de l'équipe qui reçoit, chez elle",
+    "dom_nuls": "matchs nuls de l'équipe qui reçoit, chez elle",
+    "dom_defaites": "défaites de l'équipe qui reçoit, chez elle",
+    "dom_matchs_2_buts": "matchs à 2 buts ou plus de l'équipe qui reçoit, chez elle",
+    "dom_2_buts_marques": "matchs où l'équipe qui reçoit marque 2 buts ou plus, chez elle",
+    "dom_sans_marquer": "matchs sans marquer de l'équipe qui reçoit, chez elle",
+    "dom_cages_inviolees": "matchs sans encaisser de l'équipe qui reçoit, chez elle",
+    "ext_marques": "buts marqués par match de l'équipe qui se déplace, à l'extérieur",
+    "ext_encaisses": "buts encaissés par match de l'équipe qui se déplace, à l'extérieur",
+    "ext_victoires": "victoires de l'équipe qui se déplace, à l'extérieur",
+    "ext_nuls": "matchs nuls de l'équipe qui se déplace, à l'extérieur",
+    "ext_defaites": "défaites de l'équipe qui se déplace, à l'extérieur",
+    "ext_matchs_2_buts": "matchs à 2 buts ou plus de l'équipe qui se déplace, à l'extérieur",
+    "ext_2_buts_marques": "matchs où l'équipe qui se déplace marque 2 buts ou plus, à l'extérieur",
+    "ext_sans_marquer": "matchs sans marquer de l'équipe qui se déplace, à l'extérieur",
+    "ext_cages_inviolees": "matchs sans encaisser de l'équipe qui se déplace, à l'extérieur",
+    "proba_nul": "chance de match nul selon la cote BetPawa (marge retirée)",
+    "proba_plus_2_5": "chance de 3 buts ou plus selon la cote BetPawa (marge retirée)",
+}
+
+
+MESURES_EN_BUTS = {"dom_marques", "dom_encaisses", "ext_marques", "ext_encaisses"}      # les autres mesures sont des parts (en %)
+
+
+def _profil(ms: list[dict]) -> dict[str, float]:
+    n = len(ms)
+    part = lambda f: sum(1 for m in ms if f(m["buts_marques"], m["buts_encaisses"])) / n
+    return {"marques": sum(m["buts_marques"] for m in ms) / n, "encaisses": sum(m["buts_encaisses"] for m in ms) / n,
+            "victoires": part(lambda b, e: b > e), "nuls": part(lambda b, e: b == e), "defaites": part(lambda b, e: b < e),
+            "matchs_2_buts": part(lambda b, e: b + e >= 2), "2_buts_marques": part(lambda b, e: b >= 2),
+            "sans_marquer": part(lambda b, e: b == 0), "cages_inviolees": part(lambda b, e: e == 0)}
+
+
+def _sans_marge(cotes: list[Any], i: int) -> float | None:
+    try:
+        inv = [1 / float(c) for c in cotes]
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    return inv[i] / sum(inv) if all(c > 0 for c in inv) else None
+
+
+def mesures(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, jour: str, fenetre: int,
+            cotes_1x2: list[Any] | None = None, cotes_25: list[Any] | None = None) -> dict[str, Any]:
+    """Toutes les mesures d'un match (`n_dom`, `n_ext` = matchs au même lieu) ; `cotes_1x2` = [1, N, 2], `cotes_25` = [plus, moins]."""
+    sd, se = serie(dom_matchs, True, jour, fenetre), serie(ext_matchs, False, jour, fenetre)
+    out: dict[str, Any] = {"n_dom": len(sd), "n_ext": len(se)}
+    if sd:
+        out.update({f"dom_{k}": v for k, v in _profil(sd).items()})
+    if se:
+        out.update({f"ext_{k}": v for k, v in _profil(se).items()})
+    out["proba_nul"] = _sans_marge(cotes_1x2, 1) if cotes_1x2 and None not in cotes_1x2 else None
+    out["proba_plus_2_5"] = _sans_marge(cotes_25, 0) if cotes_25 and None not in cotes_25 else None
+    return out
+
+
+def _texte_seuil(op: str, s: float, mesure: str) -> str:
+    pct = mesure not in MESURES_EN_BUTS
+    v = f"{s:.0%}".replace("%", " %") if pct else f"{s:.2f}"
+    return f"{v} ou plus" if op == ">=" else f"{v} ou moins"
+
+
+def evaluer_regle(mes: dict[str, Any], cote: float | None, q: dict[str, Any], p: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Décision d'un marché à règle de conditions. `statut` : « retenu », « ecarte » ou « donnees_insuffisantes »."""
+    p = p or charger_parametres()
+    out: dict[str, Any] = {"mesures": mes, "cote": cote}
+    if mes["n_dom"] < p["min_matchs"] or mes["n_ext"] < p["min_matchs"]:
+        return {**out, "statut": "donnees_insuffisantes", "conditions": {},
+                "raisons": [f"moins de {p['min_matchs']} matchs au même lieu ({mes['n_dom']} à domicile, {mes['n_ext']} à l'extérieur)"]}
+    c, raisons = {}, []
+    for mesure, op, seuil in q["conditions"]:
+        v = mes.get(mesure)
+        ok = v is not None and (v >= seuil - EPS if op == ">=" else v <= seuil + EPS)
+        c[mesure] = ok
+        if not ok:
+            raisons.append(f"{MESURES[mesure]} : " + ("inconnu" if v is None else (f"{v:.2f}" if mesure in MESURES_EN_BUTS else f"{v:.0%}".replace("%", " %")))
+                           + f" (il faut {_texte_seuil(op, seuil, mesure)})")
+    c["cote"] = cote is not None and q["cote_min"] - EPS <= cote <= q["cote_max"] + EPS
+    if not c["cote"]:
+        raisons.append("BetPawa ne propose pas la cote" if cote is None else f"cote {cote:.2f} (il faut entre {q['cote_min']:.2f} et {q['cote_max']:.2f})")
+    return {**out, "conditions": c, "raisons": raisons, "statut": "retenu" if all(c.values()) else "ecarte"}

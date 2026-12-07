@@ -235,7 +235,7 @@ def test_page(tmp_path):
     out = suivi.page(APRES, j, s, tmp_path / "absent.json")
     assert [(f["match_id"], f["marche"]) for f in out["a_venir"]] == [("m2", "victoire_domicile"), ("m2", "plus_1_5")]
     assert out["reglees"][0]["resultat"] == "WIN" and out["etude"] is None
-    assert [o["cle"] for o in out["onglets"]] == ["tout", "victoire_domicile", "plus_1_5", "dc_moins_4_5"]
+    assert [o["cle"] for o in out["onglets"]] == ["tout", "victoire_domicile", "plus_1_5", "dc_moins_4_5", "double_chance_1x", "moins_3_5", "double_chance_x2"]
     assert json.loads(s.read_text(encoding="utf-8"))["bilan"]["victoire_domicile"]["matchs"] == 1
 
 
@@ -255,6 +255,9 @@ def test_etude_sur_snapshot_minimal(tmp_path):
     ret = [m for m in ms if m["retenu"]]
     assert len(ret) == 1 and ret[0]["domicile"] == "A" and ret[0]["exterieur"] == "B" and ret[0]["gagne"]
     assert ret[0]["gagne_1x45"] and "un_x_plus15" not in etude.etude(P, tmp_path)
+    assert ret[0]["mes"]["dom_marques"] == pytest.approx(3.0) and ret[0]["mes"]["n_ext"] == 6
+    r = etude.etude_regle(ms, P, "double_chance_1x")
+    assert r["etapes"][0]["n"] == len(ms) and r["etapes"][-1]["n"] == 0       # A ne fait jamais nul chez lui
     assert "un_x_moins45" in P and etude.etude_1x45(ms, P)["etapes"][0]["n"] == len(ms)
     assert all(m["date"] != "2021-08-21" for m in ms)
 
@@ -275,3 +278,60 @@ def test_cote_estimee_des_combines():
     assert 1.15 < c45 < 1.40 and 1.15 < c15 < 1.45
     assert CE.cote_estimee("dc_plus_1_5", 1.2, 6.5, 13, 1.5, 2.5) < c15          # favori plus net : combiné moins payé
     assert CE.cote_estimee("dc_plus_1_5", None, 4.0, 5.0) is None
+
+
+# ---------- marchés à règle de conditions : 1X, moins de 3,5, X2 ----------
+
+def test_mesures():
+    dom = _serie([(1, 1)] * 6 + [(2, 0)] * 2 + [(0, 1)] * 2, True)          # 10 matchs : 6 nuls, 2 victoires 2-0, 2 défaites
+    ext = _serie([(2, 1)] * 4 + [(0, 0)] * 4, False)
+    m = regle.mesures(dom, ext, JOUR, 12, [1.5, 4.0, 6.0], [1.8, 2.0])
+    assert m["n_dom"] == 10 and m["n_ext"] == 8
+    assert m["dom_nuls"] == pytest.approx(0.6) and m["dom_2_buts_marques"] == pytest.approx(0.2) and m["dom_sans_marquer"] == pytest.approx(0.2)
+    assert m["ext_marques"] == pytest.approx(1.0) and m["ext_victoires"] == pytest.approx(0.5) and m["ext_cages_inviolees"] == pytest.approx(0.5)
+    s = 1 / 1.5 + 1 / 4.0 + 1 / 6.0
+    assert m["proba_nul"] == pytest.approx(0.25 / s) and m["proba_plus_2_5"] == pytest.approx((1 / 1.8) / (1 / 1.8 + 1 / 2.0))
+    assert regle.mesures(dom, ext, JOUR, 12)["proba_nul"] is None
+
+
+def test_regle_1x_bornes():
+    q = P["marches_regles"]["double_chance_1x"]
+    assert q["cote"] == ["handicap_0.5", "domicile"] and q["cote_min"] == 1.26
+    nuls = _serie([(1, 1)] * 5 + [(1, 0)] * 5, True)                         # 50 % de nuls chez elle
+    peu = _serie([(1, 1)] * 4 + [(1, 0)] * 6, True)                          # 40 % : sous 43 %
+    mes = lambda d: regle.mesures(d, EXT_FAIBLE, JOUR, 12, [1.6, 3.8, 5.0], [2.0, 1.8])
+    assert regle.evaluer_regle(mes(nuls), 1.26, q, P)["statut"] == "retenu"           # bornes de cote incluses
+    assert regle.evaluer_regle(mes(nuls), 1.29, q, P)["statut"] == "retenu"
+    for c in (1.25, 1.30, None):
+        e = regle.evaluer_regle(mes(nuls), c, q, P)
+        assert e["statut"] == "ecarte" and not e["conditions"]["cote"]
+    e = regle.evaluer_regle(mes(peu), 1.27, q, P)
+    assert e["statut"] == "ecarte" and not e["conditions"]["dom_nuls"] and "43 % ou plus" in e["raisons"][0]
+    assert regle.evaluer_regle(mes(nuls[:4]), 1.27, q, P)["statut"] == "donnees_insuffisantes"
+
+
+def test_regles_gelees_et_reglees(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    nuls = _serie([(1, 1)] * 3 + [(2, 2)] * 2 + [(2, 0)] * 2 + [(1, 0)] * 3, True)   # 50 % de nuls, 2 buts ou plus marqués dans 40 %
+    ext35 = _serie([(2, 2)] * 6 + [(1, 0)] * 2, False)                      # marque 1,75 dehors, y gagne 25 %
+    m = _match("m1", cote=1.9, dom=nuls, ext=ext35)
+    m["cotes"].update({"handicap_0.5": {"domicile": 1.27, "exterieur": 3.4}, "over_under_3.5": {"moins": 1.28, "plus": 3.5},
+                       "double_chance": {"N2": 1.30, "1N": 1.28, "12": 1.3}, "1x2": {"1": 1.9, "N": 3.0, "2": 4.5}})
+    sans = _match("m2", cote=1.9, dom=nuls, ext=ext35)                       # aucune de ces cotes : rien n'est retenu
+    assert suivi.geler(AVANT, j, [m, sans], plus15=RIEN) == 3
+    f = {suivi.cle_de(l): l for l in suivi._lire(j)}
+    assert set(f) == {"m1|double_chance_1x", "m1|moins_3_5", "m1|double_chance_x2"}
+    assert f["m1|double_chance_1x"]["fiche"]["cote"] == 1.27 and f["m1|double_chance_1x"]["version"] == P["marches_regles"]["double_chance_1x"]["version"]
+    assert f["m1|double_chance_x2"]["fiche"]["mesures"]["proba_nul"] >= 0.3
+    assert suivi.geler(AVANT, j, [m, sans], plus15=RIEN) == 0
+    assert suivi.resultats(j, [{**m, "h": 2, "a": 2}]) == 3                   # 2-2 : 1X et X2 gagnés, moins de 3,5 perdu
+    b = suivi.bilan(suivi._lire(j))
+    assert b["double_chance_1x"]["gagnes"] == 1 and b["double_chance_x2"]["gagnes"] == 1 and b["moins_3_5"]["gagnes"] == 0
+
+
+def test_cote_estimee_des_marches_regles():
+    from moteur_elites import cotes_estimees as CE
+    c1x = CE.cote_estimee("double_chance_1x", 1.9, 3.6, 4.2, 1.9, 1.95)
+    cx2 = CE.cote_estimee("double_chance_x2", 1.9, 3.6, 4.2, 1.9, 1.95)
+    assert 1.15 < c1x < 1.40 and cx2 > c1x                                    # l'équipe qui reçoit est favorite
+    assert CE.cote_estimee("moins_3_5", 1.9, 3.6, 4.2, 2.3, 1.6) < CE.cote_estimee("moins_3_5", 1.9, 3.6, 4.2, 1.5, 2.5)
