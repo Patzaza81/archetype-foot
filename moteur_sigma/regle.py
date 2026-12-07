@@ -1,18 +1,18 @@
-"""Règles du moteur Sigma : le portefeuille issu de la recherche « des millions de stratégies » (07/12/2026, docs/MOTEUR_SIGMA.md).
+"""Règles du moteur Sigma : coupes d'Europe seulement (Ligue des champions, Ligue Europa, Ligue Conférence), version 2 du 07/12/2026.
 
-Recherche : 21,3 millions de stratégies (25 mesures × déciles × 2 sens, seules et par paires, × 20+ marchés BetPawa × fenêtres de cote
-[1,26 ; cote max]) testées sur 5 saisons Football-Data ; gardées : pire saison ≥ 75 % et archive ARCHETYPE (vraies cotes BetPawa) ≥ 75 %.
-Le portefeuille garde la meilleure stratégie de 20 marchés ; un match ne reçoit qu'UN pari : la première règle remplie, dans l'ordre de
-`parametres.json` (réussite de l'étude décroissante).
+Pari : double chance « 12 » (pas de match nul), cote BetPawa entre 1,26 et 1,35. Un pari par match au plus.
+Pourquoi : à niveau d'équipes égal, les coupes d'Europe font 4 à 5 points de nuls de moins que les championnats (historique 2003-2026,
+3 105 matchs équilibrés : « 12 » réussi 77,2 % contre 71-75 % en championnat), et BetPawa cote le nul comme en championnat
+(même pari aux mêmes cotes : 72 % en championnat, 88 % en coupe d'Europe sur l'archive). Détail : docs/MOTEUR_SIGMA.md.
 
-Mesures d'un match (aucune probabilité estimée, aucun modèle) : les `fenetre` (12) derniers matchs de chaque équipe À SON LIEU (l'équipe qui
-reçoit : chez elle ; l'autre : à l'extérieur), même saison et même compétition, STRICTEMENT avant le jour du match, `min_matchs` (5) au moins :
+Le moteur sait aussi appliquer des règles à conditions sur des mesures (version 1 : 20 règles de championnat, retirées car 60 % en coupe) :
+les 12 derniers matchs de chaque équipe À SON LIEU, avant le jour du match, `min_matchs` (5) au moins :
 - hM, hC (aM, aC) : buts marqués, encaissés par match ; hV, hN, hD (aV, aN, aD) : parts de victoires, nuls, défaites ;
-- hT2 : part des matchs à 2 buts ou plus ; hF2 : part des matchs où l'équipe marque 2 buts ou plus ; hZ : part des matchs sans marquer ;
-  hCS : part des matchs sans encaisser ;
+- hT2 : part des matchs à 2 buts ou plus ; hF2 : part des matchs où l'équipe marque 2 buts ou plus ; hZ : sans marquer ; hCS : sans encaisser ;
 - dM = hM − aM ; dC = hC − aC ; SM = hM + aM ; TOT = (hM + hC + aM + aC) / 2 ;
-- p1, pN : probabilités de la victoire à domicile et du nul tirées des cotes BetPawa 1X2, marge retirée ; pO : idem pour le plus de 2,5.
-Une règle est remplie si toutes ses conditions le sont ET si la cote BetPawa de son pari est entre `cote_min` (1,26) et `cote_max`.
+- p1, pN : chances de la victoire à domicile et du nul tirées des cotes BetPawa 1X2, marge retirée ; pO : idem pour le plus de 2,5.
+Une règle sans condition ne demande pas ces mesures. Une règle est remplie si ses conditions le sont ET si la cote BetPawa de son pari est
+entre `cote_min` et `cote_max`.
 """
 from __future__ import annotations
 
@@ -125,7 +125,7 @@ def libelle(marche: str, issue: str, dom: str, ext: str) -> str:
     if marche == "1x2":
         return {"1": f"{dom} gagne", "N": "Match nul", "2": f"{ext} gagne"}[issue]
     if marche == "double_chance":
-        return {"1N": f"{dom} ou nul", "N2": f"{ext} ou nul", "12": f"{dom} ou {ext}"}[issue]
+        return {"1N": f"{dom} ou nul", "N2": f"{ext} ou nul", "12": f"Pas de match nul ({dom} ou {ext})"}[issue]
     if marche.startswith("cages_inviolees_"):
         qui, autre = (dom, ext) if marche.endswith("domicile") else (ext, dom)
         return f"{qui} n'encaisse aucun but" if issue == "oui" else f"{autre} marque au moins un but"
@@ -161,19 +161,25 @@ def condition_ok(v: float, op: str, s: float) -> bool:
     return v >= s - EPS if op == ">=" else v <= s + EPS
 
 
+def competition(nom: Any, p: dict[str, Any]) -> str | None:
+    """Clé de la compétition suivie par Sigma (`p["competitions"]` : clé -> début du nom dans l'archive), None si non suivie."""
+    n = " ".join(str(nom or "").split())
+    return next((k for k, debut in (p.get("competitions") or {}).items() if n.startswith(debut)), None)
+
+
 def evaluer(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, jour: str, cotes: dict | None,
             p: dict[str, Any] | None = None) -> dict[str, Any]:
     """Décision pour un match : la PREMIÈRE règle remplie (ordre des paramètres). `statut` : retenu, ecarte ou donnees_insuffisantes."""
     p = p or charger_parametres()
     mes = mesures(dom_matchs, ext_matchs, jour, cotes, p)
-    if "manque" in mes:
-        return {"statut": "donnees_insuffisantes", "mesures": mes, "cote": None, "raisons": [mes["manque"]]}
     for i, r in enumerate(p["regles"]):
-        if not all(condition_ok(mes[k], op, s) for k, op, s in r["conditions"]):
+        if r["conditions"] and ("manque" in mes or not all(condition_ok(mes[k], op, s) for k, op, s in r["conditions"])):
             continue
         c = cote(cotes, r["marche"], r["issue"])
         if c is None or not (r["cote_min"] - EPS <= c <= r["cote_max"] + EPS):
             continue                                            # profil rempli mais cote hors fenêtre : on essaie la règle suivante
-        return {"statut": "retenu", "regle": i, "marche": cle(r), "famille": r["famille"], "cote": c, "mesures": mes,
+        return {"statut": "retenu", "regle": i, "marche": cle(r), "famille": r.get("famille"), "cote": c, "mesures": mes,
                 "conditions": r["conditions"], "cote_max": r["cote_max"], "raisons": []}
-    return {"statut": "ecarte", "mesures": mes, "cote": None, "raisons": ["aucune règle du portefeuille n'est remplie (avec sa cote)"]}
+    if "manque" in mes and all(r["conditions"] for r in p["regles"]):
+        return {"statut": "donnees_insuffisantes", "mesures": mes, "cote": None, "raisons": [mes["manque"]]}
+    return {"statut": "ecarte", "mesures": mes, "cote": None, "raisons": ["aucune règle n'est remplie avec sa cote"]}

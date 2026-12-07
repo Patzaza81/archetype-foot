@@ -1,4 +1,4 @@
-// Page du moteur SIGMA (onglets Tout, Résultat, Handicaps, Buts du match, Buts par équipe) : lecture seule de data/sigma/pronostics.json
+// Page du moteur SIGMA, coupes d'Europe (onglets Tout, Ligue des champions, Ligue Europa, Ligue Conférence) : lecture seule de data/sigma/pronostics.json
 // (écrit par `python -m moteur_sigma.suivi`). Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
 const SG_CLE_THEME = "archetype_theme_nuit";
 let SG_DONNEES = null;
@@ -36,13 +36,15 @@ function sgLigne(f, fini) {
   const badge = fini && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
   const E = Array.isArray(f.etude) ? f.etude : null, A = Array.isArray(f.archive) ? f.archive : null;
   const pct = E && E[1] ? Math.round((E[0] / E[1]) * 100) : null;
-  const sous = E ? `<small class="om-sous">Règle réussie ${E[0]} fois sur ${E[1]} (étude, 5 saisons)${A ? ` et ${A[0]} sur ${A[1]} avec les vraies cotes BetPawa` : ""}</small>` : "";
+  const sous = E ? `<small class="om-sous">${A ? `Réussi ${A[0]} fois sur ${A[1]} avec les vraies cotes BetPawa (coupes d'Europe 2026-27) ; ` : ""}${E[0]} sur ${E[1]} dans l'historique des coupes d'Europe 2016-2026</small>` : "";
   return `<div class="vf-pari"><div class="om-ligne"><span>${sgE(f.libelle || f.marche)}${sous}</span>` +
     `<span class="vf-droite"><span class="om-cote">Cote ${fr(f.cote)}</span> ${badge}</span></div>` +
     (pct != null ? `<div class="vf-taux"><div class="om-jauge"><i style="width:${pct}%"></i></div><span>${pct} %</span></div>` : "") + `</div>`;
 }
 function sgPhrase(f) {           // la règle remplie, en une phrase (même présentation qu'Élites et l'onglet Catégories)
   const mes = f.mesures || {};
+  if (!(f.conditions || []).length) return `<div class="om-info">Coupe d'Europe, cote BetPawa du « pas de match nul » <b>${fr(f.cote)}</b> (entre ${fr(f.cote_min)} et ${fr(f.cote_max)}). ` +
+    `À niveau d'équipes égal, les coupes d'Europe font moins de nuls que les championnats ; BetPawa cote le nul comme en championnat.</div>`;
   const conds = (f.conditions || []).map(([k, op, s]) => { const c = sgCondition(k, op, s); return `${sgE(c.lib)} <b>${mes[k] == null ? "—" : sgMesure(k, mes[k])}</b> (${c.seuil})`; });
   return `<div class="om-info">Ce match remplit la règle Sigma n° ${sgE((f.regle ?? 0) + 1)} : ${conds.join(" ; ")} ; cote BetPawa <b>${fr(f.cote)}</b> (entre ${fr(f.cote_min)} et ${fr(f.cote_max)}). ` +
     `12 derniers matchs de chaque équipe à son lieu (${sgE(mes.n_dom)} et ${sgE(mes.n_ext)} ici).</div>`;
@@ -132,13 +134,14 @@ function sgListe(id, liste, vide) {
   else el.innerHTML = `<p class="om-vide">${sgE(vide)}</p>`;
 }
 function sgRegleTexte(r) {
+  if (!r.conditions.length) return `aucune condition sur les équipes ; cote BetPawa <b>entre ${fr(r.cote_min)} et ${fr(r.cote_max)}</b>`;
   return r.conditions.map(([k, op, s]) => { const c = sgCondition(k, op, s); return `${sgE(c.lib)} : <b>${sgE(c.seuil)}</b>`; }).join(" ; ") + ` ; cote BetPawa <b>entre ${fr(r.cote_min)} et ${fr(r.cote_max)}</b>`;
 }
 function sgVerdict(d) {
-  const n = sgFiltre(d.a_venir, SG_ONGLET).length, e = d.etude || {}, t = e.test_temps || {};
-  const intro = `<p>Pour chaque match : les 12 derniers matchs de chaque équipe à son lieu (5 au moins) et les cotes BetPawa. Les 20 règles sont essayées de la plus sûre à la moins sûre ; ` +
-    `la première remplie, avec une cote BetPawa de 1,26 ou plus dans sa fenêtre, donne le pari. Un seul pari par match.` +
-    (t.apres ? ` Taux à attendre : <b>${sgPct(t.apres.reussite, 1)}</b> (portefeuille choisi avant le ${sgE(sgJourLong(t.choix_avant))}, mesuré sur ${sgE(t.apres.n)} paris jamais vus).` : "") + `</p>`;
+  const n = sgFiltre(d.a_venir, SG_ONGLET).length, e = d.etude || {};
+  const a = e.archive || {}, hi = e.historique || {};
+  const intro = `<p>Ligue des champions, Ligue Europa, Ligue Conférence. Pari : <b>pas de match nul</b> (double chance 12), cote BetPawa <b>entre 1,26 et 1,35</b>. Un pari par match.` +
+    (a.n ? ` Vraies cotes BetPawa : <b>${sgE(a.gagnes)} sur ${sgE(a.n)}</b> (${sgPct(a.reussite, 1)}) ; historique 2003-2026 : ${sgPct(hi.reussite, 1)} sur ${sgE(hi.n)} matchs équilibrés. Taux attendu : 76 à 80 %.` : "") + `</p>`;
   if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} match${n > 1 ? "s" : ""} retenu${n > 1 ? "s" : ""}</b>${intro}</div>`;
   return `<div class="mp-verdict"><b class="mp-gros">Aucun match retenu pour l'instant</b>${intro}</div>`;
 }
@@ -148,7 +151,7 @@ function sgChiffres(d) {
   const regles = sgRegles().map((r, i) => ({ ...r, i })).filter((r) => O === "tout" || r.famille === O);
   if (lignes.length) {
     const du = lignes.map(([k]) => B[k].du).sort()[0], au = lignes.map(([k]) => B[k].au).sort().slice(-1)[0];
-    const parM = regles.map((r) => [r, (B.par_marche || {})[`${r.marche}|${r.issue}`]]).filter(([, b]) => b && b.matchs > 0);
+    const parM = sgRegles().length < 2 ? [] : regles.map((r) => [r, (B.par_marche || {})[`${r.marche}|${r.issue}`]]).filter(([, b]) => b && b.matchs > 0);
     blocs.push(sgTable("Résultats réels de Sigma", `Pronostics enregistrés avant le coup d'envoi, matchs terminés (${sgE(sgJourLong(du))} → ${sgE(sgJourLong(au))}). Rendement = gain moyen pour une mise de 1.`,
       ["Paris", "Pronostics", "Gagnés", "Réussite", "Cote moyenne", "Rendement"],
       lignes.map(([k, t]) => `<tr${k === "tout" ? ' class="el-fort"' : ""}><td style="text-align:left">${sgE(t)}</td><td>${B[k].matchs}</td><td>${B[k].gagnes}</td><td>${sgPct(B[k].reussite, 1)}</td><td>${fr(B[k].cote_moyenne)}</td><td>${B[k].rendement == null ? "—" : (B[k].rendement >= 0 ? "+" : "−") + sgPct(Math.abs(B[k].rendement), 1)}</td></tr>`)
@@ -156,19 +159,25 @@ function sgChiffres(d) {
   } else {
     blocs.push(`<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de Sigma</div><div class="om-info">Aucun match terminé avec un pronostic enregistré à l'avance pour l'instant.</div></div>`);
   }
-  if (e && O === "tout") {
-    const t = e.test_temps || {}, a = e.archive || {}, et = e.etude || {}, r = e.recherche || {};
-    blocs.push(sgTable("Le portefeuille : ce que disent les tests", `Recherche : ${sgE(Number(r.strategies || 0).toLocaleString("fr-FR"))} stratégies testées ; gardées si ${sgE(r.criteres || "")}.`,
-      ["Test", "Paris", "Réussite", "Cote moyenne"],
-      [`<tr class="el-fort"><td style="text-align:left">Archive, matchs jamais vus (après le ${sgE(sgJourLong(t.choix_avant))})</td><td>${sgE(t.apres && t.apres.n)}</td><td>${sgPct(t.apres && t.apres.reussite, 1)}</td><td>—</td></tr>`,
-        `<tr><td style="text-align:left">Archive ARCHETYPE, vraies cotes BetPawa (${sgE(sgJourLong(a.du))} → ${sgE(sgJourLong(a.au))}, ≈ ${sgE(a.par_semaine)} par semaine)</td><td>${sgE(a.n)}</td><td>${sgPct(a.reussite, 1)}</td><td>${fr(a.cote_moyenne)}</td></tr>`,
-        `<tr><td style="text-align:left">Étude Football-Data, ${sgE(et.divisions)} championnats (${sgE(sgJourLong(et.du))} → ${sgE(sgJourLong(et.au))})</td><td>${sgE(et.n)}</td><td>${sgPct(et.reussite, 1)}</td><td>${fr(et.cote_moyenne)}</td></tr>`]));
-    blocs.push(sgTable("Étude : réussite par saison", "Un pari par match, cotes BetPawa estimées.", ["Saison", "Paris", "Réussite", "Cote moyenne"],
-      (e.par_saison || []).map((x) => `<tr><td>${sgE(x.saison.slice(0, 2))}-${sgE(x.saison.slice(2))}</td><td>${x.n}</td><td>${sgPct(x.reussite, 1)}</td><td>${fr(x.cote_moyenne)}</td></tr>`)));
+  if (e && e.archive) {
+    const a = e.archive, c = e.championnats || {}, hi = e.historique || {};
+    const pc = (a.par_competition || []).filter((x) => O === "tout" || x.cle === O);
+    blocs.push(sgTable("Le pari avec les vraies cotes BetPawa", `${sgE(e.pari)}. Archive ARCHETYPE, matchs joués (${sgE(sgJourLong(a.du))} → ${sgE(sgJourLong(a.au))}).`,
+      ["Compétition", "Paris", "Gagnés", "Réussite", "Cote moyenne"],
+      (O === "tout" ? [`<tr class="el-fort"><td style="text-align:left">Coupes d'Europe</td><td>${a.n}</td><td>${a.gagnes}</td><td>${sgPct(a.reussite, 1)}</td><td>${fr(a.cote_moyenne)}</td></tr>`] : [])
+        .concat(pc.map((x) => `<tr><td style="text-align:left">${sgE(x.titre)}</td><td>${x.n}</td><td>${x.gagnes}</td><td>${sgPct(x.reussite, 1)}</td><td>${fr(x.cote_moyenne)}</td></tr>`))
+        .concat(O === "tout" && c.n ? [`<tr><td style="text-align:left">Même pari en championnat (comparaison)</td><td>${c.n}</td><td>${c.gagnes}</td><td>${sgPct(c.reussite, 1)}</td><td>—</td></tr>`] : [])));
+    if (O === "tout") {
+      blocs.push(sgTable("Pourquoi : moins de nuls en coupe d'Europe", `Part des matchs sans nul selon la force du favori. Coupes : ${sgE(hi.source || "")} ; championnats : Football-Data 2021-2026 (cotes du marché).`,
+        ["Favori", "Coupes d'Europe", "Championnats"],
+        (e.nuls || []).map((x) => `<tr><td>${sgE(x.favori)}</td><td>${sgPct(x.coupes_12, 1)} <small>(${x.coupes_n})</small></td><td>${sgPct(x.championnats_12, 1)} <small>(${x.championnats_n})</small></td></tr>`)));
+      blocs.push(sgTable("Historique : « pas de nul » dans les matchs équilibrés de coupe d'Europe", sgE(hi.definition || ""), ["Saison", "Matchs", "Réussite"],
+        (hi.par_saison || []).map((x) => `<tr><td>${sgE(x.saison)}</td><td>${x.n}</td><td>${sgPct(x.reussite, 1)}</td></tr>`)));
+    }
   }
-  blocs.push(sgTable("Les règles du portefeuille", "Dans l'ordre où elles sont essayées. Étude : 5 saisons Football-Data ; archive : vraies cotes BetPawa.",
-    ["N°", "Pari", "Conditions", "Étude", "Archive"],
-    regles.map((r) => { const E = r.etude, n = E.n.reduce((s, x) => s + x, 0), g = E.gagnes.reduce((s, x) => s + x, 0);
+  blocs.push(sgTable("La règle", "Historique : coupes d'Europe 2016-2026, matchs équilibrés ; archive : vraies cotes BetPawa.",
+    ["N°", "Pari", "Conditions", "Historique", "Archive"],
+    sgRegles().map((r, i) => ({ ...r, i })).map((r) => { const E = r.etude, n = E.n.reduce((s, x) => s + x, 0), g = E.gagnes.reduce((s, x) => s + x, 0);
       return `<tr><td>${r.i + 1}</td><td style="text-align:left">${sgE(r.nom)}</td><td style="text-align:left">${sgRegleTexte(r)}</td><td>${sgPct(g / n, 1)}<br><small>${n}</small></td><td>${sgPct(r.archive.gagnes / r.archive.n, 1)}<br><small>${r.archive.n}</small></td></tr>`; })));
   if (e && O === "tout") blocs.push(`<div class="om-bloc"><div class="om-info">${(e.avertissements || []).map(sgE).join("<br>")}</div></div>`);
   return blocs.join("<br>");

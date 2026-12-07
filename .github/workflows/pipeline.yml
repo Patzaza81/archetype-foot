@@ -172,7 +172,7 @@ jobs:
         continue-on-error: true
         run: python -m moteur_elites.suivi pipeline
 
-      # AJOUT 07/12/2026 : moteur Sigma (portefeuille de 20 règles issu de 21,3 millions de stratégies ; un pari par match, cote BetPawa 1,26 ou plus).
+      # AJOUT 07/12/2026 : moteur Sigma (coupes d'Europe seulement : pas de match nul, cote BetPawa 1,26 à 1,35 ; un pari par match).
       # Autonome, hors tickets, journal gelé avant le coup d'envoi (data/sigma/), page pronostics_sigma.html. Voir docs/MOTEUR_SIGMA.md.
       - name: Moteur Sigma (pronostics et journal gelé, hors tickets)
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
