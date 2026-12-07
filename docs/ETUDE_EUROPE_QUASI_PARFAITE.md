@@ -32,3 +32,17 @@ Réussite réelle × cote BetPawa ≈ 1 à toutes les cotes (0,98-1,02) : BetPaw
 Le renfort a été trouvé par une recherche faite sur 3 saisons (2023-24 à 2025-26) et testé sur les 2 autres : 96,6 % sur 262 matchs jamais vus, contre 91,5 % sans lui. Volume : environ 150 matchs par saison sur les 22 divisions (3-4 par semaine) ; 94 % des issues retenues sont des doubles chances 1X.
 
 Limite : la cote (1,04-1,12) est sous le minimum de 1,26 fixé pour les paris d'ARCHETYPE. Une quasi-certitude ne peut pas être payée 1,26 : la méthode n'existe qu'à ces cotes. Les coupes d'Europe (Ligue des champions, Europa, Conférence) ne sont pas dans l'étude.
+
+## Coupes d'Europe : Ligue des champions, Ligue Europa, Ligue Conférence (07/12/2026)
+Données : 175 matchs de phase de ligue (13/10 → 26/11/2026) avec score, cotes BetPawa et historique des clubs (`data/europe/entrees_europe.json` : coupes d'Europe et championnat, au même lieu, saisons 2025-26 et 2026-27). Aucune donnée de Ligue des nations (matchs de sélections non collectés).
+
+| Règle (issue la plus probable, cotes BetPawa sans marge) | Réussite réelle | Cote BetPawa médiane |
+|---|---|---|
+| p ≥ 0,80 | 86,2 % (81/94) | 1,09 |
+| p ≥ 0,85 | 89,9 % (62/69) | 1,07 |
+| p ≥ 0,88 | 90,9 % (50/55) | 1,06 |
+| p ≥ 0,85 + le visiteur marque 1 but ou moins par match à l'extérieur en coupe d'Europe (6 derniers, 3 minimum) | **95,2 % (20/21)** | 1,08 |
+| p ≥ 0,88 + même condition | **100 % (16/16)** | 1,05 |
+
+En coupe d'Europe, les gros favoris perdent plus souvent qu'en championnat (91 % à p ≥ 0,88 contre 94 %) : Inter – Bruges 3-4, Sporting – LASK 2-3, Milan – Ferencváros 0-2. La condition de championnat (visiteur ≤ 0,83 but dehors en championnat) ne s'applique presque jamais (les visiteurs de coupe marquent en championnat) ; la condition sur ses matchs européens à l'extérieur écarte les visiteurs dangereux. Échantillon de 7 semaines et condition choisie parmi 3 essais : résultat exploratoire, à confirmer sur les prochaines journées européennes.
+À 1,26 ou plus en coupe : 80,7 % entre 1,26 et 1,35 (109 paris), 65,6 % entre 1,35 et 1,50.
