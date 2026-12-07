@@ -1,6 +1,5 @@
 """Suivi du moteur Sigma en production. Usage : python -m moteur_sigma.suivi [pipeline|geler|resultats|page|rejeu]
 
-Coupes d'Europe seulement (Ligue des champions, Ligue Europa, Ligue Conférence ; `parametres.json` : competitions), depuis la version 2.
 Même structure qu'Analyse Verdict et Élites : décision gelée AVANT le coup d'envoi dans un journal en ajout seul, résultats réels
 réglés ensuite, page lue telle quelle par le navigateur (aucun calcul côté page).
 - geler()     : pour chaque match à venir de l'archive ARCHETYPE (`data/archive_test`), décision de `regle.evaluer` avec les cotes BetPawa
@@ -8,7 +7,7 @@ réglés ensuite, page lue telle quelle par le navigateur (aucun calcul côté p
                 match déjà gelé change (autre pari, cote qui bouge, match écarté). Rien n'est modifié ; la DERNIÈRE ligne écrite avant le coup
                 d'envoi compte. Chaque fiche porte `vf` : la carte d'Analyse Verdict du match (tableau des équipes, derniers matchs, H2H).
 - resultats() : une ligne « resultat » (gagné ou non) pour chaque pronostic retenu dont le score est connu, jamais modifiée.
-- page()      : `data/sigma/pronostics.json`, lu par l'onglet « Sigma Europe » de `pronostics_europe.html`. Le bilan réel ne compte que les pronostics gelés avant le match ;
+- page()      : `data/sigma/pronostics.json`, lu par `pronostics_sigma.html`. Le bilan réel ne compte que les pronostics gelés avant le match ;
                 l'étude (`docs/sigma_etude.json`) est affichée à part.
 - rejeu()     : information : le portefeuille rejoué sur les matchs joués de l'archive (cotes prises avant le coup d'envoi).
 Un pari par match au plus. Aucun lien avec les autres moteurs, le Journal ni le générateur de tickets.
@@ -41,13 +40,9 @@ def _commit() -> str:
 
 
 def _lire(journal: Path) -> list[dict[str, Any]]:
-    """Lignes du journal des compétitions suivies : les lignes d'un match hors coupes d'Europe (version 1) restent écrites mais ne comptent plus."""
     if not journal.exists():
         return []
-    lignes = [json.loads(l) for l in journal.read_text(encoding="utf-8").splitlines() if l.strip()]
-    p = regle.charger_parametres()
-    garde = {l["match_id"] for l in lignes if l["type"] == "pronostic" and regle.competition(l["fiche"].get("competition"), p)}
-    return [l for l in lignes if l["match_id"] in garde]
+    return [json.loads(l) for l in journal.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
 def _ajouter(journal: Path, lignes: list[dict[str, Any]]) -> None:
@@ -89,7 +84,7 @@ def fiche(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any]) -> dict[str, 
                                "ext": derniers_matchs(m.get("ext_matchs"), False, m["jour"], p["fenetre"])}}
     if e["statut"] == "retenu":
         r = p["regles"][e["regle"]]
-        out.update({"regle": e["regle"], "famille": regle.competition(m.get("competition"), p), "conditions": e["conditions"], "cote_min": r["cote_min"], "cote_max": r["cote_max"],
+        out.update({"regle": e["regle"], "famille": e["famille"], "conditions": e["conditions"], "cote_min": r["cote_min"], "cote_max": r["cote_max"],
                     "libelle": regle.libelle(r["marche"], r["issue"], m["domicile"], m["exterieur"]),
                     "etude": [sum(r["etude"]["gagnes"]), sum(r["etude"]["n"])], "archive": [r["archive"]["gagnes"], r["archive"]["n"]]})
     return out
@@ -132,7 +127,7 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, matchs: l
     fiches = []
     for m in matchs:
         ko = _ko(m.get("coup_d_envoi_utc"))
-        if ko is None or ko <= maintenant or m.get("h") is not None or regle.competition(m.get("competition"), p) is None:
+        if ko is None or ko <= maintenant or m.get("h") is not None:
             continue
         f = fiche(m, regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], m.get("cotes"), p), p)
         if f["statut"] != "retenu" and f["match_id"] not in dernier:          # jamais retenu : rien à geler
@@ -253,7 +248,7 @@ def rejeu(matchs: list[dict] | None = None, p: dict[str, Any] | None = None) -> 
     matchs = charger_matchs(avec_futurs=False) if matchs is None else matchs
     L = []
     for m in matchs:
-        if m.get("h") is None or regle.competition(m.get("competition"), p) is None:
+        if m.get("h") is None:
             continue
         e = regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], m.get("cotes"), p)
         if e["statut"] == "retenu":

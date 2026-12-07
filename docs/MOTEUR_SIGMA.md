@@ -1,38 +1,40 @@
-# Sigma Europe — onglet du moteur Europe
+# Moteur Sigma
 
-Onglet « Sigma Europe » de `pronostics_europe.html` (adresse `#sigma`, `#sigma-ldc`, `#sigma-el`, `#sigma-ecl` ; JS `archetype_sigma.js`, lit `data/sigma/pronostics.json` ; `pronostics_sigma.html` renvoie vers l'onglet), code `moteur_sigma/`, paramètres `moteur_sigma/parametres.json`,
+Page `pronostics_sigma.html` (lit `data/sigma/pronostics.json`), code `moteur_sigma/`, paramètres `moteur_sigma/parametres.json`,
 étude `docs/sigma_etude.json`. Même structure qu'Analyse Verdict et Élites : décision gelée avant le coup d'envoi, résultats réels à part,
 cartes d'Analyse Verdict (tableau des équipes, derniers matchs, H2H). Autonome, hors tickets et Journal.
 
-## Version 2 (07/12/2026) : Ligue des champions, Ligue Europa, Ligue Conférence seulement
+## D'où viennent les règles (07/12/2026)
 
-Pari : **pas de match nul** (double chance 12), cote BetPawa **entre 1,26 et 1,35**. Un pari par match. Onglets : Tout, Ligue des
-champions, Ligue Europa, Ligue Conférence.
+- 21,3 millions de stratégies testées : 25 mesures × déciles × 2 sens, seules et par paires, × 20+ marchés BetPawa × fenêtres de cote
+  [1,26 ; 1,30 / 1,35 / 1,40 / 1,50 / 1,60 / 1,80].
+- Données : 5 saisons Football-Data (22 championnats, 2021-2026, cotes BetPawa estimées par calage sur l'archive) et l'archive ARCHETYPE
+  (vraies cotes BetPawa, 28/09 → 06/12/2026).
+- Gardées : pire saison ≥ 75 %, archive ≥ 75 % (40 paris au moins). Meilleure stratégie de chaque marché : 20 règles.
+- Portefeuille : un pari par match, la première règle remplie dans l'ordre de réussite de l'étude.
 
-Pourquoi ça marche :
-- Historique des coupes d'Europe 2003-2026 (`data/historique_europe`, Elo des clubs `etudes/europe_2026_12`) : dans les matchs équilibrés
-  (favori 40-60 %), « pas de nul » réussit 77,2 % (3 105 matchs), contre 71-75 % en championnat (Football-Data) au même niveau d'équipes.
-  2016-2026 : 78,0 % (1 884), de 70 à 82 % selon la saison, en hausse ces dernières saisons.
-- BetPawa cote le nul de coupe comme en championnat : même pari aux mêmes cotes, 72,4 % en championnat (3 217, prix juste) contre
-  **88,1 % en coupe d'Europe** (52 sur 59, 13/10 → 26/11/2026 ; Ligue des champions 14/17, Europa 22/23, Conférence 16/19).
-- Taux attendu : 76 à 80 % (l'échantillon BetPawa de 7 semaines est trop court pour attendre 88 %).
+| Test | Paris | Réussite | Cote moyenne |
+|---|---|---|---|
+| Étude Football-Data (5 saisons : 75,1 / 76,7 / 75,1 / 76,9 / 76,9 %) | 15 422 | 76,1 % | 1,29 |
+| Archive, vraies cotes BetPawa | 1 384 | 78,5 % | 1,30 |
+| **Archive, matchs jamais vus** (choix avant le 01/11, mesure après) | **723** | **76,8 %** | ≈ 1,30 |
 
-Environ 25-30 paris par journée européenne (28 pour les 8-10/12/2026).
+Environ 140 paris par semaine sur la couverture de l'archive. À 1,30 de cote moyenne et ≈ 77 % de réussite, le rendement attendu est
+proche de zéro : Sigma vise la régularité (≥ 72 % demandé), pas un gain par pari.
 
-## Version 1 (retirée le 07/12/2026)
+## Mesures
 
-Portefeuille de 20 règles de championnat issu de 21,3 millions de stratégies (76,8 % sur les matchs de championnat jamais vus).
-Appliqué aux coupes d'Europe (historique des clubs en championnat) : 60 % (26 sur 43). Retiré : Patrick ne voulait que les coupes d'Europe.
-Le moteur garde la mécanique (règles à conditions sur `regle.mesures`, testée dans `tests/test_moteur_sigma.py`). Les lignes du journal
-des matchs hors coupes d'Europe restent écrites mais sont ignorées à la lecture (`suivi._lire`).
+12 derniers matchs de chaque équipe à son lieu (5 au moins), avant le jour du match : buts marqués et encaissés, parts de victoires, nuls,
+défaites, de matchs à 2 buts ou plus, à 2 buts marqués ou plus, sans marquer, sans encaisser ; écarts et sommes ; chances BetPawa (marge
+retirée) de la victoire à domicile, du nul et du plus de 2,5 buts. Détail : `moteur_sigma/regle.py`.
 
 ## Production
 
 `python -m moteur_sigma.suivi pipeline` (étape du workflow `pipeline.yml`, après Élites) :
-- `geler` : ajoute une ligne au journal `data/sigma/journal.jsonl` quand un match est retenu ou que sa décision change (cote, écarté) ;
-  rien après le coup d'envoi ; la dernière ligne avant le coup d'envoi compte ;
+- `geler` : ajoute une ligne au journal `data/sigma/journal.jsonl` quand un match est retenu ou que sa décision change (pari, cote,
+  écarté) ; rien après le coup d'envoi ; la dernière ligne avant le coup d'envoi compte ;
 - `resultats` : une ligne par pronostic réglé ;
-- `page` : `data/sigma/pronostics.json` (bilan réel avec rendement, études affichées à part).
-`python -m moteur_sigma.suivi rejeu` : rejeu sur l'archive (information).
+- `page` : `data/sigma/pronostics.json` (onglets Tout, Résultat, Handicaps, Buts du match, Buts par équipe ; bilan réel avec rendement).
+`python -m moteur_sigma.suivi rejeu` : rejeu sur l'archive (information ; 07/12/2026 : 1 460 paris, 78,8 %, cote 1,30).
 
-Tests : `tests/test_moteur_sigma.py`.
+Tests : `tests/test_moteur_sigma.py`. Scripts de recherche (hors dépôt, trop lourds) : millions.py, choisir.py, portefeuille.py, holdout.py.
