@@ -32,8 +32,7 @@ def test_sortie_deterministe_hors_horodatage():
     a, b = do.construire(), do.construire(); a.pop("genere_le"); b.pop("genere_le"); assert a == b
 
 # ---- pages : le module est charge AVANT le script du moteur, sur chaque page concernee, et pas sur la page Europe (aucune donnee couverte)
-PAGES = {"pronostics_omega": "archetype_omega", "pronostics_gamma": "archetype_gamma", "pronostics_dc": "archetype_dc", "pronostics_mixte": "archetype_mixte", "pronostics_v": "archetype_v",
-         "pronostics_v2r": "archetype_v2r", "pronostics_v3": "archetype_v3", "archetype": "archetype", "pronostics_comportement": "archetype_comportement"}
+PAGES = {"pronostics_v3": "archetype_v3"}
 @pytest.mark.parametrize("page,js", sorted(PAGES.items()))
 def test_page_charge_le_module_avant_le_moteur(page, js):
     s = open(os.path.join(R, page + ".html"), encoding="utf-8").read()

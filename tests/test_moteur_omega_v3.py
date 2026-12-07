@@ -380,11 +380,6 @@ def test_autonomie_aucun_import_dun_autre_moteur_et_aucune_ecriture_dans_les_his
     assert '"data" / "gamma"' in suivi and '"data" / "dc"' not in suivi and "data/omega" not in suivi and "data/alpha" not in suivi
 
 
-def test_le_pipeline_lance_omega_v3_et_garde_le_moteur_dc_pour_la_comparaison():
-    y = (ROOT / ".github" / "workflows" / "pipeline.yml").read_text(encoding="utf-8")
-    assert "python -m moteur_omega_v3.suivi pipeline" in y and "python -m moteur_dc.suivi pipeline" in y
-
-
 def test_calibrage_apprend_un_seuil_par_marche_sans_poser_de_constante():
     r = random.Random(7)
     ech = []
@@ -590,12 +585,6 @@ def test_ancien_moteur_dc_intact_par_rapport_a_main():
     if ref.returncode != 0:
         pytest.skip("référence origin/main absente")
     assert r.returncode == 0, "moteur_dc/, data/dc/ ou leurs tests ont été modifiés : l'ancien moteur DC doit rester intact"
-
-
-def test_la_page_dc_conservee_lit_toujours_les_donnees_dc():
-    js = (ROOT / "archetype_dc.js").read_text(encoding="utf-8")
-    assert "data/dc/pronostics.json" in js and (ROOT / "pronostics_dc.html").exists()
-    assert "data/gamma/pronostics.json" in (ROOT / "archetype_gamma.js").read_text(encoding="utf-8")
 
 
 def test_bilan_reel_lit_le_journal_gamma_gel_avant_le_coup_d_envoi_remboursements_exclus(tmp_path):

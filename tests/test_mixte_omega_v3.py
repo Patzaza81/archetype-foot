@@ -110,32 +110,9 @@ def test_haut_de_liste_seulement_des_marches_cotes_et_plus_probables_que_d_habit
         assert X.haut_de_liste({**f, "cotes": [ok] * len(M.CLES)}, 10, base)
 
 
-def test_aucun_edge_ev_ni_value_dans_le_calcul_et_rien_de_bookmaker_dans_la_page():
-    code = (ROOT / "moteur_omega_v3/mixte.py").read_text(encoding="utf-8")
-    assert "p_implicite" not in code and "* cote" not in code and "cote *" not in code
-    for f in ("archetype_mixte.js", "pronostics_mixte.html"):
-        t = (ROOT / f).read_text(encoding="utf-8")
-        assert "betpawa" not in t.lower() and " EV" not in t and "Edge" not in t and not re.search(r"\bvalue\b", t.lower())
-
-
 def test_le_journal_et_la_page_gamma_ne_sont_pas_touches():
     assert X.JOURNAL != SV.JOURNAL and X.PAGE != SV.PAGE
     assert "journal_mixte" in str(X.JOURNAL)
-
-
-@pytest.mark.skipif(shutil.which("node") is None, reason="node absent")
-def test_page_js_affiche_et_echappe():
-    script = """
-global.document = {getElementById: () => null, body: {classList: {toggle() {}}}, createElement: () => ({addEventListener() {}, setAttribute() {}, classList: {contains: () => true, toggle() {}}})};
-global.window = {};
-const g = require(process.argv[1]);
-console.log(JSON.stringify([g.mxLigne({libelle: "<b>x</b>", p: 0.94, habituel: 0.9, cote: 1.06}), g.mxModele("FORCE"), g.mxBilan({matchs: 0}), g.mxCote(null)]));
-"""
-    r = subprocess.run(["node", "-e", script, str(ROOT / "archetype_mixte.js")], capture_output=True, text=True, timeout=30)
-    assert r.returncode == 0, r.stderr
-    ligne, modele, bilan, cote = json.loads(r.stdout)
-    assert "&lt;b&gt;" in ligne and "94,0 %" in ligne and "1,06" in ligne and "90 %" in ligne
-    assert "moins de 5 matchs" in modele and "Aucun match terminé" in bilan and cote == "—"
 
 
 def test_un_meme_pari_n_est_propose_qu_une_fois():

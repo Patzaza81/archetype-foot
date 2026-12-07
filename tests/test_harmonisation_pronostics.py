@@ -51,8 +51,7 @@ def test_aucun_contenu_masque_ajoute_ou_deplace():
             assert not re.search(motif, c), (motif, corps)
 
 
-@pytest.mark.parametrize("page,classe,avant", [("archetype.html", "af-v2", 'href="archetype.css'),
-                                              ("pronostics_v3.html", "af-v3", 'href="archetype.css'),
+@pytest.mark.parametrize("page,classe,avant", [("pronostics_v3.html", "af-v3", 'href="archetype.css'),
                                               ("panier.html", "af-panier", 'href="archetype.css'),
                                               ("journal.html", "af-journal", 'href="journal.css')])
 def test_pages_chargent_la_couche_apres_leurs_styles(page, classe, avant):

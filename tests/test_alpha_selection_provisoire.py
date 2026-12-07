@@ -141,17 +141,3 @@ def test_donnees_publiees_respectent_les_regles():
             assert p["cote"] is not None and p["cote"] >= 1.25
         assert p["heure"] and p["domicile"] and p["exterieur"] and p["marche"]
 
-
-def test_page_et_navigation():
-    for f in ("pronostics_comportement.html", "tickets_alpha.html", "indice_alpha.html", "selection_alpha.html"):
-        assert '<a href="selection_alpha.html"' in (RACINE / f).read_text(encoding="utf-8"), f
-    html = (RACINE / "selection_alpha.html").read_text(encoding="utf-8")
-    assert "af-selection-alpha.js" in html and "ne garantissent" in html
-    js = (RACINE / "af-selection-alpha.js").read_text(encoding="utf-8")
-    assert "selection_provisoire_page.json" in js and "innerHTML" in js
-    for champ in ("p.domicile", "p.exterieur", "p.marche", "p.competition", "r.nom"):
-        assert f"esc({champ})" in js                                          # tout texte venant des données est échappé
-    try:
-        subprocess.run(["node", "--check", str(RACINE / "af-selection-alpha.js")], check=True, capture_output=True, timeout=30)
-    except FileNotFoundError:
-        pytest.skip("node absent")

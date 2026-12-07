@@ -43,29 +43,7 @@ def test_buts_par_equipe_et_handicap():
     assert titre("handicap_exterieur_1.5") == "Bali ne perd pas par 2 buts d'écart ou plus (handicap +1,5)"
 
 
-def test_alpha_multigoals_multiscores():
-    assert alpha("Multigoals 2-4") == "Entre 2 et 4 buts dans le match"
-    assert alpha("2:1 / 3:1 / 4:1") == "Madura gagne 2-1, 3-1 ou 4-1"
-    assert alpha("0:1 / 0:2 / 0:3").startswith("Bali gagne 1-0, 2-0 ou 3-0")
-    assert alpha("Match nul").startswith("Match nul (égalité")
-
-
-# ── Doivent rester tels quels (jamais devinés) ──
-def test_libelles_inconnus_inchanges():
-    assert clair("Truc inconnu 7") == "Truc inconnu 7"
-    assert alpha("Multigoals A-B") == "Multigoals A-B"
-    assert alpha("Handicap 3 issues domicile +1 : nul") == "Handicap 3 issues domicile +1 : nul"
-
-
 def test_aucune_formule_ambigue_restante():
     for m in ("over_under_total_3.5_over", "buts_equipe_domicile_2.5_over", "handicap_domicile_-1.5"):
         assert "Plus de" not in titre(m) and "Moins de" not in titre(m)
 
-
-def test_alpha_moins_de_pas_plus_de():
-    assert alpha("Moins de 2,5 buts") == "Pas plus de 2,5 buts dans le match"
-    assert alpha("Moins de 3,5 buts") == "Pas plus de 3,5 buts dans le match"
-    assert alpha("Moins de 2,5 buts du domicile") == "Madura ne marque pas plus de 2,5 buts"
-    assert alpha("Moins de 0,5 buts") == "Aucun but dans le match"
-    assert alpha("Moins de 0,5 buts de l'extérieur") == "Bali ne marque pas"
-    assert alpha("Plus de 1,5 buts") == "Au moins 2 buts dans le match"

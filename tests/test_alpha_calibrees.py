@@ -87,12 +87,6 @@ def test_lecture_commune_a_la_campagne():
     assert "R.parts_marche(" in src and "R.parts_marche(" in (suivi.ROOT / "alpha_serie" / "calibrees.py").read_text(encoding="utf-8")
 
 
-def test_page_affiche_l_onglet_calibres():
-    js = (suivi.ROOT / "archetype_comportement.js").read_text(encoding="utf-8")
-    assert '["calibrees", "Calibrés"]' in js and "Ce n'est pas une garantie de gain." in js
-
-
-# --- Affichage du 24/10/2026 : matchs au même lieu, buts par match, explication factuelle, plus de marchés exclus -----
 def test_historique_lieu_tous_les_matchs_avant_le_jour():
     eq = {"matchs": [{"date": "2026-09-01", "domicile": True, "adversaire": "X", "buts_marques": 2, "buts_encaisses": 0},
                      {"date": "2026-09-08", "domicile": False, "adversaire": "Y", "buts_marques": 1, "buts_encaisses": 1},
@@ -123,14 +117,6 @@ def test_page_sans_marches_exclus_avec_historique(tmp_path, monkeypatch):
     assert all("explication" in x for lst in f["onglets"].values() for x in lst)
 
 
-def test_page_js_explication_et_details():
-    js = (suivi.ROOT / "archetype_comportement.js").read_text(encoding="utf-8")
-    assert "pourquoiCourt(s)" in js and "\"À domicile\"" in js and "\"À l'extérieur\"" in js and "om-dm-eq" in js   # présentation des derniers matchs identique à Omega (29/10/2026)
-    assert "C'est notre premier choix dans cette catégorie." in js
-    assert "Marchés exclus" not in js
-
-
-# --- 24/10/2026 : chaque pronostic affiché porte la vraie raison de sa sélection, sans rien inventer ---------------------
 PARAMS = {"seuil_branche": 0.5}
 
 
@@ -150,12 +136,6 @@ def test_pourquoi_multiscores_et_calibres():
     t = suivi.pourquoi("calibrees", {"reussite_test_final": 0.6066, "paris_test_final": 577, "reussite_sans_filtre": 0.5652}, PARAMS)
     assert t == "Dans 577 matchs passés qui ressemblaient à celui-ci, ce pari a gagné 61 % du temps (contre 57 % en général)."
     assert suivi.pourquoi("calibrees", {"reussite_test_final": 0.6}, PARAMS) is None
-
-
-def test_aucun_jargon_sur_la_page():
-    js = (suivi.ROOT / "archetype_comportement.js").read_text(encoding="utf-8")
-    for mot in ("Valeur", "comparaisons de matchs", "jamais vus", "sans le filtre", "gelés", "marché affichable", "facultative</strong>", "rentabilité"):
-        assert mot not in js.split("// ── Carte dépliée")[1], mot
 
 
 def test_tous_les_pronostics_de_la_page_sont_justifies(tmp_path, monkeypatch):

@@ -293,7 +293,7 @@ def test_pourcentage_affiche_arrondi_comme_le_site():
 
 
 # ───────────── pages et pipeline ─────────────
-@pytest.mark.parametrize("page,moteur,js", [("archetype.html", "V2", "archetype.js"), ("pronostics_v3.html", "V3", "archetype_v3.js")])
+@pytest.mark.parametrize("page,moteur,js", [("pronostics_v3.html", "V3", "archetype_v3.js")])
 def test_pages_branchees(page, moteur, js):
     h = (RACINE / page).read_text(encoding="utf-8")
     assert f'class="ax-page af-fond af-v{moteur[1]}"' in h

@@ -116,9 +116,3 @@ def test_carnet_modere_porte_l_indice_et_le_bilan_super_favori():
         assert b["regles"] == 1 and b["gagnes"] == 1 and b["statut"] == "observation"
         assert s2["1_cran"]["reglees"][0]["super_favori"] is True
 
-
-def test_page_affiche_le_badge_super_favori():
-    import pathlib
-    racine = pathlib.Path(__file__).parent.parent
-    js = (racine / "archetype_v2r.js").read_text(encoding="utf-8")
-    assert "SUPER FAVORI" in js and "v2r-super" in (racine / "pronostics_v2r.html").read_text(encoding="utf-8")

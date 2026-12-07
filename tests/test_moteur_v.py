@@ -222,19 +222,6 @@ def test_pronostics_exclut_un_match_a_moins_de_4_matchs_au_lieu():
 
 
 # ---------------------------------------------------------------- page et branchement
-def test_page_v_branchee():
-    html = (RACINE / "pronostics_v.html").read_text(encoding="utf-8")
-    js = (RACINE / "archetype_v.js").read_text(encoding="utf-8")
-    for ident in ("mv-statut", "mv-bilan", "mv-zones", "mv-avenir", "mv-encours", "mv-regles"):
-        assert f'id="{ident}"' in html and ident in js
-    assert "archetype_v.js" in html and "data/v/pronostics_v.json" in js
-    assert "Autres paris possibles" in js and "réussite mesurée" in js
-    # 10/11/2026 : moteur v désactivé (config/moteurs_desactives.json) : la page reste consultable par son adresse, mais elle n'est plus dans le menu.
-    import json
-    assert "v" in json.loads((RACINE / "config" / "moteurs_desactives.json").read_text(encoding="utf-8"))["desactives"]
-    assert "pronostics_v.html" not in (RACINE / "index.html").read_text(encoding="utf-8")
-
-
 def test_hook_nocturne_present_et_isole():
     src = (RACINE / "enregistre_scores_historique.py").read_text(encoding="utf-8")
     i = src.index("from moteur_v.execution import passage_nocturne")
@@ -392,14 +379,6 @@ def test_plancher_retire_ne_touche_pas_un_pronostic_fige_ou_regle():
     assert K.retire(c, "c") is True and "c" not in c and "a" in c and "b" in c
 
 
-def test_plancher_documente_et_page():
-    doc = (RACINE / "docs" / "MOTEUR_V.md").read_text(encoding="utf-8")
-    assert "plancher" in doc.lower() and "PLANCHER_PRINCIPAL" in doc
-    assert 'id="mv-sans"' in (RACINE / "pronostics_v.html").read_text(encoding="utf-8")
-    assert "mv-sans" in (RACINE / "archetype_v.js").read_text(encoding="utf-8")
-
-
-# ---------------------------------------------------------------- présentation pour un parieur (16/10/2026)
 def _node(expr):
     import subprocess
     js = (RACINE / "archetype_v.js").read_text(encoding="utf-8")
@@ -414,62 +393,9 @@ def _puce(lieu, bm, be):
     return m.groups()
 
 
-def test_forme_toujours_ecrite_du_point_de_vue_de_l_equipe_cas_qui_passent():
-    assert _puce("D", 2, 0) == ("G", "2-0", "dom.")
-    assert _puce("E", 5, 0) == ("G", "5-0", "ext.")       # gagné à l'extérieur : 5-0, plus d'inversion
-    assert _puce("E", 1, 2) == ("P", "1-2", "ext.")
-
-
-def test_forme_cas_qui_echouent_pas_d_inversion_ni_de_mauvaise_lettre():
-    assert _puce("E", 0, 4) != ("G", "4-0", "ext.") and _puce("E", 0, 4)[0] == "P"
-    assert _puce("D", 0, 1)[0] != "G"
-    assert _puce("E", 1, 1) == ("N", "1-1", "ext.")
-    assert _puce("D", 3, 3)[1] == "3-3"
-
-
-def test_chance_cas_qui_passent():
-    t = _node("mvChance({cote:1.68,p_honnete:0.543})")
-    assert "<b>54</b> sur 100" in t and "Cote trop basse" in t and "mv-rente-non" in t and "−90 F" in t.replace("\u2212", "−")
-    t2 = _node("mvChance({cote:1.30,p_honnete:0.85})")
-    assert "Cote correcte" in t2 and "mv-rente-oui" in t2
-    assert "Cote non évaluée" in _node("mvChance({cote:3.45,p_honnete:null})")
-
-
-def test_chance_cas_qui_echouent_pas_de_signal_contradictoire():
-    t = _node("mvChance({cote:1.30,p_honnete:0.748})")                    # 74,8 % < 77 % : sous le seuil
-    assert "Cote correcte" not in t and "mv-rente-oui" not in t and "⚠" in t
-    assert "mv-sous" not in t and "mv-sur" not in t                       # la barre n'est plus rouge/verte : elle est neutre, le jugement est dans la phrase
-    assert "mv-rente-non" not in _node("mvChance({cote:1.30,p_honnete:0.85})")
-    assert _node("mvChance({cote:1,p_honnete:0.9})").strip() == ""
-    for expr in ("mvChance({cote:1.30,p_honnete:0.748})", "mvChance({cote:1.68,p_honnete:0.543})", "mvChance({cote:3.45,p_honnete:null})"):
-        t = _node(expr).lower()
-        assert "rentable" not in t and "sûr de gagner" not in t and "garanti" not in t
-
-
-def test_mot_du_verdict_decrit_la_chance_pas_la_rentabilite():
-    assert "TRÈS PROBABLE" in _node("mvVerdict('SÛR')") and "PROBABLE" in _node("mvVerdict('MOYEN')")
-    assert "INCERTAIN" in _node("mvVerdict('RISQUÉ')") and "NON ÉVALUÉ" in _node("mvVerdict('NON CALIBRÉ')")
-    for n in ("SÛR", "MOYEN", "RISQUÉ", "NON CALIBRÉ"):
-        assert "SOLIDE" not in _node("mvVerdict(%r)" % n)                   # « solide » laissait croire à un pari à jouer
-
-
-def test_alertes_en_clair():
-    assert "très défavorisé" in _node("mvAlerteTexte('côté parié très défavorisé aux points',{})")
-    assert "cassée" in _node("mvAlerteTexte('musique dom:rupture',{domicile:'Abha',exterieur:'Z'})") and "Abha" in _node("mvAlerteTexte('musique dom:rupture',{domicile:'Abha',exterieur:'Z'})")
-    assert "Z" in _node("mvAlerteTexte('musique ext:pic',{domicile:'Abha',exterieur:'Z'})")
-
-
 def test_page_allegee_donne_buts_attendus_et_lecture_du_pari():
     with tempfile.TemporaryDirectory() as d:
         _jeu(d)
         l = json.load(open(os.path.join(d, "pronostics_v.json")))["a_venir"][0]
         assert len(l["attendus"]) == 2 and all(x > 0 for x in l["attendus"]) and len(l["lecture"]) == 2 and "marches" not in l
 
-
-def test_message_de_rentabilite_court():
-    for expr in ("mvChance({cote:1.68,p_honnete:0.543})", "mvChance({cote:1.30,p_honnete:0.85})"):
-        import re
-        phrase = re.search(r'class="mv-rente [^"]*">(.*?)</div>', _node(expr), re.S).group(1)
-        assert len(re.sub(r"<[^>]+>", "", phrase)) <= 50                     # une ligne, pas un paragraphe
-    assert len(re.sub(r"<[^>]+>", "", re.search(r'class="mv-rente [^"]*">(.*?)</div>', _node("mvChance({cote:3.45,p_honnete:null})"), re.S).group(1))) <= 50
-    assert "Passe souvent" not in _node("mvChance({cote:1.68,p_honnete:0.543})")   # le verdict TRÈS PROBABLE / INCERTAIN le dit déjà

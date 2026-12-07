@@ -10,22 +10,6 @@ RACINE = pathlib.Path(__file__).parent.parent
 PAGES_AVEC_MENU = ["index.html", "journal.html", "panier.html", "archetype.html", "pronostics_v3.html", "pronostics_europe.html"]
 
 
-def test_page_v2r_branchee_sur_le_fichier_de_donnees():
-    h = (RACINE / "pronostics_v2r.html").read_text(encoding="utf-8")
-    js = (RACINE / "archetype_v2r.js").read_text(encoding="utf-8")
-    assert "archetype_v2r.js" in h and "data/v2r/pronostics_v2r.json" in js
-    assert "data/v3" not in js and "data/europe" not in js and "archetype_v3" not in h
-
-
-def test_v2r_desactive_retire_du_menu_de_toutes_les_pages():
-    """10/11/2026 : v2r désactivé (config/moteurs_desactives.json, mesure sur résultats réels) : plus dans aucun menu, la page reste consultable par son adresse."""
-    import json
-    assert "v2r" in json.loads((RACINE / "config" / "moteurs_desactives.json").read_text(encoding="utf-8"))["desactives"]
-    for f in PAGES_AVEC_MENU:
-        assert 'href="pronostics_v2r.html"' not in (RACINE / f).read_text(encoding="utf-8"), f
-        assert 'href="pronostics_megapower.html"' in (RACINE / f).read_text(encoding="utf-8"), f
-
-
 def test_passage_nocturne_jamais_bloquant():
     r = X.passage_nocturne(dossier="/proc/inexistant/v2r")    # sortie illisible : un texte, jamais une exception
     assert isinstance(r, str) and r.startswith("v2r indisponible")

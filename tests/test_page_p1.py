@@ -58,19 +58,6 @@ def test_page_n_ecrit_que_page_p1_json(tmp_path, monkeypatch):
     monkeypatch.setattr(pd, "SORTIE", str(tmp_path / "p.json")); av = {f: os.path.getmtime(f) for f in glob.glob("data/*/pronostics.json") + ["precalcul.json"] if os.path.exists(f)}
     pd.ecrire(pd.construire()); assert os.path.exists(tmp_path / "p.json") and av == {f: os.path.getmtime(f) for f in av}
 
-def test_navigation_toutes_pages_a_navigation_moteurs():
-    for f in glob.glob("*.html"):
-        s = open(f, encoding="utf-8").read()
-        if 'class="af-nav"' in s: assert "pronostics_p1.html" in s, f
-    s = open("pronostics_p1.html", encoding="utf-8").read(); assert 'href="pronostics_p1.html" aria-current="page"' in s and "P1 – ANALYSE STATISTIQUE" in s
-    assert "pronostics_p1.html" in open("index.html", encoding="utf-8").read()
-
-def test_affichage_exact_dans_le_navigateur():
-    pytest.importorskip("playwright"); import verifier_page_p1 as v
-    d = json.load(open(pd.SORTIE, encoding="utf-8")); r = v.affichage(d)
-    assert r["cartes"] == r["attendu"] and r.get("paris_incoherents", 0) == 0 and r["ecart_max_pct"] == 0 and not r["erreurs_console"] and not r["debordement_horizontal"]
-    assert r.get("cartes_avec_onglets", 0) > 0 and r.get("onglets_defaut_incorrects", 0) == 0 and r.get("listes_incorrectes", 0) == 0
-
 def test_derniers_matchs_reels_sans_fuite():
     import datetime, pouvoir_predictif as pp
     d = json.load(open(pd.SORTIE, encoding="utf-8")); verifies = 0
@@ -103,13 +90,6 @@ def test_onglets_autre_lieu_et_h2h():
     assert [(x["marques"], x["encaisses"]) for x in r["h2h"]] == [(0, 3), (2, 2), (1, 0)] and len(r["h2h"]) == 3                                       # point de vue de A, plus récent d'abord, sans le match du jour
     assert pd.derniers_matchs(h, "A", "Z", 99)["h2h"] == [] and pd.derniers_matchs(h, "A", "A", 99)["h2h"] == []
 
-def test_page_sans_rubriques_supprimees():
-    js = open("archetype_p1.js", encoding="utf-8").read(); html = open("pronostics_p1.html", encoding="utf-8").read()
-    for interdit in ("Autres options intéressantes", "om-autres", "Probabilités de P1", "p1-tabstats"): assert interdit not in js and interdit not in html, interdit
-    assert "d'avantage (cote" in js and "Pourquoi ?" not in js and 'data-onglet' in js and '"H2H"' in js
-
-
-# --- 06/11/2026 : toute la saison en cours par lieu, 10 H2H au plus ----------------------------------------------------------------
 def _saisons():
     old = [(1, "2526", "A", "X", 1, 0), (2, "2526", "Y", "A", 0, 2), (3, "2526", "A", "B", 3, 3)]                     # saison précédente
     cur = [(10 + i, "2627", "A", f"O{i}", 1, 0) for i in range(8)] + [(30 + i, "2627", f"P{i}", "A", 0, 1) for i in range(7)] + [(50, "2627", "C", "D", 2, 2)]

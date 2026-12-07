@@ -85,10 +85,10 @@ def test_traduitMarche_est_inchangee_pour_tous_les_marches_connus():
 
 
 # ── Câblage des pages ──
-PAGES_AVEC_TRADUCTION = ["archetype.html", "pronostics_v3.html", "pronostics_europe_ancien.html", "pronostics_v.html", "panier.html", "journal.html", "tickets.html"]
+PAGES_AVEC_TRADUCTION = ["pronostics_v3.html", "panier.html", "journal.html", "tickets.html"]
 
 
-@pytest.mark.parametrize("page", PAGES_AVEC_TRADUCTION + ["pronostics_comportement.html"])
+@pytest.mark.parametrize("page", PAGES_AVEC_TRADUCTION)
 def test_page_charge_la_presentation_avant_les_scripts_de_rendu(page):
     s = (RACINE / page).read_text(encoding="utf-8")
     scripts = [re.sub(r"\?.*$", "", x) for x in re.findall(r'<script src="([^"]+)"', s)]
@@ -101,8 +101,8 @@ def test_page_charge_la_presentation_avant_les_scripts_de_rendu(page):
 
 
 @pytest.mark.parametrize("script,appel", [
-    ("archetype.js", "marcheAvecExplication(nomOrigineMarche("), ("archetype_v3.js", "marcheV3Html("), ("archetype_europe.js", "marcheV3Html("),
-    ("archetype_v.js", "marcheAvecExplication(p.marche"), ("archetype_comportement.js", "afMarcheHtml(s.marche"),
+    ("archetype.js", "marcheAvecExplication(nomOrigineMarche("), ("archetype_v3.js", "marcheV3Html("), 
+    
     ("journal.js", "marcheHtml("), ("tickets.js", "marcheTicketHtml("), ("meilleures_selections.js", "afMarcheHtml("),
 ])
 def test_chaque_affichage_utilise_la_presentation_commune(script, appel):

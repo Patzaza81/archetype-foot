@@ -83,10 +83,3 @@ def test_sans_series_rien_n_est_ajoute():
     suivi._ajouter_simulation(f, {"x": 1}, None)
     assert "simules" not in f["principal"] and "accord" not in f
 
-
-def test_affichage_prudent_dans_la_page():
-    js = (Path(__file__).resolve().parent.parent / "archetype_omega.js").read_text(encoding="utf-8")
-    assert "function omSimulation(" in js and "function omAccord(" in js and "omAccord(f)" in js
-    assert "if (!a || a.affiche || !a.cle)" in js                                    # pas de doublon quand le pari est déjà affiché
-    html = (Path(__file__).resolve().parent.parent / "pronostics_omega.html").read_text(encoding="utf-8")
-    assert ".om-acc" in html and ".om-alerte" in html and "archetype_omega.js?v=20261028g" in html

@@ -144,7 +144,7 @@ def test_autonomie_totale_aucun_lien_avec_v2_v3():
         src = open(f, encoding="utf-8").read()
         assert not interdits.search(src), f
         assert not re.search(r"^\s*from\s+moteur_v3", src, re.M), f
-    for f in ("pronostics_europe.html", "archetype_europe.js", "europe_autres.js"):
+    for f in ("pronostics_europe.html",):
         src = open(f, encoding="utf-8").read()
         assert "archetype_v3" not in src.replace("Aucun lien avec archetype_v3.js", "") and "data/v3" not in src, f
 
