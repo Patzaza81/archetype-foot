@@ -8,7 +8,7 @@ réglés ensuite, page lue telle quelle par le navigateur (aucun calcul côté p
                 match déjà gelé change (autre pari, cote qui bouge, match écarté). Rien n'est modifié ; la DERNIÈRE ligne écrite avant le coup
                 d'envoi compte. Chaque fiche porte `vf` : la carte d'Analyse Verdict du match (tableau des équipes, derniers matchs, H2H).
 - resultats() : une ligne « resultat » (gagné ou non) pour chaque pronostic retenu dont le score est connu, jamais modifiée.
-- page()      : `data/sigma/pronostics.json`, lu par `pronostics_sigma.html`. Le bilan réel ne compte que les pronostics gelés avant le match ;
+- page()      : `data/sigma/pronostics.json`, lu par l'onglet « Sigma Europe » de `pronostics_europe.html`. Le bilan réel ne compte que les pronostics gelés avant le match ;
                 l'étude (`docs/sigma_etude.json`) est affichée à part.
 - rejeu()     : information : le portefeuille rejoué sur les matchs joués de l'archive (cotes prises avant le coup d'envoi).
 Un pari par match au plus. Aucun lien avec les autres moteurs, le Journal ni le générateur de tickets.

@@ -1,6 +1,6 @@
-# Moteur Sigma — coupes d'Europe
+# Sigma Europe — onglet du moteur Europe
 
-Page `pronostics_sigma.html` (lit `data/sigma/pronostics.json`), code `moteur_sigma/`, paramètres `moteur_sigma/parametres.json`,
+Onglet « Sigma Europe » de `pronostics_europe.html` (adresse `#sigma`, `#sigma-ldc`, `#sigma-el`, `#sigma-ecl` ; JS `archetype_sigma.js`, lit `data/sigma/pronostics.json` ; `pronostics_sigma.html` renvoie vers l'onglet), code `moteur_sigma/`, paramètres `moteur_sigma/parametres.json`,
 étude `docs/sigma_etude.json`. Même structure qu'Analyse Verdict et Élites : décision gelée avant le coup d'envoi, résultats réels à part,
 cartes d'Analyse Verdict (tableau des équipes, derniers matchs, H2H). Autonome, hors tickets et Journal.
 

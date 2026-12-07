@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="af-barre.css">
 <link rel="stylesheet" href="af-pronostics.css">
 <link rel="stylesheet" href="af-date-navigation.css?v=20261027b">
+<link rel="stylesheet" href="af-p1.css?v=20261105b">
+<link rel="stylesheet" href="af-verif.css?v=20261205b">
 </head>
 <body class="ax-page af-fond af-v3">
 <script>try{if(localStorage.getItem("archetype_theme_nuit")==="1")document.body.classList.add("theme-nuit")}catch(e){}</script>
@@ -41,8 +43,13 @@
 <div class="ax-conteneur">
   <div class="ax-entete">
     <h1>MOTEUR EUROPE</h1>
-    <div class="om-intro"><span class="om-intro-ico" aria-hidden="true">Γ</span><p>Exploration ouverte : les scénarios croisent les matchs des deux équipes au même lieu, selon trois échantillons de tailles variables (le nombre de scénarios est indiqué sur chaque carte), tous les marchés sont examinés. Pari retenu : fréquence robuste au-dessus du seuil appris pour ce marché, cote jouable. Aucun pari si rien ne ressort. Les pourcentages sont des fréquences de scénarios, pas des probabilités ; le seuil est expérimental, pas une garantie ; une cote jouable n'est pas une opportunité rentable.</p></div>
+    <div class="om-onglets eu-onglets" role="tablist" aria-label="Onglets du moteur Europe">
+      <button type="button" class="om-onglet om-onglet-actif" role="tab" aria-selected="true" data-eu="europe">Moteur Europe</button>
+      <button type="button" class="om-onglet" role="tab" aria-selected="false" data-eu="sigma">Sigma Europe</button>
+    </div>
+    <div class="om-intro" id="eu-intro"><span class="om-intro-ico" aria-hidden="true">Γ</span><p>Exploration ouverte : les scénarios croisent les matchs des deux équipes au même lieu, selon trois échantillons de tailles variables (le nombre de scénarios est indiqué sur chaque carte), tous les marchés sont examinés. Pari retenu : fréquence robuste au-dessus du seuil appris pour ce marché, cote jouable. Aucun pari si rien ne ressort. Les pourcentages sont des fréquences de scénarios, pas des probabilités ; le seuil est expérimental, pas une garantie ; une cote jouable n'est pas une opportunité rentable.</p></div>
   </div>
+  <div id="eu-principal">
   <p id="maj" class="ax-maj" role="status" aria-live="polite">Chargement…</p>
   <section id="om-bilan"></section>
   <main class="ax-liste-matchs om-tout">
@@ -54,6 +61,23 @@
     <h2 class="om-titre">Paris réglés (7 derniers jours)</h2>
     <div id="om-regles" class="ax-liste-matchs"></div>
   </main>
+  </div>
+  <div id="eu-sigma" hidden>
+    <div class="om-intro"><span class="om-intro-ico" aria-hidden="true">Σ</span><p>Sigma Europe : Ligue des champions, Ligue Europa et Ligue Conférence. Pari « pas de match nul » quand BetPawa le cote entre 1,26 et 1,35. En coupe d'Europe, les nuls sont plus rares qu'en championnat, et BetPawa ne le prend pas en compte.</p></div>
+    <p id="sg-maj" class="ax-maj" role="status" aria-live="polite">Chargement…</p>
+    <section id="sg-onglets"></section>
+    <section id="sg-verdict"></section>
+    <main class="ax-liste-matchs om-tout">
+      <h2 class="om-titre">Pronostics à venir</h2>
+      <div id="sg-avenir" class="ax-liste-matchs"></div>
+      <h2 class="om-titre">En cours</h2>
+      <div id="sg-encours" class="ax-liste-matchs"></div>
+      <h2 class="om-titre">Pronostics réglés (7 derniers jours)</h2>
+      <div id="sg-regles" class="ax-liste-matchs"></div>
+      <h2 class="om-titre">Ce que disent les chiffres</h2>
+      <section id="sg-chiffres"></section>
+    </main>
+  </div>
 </div>
 <style>
 .om-tout{display:block}
@@ -148,7 +172,60 @@
 .theme-nuit .om-pond{background:#20262C;border-color:#2C3440}.theme-nuit .om-pond-t{color:#A9B3B8}.theme-nuit .om-pond-l{color:#F4F2F7}
 .theme-nuit .om-h-ok{background:#12423D;color:#7FE3D6}.theme-nuit .om-h-diff{background:#4A3A14;color:#F0CF80}
 </style>
+<style>
+/* Onglet Sigma Europe (moteur_sigma, archetype_sigma.js) */
+.mp-verdict{margin:12px 0;padding:14px 16px;border-radius:16px;border:1px solid rgba(183,121,31,.35);border-left:6px solid #B7791F;background:rgba(183,121,31,.10)}
+.mp-verdict b.mp-gros{display:block;font:800 18px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;margin-bottom:4px}
+.mp-verdict p{margin:4px 0 0;font-size:13px;line-height:1.4}
+.mp-ok{border-color:rgba(46,158,107,.4);border-left-color:#2E9E6B;background:rgba(46,158,107,.12)}
+.mp-tag{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.mp-tag-ok{background:#D7F0EA;color:#06645F}.mp-tag-non{background:#FBE3E8;color:#A3243F}
+.theme-nuit .mp-tag-ok{background:#12423D;color:#7FE3D6}.theme-nuit .mp-tag-non{background:#4A1F2A;color:#F5A9B8}
+.mp-fiab{font-weight:800;color:#087F78;white-space:nowrap}.mp-pari{padding:3px 0;border-top:1px solid rgba(23,20,27,.07)}.mp-det{margin-top:8px;font-size:12.5px}.mp-det summary{cursor:pointer;font-weight:700}
+.mp-pari-fort{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;padding:12px 14px;border-radius:14px;border-left:6px solid #087F78;background:rgba(8,127,120,.10)}
+.mp-pari-nom{font:800 18px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;min-width:0}
+.mp-pari-droite{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.mp-cote{padding:4px 12px;border-radius:999px;background:#087F78;color:#fff;font:800 17px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.theme-nuit .mp-pari-fort{background:rgba(79,209,197,.12);border-left-color:#4FD1C5}.theme-nuit .mp-cote{background:#4FD1C5;color:#10201F}
+.mp-neg{color:#B3261E;font-weight:700}.mp-pos{color:#1E7B4F;font-weight:700}
+.theme-nuit .mp-neg{color:#F28B82}.theme-nuit .mp-pos{color:#7BD88F}
+.mp-table-zone{overflow-x:auto}
+.el-ok{color:#1E7B4F;font-weight:800}.el-non{color:#B3261E;font-weight:800}
+.theme-nuit .el-ok{color:#7BD88F}.theme-nuit .el-non{color:#F28B82}
+.el-fort td{font-weight:800}
+.om-onglets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.om-onglet{appearance:none;cursor:pointer;min-height:32px;padding:6px 12px;border-radius:999px;border:1px solid rgba(8,127,120,.35);background:#fff;color:#174743;font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.om-onglet-actif{background:#087F78;border-color:#087F78;color:#fff}
+.om-dm-panneau[hidden]{display:none}
+.theme-nuit .om-onglet{background:#24272E;border-color:rgba(21,152,141,.4);color:#CFE9E5}
+.theme-nuit .om-onglet-actif{background:#15988D;border-color:#15988D;color:#fff}
+.el-onglets{position:sticky;top:0;z-index:5;margin:10px 0;padding:8px 4px;background:var(--ax-fond,#F7F1E7);flex-wrap:wrap}
+#eu-sigma .ax-carte .ax-details-corps{grid-template-columns:minmax(0,1fr)}#eu-sigma .ax-carte .ax-details-corps>*{min-width:0}
+.el-onglets .om-onglet{flex:0 0 auto}.el-onglets small{font-weight:600;opacity:.75;margin-left:2px}
+.theme-nuit .el-onglets{background:#15171B}
+.el-regle{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45}
+.eu-onglets{margin:10px 0 4px}
+#eu-principal[hidden],#eu-sigma[hidden],#eu-intro[hidden]{display:none}
+.eu-onglets .om-onglet{font-size:14px;min-height:38px;padding:8px 16px}
+</style>
 <script src="archetype_europe_gamma.js?v=20261103d"></script>
+<script src="archetype_sigma.js?v=20261207c"></script>
+<script>
+// Onglets du moteur Europe : « Moteur Europe » (archetype_europe_gamma.js) et « Sigma Europe » (archetype_sigma.js, adresse #sigma).
+(function () {
+  const barre = document.querySelector(".eu-onglets"); if (!barre) return;
+  const montre = (k) => {
+    barre.querySelectorAll("[data-eu]").forEach((b) => { const ok = b.dataset.eu === k; b.classList.toggle("om-onglet-actif", ok); b.setAttribute("aria-selected", String(ok)); });
+    document.getElementById("eu-principal").hidden = k !== "europe"; document.getElementById("eu-intro").hidden = k !== "europe"; document.getElementById("eu-sigma").hidden = k !== "sigma";
+  };
+  barre.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-eu]"); if (!b) return;
+    montre(b.dataset.eu);
+    try { history.replaceState(null, "", b.dataset.eu === "sigma" ? "#sigma" : location.pathname + location.search); } catch (e) { /* ignoré */ }
+  });
+  montre((location.hash || "").startsWith("#sigma") ? "sigma" : "europe");
+})();
+</script>
 <script src="drapeaux.js"></script>
 <script src="af-drapeaux-cartes.js"></script>
 <script src="af-date-navigation.js?v=20261027b"></script>

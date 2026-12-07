@@ -1,4 +1,4 @@
-// Page du moteur SIGMA, coupes d'Europe (onglets Tout, Ligue des champions, Ligue Europa, Ligue Conférence) : lecture seule de data/sigma/pronostics.json
+// Onglet « Sigma Europe » du moteur Europe (pronostics_europe.html#sigma), coupes d'Europe (onglets Tout, Ligue des champions, Ligue Europa, Ligue Conférence) : lecture seule de data/sigma/pronostics.json
 // (écrit par `python -m moteur_sigma.suivi`). Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
 const SG_CLE_THEME = "archetype_theme_nuit";
 let SG_DONNEES = null;
@@ -101,7 +101,7 @@ function sgCarte(f) {
   const g = f.resultat ? f.resultat === "WIN" : null;
   const badge = fin && g != null ? ` <span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
   let corps = `<div class="vf-cat-marches" role="list" aria-label="Pari retenu pour ce match"><span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${sgE(f.libelle)}</span><span class="vf-cat-cote">Cote ${fr(f.cote)}</span>${badge}</span></div>` +
-    sgPhrase(f) + `<div class="om-bloc vf-famille vf-meilleur"><div class="om-bloc-titre">Pari Sigma</div>${sgLigne(f, fin)}</div>`;
+    sgPhrase(f) + `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Pari Sigma Europe</div>${sgLigne(f, fin)}</div>`;
   if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
   section.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${sgE(m.domicile)}</span><div class="ax-horaire"><strong>${fin ? sgE(m.resultat.buts_dom + " - " + m.resultat.buts_ext) : sgE(h.heure)}</strong><span>${sgE(h.date)}</span></div><span class="ax-equipe ax-ext">${sgE(m.exterieur)}</span></div>` +
     `<div class="ax-match-bas"><p class="ax-competition">${sgE(String(m.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
@@ -193,19 +193,20 @@ function sgRendu() {
 }
 function sgAffiche(d) {
   SG_DONNEES = d;
-  const voulu = (location.hash || "").slice(1);
+  const voulu = (location.hash || "").replace(/^#sigma-?/, "");      // adresse : #sigma (Tout) ou #sigma-ldc, #sigma-el, #sigma-ecl
   if ((d.onglets || []).some((o) => o.cle === voulu)) SG_ONGLET = voulu;
   document.getElementById("sg-onglets").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-sg]"); if (!b) return;
     SG_ONGLET = b.getAttribute("data-sg");
-    try { history.replaceState(null, "", "#" + SG_ONGLET); } catch (e) { /* ignoré */ }
+    try { history.replaceState(null, "", SG_ONGLET === "tout" ? "#sigma" : "#sigma-" + SG_ONGLET); } catch (e) { /* ignoré */ }
     sgRendu();
   });
   sgRendu();
   const g = d.genere_le ? new Date(d.genere_le) : null;
-  document.getElementById("maj").textContent = g && !Number.isNaN(g.getTime())
-    ? `Dernière analyse du moteur Sigma : ${g.toLocaleDateString("fr-FR")} à ${g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : "";
+  sgMaj().textContent = g && !Number.isNaN(g.getTime())
+    ? `Dernière analyse de Sigma Europe : ${g.toLocaleDateString("fr-FR")} à ${g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : "";
 }
+function sgMaj() { return document.getElementById("sg-maj") || document.getElementById("maj"); }
 function sgTheme() {
   const bouton = document.getElementById("ax-bouton-theme"); if (!bouton) return;
   const applique = (nuit) => {
@@ -223,12 +224,12 @@ function sgTheme() {
   });
 }
 if (typeof document !== "undefined") {
-  sgTheme();
+  if (!document.getElementById("eu-sigma")) sgTheme();             // dans la page Europe, le thème est déjà géré par archetype_europe_gamma.js
   if (document.getElementById("sg-avenir")) {
     fetch(`data/sigma/pronostics.json?_=${Date.now()}`)
-      .then((r) => { if (!r.ok) throw new Error(`données Sigma introuvables (${r.status}) : le moteur n'a pas encore tourné`); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`données Sigma Europe introuvables (${r.status}) : le moteur n'a pas encore tourné`); return r.json(); })
       .then(sgAffiche)
-      .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
+      .catch((e) => { sgMaj().textContent = "Erreur de chargement : " + e.message; console.error(e); });
   }
 }
 if (typeof module !== "undefined") module.exports = { sgCarte, sgVerdict, sgChiffres, sgLigne, horaire, sgFiltre };
