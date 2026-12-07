@@ -9,19 +9,21 @@
   "victoires_domicile_min": 0.65,
   "cote_max_exclue": 1.4,
   "un_x_plus15": {
-   "version": "elites-1x15-1",
+   "version": "elites-1x15-3",
    "cote_plus_2_5_max_exclue": 1.6,
-   "matchs_2_buts_domicile_min": 0.8
+   "matchs_2_buts_domicile_min": 0.8,
+   "cote_combine_min": 1.26
   },
   "un_x_moins45": {
-   "version": "elites-1x45-2",
+   "version": "elites-1x45-3",
    "ecart_encaisses_max": -0.5,
    "victoires_domicile_min": 0.5,
    "encaisses_domicile_max": 0.9,
    "moyenne_buts_max": 2.75,
    "cote_domicile_max_exclue": 1.6,
    "cote_plus_2_5_min": 1.7,
-   "marques_domicile_max": 1.7
+   "marques_domicile_max": 1.7,
+   "cote_combine_min": 1.26
   }
  },
  "source": "Football-Data, saisons terminées (snapshots)",
@@ -311,11 +313,12 @@
   "Seuils choisis en regardant toutes les saisons : la séparation choix / vérification n'est pas une validation stricte."
  ],
  "un_x_plus15": {
-  "version": "elites-1x15-1",
+  "version": "elites-1x15-3",
   "parametres": {
-   "version": "elites-1x15-1",
+   "version": "elites-1x15-3",
    "cote_plus_2_5_max_exclue": 1.6,
-   "matchs_2_buts_domicile_min": 0.8
+   "matchs_2_buts_domicile_min": 0.8,
+   "cote_combine_min": 1.26
   },
   "etapes": [
    {
@@ -354,163 +357,81 @@
     "marge_95": 0.0283
    },
    {
-    "regle": "Élites 1X +1,5 (+ matchs à 2 buts ou plus à domicile)",
+    "regle": "+ matchs à 2 buts ou plus à domicile",
     "n": 476,
     "gagnes": 417,
     "reussite": 0.8761,
     "marge_95": 0.0296
+   },
+   {
+    "regle": "Élites 1X +1,5 (+ cote du combiné estimée 1,26 ou plus)",
+    "n": 3,
+    "gagnes": 1,
+    "reussite": 0.3333,
+    "marge_95": 0.5334
    }
   ],
   "par_saison": [
    {
     "saison": "2122",
-    "n": 77,
-    "gagnes": 66,
-    "reussite": 0.8571,
-    "marge_95": 0.0782
+    "n": 0
    },
    {
     "saison": "2223",
-    "n": 94,
-    "gagnes": 84,
-    "reussite": 0.8936,
-    "marge_95": 0.0623
+    "n": 1,
+    "gagnes": 0,
+    "reussite": 0.0,
+    "marge_95": 0.0
    },
    {
     "saison": "2324",
-    "n": 133,
-    "gagnes": 115,
-    "reussite": 0.8647,
-    "marge_95": 0.0581
+    "n": 0
    },
    {
     "saison": "2425",
-    "n": 89,
-    "gagnes": 78,
-    "reussite": 0.8764,
-    "marge_95": 0.0684
+    "n": 0
    },
    {
     "saison": "2526",
-    "n": 83,
-    "gagnes": 74,
-    "reussite": 0.8916,
-    "marge_95": 0.0669
+    "n": 2,
+    "gagnes": 1,
+    "reussite": 0.5,
+    "marge_95": 0.693
    }
   ],
   "choix": {
-   "n": 304,
-   "gagnes": 265,
-   "reussite": 0.8717,
-   "marge_95": 0.0376
+   "n": 1,
+   "gagnes": 0,
+   "reussite": 0.0,
+   "marge_95": 0.0
   },
   "verification": {
-   "n": 172,
-   "gagnes": 152,
-   "reussite": 0.8837,
-   "marge_95": 0.0479
+   "n": 2,
+   "gagnes": 1,
+   "reussite": 0.5,
+   "marge_95": 0.693
   },
-  "par_championnat": [
-   {
-    "division": "T1",
-    "nom": "Turquie D1",
-    "n": 30,
-    "gagnes": 29,
-    "reussite": 0.9667,
-    "marge_95": 0.0642
-   },
-   {
-    "division": "I1",
-    "nom": "Italie D1",
-    "n": 24,
-    "gagnes": 23,
-    "reussite": 0.9583,
-    "marge_95": 0.0799
-   },
-   {
-    "division": "N1",
-    "nom": "Pays-Bas D1",
-    "n": 49,
-    "gagnes": 46,
-    "reussite": 0.9388,
-    "marge_95": 0.0671
-   },
-   {
-    "division": "P1",
-    "nom": "Portugal D1",
-    "n": 63,
-    "gagnes": 58,
-    "reussite": 0.9206,
-    "marge_95": 0.0667
-   },
-   {
-    "division": "F1",
-    "nom": "France D1",
-    "n": 24,
-    "gagnes": 21,
-    "reussite": 0.875,
-    "marge_95": 0.1323
-   },
-   {
-    "division": "E0",
-    "nom": "Angleterre D1",
-    "n": 41,
-    "gagnes": 35,
-    "reussite": 0.8537,
-    "marge_95": 0.1082
-   },
-   {
-    "division": "D1",
-    "nom": "Allemagne D1",
-    "n": 52,
-    "gagnes": 44,
-    "reussite": 0.8462,
-    "marge_95": 0.0981
-   },
-   {
-    "division": "SC0",
-    "nom": "Écosse D1",
-    "n": 51,
-    "gagnes": 43,
-    "reussite": 0.8431,
-    "marge_95": 0.0998
-   },
-   {
-    "division": "EC",
-    "nom": "Angleterre D5",
-    "n": 38,
-    "gagnes": 32,
-    "reussite": 0.8421,
-    "marge_95": 0.1159
-   },
-   {
-    "division": "SP1",
-    "nom": "Espagne D1",
-    "n": 35,
-    "gagnes": 29,
-    "reussite": 0.8286,
-    "marge_95": 0.1249
-   }
-  ],
-  "pire_serie_echecs": 2,
-  "par_saison_moyenne": 95,
+  "par_championnat": [],
+  "pire_serie_echecs": 1,
+  "par_saison_moyenne": 1,
   "issues_perdues": {
-   "un_zero": 32,
-   "nul_zero": 7,
-   "defaite": 20
+   "un_zero": 1,
+   "nul_zero": 0,
+   "defaite": 1
   }
  },
  "un_x_moins45": {
-  "version": "elites-1x45-2",
+  "version": "elites-1x45-3",
   "parametres": {
-   "version": "elites-1x45-2",
+   "version": "elites-1x45-3",
    "ecart_encaisses_max": -0.5,
    "victoires_domicile_min": 0.5,
    "encaisses_domicile_max": 0.9,
    "moyenne_buts_max": 2.75,
    "cote_domicile_max_exclue": 1.6,
    "cote_plus_2_5_min": 1.7,
-   "marques_domicile_max": 1.7
+   "marques_domicile_max": 1.7,
+   "cote_combine_min": 1.26
   },
   "etapes": [
    {
@@ -549,117 +470,75 @@
     "marge_95": 0.0338
    },
    {
-    "regle": "Élites 1X −4,5 (+ attaque à domicile pas trop forte)",
+    "regle": "+ attaque à domicile pas trop forte",
     "n": 258,
     "gagnes": 223,
     "reussite": 0.8643,
     "marge_95": 0.0418
+   },
+   {
+    "regle": "Élites 1X −4,5 (+ cote du combiné estimée 1,26 ou plus)",
+    "n": 84,
+    "gagnes": 71,
+    "reussite": 0.8452,
+    "marge_95": 0.0773
    }
   ],
   "par_saison": [
    {
     "saison": "2122",
-    "n": 66,
-    "gagnes": 58,
-    "reussite": 0.8788,
-    "marge_95": 0.0787
+    "n": 20,
+    "gagnes": 19,
+    "reussite": 0.95,
+    "marge_95": 0.0955
    },
    {
     "saison": "2223",
-    "n": 72,
-    "gagnes": 61,
-    "reussite": 0.8472,
-    "marge_95": 0.0831
+    "n": 20,
+    "gagnes": 16,
+    "reussite": 0.8,
+    "marge_95": 0.1753
    },
    {
     "saison": "2324",
-    "n": 38,
-    "gagnes": 31,
-    "reussite": 0.8158,
-    "marge_95": 0.1233
+    "n": 14,
+    "gagnes": 11,
+    "reussite": 0.7857,
+    "marge_95": 0.2149
    },
    {
     "saison": "2425",
-    "n": 40,
-    "gagnes": 35,
-    "reussite": 0.875,
-    "marge_95": 0.1025
+    "n": 14,
+    "gagnes": 11,
+    "reussite": 0.7857,
+    "marge_95": 0.2149
    },
    {
     "saison": "2526",
-    "n": 42,
-    "gagnes": 38,
-    "reussite": 0.9048,
-    "marge_95": 0.0888
+    "n": 16,
+    "gagnes": 14,
+    "reussite": 0.875,
+    "marge_95": 0.1621
    }
   ],
   "choix": {
-   "n": 176,
-   "gagnes": 150,
-   "reussite": 0.8523,
-   "marge_95": 0.0524
+   "n": 54,
+   "gagnes": 46,
+   "reussite": 0.8519,
+   "marge_95": 0.0948
   },
   "verification": {
-   "n": 82,
-   "gagnes": 73,
-   "reussite": 0.8902,
-   "marge_95": 0.0677
+   "n": 30,
+   "gagnes": 25,
+   "reussite": 0.8333,
+   "marge_95": 0.1334
   },
-  "par_championnat": [
-   {
-    "division": "SP2",
-    "nom": "Espagne D2",
-    "n": 30,
-    "gagnes": 28,
-    "reussite": 0.9333,
-    "marge_95": 0.0893
-   },
-   {
-    "division": "E3",
-    "nom": "Angleterre D4",
-    "n": 23,
-    "gagnes": 21,
-    "reussite": 0.913,
-    "marge_95": 0.1152
-   },
-   {
-    "division": "E1",
-    "nom": "Angleterre D2",
-    "n": 26,
-    "gagnes": 23,
-    "reussite": 0.8846,
-    "marge_95": 0.1228
-   },
-   {
-    "division": "E2",
-    "nom": "Angleterre D3",
-    "n": 26,
-    "gagnes": 23,
-    "reussite": 0.8846,
-    "marge_95": 0.1228
-   },
-   {
-    "division": "G1",
-    "nom": "Grèce D1",
-    "n": 20,
-    "gagnes": 17,
-    "reussite": 0.85,
-    "marge_95": 0.1565
-   },
-   {
-    "division": "I1",
-    "nom": "Italie D1",
-    "n": 31,
-    "gagnes": 25,
-    "reussite": 0.8065,
-    "marge_95": 0.1391
-   }
-  ],
-  "pire_serie_echecs": 3,
-  "par_saison_moyenne": 52,
+  "par_championnat": [],
+  "pire_serie_echecs": 2,
+  "par_saison_moyenne": 17,
   "issues_perdues": {
-   "defaite": 15,
-   "cinq_buts": 20
+   "defaite": 7,
+   "cinq_buts": 6
   }
  }
 }

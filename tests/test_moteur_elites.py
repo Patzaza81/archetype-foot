@@ -217,29 +217,40 @@ def test_1x15_sans_cote_du_combine_non_retenu():
     assert x["statut"] == "ecarte" and not x["conditions"]["cote_combine"] and "combiné" in x["raisons"][-1]
 
 
+def test_cote_minimale_des_combines():
+    e = regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, 1.50, P)
+    assert P["un_x_plus15"]["cote_combine_min"] == P["un_x_moins45"]["cote_combine_min"] == 1.26
+    assert regle.exiger_cote_combine(e, 1.26, 1.26)["statut"] == "retenu"          # 1,26 inclus
+    x = regle.exiger_cote_combine(e, 1.25, 1.26)
+    assert x["statut"] == "ecarte" and "1.26 ou plus" in x["raisons"][-1]
+    m = _match("m1", plus25=1.45, combo=1.25)                                     # en production : cote du combiné 1,25 -> pas retenu
+    assert suivi.evaluer_combine(m, "dc_plus_1_5", P)["statut"] == "ecarte"
+    assert suivi.evaluer_combine(_match("m1", plus25=1.45, combo=1.26), "dc_plus_1_5", P)["statut"] == "retenu"
+
+
 def test_1x15_gele_et_regle(tmp_path):
     j = tmp_path / "journal.jsonl"
     # m2 : BetPawa ne cote pas le combiné -> pas retenu pour le combiné (mais retenu en victoire à domicile)
-    ms = [_match("m1", plus25=1.45, combo=1.18), _match("m2", plus25=1.50), _match("m3", plus25=1.50, combo=1.20)]
+    ms = [_match("m1", plus25=1.45, combo=1.28), _match("m2", plus25=1.50), _match("m3", plus25=1.50, combo=1.30)]
     assert suivi.geler(AVANT, j, ms, plus15=RIEN) == 5
     f = {suivi.cle_de(l): l["fiche"] for l in suivi._lire(j)}
-    assert "m2|dc_plus_1_5" not in f and f["m1|dc_plus_1_5"]["cote"] == 1.18 and f["m1|dc_plus_1_5"]["cote_plus_2_5"] == 1.45
-    assert suivi.geler(AVANT + timedelta(hours=1), j, [_match("m1", plus25=1.62, combo=1.18)] + ms[1:], plus15=RIEN) == 1   # plus de 2,5 monte : m1 sort
+    assert "m2|dc_plus_1_5" not in f and f["m1|dc_plus_1_5"]["cote"] == 1.28 and f["m1|dc_plus_1_5"]["cote_plus_2_5"] == 1.45
+    assert suivi.geler(AVANT + timedelta(hours=1), j, [_match("m1", plus25=1.62, combo=1.28)] + ms[1:], plus15=RIEN) == 1   # plus de 2,5 monte : m1 sort
     # m3 : 1-0 -> victoire à domicile gagnée, combiné perdu (1 seul but)
     assert suivi.resultats(j, [_match("m1", h=2, a=1), _match("m2", h=1, a=0), _match("m3", h=1, a=0)]) == 4
     b = suivi.bilan(suivi._lire(j))
-    assert b["dc_plus_1_5"]["matchs"] == 1 and b["dc_plus_1_5"]["gagnes"] == 0 and b["dc_plus_1_5"]["cote_moyenne"] == 1.2
+    assert b["dc_plus_1_5"]["matchs"] == 1 and b["dc_plus_1_5"]["gagnes"] == 0 and b["dc_plus_1_5"]["cote_moyenne"] == 1.3
     assert b["victoire_domicile"]["gagnes"] == 3 and b["tout"]["matchs"] == 4
 
 
 def test_1x45_gele_et_regle(tmp_path):
     j = tmp_path / "journal.jsonl"
     m = _match("m1", cote=1.45, plus25=1.85, dom=DOM_SOLIDE, ext=EXT_SEC)
-    m["cotes"]["dc_total_4.5"] = {"1N|moins": 1.22, "1N|plus": 9.0}
+    m["cotes"]["dc_total_4.5"] = {"1N|moins": 1.27, "1N|plus": 9.0}
     sans = _match("m2", cote=1.45, plus25=1.85, dom=DOM_SOLIDE, ext=EXT_SEC)                   # pas de cote du combiné : pas retenu
     assert suivi.geler(AVANT, j, [m, sans], plus15=RIEN) == 1
     l = suivi._lire(j)[0]
-    assert suivi.cle_de(l) == "m1|dc_moins_4_5" and l["fiche"]["cote"] == 1.22 and l["version"] == P["un_x_moins45"]["version"]
+    assert suivi.cle_de(l) == "m1|dc_moins_4_5" and l["fiche"]["cote"] == 1.27 and l["version"] == P["un_x_moins45"]["version"]
     assert suivi.resultats(j, [{**m, "h": 3, "a": 2}]) == 1                    # 5 buts : perdu
     b = suivi.bilan(suivi._lire(j))["dc_moins_4_5"]
     assert b["matchs"] == 1 and b["gagnes"] == 0

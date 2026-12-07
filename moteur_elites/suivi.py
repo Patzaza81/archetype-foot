@@ -123,7 +123,7 @@ COTE_COMBINE = {"dc_plus_1_5": cote_1x15, "dc_moins_4_5": cote_1x45}
 def evaluer_combine(m: dict[str, Any], marche: str, p: dict[str, Any]) -> dict[str, Any]:
     """Décision d'un combiné d'Élites en production : sa règle, puis la cote BetPawa du combiné exigée."""
     e = getattr(regle, COMBINES[marche][1])(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], cote_domicile(m), cote_plus25(m), p)
-    return regle.exiger_cote_combine(e, COTE_COMBINE[marche](m))
+    return regle.exiger_cote_combine(e, COTE_COMBINE[marche](m), (p.get(COMBINES[marche][0]) or {}).get("cote_combine_min"))
 
 
 def _arrondi(r: dict[str, Any]) -> dict[str, Any]:

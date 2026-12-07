@@ -73,7 +73,7 @@ Saisons 2021-24 (période d'où viennent les seuils) : 82,9 % sur 492 ; 2024-26 
 Règle (`regle.evaluer_1x15`, paramètres `un_x_plus15` de `parametres.json`, version `elites-1x15-1`) : les **4 conditions de la victoire à domicile** (mêmes paramètres), plus
 - au moins **80 %** des 12 derniers matchs de l'équipe qui reçoit, chez elle, avec **2 buts ou plus au total** (5 matchs minimum, borne incluse) ;
 - cote BetPawa du **plus de 2,5 buts sous 1,60** (1,60 exclu ; sans cote, aucun pari).
-Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus. Cote affichée : celle du combiné BetPawa (`dc_total_1.5`, « 1N|plus »). **Sans cote BetPawa du combiné, le match n'est pas retenu** (Patrick, 07/12/2026 ; `regle.exiger_cote_combine`, en production seulement : Football-Data n'a pas cette cote, l'étude ne l'applique pas).
+Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus. Cote affichée : celle du combiné BetPawa (`dc_total_1.5`, « 1N|plus »). **La cote BetPawa du combiné doit valoir 1,26 ou plus** (Patrick, 07/12/2026 ; sans elle, aucun pari ; `regle.exiger_cote_combine`, paramètre `cote_combine_min`, version `elites-1x15-3`).
 
 Étude (mêmes 28 350 matchs Football-Data, `etude.py` → `un_x_plus15` de `docs/elites_etude.json`) :
 
@@ -91,15 +91,23 @@ Ce qu'avaient en commun les matchs perdus à l'étape 607 : surtout des victoire
 Rejeu sur l'archive ARCHETYPE avec les cotes BetPawa (`python -m moteur_elites.suivi rejeu`) : 23 sur 25 (92,0 %) du 25/10 au 05/12/2026 avec la cote du combiné exigée, cote moyenne 1,21 (37 sur 42 sans exiger cette cote). Rejeu, pas un bilan réel.
 Limites : cotes Football-Data (moyenne du marché), pas BetPawa ; championnats européens seulement ; seuils choisis en regardant toutes les saisons. Tout match retenu ici est aussi retenu en victoire à domicile.
 
+## Cote minimale des combinés : 1,26 (Patrick, 07/12/2026)
+
+Pour les deux combinés, la cote BetPawa du combiné doit valoir **1,26 ou plus** (`cote_combine_min` dans `un_x_plus15` et `un_x_moins45`). En production, c'est la vraie cote BetPawa. Dans l'étude, Football-Data n'a pas ces combinés : `cotes_estimees.py` estime la cote BetPawa à partir des cotes 1X2 et plus/moins de 2,5 (modèle de Poisson ajusté, puis facteur calé sur l'archive ARCHETYPE : 0,9098 et 0,9204 ; la décision « 1,26 ou plus » est la même que sur la vraie cote dans 97,5 % et 98,3 % des matchs de l'archive).
+
+Conséquences mesurées (07/12/2026) :
+- **1X +1,5** : sa règle retient des matchs à cote du combiné d'environ 1,10-1,12 ; avec 1,26 minimum, il ne reste que 3 matchs en 5 saisons. Recherche refaite parmi les matchs à cote estimée de 1,26 à 1,50 (4 260 matchs, 67,5 %) : rien de stable au-dessus d'environ 71-73 % (une cote de 1,26 veut déjà dire environ 72-75 % pour le marché). La règle est gardée, la cote minimale appliquée : l'onglet sera presque toujours vide. Une version 2 (cote domicile sous 1,25 : 342 matchs, 90,3 %) a été abandonnée pour cette raison.
+- **1X −4,5** : version 2 + cote du combiné estimée 1,26 ou plus : **84 matchs, 84,5 %** (21-22 à 23-24 : 85,2 % ; 24-25 et 25-26 : 83,3 % ; saison la plus faible 79 %), environ 17 par saison ; sur l'archive ARCHETYPE avec la vraie cote BetPawa 1,26 ou plus : 8 sur 8 (30/10 → 05/12/2026). Petit échantillon.
+
 ## Onglet 1X −4,5 buts (combiné, demande de Patrick du 07/12/2026)
 
-Règle (`regle.evaluer_1x45`, paramètres `un_x_moins45`, version `elites-1x45-2` du 07/12/2026 ; 12 derniers matchs au même lieu, 5 minimum) :
+Règle (`regle.evaluer_1x45`, paramètres `un_x_moins45`, version `elites-1x45-3` du 07/12/2026 ; 12 derniers matchs au même lieu, 5 minimum) :
 - écart de buts encaissés (domicile − extérieur) ≤ −0,5 ; victoires de l'équipe qui reçoit, chez elle ≥ 50 % ;
 - buts encaissés par match de l'équipe qui reçoit, chez elle ≤ 0,9 ;
 - buts marqués par match de l'équipe qui reçoit, chez elle ≤ 1,7 (version 2, voir plus bas) ;
 - moyenne de buts des deux équipes, chacune à son lieu ((marqués + encaissés du domicile + marqués + encaissés de l'extérieur) / 2) ≤ 2,75 ;
 - cote BetPawa de la victoire à domicile < 1,60 ; cote BetPawa du plus de 2,5 buts ≥ 1,70 ;
-- production : sans cote BetPawa du combiné (`dc_total_4.5`, « 1N|moins »), aucun pari.
+- cote BetPawa du combiné (`dc_total_4.5`, « 1N|moins ») 1,26 ou plus (version 3 ; sans elle, aucun pari).
 Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 4 buts ou moins.
 
 Pourquoi pas les écarts de la victoire à domicile : sur ce marché les matchs perdus viennent de deux côtés opposés, les défaites (l'équipe qui reçoit trop faible) et les matchs à 5 buts ou plus (l'équipe qui reçoit trop forte, match trop ouvert). Les écarts de buts seuls plafonnent vers 73 %. Ce qui sépare : une défense solide à domicile, des matchs peu prolifiques, une favorite nette sans l'être à l'excès (cote sous 1,60) et un plus de 2,5 buts peu attendu par le marché.

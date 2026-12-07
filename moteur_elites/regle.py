@@ -22,8 +22,8 @@ solide derrière, dans un match peu prolifique, nettement favorite sans l'être 
 - cote BetPawa de la victoire à domicile < `cote_domicile_max_exclue` ; cote BetPawa du plus de 2,5 buts ≥ `cote_plus_2_5_min` (sans cote : aucun pari).
 Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 4 buts ou moins.
 
-En production (`exiger_cote_combine`, Patrick, 07/12/2026) : sans cote BetPawa du combiné « 1X et plus de 1,5 », le match n'est pas retenu.
-L'étude (Football-Data) n'a pas cette cote : la condition ne s'y applique pas.
+En production (`exiger_cote_combine`, Patrick, 07/12/2026) : pour les deux combinés, la cote BetPawa du combiné doit exister et valoir
+`cote_combine_min` (1,26) ou plus. L'étude (Football-Data) n'a pas cette cote : elle utilise une cote estimée (`cotes_estimees.py`).
 """
 from __future__ import annotations
 
@@ -153,10 +153,13 @@ def evaluer_1x45(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, j
             "statut": "retenu" if all(c.values()) else "ecarte", "raisons": raisons}
 
 
-def exiger_cote_combine(e: dict[str, Any], cote: float | None) -> dict[str, Any]:
-    """Production : sans cote BetPawa du combiné, aucun pari (le match est écarté, avec la raison)."""
+def exiger_cote_combine(e: dict[str, Any], cote: float | None, cote_min: float | None = None) -> dict[str, Any]:
+    """Production : sans cote BetPawa du combiné, ou sous `cote_min` (1,26, Patrick, 07/12/2026), aucun pari (match écarté, avec la raison)."""
     if e["statut"] == "donnees_insuffisantes":
         return {**e, "cote_combine": cote}
-    c = {**e["conditions"], "cote_combine": cote is not None}
-    raisons = list(e["raisons"]) + ([] if cote is not None else ["BetPawa ne propose pas la cote du combiné « 1X et plus de 1,5 »"])
+    ok = cote is not None and (cote_min is None or cote >= cote_min - EPS)
+    c = {**e["conditions"], "cote_combine": ok}
+    raisons = list(e["raisons"])
+    if not ok:
+        raisons.append("BetPawa ne propose pas la cote du combiné" if cote is None else f"cote du combiné {cote:.2f} (il faut {cote_min:.2f} ou plus)")
     return {**e, "cote_combine": cote, "conditions": c, "raisons": raisons, "statut": "retenu" if all(c.values()) else "ecarte"}

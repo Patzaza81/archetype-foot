@@ -31,6 +31,8 @@ SAISONS = ["2122", "2223", "2324", "2425", "2526"]
 SAISONS_CHOIX = ["2122", "2223", "2324"]
 COLONNES_COTE = ["AvgCH", "AvgH", "B365CH", "B365H", "BbAvH"]
 COLONNES_PLUS25 = ["AvgC>2.5", "Avg>2.5", "B365C>2.5", "B365>2.5", "BbAv>2.5"]
+COLONNES_AUTRES = {"cote_n": ["AvgCD", "AvgD", "B365CD", "B365D", "BbAvD"], "cote_2": ["AvgCA", "AvgA", "B365CA", "B365A", "BbAvA"],
+                   "cote_moins25": ["AvgC<2.5", "Avg<2.5", "B365C<2.5", "B365<2.5", "BbAv<2.5"]}
 NOMS = {"B1": "Belgique D1", "D1": "Allemagne D1", "D2": "Allemagne D2", "E0": "Angleterre D1", "E1": "Angleterre D2",
         "E2": "Angleterre D3", "E3": "Angleterre D4", "EC": "Angleterre D5", "F1": "France D1", "F2": "France D2", "G1": "Grèce D1",
         "I1": "Italie D1", "I2": "Italie D2", "N1": "Pays-Bas D1", "P1": "Portugal D1", "SC0": "Écosse D1", "SC1": "Écosse D2",
@@ -69,13 +71,15 @@ def lire_division(chemin: str) -> list[dict[str, Any]]:
         return []
     col = next((c for c in COLONNES_COTE if c in lignes[0]), None)
     col25 = [c for c in COLONNES_PLUS25 if c in lignes[0]]
+    autres = {k: [c for c in v if c in lignes[0]] for k, v in COLONNES_AUTRES.items()}
     out = []
     for r in lignes:
         d, hg, ag = _date(r.get("Date") or ""), _entier(r.get("FTHG")), _entier(r.get("FTAG"))
         if not d or hg is None or ag is None or not r.get("HomeTeam") or not r.get("AwayTeam") or not r.get("FTR"):
             continue
         out.append({"date": d, "domicile": r["HomeTeam"], "exterieur": r["AwayTeam"], "h": hg, "a": ag, "cote": _cote(r.get(col)) if col else None,
-                    "cote_plus25": next((v for v in (_cote(r.get(c)) for c in col25) if v), None)})
+                    "cote_plus25": next((v for v in (_cote(r.get(c)) for c in col25) if v), None),
+                    **{k: next((v for v in (_cote(r.get(c)) for c in cs) if v), None) for k, cs in autres.items()}})
     out.sort(key=lambda m: m["date"])                          # tri stable : l'ordre du fichier départage un même jour
     return out
 
@@ -102,7 +106,8 @@ def matchs_evalues(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS,
                                 "deux_buts_ok": bool(x and x["conditions"]["matchs_2_buts_domicile"]),
                                 "retenu_1x15": bool(x and x["statut"] == "retenu"),
                                 "gagne_1x45": m["h"] >= m["a"] and m["h"] + m["a"] <= 4,
-                                "c45": (y or {}).get("conditions") or {}, "retenu_1x45": bool(y and y["statut"] == "retenu")})
+                                "c45": (y or {}).get("conditions") or {}, "retenu_1x45": bool(y and y["statut"] == "retenu"),
+                                "cotes": [m["cote"], m.get("cote_n"), m.get("cote_2"), m["cote_plus25"], m.get("cote_moins25")]})
                 hist[m["domicile"]].append({"date": m["date"], "domicile": True, "buts_marques": m["h"], "buts_encaisses": m["a"]})
                 hist[m["exterieur"]].append({"date": m["date"], "domicile": False, "buts_marques": m["a"], "buts_encaisses": m["h"]})
     return res
@@ -168,6 +173,25 @@ def etude(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS) -> dict[
     }
 
 
+def _cote_combine_ok(ms: list[dict[str, Any]], marche: str, q: dict[str, Any]) -> list[dict[str, Any]]:
+    """Matchs dont la cote BetPawa ESTIMÉE du combiné (`cotes_estimees`) vaut `cote_combine_min` ou plus ; sans minimum : tous."""
+    mini = q.get("cote_combine_min")
+    if mini is None:
+        return ms
+    from . import cotes_estimees as CE
+    out = []
+    for m in ms:
+        c = CE.cote_estimee(marche, *m["cotes"])
+        if c is not None and c >= mini - 1e-9:
+            out.append({**m, "cote_combine_estimee": c})
+    return out
+
+
+def _libelle_cote(q: dict[str, Any], nom: str) -> str:
+    mini = q.get("cote_combine_min")
+    return f"{nom} (+ cote du combiné estimée {mini:.2f} ou plus)".replace(".", ",") if mini else nom
+
+
 def _suite(tous: list[dict[str, Any]], ret: list[dict[str, Any]], k: str, etapes: list[dict[str, Any]], q: dict[str, Any]) -> dict[str, Any]:
     par_div = defaultdict(list)
     for m in ret:
@@ -189,14 +213,16 @@ def etude_1x45(tous: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
     e2 = [m for m in e1 if ok(m, "encaisses_domicile", "moyenne_buts")]
     e3 = [m for m in e2 if ok(m, "cote")]
     e4 = [m for m in e3 if ok(m, "cote_plus_2_5")]
-    ret = [m for m in tous if m["retenu_1x45"]]
+    regle_seule = [m for m in tous if m["retenu_1x45"]]
+    ret = _cote_combine_ok(regle_seule, "dc_moins_4_5", q)
     out = _suite(tous, ret, k, [
         {"regle": "Tous les matchs jugeables", **_groupe(tous, k)},
         {"regle": "Profil (écart de buts encaissés, victoires à domicile)", **_groupe(e1, k)},
         {"regle": "+ défense à domicile et match peu prolifique", **_groupe(e2, k)},
         {"regle": "+ cote victoire domicile", **_groupe(e3, k)},
         {"regle": "+ cote du plus de 2,5 buts", **_groupe(e4, k)},
-        {"regle": "Élites 1X −4,5 (+ attaque à domicile pas trop forte)", **_groupe(ret, k)},
+        {"regle": "+ attaque à domicile pas trop forte", **_groupe(regle_seule, k)},
+        {"regle": _libelle_cote(q, "Élites 1X −4,5"), **_groupe(ret, k)},
     ], q)
     out["issues_perdues"] = {"defaite": sum(m["score"][0] < m["score"][1] for m in ret), "cinq_buts": sum(m["score"][0] >= m["score"][1] and sum(m["score"]) >= 5 for m in ret)}
     return out
@@ -206,7 +232,8 @@ def etude_1x15(tous: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
     """Combiné 1X et plus de 1,5 buts : les étapes de l'étude (07/12/2026), mêmes matchs que la victoire à domicile."""
     k, q = "gagne_1x15", p["un_x_plus15"]
     vd = [m for m in tous if m["profil"] and m["victoires_ok"] and m["cote_ok"]]
-    ret = [m for m in tous if m["retenu_1x15"]]
+    regle_seule = [m for m in tous if m["retenu_1x15"]]
+    ret = _cote_combine_ok(regle_seule, "dc_plus_1_5", q)
     par_div = defaultdict(list)
     for m in ret:
         par_div[m["division"]].append(m)
@@ -218,7 +245,8 @@ def etude_1x15(tous: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
             {"regle": "Profil + victoires à domicile", **_groupe([m for m in tous if m["profil"] and m["victoires_ok"]], k)},
             {"regle": "+ cote victoire domicile (= Élites victoire domicile)", **_groupe(vd, k)},
             {"regle": "+ cote du plus de 2,5 buts", **_groupe([m for m in vd if m["plus25_ok"]], k)},
-            {"regle": "Élites 1X +1,5 (+ matchs à 2 buts ou plus à domicile)", **_groupe(ret, k)},
+            {"regle": "+ matchs à 2 buts ou plus à domicile", **_groupe(regle_seule, k)},
+            {"regle": _libelle_cote(q, "Élites 1X +1,5"), **_groupe(ret, k)},
         ],
         "par_saison": [{"saison": s, **_groupe([m for m in ret if m["saison"] == s], k)} for s in SAISONS],
         "choix": _groupe([m for m in ret if m["saison"] in SAISONS_CHOIX], k),
