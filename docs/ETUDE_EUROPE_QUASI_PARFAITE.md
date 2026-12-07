@@ -46,3 +46,33 @@ Données : 175 matchs de phase de ligue (13/10 → 26/11/2026) avec score, cotes
 
 En coupe d'Europe, les gros favoris perdent plus souvent qu'en championnat (91 % à p ≥ 0,88 contre 94 %) : Inter – Bruges 3-4, Sporting – LASK 2-3, Milan – Ferencváros 0-2. La condition de championnat (visiteur ≤ 0,83 but dehors en championnat) ne s'applique presque jamais (les visiteurs de coupe marquent en championnat) ; la condition sur ses matchs européens à l'extérieur écarte les visiteurs dangereux. Échantillon de 7 semaines et condition choisie parmi 3 essais : résultat exploratoire, à confirmer sur les prochaines journées européennes.
 À 1,26 ou plus en coupe : 80,7 % entre 1,26 et 1,35 (109 paris), 65,6 % entre 1,35 et 1,50.
+
+## Coupes d'Europe et Ligue des nations sur l'historique (archive GitHub, 07/12/2026)
+
+Archive : `data/historique_europe/` (voir son README) — 7 696 matchs de coupes d'Europe 1999-2026 (openfootball/champions-league,
+footballcsv/europe-champions-league) et 32 974 matchs internationaux 1990-2026 dont 814 de Ligue des nations (martj42/international_results).
+Aucune source GitHub ne donne de cotes historiques pour ces compétitions (ClubElo fermé aux scripts) : la force des équipes est un Elo
+calculé ici (`etudes/europe_2026_12/`). Clubs : départ = moyenne des clubs du même pays − 50, K = 40, avantage du terrain 40, marge de buts ;
+réglages et loi des probabilités (logit ordonné) choisis sur 1999-2016, **test sur 2016-17 → 2025-26 (3 615 matchs jamais vus)**.
+
+| Coupes d'Europe, test 2016-2026 | Réussite | Par saison |
+|---|---|---|
+| Favori Elo (1X ou X2) ≥ 0,85 | 88,7 % (844) | |
+| Favori Elo ≥ 0,88 | 90,6 % (556) | |
+| Favori ≥ 0,88 + l'adversaire marque 1 but ou moins par match dans son lieu (6 derniers matchs européens, 3 minimum) | **93,3 % (268)** | 91 à 97 chaque saison |
+| Favori ≥ 0,90 + même condition | **94,5 % (200)** | 88 à 100 |
+| Favori ≥ 0,88, adversaire qui marque plus | 85,9 % (220) | |
+
+La condition sur l'adversaire avait été trouvée sur les 7 semaines de 2026 (20 sur 21) : elle tient sur 10 saisons qu'elle n'avait pas vues
+(+7 points). Les recherches gloutonnes d'autres leviers (points, buts encaissés, phase) ne tiennent pas mieux au test (87,6 % et 91,8 %).
+
+| Sélections (Elo international, logit appris 2000-2017) | Favori ≥ 0,88 | + adversaire ≤ 1 but dans son lieu |
+|---|---|---|
+| Ligue des nations 2018-2026 | 87,3 % (244) | 90,9 % (164) |
+| Éliminatoires de l'Euro 2018-2026 | 96,2 % (292) | 97,3 % (183) |
+
+Ligue des nations : les groupes réunissent des sélections de niveau voisin ; même ses favoris nets ne passent que 87-91 % : pas de méthode quasi parfaite.
+
+**Méthode retenue pour les coupes d'Europe** : probabilité du favori (1X ou X2) tirée des cotes BetPawa sans marge (plus précise que l'Elo) ≥ 0,88
+(0,85 pour plus de volume), et l'adversaire marque 1 but ou moins par match dans son lieu sur ses 6 derniers matchs européens (3 minimum).
+Attendu : 93-95 % ; cotes 1,04 à 1,13.
