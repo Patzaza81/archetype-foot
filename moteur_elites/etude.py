@@ -232,7 +232,7 @@ def _seuil(mesure: str, op: str, seuil: float) -> str:
 
 
 def etude_regle(tous: list[dict[str, Any]], p: dict[str, Any], marche: str) -> dict[str, Any]:
-    """Marché à règle de conditions (1X, moins de 3,5 ; 07/12/2026) : chaque condition, puis la cote BetPawa ESTIMÉE dans l'intervalle."""
+    """Marché à règle de conditions (1X ; 07/12/2026) : chaque condition, puis la cote BetPawa ESTIMÉE dans l'intervalle."""
     from . import cotes_estimees as CE
     from .suivi import MARCHES
     q, gagne, k = p["marches_regles"][marche], MARCHES[marche]["gagne"], "gagne_regle"

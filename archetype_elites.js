@@ -1,4 +1,4 @@
-// Page du moteur ÉLITES (onglets Tout, Victoire domicile, +1,5 buts, 1X −4,5 buts, 1X, −3,5 buts) : lecture seule de data/elites/pronostics.json (écrit par `python -m moteur_elites.suivi`).
+// Page du moteur ÉLITES (onglets Tout, Victoire domicile, +1,5 buts, 1X −4,5 buts, 1X) : lecture seule de data/elites/pronostics.json (écrit par `python -m moteur_elites.suivi`).
 // Cartes construites exactement comme celles d'Analyse Verdict (onglet Catégories). Aucun calcul ici.
 const EL_CLE_THEME = "archetype_theme_nuit";
 let EL_DONNEES = null;
@@ -29,11 +29,10 @@ function horaire(ko) {           // UTC -> heure du Cameroun (UTC+1)
   const c = new Date(d.getTime() + 3600000); return { heure: c.toISOString().slice(11, 16).replace(":", "h"), date: jourFr(c.toISOString().slice(0, 10)) };
 }
 const EL_LIBELLES = { victoire_domicile: (f) => `${f.domicile} gagne`, plus_1_5: () => "Plus de 1,5 buts", dc_moins_4_5: (f) => `${f.domicile} ou nul et Moins de 4,5 buts`,
-  double_chance_1x: (f) => `${f.domicile} ou nul`, moins_3_5: () => "Moins de 3,5 buts" };
+  double_chance_1x: (f) => `${f.domicile} ou nul` };
 // Marchés à règle de conditions (parametres.marches_regles) : marché BetPawa joué, et ce qui fait gagner le pari.
 const EL_REGLES = {
-  double_chance_1x: { nom: "1X", cote: "du handicap +0,5 domicile (même pari que la double chance 1X)", gagne: "l'équipe qui reçoit ne perd pas (victoire ou nul)" },
-  moins_3_5: { nom: "−3,5 buts", cote: "du moins de 3,5 buts", gagne: "il y a 3 buts ou moins dans le match" } };
+  double_chance_1x: { nom: "1X", cote: "du handicap +0,5 domicile (même pari que la double chance 1X)", gagne: "l'équipe qui reçoit ne perd pas (victoire ou nul)" } };
 function elRegleDe(marche) { const p = (EL_DONNEES && EL_DONNEES.parametres) || {}; return EL_REGLES[marche] && (p.marches_regles || {})[marche] ? p.marches_regles[marche] : null; }
 function elEtudeRegle(marche) { const e = EL_DONNEES && EL_DONNEES.etude && EL_DONNEES.etude.marches_regles && EL_DONNEES.etude.marches_regles[marche]; return e && e.etapes ? e.etapes[e.etapes.length - 1] : null; }
 function elMesure(k, v) {          // valeur d'une mesure : buts par match (2 décimales) ou part (en %)
@@ -222,7 +221,7 @@ function elVerdict(d) {
 }
 function elChiffres(d) {
   const B = d.bilan || {}, e = d.etude, e15 = d.etude_plus15, blocs = [], O = EL_ONGLET;
-  const lignes = [["tout", "Tous les marchés"], ["victoire_domicile", "Victoire domicile"], ["plus_1_5", "+1,5 buts"], ["dc_moins_4_5", "1X −4,5 buts"], ["double_chance_1x", "1X"], ["moins_3_5", "−3,5 buts"]].filter(([k]) => O === "tout" || k === O);
+  const lignes = [["tout", "Tous les marchés"], ["victoire_domicile", "Victoire domicile"], ["plus_1_5", "+1,5 buts"], ["dc_moins_4_5", "1X −4,5 buts"], ["double_chance_1x", "1X"]].filter(([k]) => O === "tout" || k === O);
   const avec = lignes.filter(([k]) => B[k] && B[k].matchs > 0);
   if (avec.length) {
     const du = avec.map(([k]) => B[k].du).sort()[0], au = avec.map(([k]) => B[k].au).sort().slice(-1)[0];

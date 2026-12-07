@@ -1,6 +1,6 @@
 # Moteur Élites (06/12/2026, demande de Patrick)
 
-Un marché par onglet, chacun avec sa propre règle à seuils (sans probabilité estimée). Onglets de la page : **Tout** (une carte par match, un bandeau par marché retenu), **Victoire domicile**, **+1,5 buts**, **1X −4,5 buts**, **1X**, **−3,5 buts** (07/12/2026 ; les onglets 1X +1,5 buts et X2 ont été retirés le même jour, voir plus bas).
+Un marché par onglet, chacun avec sa propre règle à seuils (sans probabilité estimée). Onglets de la page : **Tout** (une carte par match, un bandeau par marché retenu), **Victoire domicile**, **+1,5 buts**, **1X −4,5 buts**, **1X** (07/12/2026 ; les onglets 1X +1,5 buts, X2 et −3,5 buts ont été retirés le même jour, voir plus bas).
 
 - Victoire domicile : l'équipe qui reçoit domine nettement l'équipe qui se déplace, et la cote BetPawa le confirme (règle ci-dessous).
 - 1X −4,5 buts : combiné « l'équipe qui reçoit ne perd pas ET 4 buts ou moins », règle propre à Élites (section dédiée).
@@ -153,12 +153,12 @@ Règles (`regle.evaluer_regle`, paramètres `marches_regles`, mesures `regle.mes
 | Onglet | Cote BetPawa jouée | Conditions | Étude 5 saisons | Test (21-24 → 24-26 / 23-26 → 21-23) | Archive, vraies cotes |
 |---|---|---|---|---|---|
 | 1X | handicap +0,5 domicile, 1,26 à 1,29 | nuls de l'équipe qui reçoit, chez elle ≥ 43 % | 161 matchs, 82,0 % | 88,1 % / 81,8 % | 25 sur 25 |
-| −3,5 buts | moins de 3,5 buts, 1,26 à 1,28 | l'équipe qui se déplace marque ≥ 1,50 but par match dehors et y gagne ≤ 42 % | 152 matchs, 88,8 % | 88,6 % / 84,8 % | 14 sur 19 |
+| −3,5 buts (retiré) | moins de 3,5 buts, 1,26 à 1,28 | l'équipe qui se déplace marque ≥ 1,50 but par match dehors et y gagne ≤ 42 % | 152 matchs, 88,8 % | 88,6 % / 84,8 % | 14 sur 19 |
 | X2 (retiré) | double chance X2, 1,26 à 1,33 | chance du nul (cote BetPawa sans marge) ≥ 30 % ; l'équipe qui reçoit marque 2 buts ou plus dans ≥ 14 % de ses matchs chez elle | 171 matchs, 86,0 % | 75,0 % / 83,8 % | 7 sur 8 |
 
 1X joué en handicap +0,5 domicile : c'est la cote étudiée ; avec la cote de la double chance 1X (souvent un peu plus haute), la règle tenait moins bien (test 85,2 % / 72,5 %, archive 23 sur 33). Environ 30 matchs par saison et par marché sur les championnats de l'étude. Sans la cote BetPawa du marché, ou hors de l'intervalle, aucun pari.
 
-### X2 retiré (Patrick, 07/12/2026)
+### X2 et −3,5 buts retirés (Patrick, 07/12/2026)
 
 Contrôle fait après la sélection de Santa Fe – Medellín en −3,5 buts : on élargit la fourchette de cote de chaque règle et on compare à la cote seule (Football-Data, cote estimée ; archive ARCHETYPE, vraies cotes BetPawa).
 
@@ -171,5 +171,16 @@ Contrôle fait après la sélection de Santa Fe – Medellín en −3,5 buts : o
 | −3,5 | 1,28 | 76,8 % (1 803) | 88,0 % (167) | 14 sur 19 | 71,1 % |
 | −3,5 | 1,35 | 73,6 % (7 522) | 75,7 % (795) | 78,9 % (57) | 72,5 % |
 
-1X garde son avance sur les vraies cotes ; l'avance de X2 et du −3,5 ne tient que dans leur fourchette étroite (choisie par la recherche, plus fine que la précision de la cote estimée). X2 retiré ; −3,5 en attente d'une dernière étude (association avec la règle du même marché de l'onglet Catégories).
+1X garde son avance sur les vraies cotes ; l'avance de X2 et du −3,5 ne tient que dans leur fourchette étroite (choisie par la recherche, plus fine que la précision de la cote estimée). X2 retiré.
+
+Dernière étude du −3,5 avant de le retirer : association avec la règle du même marché de l'onglet Catégories (xG attendu du domicile < 1,381, de l'extérieur < 1,567, buts marqués domicile à domicile + extérieur à l'extérieur ≤ 3,1 ; mesures de la saison en cours reconstruites sur Football-Data, archive avec ses vraies cotes).
+
+| Cote BetPawa | Cote seule | Élites | Catégories | Élites et Catégories | Archive, vraies cotes (Élites et Catégories) |
+|---|---|---|---|---|---|
+| 1,26 ou plus | 67,1 % | 65,2 % | 71,7 % | 73,3 % (442) | 23 sur 35 |
+| 1,26 à 1,35 | 73,6 % | 75,7 % | 73,4 % | 74,0 % (281) | 14 sur 19 |
+| 1,26 à 1,30 | 74,3 % | 79,1 % | 74,1 % | 78,4 % (139) | 8 sur 11 |
+| 1,26 à 1,28 | 76,8 % | 88,0 % | 76,0 % | 90,0 % (70) | 4 sur 7 |
+
+La règle de Catégories gagne environ 4 points sur l'ensemble des matchs mais rien à cote égale (BetPawa met déjà les buts attendus dans son prix) ; aucune association ne tient 80 % de façon stable. −3,5 buts retiré. Son seul pronostic gelé (Santa Fe – Medellín, 09/12/2026, que l'onglet Catégories aurait écarté : 1,92 + 1,58 = 3,50 > 3,1) reste écrit dans le journal, mais les lignes d'un marché retiré sont ignorées à la lecture (`suivi._lire`).
 

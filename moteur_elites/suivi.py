@@ -6,9 +6,10 @@ Marchés (un onglet chacun sur la page, plus l'onglet « Tout ») :
 - dc_moins_4_5 : combiné « 1X et moins de 4,5 buts », règle propre à Élites (`regle.evaluer_1x45`, étude `etude.py`) ; cote affichée =
   cote BetPawa du combiné (« 1N|moins » de `dc_total_4.5`) ; sans elle, ou sous 1,26, le match n'est pas retenu (`regle.exiger_cote_combine`).
   (Le combiné « 1X et plus de 1,5 buts » a été retiré le 07/12/2026 : sa règle ne trouvait presque jamais une cote de 1,26 ou plus.)
-- double_chance_1x, moins_3_5 : marchés à règle de conditions (`regle.evaluer_regle`, paramètres `marches_regles`,
+- double_chance_1x : marché à règle de conditions (`regle.evaluer_regle`, paramètres `marches_regles`,
   étude `etude.py`) ; cote = celle du marché BetPawa indiqué dans les paramètres, dans son intervalle (1,26 au moins), sinon pas de pari.
-  (X2 a été retiré le 07/12/2026 : son avantage sur la cote seule ne tenait que dans sa fourchette étroite 1,26-1,33.)
+  (X2 et moins de 3,5 buts ont été retirés le 07/12/2026 : leur avance sur la cote seule ne tenait que dans leur fourchette étroite.
+  Leurs lignes déjà gelées restent dans le journal mais sont ignorées à la lecture, comme celles de tout marché retiré.)
 Chaque fiche porte aussi `vf` : la carte d'Analyse Verdict du match (tableau des équipes, derniers matchs, ligne de pari), pour une carte identique.
 Chaque ligne du journal porte son marché ; un match peut être retenu pour plusieurs marchés (une ligne par marché).
 
@@ -46,7 +47,6 @@ MARCHES = {
     "plus_1_5": {"libelle": "Plus de 1,5 buts", "onglet": "+1,5 buts", "gagne": lambda h, a: h + a >= 2},
     "dc_moins_4_5": {"libelle": "1X et moins de 4,5 buts", "onglet": "1X −4,5 buts", "gagne": lambda h, a: h >= a and h + a <= 4},
     "double_chance_1x": {"libelle": "1X (handicap +0,5 domicile)", "onglet": "1X", "gagne": lambda h, a: h >= a},
-    "moins_3_5": {"libelle": "Moins de 3,5 buts", "onglet": "−3,5 buts", "gagne": lambda h, a: h + a <= 3},
 }
 COMBINES = {"dc_moins_4_5": ("un_x_moins45", "evaluer_1x45")}
 
@@ -69,7 +69,8 @@ def _commit() -> str:
 def _lire(journal: Path) -> list[dict[str, Any]]:
     if not journal.exists():
         return []
-    return [json.loads(l) for l in journal.read_text(encoding="utf-8").splitlines() if l.strip()]
+    lignes = [json.loads(l) for l in journal.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [l for l in lignes if marche_de(l) in MARCHES]          # marché retiré : ses lignes restent écrites, mais ne comptent plus
 
 
 def _ajouter(journal: Path, lignes: list[dict[str, Any]]) -> None:
@@ -234,7 +235,7 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, matchs: l
         for marche, (cle_p, _) in COMBINES.items():              # combinés 1X : règle d'Élites, cote du combiné exigée
             if cle_p in p:
                 proposer(_avec_vf(fiche_combine(m, evaluer_combine(m, marche, p), p, marche), marche, cartes), marche)
-        for marche in p.get("marches_regles") or {}:            # 1X, moins de 3,5 : règles de conditions
+        for marche in p.get("marches_regles") or {}:            # 1X : règle de conditions
             if marche in MARCHES:
                 proposer(_avec_vf(fiche_regle(m, evaluer_regle(m, marche, p), p, marche), marche, cartes), marche)
     for mid, cote in evalues.items():

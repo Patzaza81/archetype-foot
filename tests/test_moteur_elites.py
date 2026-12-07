@@ -235,7 +235,7 @@ def test_page(tmp_path):
     out = suivi.page(APRES, j, s, tmp_path / "absent.json")
     assert [(f["match_id"], f["marche"]) for f in out["a_venir"]] == [("m2", "victoire_domicile"), ("m2", "plus_1_5")]
     assert out["reglees"][0]["resultat"] == "WIN" and out["etude"] is None
-    assert [o["cle"] for o in out["onglets"]] == ["tout", "victoire_domicile", "plus_1_5", "dc_moins_4_5", "double_chance_1x", "moins_3_5"]
+    assert [o["cle"] for o in out["onglets"]] == ["tout", "victoire_domicile", "plus_1_5", "dc_moins_4_5", "double_chance_1x"]
     assert json.loads(s.read_text(encoding="utf-8"))["bilan"]["victoire_domicile"]["matchs"] == 1
 
 
@@ -280,7 +280,7 @@ def test_cote_estimee_des_combines():
     assert CE.cote_estimee("dc_plus_1_5", None, 4.0, 5.0) is None
 
 
-# ---------- marchés à règle de conditions : 1X, moins de 3,5 (X2 retiré le 07/12/2026) ----------
+# ---------- marché à règle de conditions : 1X (X2 et moins de 3,5 retirés le 07/12/2026) ----------
 
 def test_mesures():
     dom = _serie([(1, 1)] * 6 + [(2, 0)] * 2 + [(0, 1)] * 2, True)          # 10 matchs : 6 nuls, 2 victoires 2-0, 2 défaites
@@ -318,19 +318,24 @@ def test_regles_gelees_et_reglees(tmp_path):
     m["cotes"].update({"handicap_0.5": {"domicile": 1.27, "exterieur": 3.4}, "over_under_3.5": {"moins": 1.28, "plus": 3.5},
                        "double_chance": {"N2": 1.30, "1N": 1.28, "12": 1.3}, "1x2": {"1": 1.9, "N": 3.0, "2": 4.5}})
     sans = _match("m2", cote=1.9, dom=nuls, ext=ext35)                       # aucune de ces cotes : rien n'est retenu
-    assert suivi.geler(AVANT, j, [m, sans], plus15=RIEN) == 2                 # X2 retiré : sa cote 1,30 ne fait plus rien geler
+    assert suivi.geler(AVANT, j, [m, sans], plus15=RIEN) == 1                 # X2 et moins de 3,5 retirés : leurs cotes ne font plus rien geler
     f = {suivi.cle_de(l): l for l in suivi._lire(j)}
-    assert set(f) == {"m1|double_chance_1x", "m1|moins_3_5"}
+    assert set(f) == {"m1|double_chance_1x"}
     assert f["m1|double_chance_1x"]["fiche"]["cote"] == 1.27 and f["m1|double_chance_1x"]["version"] == P["marches_regles"]["double_chance_1x"]["version"]
     assert suivi.geler(AVANT, j, [m, sans], plus15=RIEN) == 0
-    assert suivi.resultats(j, [{**m, "h": 2, "a": 2}]) == 2                   # 2-2 : 1X gagné, moins de 3,5 perdu
+    retire = {**f["m1|double_chance_1x"], "marche": "moins_3_5"}            # ligne gelée d'un marché retiré depuis : écrite, mais ignorée
+    with j.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(retire, ensure_ascii=False) + "\n")
+    assert [suivi.cle_de(l) for l in suivi._lire(j)] == ["m1|double_chance_1x"]
+    assert suivi.resultats(j, [{**m, "h": 2, "a": 2}]) == 1                   # 2-2 : 1X gagné
     b = suivi.bilan(suivi._lire(j))
-    assert b["double_chance_1x"]["gagnes"] == 1 and b["moins_3_5"]["gagnes"] == 0 and "double_chance_x2" not in b
+    assert b["double_chance_1x"]["gagnes"] == 1 and "moins_3_5" not in b and "double_chance_x2" not in b
+    out = suivi.page(AVANT, j, tmp_path / "page.json", tmp_path / "etude.json")
+    assert [x["marche"] for x in out["a_venir"] + out["en_cours"] + out["reglees"]] == ["double_chance_1x"]   # la page ne montre que le 1X
 
 
 def test_cote_estimee_des_marches_regles():
     from moteur_elites import cotes_estimees as CE
     c1x = CE.cote_estimee("double_chance_1x", 1.9, 3.6, 4.2, 1.9, 1.95)
     assert 1.15 < c1x < 1.40 and c1x < CE.cote_estimee("double_chance_1x", 4.2, 3.6, 1.9, 1.9, 1.95)   # plus bas quand l'équipe qui reçoit est favorite
-    assert "double_chance_x2" not in CE.CALAGE
-    assert CE.cote_estimee("moins_3_5", 1.9, 3.6, 4.2, 2.3, 1.6) < CE.cote_estimee("moins_3_5", 1.9, 3.6, 4.2, 1.5, 2.5)
+    assert set(CE.CALAGE) == {"double_chance_1x"}
