@@ -141,7 +141,7 @@ def exiger_cote_combine(e: dict[str, Any], cote: float | None, cote_min: float |
     return {**e, "cote_combine": cote, "conditions": c, "raisons": raisons, "statut": "retenu" if all(c.values()) else "ecarte"}
 
 
-# ---------- Marchés à règle de conditions (1X, moins de 3,5 buts, X2 ; Patrick, 07/12/2026) ----------
+# ---------- Marchés à règle de conditions (1X, moins de 3,5 buts ; Patrick, 07/12/2026 ; X2 retiré le même jour) ----------
 # Paramètres `marches_regles` de `parametres.json` : pour chaque marché, la cote BetPawa jouée ([marché, issue] du flux), son intervalle
 # [cote_min, cote_max] (bornes incluses) et des conditions [mesure, ">=" ou "<=", seuil] sur les mesures ci-dessous (mêmes fenêtres que la
 # victoire à domicile : 12 derniers matchs au même lieu, 5 minimum, matchs strictement avant le jour du match).

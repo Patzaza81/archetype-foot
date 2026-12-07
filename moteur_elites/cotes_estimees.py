@@ -18,8 +18,7 @@ FACTEUR = {"dc_plus_1_5": 0.9098, "dc_moins_4_5": 0.9204}
 # Marchés à règle de conditions (07/12/2026) : cote estimée = exp(alpha + beta × ln(probabilité)), droite ajustée sur l'archive ARCHETYPE
 # (cotes BetPawa réelles, cotes aberrantes de plus de 25 % écartées) ; décision « 1,26 ou plus » identique à la vraie cote dans 97-98 % des matchs.
 CALAGE = {"double_chance_1x": (-0.0654, -0.9585),    # handicap +0,5 domicile (2 450 matchs, accord 97,7 %)
-          "moins_3_5": (-0.0611, -1.0317),           # moins de 3,5 buts (2 731 matchs, accord 97,1 %)
-          "double_chance_x2": (-0.0184, -0.8714)}     # double chance X2 (2 739 matchs, accord 97,8 %)
+          "moins_3_5": (-0.0611, -1.0317)}           # moins de 3,5 buts (2 731 matchs, accord 97,1 %)
 _G = np.arange(11)
 _H, _A = np.meshgrid(_G, _G, indexing="ij")
 
@@ -33,7 +32,7 @@ def probabilites(lh: float, la: float) -> dict[str, float]:
     M = np.outer(_pmf(lh), _pmf(la))
     return {"H": float(M[_H > _A].sum()), "A": float(M[_H < _A].sum()), "O25": float(M[_H + _A >= 3].sum()),
             "dc_plus_1_5": float(M[(_H >= _A) & (_H + _A >= 2)].sum()), "dc_moins_4_5": float(M[(_H >= _A) & (_H + _A <= 4)].sum()),
-            "double_chance_1x": float(M[_H >= _A].sum()), "moins_3_5": float(M[_H + _A <= 3].sum()), "double_chance_x2": float(M[_H <= _A].sum())}
+            "double_chance_1x": float(M[_H >= _A].sum()), "moins_3_5": float(M[_H + _A <= 3].sum())}
 
 
 def ajuster(c1: Any, cn: Any, c2: Any, cplus25: Any = None, cmoins25: Any = None) -> dict[str, float] | None:
