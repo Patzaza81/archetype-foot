@@ -17,7 +17,7 @@ from typing import Any
 
 MARCHE_VERIF = "total_plus_1.5"
 MESURES = ("n_dom", "n_ext", "hM", "hC", "aM", "aC", "F2h", "F2a")
-MARCHES_VF = {"victoire_domicile": "1", "dc_plus_1_5": "1N&total_plus_1.5", "dc_moins_4_5": "1N&total_moins_4.5"}       # marché d'Élites -> code d'Analyse Verdict
+MARCHES_VF = {"victoire_domicile": "1", "dc_moins_4_5": "1N&total_moins_4.5"}       # marché d'Élites -> code d'Analyse Verdict
 
 
 def pari_vf(V: Any, x: dict, code: str, cotes: dict, cfg: dict) -> dict[str, Any] | None:

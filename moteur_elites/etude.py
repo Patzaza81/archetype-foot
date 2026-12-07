@@ -6,8 +6,8 @@ Usage : python -m moteur_elites.etude   →   écrit `docs/elites_etude.json`.
   même division joués AVANT lui (anti-fuite). Le résultat compté est la victoire à domicile (score final).
 - Cote : moyenne du marché à la clôture (AvgCH), sinon la première colonne disponible parmi AvgH, B365CH, B365H, BbAvH.
   Ce n'est pas une cote BetPawa (décision de Patrick du 19/10/2026 : les cotes Football-Data servent à l'évaluation seulement).
-- Combiné « 1X et plus de 1,5 buts » (`regle.evaluer_1x15`) : même lecture ; cote du plus de 2,5 buts = AvgC>2.5, sinon Avg>2.5, B365C>2.5, B365>2.5.
-  Résultat compté : l'équipe qui reçoit ne perd pas ET 2 buts ou plus.
+- Combiné « 1X et moins de 4,5 buts » (`regle.evaluer_1x45`) : même lecture ; cote du plus de 2,5 buts = AvgC>2.5, sinon Avg>2.5, B365C>2.5,
+  B365>2.5 ; cote du combiné estimée (`cotes_estimees.py`). Résultat compté : l'équipe qui reçoit ne perd pas ET 4 buts ou moins.
 - Ce sont des matchs rejoués (étude), pas des pronostics gelés avant le match : le bilan réel est celui du journal (`suivi.py`).
 """
 from __future__ import annotations
@@ -95,16 +95,11 @@ def matchs_evalues(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS,
             for m in lire_division(f):
                 e = regle.evaluer(hist[m["domicile"]], hist[m["exterieur"]], m["date"], m["cote"], p)
                 y = regle.evaluer_1x45(hist[m["domicile"]], hist[m["exterieur"]], m["date"], m["cote"], m["cote_plus25"], p) if "un_x_moins45" in p else None
-                x = regle.evaluer_1x15(hist[m["domicile"]], hist[m["exterieur"]], m["date"], m["cote"], m["cote_plus25"], p) if "un_x_plus15" in p else None
                 if e["statut"] != "donnees_insuffisantes":
                     res.append({"saison": saison, "division": div, "date": m["date"], "domicile": m["domicile"], "exterieur": m["exterieur"],
                                 "score": [m["h"], m["a"]], "gagne": m["h"] > m["a"], "nul": m["h"] == m["a"], "cote": m["cote"],
                                 "profil": e["profil"], "victoires_ok": e["conditions"]["victoires_domicile"],
                                 "cote_ok": e["conditions"]["cote"], "retenu": e["statut"] == "retenu",
-                                "gagne_1x15": m["h"] >= m["a"] and m["h"] + m["a"] >= 2,
-                                "plus25_ok": bool(x and x["conditions"]["cote_plus_2_5"]),
-                                "deux_buts_ok": bool(x and x["conditions"]["matchs_2_buts_domicile"]),
-                                "retenu_1x15": bool(x and x["statut"] == "retenu"),
                                 "gagne_1x45": m["h"] >= m["a"] and m["h"] + m["a"] <= 4,
                                 "c45": (y or {}).get("conditions") or {}, "retenu_1x45": bool(y and y["statut"] == "retenu"),
                                 "cotes": [m["cote"], m.get("cote_n"), m.get("cote_2"), m["cote_plus25"], m.get("cote_moins25")]})
@@ -168,7 +163,6 @@ def etude(p: dict[str, Any] | None = None, snapshots: Path = SNAPSHOTS) -> dict[
             "Championnats européens seulement ; les autres championnats du moteur ne sont pas couverts par cette étude.",
             "Seuils choisis en regardant toutes les saisons : la séparation choix / vérification n'est pas une validation stricte.",
         ],
-        "un_x_plus15": etude_1x15(tous, p) if "un_x_plus15" in p else None,
         "un_x_moins45": etude_1x45(tous, p) if "un_x_moins45" in p else None,
     }
 
@@ -228,38 +222,6 @@ def etude_1x45(tous: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def etude_1x15(tous: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
-    """Combiné 1X et plus de 1,5 buts : les étapes de l'étude (07/12/2026), mêmes matchs que la victoire à domicile."""
-    k, q = "gagne_1x15", p["un_x_plus15"]
-    vd = [m for m in tous if m["profil"] and m["victoires_ok"] and m["cote_ok"]]
-    regle_seule = [m for m in tous if m["retenu_1x15"]]
-    ret = _cote_combine_ok(regle_seule, "dc_plus_1_5", q)
-    par_div = defaultdict(list)
-    for m in ret:
-        par_div[m["division"]].append(m)
-    return {
-        "version": q.get("version"), "parametres": q,
-        "etapes": [
-            {"regle": "Tous les matchs jugeables", **_groupe(tous, k)},
-            {"regle": "Profil (écarts de buts)", **_groupe([m for m in tous if m["profil"]], k)},
-            {"regle": "Profil + victoires à domicile", **_groupe([m for m in tous if m["profil"] and m["victoires_ok"]], k)},
-            {"regle": "+ cote victoire domicile (= Élites victoire domicile)", **_groupe(vd, k)},
-            {"regle": "+ cote du plus de 2,5 buts", **_groupe([m for m in vd if m["plus25_ok"]], k)},
-            {"regle": "+ matchs à 2 buts ou plus à domicile", **_groupe(regle_seule, k)},
-            {"regle": _libelle_cote(q, "Élites 1X +1,5"), **_groupe(ret, k)},
-        ],
-        "par_saison": [{"saison": s, **_groupe([m for m in ret if m["saison"] == s], k)} for s in SAISONS],
-        "choix": _groupe([m for m in ret if m["saison"] in SAISONS_CHOIX], k),
-        "verification": _groupe([m for m in ret if m["saison"] not in SAISONS_CHOIX], k),
-        "par_championnat": sorted(({"division": d, "nom": NOMS.get(d, d), **_groupe(v, k)} for d, v in par_div.items() if len(v) >= 20),
-                                  key=lambda x: -x["reussite"]),
-        "pire_serie_echecs": pire_serie(ret, k),
-        "par_saison_moyenne": round(len(ret) / len(SAISONS)),
-        "issues_perdues": {"un_zero": sum(m["score"] == [1, 0] for m in ret), "nul_zero": sum(m["score"] == [0, 0] for m in ret),
-                           "defaite": sum(m["score"][0] < m["score"][1] for m in ret)},
-    }
-
-
 def ecrire(sortie: Path = SORTIE) -> dict[str, Any]:
     e = etude()
     sortie.write_text(json.dumps(e, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -268,5 +230,5 @@ def ecrire(sortie: Path = SORTIE) -> dict[str, Any]:
 
 if __name__ == "__main__":
     e = ecrire()
-    for x in e["etapes"] + (e["un_x_plus15"] or {}).get("etapes", []) + (e["un_x_moins45"] or {}).get("etapes", []):
+    for x in e["etapes"] + (e["un_x_moins45"] or {}).get("etapes", []):
         print(f"{x['regle']:55s} {x['n']:6d} matchs  {x['reussite']:.1%}")

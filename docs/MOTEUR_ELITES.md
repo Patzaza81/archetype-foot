@@ -1,9 +1,8 @@
 # Moteur Élites (06/12/2026, demande de Patrick)
 
-Un marché par onglet, chacun avec sa propre règle à seuils (sans probabilité estimée). Onglets de la page : **Tout** (une carte par match, un bandeau par marché retenu), **Victoire domicile**, **+1,5 buts**, **1X +1,5 buts**, **1X −4,5 buts** (07/12/2026).
+Un marché par onglet, chacun avec sa propre règle à seuils (sans probabilité estimée). Onglets de la page : **Tout** (une carte par match, un bandeau par marché retenu), **Victoire domicile**, **+1,5 buts**, **1X −4,5 buts** (07/12/2026 ; l'onglet 1X +1,5 buts a été retiré le même jour, voir plus bas).
 
 - Victoire domicile : l'équipe qui reçoit domine nettement l'équipe qui se déplace, et la cote BetPawa le confirme (règle ci-dessous).
-- 1X +1,5 buts : combiné « l'équipe qui reçoit ne perd pas ET 2 buts ou plus », règle propre à Élites trouvée par une étude semblable à celle de la victoire à domicile (section dédiée).
 - 1X −4,5 buts : combiné « l'équipe qui reçoit ne perd pas ET 4 buts ou moins », règle propre à Élites (section dédiée).
 - +1,5 buts : **exactement la sélection de l'onglet Catégories d'Analyse Verdict** pour le marché « Plus de 1,5 » (`docs/CATEGORIES_INTERVALLES.md`), voir la section dédiée.
 
@@ -68,35 +67,17 @@ Saisons 2021-24 (période d'où viennent les seuils) : 82,9 % sur 492 ; 2024-26 
 
 `python -m moteur_elites.suivi rejeu` : la règle rejouée sur les matchs joués de `data/archive_test` (cotes BetPawa prises avant le coup d'envoi). Au 06/12/2026 : **65 victoires à domicile sur 75 matchs (86,7 %)**, du 11/10 au 05/12/2026, cote moyenne 1,225. Rejeu, pas un bilan réel.
 
-## Onglet 1X +1,5 buts (combiné, demande de Patrick du 07/12/2026)
+## 1X +1,5 buts : retiré (Patrick, 07/12/2026)
 
-Règle (`regle.evaluer_1x15`, paramètres `un_x_plus15` de `parametres.json`, version `elites-1x15-1`) : les **4 conditions de la victoire à domicile** (mêmes paramètres), plus
-- au moins **80 %** des 12 derniers matchs de l'équipe qui reçoit, chez elle, avec **2 buts ou plus au total** (5 matchs minimum, borne incluse) ;
-- cote BetPawa du **plus de 2,5 buts sous 1,60** (1,60 exclu ; sans cote, aucun pari).
-Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus. Cote affichée : celle du combiné BetPawa (`dc_total_1.5`, « 1N|plus »). **La cote BetPawa du combiné doit valoir 1,26 ou plus** (Patrick, 07/12/2026 ; sans elle, aucun pari ; `regle.exiger_cote_combine`, paramètre `cote_combine_min`, version `elites-1x15-3`).
+Un onglet « 1X et plus de 1,5 buts » a existé le 07/12/2026 (règle victoire domicile + 80 % de matchs à 2 buts ou plus chez soi + cote du plus de 2,5 sous 1,60 : 476 matchs, 87,6 % dans l'étude). Avec la cote BetPawa du combiné exigée à 1,26 ou plus, il ne restait que 3 matchs en 5 saisons (cote réelle de ces combinés : environ 1,10-1,12). Aucun pronostic n'a été gelé pour ce marché ; code, paramètres et onglet retirés.
 
-Étude (mêmes 28 350 matchs Football-Data, `etude.py` → `un_x_plus15` de `docs/elites_etude.json`) :
+Recherche faite avant de le retirer (Football-Data, 28 350 matchs ; cote des combinés estimée) : sur les matchs cotés de 1,26 à 1,35, tous marchés confondus (victoire domicile, victoire extérieur, plus et moins de 2,5, 1X, X2, 1X +1,5, 1X −4,5), la réussite réelle suit la cote (environ 73-77 % pour 76-77 % annoncés par la cote). Les filtres statistiques choisis sur 21-22 à 23-24 (80-84 %) retombent à 63-76 % sur 24-25 et 25-26 ; un écart « forme récente contre cote » (Poisson) fait moins bien que le marché. Seul le 1X −4,5 garde plus de 80 % avec une cote de 1,26 ou plus (section suivante). Décision de Patrick : on garde le 1X −4,5.
 
-| Étape | Matchs | 1X et +1,5 réussi |
-|---|---|---|
-| Tous les matchs jugeables | 28 350 | 52,3 % |
-| Profil (écart marqués ≥ +1,1, encaissés ≤ −0,5) | 1 755 | 73,1 % |
-| + victoires à domicile ≥ 65 % | 1 224 | 75,2 % |
-| + cote victoire domicile < 1,40 (= Élites victoire domicile) | 766 | 83,3 % |
-| + cote plus de 2,5 buts < 1,60 | 607 | 85,2 % |
-| + matchs à 2 buts ou plus à domicile ≥ 80 % | **476** | **87,6 %** |
+## Cote minimale du combiné : 1,26 (Patrick, 07/12/2026)
 
-Par saison : 85,7 / 89,4 / 86,5 / 87,6 / 89,2 % ; 21-22 à 23-24 : 87,2 % sur 304 ; 24-25 et 25-26 : 88,4 % sur 172. Pire série : 2 échecs d'affilée. Environ 95 matchs par saison.
-Ce qu'avaient en commun les matchs perdus à l'étape 607 : surtout des victoires 1-0 (44, un seul but) et des défaites (35) ; l'équipe qui reçoit jouait chez elle des matchs moins riches en buts (84 % de matchs à 2 buts ou plus contre 88 % pour les gagnés ; 76 % de réussite dans le quart le plus bas) et sa cote était plus haute. D'où la dernière condition. Sur les 476 : 32 victoires 1-0, 7 nuls 0-0, 20 défaites.
-Rejeu sur l'archive ARCHETYPE avec les cotes BetPawa (`python -m moteur_elites.suivi rejeu`) : 23 sur 25 (92,0 %) du 25/10 au 05/12/2026 avec la cote du combiné exigée, cote moyenne 1,21 (37 sur 42 sans exiger cette cote). Rejeu, pas un bilan réel.
-Limites : cotes Football-Data (moyenne du marché), pas BetPawa ; championnats européens seulement ; seuils choisis en regardant toutes les saisons. Tout match retenu ici est aussi retenu en victoire à domicile.
-
-## Cote minimale des combinés : 1,26 (Patrick, 07/12/2026)
-
-Pour les deux combinés, la cote BetPawa du combiné doit valoir **1,26 ou plus** (`cote_combine_min` dans `un_x_plus15` et `un_x_moins45`). En production, c'est la vraie cote BetPawa. Dans l'étude, Football-Data n'a pas ces combinés : `cotes_estimees.py` estime la cote BetPawa à partir des cotes 1X2 et plus/moins de 2,5 (modèle de Poisson ajusté, puis facteur calé sur l'archive ARCHETYPE : 0,9098 et 0,9204 ; la décision « 1,26 ou plus » est la même que sur la vraie cote dans 97,5 % et 98,3 % des matchs de l'archive).
+La cote BetPawa du combiné 1X −4,5 doit valoir **1,26 ou plus** (`cote_combine_min` dans `un_x_moins45` ; sans cote du combiné, aucun pari). En production, c'est la vraie cote BetPawa. Dans l'étude, Football-Data n'a pas ces combinés : `cotes_estimees.py` estime la cote BetPawa à partir des cotes 1X2 et plus/moins de 2,5 (modèle de Poisson ajusté, puis facteur calé sur l'archive ARCHETYPE : 0,9098 et 0,9204 ; la décision « 1,26 ou plus » est la même que sur la vraie cote dans 97,5 % et 98,3 % des matchs de l'archive).
 
 Conséquences mesurées (07/12/2026) :
-- **1X +1,5** : sa règle retient des matchs à cote du combiné d'environ 1,10-1,12 ; avec 1,26 minimum, il ne reste que 3 matchs en 5 saisons. Recherche refaite parmi les matchs à cote estimée de 1,26 à 1,50 (4 260 matchs, 67,5 %) : rien de stable au-dessus d'environ 71-73 % (une cote de 1,26 veut déjà dire environ 72-75 % pour le marché). La règle est gardée, la cote minimale appliquée : l'onglet sera presque toujours vide. Une version 2 (cote domicile sous 1,25 : 342 matchs, 90,3 %) a été abandonnée pour cette raison.
 - **1X −4,5** : version 2 + cote du combiné estimée 1,26 ou plus : **84 matchs, 84,5 %** (21-22 à 23-24 : 85,2 % ; 24-25 et 25-26 : 83,3 % ; saison la plus faible 79 %), environ 17 par saison ; sur l'archive ARCHETYPE avec la vraie cote BetPawa 1,26 ou plus : 8 sur 8 (30/10 → 05/12/2026). Petit échantillon.
 
 ## Onglet 1X −4,5 buts (combiné, demande de Patrick du 07/12/2026)
@@ -139,7 +120,7 @@ Les seuils 47 % / 44 % sont ceux appris par l'étude de Catégories : plus stric
 
 Chiffres de l'étude (repris de Catégories, affichés à part) : 79,2 % sur 664 matchs jamais vus (2017-2020), 82,0 % sur 815 (2025-26), 81,6 % sur 125 avec la cote 1,24 ou plus.
 
-Journal : une ligne par match ET par marché (`marche` = `victoire_domicile`, `plus_1_5`, `dc_plus_1_5` ou `dc_moins_4_5` ; une ancienne ligne sans `marche` vaut victoire domicile). Un +1,5 déjà gelé qui n'est plus retenu avant le coup d'envoi reçoit une ligne « ecarte ». Gagné : victoire domicile si buts domicile > buts extérieur ; +1,5 si 2 buts ou plus ; 1X +1,5 si buts domicile ≥ buts extérieur et 2 buts ou plus ; 1X −4,5 si buts domicile ≥ buts extérieur et 4 buts ou moins. Bilan réel par onglet (`tout`, `victoire_domicile`, `plus_1_5`, `dc_plus_1_5`, `dc_moins_4_5`).
+Journal : une ligne par match ET par marché (`marche` = `victoire_domicile`, `plus_1_5` ou `dc_moins_4_5` ; une ancienne ligne sans `marche` vaut victoire domicile). Un +1,5 déjà gelé qui n'est plus retenu avant le coup d'envoi reçoit une ligne « ecarte ». Gagné : victoire domicile si buts domicile > buts extérieur ; +1,5 si 2 buts ou plus ; 1X −4,5 si buts domicile ≥ buts extérieur et 4 buts ou moins. Bilan réel par onglet (`tout`, `victoire_domicile`, `plus_1_5`, `dc_moins_4_5`).
 
 ## Cartes (données d'Analyse Verdict)
 
@@ -153,4 +134,4 @@ Journal : une ligne par match ET par marché (`marche` = `victoire_domicile`, `p
 - `resultats` : une ligne « resultat » par match dont la dernière décision avant le coup d'envoi est « retenu » et dont le score est connu ; jamais modifiée.
 - `page` : à venir, en cours (6 h), réglés (7 jours), **bilan réel** (seulement les pronostics gelés avant le match) et l'étude, affichée à part.
 
-Tests : `tests/test_moteur_elites.py` (règle : cas retenus et écartés, bornes, anti-fuite, fenêtre ; journal : gel avant le coup d'envoi seulement, match écarté avant le coup d'envoi, règlement unique, bilan ; +1,5 gelé puis réglé, +1,5 abandonné avant le coup d'envoi, ancienne ligne sans marché ; combiné 1X +1,5 : règle, bornes, gel, sortie avant le coup d'envoi, 1-0 perdu ; combiné 1X −4,5 : règle, bornes, match trop prolifique, défense, gel, 5 buts perdu ; page : onglets ; étude sur un snapshot minimal).
+Tests : `tests/test_moteur_elites.py` (règle : cas retenus et écartés, bornes, anti-fuite, fenêtre ; journal : gel avant le coup d'envoi seulement, match écarté avant le coup d'envoi, règlement unique, bilan ; +1,5 gelé puis réglé, +1,5 abandonné avant le coup d'envoi, ancienne ligne sans marché ; combiné 1X −4,5 : règle, bornes, match trop prolifique, défense, cote du combiné absente ou sous 1,26, gel, 5 buts perdu ; cote estimée ; page : onglets ; étude sur un snapshot minimal).

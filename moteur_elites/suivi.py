@@ -3,10 +3,9 @@
 Marchés (un onglet chacun sur la page, plus l'onglet « Tout ») :
 - victoire_domicile : règle propre à Élites (`regle.py`, étude `etude.py`) ;
 - plus_1_5 : la sélection de l'onglet Catégories d'Analyse Verdict pour le plus de 1,5 buts, reprise telle quelle (`plus15.py`) ;
-- dc_plus_1_5 : combiné « 1X et plus de 1,5 buts », règle propre à Élites (`regle.evaluer_1x15`, étude `etude.py`) ; cote affichée = cote
-  BetPawa du combiné (« 1N|plus » de `dc_total_1.5`) ; sans elle, le match n'est pas retenu (`regle.exiger_cote_combine`).
-- dc_moins_4_5 : combiné « 1X et moins de 4,5 buts », règle propre à Élites (`regle.evaluer_1x45`) ; cote = « 1N|moins » de `dc_total_4.5`,
-  exigée elle aussi.
+- dc_moins_4_5 : combiné « 1X et moins de 4,5 buts », règle propre à Élites (`regle.evaluer_1x45`, étude `etude.py`) ; cote affichée =
+  cote BetPawa du combiné (« 1N|moins » de `dc_total_4.5`) ; sans elle, ou sous 1,26, le match n'est pas retenu (`regle.exiger_cote_combine`).
+  (Le combiné « 1X et plus de 1,5 buts » a été retiré le 07/12/2026 : sa règle ne trouvait presque jamais une cote de 1,26 ou plus.)
 Chaque fiche porte aussi `vf` : la carte d'Analyse Verdict du match (tableau des équipes, derniers matchs, ligne de pari), pour une carte identique.
 Chaque ligne du journal porte son marché ; un match peut être retenu pour plusieurs marchés (une ligne par marché).
 
@@ -42,10 +41,9 @@ JOURS_REGLES_AFFICHES = 7
 MARCHES = {
     "victoire_domicile": {"libelle": "Victoire à domicile", "onglet": "Victoire domicile", "gagne": lambda h, a: h > a},
     "plus_1_5": {"libelle": "Plus de 1,5 buts", "onglet": "+1,5 buts", "gagne": lambda h, a: h + a >= 2},
-    "dc_plus_1_5": {"libelle": "1X et plus de 1,5 buts", "onglet": "1X +1,5 buts", "gagne": lambda h, a: h >= a and h + a >= 2},
     "dc_moins_4_5": {"libelle": "1X et moins de 4,5 buts", "onglet": "1X −4,5 buts", "gagne": lambda h, a: h >= a and h + a <= 4},
 }
-COMBINES = {"dc_plus_1_5": ("un_x_plus15", "evaluer_1x15"), "dc_moins_4_5": ("un_x_moins45", "evaluer_1x45")}
+COMBINES = {"dc_moins_4_5": ("un_x_moins45", "evaluer_1x45")}
 
 
 def marche_de(l: dict[str, Any]) -> str:
@@ -109,15 +107,11 @@ def cote_plus25(m: dict[str, Any]) -> float | None:
     return _cote_de(m, "over_under_2.5", "plus")
 
 
-def cote_1x15(m: dict[str, Any]) -> float | None:
-    return _cote_de(m, "dc_total_1.5", "1N|plus")
-
-
 def cote_1x45(m: dict[str, Any]) -> float | None:
     return _cote_de(m, "dc_total_4.5", "1N|moins")
 
 
-COTE_COMBINE = {"dc_plus_1_5": cote_1x15, "dc_moins_4_5": cote_1x45}
+COTE_COMBINE = {"dc_moins_4_5": cote_1x45}
 
 
 def evaluer_combine(m: dict[str, Any], marche: str, p: dict[str, Any]) -> dict[str, Any]:
@@ -148,7 +142,7 @@ def fiche(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any]) -> dict[str, 
                          "ext": derniers_matchs(m.get("ext_matchs"), False, m["jour"], p["fenetre"])}}
 
 
-def fiche_combine(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any], marche: str = "dc_plus_1_5") -> dict[str, Any]:
+def fiche_combine(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any], marche: str = "dc_moins_4_5") -> dict[str, Any]:
     f = fiche(m, e, p)
     out = {**f, "marche": marche, "cote": COTE_COMBINE[marche](m), "cote_domicile": e.get("cote_1"), "cote_plus_2_5": e.get("cote_plus_2_5"),
            "cles": [e.get("cote_1"), e.get("cote_plus_2_5")]}
@@ -156,8 +150,6 @@ def fiche_combine(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any], march
         out["moyenne_buts"] = round(e["moyenne_buts"], 4)
     return out
 
-
-fiche_1x15 = fiche_combine
 
 
 def _cle(f: dict[str, Any]) -> str:
