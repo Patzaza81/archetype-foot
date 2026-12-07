@@ -297,7 +297,8 @@ def test_etude_sur_snapshot_minimal(tmp_path):
     assert len(ret) == 1 and ret[0]["domicile"] == "A" and ret[0]["exterieur"] == "B" and ret[0]["gagne"]
     assert ret[0]["retenu_1x15"] and ret[0]["gagne_1x15"] and ret[0]["plus25_ok"] and ret[0]["deux_buts_ok"]
     e = etude.etude_1x15(ms, P)
-    assert e["etapes"][-1]["n"] == 1 and e["etapes"][-1]["gagnes"] == 1
+    assert e["etapes"][-2]["n"] == 1 and e["etapes"][-2]["gagnes"] == 1     # règle seule
+    assert e["etapes"][-1]["n"] == 0                                         # sans cotes du nul et du moins de 2,5 : pas de cote estimée du combiné
     assert "un_x_moins45" in P and etude.etude_1x45(ms, P)["etapes"][0]["n"] == len(ms)
     assert all(m["date"] != "2021-08-21" for m in ms)
 
@@ -309,3 +310,12 @@ def test_carte_qui_arrive_apres_le_gel(tmp_path):
     assert suivi.geler(AVANT, j, [_match("m1")], plus15=({}, {}, cartes)) == 1     # même décision, la carte d'Analyse Verdict s'ajoute
     assert suivi.geler(AVANT, j, [_match("m1")], plus15=({}, {}, cartes)) == 0
     assert suivi.geler(AVANT, j, [_match("m1")], plus15=RIEN) == 0                 # carte momentanément absente : rien de plus
+
+
+def test_cote_estimee_des_combines():
+    from moteur_elites import cotes_estimees as CE
+    c45 = CE.cote_estimee("dc_moins_4_5", 1.5, 4.0, 6.5, 1.8, 2.0)
+    c15 = CE.cote_estimee("dc_plus_1_5", 1.5, 4.0, 6.5, 1.8, 2.0)
+    assert 1.15 < c45 < 1.40 and 1.15 < c15 < 1.45
+    assert CE.cote_estimee("dc_plus_1_5", 1.2, 6.5, 13, 1.5, 2.5) < c15          # favori plus net : combiné moins payé
+    assert CE.cote_estimee("dc_plus_1_5", None, 4.0, 5.0) is None
