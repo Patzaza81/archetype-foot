@@ -70,7 +70,7 @@ Saisons 2021-24 (période d'où viennent les seuils) : 82,9 % sur 492 ; 2024-26 
 
 ## Onglet 1X +1,5 buts (combiné, demande de Patrick du 07/12/2026)
 
-Règle (`regle.evaluer_1x15`, paramètres `un_x_plus15` de `parametres.json`, version `elites-1x15-2` du 07/12/2026) : les **4 conditions de la victoire à domicile**, avec une **cote de la victoire à domicile sous 1,25** (au lieu de 1,40 ; version 2), plus
+Règle (`regle.evaluer_1x15`, paramètres `un_x_plus15` de `parametres.json`, version `elites-1x15-1`) : les **4 conditions de la victoire à domicile** (mêmes paramètres), plus
 - au moins **80 %** des 12 derniers matchs de l'équipe qui reçoit, chez elle, avec **2 buts ou plus au total** (5 matchs minimum, borne incluse) ;
 - cote BetPawa du **plus de 2,5 buts sous 1,60** (1,60 exclu ; sans cote, aucun pari).
 Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus. Cote affichée : celle du combiné BetPawa (`dc_total_1.5`, « 1N|plus »). **Sans cote BetPawa du combiné, le match n'est pas retenu** (Patrick, 07/12/2026 ; `regle.exiger_cote_combine`, en production seulement : Football-Data n'a pas cette cote, l'étude ne l'applique pas).
@@ -84,13 +84,11 @@ Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus. Cote aff
 | + victoires à domicile ≥ 65 % | 1 224 | 75,2 % |
 | + cote victoire domicile < 1,40 (= Élites victoire domicile) | 766 | 83,3 % |
 | + cote plus de 2,5 buts < 1,60 | 607 | 85,2 % |
-| + matchs à 2 buts ou plus à domicile ≥ 80 % (version 1) | 476 | 87,6 % |
-| + cote victoire domicile sous 1,25 (version 2) | **342** | **90,3 %** |
+| + matchs à 2 buts ou plus à domicile ≥ 80 % | **476** | **87,6 %** |
 
-Version 2 : par saison 87,0 / 92,2 / 90,8 / 89,1 / 91,8 % ; 21-22 à 23-24 : 90,4 % sur 229 ; 24-25 et 25-26 : 90,3 % sur 113. Pire série : 2 échecs d'affilée. Environ 68 matchs par saison. Matchs perdus : 18 victoires 1-0, 4 nuls 0-0, 11 défaites.
-Version 2 (« vérifier aussi le marché précédent », 07/12/2026) : même recherche que pour le 1X −4,5 (chaque variable à plusieurs seuils, seule et par paires, réussite exigée sur les deux blocs de saisons). La plus simple et la plus stable : resserrer la cote de la victoire à domicile (1,30 : 89,1 % ; 1,25 : 90,4 % ; 1,20 : 89,7 %). « L'extérieur ne reste pas souvent muet » (≤ 33 % de matchs sans marquer) montait aussi mais sur peu de matchs et avec une pire série de 5 : écarté. Version 1 : 85,7 / 89,4 / 86,5 / 87,6 / 89,2 %, 87,6 % sur 476.
+Par saison : 85,7 / 89,4 / 86,5 / 87,6 / 89,2 % ; 21-22 à 23-24 : 87,2 % sur 304 ; 24-25 et 25-26 : 88,4 % sur 172. Pire série : 2 échecs d'affilée. Environ 95 matchs par saison.
 Ce qu'avaient en commun les matchs perdus à l'étape 607 : surtout des victoires 1-0 (44, un seul but) et des défaites (35) ; l'équipe qui reçoit jouait chez elle des matchs moins riches en buts (84 % de matchs à 2 buts ou plus contre 88 % pour les gagnés ; 76 % de réussite dans le quart le plus bas) et sa cote était plus haute. D'où la dernière condition. Sur les 476 : 32 victoires 1-0, 7 nuls 0-0, 20 défaites.
-Rejeu sur l'archive ARCHETYPE avec les cotes BetPawa (`python -m moteur_elites.suivi rejeu`), cote du combiné exigée : version 2, 13 sur 14 (92,9 %), cote moyenne du combiné 1,16 ; version 1, 23 sur 25 (92,0 %), cote moyenne 1,21. Rejeu, pas un bilan réel.
+Rejeu sur l'archive ARCHETYPE avec les cotes BetPawa (`python -m moteur_elites.suivi rejeu`) : 23 sur 25 (92,0 %) du 25/10 au 05/12/2026 avec la cote du combiné exigée, cote moyenne 1,21 (37 sur 42 sans exiger cette cote). Rejeu, pas un bilan réel.
 Limites : cotes Football-Data (moyenne du marché), pas BetPawa ; championnats européens seulement ; seuils choisis en regardant toutes les saisons. Tout match retenu ici est aussi retenu en victoire à domicile.
 
 ## Onglet 1X −4,5 buts (combiné, demande de Patrick du 07/12/2026)

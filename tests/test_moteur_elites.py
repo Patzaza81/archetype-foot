@@ -74,30 +74,24 @@ def test_bornes_incluses():
 # ---------- combiné 1X et plus de 1,5 ----------
 
 def test_1x15_retenu_et_cote_plus25():
-    assert regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.20, 1.50, P)["statut"] == "retenu"
+    assert regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, 1.50, P)["statut"] == "retenu"
     for c25 in (1.60, 1.75, None):                             # 1,60 exclu ; sans cote : aucun pari
-        e = regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.20, c25, P)
+        e = regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, c25, P)
         assert e["statut"] == "ecarte" and not e["conditions"]["cote_plus_2_5"]
-
-
-def test_1x15_cote_domicile_plus_stricte():
-    e = regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, 1.50, P)    # 1,25 exclu pour le combiné (version 2) ; la victoire à domicile garde 1,40
-    assert e["statut"] == "ecarte" and [k for k, v in e["conditions"].items() if not v] == ["cote"] and "1.25" in e["raisons"][0]
-    assert regle.evaluer(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, P)["statut"] == "retenu"
 
 
 def test_1x15_reprend_la_victoire_domicile():
     e = regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.45, 1.50, P)    # cote de la victoire à domicile trop haute
     assert e["statut"] == "ecarte" and not e["conditions"]["cote"]
-    assert regle.evaluer_1x15(DOM_FORT[:4], EXT_FAIBLE, JOUR, 1.20, 1.50, P)["statut"] == "donnees_insuffisantes"
+    assert regle.evaluer_1x15(DOM_FORT[:4], EXT_FAIBLE, JOUR, 1.25, 1.50, P)["statut"] == "donnees_insuffisantes"
 
 
 def test_1x15_matchs_a_deux_buts_domicile():
     dom = _serie([(4, 0)] * 4 + [(1, 0)] * 4, True)            # gagne tout, marque 2,5 en moyenne, mais 50 % de matchs à 2 buts ou plus
-    e = regle.evaluer_1x15(dom, EXT_FAIBLE, JOUR, 1.20, 1.50, P)
+    e = regle.evaluer_1x15(dom, EXT_FAIBLE, JOUR, 1.25, 1.50, P)
     assert e["statut"] == "ecarte" and not e["conditions"]["matchs_2_buts_domicile"] and e["conditions"]["ecart_marques"]
     juste = _serie([(3, 0)] * 8 + [(1, 0)] * 2, True)           # 8 sur 10 = 80 % : borne incluse
-    assert regle.evaluer_1x15(juste, EXT_FAIBLE, JOUR, 1.20, 1.50, P)["statut"] == "retenu"
+    assert regle.evaluer_1x15(juste, EXT_FAIBLE, JOUR, 1.25, 1.50, P)["statut"] == "retenu"
 
 
 # ---------- combiné 1X et moins de 4,5 ----------
@@ -217,7 +211,7 @@ def test_plus15_sort_avant_coup_d_envoi(tmp_path):
 
 
 def test_1x15_sans_cote_du_combine_non_retenu():
-    e = regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.20, 1.50, P)
+    e = regle.evaluer_1x15(DOM_FORT, EXT_FAIBLE, JOUR, 1.25, 1.50, P)
     assert regle.exiger_cote_combine(e, 1.18)["statut"] == "retenu"
     x = regle.exiger_cote_combine(e, None)
     assert x["statut"] == "ecarte" and not x["conditions"]["cote_combine"] and "combiné" in x["raisons"][-1]
@@ -226,16 +220,16 @@ def test_1x15_sans_cote_du_combine_non_retenu():
 def test_1x15_gele_et_regle(tmp_path):
     j = tmp_path / "journal.jsonl"
     # m2 : BetPawa ne cote pas le combiné -> pas retenu pour le combiné (mais retenu en victoire à domicile)
-    ms = [_match("m1", cote=1.20, plus25=1.45, combo=1.18), _match("m2", cote=1.20, plus25=1.50), _match("m3", cote=1.20, plus25=1.50, combo=1.20)]
+    ms = [_match("m1", plus25=1.45, combo=1.18), _match("m2", plus25=1.50), _match("m3", plus25=1.50, combo=1.20)]
     assert suivi.geler(AVANT, j, ms, plus15=RIEN) == 5
     f = {suivi.cle_de(l): l["fiche"] for l in suivi._lire(j)}
     assert "m2|dc_plus_1_5" not in f and f["m1|dc_plus_1_5"]["cote"] == 1.18 and f["m1|dc_plus_1_5"]["cote_plus_2_5"] == 1.45
-    assert suivi.geler(AVANT + timedelta(hours=1), j, [_match("m1", cote=1.20, plus25=1.62, combo=1.18)] + ms[1:], plus15=RIEN) == 1   # plus de 2,5 monte : m1 sort
+    assert suivi.geler(AVANT + timedelta(hours=1), j, [_match("m1", plus25=1.62, combo=1.18)] + ms[1:], plus15=RIEN) == 1   # plus de 2,5 monte : m1 sort
     # m3 : 1-0 -> victoire à domicile gagnée, combiné perdu (1 seul but)
     assert suivi.resultats(j, [_match("m1", h=2, a=1), _match("m2", h=1, a=0), _match("m3", h=1, a=0)]) == 4
     b = suivi.bilan(suivi._lire(j))
     assert b["dc_plus_1_5"]["matchs"] == 1 and b["dc_plus_1_5"]["gagnes"] == 0 and b["dc_plus_1_5"]["cote_moyenne"] == 1.2
-    assert b["victoire_domicile"]["gagnes"] == 3 and b["tout"]["matchs"] == 4 and b["victoire_domicile"]["cote_moyenne"] == pytest.approx(1.2)
+    assert b["victoire_domicile"]["gagnes"] == 3 and b["tout"]["matchs"] == 4
 
 
 def test_1x45_gele_et_regle(tmp_path):
