@@ -9,7 +9,8 @@ Pour un match, avec les matchs de la saison en cours, même compétition, STRICT
 - cote BetPawa de la victoire à domicile < `cote_max_exclue` (sans cote : aucun pari).
 Les trois premières conditions forment le « profil » ; la cote vient en dernier. Toutes les comparaisons se font sur les valeurs exactes (non arrondies).
 
-Combiné « 1X et plus de 1,5 buts » (`evaluer_1x15`, paramètres `un_x_plus15`) : les 4 conditions de la victoire à domicile, PLUS
+Combiné « 1X et plus de 1,5 buts » (`evaluer_1x15`, paramètres `un_x_plus15`) : les 4 conditions de la victoire à domicile, la cote de la
+victoire à domicile devant être sous `cote_domicile_max_exclue` (version 2 : 1,25 au lieu de 1,40), PLUS
 - part des matchs de l'équipe qui reçoit, chez elle (même fenêtre), avec 2 buts ou plus au total ≥ `matchs_2_buts_domicile_min` ;
 - cote BetPawa du plus de 2,5 buts < `cote_plus_2_5_max_exclue` (sans cote : aucun pari).
 Gagné si l'équipe qui reçoit ne perd pas ET s'il y a 2 buts ou plus.
@@ -97,7 +98,7 @@ def evaluer_1x15(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, j
     """Combiné 1X et plus de 1,5 buts : la décision de la victoire à domicile, plus 2 conditions (voir l'en-tête)."""
     p = p or charger_parametres()
     q = p["un_x_plus15"]
-    e = evaluer(dom_matchs, ext_matchs, jour, cote_1, p)
+    e = evaluer(dom_matchs, ext_matchs, jour, cote_1, {**p, "cote_max_exclue": q.get("cote_domicile_max_exclue", p["cote_max_exclue"])})
     e = {**e, "cote_1": cote_1, "cote_plus_2_5": cote_plus25}
     if e["statut"] == "donnees_insuffisantes":
         return e
