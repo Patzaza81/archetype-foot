@@ -64,7 +64,7 @@ def test_pages_chargent_la_couche_apres_leurs_styles(page, classe, avant):
 
 
 def test_autres_pages_non_concernees():
-    for page in ("index.html", "tickets.html", "systeme.html"):
+    for page in ("tickets.html", "systeme.html"):   # index.html : même présentation que les moteurs depuis le 08/12/2026
         if os.path.exists(os.path.join(RACINE, page)):
             s = lit(page)
             assert "af-pronostics.css" not in s and "af-journal.css" not in s, page

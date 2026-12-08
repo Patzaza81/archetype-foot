@@ -36,3 +36,6 @@ test_page_p1.py::test_page_n_ecrit_que_page_p1_json
 test_v2r_integration_systeme.py::test_page_v2r_branchee_sur_le_fichier_de_donnees
 test_v2r_modere.py::test_page_affiche_le_pari_modere_sous_le_pari_d_origine
 test_verif_regles.py::test_page_repere_les_paris_des_marches_a_regle_active
+# 08/12/2026 : ces deux tests ne lisent PAS data/ ; ils n'en citent que le chemin (lu par index.html) et servent au navigateur un JSON fabriqué dans tmp_path.
+test_page_accueil.py::test_page_lit_le_fichier_ecrit_par_le_pipeline
+test_page_accueil.py::test_rendu_dans_le_navigateur

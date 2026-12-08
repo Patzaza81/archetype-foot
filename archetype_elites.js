@@ -184,41 +184,6 @@ function elListe(id, liste, vide) {
   if (liste && liste.length) liste.forEach((g) => el.appendChild(elCarte(g)));
   else el.innerHTML = `<p class="om-vide">${elE(vide)}</p>`;
 }
-function elRegleVD(p) {
-  return `<ul class="el-regle"><li>l'équipe à domicile marque au moins <b>${elSigne(p.ecart_marques_min)}</b> but de plus par match que la visiteuse ;</li>` +
-    `<li>elle encaisse au moins <b>${elNb(Math.abs(p.ecart_encaisses_max))}</b> but de moins par match ;</li>` +
-    `<li>elle gagne au moins <b>${elPct(p.victoires_domicile_min)}</b> de ses matchs à domicile ;</li><li>la cote BetPawa est <b>sous ${elNb(p.cote_max_exclue)}</b>.</li></ul>`;
-}
-const EL_REGLE_P15 = `<ul class="el-regle"><li>même sélection que l'onglet <b>Catégories</b> d'Analyse Verdict pour le plus de 1,5 buts (saison en cours, matchs avant celui-ci) ;</li>` +
-  `<li>chaque équipe a joué <b>au moins 5 matchs</b> à son lieu (le domicile chez lui, l'extérieur dehors) ;</li>` +
-  `<li>l'équipe à domicile a marqué <b>2 buts ou plus</b> dans au moins <b>47 %</b> de ses matchs à domicile (3 sur 5, 3 sur 6, 4 sur 7, 4 sur 8) ;</li>` +
-  `<li>l'équipe à l'extérieur a marqué <b>2 buts ou plus</b> dans au moins <b>44 %</b> de ses matchs à l'extérieur (3 sur 5, 3 sur 6, 4 sur 7, 4 sur 8, 4 sur 9) ;</li>` +
-  `<li>l'équipe à domicile encaisse en moyenne <b>0,86 but ou plus</b> par match à domicile ;</li>` +
-  `<li>l'équipe à l'extérieur encaisse en moyenne <b>1 but ou plus</b> par match à l'extérieur ;</li>` +
-  `<li>la cote BetPawa est de <b>1,24 ou plus</b>.</li></ul>`;
-function elRegle1x45(p) {
-  const r = p.un_x_moins45 || {};
-  return `<ul class="el-regle"><li>l'équipe qui reçoit encaisse au moins <b>${fr(Math.abs(r.ecart_encaisses_max))}</b> but de moins par match que la visiteuse, et au plus <b>${fr(r.encaisses_domicile_max)}</b> but par match chez elle ;</li>` +
-    `<li>elle gagne au moins <b>${elPct(r.victoires_domicile_min)}</b> de ses matchs à domicile, sans trop marquer : <b>${fr(r.marques_domicile_max)} buts ou moins</b> par match chez elle ;</li>` +
-    `<li>les matchs des deux équipes (chacune à son lieu) font en moyenne <b>${fr(r.moyenne_buts_max)} buts ou moins</b> ;</li>` +
-    `<li>cote BetPawa de la victoire à domicile <b>sous ${fr(r.cote_domicile_max_exclue)}</b> et du plus de 2,5 buts <b>${fr(r.cote_plus_2_5_min)} ou plus</b> ;</li><li>la cote BetPawa du <b>combiné</b> est de <b>${fr(r.cote_combine_min)} ou plus</b>.</li></ul>` +
-    `<p>Gagné si l'équipe qui reçoit ne perd pas <b>et</b> s'il y a 4 buts ou moins.</p>`;
-}
-function elRegleCond(marche) {
-  const q = elRegleDe(marche), R = EL_REGLES[marche];
-  if (!q) return "";
-  return `<ul class="el-regle">${q.conditions.map(([k, op, s]) => { const c = elCondition(k, op, s); return `<li>${elE(c.lib)} : <b>${elE(c.seuil)}</b> (12 derniers matchs au même lieu, 5 au moins) ;</li>`; }).join("")}` +
-    `<li>la cote BetPawa ${elE(R.cote)} est <b>entre ${fr(q.cote_min)} et ${fr(q.cote_max)}</b> (sans cote, pas de pari).</li></ul><p>Gagné si ${elE(R.gagne)}.</p>`;
-}
-function elVerdict(d) {
-  const n = elGroupes(d.a_venir, EL_ONGLET).length, p = d.parametres || {};
-  const regle = EL_ONGLET === "victoire_domicile" ? `<p>La règle :</p>${elRegleVD(p)}` : EL_ONGLET === "plus_1_5" ? `<p>La règle :</p>${EL_REGLE_P15}`
-    : EL_ONGLET === "dc_moins_4_5" ? `<p>La règle :</p>${elRegle1x45(p)}` : EL_REGLES[EL_ONGLET] ? `<p>La règle :</p>${elRegleCond(EL_ONGLET)}`
-    : `<p><b>Victoire domicile</b> :</p>${elRegleVD(p)}<p><b>+1,5 buts</b> :</p>${EL_REGLE_P15}<p><b>1X −4,5 buts</b> :</p>${elRegle1x45(p)}` +
-      Object.keys(EL_REGLES).filter((k) => elRegleDe(k)).map((k) => `<p><b>${elE(EL_REGLES[k].nom)}</b> :</p>${elRegleCond(k)}`).join("");
-  if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} match${n > 1 ? "s" : ""} retenu${n > 1 ? "s" : ""}</b>${regle}</div>`;
-  return `<div class="mp-verdict"><b class="mp-gros">Aucun match retenu pour l'instant</b><p>Le moteur est rare par construction.</p>${regle}</div>`;
-}
 function elChiffres(d) {
   const B = d.bilan || {}, e = d.etude, e15 = d.etude_plus15, blocs = [], O = EL_ONGLET;
   const lignes = [["tout", "Tous les marchés"], ["victoire_domicile", "Victoire domicile"], ["plus_1_5", "+1,5 buts"], ["dc_moins_4_5", "1X −4,5 buts"], ["double_chance_1x", "1X"]].filter(([k]) => O === "tout" || k === O);
@@ -277,7 +242,6 @@ function elChiffres(d) {
 function elRendu() {
   const d = EL_DONNEES;
   document.getElementById("el-onglets").innerHTML = elBarre(d);
-  document.getElementById("el-verdict").innerHTML = elVerdict(d);
   elListe("el-avenir", elGroupes(d.a_venir, EL_ONGLET), "Aucun match à venir pour cet onglet.");
   elListe("el-encours", elGroupes(d.en_cours, EL_ONGLET), "Aucun match en cours.");
   elListe("el-regles", elGroupes(d.reglees, EL_ONGLET), "Aucun pronostic réglé ces 7 derniers jours.");
@@ -323,4 +287,4 @@ if (typeof document !== "undefined") {
       .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
   }
 }
-if (typeof module !== "undefined") module.exports = { elCarte, elVerdict, elChiffres, elLigne, horaire, elGroupes };
+if (typeof module !== "undefined") module.exports = { elCarte, elChiffres, elLigne, horaire, elGroupes };
