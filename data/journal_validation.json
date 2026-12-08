@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "genere_le": "2026-12-08T05:09:57Z",
+  "genere_le": "2026-12-08T06:57:31Z",
   "methode": "walk_forward",
   "anti_fuite": true,
   "groupes": {
@@ -718,6 +718,12 @@
         }
       }
     },
+    "FK IMT|1x2_domicile": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Arda Kardzha|1x2_domicile": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -1250,6 +1256,12 @@
           "frequence_apres": 0.0
         }
       }
+    },
+    "TOP Oss|btts_non": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
     },
     "TOP Oss|buts_equipe_exterieur_0.5_under": {
       "methode": "walk_forward",
@@ -3035,22 +3047,26 @@
     "De Graafschap|over_under_total_4.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 2,
+      "observations": 3,
       "par_regime": {
         "PERSISTANT": {
           "signaux": 2,
           "frequence_apres": 0.5
+        },
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 1.0
         }
       }
     },
     "De Graafschap|over_under_total_3.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 4,
+      "observations": 5,
       "par_regime": {
         "PERSISTANT": {
-          "signaux": 1,
-          "frequence_apres": 1.0
+          "signaux": 2,
+          "frequence_apres": 0.5
         },
         "RENFORCEMENT": {
           "signaux": 2,
@@ -3065,7 +3081,7 @@
     "De Graafschap|over_under_total_2.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 4,
+      "observations": 5,
       "par_regime": {
         "RECURRENT": {
           "signaux": 1,
@@ -3074,16 +3090,24 @@
         "NEUTRE": {
           "signaux": 3,
           "frequence_apres": 0.0
+        },
+        "AFFAIBLISSEMENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
         }
       }
     },
     "De Graafschap|over_under_total_1.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 3,
+      "observations": 4,
       "par_regime": {
         "NEUTRE": {
           "signaux": 3,
+          "frequence_apres": 0.0
+        },
+        "RECURRENT": {
+          "signaux": 1,
           "frequence_apres": 0.0
         }
       }
@@ -3190,14 +3214,24 @@
     "Burgos|over_under_total_2.5_over": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
     },
     "Burgos|over_under_total_3.5_over": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
     },
     "Burgos|handicap_domicile_-0.5": {
       "methode": "walk_forward",
@@ -3224,6 +3258,12 @@
         }
       }
     },
+    "Las Palmas|1x2_exterieur": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Eibar|handicap_exterieur_-0.5": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -3242,6 +3282,12 @@
           "frequence_apres": 0.0
         }
       }
+    },
+    "Las Palmas|handicap_exterieur_-0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
     },
     "Oviedo|1x2_exterieur": {
       "methode": "walk_forward",
@@ -3585,14 +3631,24 @@
     "Cordoba|1x2_exterieur": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "Cordoba|handicap_exterieur_-0.5": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "Dolomiti|handicap_exterieur_0.5": {
       "methode": "walk_forward",
@@ -3887,6 +3943,12 @@
         }
       }
     },
+    "V. Whitecaps|handicap_exterieur_1.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "V. Whitecaps|over_under_total_2.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -3906,7 +3968,25 @@
         }
       }
     },
+    "V. Whitecaps|handicap_exterieur_0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "DC United|handicap_exterieur_0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "V. Whitecaps|double_chance_X2": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "V. Whitecaps|1x2_nul": {
       "methode": "walk_forward",
       "anti_fuite": true,
       "observations": 0,
@@ -3926,6 +4006,12 @@
           "frequence_apres": 0.5
         }
       }
+    },
+    "V. Whitecaps|1x2_exterieur": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
     },
     "DC United|1x2_exterieur": {
       "methode": "walk_forward",
@@ -4201,10 +4287,10 @@
     "San Jose E.|1x2_exterieur": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 1,
+      "observations": 2,
       "par_regime": {
         "RECURRENT": {
-          "signaux": 1,
+          "signaux": 2,
           "frequence_apres": 0.0
         }
       }
@@ -4881,8 +4967,13 @@
     "De Graafschap|buts_equipe_exterieur_1.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
     },
     "FC Eindhoven|1x2_domicile": {
       "methode": "walk_forward",
@@ -4898,15 +4989,15 @@
     "De Graafschap|1x2_domicile": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 2,
+      "observations": 3,
       "par_regime": {
         "RECURRENT": {
           "signaux": 1,
           "frequence_apres": 0.0
         },
         "NEUTRE": {
-          "signaux": 1,
-          "frequence_apres": 0.0
+          "signaux": 2,
+          "frequence_apres": 0.5
         }
       }
     },
@@ -4919,25 +5010,39 @@
     "De Graafschap|handicap_domicile_-0.5": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 1,
+      "observations": 2,
       "par_regime": {
         "RECURRENT": {
           "signaux": 1,
           "frequence_apres": 0.0
+        },
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 1.0
         }
       }
     },
     "De Graafschap|handicap_domicile_0.5": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
     },
     "De Graafschap|double_chance_1X": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
     },
     "FC Eindhoven|buts_equipe_exterieur_0.5_under": {
       "methode": "walk_forward",
@@ -4948,8 +5053,13 @@
     "De Graafschap|buts_equipe_exterieur_0.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "San Lorenzo|over_under_total_2.5_under": {
       "methode": "walk_forward",
@@ -6356,11 +6466,15 @@
     "Santa Fe|1x2_exterieur": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 1,
+      "observations": 2,
       "par_regime": {
         "RECURRENT": {
           "signaux": 1,
           "frequence_apres": 0.0
+        },
+        "AFFAIBLISSEMENT": {
+          "signaux": 1,
+          "frequence_apres": 1.0
         }
       }
     },
@@ -7040,14 +7154,24 @@
     "Almere City|over_under_total_3.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "Almere City|over_under_total_2.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "Almere City|over_under_total_1.5_under": {
       "methode": "walk_forward",
@@ -7161,35 +7285,40 @@
     "Jong PSV|1x2_domicile": {
       "methode": "walk_forward",
       "anti_fuite": true,
+      "observations": 1,
+      "par_regime": {
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
+    },
+    "Jong PSV|handicap_domicile_-0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
       "observations": 0,
       "par_regime": {}
     },
     "Jong PSV|btts_non": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
-    },
-    "Jong PSV|over_under_total_3.5_under": {
-      "methode": "walk_forward",
-      "anti_fuite": true,
-      "observations": 3,
+      "observations": 1,
       "par_regime": {
-        "PERSISTANT": {
-          "signaux": 2,
-          "frequence_apres": 0.5
-        },
         "NEUTRE": {
           "signaux": 1,
           "frequence_apres": 0.0
         }
       }
     },
-    "Jong PSV|over_under_total_2.5_under": {
+    "Jong PSV|over_under_total_3.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 2,
+      "observations": 4,
       "par_regime": {
+        "PERSISTANT": {
+          "signaux": 2,
+          "frequence_apres": 0.5
+        },
         "NEUTRE": {
           "signaux": 1,
           "frequence_apres": 0.0
@@ -7200,12 +7329,31 @@
         }
       }
     },
+    "Jong PSV|over_under_total_2.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 3,
+      "par_regime": {
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        },
+        "AFFAIBLISSEMENT": {
+          "signaux": 2,
+          "frequence_apres": 0.0
+        }
+      }
+    },
     "Jong PSV|over_under_total_1.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 1,
+      "observations": 2,
       "par_regime": {
         "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        },
+        "NEUTRE": {
           "signaux": 1,
           "frequence_apres": 0.0
         }
@@ -7720,28 +7868,37 @@
     "Omónia Nicosie|over_under_total_2.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 1,
+      "observations": 2,
       "par_regime": {
         "RECURRENT": {
           "signaux": 1,
           "frequence_apres": 1.0
+        },
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 0.0
         }
       }
     },
     "Omónia Nicosie|1x2_nul": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "Omónia Nicosie|over_under_total_3.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 1,
+      "observations": 2,
       "par_regime": {
         "NEUTRE": {
-          "signaux": 1,
-          "frequence_apres": 1.0
+          "signaux": 2,
+          "frequence_apres": 0.5
         }
       }
     },
@@ -7793,8 +7950,13 @@
     "Once Caldas|1x2_exterieur": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
     },
     "Yokohama M.|over_under_total_2.5_under": {
       "methode": "walk_forward",
@@ -10044,10 +10206,10 @@
     "Hibernian|over_under_total_3.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 2,
+      "observations": 3,
       "par_regime": {
         "NEUTRE": {
-          "signaux": 2,
+          "signaux": 3,
           "frequence_apres": 1.0
         }
       }
@@ -10070,14 +10232,14 @@
     "Hibernian|over_under_total_2.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 3,
+      "observations": 4,
       "par_regime": {
         "NEUTRE": {
           "signaux": 1,
           "frequence_apres": 0.0
         },
         "AFFAIBLISSEMENT": {
-          "signaux": 2,
+          "signaux": 3,
           "frequence_apres": 0.0
         }
       }
@@ -10100,17 +10262,29 @@
     "Hibernian|over_under_total_1.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 2,
+      "observations": 3,
       "par_regime": {
         "RECURRENT": {
           "signaux": 1,
           "frequence_apres": 0.0
         },
         "AFFAIBLISSEMENT": {
-          "signaux": 1,
+          "signaux": 2,
           "frequence_apres": 0.0
         }
       }
+    },
+    "Hibernian|buts_equipe_exterieur_1.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Hibernian|buts_equipe_exterieur_0.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
     },
     "Falkirk FC|over_under_total_3.5_under": {
       "methode": "walk_forward",
@@ -10222,11 +10396,15 @@
     "Glasgow Rangers|over_under_total_3.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 3,
+      "observations": 4,
       "par_regime": {
         "NEUTRE": {
           "signaux": 3,
           "frequence_apres": 0.6667
+        },
+        "RENFORCEMENT": {
+          "signaux": 1,
+          "frequence_apres": 1.0
         }
       }
     },
@@ -10251,14 +10429,14 @@
     "Glasgow Rangers|over_under_total_2.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 3,
+      "observations": 4,
       "par_regime": {
         "RECURRENT": {
           "signaux": 2,
           "frequence_apres": 0.0
         },
         "NEUTRE": {
-          "signaux": 1,
+          "signaux": 2,
           "frequence_apres": 0.0
         }
       }
@@ -10300,10 +10478,10 @@
     "Glasgow Rangers|over_under_total_1.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 3,
+      "observations": 4,
       "par_regime": {
         "RECURRENT": {
-          "signaux": 3,
+          "signaux": 4,
           "frequence_apres": 0.0
         }
       }
@@ -10317,7 +10495,7 @@
     "Glasgow Rangers|1x2_nul": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 3,
+      "observations": 4,
       "par_regime": {
         "RECURRENT": {
           "signaux": 1,
@@ -10328,7 +10506,7 @@
           "frequence_apres": 0.0
         },
         "AFFAIBLISSEMENT": {
-          "signaux": 1,
+          "signaux": 2,
           "frequence_apres": 0.0
         }
       }
@@ -11647,6 +11825,12 @@
       "observations": 0,
       "par_regime": {}
     },
+    "Slask Wroclaw|over_under_total_2.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Lech Poznan|over_under_total_2.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -12390,8 +12574,13 @@
     "San Jose E.|handicap_exterieur_-0.5": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "River Plate|1x2_nul": {
       "methode": "walk_forward",
@@ -13642,6 +13831,12 @@
         }
       }
     },
+    "Kudrivka|1x2_nul": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Bukovyna|over_under_total_1.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -14509,13 +14704,25 @@
       "observations": 0,
       "par_regime": {}
     },
-    "Safa|buts_equipe_domicile_1.5_over": {
+    "Safa|buts_equipe_exterieur_1.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
       "observations": 0,
       "par_regime": {}
     },
-    "Safa|1x2_domicile": {
+    "Safa|handicap_domicile_0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Safa|double_chance_1X": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Safa|buts_equipe_domicile_1.5_over": {
       "methode": "walk_forward",
       "anti_fuite": true,
       "observations": 1,
@@ -14526,6 +14733,23 @@
         }
       }
     },
+    "Safa|1x2_domicile": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 2,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 2,
+          "frequence_apres": 0.0
+        }
+      }
+    },
+    "Safa|buts_equipe_domicile_0.5_over": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Randers|over_under_total_3.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -14535,8 +14759,13 @@
     "Viborg|over_under_total_3.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
     },
     "Randers|over_under_total_2.5_under": {
       "methode": "walk_forward",
@@ -14552,8 +14781,13 @@
     "Viborg|over_under_total_2.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
     },
     "Viborg|btts_non": {
       "methode": "walk_forward",
@@ -14570,8 +14804,13 @@
     "Viborg|over_under_total_1.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "Rijeka|buts_equipe_domicile_0.5_over": {
       "methode": "walk_forward",
@@ -14791,8 +15030,13 @@
     "Omonia Arad.|over_under_total_2.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "NEUTRE": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
     },
     "Omonia Arad.|over_under_total_1.5_under": {
       "methode": "walk_forward",
@@ -15579,6 +15823,18 @@
       "par_regime": {}
     },
     "Muğlaspor|buts_equipe_domicile_1.5_over": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "San Jose E.|handicap_exterieur_0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "San Jose E.|double_chance_X2": {
       "methode": "walk_forward",
       "anti_fuite": true,
       "observations": 0,
@@ -16497,8 +16753,13 @@
     "Atl. Nacional|1x2_domicile": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 1.0
+        }
+      }
     },
     "Atl. Nacional|handicap_domicile_-0.5": {
       "methode": "walk_forward",
@@ -16525,6 +16786,12 @@
       "par_regime": {}
     },
     "Győr|over_under_total_1.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "M. Petah Tikva|1x2_nul": {
       "methode": "walk_forward",
       "anti_fuite": true,
       "observations": 0,
@@ -17124,6 +17391,24 @@
       "observations": 0,
       "par_regime": {}
     },
+    "Goztepe|over_under_total_3.5_over": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Goztepe|over_under_total_2.5_over": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Goztepe|over_under_total_4.5_over": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Altach|buts_equipe_exterieur_0.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -17161,22 +17446,60 @@
     "Aris|handicap_domicile_0.5": {
       "methode": "walk_forward",
       "anti_fuite": true,
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
+    },
+    "Aris|buts_equipe_exterieur_1.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
       "observations": 0,
       "par_regime": {}
     },
     "Aris|1x2_domicile": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "Aris|handicap_domicile_-0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
+    },
+    "Aris|double_chance_1X": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
+    },
+    "Aris|cage_inviolee_domicile": {
       "methode": "walk_forward",
       "anti_fuite": true,
       "observations": 0,
       "par_regime": {}
     },
-    "Aris|double_chance_1X": {
+    "Aris|buts_equipe_exterieur_0.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
       "observations": 0,
@@ -17401,6 +17724,42 @@
       "observations": 0,
       "par_regime": {}
     },
+    "Omonia Arad.|1x2_domicile": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Omonia Arad.|double_chance_1X": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Omonia Arad.|handicap_domicile_0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Omonia Arad.|handicap_domicile_-0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Omonia Arad.|buts_equipe_exterieur_1.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Omonia Arad.|buts_equipe_exterieur_0.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "V. Plzeň|handicap_domicile_0.5": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -17494,6 +17853,12 @@
       "par_regime": {}
     },
     "H Be'er Sheva|1x2_exterieur": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Igdır FK|over_under_total_1.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
       "observations": 0,
@@ -17855,6 +18220,12 @@
       "observations": 0,
       "par_regime": {}
     },
+    "Jong PSV|over_under_total_4.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Roda|buts_equipe_exterieur_1.5_under": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -17865,6 +18236,18 @@
           "frequence_apres": 1.0
         }
       }
+    },
+    "Jong Utrecht|1x2_domicile": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
+    "Jong Utrecht|handicap_domicile_-0.5": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
     },
     "Roda|buts_equipe_exterieur_0.5_under": {
       "methode": "walk_forward",
@@ -17927,9 +18310,13 @@
     "De Graafschap|btts_non": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 1,
+      "observations": 2,
       "par_regime": {
         "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        },
+        "NEUTRE": {
           "signaux": 1,
           "frequence_apres": 0.0
         }
@@ -18099,6 +18486,12 @@
       "observations": 0,
       "par_regime": {}
     },
+    "Santa Fe|buts_equipe_domicile_1.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Benfica|handicap_domicile_1.5": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -18187,7 +18580,24 @@
       "observations": 0,
       "par_regime": {}
     },
+    "Almere City|buts_equipe_exterieur_1.5_under": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Jong AZ|1x2_exterieur": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
+    },
+    "Jong AZ|handicap_exterieur_1.5": {
       "methode": "walk_forward",
       "anti_fuite": true,
       "observations": 0,
@@ -18196,8 +18606,13 @@
     "Jong AZ|handicap_exterieur_0.5": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "Jong AZ|double_chance_X2": {
       "methode": "walk_forward",
@@ -18737,6 +19152,12 @@
       "observations": 0,
       "par_regime": {}
     },
+    "ALS Omonia|1x2_nul": {
+      "methode": "walk_forward",
+      "anti_fuite": true,
+      "observations": 0,
+      "par_regime": {}
+    },
     "Farul|1x2_domicile": {
       "methode": "walk_forward",
       "anti_fuite": true,
@@ -18942,8 +19363,13 @@
     "Extremadura|1x2_exterieur": {
       "methode": "walk_forward",
       "anti_fuite": true,
-      "observations": 0,
-      "par_regime": {}
+      "observations": 1,
+      "par_regime": {
+        "RECURRENT": {
+          "signaux": 1,
+          "frequence_apres": 0.0
+        }
+      }
     },
     "NK Celje|over_under_total_3.5_under": {
       "methode": "walk_forward",
