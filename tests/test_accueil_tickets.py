@@ -100,13 +100,15 @@ def test_ticket_parieur_sous_la_cote_5_rien():
 
 def test_ticket_categories_plus15_d_abord_puis_remplacement_verifie():
     M = [_match("p1", KO, BUTS, BUTS, cats=[("total_plus_1.5", 1.27, 0.81, None)]),
-         _match("p2", KO, BUTS, BUTS, cats=[("total_plus_1.5", 1.26, 0.81, None)]),
+         _match("p2", KO, SERRES, SERRES, cats=[("total_plus_1.5", 1.26, 0.81, None)]),   # forme mauvaise : le +1,5 de Catégories entre quand même (94 % réels)
          _match("x", KO, [(2, 0)] * 7, [(1, 2)] * 7, cats=[("N2", 1.40, 0.79, 0.9)], paris=[("total_plus_1.5", 1.29)]),   # N2 0/6 : remplacé
          _match("z", KO, [(3, 0)] * 7, [(0, 3)] * 7, cats=[("N2", 1.33, 0.79, 0.95)])]                                  # N2 0/6, rien d'autre : écarté
     M += [_match(f"r{i}", KO, SERRES, SERRES, cats=[("total_moins_3.5", 1.30, 0.76, i / 100)]) for i in range(20)]
     t2 = T.construire(_pages(M), MAINTENANT)["tickets"][1]
     ids = [c["match_id"] for c in t2["selection"]]
     assert t2["cle"] == "accueil_2" and ids[:2] == ["p1", "p2"] and len(ids) == 16 and "z" not in ids
+    p2 = t2["selection"][1]
+    assert p2["marche_cle"] == "total_plus_1.5" and p2["preuve"].startswith("+1,5 de Catégories (pris tel quel)")
     x = next(c for c in t2["selection"] if c["match_id"] == "x")
     assert x["marche_cle"] == "total_plus_1.5" and x["moteur"] == "Analyse Verdict"
 

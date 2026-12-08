@@ -221,23 +221,28 @@ def ticket_parieur(des: list[dict[str, Any]], matchs: dict[str, dict], jour: str
 
 
 def ticket_categories(des: list[dict[str, Any]], matchs: dict[str, dict], jour: str, maintenant: datetime) -> list[dict[str, Any]]:
-    """Ticket 2 : Catégories de Verdict ; tous les plus de 1,5 buts, puis le meilleur de chaque marché à tour de rôle ; chaque pari vérifié,
-    sinon le meilleur pari vérifié du même match ; 16 matchs au plus ; cote 5 au moins."""
+    """Ticket 2 : Catégories de Verdict ; tous les plus de 1,5 buts, pris tels quels (94 % réels), puis le meilleur de chaque marché à tour de rôle ;
+    ces autres paris sont vérifiés, sinon remplacés par le meilleur pari vérifié du même match ; 16 matchs au plus ; cote 5 au moins."""
     cats = [p for p in des if p.get("categorie") and _dans_fenetre(p, jour, maintenant)]
     cle = lambda c: (-(c.get("note") if c.get("note") is not None else -1), -(c.get("taux") or 0), -c["cote"], c["coup_d_envoi_utc"] or "")
     par: dict[str, list[dict]] = {}
     for c in sorted(cats, key=cle):
         par.setdefault(c["marche_cle"], []).append(c)
     pris: dict[str, dict] = {}
-    def prendre(c):
+    def prendre(c, direct=False):
         m = matchs.get(c["match_id"])
         v = verifier(c, m)
+        if direct:                                            # +1,5 de Catégories : 15 sur 16 gagnés (27/11-07/12), assez sûr pour entrer tel quel
+            v = v or {"forme": [0, 0, 0, 0], "saison": [0, 0, 0, 0]}
+            x = _avec_preuve(_heure(c), v, ["Analyse Verdict"])
+            pris[c["match_id"]] = {**x, "preuve": "+1,5 de Catégories (pris tel quel) — " + x["preuve"]}
+            return
         b = {**c, "_v": v} if v and v["ok"] else meilleur_verifie(options_verdict(m) if m else [], m)
         if b:
             pris[c["match_id"]] = {k: v for k, v in _avec_preuve(_heure(b), b["_v"], ["Analyse Verdict"]).items() if k != "_v"}
     for c in par.pop(CAT_PLUS15, []):
         if c["match_id"] not in pris and len(pris) < CAT_MAX:
-            prendre(c)
+            prendre(c, direct=True)
     ordre = sorted(par, key=lambda mk: -max((x.get("taux") or 0) for x in par[mk]))
     vus = set(pris)
     while len(pris) < CAT_MAX and any(par.values()):
