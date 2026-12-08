@@ -1,5 +1,6 @@
 """Tickets du jour de l'accueil (index.html), faits avec les pronostics d'Élites, de Sigma et de Sigma Europe (07/12/2026, ménage des moteurs :
-le moteur alpha, qui les faisait, est retiré). Usage : python accueil_tickets.py
+le moteur alpha, qui les faisait, est retiré), et depuis le 08/12/2026 avec l'onglet Catégories d'Analyse Verdict (data/verif_pronostics/page_verif.json :
+marchés de m.categories.paris, réussite d'étude = categorie.taux_vu, réussite sur les matchs jamais vus). Usage : python accueil_tickets.py
 
 - Candidats : les pronostics à venir des trois moteurs (data/elites, data/sigma, data/sigma_europe : pronostics.json, gelés par chaque moteur),
   cote BetPawa de 1,26 ou plus, coup d'envoi le jour du ticket entre 10 h et minuit (heure de Douala, UTC+1), pas encore commencé.
@@ -22,8 +23,11 @@ ROOT = Path(__file__).resolve().parent
 DOSSIER = ROOT / "data" / "accueil"
 SORTIE = DOSSIER / "tickets_accueil.json"
 HISTO = DOSSIER / "historique"
-SOURCES = {"elites": ROOT / "data" / "elites", "sigma": ROOT / "data" / "sigma", "sigma_europe": ROOT / "data" / "sigma_europe"}
-NOMS = {"elites": "Élites", "sigma": "Sigma", "sigma_europe": "Sigma Europe"}
+SOURCES = {"elites": ROOT / "data" / "elites", "sigma": ROOT / "data" / "sigma", "sigma_europe": ROOT / "data" / "sigma_europe",
+           "verdict": ROOT / "data" / "verif_pronostics"}
+NOMS = {"elites": "Élites", "sigma": "Sigma", "sigma_europe": "Sigma Europe", "verdict": "Analyse Verdict"}
+FICHIER = {"verdict": "page_verif.json"}                      # les autres moteurs : pronostics.json
+RES_VERDICT = "resultats_verdict.json"                         # résultats de Verdict gardés ici (la page Verdict ne garde qu'une semaine de matchs)
 COTE_MIN, COTE_MAX_RECOMMANDE, PAR_TICKET, HEURE_MIN = 1.26, 5.0, 10, 10
 DOUALA = timedelta(hours=1)
 TICKETS = (("accueil_1", "les mieux classés"), ("accueil_2", "la suite du classement"), ("accueil_3", "le troisième groupe"))
@@ -72,11 +76,25 @@ def libelle_elites(f: dict[str, Any]) -> str:
             "double_chance_1x": f"{d} ou nul"}.get(f["marche"], f.get("libelle") or f["marche"])
 
 
+def verdict_a_venir(page: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Paris de l'onglet Catégories d'Analyse Verdict (matchs à venir), au format des autres moteurs."""
+    out = []
+    for m in (page or {}).get("matchs") or []:
+        if m.get("statut") != "a_venir":
+            continue
+        for p in (m.get("categories") or {}).get("paris") or []:
+            t = (p.get("categorie") or {}).get("taux_vu")
+            out.append({"match_id": m["match_id"], "coup_d_envoi_utc": m.get("coup_d_envoi_utc"), "domicile": m["domicile"], "exterieur": m["exterieur"],
+                        "competition": m.get("competition"), "marche": p["marche"], "libelle": p.get("libelle"), "cote": p.get("cote"),
+                        "etude": [t, 1] if t is not None else None})
+    return out
+
+
 def candidats(pages: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Un candidat par pronostic à venir des trois moteurs (avant la règle « un pari par match »)."""
+    """Un candidat par pronostic à venir des moteurs (avant la règle « un pari par match »)."""
     out = []
     for src, page in pages.items():
-        for f in (page or {}).get("a_venir") or []:
+        for f in (verdict_a_venir(page) if src == "verdict" else (page or {}).get("a_venir") or []):
             try:
                 cote = float(f.get("cote"))
             except (TypeError, ValueError):
@@ -84,7 +102,7 @@ def candidats(pages: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
             if src == "elites":
                 taux, lib = taux_elites(page, f["marche"]), libelle_elites(f)
             else:
-                e = f.get("etude") or [0, 0]
+                e = f.get("etude") or [0, 0]                   # Verdict : [taux_vu, 1]
                 taux, lib = (e[0] / e[1] if e[1] else None), f.get("libelle") or f["marche"]
             if taux is None or cote < COTE_MIN - 1e-9:
                 continue
@@ -148,11 +166,27 @@ def premier_coup_d_envoi(d: dict[str, Any]) -> datetime | None:
     return min(kos) if kos else None
 
 
+def resultats_verdict(page: dict[str, Any] | None, cache: Path) -> dict[tuple[str, str, str], bool]:
+    """Résultats des paris de Catégories des matchs terminés, ajoutés au fichier `cache` (jamais retirés : la page Verdict oublie ses vieux matchs)."""
+    connus = _lire(cache) or {}
+    for m in (page or {}).get("matchs") or []:
+        if m.get("statut") != "termine":
+            continue
+        for p in (m.get("categories") or {}).get("paris") or []:
+            if p.get("gagne") is not None:
+                connus[f"{m['match_id']}|{p['marche']}"] = bool(p["gagne"])
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(connus, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    return {("verdict", *k.split("|", 1)): v for k, v in connus.items()}
+
+
 def resultats() -> dict[tuple[str, str, str], bool]:
-    """(moteur, match_id, marché) -> gagné, d'après les lignes « resultat » des journaux des trois moteurs."""
-    out = {}
+    """(moteur, match_id, marché) -> gagné, d'après les lignes « resultat » des journaux d'Élites, Sigma et Sigma Europe, et la page Verdict."""
+    out = resultats_verdict(_lire(SOURCES["verdict"] / FICHIER["verdict"]), DOSSIER / RES_VERDICT)
     for src, dossier in SOURCES.items():
         j = dossier / "journal.jsonl"
+        if src == "verdict":
+            continue
         if not j.exists():
             continue
         for l in j.read_text(encoding="utf-8").splitlines():
@@ -193,7 +227,7 @@ def pipeline(maintenant: datetime | None = None, sources: dict[str, Path] | None
     sources = sources or SOURCES
     dossier = dossier or DOSSIER
     histo = dossier / "historique"
-    pages = {k: _lire(p / "pronostics.json") for k, p in sources.items()}
+    pages = {k: _lire(p / FICHIER.get(k, "pronostics.json")) for k, p in sources.items()}
     d = construire(candidats(pages), maintenant)
     ancien = _lire(histo / f"{d['jour']}.json")
     pk = premier_coup_d_envoi(ancien) if ancien else None

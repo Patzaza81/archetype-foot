@@ -44,8 +44,13 @@ jobs:
           python verif_pronostic.py geler
           python verif_pronostic.py bilan
           python verif_pronostic.py page
+      # 08/12/2026 : les tickets de l'accueil prennent l'onglet Catégories d'Analyse Verdict ; refaits ici avec la page Verdict qui vient d'être écrite
+      # (non bloquant ; un ticket dont le premier match a commencé reste gelé).
+      - name: Tickets du jour de l'accueil (avec les Catégories de Verdict à jour)
+        continue-on-error: true
+        run: python accueil_tickets.py
       - name: Commit du journal parallèle (dossier dédié seulement)
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add data/calibration_p1/parallele data/calibration_p1/page_p1.json data/calibration_p1/config_med.json data/calibration_p1/apprentissage data/derniers_onglets.json data/verif_pronostics
+          git add data/calibration_p1/parallele data/calibration_p1/page_p1.json data/calibration_p1/config_med.json data/calibration_p1/apprentissage data/derniers_onglets.json data/verif_pronostics data/accueil
           git diff --cached --quiet || (git commit -m "Calibration P1: journal parallèle et données de la page" && git pull --rebase origin main && git push origin HEAD:main)

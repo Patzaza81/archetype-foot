@@ -149,7 +149,7 @@ jobs:
 
       # AJOUT 07/12/2026 (ménage des moteurs) : tickets du jour de l'accueil faits avec Élites, Sigma et Sigma Europe (le moteur alpha est retiré).
       # Gelés dès le premier match du jour (data/accueil/historique/), bilan réel lu dans les journaux des trois moteurs. Voir accueil_tickets.py.
-      - name: Tickets du jour de l'accueil (Élites, Sigma, Sigma Europe)
+      - name: Tickets du jour de l'accueil (Élites, Sigma, Sigma Europe, Catégories de Verdict)
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
         continue-on-error: true
         run: python accueil_tickets.py

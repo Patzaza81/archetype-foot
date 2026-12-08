@@ -79,3 +79,40 @@ def test_gel_et_bilan(tmp_path, monkeypatch):
     res[("sigma", "m4", "1x2|1")] = True
     assert T.bilan(tmp_path / "accueil" / "historique", "2026-12-09", res)["accueil_1"]["gagnes"] == 1
     assert T.bilan(tmp_path / "accueil" / "historique", "2026-12-08", res) == {}          # le jour même : pas encore dans le bilan
+
+
+def _verdict():
+    def p(marche, cote, taux, gagne=None):
+        q = {"marche": marche, "libelle": "lib " + marche, "cote": cote, "categorie": {"taux_vu": taux}}
+        return {**q, "gagne": gagne} if gagne is not None else q
+    m = lambda mid, ko, statut, paris: {"match_id": mid, "coup_d_envoi_utc": ko, "statut": statut, "domicile": "D" + mid, "exterieur": "E" + mid,
+                                        "competition": "Italie : Série B", "categories": {"paris": paris}}
+    return {"matchs": [m("v1", "2026-12-08T18:00:00Z", "a_venir", [p("1N&total_moins_4.5", 1.33, 0.79), p("total_moins_3.5", 1.24, 0.95)]),
+                       m("m1", "2026-12-08T19:00:00Z", "a_venir", [p("1N", 1.30, 0.70)]),                 # match déjà pris par Sigma à 90 % : Sigma garde
+                       m("v2", "2026-12-08T13:00:00Z", "a_venir", []),                                    # pas dans Catégories : ignoré
+                       m("v3", "2026-12-01T18:00:00Z", "termine", [p("1N", 1.30, 0.79, True), p("2", 1.9, 0.6, False)])]}
+
+
+def test_verdict_seulement_onglet_categories():
+    pages = {**_pages(), "verdict": _verdict()}
+    V = [c for c in T.candidats(pages) if c["source"] == "verdict"]
+    assert [(c["match_id"], c["marche_cle"]) for c in V] == [("v1", "1N&total_moins_4.5"), ("m1", "1N")]      # cote 1,24 et match terminé écartés
+    assert V[0]["taux"] == 0.79 and V[0]["moteur"] == "Analyse Verdict" and V[0]["marche"] == "lib 1N&total_moins_4.5"
+    L = T.du_jour(T.candidats(pages), "2026-12-08", MAINTENANT)
+    assert [(c["match_id"], c["source"]) for c in L] == [("m1", "sigma"), ("v1", "verdict"), ("m5", "sigma_europe"), ("m4", "sigma")]
+
+
+def test_resultats_verdict_gardes(tmp_path):
+    cache = tmp_path / "res.json"
+    R = T.resultats_verdict(_verdict(), cache)
+    assert R == {("verdict", "v3", "1N"): True, ("verdict", "v3", "2"): False}
+    assert T.resultats_verdict({"matchs": []}, cache) == R                 # la page a oublié le match : le résultat reste
+
+
+def test_pipeline_lit_la_page_verdict(tmp_path):
+    S = _ecrire(tmp_path, _pages())
+    (tmp_path / "verdict").mkdir()
+    (tmp_path / "verdict" / "page_verif.json").write_text(json.dumps(_verdict()))
+    S["verdict"] = tmp_path / "verdict"
+    d = T.pipeline(MAINTENANT, S, tmp_path / "accueil")
+    assert "v1" in [c["match_id"] for c in d["tickets"][0]["selection"]]

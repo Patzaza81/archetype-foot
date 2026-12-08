@@ -52,6 +52,7 @@
 .max{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#F6C945;color:#3A2B00;font-size:11px;font-weight:800;white-space:nowrap}
 .sel.sel-max{border-left:4px solid #F6C945;padding-left:8px}
 .cote-sel{font-weight:700;font-size:14px}
+.pari .moteur{color:var(--d);font-size:11.5px}
 .ticket[aria-selected="true"] .badge{outline:2px solid var(--a)}
 .ticket.recommande{border:2px solid var(--or);border-radius:12px;padding:14px 12px;margin-bottom:12px}
 .badge{border-radius:10px;background:var(--s2);text-align:center;padding:7px 4px}
@@ -132,11 +133,11 @@
   </section>
 
   <main>
-    <h2 class="om-titre" id="titre-tickets">Les tickets du jour — Élites, Sigma, Sigma Europe</h2>
+    <h2 class="om-titre" id="titre-tickets">Les tickets du jour — Élites, Sigma, Sigma Europe, Verdict</h2>
     <section class="carte" aria-labelledby="titre-tickets">
       <div class="entete"><span class="date" id="date-jour"></span></div>
       <div id="liste-tickets"><div class="vide-etat">Chargement des tickets…</div></div>
-      <p class="note">Les pronostics d'Élites, de Sigma et de Sigma Europe (cote BetPawa de 1,26 ou plus, un seul pari par match) sont rangés de la meilleure réussite d'étude à la moins bonne, puis coupés en tickets de 10 matchs au plus, entre 10 h et minuit (heure de Douala) ; un match n'apparaît que sur un seul ticket. S'il y a moins de 10 matchs qui remplissent les règles, le ticket en a moins : on ne force jamais. Le drapeau est celui du pays du championnat.</p>
+      <p class="note">Les pronostics d'Élites, de Sigma, de Sigma Europe et de l'onglet Catégories d'Analyse Verdict (cote BetPawa de 1,26 ou plus, un seul pari par match) sont rangés de la meilleure réussite d'étude à la moins bonne, puis coupés en tickets de 10 matchs au plus, entre 10 h et minuit (heure de Douala) ; un match n'apparaît que sur un seul ticket. S'il y a moins de 10 matchs qui remplissent les règles, le ticket en a moins : on ne force jamais. Le drapeau est celui du pays du championnat.</p>
     </section>
 
     <h2 class="om-titre" id="titre-coupon">Coupon de pari</h2>
@@ -164,7 +165,7 @@
   <h2 class="om-titre" id="titre-methode">Comment ça marche ?</h2>
   <section class="carte" id="methode" aria-labelledby="titre-methode">
     <ol class="etapes">
-      <li><h3>Analyse</h3><p>Élites, Sigma et Sigma Europe appliquent des règles testées sur plusieurs saisons et sur les vraies cotes BetPawa ; chaque pronostic est enregistré avant le coup d'envoi.</p></li>
+      <li><h3>Analyse</h3><p>Élites, Sigma, Sigma Europe et les Catégories d'Analyse Verdict appliquent des règles testées sur plusieurs saisons et sur les vraies cotes BetPawa ; chaque pronostic est enregistré avant le coup d'envoi.</p></li>
       <li><h3>Tickets</h3><p>Trois tickets par jour : les 10 paris les mieux classés, puis les 10 suivants, puis les 10 d'après, avec les mêmes règles chaque jour, enregistrés avant le premier match.</p></li>
       <li><h3>Résultats publiés</h3><p>Chaque pari est réglé après le match et compté dans les statistiques, qu'il soit gagné ou perdu.</p></li>
       <li><h3>Votre décision</h3><p>Vous reportez le ticket sur votre plateforme de pari et décidez seul de le jouer, avec la mise de votre choix.</p></li>
@@ -229,7 +230,7 @@
     if (a === b) return a === JOUR_PRESENT ? "Aujourd'hui" : jourCourt(a);
     return jourCourt(a) + " → " + jourCourt(b);
   }
-  var PHRASES = {accueil_1: "Les pronostics d'Élites, Sigma et Sigma Europe les mieux classés.", accueil_2: "Les 10 suivants du classement.", accueil_3: "Les 10 suivants, encore un cran en dessous."};
+  var PHRASES = {accueil_1: "Les pronostics d'Élites, Sigma, Sigma Europe et Verdict les mieux classés.", accueil_2: "Les 10 suivants du classement.", accueil_3: "Les 10 suivants, encore un cran en dessous."};
 
   // Chiffres du bandeau : réussite RÉELLEMENT observée (paris réglés), jamais une probabilité de modèle.
   fetch("data/selection_generateur_historique.json", {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(d){
@@ -245,7 +246,7 @@
     texte("c-total", entier.format(total));
   }).catch(function(){ ["c-v3","c-journal","c-total"].forEach(function(id){ texte(id, "—"); }); texte("c-v3-txt", "Statistiques indisponibles pour le moment"); });
 
-  // Tickets du jour (07/12/2026, ménage des moteurs) : data/accueil/tickets_accueil.json, écrit à chaque run par accueil_tickets.py (Élites, Sigma, Sigma Europe)
+  // Tickets du jour (07/12/2026, ménage des moteurs) : data/accueil/tickets_accueil.json, écrit à chaque run par accueil_tickets.py (Élites, Sigma, Sigma Europe ; Catégories d'Analyse Verdict depuis le 08/12/2026)
   // (gelés avant le premier match). Aucun calcul ici : la page affiche ce qui est suivi.
   var liste = document.getElementById("liste-tickets");
   function details(t){
@@ -272,7 +273,7 @@
         return '<li class="sel' + (x.chances_max ? ' sel-max' : '') + '"><span class="quand num">' + echappe(x.heure || "") + '</span>' +
           '<span class="quoi"><span class="comp">' + (dr.symbole ? '<span class="drapeau" role="img" aria-label="' + echappe(dr.pays) + '">' + dr.symbole + '</span>' : '') + echappe(nomComp) + '</span>' +
           '<span class="equipes">' + echappe(x.domicile) + ' – ' + echappe(x.exterieur) + '</span>' +
-          '<span class="pari">' + echappe(marche(x)) + (x.chances_max ? ' <span class="max" title="Plus de 1,5 buts à chances maximales : total attendu ' + echappe(String(x.total_attendu).replace(".", ",")) + '">★ Chances maximales</span>' : '') + '</span></span>' +
+          '<span class="pari">' + echappe(marche(x)) + (x.moteur ? ' <small class="moteur">· ' + echappe(x.moteur) + '</small>' : '') + (x.chances_max ? ' <span class="max" title="Plus de 1,5 buts à chances maximales : total attendu ' + echappe(String(x.total_attendu).replace(".", ",")) + '">★ Chances maximales</span>' : '') + '</span></span>' +
           '<span class="cote-sel num">' + (x.cote ? fr.format(x.cote) : "—") + '</span></li>';
       }).join("");
       var estRec = t.cle === "accueil_recommande";
