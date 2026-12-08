@@ -5,8 +5,9 @@ marchés de m.categories.paris, réussite d'étude = categorie.taux_vu, réussit
 - Candidats : les pronostics à venir des trois moteurs (data/elites, data/sigma, data/sigma_europe : pronostics.json, gelés par chaque moteur),
   cote BetPawa de 1,26 ou plus, coup d'envoi le jour du ticket entre 10 h et minuit (heure de Douala, UTC+1), pas encore commencé.
 - Un pari par match : celui dont la réussite d'étude est la plus haute (Élites : étude de son marché ; Sigma, Sigma Europe : étude de la règle).
-- Classement par réussite d'étude décroissante. Ticket recommandé : les mieux classés, dans l'ordre, tant que la cote totale reste à 5 ou
-  moins. Puis 3 tickets de 10 matchs au plus : les 10 premiers, les 10 suivants, les 10 suivants.
+- Classement par réussite d'étude décroissante. Cote 5 MINIMUM pour tout ticket (Patrick, 08/12/2026, format multibet BetPawa) :
+  ticket recommandé = les mieux classés, dans l'ordre, jusqu'à ce que la cote totale atteigne 5 (le moins de matchs possible) ;
+  puis 3 tickets de 10 matchs au plus (les 10 premiers, les 10 suivants, les 10 suivants), publiés seulement si leur cote atteint 5.
 - Jour du ticket : aujourd'hui s'il reste des matchs à jouer entre 10 h et minuit, sinon demain.
 - Gel : dès que le premier match d'un ticket du jour a commencé, le fichier du jour n'est plus réécrit (data/accueil/historique/<jour>.json).
 - Bilan réel : tickets des jours passés dont tous les matchs sont réglés dans le journal de leur moteur (lignes « resultat »).
@@ -28,7 +29,7 @@ SOURCES = {"elites": ROOT / "data" / "elites", "sigma": ROOT / "data" / "sigma",
 NOMS = {"elites": "Élites", "sigma": "Sigma", "sigma_europe": "Sigma Europe", "verdict": "Analyse Verdict"}
 FICHIER = {"verdict": "page_verif.json"}                      # les autres moteurs : pronostics.json
 RES_VERDICT = "resultats_verdict.json"                         # résultats de Verdict gardés ici (la page Verdict ne garde qu'une semaine de matchs)
-COTE_MIN, COTE_MAX_RECOMMANDE, PAR_TICKET, HEURE_MIN = 1.26, 5.0, 10, 10
+COTE_MIN, COTE_MIN_TICKET, PAR_TICKET, HEURE_MIN = 1.26, 5.0, 10, 10
 DOUALA = timedelta(hours=1)
 TICKETS = (("accueil_1", "les mieux classés"), ("accueil_2", "la suite du classement"), ("accueil_3", "le troisième groupe"))
 
@@ -145,14 +146,20 @@ def construire(cands: list[dict[str, Any]], maintenant: datetime) -> dict[str, A
         jour = (maintenant + DOUALA + timedelta(days=1)).strftime("%Y-%m-%d")
         L = du_jour(cands, jour, maintenant)
     rec: list[dict] = []
-    for c in L:
-        if _cote_totale(rec + [c]) > COTE_MAX_RECOMMANDE + 1e-9:
-            break
+    for c in L:                                                # jusqu'à atteindre la cote 5 ; jamais atteinte : pas de ticket recommandé
         rec.append(c)
-    tickets = [{"cle": k, "nom": n, "selection": L[i * PAR_TICKET:(i + 1) * PAR_TICKET], "cote_totale": _cote_totale(L[i * PAR_TICKET:(i + 1) * PAR_TICKET])}
-               for i, (k, n) in enumerate(TICKETS)]
+        if _cote_totale(rec) >= COTE_MIN_TICKET - 1e-9:
+            break
+    if not rec or _cote_totale(rec) < COTE_MIN_TICKET - 1e-9:
+        rec = []
+    tickets = []
+    for i, (k, n) in enumerate(TICKETS):
+        sel = L[i * PAR_TICKET:(i + 1) * PAR_TICKET]
+        if sel and _cote_totale(sel) < COTE_MIN_TICKET - 1e-9:   # cote sous 5 : pas de ticket
+            sel = []
+        tickets.append({"cle": k, "nom": n, "selection": sel, "cote_totale": _cote_totale(sel)})
     return {"jour": jour, "max": PAR_TICKET, "sources": list(NOMS.values()),
-            "recommande": {"cle": "accueil_recommande", "nom": "Ticket recommandé", "cote_max": COTE_MAX_RECOMMANDE, "selection": rec, "cote_totale": _cote_totale(rec)},
+            "recommande": {"cle": "accueil_recommande", "nom": "Ticket recommandé", "cote_min": COTE_MIN_TICKET, "selection": rec, "cote_totale": _cote_totale(rec)},
             "tickets": tickets}
 
 

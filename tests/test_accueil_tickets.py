@@ -41,11 +41,14 @@ def test_libelles_elites():
     assert C["victoire_domicile"]["marche"] == "A gagne" and C["double_chance_1x"]["marche"] == "A ou nul" and C["plus_1_5"]["taux"] == 0.816
 
 
-def test_recommande_cote_max_5():
+def test_cote_5_minimum():
     d = T.construire(T.candidats(_pages()), MAINTENANT)
-    assert d["jour"] == "2026-12-08" and d["recommande"]["cote_totale"] == pytest.approx(1.40 * 1.29 * 1.35, abs=1e-4)
+    assert d["jour"] == "2026-12-08" and d["recommande"]["selection"] == []          # 3 matchs à 1,29-1,40 : cote 2,4, sous 5 : rien
+    assert all(t["selection"] == [] for t in d["tickets"])
     cands = [{**c, "cote": 2.0} for c in T.candidats(_pages())]
-    assert len(T.construire(cands, MAINTENANT)["recommande"]["selection"]) == 2       # 2 × 2 = 4 ; un troisième ferait 8
+    d = T.construire(cands, MAINTENANT)
+    assert len(d["recommande"]["selection"]) == 3 and d["recommande"]["cote_totale"] == 8.0     # 2 × 2 = 4 < 5 : un troisième, 8
+    assert d["recommande"]["cote_min"] == 5.0 and len(d["tickets"][0]["selection"]) == 3
 
 
 def test_jour_suivant_quand_plus_rien_aujourd_hui():
@@ -64,6 +67,7 @@ def _ecrire(tmp_path, pages):
 
 def test_gel_et_bilan(tmp_path, monkeypatch):
     S = _ecrire(tmp_path, _pages())
+    monkeypatch.setattr(T, "COTE_MIN_TICKET", 1.0)              # ici on teste le gel et le bilan, pas la cote 5
     d = T.pipeline(MAINTENANT, S, tmp_path / "accueil")
     assert not d["gele"] and len(d["tickets"][0]["selection"]) == 3
     pages = _pages()
@@ -109,7 +113,8 @@ def test_resultats_verdict_gardes(tmp_path):
     assert T.resultats_verdict({"matchs": []}, cache) == R                 # la page a oublié le match : le résultat reste
 
 
-def test_pipeline_lit_la_page_verdict(tmp_path):
+def test_pipeline_lit_la_page_verdict(tmp_path, monkeypatch):
+    monkeypatch.setattr(T, "COTE_MIN_TICKET", 1.0)
     S = _ecrire(tmp_path, _pages())
     (tmp_path / "verdict").mkdir()
     (tmp_path / "verdict" / "page_verif.json").write_text(json.dumps(_verdict()))

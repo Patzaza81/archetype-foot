@@ -137,7 +137,7 @@
     <section class="carte" aria-labelledby="titre-tickets">
       <div class="entete"><span class="date" id="date-jour"></span></div>
       <div id="liste-tickets"><div class="vide-etat">Chargement des tickets…</div></div>
-      <p class="note">Les pronostics d'Élites, de Sigma, de Sigma Europe et de l'onglet Catégories d'Analyse Verdict (cote BetPawa de 1,26 ou plus, un seul pari par match) sont rangés de la meilleure réussite d'étude à la moins bonne, puis coupés en tickets de 10 matchs au plus, entre 10 h et minuit (heure de Douala) ; un match n'apparaît que sur un seul ticket. S'il y a moins de 10 matchs qui remplissent les règles, le ticket en a moins : on ne force jamais. Le drapeau est celui du pays du championnat.</p>
+      <p class="note">Les pronostics d'Élites, de Sigma, de Sigma Europe et de l'onglet Catégories d'Analyse Verdict (cote BetPawa de 1,26 ou plus, un seul pari par match) sont rangés de la meilleure réussite d'étude à la moins bonne, puis coupés en tickets de 10 matchs au plus, entre 10 h et minuit (heure de Douala) ; un match n'apparaît que sur un seul ticket. Chaque ticket a une cote totale de 5 au moins : le ticket recommandé s'arrête dès que la cote 5 est atteinte, et un ticket qui n'atteint pas 5 n'est pas publié. On ne force jamais. Le drapeau est celui du pays du championnat.</p>
     </section>
 
     <h2 class="om-titre" id="titre-coupon">Coupon de pari</h2>
@@ -279,9 +279,9 @@
       var estRec = t.cle === "accueil_recommande";
       var manque = !estRec && sel.length && sel.length < max ? '<p class="note">Seulement ' + sel.length + ' match' + (sel.length > 1 ? "s remplissent" : " remplit") + ' les règles aujourd\'hui pour ce ticket.</p>' : "";
       var b = t.bilan, suivi = b && b.tickets ? '<p class="note">Vrais résultats : ' + b.gagnes + ' ticket' + (b.gagnes > 1 ? "s" : "") + ' gagné' + (b.gagnes > 1 ? "s" : "") + ' sur ' + b.tickets + ' · ' + b.paris_gagnes + '/' + b.paris + ' matchs.</p>' : "";
-      var corps = sel.length ? '<ol class="selections">' + lignes + '</ol>' + manque : '<p class="note">Aucun match ne remplit les règles aujourd\'hui pour ce ticket.</p>';
-      var titre = estRec ? "Ticket recommandé — cote " + fr.format(t.cote_max || 5).replace(",00", "") + " maximum" : "Ticket " + (i + 1 - decalage) + " — " + t.nom;
-      var phrase = estRec ? "Les mieux classés, dans l'ordre, tant que la cote totale reste à " + (t.cote_max || 5) + " ou moins." : (PHRASES[t.cle] || "");
+      var corps = sel.length ? '<ol class="selections">' + lignes + '</ol>' + manque : '<p class="note">Pas assez de matchs aujourd\'hui pour atteindre la cote 5 sur ce ticket.</p>';
+      var titre = estRec ? "Ticket recommandé — cote " + fr.format(t.cote_min || 5).replace(",00", "") + " minimum" : "Ticket " + (i + 1 - decalage) + " — " + t.nom;
+      var phrase = estRec ? "Les mieux classés, dans l'ordre, jusqu'à atteindre une cote totale de " + (t.cote_min || 5) + " : le moins de matchs possible." : (PHRASES[t.cle] || "");
       return '<div class="ticket' + (estRec ? ' recommande' : '') + '" role="button" tabindex="0" data-cle="' + echappe(t.cle) + '">' +
         '<div class="tete"><div class="badge"><b class="num">' + sel.length + '</b><small>' + (sel.length > 1 ? "matchs" : "match") + '</small></div>' +
         '<div class="titre-ticket">' + (estRec ? '<span class="jours auj">Recommandé</span>' : '') + '<b>' + echappe(titre) + '</b><span class="pari">' + echappe(phrase) + '</span></div>' +

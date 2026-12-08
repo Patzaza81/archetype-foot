@@ -56,8 +56,8 @@ def _f(mid, ko, cote, marche, etude):
 
 
 def _tickets(tmp_path):
-    sigma = {"a_venir": [_f(f"s{i}", f"2026-12-08T{12 + i % 9:02d}:00:00Z", 1.30, "1x2|1", [80 - i, 100]) for i in range(14)]}
-    europe = {"a_venir": [_f("e1", "2026-12-08T20:00:00Z", 1.28, "double_chance|12", [78, 100])]}
+    sigma = {"a_venir": [_f(f"s{i}", f"2026-12-08T{12 + i % 9:02d}:00:00Z", 1.40, "1x2|1", [80 - i, 100]) for i in range(14)]}
+    europe = {"a_venir": [_f("e1", "2026-12-08T20:00:00Z", 1.40, "double_chance|12", [78, 100])]}
     S = {}
     for k, v in {"elites": {"a_venir": []}, "sigma": sigma, "sigma_europe": europe}.items():
         (tmp_path / k).mkdir()
@@ -113,6 +113,7 @@ def test_rendu_dans_le_navigateur(tmp_path):
         assert page.inner_text("#c-v3") == "65 %" and page.inner_text("#c-journal") == "64 %" and page.inner_text("#c-total") == "300"
         assert "Matchs du" in page.inner_text("#date-jour")
 
+        assert page.locator("#liste-tickets .ticket").nth(0).locator(".sel").count() == 5        # cote 5 minimum : 1,40^5 = 5,38
         page.locator("#liste-tickets .ticket").nth(2).click()                          # choisir un ticket remplit les détails
         n = page.locator("#liste-tickets .ticket").nth(2).locator(".sel").count()
         assert page.inner_text("#d-n") == str(n)
