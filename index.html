@@ -137,7 +137,7 @@
     <section class="carte" aria-labelledby="titre-tickets">
       <div class="entete"><span class="date" id="date-jour"></span></div>
       <div id="liste-tickets"><div class="vide-etat">Chargement des tickets…</div></div>
-      <p class="note">Les pronostics d'Élites, de Sigma, de Sigma Europe et de l'onglet Catégories d'Analyse Verdict (cote BetPawa de 1,26 ou plus, un seul pari par match) sont rangés de la meilleure réussite d'étude à la moins bonne, puis coupés en tickets de 10 matchs au plus, entre 10 h et minuit (heure de Douala) ; un match n'apparaît que sur un seul ticket. Chaque ticket a une cote totale de 5 au moins : le ticket recommandé s'arrête dès que la cote 5 est atteinte, et un ticket qui n'atteint pas 5 n'est pas publié. On ne force jamais. Le drapeau est celui du pays du championnat.</p>
+      <p class="note">Les pronostics d'Élites, de Sigma, de Sigma Europe et de l'onglet Catégories d'Analyse Verdict (cote BetPawa de 1,26 ou plus, un seul pari par match) sont rangés de la meilleure réussite d'étude à la moins bonne, entre 10 h et minuit (heure de Douala). Ticket 1 : les 10 premiers ; ticket 3 : les 10 suivants. Ticket 2 : l'onglet Catégories d'Analyse Verdict seul, tous ses plus de 1,5 buts puis le meilleur pari de chaque marché, 16 matchs au plus (un marché dont la vraie réussite tombe sous 70 % est laissé de côté) ; un même match peut être sur le ticket 1 et le ticket 2. Chaque ticket a une cote totale de 5 au moins : le ticket recommandé s'arrête dès que la cote 5 est atteinte, et un ticket qui n'atteint pas 5 n'est pas publié. On ne force jamais. Le drapeau est celui du pays du championnat.</p>
     </section>
 
     <h2 class="om-titre" id="titre-coupon">Coupon de pari</h2>
@@ -166,7 +166,7 @@
   <section class="carte" id="methode" aria-labelledby="titre-methode">
     <ol class="etapes">
       <li><h3>Analyse</h3><p>Élites, Sigma, Sigma Europe et les Catégories d'Analyse Verdict appliquent des règles testées sur plusieurs saisons et sur les vraies cotes BetPawa ; chaque pronostic est enregistré avant le coup d'envoi.</p></li>
-      <li><h3>Tickets</h3><p>Trois tickets par jour : les 10 paris les mieux classés, puis les 10 suivants, puis les 10 d'après, avec les mêmes règles chaque jour, enregistrés avant le premier match.</p></li>
+      <li><h3>Tickets</h3><p>Un ticket recommandé (cote 5 au moins, le moins de matchs possible) et trois tickets : les 10 paris les mieux classés, le ticket Catégories de Verdict (16 matchs au plus), puis les 10 suivants, avec les mêmes règles chaque jour, enregistrés avant le premier match.</p></li>
       <li><h3>Résultats publiés</h3><p>Chaque pari est réglé après le match et compté dans les statistiques, qu'il soit gagné ou perdu.</p></li>
       <li><h3>Votre décision</h3><p>Vous reportez le ticket sur votre plateforme de pari et décidez seul de le jouer, avec la mise de votre choix.</p></li>
     </ol>
@@ -230,7 +230,7 @@
     if (a === b) return a === JOUR_PRESENT ? "Aujourd'hui" : jourCourt(a);
     return jourCourt(a) + " → " + jourCourt(b);
   }
-  var PHRASES = {accueil_1: "Les pronostics d'Élites, Sigma, Sigma Europe et Verdict les mieux classés.", accueil_2: "Les 10 suivants du classement.", accueil_3: "Les 10 suivants, encore un cran en dessous."};
+  var PHRASES = {accueil_1: "Les pronostics d'Élites, Sigma, Sigma Europe et Verdict les mieux classés.", accueil_2: "Onglet Catégories d'Analyse Verdict : tous les plus de 1,5 buts, puis le meilleur pari de chaque marché, jusqu'à 16 matchs.", accueil_3: "Les 10 suivants du classement."};
 
   // Chiffres du bandeau : réussite RÉELLEMENT observée (paris réglés), jamais une probabilité de modèle.
   fetch("data/selection_generateur_historique.json", {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(d){
@@ -277,7 +277,8 @@
           '<span class="cote-sel num">' + (x.cote ? fr.format(x.cote) : "—") + '</span></li>';
       }).join("");
       var estRec = t.cle === "accueil_recommande";
-      var manque = !estRec && sel.length && sel.length < max ? '<p class="note">Seulement ' + sel.length + ' match' + (sel.length > 1 ? "s remplissent" : " remplit") + ' les règles aujourd\'hui pour ce ticket.</p>' : "";
+      var plafond = t.cle === "accueil_2" ? (d.max_categories || 16) : max;
+      var manque = !estRec && sel.length && sel.length < plafond ? '<p class="note">Seulement ' + sel.length + ' match' + (sel.length > 1 ? "s remplissent" : " remplit") + ' les règles aujourd\'hui pour ce ticket.</p>' : "";
       var b = t.bilan, suivi = b && b.tickets ? '<p class="note">Vrais résultats : ' + b.gagnes + ' ticket' + (b.gagnes > 1 ? "s" : "") + ' gagné' + (b.gagnes > 1 ? "s" : "") + ' sur ' + b.tickets + ' · ' + b.paris_gagnes + '/' + b.paris + ' matchs.</p>' : "";
       var corps = sel.length ? '<ol class="selections">' + lignes + '</ol>' + manque : '<p class="note">Pas assez de matchs aujourd\'hui pour atteindre la cote 5 sur ce ticket.</p>';
       var titre = estRec ? "Ticket recommandé — cote " + fr.format(t.cote_min || 5).replace(",00", "") + " minimum" : "Ticket " + (i + 1 - decalage) + " — " + t.nom;

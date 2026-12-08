@@ -121,3 +121,24 @@ def test_pipeline_lit_la_page_verdict(tmp_path, monkeypatch):
     S["verdict"] = tmp_path / "verdict"
     d = T.pipeline(MAINTENANT, S, tmp_path / "accueil")
     assert "v1" in [c["match_id"] for c in d["tickets"][0]["selection"]]
+
+
+def _cat(mid, ko, marche, cote, taux, note):
+    return {"match_id": mid, "source": "verdict", "moteur": "Analyse Verdict", "marche_cle": marche, "marche": marche, "cote": cote, "taux": taux,
+            "note": note, "coup_d_envoi_utc": ko, "domicile": "D" + mid, "exterieur": "E" + mid, "competition": "X"}
+
+
+def test_ticket_categories_plus15_puis_meilleur_de_chaque_marche():
+    ko = "2026-12-08T19:00:00Z"
+    C = [_cat("a", ko, "total_moins_3.5", 1.30, 0.76, 0.70), _cat("b", ko, "total_moins_3.5", 1.31, 0.76, 0.90),
+         _cat("c", ko, "N2", 1.33, 0.79, 0.60), _cat("d", ko, "N2", 1.40, 0.79, 0.80),
+         _cat("e", ko, "total_plus_1.5", 1.27, 0.81, None), _cat("f", ko, "total_plus_1.5", 1.26, 0.81, None),
+         _cat("d", ko, "total_moins_3.5", 1.28, 0.76, 0.95),                       # match d déjà pris par N2 : pas deux fois
+         _cat("g", ko, "1", 1.50, 0.72, 0.99),                                      # victoire sèche : vraie réussite 52 % sur 33 : écartée
+         {**_cat("h", ko, "N2", 1.30, 0.79, 0.99), "source": "sigma"}]              # pas Verdict : hors ticket 2
+    T2 = T.ticket_categories(C, "2026-12-08", MAINTENANT, {"1": [17, 33], "N2": [5, 7]})
+    assert [(c["match_id"], c["marche_cle"]) for c in T2] == [("e", "total_plus_1.5"), ("f", "total_plus_1.5"), ("d", "N2"), ("b", "total_moins_3.5"),
+                                                                ("c", "N2"), ("a", "total_moins_3.5")]
+    assert all(c["heure"] == "20:00" for c in T2)
+    many = [_cat(f"m{i}", ko, "total_moins_3.5", 1.3, 0.76, i / 100) for i in range(30)]
+    assert len(T.ticket_categories(many, "2026-12-08", MAINTENANT)) == 16

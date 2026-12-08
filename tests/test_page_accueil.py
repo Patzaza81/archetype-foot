@@ -114,8 +114,9 @@ def test_rendu_dans_le_navigateur(tmp_path):
         assert "Matchs du" in page.inner_text("#date-jour")
 
         assert page.locator("#liste-tickets .ticket").nth(0).locator(".sel").count() == 5        # cote 5 minimum : 1,40^5 = 5,38
-        page.locator("#liste-tickets .ticket").nth(2).click()                          # choisir un ticket remplit les détails
-        n = page.locator("#liste-tickets .ticket").nth(2).locator(".sel").count()
+        page.locator("#liste-tickets .ticket").nth(3).click()                          # choisir un ticket remplit les détails (ticket 3 ; le 2 = Catégories, vide ici)
+        n = page.locator("#liste-tickets .ticket").nth(3).locator(".sel").count()
+        assert n == 5
         assert page.inner_text("#d-n") == str(n)
 
         assert page.evaluate("document.body.classList.contains('theme-nuit')") is False

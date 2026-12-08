@@ -31,7 +31,13 @@ FICHIER = {"verdict": "page_verif.json"}                      # les autres moteu
 RES_VERDICT = "resultats_verdict.json"                         # résultats de Verdict gardés ici (la page Verdict ne garde qu'une semaine de matchs)
 COTE_MIN, COTE_MIN_TICKET, PAR_TICKET, HEURE_MIN = 1.26, 5.0, 10, 10
 DOUALA = timedelta(hours=1)
-TICKETS = (("accueil_1", "les mieux classés"), ("accueil_2", "la suite du classement"), ("accueil_3", "le troisième groupe"))
+TICKETS = (("accueil_1", "les mieux classés"), ("accueil_2", "Catégories de Verdict"),
+           ("accueil_3", "la suite du classement"))
+# Ticket 2 (Patrick, 08/12/2026) : onglet Catégories d'Analyse Verdict seulement. D'abord tous les « plus de 1,5 buts » (marché le plus sûr),
+# puis, tour après tour, le meilleur pari restant de chaque marché (note de la matrice de Verdict), un pari par match, 16 matchs au plus.
+# Un marché dont la vraie réussite est sous 70 % sur 20 paris réglés ou plus est laissé de côté (08/12 : victoire sèche 52 %, « 1X et +1,5 » 44 %).
+# Le ticket 1 ne change pas ; le ticket 3 reprend la suite du classement (rangs 11 à 20). Un match peut être sur le ticket 1 et le ticket 2.
+CAT_PLUS15, CAT_MAX, CAT_REEL_MIN, CAT_REEL_N = "total_plus_1.5", 16, 0.70, 20
 
 
 def _ko(x: Any) -> datetime | None:
@@ -87,7 +93,7 @@ def verdict_a_venir(page: dict[str, Any] | None) -> list[dict[str, Any]]:
             t = (p.get("categorie") or {}).get("taux_vu")
             out.append({"match_id": m["match_id"], "coup_d_envoi_utc": m.get("coup_d_envoi_utc"), "domicile": m["domicile"], "exterieur": m["exterieur"],
                         "competition": m.get("competition"), "marche": p["marche"], "libelle": p.get("libelle"), "cote": p.get("cote"),
-                        "etude": [t, 1] if t is not None else None})
+                        "etude": [t, 1] if t is not None else None, "note": (p.get("matrice") or {}).get("note")})
     return out
 
 
@@ -108,6 +114,7 @@ def candidats(pages: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
             if taux is None or cote < COTE_MIN - 1e-9:
                 continue
             out.append({"match_id": str(f["match_id"]), "source": src, "moteur": NOMS[src], "marche_cle": f["marche"], "marche": lib, "cote": cote,
+                        **({"note": f["note"]} if f.get("note") is not None else {}),
                         "taux": round(taux, 4), "coup_d_envoi_utc": f.get("coup_d_envoi_utc"), "domicile": f["domicile"], "exterieur": f["exterieur"],
                         "competition": " ".join(str(f.get("competition") or "").split())})
     return out
@@ -139,7 +146,37 @@ def _cote_totale(sel: list[dict[str, Any]]) -> float | None:
     return round(math.prod(c["cote"] for c in sel), 4) if sel else None
 
 
-def construire(cands: list[dict[str, Any]], maintenant: datetime) -> dict[str, Any]:
+def ticket_categories(cands: list[dict[str, Any]], jour: str, maintenant: datetime, reel: dict[str, list[int]] | None = None) -> list[dict[str, Any]]:
+    """Ticket 2 : Catégories de Verdict ; tous les plus de 1,5 buts, puis le meilleur de chaque marché à tour de rôle (voir CAT_*)."""
+    reel = reel or {}
+    def garde(mk):
+        k, n = reel.get(mk, (0, 0))
+        return n < CAT_REEL_N or k / n >= CAT_REEL_MIN
+    jour_ok = []
+    for c in cands:
+        loc, ko = _local(c), _ko(c.get("coup_d_envoi_utc"))
+        if c["source"] == "verdict" and loc and loc.strftime("%Y-%m-%d") == jour and loc.hour >= HEURE_MIN and ko > maintenant and garde(c["marche_cle"]):
+            jour_ok.append({**c, "date": loc.strftime("%Y-%m-%d"), "heure": loc.strftime("%H:%M")})
+    cle = lambda c: (-(c.get("note") if c.get("note") is not None else -1), -c["taux"], -c["cote"], c["coup_d_envoi_utc"])
+    par: dict[str, list[dict]] = {}
+    for c in sorted(jour_ok, key=cle):
+        par.setdefault(c["marche_cle"], []).append(c)
+    pris: dict[str, dict] = {}
+    for c in par.pop(CAT_PLUS15, []):
+        if c["match_id"] not in pris and len(pris) < CAT_MAX:
+            pris[c["match_id"]] = c
+    ordre = sorted(par, key=lambda mk: -max(x["taux"] for x in par[mk]))      # marchés du plus sûr (réussite d'étude) au moins sûr
+    while len(pris) < CAT_MAX and any(par.values()):
+        for mk in ordre:
+            while par[mk] and par[mk][0]["match_id"] in pris:
+                par[mk].pop(0)
+            if par[mk] and len(pris) < CAT_MAX:
+                c = par[mk].pop(0)
+                pris[c["match_id"]] = c
+    return list(pris.values())
+
+
+def construire(cands: list[dict[str, Any]], maintenant: datetime, reel: dict[str, list[int]] | None = None) -> dict[str, Any]:
     auj = (maintenant + DOUALA).strftime("%Y-%m-%d")
     jour, L = auj, du_jour(cands, auj, maintenant)
     if not L:
@@ -154,11 +191,11 @@ def construire(cands: list[dict[str, Any]], maintenant: datetime) -> dict[str, A
         rec = []
     tickets = []
     for i, (k, n) in enumerate(TICKETS):
-        sel = L[i * PAR_TICKET:(i + 1) * PAR_TICKET]
+        sel = L[:PAR_TICKET] if k == "accueil_1" else ticket_categories(cands, jour, maintenant, reel) if k == "accueil_2" else L[PAR_TICKET:2 * PAR_TICKET]
         if sel and _cote_totale(sel) < COTE_MIN_TICKET - 1e-9:   # cote sous 5 : pas de ticket
             sel = []
         tickets.append({"cle": k, "nom": n, "selection": sel, "cote_totale": _cote_totale(sel)})
-    return {"jour": jour, "max": PAR_TICKET, "sources": list(NOMS.values()),
+    return {"jour": jour, "max": PAR_TICKET, "max_categories": CAT_MAX, "sources": list(NOMS.values()),
             "recommande": {"cle": "accueil_recommande", "nom": "Ticket recommandé", "cote_min": COTE_MIN_TICKET, "selection": rec, "cote_totale": _cote_totale(rec)},
             "tickets": tickets}
 
@@ -235,7 +272,13 @@ def pipeline(maintenant: datetime | None = None, sources: dict[str, Path] | None
     dossier = dossier or DOSSIER
     histo = dossier / "historique"
     pages = {k: _lire(p / FICHIER.get(k, "pronostics.json")) for k, p in sources.items()}
-    d = construire(candidats(pages), maintenant)
+    reel: dict[str, list[int]] = {}
+    if sources is SOURCES:                                     # vraie réussite des marchés de Catégories (résultats gardés de Verdict)
+        for (src, _mid, mk), g in resultats_verdict(pages.get("verdict"), dossier / RES_VERDICT).items():
+            reel.setdefault(mk, [0, 0])
+            reel[mk][0] += g
+            reel[mk][1] += 1
+    d = construire(candidats(pages), maintenant, reel)
     ancien = _lire(histo / f"{d['jour']}.json")
     pk = premier_coup_d_envoi(ancien) if ancien else None
     if ancien and pk and pk <= maintenant:                    # premier match commencé : le ticket du jour est gelé, on ne le réécrit plus
