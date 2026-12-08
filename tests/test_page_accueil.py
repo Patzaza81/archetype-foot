@@ -50,18 +50,24 @@ def test_page_lit_le_fichier_ecrit_par_le_pipeline():
 
 # ── Rendu réel dans Chromium ──────────────────────────────────────────────────────────────────────────
 
-def _f(mid, ko, cote, marche, etude):
-    return {"match_id": mid, "coup_d_envoi_utc": ko, "cote": cote, "marche": marche, "domicile": "Dom " + mid, "exterieur": "Ext " + mid,
-            "competition": "Angleterre : Premier League", "etude": etude, "libelle": "pari " + mid}
+BUTS = [(2, 1), (1, 1), (3, 0), (2, 2), (1, 2), (2, 0), (3, 1)]           # 7 matchs passés à 2 buts ou plus
+
+
+def _match(i):
+    hist = [{"date": f"2026-11-{30 - j:02d}", "adversaire": "Z", "marques": a, "encaisses": b} for j, (a, b) in enumerate(BUTS)]
+    return {"match_id": f"m{i}", "date": "2026-12-08", "coup_d_envoi_utc": f"2026-12-08T{12 + i:02d}:00:00Z", "competition": "Italie : Série B",
+            "domicile": f"Dom {i}", "exterieur": f"Ext {i}", "statut": "a_venir", "buts_attendus": [1.5, 1.2],
+            "derniers_matchs": {"dom": hist, "ext": hist}, "paris": {},
+            "categories": {"paris": [{"marche": "total_plus_1.5", "libelle": "Plus de 1,5 buts", "cote": 1.40,
+                                      "categorie": {"taux_vu": 0.8}, "matrice": {"note": 4}}]}}
 
 
 def _tickets(tmp_path):
-    sigma = {"a_venir": [_f(f"s{i}", f"2026-12-08T{12 + i % 9:02d}:00:00Z", 1.40, "1x2|1", [80 - i, 100]) for i in range(14)]}
-    europe = {"a_venir": [_f("e1", "2026-12-08T20:00:00Z", 1.40, "double_chance|12", [78, 100])]}
     S = {}
-    for k, v in {"elites": {"a_venir": []}, "sigma": sigma, "sigma_europe": europe}.items():
+    pages = {"verdict": {"matchs": [_match(i) for i in range(7)]}, "elites": {"a_venir": []}, "sigma": {"a_venir": []}, "sigma_europe": {"a_venir": []}}
+    for k, v in pages.items():
         (tmp_path / k).mkdir()
-        (tmp_path / k / "pronostics.json").write_text(json.dumps(v))
+        (tmp_path / k / T.FICHIER.get(k, "pronostics.json")).write_text(json.dumps(v))
         S[k] = tmp_path / k
     T.pipeline(MAINTENANT, S, tmp_path / "accueil")
     return (tmp_path / "accueil" / "tickets_accueil.json").read_bytes()
@@ -106,18 +112,16 @@ def test_rendu_dans_le_navigateur(tmp_path):
         page.wait_for_function("document.getElementById('c-total').textContent !== '…'")
 
         assert erreurs == []
-        assert page.locator("#liste-tickets .ticket").count() == 4                     # recommandé + 3 tickets
-        assert page.locator("#liste-tickets .ticket.recommande").count() == 1
-        assert page.locator("#liste-tickets .ticket").nth(1).locator(".sel").count() == 10
-        assert page.inner_text("#d-n") != "—" and "FCFA" in page.inner_text("#d-gain")
+        assert page.locator("#liste-tickets .ticket").count() == 2                     # ticket 1 (parieur) + ticket 2 (Catégories)
+        assert page.locator("#liste-tickets .ticket.recommande").count() == 0
+        t1, t2 = page.locator("#liste-tickets .ticket").nth(0), page.locator("#liste-tickets .ticket").nth(1)
+        assert t1.locator(".sel").count() == 5                                         # cote 5 minimum : 1,40^5 = 5,38
+        assert t2.locator(".sel").count() == 7                                         # tous les +1,5 vérifiés (16 au plus)
+        assert "6 derniers : 6/6" in t1.inner_text() and "Analyse Verdict" in t1.inner_text()
         assert page.inner_text("#c-v3") == "65 %" and page.inner_text("#c-journal") == "64 %" and page.inner_text("#c-total") == "300"
         assert "Matchs du" in page.inner_text("#date-jour")
-
-        assert page.locator("#liste-tickets .ticket").nth(0).locator(".sel").count() == 5        # cote 5 minimum : 1,40^5 = 5,38
-        page.locator("#liste-tickets .ticket").nth(3).click()                          # choisir un ticket remplit les détails (ticket 3 ; le 2 = Catégories, vide ici)
-        n = page.locator("#liste-tickets .ticket").nth(3).locator(".sel").count()
-        assert n == 5
-        assert page.inner_text("#d-n") == str(n)
+        t2.click()                                                                     # choisir un ticket remplit les détails
+        assert page.inner_text("#d-n") == "7" and "FCFA" in page.inner_text("#d-gain")
 
         assert page.evaluate("document.body.classList.contains('theme-nuit')") is False
         page.click("#ax-bouton-theme")
