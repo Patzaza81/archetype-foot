@@ -1,26 +1,26 @@
 {
-  "genere_le": "2026-12-08T06:26:05.905189+00:00",
+  "genere_le": "2026-12-08T07:49:18.201141+00:00",
   "statut": "PRODUCTION_PARALLELE",
   "moteur_actif": "moteur_v2_6_10",
   "moteur_candidat": "moteur_v3",
   "regle_promotion": "Aucune promotion automatique : la V3 doit démontrer un avantage réel sur des données hors échantillon.",
   "v2": {
-    "matchs_avec_selection": 77,
-    "choix": 130,
+    "matchs_avec_selection": 79,
+    "choix": 135,
     "marches": {
-      "buts_equipe_exterieur_1.5_under": 12,
+      "buts_equipe_exterieur_1.5_under": 13,
       "buts_equipe_exterieur_0.5_over": 10,
       "double_chance_1X": 9,
-      "handicap_domicile_0.5": 9,
       "handicap_domicile_1.5": 9,
-      "over_under_total_2.5_over": 9,
-      "handicap_exterieur_1.5": 8,
-      "over_under_total_3.5_under": 8,
+      "handicap_exterieur_1.5": 9,
+      "over_under_total_3.5_under": 9,
+      "handicap_domicile_0.5": 8,
+      "over_under_total_2.5_over": 8,
+      "1x2_domicile": 7,
       "over_under_total_3.5_over": 7,
-      "1x2_domicile": 6,
       "buts_equipe_domicile_0.5_over": 6,
-      "over_under_total_4.5_over": 5,
-      "1x2_exterieur": 4,
+      "over_under_total_4.5_over": 6,
+      "1x2_exterieur": 5,
       "buts_equipe_domicile_1.5_over": 4,
       "1x2_nul": 3,
       "btts_non": 3,
@@ -28,18 +28,18 @@
       "buts_equipe_domicile_1.5_under": 3,
       "double_chance_X2": 3,
       "handicap_exterieur_0.5": 3,
-      "over_under_total_1.5_over": 2,
+      "over_under_total_1.5_over": 3,
       "over_under_total_4.5_under": 2,
       "buts_equipe_exterieur_1.5_over": 1,
       "over_under_total_5.5_over": 1
     }
   },
   "v3": {
-    "matchs_avec_selection": 29,
-    "choix": 34,
+    "matchs_avec_selection": 31,
+    "choix": 36,
     "marches": {
-      "over_under_total_2.5_over": 8,
-      "over_under_total_3.5_under": 4,
+      "over_under_total_2.5_over": 9,
+      "over_under_total_3.5_under": 5,
       "1x2_domicile": 3,
       "encaisse_domicile": 3,
       "btts_oui": 2,
@@ -57,12 +57,12 @@
     }
   },
   "comparaison": {
-    "matchs_communs": 191,
-    "matchs_v2_seulement": 194,
+    "matchs_communs": 193,
+    "matchs_v2_seulement": 199,
     "matchs_v3_seulement": 0,
-    "accord_marche": 8,
+    "accord_marche": 10,
     "divergence_marche": 76,
-    "taux_accord_sur_matchs_communs": 0.0419,
+    "taux_accord_sur_matchs_communs": 0.0518,
     "accords": [
       {
         "match_id": "id:1z1jpdbzieertczyaya6xwdn8",
@@ -80,6 +80,18 @@
         "match_id": "id:4azndl3uoja0n6khxj5938idw",
         "marches_communs": [
           "over_under_total_1.5_over"
+        ]
+      },
+      {
+        "match_id": "id:5t7qgkrothhmmfw2vi92aigic",
+        "marches_communs": [
+          "over_under_total_3.5_under"
+        ]
+      },
+      {
+        "match_id": "id:7jy2ka6sviz02jf5b430g3jmc",
+        "marches_communs": [
+          "over_under_total_2.5_over"
         ]
       },
       {
@@ -117,7 +129,7 @@
       {
         "match_id": "id:1bzyckbxmrqo0by7amex693x0",
         "v2": [
-          "over_under_total_2.5_over",
+          "over_under_total_1.5_over",
           "over_under_total_3.5_over"
         ],
         "v3": []
@@ -235,6 +247,13 @@
         "v3": [
           "buts_equipe_domicile_1.5_under"
         ]
+      },
+      {
+        "match_id": "id:30m0gakblgxb2iwvy5s2zn5ec",
+        "v2": [
+          "1x2_exterieur"
+        ],
+        "v3": []
       },
       {
         "match_id": "id:31al61n2nyt70oxq69ocwv76c",
@@ -439,7 +458,8 @@
       {
         "match_id": "id:9f8qyep5zyyubeol36frkrc44",
         "v2": [
-          "handicap_exterieur_0.5"
+          "handicap_exterieur_0.5",
+          "handicap_exterieur_1.5"
         ],
         "v3": []
       },
@@ -627,8 +647,8 @@
       {
         "match_id": "id:ecl9f4w8wqkegp1kax5l7r6s4",
         "v2": [
-          "double_chance_1X",
-          "handicap_domicile_0.5"
+          "1x2_domicile",
+          "double_chance_1X"
         ],
         "v3": []
       },
@@ -716,13 +736,6 @@
         "match_id": "id:eksfg49bxte9k55fyh1ns05xw",
         "v2": [
           "1x2_domicile"
-        ],
-        "v3": []
-      },
-      {
-        "match_id": "id:i95iac8vmkarayhw2xv2qtjo",
-        "v2": [
-          "over_under_total_2.5_over"
         ],
         "v3": []
       }
