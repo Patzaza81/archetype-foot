@@ -3,225 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F1E7">
+<meta name="theme-color" content="#FCEAF2">
 <title>Archetype Foot</title>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="archetype.css?v=20261028a">
+<link rel="stylesheet" href="af-barre.css">
+<link rel="stylesheet" href="af-pronostics.css">
 <style>
-/* Couleurs : jetons de theme.css (--af-*), mode clair par défaut, mode nuit = body.theme-nuit (même clé que le site). */
-body{--fond:var(--af-cream);--surface:#FFFFFF;--surface-2:#F1F6F4;--texte:var(--af-ink);--doux:#5B6763;--ligne:rgba(8,127,120,.16);
-  --accent:var(--af-blue);--accent-2:var(--af-blue-violet);--or:var(--af-gold);--bandeau:#0F2A28;
-  margin:0;background:var(--fond)!important;color:var(--texte)!important;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body.theme-nuit{--fond:var(--af-night);--surface:var(--af-night-card);--surface-2:#1E2230;--texte:#F4F2F7;--doux:#A9B3B8;
-  --ligne:rgba(21,152,141,.28);--accent:#2BB3A6;--accent-2:#15988D;--or:var(--af-gold-light);--bandeau:#0A1716;background:var(--af-night)!important}
-*{box-sizing:border-box}
-a{color:inherit}
-.conteneur{max-width:1180px;margin:0 auto;padding-inline:16px}
+/* Accueil (08/12/2026) : même présentation que les pages moteurs (barre af-barre, ax-conteneur, en-tête, encadré d'intro, cartes).
+   Jetons de couleur = ceux des cartes .ax-carte d'af-pronostics.css ; mode nuit = body.theme-nuit (clé archetype_theme_nuit). */
+.ac{--f:#FFFFFF;--t:#17141B;--d:#5B6763;--l:rgba(8,127,120,.16);--s2:#F1F6F4;--a:#087F78;--a2:#06645F;--or:#9A701B}
+.theme-nuit .ac{--f:#171A25;--t:#F4F2F7;--d:#A9B3B8;--l:rgba(21,152,141,.28);--s2:#1E2230;--a:#2BB3A6;--a2:#15988D;--or:#E3B04B}
+.ac{color:var(--t)}
+.ac a{color:inherit}
 .num{font-variant-numeric:tabular-nums}
-
-/* Barre du haut */
-.barre{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--ligne);padding-top:env(safe-area-inset-top)}
-.barre .conteneur{display:flex;align-items:center;gap:16px;min-height:62px}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
-.logo svg{width:34px;height:34px}
-.logo span{display:flex;flex-direction:column;line-height:1;font-weight:800;letter-spacing:.06em}
-.logo b{font-size:17px}.logo i{font-style:normal;font-size:13px;color:var(--accent);letter-spacing:.14em}
-.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
-.nav::-webkit-scrollbar{display:none}
-.nav a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;color:var(--doux);padding:8px 10px;border-bottom:2px solid transparent}
-.nav a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
-.actions{display:flex;align-items:center;gap:8px;flex:none}
-.bouton-icone{width:38px;height:38px;border-radius:50%;border:1px solid var(--ligne);background:var(--surface);color:var(--texte);font-size:16px;cursor:pointer}
-.compte{display:flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border:1px solid var(--ligne);border-radius:999px}
-:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-
-/* Bandeau d'accueil */
-.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--surface) 0 60%,transparent 60%),
-  linear-gradient(160deg,#0F3B37,#0B2624 70%);border-bottom:1px solid var(--ligne)}
-body.theme-nuit .hero{background:linear-gradient(110deg,var(--surface) 0 60%,transparent 60%),linear-gradient(160deg,#0B2E2B,#071615 70%)}
-.hero .conteneur{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;padding-block:44px 40px}
-.surtitre{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--doux)}
-.hero h1{margin:.35em 0 .3em;font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p.intro{max-width:52ch;color:var(--doux);margin:0 0 22px}
-.boutons{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--accent)}
-.btn.plein{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(8,127,120,.22)}
-.btn.vide{color:var(--accent);background:var(--surface)}
-.chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;max-width:600px}
-.chiffre{display:flex;gap:10px;align-items:flex-start}
-.chiffre .pastille{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:800}
-.chiffre b{display:block;font-size:19px}
-.chiffre small{display:block;color:var(--doux);font-size:12px;line-height:1.3}
-.visuel{position:relative;min-height:260px}
-.visuel svg{position:absolute;inset:0;width:100%;height:100%}
-.devise{position:absolute;right:6%;top:8%;color:#fff;font:italic 600 clamp(18px,2.4vw,26px)/1.25 Georgia,serif;text-align:right;opacity:.92}
-
-/* Grille principale */
-.grille{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;padding-block:24px}
-.carte{background:var(--surface);border:1px solid var(--ligne);border-radius:14px;padding:18px}
-.carte h2{margin:0;font-size:20px;letter-spacing:-.01em}
+.om-intro{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 16px;border:1px solid rgba(8,127,120,.2);border-radius:18px;background:linear-gradient(135deg,#F1F8F6,#fff);box-shadow:0 4px 18px rgba(15,42,40,.05)}
+.om-intro-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#0A4A46;color:var(--afb-or,#C49A3A);font:800 20px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.om-intro p{margin:0;text-align:left;font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#17141B}
+.theme-nuit .om-intro{background:linear-gradient(135deg,#1B2326,#1B1D22);border-color:rgba(21,152,141,.3)}
+.theme-nuit .om-intro p{color:#F4F2F7}
+.om-titre{font-size:15px;margin:22px 4px 8px;opacity:.85}
+.ac-boutons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--a)}
+.btn.plein{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff!important;border-color:transparent}
+.btn.vide{color:var(--a)!important;background:var(--f)}
+.carte{background:var(--f);border:1px solid var(--l);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(15,42,40,.06)}
+.theme-nuit .carte{box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.carte + .carte{margin-top:14px}
+.carte h2{margin:0;font-size:17px}
+.chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chiffre{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 8px;border-radius:12px;background:var(--s2)}
+.chiffre b{font-size:20px;color:var(--a)}
+.chiffre small{color:var(--d);font-size:12px;line-height:1.3}
 .entete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.date{color:var(--doux);font-size:13px}
-.onglets{display:flex;gap:8px;margin:14px 0 6px}
-.onglet{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
-.onglet-note{font-size:12px;color:var(--doux);align-self:center}
-.ticket{padding:14px 0;border-top:1px solid var(--ligne);cursor:pointer}
-.tete{display:grid;grid-template-columns:62px minmax(0,1fr) auto auto;gap:14px;align-items:center}
+.date{color:var(--d);font-size:13px}
+.ticket{padding:14px 0;border-top:1px solid var(--l);cursor:pointer}
+.ticket:first-child{border-top:0}
+.tete{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center}
 .titre-ticket{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
-.titre-ticket b{font-size:16px}
-.selections{list-style:none;margin:10px 0 0 76px;padding:0;display:grid;gap:8px}
-.sel{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 10px;border-radius:9px;background:var(--surface-2)}
+.titre-ticket b{font-size:15px}
+.selections{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.sel{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 10px;border-radius:9px;background:var(--s2)}
 .quand{font-size:12px;font-weight:700;line-height:1.35}
 .quoi{display:flex;flex-direction:column;min-width:0}
-.comp{font-size:12px;color:var(--doux);overflow-wrap:anywhere}
+.comp{font-size:12px;color:var(--d);overflow-wrap:anywhere}
 .drapeau{margin-right:5px;font-size:14px}
 .sel .equipes{font-weight:700;font-size:14px;overflow-wrap:anywhere}
-.pari{font-size:12.5px;color:var(--accent)}
-.max{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#F6C945;color:#3A2B00;font-size:11px;font-weight:800;text-decoration:underline;white-space:nowrap}
+.pari{font-size:12.5px;color:var(--a)}
+.max{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#F6C945;color:#3A2B00;font-size:11px;font-weight:800;white-space:nowrap}
 .sel.sel-max{border-left:4px solid #F6C945;padding-left:8px}
 .cote-sel{font-weight:700;font-size:14px}
-.ticket[aria-selected="true"] .badge{outline:2px solid var(--accent)}
-.ticket.recommande{border:2px solid var(--or);border-radius:12px;padding:14px 12px;margin-bottom:12px;background:var(--surface)}
-.badge{border-radius:10px;background:var(--surface-2);text-align:center;padding:7px 4px}
-.badge b{display:block;font-size:18px;color:var(--accent)}
-.badge small{font-size:10.5px;color:var(--doux)}
-.match{min-width:0}
-.match .ligne1{font-size:12px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.match .ligne1 b{color:var(--texte);margin-right:8px}
-.match .equipes{font-weight:700;overflow-wrap:anywhere}
-.match .plus{font-size:12px;color:var(--doux)}
-.jours{display:inline-block;margin-bottom:3px;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--accent);font-size:11.5px;font-weight:700}
-.jours.auj{background:var(--accent);color:#fff}
-.cote small{display:block;font-size:11px;color:var(--doux)}
+.ticket[aria-selected="true"] .badge{outline:2px solid var(--a)}
+.ticket.recommande{border:2px solid var(--or);border-radius:12px;padding:14px 12px;margin-bottom:12px}
+.badge{border-radius:10px;background:var(--s2);text-align:center;padding:7px 4px}
+.badge b{display:block;font-size:18px;color:var(--a)}
+.badge small{font-size:10.5px;color:var(--d)}
+.jours{display:inline-block;margin-bottom:3px;padding:1px 8px;border-radius:999px;background:var(--s2);color:var(--a);font-size:11.5px;font-weight:700}
+.jours.auj{background:var(--a);color:#fff}
+.cote{text-align:right}
+.cote small{display:block;font-size:11px;color:var(--d)}
 .cote b{font-size:20px}
-.voir{padding:9px 12px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
-.lien-tous{display:inline-block;margin-top:12px;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
-.vide-etat{padding:18px 0;color:var(--doux);border-top:1px solid var(--ligne)}
-.colonne{display:grid;gap:18px;align-content:start}
-.code{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;padding:14px;border-radius:10px;background:var(--surface-2);font-weight:700;color:var(--doux)}
-.note{font-size:13px;color:var(--doux);margin:10px 0 0}
+.vide-etat{padding:14px 0;color:var(--d)}
+.code{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 10px;padding:14px;border-radius:10px;background:var(--s2);font-weight:700;color:var(--d)}
+.note{font-size:13px;color:var(--d);margin:10px 0 0}
 .details{display:grid;grid-template-columns:1fr auto;gap:9px 12px;margin:14px 0 0;font-size:14px}
-.details dt{color:var(--doux)}.details dd{margin:0;text-align:right;font-weight:700}
+.details dt{color:var(--d)}.details dd{margin:0;text-align:right;font-weight:700}
 .statut{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--or);color:var(--or);font-size:12px;font-weight:700}
-.bloc-legal{display:flex;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ligne);font-size:13px;color:var(--doux)}
-
-/* Étapes */
-.etapes{padding-block:6px 28px}
-.etapes .carte{padding:22px}
-.etapes ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:e}
+.bloc-legal{display:flex;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--l);font-size:13px;color:var(--d)}
+.etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;counter-reset:e}
 .etapes li{counter-increment:e}
-.etapes li::before{content:counter(e);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+.etapes li::before{content:counter(e);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--a);color:#fff;font-weight:800;font-size:13px;margin-bottom:6px}
 .etapes h3{margin:0 0 4px;font-size:15px}
-.etapes p{margin:0;font-size:13px;color:var(--doux)}
-
-/* Bandeau sombre et pied */
-.bandeau{background:var(--bandeau);color:#EAF4F2;padding-block:30px}
-.bandeau .conteneur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:center}
-.citation{font-size:19px;font-weight:600;line-height:1.35;margin:0}
-.citation small{display:block;margin-top:8px;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--af-gold-light)}
-.piliers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;text-align:center}
-.piliers b{display:block;font-size:14px;margin-bottom:3px}
+.etapes p{margin:0;font-size:13px;color:var(--d)}
+.bandeau{border-radius:14px;padding:16px;background:#0F2A28;color:#EAF4F2}
+.theme-nuit .bandeau{background:#0A1716;border:1px solid rgba(21,152,141,.28)}
+.citation{font-size:16px;font-weight:600;line-height:1.35;margin:0 0 14px;text-align:center}
+.citation small{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#E3B04B}
+.piliers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.piliers div:last-child{grid-column:1/-1}
+.piliers b{display:block;font-size:14px;margin-bottom:2px}
 .piliers span{font-size:12px;color:#B9CFCB}
-footer{background:#0A1E1C;color:#B9CFCB;padding-block:20px calc(20px + env(safe-area-inset-bottom));font-size:13px}
-footer .conteneur{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}footer a{text-decoration:none}
-
-@media (max-width:860px){
-  .hero{background:var(--surface)}
-  .hero .conteneur{grid-template-columns:1fr;padding-block:28px 24px}
-  .visuel{display:none}
-  .grille{grid-template-columns:1fr}
-  .etapes ol{grid-template-columns:1fr 1fr}
-  .bandeau .conteneur{grid-template-columns:1fr}
-  .piliers{grid-template-columns:1fr 1fr}
-  .compte span:last-child{display:none}
-  .compte{width:38px;height:38px;padding:0;justify-content:center;border-radius:50%}
-}
-@media (max-width:520px){
-  .barre .conteneur{flex-wrap:wrap;gap:6px 10px;padding-block:6px}
-  .nav{order:3;flex-basis:100%}
-  .actions{margin-left:auto}
-  .chiffres{grid-template-columns:1fr}
-  .tete{grid-template-columns:54px minmax(0,1fr) auto}
-  .tete .voir{display:none}
-  .selections{margin-left:0}
-  .sel{grid-template-columns:52px minmax(0,1fr) auto}
-  .etapes ol{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pied{margin-top:22px;padding-top:14px;border-top:1px solid var(--l);font-size:12.5px;color:var(--d);text-align:center}
+.pied nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:8px 0}
+.pied a{text-decoration:none}
+.ac :focus-visible{outline:3px solid #C49A3A;outline-offset:2px}
+@media (max-width:480px){.chiffre{padding:10px 4px}.chiffre b{font-size:17px}.chiffre small{font-size:11px}}
+@media (max-width:340px){.chiffres{grid-template-columns:1fr}}
+@media (max-width:420px){.etapes{grid-template-columns:1fr}.tete{grid-template-columns:48px minmax(0,1fr) auto}.sel{grid-template-columns:46px minmax(0,1fr) auto}}
 </style>
 </head>
-<body>
-
-<div class="barre">
-  <div class="conteneur">
-    <a class="logo" href="index.html" aria-label="Archetype Foot, accueil">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 18 4h6l12 32h-7l-3-8H14l-3 8z" fill="#087F78"/><path d="M16 22h8l-4-11z" fill="#F7F1E7"/><path d="M27 4h9L22 30l-3-6z" fill="#C49A3A"/></svg>
-      <span><b>ARCHETYPE</b><i>FOOT</i></span>
-    </a>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="index.html" aria-current="page">Accueil</a>
-<a href="pronostics_v3.html">Moteur V3</a><a href="pronostics_selections.html">Équipe nationale</a><a href="pronostics_europe.html">Europe</a><a href="pronostics_elites.html">Élites</a><a href="pronostics_sigma.html">Sigma</a><a href="pronostics_verif.html">Vérification des pronostics</a>
-      <a href="tickets.html">Tickets</a>
-      <a href="journal.html">Journal</a>
-      <a href="corners_cartons.html">Corners &amp; cartons</a>
-      <a href="systeme.html">Système</a>
+<body class="ax-page af-fond af-v3">
+<script>try{if(localStorage.getItem("archetype_theme_nuit")==="1")document.body.classList.add("theme-nuit")}catch(e){}</script>
+<div class="af-barre">
+  <div class="af-barre-in">
+    <a class="af-logo" href="index.html" aria-label="Archetype Foot, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 18 4h6l12 32h-7l-3-8H14l-3 8z" fill="#087F78"/><path d="M16 22h8l-4-11z" fill="#F7F1E7"/><path d="M27 4h9L22 30l-3-6z" fill="#C49A3A"/></svg><span><b>ARCHETYPE</b><i>FOOT</i></span></a>
+    <nav class="af-nav" aria-label="Navigation principale">
+      <a href="index.html" aria-current="page" style="--c:#087F78"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path class="g" d="M10 19.5v-5h4v5"/></svg><span><b>Accueil</b></span></a>
+      <a href="pronostics_elites.html" style="--c:#8E6C1A"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18h16l1-10-5 4-4-7-4 7-5-4z"/><path class="g" d="M4 21h16"/></svg><span><small>Moteur</small><b>Élites</b></span></a>
+      <a href="pronostics_sigma.html" style="--c:#6D4AA8"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l6 7-6 7h12"/><path class="g" d="M18 5v2M18 17v2"/></svg><span><small>Moteur</small><b>Sigma</b></span></a>
+      <a href="pronostics_verif.html" style="--c:#2B8A3E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path class="g" d="M8 12.5l2.7 2.7L16.3 9.5"/></svg><span><small>Analyse</small><b>Verdict</b></span></a>
+      <a href="pronostics_selections.html" style="--c:#C0392B"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4"/><path class="g" d="M5 5h11l-2 3.5 2 3.5H5"/></svg><span><small>Équipe</small><b class="af-long">nationale</b></span></a>
+      <a href="pronostics_v3.html" style="--c:#2F6FDE"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 6-7"/><path class="g" d="M15 7h5v5"/></svg><span><small>Moteur</small><b>V3</b></span></a>
+      <a href="pronostics_europe.html" style="--c:#7B4FD6"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5A2.5 2.5 0 0 0 8 10M16 6h2.5A2.5 2.5 0 0 1 16 10"/><path d="M12 13v3.5M9 20h6M10 16.5h4V20h-4z"/><path class="g" d="M12 5.8l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.8-1.4.8.3-1.5-1.1-1 1.5-.2z"/></svg><span><small>Moteur</small><b>Europe</b></span></a>
+      <a href="tickets.html" style="--c:#D9672B"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path class="g" d="M14.5 7v10" stroke-dasharray="1.6 2"/></svg><span><b>Tickets</b></span></a>
+      <a href="journal.html" style="--c:#3C8D40"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path class="g" d="M12 6v13"/></svg><span><b>Journal</b></span></a>
+      <a href="corners_cartons.html" style="--c:#C2327D"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 21V3"/><path class="g" d="M6 4l9 3.5L6 11z"/><rect x="13.5" y="13" width="6" height="8" rx="1.2"/></svg><span><b>Corners</b><small>&amp; cartons</small></span></a>
+      <a href="systeme.html" style="--c:#55606E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6"/><circle class="g" cx="12" cy="12" r="2.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><span><b>Système</b></span></a>
     </nav>
-    <div class="actions">
-      <button class="bouton-icone" id="mode-nuit" type="button" aria-label="Activer le mode nuit">☾</button>
-      <a class="compte" href="compte.html" aria-label="Mon compte"><span aria-hidden="true">👤</span><span>Mon compte</span></a>
+    <div class="af-actions">
+      <button id="ax-bouton-theme" class="af-bouton-icone" type="button" aria-label="Activer le mode nuit">☾</button>
+      <a class="af-compte" href="compte.html" aria-label="Mon compte"><span aria-hidden="true">👤</span><span>Mon compte</span></a>
     </div>
   </div>
 </div>
-
-<section class="hero">
-  <div class="conteneur">
-    <div>
-      <div class="surtitre">Analyses · Statistiques · Résultats publiés</div>
-      <h1>Des analyses chiffrées, <em>des résultats vérifiables</em></h1>
-      <p class="intro">ARCHETYPE Foot analyse chaque jour les matchs à l’aide de modèles statistiques, sans intelligence artificielle. Il propose des tickets, puis publie le résultat de chaque pari, gagné ou perdu. Vous décidez seul de jouer.</p>
-      <div class="boutons">
-        <a class="btn plein" href="#titre-tickets">Voir les tickets</a>
-        <a class="btn vide" href="#methode">Découvrir la méthode</a>
-      </div>
-      <div class="chiffres" id="chiffres" aria-live="polite">
-        <div class="chiffre"><span class="pastille" aria-hidden="true">✓</span><div><b class="num" id="c-v3">…</b><small id="c-v3-txt">Réussite observée du moteur V3</small></div></div>
-        <div class="chiffre"><span class="pastille" aria-hidden="true">✓</span><div><b class="num" id="c-journal">…</b><small id="c-journal-txt">Réussite observée du Journal</small></div></div>
-        <div class="chiffre"><span class="pastille" aria-hidden="true">#</span><div><b class="num" id="c-total">…</b><small>Paris suivis et réglés, gagnés ou perdus</small></div></div>
-      </div>
-    </div>
-    <div class="visuel" aria-hidden="true">
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-        <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2">
-          <rect x="40" y="40" width="320" height="220" rx="4"/><line x1="200" y1="40" x2="200" y2="260"/>
-          <circle cx="200" cy="150" r="38"/><rect x="40" y="105" width="44" height="90"/><rect x="316" y="105" width="44" height="90"/>
-        </g>
-        <polygon points="300,300 400,120 400,300" fill="#087F78" opacity=".85"/>
-        <polygon points="350,300 400,210 400,300" fill="#C49A3A"/>
-      </svg>
-      <div class="devise">Analyse<br>Stratégie<br>Résultat</div>
-    </div>
+<div class="ax-conteneur ac">
+  <div class="ax-entete">
+    <h1>ARCHETYPE FOOT</h1>
+    <div class="om-intro"><span class="om-intro-ico" aria-hidden="true">⚽</span><p>Des analyses chiffrées, des résultats vérifiables. ARCHETYPE Foot analyse chaque jour les matchs à l’aide de modèles statistiques, sans intelligence artificielle. Il propose des tickets, puis publie le résultat de chaque pari, gagné ou perdu. Vous décidez seul de jouer.</p></div>
+    <div class="ac-boutons"><a class="btn plein" href="#titre-tickets">Voir les tickets</a><a class="btn vide" href="#methode">Découvrir la méthode</a></div>
   </div>
-</section>
 
-<main class="conteneur grille">
-  <section class="carte" aria-labelledby="titre-tickets">
-    <div class="entete"><h2 id="titre-tickets">Les tickets du jour — Élites, Sigma, Sigma Europe</h2><span class="date" id="date-jour"></span></div>
-    <div class="onglets"><span class="onglet">Football</span><span class="onglet-note">Seul sport analysé aujourd'hui</span></div>
-    <div id="liste-tickets"><div class="vide-etat">Chargement des tickets…</div></div>
-    <p class="note">Les pronostics d'Élites, de Sigma et de Sigma Europe (cote BetPawa de 1,26 ou plus, un seul pari par match) sont rangés de la meilleure réussite d'étude à la moins bonne, puis coupés en tickets de 10 matchs au plus, entre 10 h et minuit (heure de Douala) ; un match n'apparaît que sur un seul ticket. S'il y a moins de 10 matchs qui remplissent les règles, le ticket en a moins : on ne force jamais. Le drapeau est celui du pays du championnat.</p>
+  <h2 class="om-titre">Résultats publiés</h2>
+  <section class="carte" aria-label="Résultats publiés">
+    <div class="chiffres" id="chiffres" aria-live="polite">
+      <div class="chiffre"><b class="num" id="c-v3">…</b><small id="c-v3-txt">Réussite observée du moteur V3</small></div>
+      <div class="chiffre"><b class="num" id="c-journal">…</b><small id="c-journal-txt">Réussite observée du Journal</small></div>
+      <div class="chiffre"><b class="num" id="c-total">…</b><small>Paris suivis et réglés, gagnés ou perdus</small></div>
+    </div>
   </section>
 
-  <div class="colonne">
+  <main>
+    <h2 class="om-titre" id="titre-tickets">Les tickets du jour — Élites, Sigma, Sigma Europe</h2>
+    <section class="carte" aria-labelledby="titre-tickets">
+      <div class="entete"><span class="date" id="date-jour"></span></div>
+      <div id="liste-tickets"><div class="vide-etat">Chargement des tickets…</div></div>
+      <p class="note">Les pronostics d'Élites, de Sigma et de Sigma Europe (cote BetPawa de 1,26 ou plus, un seul pari par match) sont rangés de la meilleure réussite d'étude à la moins bonne, puis coupés en tickets de 10 matchs au plus, entre 10 h et minuit (heure de Douala) ; un match n'apparaît que sur un seul ticket. S'il y a moins de 10 matchs qui remplissent les règles, le ticket en a moins : on ne force jamais. Le drapeau est celui du pays du championnat.</p>
+    </section>
+
+    <h2 class="om-titre" id="titre-coupon">Coupon de pari</h2>
     <section class="carte" aria-labelledby="titre-coupon">
-      <h2 id="titre-coupon">Coupon de pari</h2>
-      <div class="code"><span>Code de réservation</span><span>Bientôt disponible</span></div>
+      <div class="code" style="margin-top:0"><span>Code de réservation</span><span>Bientôt disponible</span></div>
       <a class="btn plein" href="https://www.betpawa.cm/" target="_blank" rel="noopener">Ouvrir</a>
       <p class="note">Reportez les sélections du ticket sur votre plateforme de pari et validez vous-même votre pari. Le code de réservation automatique n'est pas encore en service.</p>
     </section>
 
+    <h2 class="om-titre" id="titre-details">Détails du ticket</h2>
     <section class="carte" aria-labelledby="titre-details">
-      <h2 id="titre-details">Détails du ticket</h2>
       <dl class="details" id="details">
         <dt>Nombre de sélections</dt><dd class="num" id="d-n">—</dd>
         <dt>Cote globale</dt><dd class="num" id="d-cote">—</dd>
@@ -233,23 +159,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}footer a{text-decoration:non
       </dl>
       <div class="bloc-legal"><span aria-hidden="true">⚠</span><span>Un ticket combiné est perdu dès qu'une sélection est perdue. Ne misez que ce que vous pouvez perdre. Réservé aux 18 ans et plus.</span></div>
     </section>
-  </div>
-</main>
+  </main>
 
-<section class="conteneur etapes" id="methode" aria-labelledby="titre-methode">
-  <div class="carte">
-    <h2 id="titre-methode">Comment ça marche ?</h2>
-    <ol>
+  <h2 class="om-titre" id="titre-methode">Comment ça marche ?</h2>
+  <section class="carte" id="methode" aria-labelledby="titre-methode">
+    <ol class="etapes">
       <li><h3>Analyse</h3><p>Élites, Sigma et Sigma Europe appliquent des règles testées sur plusieurs saisons et sur les vraies cotes BetPawa ; chaque pronostic est enregistré avant le coup d'envoi.</p></li>
       <li><h3>Tickets</h3><p>Trois tickets par jour : les 10 paris les mieux classés, puis les 10 suivants, puis les 10 d'après, avec les mêmes règles chaque jour, enregistrés avant le premier match.</p></li>
       <li><h3>Résultats publiés</h3><p>Chaque pari est réglé après le match et compté dans les statistiques, qu'il soit gagné ou perdu.</p></li>
       <li><h3>Votre décision</h3><p>Vous reportez le ticket sur votre plateforme de pari et décidez seul de le jouer, avec la mise de votre choix.</p></li>
     </ol>
-  </div>
-</section>
+  </section>
 
-<section class="bandeau" aria-label="Nos engagements">
-  <div class="conteneur">
+  <h2 class="om-titre">Nos engagements</h2>
+  <section class="bandeau" aria-label="Nos engagements">
     <p class="citation">« L'analyse n'est pas une garantie : elle sert à décider en connaissance de cause. »<small>ARCHETYPE FOOT</small></p>
     <div class="piliers">
       <div><b>Sans IA</b><span>Modèles statistiques, aucune intelligence artificielle dans les calculs</span></div>
@@ -258,16 +181,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}footer a{text-decoration:non
       <div><b>Méthode testée</b><span>Chaque règle est mesurée sur des matchs passés</span></div>
       <div><b>Jeu responsable</b><span>18 ans et plus, misez avec modération</span></div>
     </div>
-  </div>
 </section>
 
-<footer>
-  <div class="conteneur">
+  <footer class="pied">
     <span>© 2026 ARCHETYPE Foot</span>
     <nav aria-label="Pied de page"><a href="index.html">Accueil</a><a href="pronostics_v3.html">Moteur V3</a><a href="pronostics_selections.html">Équipe nationale</a><a href="pronostics_europe.html">Europe</a><a href="pronostics_elites.html">Élites</a><a href="pronostics_sigma.html">Sigma</a><a href="pronostics_verif.html">Vérification des pronostics</a><a href="tickets.html">Tickets</a><a href="journal.html">Journal</a><a href="abonnement.html">Abonnement</a></nav>
     <span>Les paris comportent un risque de perte.</span>
-  </div>
-</footer>
+  </footer>
+</div>
 
 <script src="af-marche-affichage.js?v=20261022a"></script>
 
@@ -277,7 +198,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}footer a{text-decoration:non
 (function(){
   "use strict";
   // Mode nuit : même clé que le reste du site (theme.js), lecture protégée.
-  var CLE = "archetype_theme_nuit", bouton = document.getElementById("mode-nuit");
+  var CLE = "archetype_theme_nuit", bouton = document.getElementById("ax-bouton-theme");
   function applique(nuit){
     document.body.classList.toggle("theme-nuit", nuit);
     bouton.textContent = nuit ? "☀" : "☾";
