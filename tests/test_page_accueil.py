@@ -57,14 +57,17 @@ def _match(i):
     hist = [{"date": f"2026-11-{30 - j:02d}", "adversaire": "Z", "marques": a, "encaisses": b} for j, (a, b) in enumerate(BUTS)]
     return {"match_id": f"m{i}", "date": "2026-12-08", "coup_d_envoi_utc": f"2026-12-08T{12 + i:02d}:00:00Z", "competition": "Italie : Série B",
             "domicile": f"Dom {i}", "exterieur": f"Ext {i}", "statut": "a_venir", "buts_attendus": [1.5, 1.2],
-            "derniers_matchs": {"dom": hist, "ext": hist}, "paris": {},
-            "categories": {"paris": [{"marche": "total_plus_1.5", "libelle": "Plus de 1,5 buts", "cote": 1.40,
-                                      "categorie": {"taux_vu": 0.8}, "matrice": {"note": 4}}]}}
+            "derniers_matchs": {"dom": hist, "ext": hist}, "paris": {"buts": [{"marche": "total_plus_1.5", "libelle": "Plus de 1,5 buts", "cote": 1.40}]}}
+
+
+def _sigma(i):
+    return {"match_id": f"m{i}", "coup_d_envoi_utc": f"2026-12-08T{12 + i:02d}:00:00Z", "marche": "over_under_1.5|plus", "cote": 1.40,
+            "domicile": f"Dom {i}", "exterieur": f"Ext {i}", "competition": "Italie : Série B", "libelle": "Plus de 1,5 buts"}
 
 
 def _tickets(tmp_path):
     S = {}
-    pages = {"verdict": {"matchs": [_match(i) for i in range(7)]}, "elites": {"a_venir": []}, "sigma": {"a_venir": []}, "sigma_europe": {"a_venir": []}}
+    pages = {"verdict": {"matchs": [_match(i) for i in range(7)]}, "elites": {"a_venir": []}, "sigma": {"a_venir": [_sigma(i) for i in range(7)]}, "sigma_europe": {"a_venir": []}}
     for k, v in pages.items():
         (tmp_path / k).mkdir()
         (tmp_path / k / T.FICHIER.get(k, "pronostics.json")).write_text(json.dumps(v))
@@ -112,16 +115,15 @@ def test_rendu_dans_le_navigateur(tmp_path):
         page.wait_for_function("document.getElementById('c-total').textContent !== '…'")
 
         assert erreurs == []
-        assert page.locator("#liste-tickets .ticket").count() == 2                     # ticket 1 (parieur) + ticket 2 (Catégories)
+        assert page.locator("#liste-tickets .ticket").count() == 1                     # un seul ticket (Catégories retiré le 08/12/2026)
         assert page.locator("#liste-tickets .ticket.recommande").count() == 0
-        t1, t2 = page.locator("#liste-tickets .ticket").nth(0), page.locator("#liste-tickets .ticket").nth(1)
+        t1 = page.locator("#liste-tickets .ticket").nth(0)
         assert t1.locator(".sel").count() == 5                                         # cote 5 minimum : 1,40^5 = 5,38
-        assert t2.locator(".sel").count() == 7                                         # tous les +1,5 vérifiés (16 au plus)
-        assert "6 derniers : 6/6" in t1.inner_text() and "Analyse Verdict" in t1.inner_text()
+        assert "6 derniers : 6/6" in t1.inner_text() and "Sigma" in t1.inner_text() and "Catégories" not in page.inner_text("#liste-tickets")
         assert page.inner_text("#c-v3") == "65 %" and page.inner_text("#c-journal") == "64 %" and page.inner_text("#c-total") == "300"
         assert "Matchs du" in page.inner_text("#date-jour")
-        t2.click()                                                                     # choisir un ticket remplit les détails
-        assert page.inner_text("#d-n") == "7" and "FCFA" in page.inner_text("#d-gain")
+        t1.click()                                                                     # choisir un ticket remplit les détails
+        assert page.inner_text("#d-n") == "5" and "FCFA" in page.inner_text("#d-gain")
 
         assert page.evaluate("document.body.classList.contains('theme-nuit')") is False
         page.click("#ax-bouton-theme")

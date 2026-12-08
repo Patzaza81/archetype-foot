@@ -138,7 +138,7 @@
     <section class="carte" aria-labelledby="titre-tickets">
       <div class="entete"><span class="date" id="date-jour"></span></div>
       <div id="liste-tickets"><div class="vide-etat">Chargement des tickets…</div></div>
-      <p class="note">Les moteurs (Élites, Sigma, Sigma Europe, onglet Catégories d'Analyse Verdict) désignent les matchs entre 10 h et minuit (heure de Douala). Pour chaque match, le pari est vérifié comme le ferait un parieur : rejoué sur les 6 derniers matchs de l'équipe à domicile chez elle et de l'équipe à l'extérieur dehors (au moins 4 sur 6 de chaque côté et 10 sur 12 au total), et sur toute la saison (6 matchs au moins et 70 % de chaque côté). Victoires sèches écartées ; cote BetPawa de 1,26 ou plus. Ticket 1 : le pari le plus solide de chaque match, jusqu'à une cote totale de 5. Ticket 2 : Catégories de Verdict, tous les plus de 1,5 buts puis le meilleur de chaque marché, chaque pari vérifié (sinon le pari le plus solide du même match), 16 matchs au plus. Un ticket sous la cote 5 n'est pas publié : on ne force jamais. Le drapeau est celui du pays du championnat.</p>
+      <p class="note">Les moteurs (Élites, Sigma, Sigma Europe) désignent les matchs entre 10 h et minuit (heure de Douala). Pour chaque match, le pari est vérifié comme le ferait un parieur : rejoué sur les 6 derniers matchs de l'équipe à domicile chez elle et de l'équipe à l'extérieur dehors (au moins 4 sur 6 de chaque côté et 10 sur 12 au total), et sur toute la saison (6 matchs au moins et 70 % de chaque côté). Victoires sèches écartées ; cote BetPawa de 1,26 ou plus. Le ticket : le pari le plus solide de chaque match, jusqu'à une cote totale de 5. Un ticket sous la cote 5 n'est pas publié : on ne force jamais. Le drapeau est celui du pays du championnat.</p>
     </section>
 
     <h2 class="om-titre" id="titre-coupon">Coupon de pari</h2>
@@ -231,7 +231,7 @@
     if (a === b) return a === JOUR_PRESENT ? "Aujourd'hui" : jourCourt(a);
     return jourCourt(a) + " → " + jourCourt(b);
   }
-  var PHRASES = {accueil_1: "Les moteurs désignent les matchs ; pour chacun, le pari le plus solide sur les vrais matchs des deux équipes, jusqu'à la cote 5.", accueil_2: "Catégories de Verdict : les plus de 1,5 buts puis le meilleur de chaque marché, chaque pari vérifié sur les vrais matchs des deux équipes."};
+  var PHRASES = {accueil_1: "Les moteurs désignent les matchs ; pour chacun, le pari le plus solide sur les vrais matchs des deux équipes, jusqu'à la cote 5."};
 
   // Chiffres du bandeau : réussite RÉELLEMENT observée (paris réglés), jamais une probabilité de modèle.
   fetch("data/selection_generateur_historique.json", {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(d){
@@ -247,7 +247,7 @@
     texte("c-total", entier.format(total));
   }).catch(function(){ ["c-v3","c-journal","c-total"].forEach(function(id){ texte(id, "—"); }); texte("c-v3-txt", "Statistiques indisponibles pour le moment"); });
 
-  // Tickets du jour (07/12/2026, ménage des moteurs) : data/accueil/tickets_accueil.json, écrit à chaque run par accueil_tickets.py (Élites, Sigma, Sigma Europe ; Catégories d'Analyse Verdict depuis le 08/12/2026)
+  // Tickets du jour (07/12/2026, ménage des moteurs) : data/accueil/tickets_accueil.json, écrit à chaque run par accueil_tickets.py (Élites, Sigma, Sigma Europe ; Catégories retiré le 08/12/2026)
   // (gelés avant le premier match). Aucun calcul ici : la page affiche ce qui est suivi.
   var liste = document.getElementById("liste-tickets");
   function details(t){
@@ -278,10 +278,8 @@
           '<span class="cote-sel num">' + (x.cote ? fr.format(x.cote) : "—") + '</span></li>';
       }).join("");
       var estRec = t.cle === "accueil_recommande";
-      var plafond = t.cle === "accueil_2" ? (d.max_categories || 16) : Infinity;
-      var manque = !estRec && sel.length && sel.length < plafond ? '<p class="note">Seulement ' + sel.length + ' match' + (sel.length > 1 ? "s remplissent" : " remplit") + ' les règles aujourd\'hui pour ce ticket.</p>' : "";
       var b = t.bilan, suivi = b && b.tickets ? '<p class="note">Vrais résultats : ' + b.gagnes + ' ticket' + (b.gagnes > 1 ? "s" : "") + ' gagné' + (b.gagnes > 1 ? "s" : "") + ' sur ' + b.tickets + ' · ' + b.paris_gagnes + '/' + b.paris + ' matchs.</p>' : "";
-      var corps = sel.length ? '<ol class="selections">' + lignes + '</ol>' + manque : '<p class="note">Pas assez de matchs aujourd\'hui pour atteindre la cote 5 sur ce ticket.</p>';
+      var corps = sel.length ? '<ol class="selections">' + lignes + '</ol>' : '<p class="note">Pas assez de matchs aujourd\'hui pour atteindre la cote 5 sur ce ticket.</p>';
       var titre = estRec ? "Ticket recommandé — cote " + fr.format(t.cote_min || 5).replace(",00", "") + " minimum" : "Ticket " + (i + 1 - decalage) + " — " + t.nom;
       var phrase = estRec ? "Les mieux classés, dans l'ordre, jusqu'à atteindre une cote totale de " + (t.cote_min || 5) + " : le moins de matchs possible." : (PHRASES[t.cle] || "");
       return '<div class="ticket' + (estRec ? ' recommande' : '') + '" role="button" tabindex="0" data-cle="' + echappe(t.cle) + '">' +

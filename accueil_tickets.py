@@ -1,10 +1,11 @@
 """Tickets du jour de l'accueil (index.html) — méthode du parieur (Patrick, 08/12/2026). Usage : python accueil_tickets.py
 
-Les moteurs (Élites, Sigma, Sigma Europe, onglet Catégories d'Analyse Verdict) servent de SOURCE D'INFORMATION : ils désignent les matchs.
+Les moteurs (Élites, Sigma, Sigma Europe) servent de SOURCE D'INFORMATION : ils désignent les matchs. Catégories et Best sélection d'Analyse Verdict
+sont retirés (Patrick, 08/12/2026) : rejoués sur 20 saisons, ils font moins bien qu'un pari pris au hasard à la même cote.
 Le pari de chaque match est ensuite choisi et vérifié comme le ferait un parieur chevronné, sur les vrais matchs des deux équipes
 (data/verif_pronostics/page_verif.json, `derniers_matchs` : l'équipe à domicile chez elle, l'équipe à l'extérieur dehors, matchs AVANT ce jour) :
 
-- Paris possibles d'un match : ceux des moteurs, ceux de Catégories et ceux listés par Verdict pour ce match (`paris`), cote BetPawa ≥ 1,26.
+- Paris possibles d'un match : ceux des moteurs et ceux listés par Verdict pour ce match (`paris`), cote BetPawa ≥ 1,26.
 - Vérification d'un pari (`verifier`) : on rejoue le pari sur chaque match passé des deux équipes.
     forme  = les 6 derniers de chaque côté : au moins 4 sur 6 de chaque côté ET au moins 10 sur 12 au total ;
     saison = tous les matchs connus à ce lieu : au moins 6 de chaque côté et au moins 70 % de chaque côté.
@@ -12,10 +13,6 @@ Le pari de chaque match est ensuite choisi et vérifié comme le ferait un parie
   diffèrent d'au moins 0,4 (dans un match serré, le nul arrive). Pas de bilan Verdict pour le match (ex. Ligue des champions) : pas de pari.
 - Ticket 1 — le choix du parieur : pour chaque match désigné, le meilleur pari vérifié (forme, puis saison, puis cote) ; les matchs sont pris
   du plus solide au moins solide jusqu'à une cote totale de 5 au moins (le moins de matchs possible). Cote 5 jamais atteinte : pas de ticket.
-- Ticket 2 — Catégories de Verdict vérifiées : d'abord tous les « plus de 1,5 buts » de Catégories, puis le meilleur pari de chaque marché à tour
-  de rôle (note de la matrice de Verdict) ; chaque pari doit passer la vérification, sinon on prend le meilleur pari vérifié du même match
-  (ex. Sampdoria – Modène : « Modène ou nul et +1,5 » refusé, « plus de 1,5 buts » 12 sur 12 pris) ; 16 matchs au plus ; cote 5 au moins.
-  Un même match peut être sur les deux tickets.
 - Fenêtre : coup d'envoi le jour du ticket entre 10 h et minuit (heure de Douala, UTC+1), pas encore commencé ; sinon le lendemain.
 - Gel : dès que le premier match d'un ticket du jour a commencé, le fichier du jour n'est plus réécrit (data/accueil/historique/<jour>.json).
 - Bilan réel : chaque pari est réglé sur le score du match (scores gardés dans data/accueil/scores.json : page Verdict et journaux des moteurs).
@@ -39,9 +36,8 @@ FICHIER = {"verdict": "page_verif.json"}                      # les autres moteu
 SCORES = "scores.json"
 COTE_MIN, COTE_MIN_TICKET, HEURE_MIN = 1.26, 5.0, 10
 FORME_N, FORME_COTE_MIN, FORME_TOTAL_MIN, SAISON_N_MIN, SAISON_MIN, ECART_XG_12 = 6, 4, 10, 6, 0.70, 0.4
-CAT_PLUS15, CAT_MAX = "total_plus_1.5", 16
 DOUALA = timedelta(hours=1)
-TICKETS = (("accueil_1", "Le choix du parieur"), ("accueil_2", "Catégories de Verdict vérifiées"))
+TICKETS = (("accueil_1", "Le choix du parieur"),)
 ELITES_EN_VERDICT = {"victoire_domicile": "1", "plus_1_5": "total_plus_1.5", "dc_moins_4_5": "1N&total_moins_4.5", "double_chance_1x": "1N"}
 
 
@@ -103,28 +99,20 @@ def _pari(src: str, mid: str, f: dict[str, Any], marche: str, libelle: str, cote
 
 
 def designations(pages: dict[str, Any]) -> list[dict[str, Any]]:
-    """Paris proposés par les moteurs (matchs à venir) : Élites, Sigma, Sigma Europe, Catégories de Verdict."""
+    """Paris proposés par les moteurs (matchs à venir) : Élites, Sigma, Sigma Europe."""
     out = []
     for src in ("elites", "sigma", "sigma_europe"):
         for f in (pages.get(src) or {}).get("a_venir") or []:
             p = _pari(src, f["match_id"], f, f["marche"], libelle_elites(f) if src == "elites" else f.get("libelle") or f["marche"], f.get("cote"))
             if p:
                 out.append(p)
-    for m in (pages.get("verdict") or {}).get("matchs") or []:
-        if m.get("statut") != "a_venir":
-            continue
-        for q in (m.get("categories") or {}).get("paris") or []:
-            p = _pari("verdict", m["match_id"], m, q["marche"], q.get("libelle") or q["marche"], q.get("cote"), categorie=True,
-                      note=(q.get("matrice") or {}).get("note"), taux=(q.get("categorie") or {}).get("taux_vu"))
-            if p:
-                out.append(p)
     return out
 
 
 def options_verdict(m: dict[str, Any]) -> list[dict[str, Any]]:
-    """Tous les paris que Verdict liste pour ce match (familles de `paris` et Catégories), cote ≥ 1,26."""
+    """Tous les paris que Verdict liste pour ce match (familles de `paris`), cote ≥ 1,26."""
     out, vus = [], set()
-    listes = [q for L in (m.get("paris") or {}).values() if isinstance(L, list) for q in L] + list((m.get("categories") or {}).get("paris") or [])
+    listes = [q for L in (m.get("paris") or {}).values() if isinstance(L, list) for q in L]
     for q in listes:
         if not isinstance(q, dict) or q.get("marche") in vus:
             continue
@@ -220,43 +208,6 @@ def ticket_parieur(des: list[dict[str, Any]], matchs: dict[str, dict], jour: str
     return [{k: v for k, v in c.items() if k != "_v"} for c in _jusqu_a_cote(choix)]
 
 
-def ticket_categories(des: list[dict[str, Any]], matchs: dict[str, dict], jour: str, maintenant: datetime) -> list[dict[str, Any]]:
-    """Ticket 2 : Catégories de Verdict ; tous les plus de 1,5 buts, pris tels quels (94 % réels), puis le meilleur de chaque marché à tour de rôle ;
-    ces autres paris sont vérifiés, sinon remplacés par le meilleur pari vérifié du même match ; 16 matchs au plus ; cote 5 au moins."""
-    cats = [p for p in des if p.get("categorie") and _dans_fenetre(p, jour, maintenant)]
-    cle = lambda c: (-(c.get("note") if c.get("note") is not None else -1), -(c.get("taux") or 0), -c["cote"], c["coup_d_envoi_utc"] or "")
-    par: dict[str, list[dict]] = {}
-    for c in sorted(cats, key=cle):
-        par.setdefault(c["marche_cle"], []).append(c)
-    pris: dict[str, dict] = {}
-    def prendre(c, direct=False):
-        m = matchs.get(c["match_id"])
-        v = verifier(c, m)
-        if direct:                                            # +1,5 de Catégories : 15 sur 16 gagnés (27/11-07/12), assez sûr pour entrer tel quel
-            v = v or {"forme": [0, 0, 0, 0], "saison": [0, 0, 0, 0]}
-            x = _avec_preuve(_heure(c), v, ["Analyse Verdict"])
-            pris[c["match_id"]] = {**x, "preuve": "+1,5 de Catégories (pris tel quel) — " + x["preuve"]}
-            return
-        b = {**c, "_v": v} if v and v["ok"] else meilleur_verifie(options_verdict(m) if m else [], m)
-        if b:
-            pris[c["match_id"]] = {k: v for k, v in _avec_preuve(_heure(b), b["_v"], ["Analyse Verdict"]).items() if k != "_v"}
-    for c in par.pop(CAT_PLUS15, []):
-        if c["match_id"] not in pris and len(pris) < CAT_MAX:
-            prendre(c, direct=True)
-    ordre = sorted(par, key=lambda mk: -max((x.get("taux") or 0) for x in par[mk]))
-    vus = set(pris)
-    while len(pris) < CAT_MAX and any(par.values()):
-        for mk in ordre:
-            while par[mk] and par[mk][0]["match_id"] in vus:
-                par[mk].pop(0)
-            if par[mk] and len(pris) < CAT_MAX:
-                c = par[mk].pop(0)
-                vus.add(c["match_id"])
-                prendre(c)
-    sel = list(pris.values())
-    return sel if sel and _cote_totale(sel) >= COTE_MIN_TICKET - 1e-9 else []
-
-
 def _cote_totale(sel: list[dict[str, Any]]) -> float | None:
     return round(math.prod(c["cote"] for c in sel), 4) if sel else None
 
@@ -268,9 +219,9 @@ def construire(pages: dict[str, Any], maintenant: datetime) -> dict[str, Any]:
     jour = auj
     if not any(_dans_fenetre(p, auj, maintenant) for p in des):
         jour = (maintenant + DOUALA + timedelta(days=1)).strftime("%Y-%m-%d")
-    t1, t2 = ticket_parieur(des, matchs, jour, maintenant), ticket_categories(des, matchs, jour, maintenant)
-    tickets = [{"cle": k, "nom": n, "selection": s, "cote_totale": _cote_totale(s)} for (k, n), s in zip(TICKETS, (t1, t2))]
-    return {"jour": jour, "methode": "parieur", "cote_min": COTE_MIN_TICKET, "max_categories": CAT_MAX, "sources": list(NOMS.values()),
+    t1 = ticket_parieur(des, matchs, jour, maintenant)
+    tickets = [{"cle": k, "nom": n, "selection": s, "cote_totale": _cote_totale(s)} for (k, n), s in zip(TICKETS, (t1,))]
+    return {"jour": jour, "methode": "parieur", "cote_min": COTE_MIN_TICKET, "sources": list(NOMS.values()),
             "recommande": {"cle": "accueil_recommande", "nom": "", "selection": [], "cote_totale": None}, "tickets": tickets}
 
 

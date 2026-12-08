@@ -193,7 +193,7 @@ def test_selection_categories_gelee_avant_le_match(tmp_path):
 
 def test_page_web_onglet():
     js = (pathlib.Path(v.RACINE) / "archetype_verif.js").read_text(encoding="utf-8")
-    assert '["categories", "Catégories"]' in js and "m.categories && m.categories.paris" in js and '"Onglet Catégories"' in js and "noteCategories(d)" in js
+    assert '["categories", "Catégories"]' not in js and "m.categories && m.categories.paris" in js          # onglet retiré de la page (Patrick, 08/12/2026), calcul gardé and '"Onglet Catégories"' in js and "noteCategories(d)" in js
     assert '["plus25", "+2,5 buts"]' in js and '["plus15", "+1,5 buts"]' in js and '["etude", "Étude"]' in js          # les autres onglets restent en place
 
 # ---------------------------------------------------------------- cote minimale 1,24 pour le plus de 1,5 seulement (Patrick, 24/11/2026)

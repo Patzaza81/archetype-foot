@@ -1,5 +1,5 @@
 """Tickets du jour de l'accueil, méthode du parieur (accueil_tickets.py, 08/12/2026) : les moteurs désignent les matchs, chaque pari est
-vérifié sur les vrais matchs des deux équipes (6 derniers et saison), ticket 1 = le choix du parieur, ticket 2 = Catégories de Verdict vérifiées,
+vérifié sur les vrais matchs des deux équipes (6 derniers et saison), un seul ticket = le choix du parieur (Catégories retiré le 08/12/2026),
 cote 5 au moins, gel dès le premier match, bilan réglé sur les scores."""
 from __future__ import annotations
 
@@ -98,24 +98,18 @@ def test_ticket_parieur_sous_la_cote_5_rien():
     assert T.construire(_pages(M, sigma=[_sg(f"m{i}", "1x2|1", 1.3) for i in range(3)]), MAINTENANT)["tickets"][0]["selection"] == []
 
 
-def test_ticket_categories_plus15_d_abord_puis_remplacement_verifie():
-    M = [_match("p1", KO, BUTS, BUTS, cats=[("total_plus_1.5", 1.27, 0.81, None)]),
-         _match("p2", KO, SERRES, SERRES, cats=[("total_plus_1.5", 1.26, 0.81, None)]),   # forme mauvaise : le +1,5 de Catégories entre quand même (94 % réels)
-         _match("x", KO, [(2, 0)] * 7, [(1, 2)] * 7, cats=[("N2", 1.40, 0.79, 0.9)], paris=[("total_plus_1.5", 1.29)]),   # N2 0/6 : remplacé
-         _match("z", KO, [(3, 0)] * 7, [(0, 3)] * 7, cats=[("N2", 1.33, 0.79, 0.95)])]                                  # N2 0/6, rien d'autre : écarté
-    M += [_match(f"r{i}", KO, SERRES, SERRES, cats=[("total_moins_3.5", 1.30, 0.76, i / 100)]) for i in range(20)]
-    t2 = T.construire(_pages(M), MAINTENANT)["tickets"][1]
-    ids = [c["match_id"] for c in t2["selection"]]
-    assert t2["cle"] == "accueil_2" and ids[:2] == ["p1", "p2"] and len(ids) == 16 and "z" not in ids
-    p2 = t2["selection"][1]
-    assert p2["marche_cle"] == "total_plus_1.5" and p2["preuve"].startswith("+1,5 de Catégories (pris tel quel)")
-    x = next(c for c in t2["selection"] if c["match_id"] == "x")
-    assert x["marche_cle"] == "total_plus_1.5" and x["moteur"] == "Analyse Verdict"
+def test_categories_ne_designe_plus_rien_et_un_seul_ticket():
+    M = [_match(f"p{i}", KO, BUTS, BUTS, cats=[("total_plus_1.5", 1.40, 0.81, None)], paris=[("total_plus_1.5", 1.40)]) for i in range(8)]
+    d = T.construire(_pages(M), MAINTENANT)
+    assert T.designations(_pages(M)) == [] and [t["cle"] for t in d["tickets"]] == ["accueil_1"] and d["tickets"][0]["selection"] == []
+    assert "max_categories" not in d and not hasattr(T, "ticket_categories")
+    opts = T.options_verdict(_match("o", KO, BUTS, BUTS, cats=[("N2", 1.40, 0.8, 0.9)], paris=[("total_plus_1.5", 1.3)]))
+    assert [o["marche_cle"] for o in opts] == ["total_plus_1.5"]                    # les paris de Catégories ne sont plus proposés
 
 
 def test_jour_suivant_quand_plus_rien_aujourd_hui():
-    M = [_match(f"m{i}", "2026-12-09T18:00:00Z", BUTS, BUTS, cats=[("total_plus_1.5", 1.4, 0.8, None)]) for i in range(6)]
-    d = T.construire(_pages(M), MAINTENANT)
+    M = [_match(f"m{i}", "2026-12-09T18:00:00Z", BUTS, BUTS, paris=[("total_plus_1.5", 1.4)]) for i in range(6)]
+    d = T.construire(_pages(M, sigma=[_sg(f"m{i}", "over_under_1.5|plus", 1.4, "2026-12-09T18:00:00Z") for i in range(6)]), MAINTENANT)
     assert d["jour"] == "2026-12-09" and len(d["tickets"][0]["selection"]) == 5
 
 
@@ -129,9 +123,10 @@ def _ecrire(base, pages):
 
 
 def test_gel_scores_et_bilan(tmp_path):
-    M = [_match(f"m{i}", "2026-12-08T12:00:00Z", BUTS, BUTS, cats=[("total_plus_1.5", 1.4, 0.8, None)]) for i in range(5)]
+    M = [_match(f"m{i}", "2026-12-08T12:00:00Z", BUTS, BUTS, paris=[("total_plus_1.5", 1.4)]) for i in range(5)]
+    S = [_sg(f"m{i}", "over_under_1.5|plus", 1.4, "2026-12-08T12:00:00Z") for i in range(5)]
     acc = tmp_path / "accueil"
-    d = T.pipeline(MAINTENANT, _ecrire(tmp_path / "a", _pages(M)), acc)
+    d = T.pipeline(MAINTENANT, _ecrire(tmp_path / "a", _pages(M, sigma=S)), acc)
     assert not d["gele"] and len(d["tickets"][0]["selection"]) == 5 and d["methode"] == "parieur"
     d2 = T.pipeline(datetime(2026, 12, 8, 12, 30, tzinfo=timezone.utc), _ecrire(tmp_path / "b", _pages([])), acc)
     assert d2["gele"] and len(d2["tickets"][0]["selection"]) == 5                 # premier match commencé : rien ne change
