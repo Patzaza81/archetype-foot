@@ -10,7 +10,7 @@ name: ARCHETYPE Selector (classement quotidien gelé)
 # branche main de ce dépôt, et si le « Pipeline quotidien » qui l'a précédée a lui aussi réussi (la calibration part après chaque
 # fin du pipeline, même en échec). Décision prise par archetype_selector/automatisation.py (job « garde », testé) : un refus
 # n'occupe pas le groupe de concurrence et ne gèle rien. À la main : Actions > ARCHETYPE Selector > Run workflow, depuis main.
-# Jours gelés : aujourd'hui et demain, à l'heure de Douala. Seuls les matchs pas encore commencés sont classés ; une relance sans
+# Jours gelés : aujourd'hui et les 3 jours suivants, à l'heure de Douala, regelés à chaque passage. Seuls les matchs pas encore commencés sont classés ; une relance sans
 # changement n'ajoute rien au journal, un nouveau gel (cote, source, matchs commencés) s'ajoute et le bilan retient le dernier gel
 # avant chaque coup d'envoi. Avant chaque push : journal revérifié et fichiers envoyés limités à data/selector/.
 on:
@@ -78,12 +78,14 @@ jobs:
         run: python -m pytest tests/test_archetype_selector.py -q
       - name: Journal intact avant le gel
         run: python -m archetype_selector verifier > /dev/null
-      - name: Geler le classement d'aujourd'hui et de demain (heure de Douala)
+      - name: Geler le classement d'aujourd'hui et des 3 jours suivants (heure de Douala), mis à jour à chaque passage
         run: |
           mkdir -p data/selector/classements
-          AUJ=$(TZ=Africa/Douala date +%F); DEM=$(TZ=Africa/Douala date -d tomorrow +%F)
-          python -m archetype_selector geler --jour "$DEM" --sortie "data/selector/classements/$DEM.json"
-          python -m archetype_selector geler --jour "$AUJ" --sortie "data/selector/classements/$AUJ.json"
+          for K in 3 2 1 0; do
+            J=$(TZ=Africa/Douala date -d "+$K day" +%F)
+            python -m archetype_selector geler --jour "$J" --sortie "data/selector/classements/$J.json"
+          done
+          AUJ=$(TZ=Africa/Douala date +%F)
           cp "data/selector/classements/$AUJ.json" data/selector/classement.json
       - name: Vérifier le journal (chaîne d'empreintes, gel avant chaque coup d'envoi, seuils, doublons)
         run: python -m archetype_selector verifier

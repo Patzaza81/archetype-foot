@@ -69,6 +69,42 @@
     return m.replace(/_/g, " ");
   }
 
+  // ------------------------------------------------------------------ nom du pari tel que BetPawa le présente (marché sur lequel la cote a été relevée)
+  // Clé BetPawa du relevé (cote_betpawa.marche : « over_under_3.5|moins », « double_chance|1N »…) ; à défaut, le nom canonique du sélecteur.
+  function ligneBP(x) { x = +x; return (x > 0 ? "+" : "") + String(x); }
+  var DC = { "1N": "1X", "N2": "X2", "12": "12" };
+  function nomBetpawa(cle, canon, dom, ext) {
+    var r, k = cle || "";
+    if ((r = /^1x2\|(1|N|X|2)$/.exec(k))) return "1X2 : " + (r[1] === "N" ? "X" : r[1]);
+    if ((r = /^double_chance\|(1N|N2|12)$/.exec(k))) return "Double chance : " + DC[r[1]];
+    if ((r = /^over_under_(\d+\.5)\|(plus|moins)$/.exec(k))) return "Total buts : " + (r[2] === "plus" ? "+" : "-") + r[1];
+    if ((r = /^over_under_(domicile|exterieur)_(\d+\.5)\|(plus|moins)$/.exec(k))) return (r[1] === "domicile" ? dom : ext) + " marque " + (r[3] === "plus" ? "+" : "-") + r[2] + " buts";
+    if ((r = /^cages_inviolees_(domicile|exterieur)\|(oui|non)$/i.exec(k))) return "Cage inviolée " + (r[1] === "domicile" ? dom : ext) + " : " + (r[2].toLowerCase() === "oui" ? "Oui" : "Non");
+    if ((r = /^btts\|(oui|non)$/i.exec(k))) return "Les deux équipes marquent : " + (r[1].toLowerCase() === "oui" ? "Oui" : "Non");
+    if ((r = /^handicap_(-?\d+\.5)\|(domicile|exterieur)$/.exec(k))) return "Handicap : " + (r[2] === "domicile" ? dom + " " + ligneBP(r[1]) : ext + " " + ligneBP(-r[1]));
+    if ((r = /^(dc|1x2)_total_(\d+\.5)\|(1N|N2|12|1|N|2)\|(plus|moins)$/.exec(k)))
+      return (r[1] === "dc" ? "Double chance : " + DC[r[3]] : "1X2 : " + (r[3] === "N" ? "X" : r[3])) + " & Total buts : " + (r[4] === "plus" ? "+" : "-") + r[2];
+    if ((r = /^(dc|1x2)_btts\|(1N|N2|12|1|N|2)\|(oui|non)$/i.exec(k)))
+      return (r[1] === "dc" ? "Double chance : " + DC[r[2]] : "1X2 : " + (r[2] === "N" ? "X" : r[2])) + " & Les deux équipes marquent : " + (r[3].toLowerCase() === "oui" ? "Oui" : "Non");
+    if (cle) return k.replace(/_/g, " ").replace("|", " : ");
+    return nomCanon(canon, dom, ext);
+  }
+  function nomCanon(m, dom, ext) {          // sans relevé BetPawa : même écriture, à partir du nom canonique
+    if (!m) return "";
+    if (m.indexOf("&") > 0) return m.split("&").map(function (x) { return nomCanon(x, dom, ext); }).join(" & ");
+    var r;
+    if ((r = /^(1|N|2)$/.exec(m))) return "1X2 : " + (m === "N" ? "X" : m);
+    if (DC[m]) return "Double chance : " + DC[m];
+    if ((r = /^total_(plus|moins)_(\d+\.5)$/.exec(m))) return "Total buts : " + (r[1] === "plus" ? "+" : "-") + r[2];
+    if ((r = /^(dom|ext)_(plus|moins)_(\d+\.5)$/.exec(m))) return (r[1] === "dom" ? dom : ext) + " marque " + (r[2] === "plus" ? "+" : "-") + r[3] + " buts";
+    if ((r = /^cage_(dom|ext)_(oui|non)$/.exec(m))) return "Cage inviolée " + (r[1] === "dom" ? dom : ext) + " : " + (r[2] === "oui" ? "Oui" : "Non");
+    if ((r = /^btts_(oui|non)$/.exec(m))) return "Les deux équipes marquent : " + (r[1] === "oui" ? "Oui" : "Non");
+    if ((r = /^handicap_(-?\d+\.5)\|(domicile|exterieur)$/.exec(m))) return "Handicap : " + (r[2] === "domicile" ? dom + " " + ligneBP(r[1]) : ext + " " + ligneBP(-r[1]));
+    if ((r = /^handicap_3issues_(-?\d+)\|(1|2)$/.exec(m))) return "Handicap 3 issues " + ligneBP(r[1]) + " : " + r[2];
+    return m.replace(/_/g, " ");
+  }
+  function marcheBP(l) { return (l.cote_betpawa && l.cote_betpawa.marche) || l.marche_betpawa || null; }
+
   // ------------------------------------------------------------------ données d'un jour : bilan (dernier gel avant chaque coup d'envoi) + dernier classement
   function lignesDuJour(j) {
     var parMatch = {}, ordre = [], f = etat.fichiers[j];
@@ -78,7 +114,7 @@
       var l = parMatch[b.match];
       if (!l) { l = parMatch[b.match] = {}; ordre.push(b.match); }
       ["match", "domicile", "exterieur", "marche", "cote", "probabilite", "retenu", "score", "gagne", "gele_le"].forEach(function (k) { if (b[k] !== undefined) l[k] = b[k]; });
-      ["competition", "coup_d_envoi_utc", "moteurs", "rang"].forEach(function (k) { if (l[k] == null && b[k] != null) l[k] = b[k]; });
+      ["competition", "coup_d_envoi_utc", "moteurs", "rang", "marche_betpawa"].forEach(function (k) { if (l[k] == null && b[k] != null) l[k] = b[k]; });
     });
     return ordre.map(function (m) { return parMatch[m]; });
   }
@@ -156,11 +192,18 @@
       '<span class="sx-statut sx-statut-' + s.cle + '">' + (s.cle === "gagne" ? "✓ " : s.cle === "perdu" ? "✗ " : s.cle === "encours" ? '<i class="sx-direct"></i>' : "") + esc(s.texte) + "</span></header>" +
       '<div class="sx-affiche"><div class="sx-equipes"><b>' + esc(l.domicile) + '</b><span class="sx-contre">–</span><b>' + esc(l.exterieur) + "</b></div>" +
       '<div class="sx-heure">' + (s.cle === "gagne" || s.cle === "perdu" ? '<b class="sx-score">' + esc(s.detail) + "</b>" : "<b>" + esc(heure(l.coup_d_envoi_utc)) + "</b>" + (s.detail ? "<small>" + esc(s.detail) + "</small>" : "")) + "</div></div>" +
-      '<div class="sx-pari"><span class="sx-pari-texte">' + esc(libelle(l.marche, l.domicile, l.exterieur)) + '</span><span class="sx-cote"><small>Cote</small>' + cote(l.cote) + "</span></div>" +
+      '<div class="sx-pari"><span class="sx-pari-texte">' + esc(nomBetpawa(marcheBP(l), l.marche, l.domicile, l.exterieur)) +
+        '<small>' + esc(libelle(l.marche, l.domicile, l.exterieur)) + '</small></span><span class="sx-cote"><small>Cote</small>' + cote(l.cote) + "</span></div>" +
       (p != null ? '<div class="sx-chance"><div class="sx-chance-l"><span>Chance estimée</span><b>' + pct(p) + '</b></div><div class="sx-jauge" role="img" aria-label="Chance estimée ' + pct(p) + ", seuil d'entrée " + pct(seuil, 1) + '"><i style="width:' + (p * 100).toFixed(1) + '%"></i><span class="sx-repere" style="left:' + (seuil * 100).toFixed(1) + '%" title="Seuil d\'entrée ' + pct(seuil, 1) + '"></span></div></div>' : "") +
       (moteurs.length ? '<footer class="sx-moteurs"><span class="sx-doux">' + (moteurs.length > 1 ? moteurs.length + " moteurs d'accord" : "Proposé par") + "</span>" +
         moteurs.map(function (x) { return '<span class="sx-moteur">' + esc(x) + "</span>"; }).join("") + "</footer>" : "") +
-      "</article>";
+      historique(l) + "</article>";
+  }
+
+  // Derniers matchs des deux équipes (À domicile / À l'extérieur / H2H) : module commun à tous les moteurs (af-derniers-onglets.js).
+  function historique(l) {
+    var h = window.AFDerniers ? window.AFDerniers.bloc({ match_id: l.match, domicile: l.domicile, exterieur: l.exterieur }) : "";
+    return h ? '<details class="sx-histo"><summary>Derniers matchs des équipes<small>À domicile · À l\'extérieur · H2H</small></summary>' + h + "</details>" : "";
   }
 
   function rendListe(lignes) {
@@ -182,7 +225,7 @@
     autres.sort(function (a, b) { return (b.probabilite || 0) - (a.probabilite || 0); });
     document.getElementById("sx-autres-liste").innerHTML = autres.map(function (l) {
       var s = statut(l, maintenant);
-      return '<div class="sx-autre"><div class="sx-autre-m"><b>' + esc(l.domicile) + " – " + esc(l.exterieur) + "</b><span>" + esc(libelle(l.marche, l.domicile, l.exterieur)) +
+      return '<div class="sx-autre"><div class="sx-autre-m"><b>' + esc(l.domicile) + " – " + esc(l.exterieur) + "</b><span>" + esc(nomBetpawa(marcheBP(l), l.marche, l.domicile, l.exterieur)) +
         " · cote " + cote(l.cote) + "</span>" + (l.motif ? '<small>' + esc(l.motif.replace(/ : affiché, jamais retenu$/, "")) + "</small>" : "") + "</div>" +
         '<div class="sx-autre-p">' + (s.cle === "gagne" || s.cle === "perdu" ? '<span class="sx-statut sx-statut-' + s.cle + '">' + esc(s.texte) + "</span>" : "") +
         (l.probabilite != null ? "<b>" + pct(l.probabilite) + "</b>" : '<b class="sx-doux">—</b>') + "</div></div>";
@@ -272,16 +315,18 @@
       document.querySelectorAll(".sx-tri button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
       rendListe(lignesDuJour(etat.jour));
     });
-    var auj = jourDouala(new Date()), dem = jourDouala(new Date(Date.now() + 864e5));
-    Promise.all([
+    // aujourd'hui et les 3 jours suivants (gelés à chaque passage du pipeline), plus les jours passés du bilan
+    var auj = jourDouala(new Date()), avenir = [1, 2, 3].map(function (k) { return jourDouala(new Date(Date.now() + k * 864e5)); });
+    var attendre = window.afAttend || function (x) { return x; };
+    attendre(Promise.all([
       charger(DOSSIER + "bilan.json").catch(function () { return null; }),
       charger(DOSSIER + "modele.json").catch(function () { return null; }),
-      charger(DOSSIER + "classements/" + dem + ".json").catch(function () { return null; }),
       charger(DOSSIER + "classements/" + auj + ".json").catch(function () { return null; })
-    ]).then(function (r) {
-      etat.bilan = r[0]; etat.modele = r[1]; etat.fichiers[dem] = r[2]; etat.fichiers[auj] = r[3];
+    ].concat(avenir.map(function (j) { return charger(DOSSIER + "classements/" + j + ".json").catch(function () { return null; }); })))).then(function (r) {
+      etat.bilan = r[0]; etat.modele = r[1]; etat.fichiers[auj] = r[2];
+      avenir.forEach(function (j, k) { etat.fichiers[j] = r[3 + k]; });
       var jours = Object.keys((etat.bilan && etat.bilan.par_jour) || {});
-      [auj].concat(r[2] ? [dem] : []).forEach(function (j) { if (jours.indexOf(j) < 0) jours.push(j); });
+      [auj].concat(avenir.filter(function (j) { return etat.fichiers[j]; })).forEach(function (j) { if (jours.indexOf(j) < 0) jours.push(j); });
       jours.sort();
       var i = jours.indexOf(auj);
       etat.jours = jours.slice(Math.max(0, i - 6));

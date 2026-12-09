@@ -499,7 +499,7 @@ def test_workflow_automatique_n_ecrit_que_dans_data_selector():
     assert "python -m archetype_selector geler" in y and "python -m archetype_selector verifier" in y and "python -m archetype_selector bilan" in y
     adds = [l.strip() for l in y.splitlines() if "git add" in l]
     assert adds == ["git add data/selector"]
-    assert "TZ=Africa/Douala" in y
+    assert "TZ=Africa/Douala" in y and 'for K in 3 2 1 0; do' in y and 'date -d "+$K day"' in y    # aujourd'hui + 3 jours, à chaque passage
     # garde testée + double barrière ; groupe de concurrence propre (ne peut pas annuler un pipeline en attente) ; contrôles avant push
     assert "automatisation.py declenchement" in y and "needs.garde.outputs.lancer == 'true'" in y
     assert "github.event.workflow_run.conclusion == 'success'" in y and "github.event.workflow_run.head_branch == 'main'" in y
@@ -676,6 +676,20 @@ def test_page_selector_libelles_et_donnees(tmp_path):
            "handicap_0.5|exterieur": "B gagne", "handicap_3issues_-2|2": "B ne perd pas par 2 buts d'écart ou plus", "handicap_3issues_-1|1": "A gagne par 2 buts d'écart ou plus"}
     r = subprocess.run(["node", str(f)] + list(cas), capture_output=True, text=True, check=True)
     assert dict(zip(cas, json.loads(r.stdout))) == cas
+    # noms affichés comme sur BetPawa, à partir du marché exact du relevé de cote (ou du nom canonique à défaut)
+    i2, j2 = js.index("  function ligneBP(x)"), js.index("  function marcheBP(l)")
+    g = tmp_path / "noms.js"
+    g.write_text(js[i2:j2] + "\nconsole.log(JSON.stringify(JSON.parse(process.argv[2]).map(([c, m]) => nomBetpawa(c, m, 'A', 'B'))));\n", encoding="utf-8")
+    noms = {("over_under_3.5|moins", "total_moins_3.5"): "Total buts : -3.5", ("over_under_1.5|plus", "total_plus_1.5"): "Total buts : +1.5",
+            ("double_chance|1N", "1N"): "Double chance : 1X", ("double_chance|N2", "N2"): "Double chance : X2", ("double_chance|12", "12"): "Double chance : 12",
+            ("1x2|1", "1"): "1X2 : 1", ("over_under_domicile_2.5|moins", "dom_moins_2.5"): "A marque -2.5 buts",
+            ("over_under_exterieur_0.5|plus", "cage_dom_non"): "B marque +0.5 buts", ("cages_inviolees_domicile|non", "cage_dom_non"): "Cage inviolée A : Non",
+            ("btts|Oui", "btts_oui"): "Les deux équipes marquent : Oui", ("handicap_-1.5|exterieur", "handicap_-1.5|exterieur"): "Handicap : B +1.5",
+            ("handicap_1.5|domicile", "handicap_1.5|domicile"): "Handicap : A +1.5", ("dc_total_4.5|1N|moins", "1N&total_moins_4.5"): "Double chance : 1X & Total buts : -4.5",
+            ("1x2_total_1.5|1|plus", "1&total_plus_1.5"): "1X2 : 1 & Total buts : +1.5",
+            (None, "ext_moins_1.5"): "B marque -1.5 buts", (None, "N2&total_plus_1.5"): "Double chance : X2 & Total buts : +1.5", (None, "cage_ext_non"): "Cage inviolée B : Non"}
+    r = subprocess.run(["node", str(g), json.dumps(list(noms))], capture_output=True, text=True, check=True)
+    assert dict(zip(noms, json.loads(r.stdout))) == noms
     # même sens que la définition Python des marchés, sur tous les scores de 0-0 à 5-5
     sens = {"cage_dom_non": lambda h, a: a > 0, "cage_ext_non": lambda h, a: h > 0, "handicap_1.5|domicile": lambda h, a: h - a > -2,
             "handicap_-1.5|exterieur": lambda h, a: a - h >= -1, "handicap_-1.5|domicile": lambda h, a: h - a >= 2,
