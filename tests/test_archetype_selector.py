@@ -338,12 +338,17 @@ def test_journal_immuable_verifie_et_bilan(tmp_path):
     _sorties(tmp_path, sigma=SIGMA_1N)
     out = classement_jour("2026-12-10", F, _modele(tmp_path, 0.5), racine=str(tmp_path), maintenant=MAINTENANT)
     j = str(tmp_path / "journal.jsonl")
-    JO.ajouter(JO.lignes_du_gel(out, out["modele_sha256"], out["moteurs_calibres"]), j)
-    JO.ajouter(JO.lignes_du_gel(out, out["modele_sha256"], out["moteurs_calibres"]), j)     # second gel : ajouté, rien n'est réécrit
+    corps = JO.lignes_du_gel(out, out["modele_sha256"], out["moteurs_calibres"])
+    assert JO.doublon(corps, j) is None
+    JO.ajouter(corps, j)
+    assert JO.doublon(corps, j)["run"] == corps[0]["run"]                                    # relance identique : reconnue, geler n'écrit rien
     v = JO.verifier(j)
-    assert v["valide"] and v["gels"] == 1 and v["pronostics"] == 2 and v["lignes"] == 4      # même identifiant de gel : un seul en-tête distinct
+    assert v["valide"] and v["gels"] == 1 and v["pronostics"] == 1 and v["lignes"] == 2
     b = JO.bilan(F, j)
     assert b["retenus"] == {"regles": 1, "gagnes": 1, "reussite": 1.0, "cote_moyenne": 1.3}
+    j2 = str(tmp_path / "journal2.jsonl"); JO.ajouter(corps, j2); JO.ajouter(corps, j2)        # écrit de force deux fois : détecté
+    v2 = JO.verifier(j2)
+    assert not v2["valide"] and v2["chaine_intacte"] and {a["motif"][:3] for a in v2["anomalies"]} == {"gel", "mat"}
     t = open(j, encoding="utf-8").read().replace('"retenu":true', '"retenu":false', 1)
     open(j, "w", encoding="utf-8").write(t)
     v = JO.verifier(j)
@@ -484,13 +489,155 @@ def test_geler_ecrit_avant_d_afficher(tmp_path, monkeypatch):
     assert sortie.exists() and JO.verifier(str(journal))["valide"] and JO.verifier(str(journal))["gels"] == 1
 
 
+def _workflow():
+    return open(os.path.join(os.path.dirname(__file__), "..", ".github", "workflows", "selector.yml"), encoding="utf-8").read()
+
+
 def test_workflow_automatique_n_ecrit_que_dans_data_selector():
-    y = open(os.path.join(os.path.dirname(__file__), "..", ".github", "workflows", "selector.yml"), encoding="utf-8").read()
-    assert 'workflows: ["Calibration P1 (mode parallèle)"]' in y and "workflow_dispatch" in y and "group: pipeline-archetype-foot" in y
+    y = _workflow()
+    assert 'workflows: ["Calibration P1 (mode parallèle)"]' in y and "branches: [main]" in y and "workflow_dispatch" in y
     assert "python -m archetype_selector geler" in y and "python -m archetype_selector verifier" in y and "python -m archetype_selector bilan" in y
     adds = [l.strip() for l in y.splitlines() if "git add" in l]
     assert adds == ["git add data/selector"]
     assert "TZ=Africa/Douala" in y
+    # garde testée + double barrière ; groupe de concurrence propre (ne peut pas annuler un pipeline en attente) ; contrôles avant push
+    assert "automatisation.py declenchement" in y and "needs.garde.outputs.lancer == 'true'" in y
+    assert "github.event.workflow_run.conclusion == 'success'" in y and "github.event.workflow_run.head_branch == 'main'" in y
+    assert "group: archetype-selector" in y and "pipeline-archetype-foot" not in y
+    assert "automatisation.py perimetre origin/main" in y and "git rebase --abort" in y
+    assert y.index("verifier > /dev/null || {") > y.index("git pull --rebase") and y.index("perimetre origin/main") < y.index("git push origin HEAD:main")
+
+
+# Passages réels de l'API GitHub (Patzaza81/archetype-foot, branche main), réduits aux champs lus par la garde.
+_PIPELINES = [{"id": i, "head_branch": "main", "status": "completed", "conclusion": c, "updated_at": u} for i, c, u in [
+    (48235919066, "success", "2026-12-09T07:25:08Z"), (48007033448, "success", "2026-12-08T07:54:36Z"),
+    (47993352613, "success", "2026-12-08T06:35:37Z"), (47989786928, "cancelled", "2026-12-08T04:59:56Z"),
+    (47735210171, "success", "2026-12-07T04:06:04Z"), (47444659649, "success", "2026-12-05T01:25:53Z"),
+    (47438978831, "failure", "2026-12-04T23:04:33Z"), (47317313381, "success", "2026-12-04T13:10:18Z")]]
+_DEPOT = "Patzaza81/archetype-foot"
+
+
+def _calibration(id_, cree, conclusion="success", branche="main", depot=_DEPOT, event="workflow_run"):
+    return {"workflow_run": {"id": id_, "name": "Calibration P1 (mode parallèle)", "conclusion": conclusion, "head_branch": branche,
+                             "event": event, "created_at": cree, "head_repository": {"full_name": depot}}}
+
+
+def test_declenchement_quatre_cas_et_pipeline_amont():
+    from archetype_selector.automatisation import decision
+    d = lambda ev, ch, ref="refs/heads/main", pip=_PIPELINES: decision(ev, ch, _DEPOT, ref, pip)
+    # 1. calibration réussie sur main (passage réel 48251844984 du 09/12, après le pipeline réussi 48235919066) : gel
+    ok, motif = d("workflow_run", _calibration(48251844984, "2026-12-09T07:25:14Z"))
+    assert ok and "48235919066" in motif
+    # 2. calibration échouée, annulée (réel : 47443703181), hors délai : jamais de gel
+    for c in ("failure", "cancelled", "timed_out", "skipped", None):
+        ok, motif = d("workflow_run", _calibration(47443703181, "2026-12-04T23:04:37Z", conclusion=c))
+        assert not ok and "aucun gel" in motif
+    # 3. calibration réussie sur une autre branche, ou depuis un fork, ou lancée par une pull request : pas de gel
+    assert not d("workflow_run", _calibration(1, "2026-12-09T07:25:14Z", branche="selector/archetype-selector"))[0]
+    assert not d("workflow_run", _calibration(1, "2026-12-09T07:25:14Z", depot="autre/archetype-foot"))[0]
+    assert not d("workflow_run", _calibration(1, "2026-12-09T07:25:14Z", event="pull_request"))[0]
+    # 4. lancement manuel : autorisé depuis main seulement
+    assert d("workflow_dispatch", {})[0] and not d("workflow_dispatch", {}, ref="refs/heads/selector/archetype-selector")[0]
+    # pipeline amont : la calibration part après CHAQUE fin du pipeline, même en échec. Cas réels :
+    ok, motif = d("workflow_run", _calibration(47990779846, "2026-12-08T05:00:00Z"))       # 08/12 05:00, réussie après un pipeline annulé
+    assert not ok and "47989786928" in motif and "'cancelled'" in motif
+    ok, motif = d("workflow_run", _calibration(48003509413, "2026-12-08T06:35:39Z"))       # 06:35, après la relance réussie : gel
+    assert ok and "47993352613" in motif
+    ok, motif = d("workflow_run", _calibration(47443703181, "2026-12-04T23:04:37Z"))       # 04/12, après le pipeline en échec
+    assert not ok and "47438978831" in motif and "'failure'" in motif
+    # API injoignable ou aucun pipeline connu : refus ; autre workflow ou autre événement : refus
+    assert not d("workflow_run", _calibration(48251844984, "2026-12-09T07:25:14Z"), pip=None)[0]
+    assert not d("workflow_run", _calibration(48251844984, "2026-12-09T07:25:14Z"), pip=[])[0]
+    autre = _calibration(1, "2026-12-09T07:25:14Z"); autre["workflow_run"]["name"] = "Pipeline quotidien Archetype Foot"
+    assert not d("workflow_run", autre)[0] and not d("push", {})[0] and not d("schedule", {})[0]
+
+
+def test_declenchement_ligne_de_commande_ecrit_la_sortie_github(tmp_path, monkeypatch):
+    import archetype_selector.automatisation as A
+    ev = tmp_path / "event.json"; ev.write_text(json.dumps(_calibration(48251844984, "2026-12-09T07:25:14Z", conclusion="failure")), encoding="utf-8")
+    out, res = tmp_path / "out", tmp_path / "resume"
+    for k, v in {"GITHUB_EVENT_NAME": "workflow_run", "GITHUB_EVENT_PATH": str(ev), "GITHUB_REPOSITORY": _DEPOT, "GITHUB_REF": "refs/heads/main",
+                 "GITHUB_OUTPUT": str(out), "GITHUB_STEP_SUMMARY": str(res)}.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(A, "_pipelines", lambda depot, jeton: _PIPELINES)
+    assert A.main(["declenchement"]) == 0 and out.read_text() == "lancer=false\n" and "refusé" in res.read_text()
+    ev.write_text(json.dumps(_calibration(48251844984, "2026-12-09T07:25:14Z")), encoding="utf-8")
+    assert A.main(["declenchement"]) == 0 and out.read_text().endswith("lancer=true\n")
+
+
+def test_perimetre_du_push():
+    from archetype_selector.automatisation import PERIMETRE, hors_perimetre
+    assert hors_perimetre([PERIMETRE + "journal.jsonl", PERIMETRE + "classements/2026-12-10.json", ""]) == []
+    assert hors_perimetre([PERIMETRE + "bilan.json", "index.html", PERIMETRE.rstrip("/") + "_autre/x.json"]) == sorted(["index.html", PERIMETRE.rstrip("/") + "_autre/x.json"])
+
+
+def _sortie_gel(jour, cote=1.30, gele_le="2026-12-10T07:00:00Z"):
+    return {"jour": jour, "gele_le": gele_le, "modele_sha256": "0" * 64, "moteurs_calibres": ["Verdict"], "sources": {}, "deja_commences": [],
+            "seuil": 0.7, "reference": "x", "retenus": 1, "message": None,
+            "classement": [{"rang": 1, "match": "m1", "sig": "3", "marche": "1N", "cote": cote, "probabilite": 0.8, "retenu": True, "motif": None,
+                            "coup_d_envoi_utc": f"{jour}T20:00:00Z", "domicile": "A", "exterieur": "B", "moteurs": "Verdict"}]}
+
+
+def test_relance_du_workflow_sans_doublon_ni_corruption(tmp_path, monkeypatch):
+    """Relances du même jour : une relance identique n'ajoute rien ; un vrai changement (cote) ajoute un gel ; la chaîne reste
+    valide et le bilan règle chaque match une seule fois, avec le dernier gel avant le coup d'envoi."""
+    import archetype_selector.__main__ as CLI
+    sortie, journal = tmp_path / "classements" / "2026-12-10.json", tmp_path / "journal.jsonl"
+    etat = {"out": _sortie_gel("2026-12-10")}
+    monkeypatch.setattr(CLI, "classement_jour", lambda jour: json.loads(json.dumps(etat["out"])))
+    monkeypatch.setattr(CLI, "_afficher", lambda o: None)
+    gel = lambda: CLI.main(["geler", "--jour", "2026-12-10", "--sortie", str(sortie), "--journal", str(journal)])
+    gel(); premier = sortie.read_bytes(); taille = journal.stat().st_size
+    etat["out"]["gele_le"] = "2026-12-10T09:00:00Z"; gel()                    # relance deux heures plus tard, rien n'a changé
+    assert journal.stat().st_size == taille and sortie.read_bytes() == premier
+    etat["out"] = _sortie_gel("2026-12-10", cote=1.33, gele_le="2026-12-10T11:00:00Z"); gel()   # la cote a bougé : nouveau gel
+    v = JO.verifier(str(journal))
+    assert v["valide"] and v["gels"] == 2 and v["pronostics"] == 2
+    assert json.loads(sortie.read_text(encoding="utf-8"))["gele_le"] == "2026-12-10T11:00:00Z"
+    b = JO.bilan({"m1": {"score": [1, 0]}}, str(journal))
+    assert len(b["pronostics"]) == 1 and b["pronostics"][0]["cote"] == 1.33 and b["retenus"]["regles"] == 1
+
+
+def test_etape_de_publication_du_workflow(tmp_path):
+    """Exécute le vrai script de l'étape « Commit et push » de selector.yml dans un dépôt jetable : seul data/selector part sur
+    main, même si un autre fichier suivi a été modifié ; un push concurrent sur main (autre workflow) est intégré par rebase ;
+    un journal altéré bloque la publication."""
+    racine = os.path.join(os.path.dirname(__file__), "..")
+    L = _workflow().splitlines(); i = next(k for k, l in enumerate(L) if l.strip().startswith("- name: Commit et push"))
+    assert L[i + 1].strip() == "run: |"
+    ind = len(L[i + 2]) - len(L[i + 2].lstrip()); bloc = []
+    for l in L[i + 2:]:                                   # bloc « run: | » : lignes indentées jusqu'à l'étape suivante
+        if l.strip() and len(l) - len(l.lstrip()) < ind:
+            break
+        bloc.append(l[ind:])
+    pas = "\n".join(bloc)
+    pas = pas.replace("sleep $((i * 15))", "sleep 0")
+    sh = lambda cmd, cwd: subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True)
+    origine, a, b = tmp_path / "origine.git", tmp_path / "a", tmp_path / "b"
+    sh(f"git init -q --bare -b main {origine}", tmp_path)
+    sh(f"git clone -q {origine} a", tmp_path); shutil.copytree(os.path.join(racine, "archetype_selector"), a / "archetype_selector",
+                                                             ignore=shutil.ignore_patterns("__pycache__"))
+    dossier = a / "data" / "selector"; dossier.mkdir(parents=True)
+    JO.ajouter(JO.lignes_du_gel(_sortie_gel("2026-12-10"), "0" * 64, ["Verdict"]), str(dossier / "journal.jsonl"))
+    (a / "index.html").write_text("page\n")
+    sh("git config user.name t && git config user.email t@t && git add -A && git commit -qm init && git push -q origin main", a)
+    sh(f"git clone -q {origine} b && cd b && git config user.name t && git config user.email t@t", tmp_path)
+    # gel du jour dans a ; pendant ce temps un autre workflow publie sur main (dans b)
+    JO.ajouter(JO.lignes_du_gel(_sortie_gel("2026-12-11"), "0" * 64, ["Verdict"]), str(dossier / "journal.jsonl"))
+    (a / "index.html").write_text("modifié par erreur\n")
+    (b / "autre.json").write_text("{}"); sh("git add autre.json && git commit -qm autre && git push -q origin main", b)
+    r = sh(pas, a)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "::warning::" in r.stdout and "index.html" in r.stdout and (a / "index.html").read_text() == "modifié par erreur\n"
+    publie = sh("git fetch -q origin && git diff --name-only HEAD~1 origin/main && git log --format=%s origin/main", a).stdout.split()
+    assert "data/selector/journal.jsonl" in publie and "index.html" not in publie and "autre" in publie
+    assert sh("git show origin/main:index.html", a).stdout == "page\n"
+    # journal altéré : rien n'est publié
+    t = (dossier / "journal.jsonl").read_text(encoding="utf-8").replace('"cote":1.3', '"cote":1.4', 1)
+    (dossier / "journal.jsonl").write_text(t, encoding="utf-8")
+    avant = sh("git rev-parse origin/main", a).stdout
+    r = sh(pas, a)
+    assert r.returncode != 0 and "journal invalide" in r.stdout and sh("git fetch -q origin && git rev-parse origin/main", a).stdout == avant
 
 
 def test_modele_de_production_present_et_lisible():

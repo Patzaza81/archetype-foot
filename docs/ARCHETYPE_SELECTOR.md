@@ -4,7 +4,7 @@ Branche `selector/archetype-selector` : main (`a82fb39`) plus l'audit `audit/tic
 moteur, aucune page et aucun workflow ne sont modifiés ; le sélecteur n'est branché sur rien.
 
 - Code : `archetype_selector/`
-- Tests : `tests/test_archetype_selector.py` (35 tests)
+- Tests : `tests/test_archetype_selector.py` (40 tests)
 - Étude reproductible : `etudes/selector_2026_12/`
 - Résultats complets : `resultats_rejeu.json`, `resultats_reel.json`
 
@@ -194,13 +194,20 @@ Sur le réel : 77 % de gagnants en plus, et presque deux fois plus de gagnants e
 
 **Ce qui est en place.** `modele.json` : `regle_seuil` = `ensemble+plancher`, `seuil` 0,7141 (au lieu de 0,7381), `plancher` 0,6967, `seuil_unitaire` gardé pour comparaison. Sur tout l'historique hors échantillon 2011-25, ce seuil retient 81 178 pronostics sur 88 863, à 74,22 %. Le contrôle par marché compare désormais chaque marché au plancher (un marché est réellement faible si ses retenus sont, de façon significative et répétée, moins fiables que ce qu'un moteur propose seul) ; aucun ne l'est aujourd'hui. Si aucun autre moteur n'a de volume (cas du test B), le plancher est la cible elle-même : la règle redevient unitaire, prudente.
 
-## Exécution automatique (09/12)
+## Exécution automatique (09/12, déclenchement corrigé)
 
 Workflow `.github/workflows/selector.yml`, nouveau et indépendant : aucun moteur, aucune page, aucun autre workflow n'est modifié.
-- **Déclenchement :** juste après « Calibration P1 (mode parallèle) », qui publie la page d'Analyse Verdict, elle-même lancée après le pipeline quotidien ; ou à la main (Actions > ARCHETYPE Selector > Run workflow). Même groupe de concurrence que les autres workflows qui publient : jamais deux commits simultanés sur `main`.
-- **Étapes :** tests du sélecteur ; gel d'aujourd'hui et de demain, à l'heure de Douala (`data/selector/classements/AAAA-MM-JJ.json`, et `classement.json` pour aujourd'hui) ; vérification du journal, qui fait échouer le workflow s'il est altéré ; bilan (`bilan.json`).
-- **Écriture :** uniquement `data/selector/` (vérifié par un test).
-- Essai à blanc, dans un environnement propre avec seulement pandas, numpy et pytest : tests verts, deux gels ajoutés, journal valide.
+- **Déclenchement automatique, seulement si tout est vrai** (job `garde`, décision dans `archetype_selector/automatisation.py`, testée) :
+  - « Calibration P1 (mode parallèle) » s'est terminée avec `conclusion == success` (jamais après un échec, une annulation, un délai dépassé) ;
+  - elle a tourné sur la branche `main` de ce dépôt (filtre `branches: [main]`, puis branche et dépôt revérifiés ; jamais depuis une autre branche, un fork ou une pull request) ;
+  - le « Pipeline quotidien » qui l'a précédée sur `main` a lui aussi réussi. La calibration part après **chaque** fin du pipeline, même en échec : le 04/12, le pipeline 47438978831 a échoué à 23:04:33 et la calibration 47443703181 est partie à 23:04:37 ; le 08/12 à 05:00, la calibration 47990779846 a réussi juste après un pipeline annulé. Si l'API GitHub ne répond pas, pas de gel.
+  - Double barrière : le job de gel relit aussi `conclusion`, branche et dépôt dans son propre `if`.
+- **À la main :** Actions > ARCHETYPE Selector > Run workflow, depuis `main` seulement (décision humaine, sans contrôle du pipeline).
+- **Concurrence :** groupe propre `archetype-selector`, deux gels ne tournent jamais en même temps. Il ne partage plus le groupe du pipeline : GitHub annule le passage *en attente* d'un groupe quand un nouveau arrive, un gel aurait pu annuler un pipeline en attente. Un refus n'entre dans aucun groupe.
+- **Étapes :** tests du sélecteur ; journal vérifié ; gel d'aujourd'hui et de demain, à l'heure de Douala ; journal revérifié ; bilan.
+- **Relances :** une relance dont le classement est identique au dernier gel du jour n'ajoute rien au journal (la sortie garde l'heure du gel existant). Un vrai changement (cote, source, match commencé) ajoute un gel ; le bilan règle chaque match une fois, avec le dernier gel avant son coup d'envoi. `verifier` signale un gel en double ou un match classé deux fois dans un gel.
+- **Publication :** seul `data/selector` est ajouté ; un autre fichier modifié est signalé (avertissement) et n'est pas publié. Avant chaque push, après `pull --rebase` : journal revérifié et liste des fichiers envoyés limitée à `data/selector/` ; sinon rien n'est publié. Conflit de rebase : rien n'est publié. Push concurrent d'un autre workflow : rebase et nouvel essai (4 au plus).
+- **Preuves avant fusion :** `.github/workflows/selector-ci.yml` tourne sur les branches `selector/**` seulement, en lecture seule : suite complète, les quatre cas de déclenchement avec la vraie ligne de commande, gel à blanc avec relance identique.
 
 ## Calibration par marché (09/12)
 
@@ -304,6 +311,6 @@ Fichiers : `garde_fou_marches.py` → `resultats_garde_fou_marches.json`.
 
 ## 6. Avant toute mise en production
 
-1. Le gel quotidien est automatique (section « Exécution automatique »). Il peut être relancé à la main : chaque gel s'ajoute au journal, et le bilan prend le dernier gel avant chaque coup d'envoi.
+1. Le gel quotidien est automatique (section « Exécution automatique »). Il peut être relancé à la main : un gel identique au précédent n'ajoute rien, un gel différent s'ajoute au journal, et le bilan prend le dernier gel avant chaque coup d'envoi.
 2. Suivre `data/selector/bilan.json` : gagnants par jour, réussite et cotes des pronostics gelés, sur des jours réels. C'est le seul test sans aucune contamination ni cote reconstruite.
 3. Décider ensuite, avec Patrick, s'il remplace ou complète le Ticket Accord.

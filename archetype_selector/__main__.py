@@ -142,13 +142,20 @@ def main(argv=None):
     os.makedirs(DOSSIER, exist_ok=True)
     if args.cmd in ("classement", "geler"):
         out = classement_jour(args.jour)
+        deja = None
         if args.cmd == "geler":            # écrire avant d'afficher : un affichage interrompu ne doit jamais empêcher le gel
+            corps = JO.lignes_du_gel(out, out["modele_sha256"], out["moteurs_calibres"])
+            deja = JO.doublon(corps, args.journal)
+            if deja:                       # relance sans changement : le journal n'est pas touché, la sortie garde l'heure du gel existant
+                out["gele_le"] = deja["gele_le"]
             os.makedirs(os.path.dirname(os.path.abspath(args.sortie)), exist_ok=True)
             _ecrire(out, args.sortie)
-            JO.ajouter(JO.lignes_du_gel(out, out["modele_sha256"], out["moteurs_calibres"]), args.journal)
+            if not deja:
+                JO.ajouter(corps, args.journal)
         _afficher(out)
         if args.cmd == "geler":
-            print(f"gelé : {args.sortie} et {args.journal}")
+            print(f"inchangé depuis le gel {deja['run']} : rien n'est ajouté au journal ({args.sortie} réécrit à l'identique)" if deja
+                  else f"gelé : {args.sortie} et {args.journal}")
     elif args.cmd == "verifier":
         r = JO.verifier(args.journal); print(json.dumps(r, ensure_ascii=False, indent=1))
         raise SystemExit(0 if r["valide"] else 1)
