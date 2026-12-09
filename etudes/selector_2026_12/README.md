@@ -15,6 +15,8 @@ Les sorties intermédiaires vont dans `SELECTEUR_DONNEES`.
 5. `evaluer_reel.py` : journaux gelés des moteurs (vraies cotes BetPawa) et scores du flux `data/archive_test` → `resultats_reel.json`.
    Contrôle des horodatages et des empreintes, Omega et Sigma Europe neutralisés ; A (transfert) est la seule validation, B une variante de sensibilité sur les mêmes journées.
    Seule cette étape se refait sans données externes (tout est dans le dépôt, sauf `modele_rejeu.json` et `pronostics_rejeu.pkl` pour le test A).
+6. `calibration_marches.py` : calibration par marché contre calibration globale, saison par saison 2014-25 → `resultats_calibration_marches.json` ;
+   puis `python -m archetype_selector calibrer --predictions $SELECTEUR_DONNEES/wf_selecteur.pkl` (contrôle par marché de `modele.json`).
 
 ## Classement du jour
 

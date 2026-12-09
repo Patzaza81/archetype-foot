@@ -18,7 +18,8 @@ from archetype_selector import candidats as K, sources as S
 from archetype_selector.apprentissage import apprendre, moteurs_calibres, vers_json
 from archetype_selector.evaluation import comparer, combinaisons, resume, retenus, stabilite
 from archetype_selector.modele import Modele
-from archetype_selector.selecteur import probas
+from archetype_selector.modele import wilson
+from archetype_selector.selecteur import avis_marche, probas
 COUPURE = '2026-11-23'
 
 F = S.flux(); L, R = S.journaux(F); C = K.table(L)
@@ -55,15 +56,24 @@ out = {"controles": {"entrees_acceptees": len(L), "entrees_rejetees": len(R),
        "pronostics_par_moteur_regles": {e: int(v.sum()) for e, v in K.presence(P).items()}}
 
 # A. LA validation : transfert du rejeu sur toute la période réelle
-m = Modele.depuis_json(mj['modele'])
-T = P.copy(); T['p'] = probas(T, m); T['seuil'] = mj['seuil']
+m = Modele.depuis_json(mj['modele']); CTL = mj.get('controle_marches')
+T = P.copy()
+if CTL:   # contrôle par marché gelé avant la période (historique hors échantillon du rejeu) : marché suspendu ou sans historique écarté
+    T['eligible'] = T.eligible.astype(bool).values & np.array([avis_marche(c, CTL)[1] is None for c in T.canon])
+T['p'] = probas(T, m); T['seuil'] = mj['seuil']
 T['temoin'] = Modele(mj['modele']['lambda'], avec_moteurs=False).ajuster(Rj).proba(T); del Rj   # témoin « la cote seule » appris sur le rejeu
 SA = retenus(T)
 out['A_validation'] = {"seuil": mj['seuil'], "reference": mj['reference'], "toute_la_periode": comparer(T),
                        "retenus_jouables_au_dernier_releve": {"verifiables": int(SA.jouable_releve.notna().sum()),
                                                               "jouables": int((SA.jouable_releve == True).sum()),  # noqa: E712
                                                               "reussite_des_jouables": resume(SA[SA.jouable_releve == True], False)},  # noqa: E712
-                       "retenus_par_marche": stabilite(SA, 'canon', 20), "retenus_par_championnat": stabilite(SA, 'competition', 15),
+                       "retenus_par_marche": stabilite(SA, 'canon', 20),
+                       "retenus_par_marche_tous": {c: {"n": len(x), "reussite": round(float(x.gagne.astype(float).mean()), 4),
+                                                       "wilson": round(wilson(x.gagne.astype(float).sum(), len(x)), 4),
+                                                       "calibration_du_marche_rejeu": (CTL or {}).get(c, {}).get('statut', 'sans historique')}
+                                                   for c, x in sorted(SA.groupby('canon'), key=lambda kv: -len(kv[1]))},
+                       "retenus_selon_calibration_du_marche": {st: resume(x, False) for st, x in
+                                                               SA.assign(st=SA.canon.map(lambda c: (CTL or {}).get(c, {}).get('statut', 'sans historique'))).groupby('st')}, "retenus_par_championnat": stabilite(SA, 'competition', 15),
                        "jours_sans_selection": sorted(set(T.jour) - set(SA.jour)),
                        "detail_descriptif": {"avant_23_11": comparer(T[T.jour < COUPURE])['seuls']['Sélecteur'],
                                              "depuis_23_11": comparer(T[T.jour >= COUPURE])['seuls']['Sélecteur']}}
@@ -99,6 +109,8 @@ print('\n== A. validation sur le réel (transfert du rejeu), toute la période')
 print('neutralisés, seuls :'); [print(ligne(k, v)) for k, v in out['moteurs_neutralises_seuls'].items()]
 print('mêmes matchs :'); [print(f"   {k:20s} {v['matchs_communs']} matchs | moteur {v['moteur'].get('reussite',0)*100:.1f}% | sélecteur {v['selecteur'].get('reussite',0)*100:.1f}%") for k, v in c['memes_matchs'].items()]
 print('même volume par jour :'); [print(f"   {k:20s} moteur {v['moteur'].get('reussite',0)*100:.1f}% ({v['moteur'].get('n')}) | sélecteur {v['selecteur_meme_volume'].get('reussite',0)*100:.1f}% ({v['selecteur_meme_volume'].get('n')})") for k, v in c['meme_volume_par_jour'].items()]
+print('par marché (réel) :'); [print(f"   {c:24s} {v['n']:4d} {v['reussite']*100:5.1f}% Wilson {v['wilson']*100:5.1f}% | calibration rejeu : {v['calibration_du_marche_rejeu']}") for c, v in out['A_validation']['retenus_par_marche_tous'].items()]
+print('selon la calibration du marché :', {k: (v['n'], v['reussite']) for k, v in out['A_validation']['retenus_selon_calibration_du_marche'].items()})
 print('retenus jouables au dernier relevé :', json.dumps(out['A_validation']['retenus_jouables_au_dernier_releve'], ensure_ascii=False))
 print('A avant / depuis 23/11 :', ligne('', out['A_validation']['detail_descriptif']['avant_23_11']), '|', ligne('', out['A_validation']['detail_descriptif']['depuis_23_11']))
 print('\n== B. sensibilité (mêmes journées que A depuis le 23/11) :', ligne('', out['B_sensibilite']['test']))

@@ -352,6 +352,60 @@ def test_journal_immuable_verifie_et_bilan(tmp_path):
         JO.ajouter([{"type": "run"}], j)
 
 
+# ------------------------------------------------------------------ calibration et contrôle par marché
+def test_calibration_par_marche_et_seuils_propres():
+    from archetype_selector.selecteur import N_MIN_MARCHE, calibration_par_marche, n_min_calibration, seuils_lignes, taux_calibre
+    assert N_MIN_MARCHE == n_min_calibration() == 1801                 # réussite d'un marché mesurée à ± 2 points (IC 95 %)
+    rng = np.random.default_rng(0); n = 4000
+    p = rng.uniform(0.6, 0.85, 2 * n)
+    canon = np.array(["A"] * n + ["B"] * n + ["C"] * 0)
+    g = rng.random(2 * n) < np.where(canon == "A", p, p - 0.05)     # B surestimé de 5 points
+    canon = np.concatenate([canon, ["C"] * 50]); p = np.concatenate([p, np.full(50, 0.8)]); g = np.concatenate([g, np.ones(50, bool)])
+    t = calibration_par_marche(canon, p, g, cible=0.74)
+    assert t["A"]["statut"] == t["B"]["statut"] == "suffisante" and t["C"]["statut"] == "insuffisante" and "seuil" not in t["C"]
+    assert t["B"]["seuil"] > t["A"]["seuil"] + 0.02                    # le marché surestimé doit monter plus haut pour la même fiabilité
+    assert abs(taux_calibre(0.8, t["A"]["paliers"]) - 0.8) < 0.05
+    s = seuils_lignes(np.array(["A", "B", "C", "D"]), t, 0.75, "exclure")
+    assert s[0] == t["A"]["seuil"] and s[1] == t["B"]["seuil"] and np.isinf(s[2]) and np.isinf(s[3])
+    assert seuils_lignes(np.array(["C"]), t, 0.75, "global")[0] == 0.75
+
+
+def test_controle_marches_suspension_et_statuts():
+    from archetype_selector.selecteur import avis_marche, controle_marches
+    canon = np.array(["bon"] * 2000 + ["faible"] * 400 + ["rare"] * 20)
+    p = np.full(len(canon), 0.76)
+    g = np.concatenate([np.arange(2000) % 4 != 0, np.arange(400) % 2 == 0, np.ones(20, bool)])   # 75 %, 50 %, 100 %
+    t = controle_marches(canon, p, g, seuil=0.74, cible=0.74)
+    assert t["bon"]["statut"] == "suffisante" and not t["bon"]["suspendu"]
+    assert t["faible"]["suspendu"] and t["faible"]["borne_haute_retenus"] < 0.74
+    assert t["rare"]["statut"] == "insuffisante" and not t["rare"]["suspendu"]        # peu de données : jamais suspendu sur un hasard
+    assert avis_marche("bon", t)[1] is None and "suspendu" in avis_marche("faible", t)[1]
+    assert avis_marche("rare", t)[0]["statut"] == "insuffisante" and avis_marche("rare", t)[1] is None
+    assert "sans historique" in avis_marche("inconnu", t)[1] and avis_marche("x", None) == (None, None)
+
+
+def test_un_par_match_prefere_le_pari_au_dessus_du_seuil_de_son_marche():
+    P = pd.DataFrame({"match": ["a", "a"], "canon": ["X", "Y"], "cote": [1.3, 1.3]})
+    assert un_par_match(P, np.array([0.76, 0.75])).iloc[0].canon == "X"
+    assert un_par_match(P, np.array([0.76, 0.75]), np.array([0.80, 0.74])).iloc[0].canon == "Y"
+
+
+def test_classement_jour_controle_par_marche(tmp_path):
+    from archetype_selector.__main__ import classement_jour
+    F = S.flux(_flux(tmp_path, {"handicap_0.5": {"domicile": 1.30}}))
+    _sorties(tmp_path, sigma=SIGMA_1N)
+    chemin = _modele(tmp_path, 0.5); d = json.loads(open(chemin, encoding="utf-8").read())
+    base = {"n": 500, "reussite": 0.75, "wilson": 0.71, "retenus": 400, "reussite_retenus": 0.75, "borne_haute_retenus": 0.79}
+    for table, retenu, attendu in (({"1N": {**base, "statut": "insuffisante", "suspendu": False}}, True, None),
+                                   ({"1N": {**base, "statut": "suffisante", "reussite_retenus": 0.6, "borne_haute_retenus": 0.65, "suspendu": True}}, False, "marché suspendu"),
+                                   ({}, False, "marché sans historique")):
+        d["controle_marches"] = table; open(chemin, "w", encoding="utf-8").write(json.dumps(d))
+        r = classement_jour("2026-12-10", F, chemin, racine=str(tmp_path), maintenant=MAINTENANT)["classement"][0]
+        assert r["retenu"] == retenu and (attendu is None or r["motif"].startswith(attendu))
+        if table:
+            assert r["calibration_marche"]["statut"] == table["1N"]["statut"] and r["calibration_marche"]["n"] == 500
+
+
 def test_modele_de_production_present_et_lisible():
     from archetype_selector.__main__ import MODELE, charger_modele
     if not os.path.exists(MODELE):
@@ -359,3 +413,5 @@ def test_modele_de_production_present_et_lisible():
     m, d, sha = charger_modele()
     assert 0.5 < d["seuil"] < 1 and d["reference"] and m.coef is not None and len(sha) == 64
     assert "Omega" not in d["moteurs_calibres"] and "Sigma Europe" not in d["moteurs_calibres"]
+    t = d["controle_marches"]
+    assert {"12", "1N", "total_plus_1.5"} <= {m for m, v in t.items() if v["statut"] == "suffisante"}

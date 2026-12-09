@@ -4,7 +4,7 @@ Branche `selector/archetype-selector` : main (`a82fb39`) plus l'audit `audit/tic
 moteur, aucune page et aucun workflow ne sont modifiés ; le sélecteur n'est branché sur rien.
 
 - Code : `archetype_selector/`
-- Tests : `tests/test_archetype_selector.py` (24 tests)
+- Tests : `tests/test_archetype_selector.py` (28 tests)
 - Étude reproductible : `etudes/selector_2026_12/`
 - Résultats complets : `resultats_rejeu.json`, `resultats_reel.json`
 
@@ -37,6 +37,8 @@ moteur, aucune page et aucun workflow ne sont modifiés ; le sélecteur n'est br
 10. **Omega et Sigma Europe sont neutralisés.** Un moteur est « calibré » s'il a des pronostics réglés dans chacune des périodes de validation du modèle ; Omega et Sigma Europe n'ont aucun historique dans le rejeu. Ils n'entrent ni dans l'accord, ni dans les désaccords, ni dans la meilleure cote. Un pari proposé par eux seuls est affiché, sans probabilité, et jamais retenu.
 11. **La cote retenue est vérifiée chez BetPawa** : c'est la meilleure cote d'un marché équivalent dans le dernier relevé BetPawa du flux (`data/archive_test`), à condition que ce relevé soit antérieur au moment de la sélection et au coup d'envoi. Le classement donne le marché BetPawa exact, la cote, l'heure du relevé et le fichier source. Sans cote vérifiable, ou sous 1,26 : le pari n'est pas éligible, avec son motif.
 
+12. **Il contrôle chaque marché séparément** (section « Calibration par marché »). Chaque pronostic affiche l'historique de son marché : nombre de pronostics réglés prédits hors échantillon, réussite, borne basse de Wilson, et statut de calibration (« suffisante » à partir de 1 801 pronostics, « insuffisante » en dessous : aucun taux fiable n'est alors annoncé). Un marché sans historique n'est jamais retenu. Un marché dont les retenus passés sont nettement sous la référence (borne haute à 95 % sous la cible) est suspendu.
+
 Commandes (aucune n'est branchée sur une page ou un workflow) :
 
 | Commande | Effet |
@@ -44,6 +46,7 @@ Commandes (aucune n'est branchée sur une page ou un workflow) :
 | `python -m archetype_selector classement --jour AAAA-MM-JJ` | affiche le classement complet du jour, n'écrit rien |
 | `python -m archetype_selector geler --jour AAAA-MM-JJ` | écrit `data/selector/classement.json` et ajoute le gel au journal immuable `data/selector/journal.jsonl` |
 | `python -m archetype_selector verifier` | contrôle le journal : chaîne d'empreintes, gel avant chaque coup d'envoi, retenus éligibles et au-dessus du seuil |
+| `python -m archetype_selector calibrer --predictions wf_selecteur.pkl` | contrôle par marché sur les prédictions hors échantillon du rejeu → `controle_marches` de `modele.json` |
 | `python -m archetype_selector bilan` | règle le dernier pronostic gelé avant le coup d'envoi de chaque match → `data/selector/bilan.json` |
 
 Le classement contient tous les matchs du jour pas encore commencés (ceux déjà commencés sont écartés et listés), un pronostic par match : rang, probabilité, cote BetPawa vérifiée, moteurs d'accord, moteurs opposés, moteurs neutralisés, motif d'exclusion, entrées des moteurs avec leurs empreintes, et la mention retenu ou non.
@@ -122,9 +125,9 @@ Le classement sait donc ordonner, mais l'écart entre le haut et le bas reste fa
 
 | Test | Sélecteur | Par jour | Wilson | IC 95 % (jours) | Cote | Témoin « cote seule » |
 |---|---|---|---|---|---|---|
-| **A, toute la période (la validation)** | **75,5 %** sur 711 | 22,9 | 72,2 % | 72,0-78,1 % | 1,27 | 75,1 % |
-| A, avant le 23/11 (descriptif) | 74,1 % sur 262 | 17,5 | 68,4 % | 67,8-79,3 % | 1,27 | 75,0 % |
-| A, depuis le 23/11 (descriptif) | 76,4 % sur 449 | 28,1 | 72,2 % | 72,2-78,8 % | 1,27 | 75,1 % |
+| **A, toute la période (la validation)** | **75,7 %** sur 707 | 22,8 | 72,4 % | 72,3-78,2 % | 1,27 | 75,1 % |
+| A, avant le 23/11 (descriptif) | 74,2 % sur 260 | 17,3 | 68,6 % | 68,3-79,2 % | 1,27 | 75,0 % |
+| A, depuis le 23/11 (descriptif) | 76,5 % sur 447 | 27,9 | 72,4 % | 72,5-79,1 % | 1,27 | 75,1 % |
 | B, sensibilité, mêmes journées que la ligne précédente | 73,6 % sur 870 | 54,4 | 70,5 % | 70,6-76,8 % | 1,29 | 72,2 % |
 
 Moteurs seuls sur toute la période (A) :
@@ -138,9 +141,10 @@ Moteurs seuls sur toute la période (A) :
 | Omega (neutralisé) | 67,2 % | 3 072 | 1,43 |
 | Sigma Europe (neutralisé) | 33,3 % | 3 | 1,28 |
 
-Mêmes matchs (A), moteur contre sélecteur : Verdict 71,2 % contre 75,6 % (700 matchs) ; Catégories 69,6 % contre 76,6 % (222) ; Sigma 65,0 % contre 66,7 % (15).
+Mêmes matchs (A), moteur contre sélecteur : Verdict 71,1 % contre 75,7 % (696 matchs) ; Catégories 69,5 % contre 76,5 % (221) ; Sigma 65,0 % contre 66,7 % (15).
+Avec le contrôle par marché (section suivante), A passe de 75,5 % sur 711 à 75,7 % sur 707.
 
-**Jouabilité réelle des retenus.** Sur les 711 retenus, 701 ont un relevé BetPawa pris avant le coup d'envoi (le matin du match). Dans ce relevé, **147 (21 %) n'étaient plus jouables** : leur meilleure cote était passée sous 1,26 (baisse médiane de 0,02) ; 3 marchés n'y figuraient plus. Les 551 encore jouables ont gagné à 75,7 % (Wilson 71,9 %). Les retenus étant pris tout près de 1,26 (cote moyenne 1,27), une petite baisse de cote suffit à les rendre injouables : il faut jouer tôt, et la vérification de la cote au moment de la sélection est indispensable.
+**Jouabilité réelle des retenus.** Sur les retenus, 697 ont un relevé BetPawa pris avant le coup d'envoi (le matin du match). Dans ce relevé, **149 sur 697 (21 %) n'étaient plus jouables** : leur meilleure cote était passée sous 1,26 (baisse médiane de 0,02), ou, pour quelques-uns, le marché n'y figurait plus. Les 548 encore jouables ont gagné à 75,9 % (Wilson 72,2 %). Les retenus étant pris tout près de 1,26 (cote moyenne 1,27), une petite baisse de cote suffit à les rendre injouables : il faut jouer tôt, et la vérification de la cote au moment de la sélection est indispensable.
 
 ## Finalisation du 09/12 : corrections et avant / après
 
@@ -155,6 +159,37 @@ Mêmes matchs (A), moteur contre sélecteur : Verdict 71,2 % contre 75,6 % (700 
 | 8. Sorties du jour | `geler` : classement complet, retenus, journal immuable ; `verifier`, `bilan` | premier gel le 09/12 à 12:37 UTC pour le 10/12 : 34 matchs, 13 retenus, journal valide |
 
 Le rejeu (section précédente) ne change pas : Omega et Sigma Europe n'y figurent pas, et le modèle réappris est identique coefficient pour coefficient (seule la liste des moteurs calibrés est ajoutée à `modele.json`).
+
+## Calibration par marché (09/12)
+
+**La question.** Une victoire sèche, une double chance, un +1,5 but ou un BTTS n'ont pas la même probabilité. Le sélecteur leur applique-t-il un taux commun ?
+
+**Ce que fait le code.** La probabilité estimée est propre à chaque pronostic : elle part de la cote BetPawa du marché, et le modèle a un effet propre à chaque marché canonique (les paris équivalents, comme handicap +0,5 domicile et double chance 1X, sont réunis car ils gagnent sur exactement les mêmes scores). Ce qui est commun, c'est l'exigence : chaque pronostic retenu doit avoir une chance de gagner au moins égale à celle du meilleur moteur seul. Une victoire sèche n'est retenue que si sa cote la rend aussi sûre qu'une double chance retenue. La faiblesse réelle était ailleurs : la calibration (probabilité annoncée contre réussite réelle) n'était vérifiée que tous marchés confondus.
+
+**Test, en chronologique strict** (`calibration_marches.py`). Rejeu 2014-25, 12 saisons. Pour chaque saison, l'historique de calibration est fait des prédictions hors échantillon des saisons d'avant uniquement. Cinq règles, toutes gelées avant la saison testée :
+
+| Règle | Réussite | Retenus par jour | **Gagnants par jour** | Pire marché (≥ 300 retenus) | Marchés nettement sous la cible |
+|---|---|---|---|---|---|
+| **G0 : seuil global (actuel)** | 74,95 % | 16,8 | **12,6** | 73,1 % | 0 |
+| **G0 + contrôle par marché (retenu)** | 74,97 % | 16,7 | **12,6** | 73,1 % | 0 |
+| G : seuil global, historique long | 75,25 % | 14,4 | 10,8 | 73,1 % | 0 |
+| M : seuil propre à chaque marché ; marché insuffisant exclu | 75,11 % | 12,6 | 9,5 | 74,6 % | 0 |
+| Mg : seuil propre à chaque marché ; marché insuffisant au seuil global | 75,32 % | 15,0 | 11,3 | 73,8 % | 0 |
+| R : cible et seuil propres à chaque marché | 75,22 % | 13,2 | 9,9 | 73,5 % | 0 |
+
+Ce que montrent ces chiffres :
+1. **Les modèles actuels sont déjà calibrés marché par marché, au niveau du bruit.** L'erreur entre la réussite annoncée et la réussite réelle, par marché et par saison, est de 1,87 point avec la probabilité du modèle, pour un bruit d'échantillonnage attendu de 1,88 point. Une courbe de calibration propre à chaque marché fait **pire** hors échantillon : 2,17 points. Elle apprend le hasard.
+2. **Les écarts entre marchés ne se répètent pas.** Corrélation de l'écart (réussite moins probabilité) entre 2011-17 et 2018-25 : 0,09 pour les retenus, −0,12 pour tous les pronostics. Le test de calibration par marché est compatible avec le hasard (χ² = 32,4 pour 25 marchés). La fourchette de 73,4 à 77,8 % est surtout du bruit.
+3. **Des seuils propres à chaque marché coûtent des gagnants** : de 1,3 à 3,2 gagnants par jour en moins, pour au plus 0,4 point de réussite en plus.
+4. **Il faut 1 801 pronostics réglés pour mesurer la réussite d'un marché à ± 2 points près.** Avec 15 saisons de rejeu, 12 marchés sur 40 les ont. Les retenus des autres marchés ont gagné **75,3 % sur 10 921**, plus que ceux des marchés bien fournis (74,8 %) : les exclure ferait perdre de bons pronostics sans gain de fiabilité.
+5. **Un garde-fou par marché sert, lui** : suspendre un marché dont les retenus passés sont nettement sous la cible (borne haute à 95 % sous la cible). Il ne s'est déclenché que sur deux marchés, toujours les mêmes de saison en saison (N2 & +1,5 buts ; +2,5 buts), dont les retenus suspendus gagnaient 71,5 %.
+
+**Ce qui est en place.**
+- Probabilité propre à chaque pronostic (cote du marché, effet du marché) et exigence commune de fiabilité : inchangées, car c'est ce qui donne le plus de gagnants à fiabilité égale.
+- Contrôle par marché (`controle_marches` dans `modele.json`, calculé sur les 88 863 pronostics hors échantillon du rejeu 2011-25) : statut de calibration, réussite et Wilson de chaque marché, affichés sur chaque pronostic ; marché sans historique jamais retenu ; marché nettement sous la cible suspendu (aujourd'hui : `1N & -2,5 buts`, 2 retenus passés, 2 perdus).
+- Les seuils par marché (M, Mg, R) restent dans la bibliothèque (`calibration_par_marche`, `seuils_lignes`) et dans l'étude, pour être réévalués quand l'historique grandira.
+
+**Sur le réel** (A, 707 retenus), aucun marché n'a assez de pronostics pour être jugé seul : le plus fourni, la double chance 12, en a 134 (73,1 %, Wilson 65,1 %). Les retenus des marchés à calibration insuffisante y gagnent 77,8 % (126), ceux des marchés suffisants 75,2 % (581). Détail complet : `resultats_reel.json`, clé `retenus_par_marche_tous`.
 
 ## 4. D'où vient le gain (à lire avant toute décision)
 
@@ -181,6 +216,7 @@ Le rejeu (section précédente) ne change pas : Omega et Sigma Europe n'y figure
   - Sigma et Élites ont été réglés sur 2021-26. Quand ces saisons servent de validation (tests 2023 et 2024), la pénalité choisie devient faible, et 2024 tombe à 73,3 %, la pire saison. La période propre 2017-20 est la référence.
   - Verdict utilise des règles et un modèle xG appris sur le flux de 2026.
   - La matrice de Best sélection a été réglée sur des résultats réels de 2026.
+- **Calibration par marché limitée par le volume.** 28 marchés sur 40 ont moins de 1 801 pronostics dans le rejeu : leur réussite propre n'est pas connue à ± 2 points. Ils sont signalés comme tels, pas exclus, car leurs retenus ont gagné au moins autant que les autres.
 - **Validation peu sensible à la pénalité.** Les pertes de validation varient à la 5e décimale. Les effets des moteurs ne sont pas mesurables au-delà de la cote, d'où des pénalités très fortes (jusqu'à la plus forte de la grille dans le test B).
 - **La référence dépend des moteurs présents.** En réel seul (B), seul Verdict a un historique dans les deux semaines de validation : il devient la référence (68,3 %), donc le seuil est plus bas et le volume plus grand (54 par jour). Le modèle de production garde la référence du rejeu : Sigma, 74,2 %, seuil 0,738.
 

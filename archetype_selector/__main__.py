@@ -6,6 +6,7 @@
     python -m archetype_selector verifier                         contrôle du journal (chaîne d'empreintes, horodatages, seuils)
     python -m archetype_selector bilan                            pronostics gelés réglés avec les scores réels -> data/selector/bilan.json
     python -m archetype_selector apprendre --pronostics FICHIER   modèle appris sur un rejeu -> data/selector/modele.json
+    python -m archetype_selector calibrer --predictions FICHIER   contrôle par marché sur les prédictions hors échantillon du walk-forward
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ import pandas as pd
 from . import candidats as K, journal as JO, sources as S
 from .apprentissage import apprendre, vers_json
 from .modele import Modele
-from .selecteur import AUCUNE, classement, sortie_jour
+from .selecteur import AUCUNE, avis_marche, classement, controle_marches, sortie_jour, un_par_match
 
 DOSSIER = os.path.join(S.RACINE, "data", "selector")
 MODELE = os.path.join(DOSSIER, "modele.json")
@@ -57,6 +58,19 @@ def verifier_cotes(P: pd.DataFrame, F: dict, maintenant: dt.datetime) -> pd.Data
     return P
 
 
+def appliquer_controle_marches(P: pd.DataFrame, table: dict | None) -> pd.DataFrame:
+    """Contrôle par marché (modele.json) : marché sans historique ou suspendu -> non éligible, avec son motif ; sinon la calibration du
+    marché (n, réussite, Wilson, statut « suffisante » ou « insuffisante ») est jointe au pronostic, pour être affichée."""
+    if table is None:
+        return P
+    P = P.copy(); info, motif = [], []
+    for c, el, mo in zip(P.canon, P.eligible, P.motif):
+        i, m = avis_marche(c, table); info.append(i)
+        motif.append(mo if mo or not m else m)
+    P["calibration_marche"] = info; P["motif"] = motif; P["eligible"] = P.motif.isna()
+    return P
+
+
 def _entrees(C: pd.DataFrame) -> dict:
     cols = [c for c in ("moteur", "marche", "cote", "avis", "gele_le", "cote_prise_le", "empreinte", "source", "versions") if c in C]
     return {k: g[cols].to_dict("records") for k, g in C.groupby(["match", "sig"], sort=False)}
@@ -81,6 +95,7 @@ def classement_jour(jour: str, F: dict | None = None, chemin_modele: str = MODEL
     if P.empty:
         return {**base, "seuil": d["seuil"], "reference": ref, "retenus": 0, "message": AUCUNE, "classement": []}
     P = verifier_cotes(P, F, maintenant)
+    P = appliquer_controle_marches(P, d.get("controle_marches"))
     E = _entrees(C)
     P["entrees"] = [E.get((a, b), []) for a, b in zip(P.match, P.sig)]
     for c in ("domicile", "exterieur", "coup_d_envoi_utc"):
@@ -105,7 +120,9 @@ def _afficher(out):
     for r in out["classement"]:
         p = "   -  " if r["probabilite"] is None else f"{r['probabilite']:.3f}"
         print(f"{'RETENU ' if r['retenu'] else '       '}{r['rang']:3d}. {r['domicile']} - {r['exterieur']} | {r['marche']} @ {r['cote']} | p = {p} | "
-              f"{r['moteurs'] or '-'}" + (f" | {r['motif']}" if r.get("motif") else ""))
+              f"{r['moteurs'] or '-'}" + (f" | {r['motif']}" if r.get("motif") else "")
+              + (f" | calibration du marché insuffisante (n = {r['calibration_marche']['n']})"
+                 if (r.get("calibration_marche") or {}).get("statut") == "insuffisante" else ""))
 
 
 def main(argv=None):
@@ -116,6 +133,7 @@ def main(argv=None):
     v = sp.add_parser("verifier"); v.add_argument("--journal", default=JO.CHEMIN)
     b = sp.add_parser("bilan"); b.add_argument("--journal", default=JO.CHEMIN); b.add_argument("--sortie", default=os.path.join(DOSSIER, "bilan.json"))
     p = sp.add_parser("apprendre"); p.add_argument("--pronostics", required=True); p.add_argument("--sortie", default=MODELE)
+    k = sp.add_parser("calibrer"); k.add_argument("--predictions", required=True); k.add_argument("--modele", default=MODELE)
     args = a.parse_args(argv)
     os.makedirs(DOSSIER, exist_ok=True)
     if args.cmd in ("classement", "geler"):
@@ -131,6 +149,16 @@ def main(argv=None):
     elif args.cmd == "bilan":
         r = JO.bilan(S.flux(), args.journal); _ecrire(r, args.sortie)
         print(json.dumps({k: v for k, v in r.items() if k != "pronostics"}, ensure_ascii=False, indent=1))
+    elif args.cmd == "calibrer":
+        d = json.load(open(args.modele, encoding="utf-8")); W = pd.read_pickle(args.predictions); W = W[W.gagne.notna()]
+        U = un_par_match(W, W.p.values)
+        d["controle_marches"] = controle_marches(U.canon.values, U.p.values, U.gagne.astype(float).values, d["seuil"], d["reference_reussite"])
+        d["origine_controle_marches"] = (f"prédictions hors échantillon du walk-forward, saisons {int(W.saison.min())}-{int(W.saison.max())} "
+                                         f"({len(U)} pronostics, un par match), seuil {d['seuil']}, cible {d['reference_reussite']}")
+        _ecrire(d, args.modele)
+        t = d["controle_marches"]
+        print(d["origine_controle_marches"]); print(f"{sum(v['statut'] == 'suffisante' for v in t.values())} marchés à calibration suffisante sur {len(t)} ; "
+                                                 f"suspendus : {[m for m, v in t.items() if v['suspendu']]}")
     elif args.cmd == "apprendre":
         P = pd.read_pickle(args.pronostics); dern = [int(x) for x in sorted(P.saison.unique())[-3:]]
         A = apprendre(P, dern)

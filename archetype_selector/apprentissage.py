@@ -7,7 +7,7 @@ import pandas as pd
 
 from .candidats import BIT_MOTEUR, MOTEURS
 from .modele import Modele, choisir_lambda
-from .selecteur import apprendre_seuil, reference, un_par_match
+from .selecteur import apprendre_seuil, controle_marches, reference, un_par_match
 
 
 def moteurs_calibres(P: pd.DataFrame, periodes_validation: list[int]) -> list[str]:
@@ -29,9 +29,11 @@ def apprendre(P: pd.DataFrame, periodes_validation: list[int]) -> dict:
     ref_nom, ref_taux, det = reference(V)
     U = un_par_match(V, q.loc[V.index].values)
     seuil = apprendre_seuil(U.p.values, U.gagne.values, ref_taux)
+    ctl = controle_marches(U.canon.values, U.p.values, U.gagne.astype(float).values, seuil, ref_taux)
     m = Modele(lam).ajuster(P)
     return {"modele": m, "lambda": lam, "moteurs_calibres": moteurs_calibres(P, periodes_validation), "pertes": pertes, "reference": ref_nom, "reference_reussite": ref_taux,
-            "moteurs_validation": det, "seuil": seuil, "retenus_validation": int((U.p >= seuil).sum()),
+            "moteurs_validation": det, "seuil": seuil, "controle_marches": ctl,
+            "origine_controle_marches": f"périodes de validation {periodes_validation}", "retenus_validation": int((U.p >= seuil).sum()),
             "reussite_retenus_validation": float(U[U.p >= seuil].gagne.astype(float).mean()) if (U.p >= seuil).any() else None}
 
 
@@ -40,4 +42,5 @@ def vers_json(A: dict, origine: str) -> dict:
             "retenus_validation": A["retenus_validation"], "reussite_retenus_validation": A["reussite_retenus_validation"],
             "pertes_validation": {str(k): round(v, 5) for k, v in A["pertes"].items()},
             "moteurs_validation": {k: {kk: round(vv, 4) for kk, vv in v.items()} for k, v in A["moteurs_validation"].items()},
+            "controle_marches": A["controle_marches"], "origine_controle_marches": A["origine_controle_marches"],
             "modele": A["modele"].vers_json()}
