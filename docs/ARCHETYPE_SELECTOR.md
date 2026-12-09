@@ -4,7 +4,7 @@ Branche `selector/archetype-selector` : main (`a82fb39`) plus l'audit `audit/tic
 moteur, aucune page et aucun workflow ne sont modifiés ; le sélecteur n'est branché sur rien.
 
 - Code : `archetype_selector/`
-- Tests : `tests/test_archetype_selector.py` (33 tests)
+- Tests : `tests/test_archetype_selector.py` (35 tests)
 - Étude reproductible : `etudes/selector_2026_12/`
 - Résultats complets : `resultats_rejeu.json`, `resultats_reel.json`
 
@@ -26,10 +26,12 @@ moteur, aucune page et aucun workflow ne sont modifiés ; le sélecteur n'est br
    - La force de ce rappel est choisie par **validation chronologique** : on apprend sur les saisons d'avant et on mesure sur la suivante, trois fois.
    - Un effet qui ne se répète pas d'une période à l'autre est donc effacé. C'est ce qui fait primer la performance répétée sur l'accord ponctuel.
 5. **Il classe chaque jour tous les pronostics jouables** (cote de 1,26 ou plus), **un seul par match**, du plus probable au moins probable (`selecteur.py`).
-6. **Il retient seulement ceux qui sont aussi fiables que le meilleur moteur seul.** Aucun chiffre n'est fixé à la main :
-   - **Référence :** la réussite du moteur seul qui a la plus haute borne basse de Wilson sur les saisons de validation. La borne basse évite de suivre un petit échantillon chanceux.
-   - **Seuil :** la probabilité estimée à partir de laquelle la réussite réelle passée atteint cette référence. Elle est mesurée par une calibration isotonique, sans paramètre.
-   - **Volume :** aucun nombre imposé. Un jour sans pronostic au-dessus du seuil affiche : « Aucune sélection retenue : aucun pronostic du jour n'atteint la fiabilité du meilleur moteur seul. »
+6. **Il retient le plus de gagnants par jour sans dégrader la fiabilité** (règle « ensemble + plancher », depuis le 09/12 ; section « Productivité »). Aucun chiffre n'est fixé à la main :
+   - **Cible :** la réussite du moteur seul qui a la plus haute borne basse de Wilson sur les saisons de validation (aujourd'hui Sigma, 74,2 %). La borne basse évite de suivre un petit échantillon chanceux.
+   - **Seuil :** le plus grand volume dont la réussite d'ENSEMBLE passée atteint encore cette cible.
+   - **Plancher :** aucun retenu dont la réussite réelle passée, à sa probabilité (calibration isotonique), est sous celle du meilleur autre moteur qui propose un vrai volume (aujourd'hui Catégories, 69,7 %) : rien de moins fiable que ce qu'un moteur propose déjà seul.
+   - **Volume :** aucun nombre imposé. Un jour sans pronostic au-dessus du seuil affiche : « Aucune sélection retenue : aucun pronostic du jour n'atteint le seuil de fiabilité du sélecteur. »
+   - L'ancienne règle (chaque pronostic, pris seul, aussi fiable que le meilleur moteur) reste calculée (`seuil_unitaire`) pour comparaison.
 
 7. **Il ne garde que des entrées horodatées** (`sources.py`). Chaque pronostic des journaux doit porter son heure de gel (`gele_le`) et l'heure du coup d'envoi (`coup_d_envoi_utc`), le gel strictement avant le coup d'envoi ; sinon il est rejeté, avec son motif. Après une rupture de la chaîne d'empreintes d'un journal, plus rien n'en est accepté.
 8. **Il garde la trace de chaque version gelée.** Chaque entrée garde l'empreinte de la version dont elle vient (celle du journal, sinon le SHA-256 de la ligne brute), sa source (fichier et ligne) et le nombre de versions gelées du même pari ; la dernière version gelée avant le coup d'envoi est celle utilisée.
@@ -44,9 +46,9 @@ Commandes (aucune n'est branchée sur une page ou un workflow) :
 | Commande | Effet |
 |---|---|
 | `python -m archetype_selector classement --jour AAAA-MM-JJ` | affiche le classement complet du jour, n'écrit rien |
-| `python -m archetype_selector geler --jour AAAA-MM-JJ` | écrit `data/selector/classement.json` et ajoute le gel au journal immuable `data/selector/journal.jsonl` |
+| `python -m archetype_selector geler --jour AAAA-MM-JJ [--sortie FICHIER]` | écrit le classement (par défaut `data/selector/classement.json`) et ajoute le gel au journal immuable `data/selector/journal.jsonl` |
 | `python -m archetype_selector verifier` | contrôle le journal : chaîne d'empreintes, gel avant chaque coup d'envoi, retenus éligibles et au-dessus du seuil |
-| `python -m archetype_selector calibrer --predictions wf_selecteur.pkl` | contrôle par marché sur les prédictions hors échantillon du rejeu → `controle_marches` de `modele.json` |
+| `python -m archetype_selector calibrer --predictions wf_selecteur.pkl` | seuil (règle ensemble + plancher) et contrôle par marché sur les prédictions hors échantillon du rejeu → `modele.json` |
 | `python -m archetype_selector bilan` | règle le dernier pronostic gelé avant le coup d'envoi de chaque match → `data/selector/bilan.json` |
 
 Le classement contient tous les matchs du jour pas encore commencés (ceux déjà commencés sont écartés et listés), un pronostic par match : rang, probabilité, cote BetPawa vérifiée, moteurs d'accord, moteurs opposés, moteurs neutralisés, motif d'exclusion, entrées des moteurs avec leurs empreintes, et la mention retenu ou non.
@@ -123,6 +125,8 @@ Le classement sait donc ordonner, mais l'écart entre le haut et le bas reste fa
 
 ### Réel, vraies cotes BetPawa (après les corrections du 09/12)
 
+Chiffres de la règle de seuil unitaire d'origine. Avec la règle « ensemble + plancher » en place depuis le 09/12 : 74,4 % sur 1 277 retenus, 950 gagnants au lieu de 537 (section « Productivité »).
+
 | Test | Sélecteur | Par jour | Wilson | IC 95 % (jours) | Cote | Témoin « cote seule » |
 |---|---|---|---|---|---|---|
 | **A, toute la période (la validation)** | **75,5 %** sur 711 | 22,9 | 72,2 % | 72,0-78,1 % | 1,27 | 75,1 % |
@@ -159,6 +163,44 @@ Le garde-fou du commit 7aa1294 faisait passer A à 75,7 % sur 707 en écartant 5
 | 8. Sorties du jour | `geler` : classement complet, retenus, journal immuable ; `verifier`, `bilan` | premier gel le 09/12 à 12:37 UTC pour le 10/12 : 34 matchs, 13 retenus, journal valide |
 
 Le rejeu (section précédente) ne change pas : Omega et Sigma Europe n'y figurent pas, et le modèle réappris est identique coefficient pour coefficient (seule la liste des moteurs calibrés est ajoutée à `modele.json`).
+
+## Productivité : le plus de gagnants par jour (09/12)
+
+**Objectif.** Proposer chaque jour le plus grand nombre possible de pronostics réellement gagnants et jouables, en gardant un taux de réussite élevé et stable. L'ordre de priorité : gagnants par jour, puis réussite, puis stabilité, puis disponibilité aux cotes acceptables (1,26 au minimum).
+
+**Le défaut de la règle d'origine.** Elle exigeait que CHAQUE retenu, pris seul, soit aussi fiable que le meilleur moteur (74,2 %). Elle écartait ainsi des pronostics à 72-74 % de réussite réelle : des gagnants perdus pour quelques dixièmes de point.
+
+**Walk-forward 2014-25** (`productivite.py` ; 12 saisons, 2 622 jours ; chaque seuil gelé avant sa saison, sur l'historique hors échantillon des saisons d'avant) :
+
+| Règle | Retenus/jour | **Gagnants/jour** | Réussite | Wilson | Cote | Pire / meilleure saison | Pire championnat (≥ 200) | Pire marché (≥ 300) | Jours sans sélection |
+|---|---|---|---|---|---|---|---|---|---|
+| Unitaire (d'origine) | 16,8 | 12,6 | 74,95 % | 74,5 % | 1,272 | 73,3 / 76,1 % | Bundesliga 72,7 % | handicap −1,5 ext. 73,1 % | 153 |
+| Ensemble seul | 24,3 | 18,0 | 74,28 % | 73,9 % | 1,281 | 73,1 / 75,2 % | Bundesliga 72,1 % | +2,5 buts 70,1 % | 31 |
+| **Ensemble + plancher (retenue)** | **23,9** | **17,8** | **74,35 %** | 74,0 % | **1,280** | 73,1 / 75,2 % | Bundesliga 72,5 % | +2,5 buts 70,2 % | 34 |
+
+- **+41 % de gagnants par jour** (17,8 contre 12,6) pour 0,6 point de réussite en moins.
+- **Stabilité tenue.** La pire saison passe de 73,3 à 73,1 %. L'écart entre championnats se resserre (écart-type de 0,90 à 0,75 point), et celui entre marchés aussi (de 1,14 à 0,99 point). Les journées faibles (sous 60 % avec au moins 5 retenus) restent dans la même proportion : 8,7 % des journées, contre 8,6 %. Les jours sans sélection tombent de 153 à 34.
+- **Cotes plus jouables.** La cote moyenne monte de 1,272 à 1,280, et la part des retenus sous 1,30 baisse de 94 % à 81 % : moins de retenus collés au minimum de 1,26.
+- Le plancher ne coûte que 0,2 gagnant par jour par rapport à « ensemble seul ». Il empêche, certaines saisons, de descendre jusqu'à des pronostics à 60 % de probabilité.
+
+**Réel A** (journaux gelés, vraies cotes BetPawa, mêmes journées et mêmes entrées ; seuil gelé avant la période) :
+
+| Règle | Retenus | Réussite | Wilson | Gagnants | Cote | Gagnants encore jouables au dernier relevé |
+|---|---|---|---|---|---|---|
+| Unitaire (d'origine) | 711 | 75,5 % | 72,2 % | 537 | 1,270 | 417 |
+| **Ensemble + plancher** | 1 277 | 74,4 % | 71,9 % | **950** | 1,284 | **809** |
+
+Sur le réel : 77 % de gagnants en plus, et presque deux fois plus de gagnants encore jouables au dernier relevé avant le match. Les retenus encore jouables y passent de 79 % à 87 % des retenus vérifiables, car leurs cotes sont moins collées à 1,26. Mêmes matchs : Verdict 69,6 % contre 74,3 % pour le sélecteur (1 254 matchs) ; Catégories 71,0 % contre 76,0 % (375).
+
+**Ce qui est en place.** `modele.json` : `regle_seuil` = `ensemble+plancher`, `seuil` 0,7141 (au lieu de 0,7381), `plancher` 0,6967, `seuil_unitaire` gardé pour comparaison. Sur tout l'historique hors échantillon 2011-25, ce seuil retient 81 178 pronostics sur 88 863, à 74,22 %. Le contrôle par marché compare désormais chaque marché au plancher (un marché est réellement faible si ses retenus sont, de façon significative et répétée, moins fiables que ce qu'un moteur propose seul) ; aucun ne l'est aujourd'hui. Si aucun autre moteur n'a de volume (cas du test B), le plancher est la cible elle-même : la règle redevient unitaire, prudente.
+
+## Exécution automatique (09/12)
+
+Workflow `.github/workflows/selector.yml`, nouveau et indépendant : aucun moteur, aucune page, aucun autre workflow n'est modifié.
+- **Déclenchement :** juste après « Calibration P1 (mode parallèle) », qui publie la page d'Analyse Verdict, elle-même lancée après le pipeline quotidien ; ou à la main (Actions > ARCHETYPE Selector > Run workflow). Même groupe de concurrence que les autres workflows qui publient : jamais deux commits simultanés sur `main`.
+- **Étapes :** tests du sélecteur ; gel d'aujourd'hui et de demain, à l'heure de Douala (`data/selector/classements/AAAA-MM-JJ.json`, et `classement.json` pour aujourd'hui) ; vérification du journal, qui fait échouer le workflow s'il est altéré ; bilan (`bilan.json`).
+- **Écriture :** uniquement `data/selector/` (vérifié par un test).
+- Essai à blanc, dans un environnement propre avec seulement pandas, numpy et pytest : tests verts, deux gels ajoutés, journal valide.
 
 ## Calibration par marché (09/12)
 
@@ -262,6 +304,6 @@ Fichiers : `garde_fou_marches.py` → `resultats_garde_fou_marches.json`.
 
 ## 6. Avant toute mise en production
 
-1. Lancer chaque matin, après la mise à jour des moteurs et du flux : `python -m archetype_selector geler --jour AAAA-MM-JJ`, puis `verifier`. Le gel peut être refait dans la journée : chaque gel s'ajoute au journal, et le bilan prend le dernier gel avant chaque coup d'envoi.
-2. Après les matchs : `python -m archetype_selector bilan`. Comparer sur ces jours réels, gelés, le sélecteur à chaque moteur. C'est le seul test sans aucune contamination ni cote reconstruite.
+1. Le gel quotidien est automatique (section « Exécution automatique »). Il peut être relancé à la main : chaque gel s'ajoute au journal, et le bilan prend le dernier gel avant chaque coup d'envoi.
+2. Suivre `data/selector/bilan.json` : gagnants par jour, réussite et cotes des pronostics gelés, sur des jours réels. C'est le seul test sans aucune contamination ni cote reconstruite.
 3. Décider ensuite, avec Patrick, s'il remplace ou complète le Ticket Accord.

@@ -16,7 +16,7 @@ import pandas as pd
 from .candidats import presence
 from .modele import Modele, wilson
 
-AUCUNE = "Aucune sélection retenue : aucun pronostic du jour n'atteint la fiabilité du meilleur moteur seul."
+AUCUNE = "Aucune sélection retenue : aucun pronostic du jour n'atteint le seuil de fiabilité du sélecteur."
 
 
 def un_par_match(P: pd.DataFrame, p: np.ndarray, seuils: np.ndarray | None = None) -> pd.DataFrame:
@@ -77,6 +77,48 @@ def probas(P: pd.DataFrame, modele: Modele) -> np.ndarray:
     """Probabilité estimée de chaque pronostic ; vide (NaN) pour un pronostic non éligible (moteur non calibré seul, cote non vérifiée)."""
     p = modele.proba(P) if len(P) else np.array([])
     return np.where(P.eligible.values.astype(bool), p, np.nan) if "eligible" in P else p
+
+
+def seuil_ensemble(p: np.ndarray, gagne: np.ndarray, cible: float) -> float:
+    """Plus petit seuil s dont la réussite D'ENSEMBLE des pronostics passés (p >= s) atteint encore la cible : le plus grand volume,
+    donc le plus de gagnants, sans que la fiabilité de l'ensemble passe sous celle du meilleur moteur seul. -> 1.0 si aucun."""
+    p = np.asarray(p, float); g = np.asarray(gagne, float)
+    if not len(p):
+        return 1.0
+    o = np.argsort(-p, kind="stable"); ps, gs = p[o], g[o]
+    taux = np.cumsum(gs) / np.arange(1, len(gs) + 1)
+    ok = np.where(taux >= cible)[0]
+    if not len(ok):
+        return 1.0
+    i = ok.max()
+    while i + 1 < len(ps) and ps[i + 1] == ps[i]:       # ne pas couper entre deux probabilités égales
+        i -= 1
+        if i < 0:
+            return 1.0
+    return float(ps[i])
+
+
+def seuil_plancher(p: np.ndarray, gagne: np.ndarray, plancher: float) -> float:
+    """Plus petite probabilité estimée dont la réussite réelle passée (calibration isotonique) atteint le plancher."""
+    return apprendre_seuil(p, gagne, plancher)
+
+
+N_MIN_PLANCHER = 1000       # pronostics en validation pour qu'un moteur compte comme moteur « en volume » pour le plancher
+
+
+def plancher_moteurs(det: dict, reference_nom: str, n_min: int = N_MIN_PLANCHER) -> float:
+    """Plancher de fiabilité unitaire : la réussite du meilleur moteur, autre que la référence, qui propose un vrai volume
+    (au moins n_min pronostics réglés en validation). Aucun retenu ne doit être moins fiable que ce qu'un moteur propose déjà seul.
+    Sans autre moteur en volume, pas de repère plus bas : le plancher est la référence elle-même (règle unitaire, prudente)."""
+    v = [x["reussite"] for k, x in det.items() if k != reference_nom and x["n"] >= n_min]
+    return max(v) if v else (det.get(reference_nom) or {}).get("reussite", 1.0)
+
+
+def seuil_productif(p: np.ndarray, gagne: np.ndarray, cible: float, plancher: float) -> float:
+    """Règle de seuil du sélecteur (objectif : le plus de gagnants par jour sans dégrader la fiabilité) :
+    le plus grand volume dont la réussite d'ensemble passée atteint la cible (meilleur moteur seul), sans aucun pronostic dont la
+    réussite réelle passée, à sa probabilité, est sous le plancher."""
+    return max(seuil_ensemble(p, gagne, cible), seuil_plancher(p, gagne, plancher))
 
 
 # ------------------------------------------------------------ calibration par marché

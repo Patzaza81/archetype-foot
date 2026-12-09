@@ -450,6 +450,49 @@ def test_classement_jour_controle_par_marche(tmp_path):
             assert "suspension désactivée" in r["calibration_marche"]["alerte"]
 
 
+# ------------------------------------------------------------------ productivité : le plus de gagnants sans dégrader la fiabilité
+def test_seuil_ensemble_maximise_le_volume_a_reussite_d_ensemble_tenue():
+    from archetype_selector.selecteur import seuil_ensemble
+    p = np.array([0.90, 0.85, 0.80, 0.75, 0.70, 0.65]); g = np.array([1, 1, 1, 1, 0, 0])
+    assert seuil_ensemble(p, g, 0.80) == 0.70            # 4 gagnants sur 5 = 80 % : on garde 5 pronostics, pas seulement les 4 sûrs
+    assert seuil_ensemble(p, g, 1.0) == 0.75
+    assert seuil_ensemble(p, g, 0.5) == 0.65 and seuil_ensemble(np.array([0.7]), np.array([0]), 0.5) == 1.0
+    assert seuil_ensemble(np.array([0.8, 0.7, 0.7]), np.array([1, 1, 0]), 0.9) == 0.8     # jamais de coupure entre deux probabilités égales
+
+
+def test_seuil_productif_respecte_le_plancher():
+    from archetype_selector.selecteur import plancher_moteurs, seuil_productif
+    det = {"Sigma": {"n": 9000, "reussite": 0.74}, "Élites": {"n": 300, "reussite": 0.80}, "Catégories": {"n": 12000, "reussite": 0.70},
+           "Verdict TIENT": {"n": 70000, "reussite": 0.68}}
+    assert plancher_moteurs(det, "Sigma") == 0.70        # Élites, trop rare, ne fixe pas le plancher
+    assert plancher_moteurs({"Verdict TIENT": {"n": 5000, "reussite": 0.68}}, "Verdict TIENT") == 0.68   # seul moteur : règle unitaire
+    rng = np.random.default_rng(1); p = rng.uniform(0.5, 0.9, 20000); g = rng.random(20000) < p
+    s0 = seuil_productif(p, g, cible=0.70, plancher=0.0); s1 = seuil_productif(p, g, cible=0.70, plancher=0.68)
+    assert s1 >= s0 and abs(s1 - 0.68) < 0.03            # aucun pronostic dont la réussite réelle est sous le plancher
+    assert g[p >= s1].mean() >= 0.70 - 1e-9
+
+
+def test_geler_ecrit_avant_d_afficher(tmp_path, monkeypatch):
+    import archetype_selector.__main__ as CLI
+    out = {"jour": "2026-12-10", "gele_le": "2026-12-10T07:00:00Z", "modele_sha256": "0" * 64, "moteurs_calibres": [], "sources": {},
+           "deja_commences": [], "seuil": 0.7, "reference": "x", "retenus": 0, "message": AUCUNE, "classement": []}
+    monkeypatch.setattr(CLI, "classement_jour", lambda jour: out)
+    monkeypatch.setattr(CLI, "_afficher", lambda o: (_ for _ in ()).throw(BrokenPipeError()))
+    sortie, journal = tmp_path / "c" / "classement.json", tmp_path / "journal.jsonl"
+    with pytest.raises(BrokenPipeError):
+        CLI.main(["geler", "--jour", "2026-12-10", "--sortie", str(sortie), "--journal", str(journal)])
+    assert sortie.exists() and JO.verifier(str(journal))["valide"] and JO.verifier(str(journal))["gels"] == 1
+
+
+def test_workflow_automatique_n_ecrit_que_dans_data_selector():
+    y = open(os.path.join(os.path.dirname(__file__), "..", ".github", "workflows", "selector.yml"), encoding="utf-8").read()
+    assert 'workflows: ["Calibration P1 (mode parallèle)"]' in y and "workflow_dispatch" in y and "group: pipeline-archetype-foot" in y
+    assert "python -m archetype_selector geler" in y and "python -m archetype_selector verifier" in y and "python -m archetype_selector bilan" in y
+    adds = [l.strip() for l in y.splitlines() if "git add" in l]
+    assert adds == ["git add data/selector"]
+    assert "TZ=Africa/Douala" in y
+
+
 def test_modele_de_production_present_et_lisible():
     from archetype_selector.__main__ import MODELE, charger_modele
     if not os.path.exists(MODELE):
@@ -462,3 +505,5 @@ def test_modele_de_production_present_et_lisible():
     assert not t["1N&total_moins_2.5"]["suspendu"] and t["1N&total_moins_2.5"]["retenus"] < 100       # 2 pertes : plus suspendu
     assert all(v["retenus"] >= 100 and len(v["periodes_retenus"]) == 2 for v in t.values() if v["suspendu"])
     assert d["suspension_marches_active"] is False
+    assert d["regle_seuil"] == "ensemble+plancher" and d["plancher"] < d["seuil"] < d["seuil_unitaire"]
+    assert d["historique_seuil"]["reussite"] >= d["reference_reussite"]

@@ -18,6 +18,8 @@ Les sorties intermédiaires vont dans `SELECTEUR_DONNEES`.
 6. `calibration_marches.py` : calibration par marché contre calibration globale, saison par saison 2014-25 → `resultats_calibration_marches.json` ;
    `garde_fou_marches.py` : garde-fou par marché, règle de 7aa1294 contre règle corrigée, walk-forward 2014-25 et réel A
    → `resultats_garde_fou_marches.json` (demande `modele_7aa1294.json`, le modèle gelé du commit 7aa1294, dans `SELECTEUR_DONNEES`) ;
+   `productivite.py` : règles de seuil (unitaire, ensemble, ensemble + plancher), gagnants par jour et stabilité, walk-forward 2014-25
+   → `resultats_productivite.json` ;
    puis `python -m archetype_selector calibrer --predictions $SELECTEUR_DONNEES/wf_selecteur.pkl` (contrôle par marché de `modele.json`).
 
 ## Classement du jour

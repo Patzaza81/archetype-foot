@@ -1,0 +1,58 @@
+name: ARCHETYPE Selector (classement quotidien gelé)
+
+# Workflow NOUVEAU et INDÉPENDANT (09/12/2026) : ne modifie aucun moteur, aucune page, aucun autre workflow.
+# Il LIT les sorties déjà publiées des moteurs (data/*/pronostics.json, data/verif_pronostics/page_verif.json) et le flux
+# data/archive_test, puis écrit uniquement dans data/selector/ :
+#   - classement complet du jour (classement.json) et de chaque jour gelé (classements/AAAA-MM-JJ.json) ;
+#   - journal horodaté immuable (journal.jsonl, chaîné par SHA-256), vérifié à chaque passage ;
+#   - bilan des pronostics gelés avec les scores réels (bilan.json).
+# Déclenchement : juste après « Calibration P1 (mode parallèle) », qui publie la page d'Analyse Verdict (elle-même lancée après le
+# pipeline quotidien) ; à la main (Actions > ARCHETYPE Selector > Run workflow).
+# Jours gelés : aujourd'hui et demain, à l'heure de Douala. Seuls les matchs pas encore commencés sont classés ; un nouveau gel
+# s'ajoute au journal, le bilan retient le dernier gel avant chaque coup d'envoi.
+on:
+  workflow_run:
+    workflows: ["Calibration P1 (mode parallèle)"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Même groupe que le pipeline et les autres workflows qui publient : jamais deux commits simultanés sur main.
+concurrency:
+  group: pipeline-archetype-foot
+  cancel-in-progress: false
+
+jobs:
+  selector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy pytest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tests du sélecteur (dont Best sélection identique au JavaScript de la page)
+        run: python -m pytest tests/test_archetype_selector.py -q
+      - name: Geler le classement d'aujourd'hui et de demain (heure de Douala)
+        run: |
+          mkdir -p data/selector/classements
+          AUJ=$(TZ=Africa/Douala date +%F); DEM=$(TZ=Africa/Douala date -d tomorrow +%F)
+          python -m archetype_selector geler --jour "$DEM" --sortie "data/selector/classements/$DEM.json"
+          python -m archetype_selector geler --jour "$AUJ" --sortie "data/selector/classements/$AUJ.json"
+          cp "data/selector/classements/$AUJ.json" data/selector/classement.json
+      - name: Vérifier le journal (chaîne d'empreintes, gel avant chaque coup d'envoi, seuils)
+        run: python -m archetype_selector verifier
+      - name: Bilan des pronostics gelés (scores réels du flux)
+        run: python -m archetype_selector bilan
+      - name: Commit (dossier data/selector seulement)
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add data/selector
+          git diff --cached --quiet || (git commit -m "ARCHETYPE Selector : classement gelé du jour" && git pull --rebase origin main && git push origin HEAD:main)
