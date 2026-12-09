@@ -683,3 +683,17 @@ def test_page_selector_libelles_et_donnees(tmp_path):
     for m, f_ in sens.items():
         s = M.sig_de(m)
         assert all(M.gagne_sig(s, h, a) == f_(h, a) for h in range(6) for a in range(6)), m
+
+
+def test_onglet_selector_juste_apres_accueil_sur_toutes_les_pages():
+    """L'onglet Selector est sur chaque page de la barre commune, juste après Accueil, et reste collé au bord quand la barre défile."""
+    import glob
+    import re
+    racine = os.path.join(os.path.dirname(__file__), "..")
+    pages = [p for p in sorted(glob.glob(os.path.join(racine, "*.html"))) if 'class="af-nav"' in open(p, encoding="utf-8").read()]
+    assert len(pages) >= 10
+    for p in pages:
+        liens = re.findall(r'<a href="([^"]+\.html)"', re.search(r'<nav class="af-nav".*?</nav>', open(p, encoding="utf-8").read(), re.S).group(0))
+        assert liens[:2] == ["index.html", "selector.html"], os.path.basename(p)
+    css = open(os.path.join(racine, "af-barre.css"), encoding="utf-8").read()
+    assert ".af-nav a.af-nav-selector{position:sticky;left:0" in css

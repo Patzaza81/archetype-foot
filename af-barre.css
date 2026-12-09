@@ -54,3 +54,18 @@ body.af-fond{background:var(--afb-fond)}
 .af-nav a[aria-current="page"] svg .g{opacity:.7}
 body.theme-nuit .af-nav a{box-shadow:none;color:color-mix(in srgb,var(--c) 70%,#fff)}
 body.theme-nuit .af-nav a[aria-current="page"]{color:#fff}
+
+/* 09/12/2026 : onglet ARCHETYPE Selector, juste après Accueil sur toutes les pages : carte toujours pleine (vert profond, étoile et
+   « Top du jour » dorés) pour être reconnue d'un coup d'œil ; page courante : anneau doré. */
+.af-nav a.af-nav-selector{background:linear-gradient(150deg,#0E5E58 0%,#0A4A46 60%,#073632 100%);border-color:#C49A3A;color:#fff;box-shadow:0 4px 12px rgba(10,74,70,.30)}
+.af-nav a.af-nav-selector svg{width:24px;height:24px}
+.af-nav a.af-nav-selector svg .e{fill:#F3D58E;stroke:#F3D58E;stroke-width:1.2;opacity:1}
+.af-nav a.af-nav-selector small{color:#F3D58E;opacity:1;letter-spacing:.03em}
+.af-nav a.af-nav-selector[aria-current="page"]{background:linear-gradient(150deg,#0E5E58 0%,#0A4A46 60%,#073632 100%);border-color:#C49A3A;color:#fff;
+  box-shadow:0 0 0 2px var(--afb-surface),0 0 0 4px #C49A3A,0 6px 14px rgba(0,0,0,.25)}
+body.theme-nuit .af-nav a.af-nav-selector{color:#fff;background:linear-gradient(150deg,#13827A 0%,#0E5E58 100%);border-color:#E3B04B}
+body.theme-nuit .af-nav a.af-nav-selector[aria-current="page"]{box-shadow:0 0 0 2px var(--afb-surface),0 0 0 4px #E3B04B}
+/* Toujours visible : quand la barre défile (téléphone, onglet courant recentré), le Selector reste collé au bord gauche. */
+/* Les ombres couleur de fond de chaque côté masquent les onglets qui passent dessous (l'écart entre onglets est de 8 px). */
+.af-nav a.af-nav-selector{position:sticky;left:0;z-index:2}
+.af-nav a.af-nav-selector:not([aria-current="page"]){box-shadow:-4px 0 0 var(--afb-surface),8px 0 0 var(--afb-surface),0 4px 12px rgba(10,74,70,.30)}
