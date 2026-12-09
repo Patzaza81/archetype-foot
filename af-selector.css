@@ -133,11 +133,9 @@
 .sx-carte.sx-depliable{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sx-sans-histo{margin:-2px 0 0;border-top:1px dashed var(--sx-ligne);padding-top:12px;font-size:12px;font-weight:600;color:var(--sx-doux)}
 .sx-histo{margin:-2px 0 0;border-top:1px dashed var(--sx-ligne);padding-top:12px}
-.sx-histo summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:14px;font-weight:800;color:var(--sx-vert);padding-right:22px;position:relative}
+.sx-histo summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:14px;font-weight:800;color:var(--sx-vert)}
 .sx-histo summary::-webkit-details-marker{display:none}
 .sx-histo summary small{font-size:12px;font-weight:600;color:var(--sx-doux)}
-.sx-histo summary::after{content:"";position:absolute;right:4px;top:6px;width:7px;height:7px;border-right:2px solid var(--sx-vert);border-bottom:2px solid var(--sx-vert);transform:rotate(45deg);transition:transform .2s}
-.sx-histo[open] summary::after{transform:translateY(3px) rotate(-135deg)}
 .sx-histo .afd-bloc{margin-top:12px}
 .sx-histo .afd-bloc-titre{display:none}
 

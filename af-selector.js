@@ -277,13 +277,13 @@
       var c = e.target.closest(".sx-carte"), d = c && c.querySelector(".sx-histo");
       if (!d) return;
       e.preventDefault();
-      // même comportement que les plaques des moteurs : le haut de la plaque reste à sa place à l'écran
-      var avant = c.getBoundingClientRect().top;
+      // aucun défilement : on reste sur la même plaque. Haut visible → le haut reste en place ;
+      // replié depuis le bas d'un long historique → le bas de la plaque reste sous le doigt (les plaques suivantes ne bougent pas).
+      var barre = document.querySelector(".af-barre"), haut = barre ? barre.getBoundingClientRect().bottom : 0;
+      var avant = c.getBoundingClientRect(), garderHaut = !d.open || avant.top >= haut;   // !d.open : on déplie
       d.open = !d.open; c.setAttribute("aria-expanded", String(d.open));
-      var apres = c.getBoundingClientRect().top; if (Math.abs(apres - avant) > 1) window.scrollBy(0, apres - avant);
-      // replié depuis le bas : la plaque revient à l'écran, juste sous la barre de navigation collée en haut
-      var barre = document.querySelector(".af-barre"), haut = (barre ? barre.getBoundingClientRect().bottom : 0) + 12;
-      if (!d.open && c.getBoundingClientRect().top < haut) window.scrollBy(0, c.getBoundingClientRect().top - haut);
+      var apres = c.getBoundingClientRect(), ecart = garderHaut ? apres.top - avant.top : apres.bottom - avant.bottom;
+      if (Math.abs(ecart) > 1) window.scrollBy({ top: ecart, behavior: "instant" });
     });
     document.querySelector(".sx-tri").addEventListener("click", function (e) {
       var b = e.target.closest("[data-tri]"); if (!b) return;

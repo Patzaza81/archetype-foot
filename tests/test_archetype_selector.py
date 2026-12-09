@@ -664,6 +664,7 @@ def test_page_selector_libelles_et_donnees(tmp_path):
     assert 'href="selector.html" aria-current="page"' in html and "af-selector.js" in html and "af-selector.css" in html
     assert "classements/" in js and "bilan.json" in js and "modele.json" in js
     assert 'getElementById("sx-liste").addEventListener("click"' in js and "d.open = !d.open" in js and "sx-depliable" in js and "sx-sans-histo" in js   # toucher la plaque la déplie / replie ; sans historique, on le dit
+    assert ".sx-histo summary::after" not in open(os.path.join(racine, "af-selector.css"), encoding="utf-8").read()   # pas de flèche de repli
     assert "function libelle" not in js and "sx-pari-texte small" not in open(os.path.join(racine, "af-selector.css"), encoding="utf-8").read()
     if not shutil.which("node"):
         pytest.skip("node absent")
