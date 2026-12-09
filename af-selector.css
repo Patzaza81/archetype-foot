@@ -114,7 +114,6 @@
 .sx-pari{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:18px;background:var(--sx-teinte)}
 .sx-pari-texte{font-size:16.5px;line-height:1.35;font-weight:750;color:var(--sx-vert-fonce)}
 .sx-page.theme-nuit .sx-pari-texte{color:#CFF2EC}
-.sx-pari-texte small{display:block;margin-top:4px;font-size:13px;font-weight:500;line-height:1.35;color:var(--sx-doux)}
 .sx-cote{flex:none;display:flex;flex-direction:column;align-items:center;min-width:64px;padding:6px 10px;border-radius:14px;background:var(--sx-surface);
   font-size:21px;font-weight:850;color:var(--sx-or-texte);box-shadow:0 1px 3px rgba(15,42,40,.08)}
 .sx-cote small{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sx-doux)}
@@ -131,6 +130,7 @@
 .sx-moteur{padding:4px 10px;border-radius:999px;border:1px solid var(--sx-ligne);font-weight:700;font-size:12.5px;color:var(--sx-encre)}
 
 /* derniers matchs des équipes (module commun af-derniers-onglets) : replié sous la carte */
+.sx-carte:has(.sx-histo){cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sx-histo{margin:-2px 0 0;border-top:1px dashed var(--sx-ligne);padding-top:12px}
 .sx-histo summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:14px;font-weight:800;color:var(--sx-vert);padding-right:22px;position:relative}
 .sx-histo summary::-webkit-details-marker{display:none}

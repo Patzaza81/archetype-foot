@@ -31,44 +31,6 @@
     return fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
 
-  // ------------------------------------------------------------------ marchés en mots simples (mêmes tournures que le reste du site)
-  function buts(n) { return n + " but" + (n > 1 ? "s" : ""); }
-  function total(sens, ligne) {
-    var n = Math.floor(ligne) + 1;
-    if (sens === "plus") return "Au moins " + buts(n) + " dans le match";
-    return n - 1 === 0 ? "Aucun but dans le match" : buts(n - 1) + " au maximum dans le match";
-  }
-  function equipe(nom, sens, ligne) {
-    var n = Math.floor(ligne) + 1;
-    if (sens === "plus") return nom + " marque au moins " + buts(n);
-    return n - 1 === 0 ? nom + " ne marque pas" : nom + " marque " + buts(n - 1) + " au maximum";
-  }
-  function marge(nom, k) {          // l'équipe finit avec au moins k buts d'écart en sa faveur
-    if (k >= 1) return nom + " gagne" + (k > 1 ? " par " + buts(k) + " d'écart ou plus" : "");
-    return k === 0 ? nom + " ne perd pas" : nom + " ne perd pas par " + buts(1 - k) + " d'écart ou plus";
-  }
-  function libelle(m, dom, ext) {
-    if (!m) return "";
-    if (m.indexOf("&") > 0) {
-      var p = m.split("&");
-      return libelle(p[0], dom, ext) + " et " + libelle(p[1], dom, ext).replace(/^Au moins/, "au moins").replace(/^Aucun/, "aucun").replace(/^Les deux/, "les deux");
-    }
-    var simples = {
-      "1": dom + " gagne", "2": ext + " gagne", "N": "Match nul", "1N": dom + " ou nul", "N2": ext + " ou nul", "12": "Pas de match nul",
-      "btts_oui": "Les deux équipes marquent", "btts_non": "Au moins une équipe ne marque pas",
-      "cage_dom_oui": ext + " ne marque pas", "cage_dom_non": ext + " marque", "cage_ext_oui": dom + " ne marque pas", "cage_ext_non": dom + " marque"
-    };
-    if (simples[m]) return simples[m];
-    var r = /^(total|dom|ext)_(plus|moins)_(\d+(?:\.\d+)?)$/.exec(m);
-    if (r) return r[1] === "total" ? total(r[2], +r[3]) : equipe(r[1] === "dom" ? dom : ext, r[2], +r[3]);
-    // handicaps : la ligne s'applique toujours au score du domicile (marches.py : domicile h + x > a, extérieur h + x < a)
-    r = /^handicap_(-?\d+\.5)\|(domicile|exterieur)$/.exec(m);
-    if (r) return r[2] === "domicile" ? marge(dom, Math.floor(-r[1]) + 1) : marge(ext, Math.floor(+r[1]) + 1);
-    r = /^handicap_3issues_(-?\d+)\|(1|2)$/.exec(m);
-    if (r) return r[2] === "1" ? marge(dom, 1 - r[1]) : marge(ext, +r[1] + 1);
-    return m.replace(/_/g, " ");
-  }
-
   // ------------------------------------------------------------------ nom du pari tel que BetPawa le présente (marché sur lequel la cote a été relevée)
   // Clé BetPawa du relevé (cote_betpawa.marche : « over_under_3.5|moins », « double_chance|1N »…) ; à défaut, le nom canonique du sélecteur.
   function ligneBP(x) { x = +x; return (x > 0 ? "+" : "") + String(x); }
@@ -192,8 +154,7 @@
       '<span class="sx-statut sx-statut-' + s.cle + '">' + (s.cle === "gagne" ? "✓ " : s.cle === "perdu" ? "✗ " : s.cle === "encours" ? '<i class="sx-direct"></i>' : "") + esc(s.texte) + "</span></header>" +
       '<div class="sx-affiche"><div class="sx-equipes"><b>' + esc(l.domicile) + '</b><span class="sx-contre">–</span><b>' + esc(l.exterieur) + "</b></div>" +
       '<div class="sx-heure">' + (s.cle === "gagne" || s.cle === "perdu" ? '<b class="sx-score">' + esc(s.detail) + "</b>" : "<b>" + esc(heure(l.coup_d_envoi_utc)) + "</b>" + (s.detail ? "<small>" + esc(s.detail) + "</small>" : "")) + "</div></div>" +
-      '<div class="sx-pari"><span class="sx-pari-texte">' + esc(nomBetpawa(marcheBP(l), l.marche, l.domicile, l.exterieur)) +
-        '<small>' + esc(libelle(l.marche, l.domicile, l.exterieur)) + '</small></span><span class="sx-cote"><small>Cote</small>' + cote(l.cote) + "</span></div>" +
+      '<div class="sx-pari"><span class="sx-pari-texte">' + esc(nomBetpawa(marcheBP(l), l.marche, l.domicile, l.exterieur)) + '</span><span class="sx-cote"><small>Cote</small>' + cote(l.cote) + "</span></div>" +
       (p != null ? '<div class="sx-chance"><div class="sx-chance-l"><span>Chance estimée</span><b>' + pct(p) + '</b></div><div class="sx-jauge" role="img" aria-label="Chance estimée ' + pct(p) + ", seuil d'entrée " + pct(seuil, 1) + '"><i style="width:' + (p * 100).toFixed(1) + '%"></i><span class="sx-repere" style="left:' + (seuil * 100).toFixed(1) + '%" title="Seuil d\'entrée ' + pct(seuil, 1) + '"></span></div></div>' : "") +
       (moteurs.length ? '<footer class="sx-moteurs"><span class="sx-doux">' + (moteurs.length > 1 ? moteurs.length + " moteurs d'accord" : "Proposé par") + "</span>" +
         moteurs.map(function (x) { return '<span class="sx-moteur">' + esc(x) + "</span>"; }).join("") + "</footer>" : "") +
@@ -308,6 +269,14 @@
     theme();
     document.getElementById("sx-jours").addEventListener("click", function (e) {
       var b = e.target.closest("[data-jour]"); if (b) choisirJour(b.getAttribute("data-jour"));
+    });
+    // toucher n'importe où sur la plaque du match la déplie ou la replie (sauf les onglets et les liens de l'historique)
+    document.getElementById("sx-liste").addEventListener("click", function (e) {
+      if (e.target.closest("button, a, input, select")) return;
+      if (window.getSelection && String(window.getSelection())) return;   // sélection de texte : on ne replie pas
+      var c = e.target.closest(".sx-carte"), d = c && c.querySelector(".sx-histo");
+      if (!d) return;
+      e.preventDefault(); d.open = !d.open;
     });
     document.querySelector(".sx-tri").addEventListener("click", function (e) {
       var b = e.target.closest("[data-tri]"); if (!b) return;

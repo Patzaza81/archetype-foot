@@ -657,25 +657,16 @@ def test_modele_de_production_present_et_lisible():
 
 
 def test_page_selector_libelles_et_donnees(tmp_path):
-    """La page selector.html lit les fichiers du sélecteur et écrit chaque marché en mots simples (même sens que marches.py)."""
+    """La page selector.html lit les fichiers du sélecteur et nomme chaque pari comme BetPawa, sans phrase sous le nom."""
     racine = os.path.join(os.path.dirname(__file__), "..")
     html = open(os.path.join(racine, "selector.html"), encoding="utf-8").read()
     js = open(os.path.join(racine, "af-selector.js"), encoding="utf-8").read()
     assert 'href="selector.html" aria-current="page"' in html and "af-selector.js" in html and "af-selector.css" in html
     assert "classements/" in js and "bilan.json" in js and "modele.json" in js
+    assert 'getElementById("sx-liste").addEventListener("click"' in js and "d.open = !d.open" in js   # toucher la plaque la déplie / replie
+    assert "function libelle" not in js and "sx-pari-texte small" not in open(os.path.join(racine, "af-selector.css"), encoding="utf-8").read()
     if not shutil.which("node"):
         pytest.skip("node absent")
-    i, j = js.index("  function buts(n)"), js.index("  // ------------------------------------------------------------------ données d'un jour")
-    f = tmp_path / "libelles.js"
-    f.write_text(js[i:j] + "\nconsole.log(JSON.stringify(process.argv.slice(2).map(m => libelle(m, 'A', 'B'))));\n", encoding="utf-8")
-    cas = {"1N": "A ou nul", "N2": "B ou nul", "12": "Pas de match nul", "1": "A gagne",
-           "total_moins_3.5": "3 buts au maximum dans le match", "total_plus_1.5": "Au moins 2 buts dans le match",
-           "cage_dom_non": "B marque", "cage_ext_non": "A marque", "dom_moins_1.5": "A marque 1 but au maximum", "ext_moins_0.5": "B ne marque pas",
-           "N2&total_plus_1.5": "B ou nul et au moins 2 buts dans le match", "handicap_1.5|domicile": "A ne perd pas par 2 buts d'écart ou plus",
-           "handicap_-1.5|exterieur": "B ne perd pas par 2 buts d'écart ou plus", "handicap_-1.5|domicile": "A gagne par 2 buts d'écart ou plus",
-           "handicap_0.5|exterieur": "B gagne", "handicap_3issues_-2|2": "B ne perd pas par 2 buts d'écart ou plus", "handicap_3issues_-1|1": "A gagne par 2 buts d'écart ou plus"}
-    r = subprocess.run(["node", str(f)] + list(cas), capture_output=True, text=True, check=True)
-    assert dict(zip(cas, json.loads(r.stdout))) == cas
     # noms affichés comme sur BetPawa, à partir du marché exact du relevé de cote (ou du nom canonique à défaut)
     i2, j2 = js.index("  function ligneBP(x)"), js.index("  function marcheBP(l)")
     g = tmp_path / "noms.js"
@@ -690,13 +681,6 @@ def test_page_selector_libelles_et_donnees(tmp_path):
             (None, "ext_moins_1.5"): "B marque -1.5 buts", (None, "N2&total_plus_1.5"): "Double chance : X2 & Total buts : +1.5", (None, "cage_ext_non"): "Cage inviolée B : Non"}
     r = subprocess.run(["node", str(g), json.dumps(list(noms))], capture_output=True, text=True, check=True)
     assert dict(zip(noms, json.loads(r.stdout))) == noms
-    # même sens que la définition Python des marchés, sur tous les scores de 0-0 à 5-5
-    sens = {"cage_dom_non": lambda h, a: a > 0, "cage_ext_non": lambda h, a: h > 0, "handicap_1.5|domicile": lambda h, a: h - a > -2,
-            "handicap_-1.5|exterieur": lambda h, a: a - h >= -1, "handicap_-1.5|domicile": lambda h, a: h - a >= 2,
-            "handicap_0.5|exterieur": lambda h, a: a > h, "handicap_3issues_-2|2": lambda h, a: a - h >= -1, "handicap_3issues_-1|1": lambda h, a: h - a >= 2}
-    for m, f_ in sens.items():
-        s = M.sig_de(m)
-        assert all(M.gagne_sig(s, h, a) == f_(h, a) for h in range(6) for a in range(6)), m
 
 
 def test_onglet_selector_juste_apres_accueil_sur_toutes_les_pages():
