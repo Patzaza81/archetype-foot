@@ -126,7 +126,7 @@
         '<span class="sx-jour-sous">' + esc(sous) + "</span></button>";
     }).join("");
     var actif = nav.querySelector('[aria-pressed="true"]');
-    if (actif && actif.scrollIntoView) actif.scrollIntoView({ block: "nearest", inline: "center" });
+    if (actif) nav.scrollLeft = actif.offsetLeft - (nav.clientWidth - actif.offsetWidth) / 2;   // horizontal seulement : la page ne bouge pas
   }
 
   function rendResume(lignes) {
