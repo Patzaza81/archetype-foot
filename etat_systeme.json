@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-09T07:46:16.076345+00:00",
+  "genere_le": "2026-12-09T19:14:13.443365+00:00",
   "bilan_comportemental": {
     "global": {
       "observations": 104,
@@ -1263,7 +1263,7 @@
   },
   "selection_intelligence": {
     "version": 1,
-    "genere_le": "2026-12-09T07:46:11.887037+00:00",
+    "genere_le": "2026-12-09T19:14:07.047607+00:00",
     "regle": "Les deux moteurs restent autonomes. Le deuxième calibrage intervient uniquement après leurs filtres et trie les candidats selon des configurations historiques découvertes automatiquement. Il ne modifie jamais les probabilités, coefficients ou décisions internes des moteurs.",
     "journal_calibrage": "regularites",
     "journal_classement": {
@@ -92633,11 +92633,11 @@
   "suivi_tickets": {
     "bilan": {
       "version": 1,
-      "genere_le": "2026-12-09T07:46:14.348199+00:00",
+      "genere_le": "2026-12-09T19:14:10.834060+00:00",
       "comptes": {
-        "total": 518,
+        "total": 522,
         "regles": 378,
-        "en_attente": 138,
+        "en_attente": 142,
         "exclus": 2
       },
       "par_scenario": {
@@ -92956,6 +92956,24 @@
         "resultat": null
       },
       {
+        "date": "2026-12-12",
+        "scenario": "EQUILIBRE_4",
+        "statut": "PENDING",
+        "portee": "meme_jour",
+        "cote_totale": 3.6511,
+        "paris": 4,
+        "resultat": null
+      },
+      {
+        "date": "2026-12-11",
+        "scenario": "PRUDENT_3",
+        "statut": "PENDING",
+        "portee": "melange",
+        "cote_totale": 3.0727,
+        "paris": 3,
+        "resultat": null
+      },
+      {
         "date": "2026-12-11",
         "scenario": "PRUDENT_2",
         "statut": "PENDING",
@@ -92993,11 +93011,29 @@
       },
       {
         "date": "2026-12-10",
+        "scenario": "OBJECTIF_COTE_10",
+        "statut": "PENDING",
+        "portee": "melange",
+        "cote_totale": 11.1248,
+        "paris": 7,
+        "resultat": null
+      },
+      {
+        "date": "2026-12-10",
         "scenario": "EQUILIBRE_8",
         "statut": "PENDING",
         "portee": "melange",
-        "cote_totale": 14.076,
+        "cote_totale": 12.6684,
         "paris": 8,
+        "resultat": null
+      },
+      {
+        "date": "2026-12-10",
+        "scenario": "EQUILIBRE_5",
+        "statut": "PENDING",
+        "portee": "melange",
+        "cote_totale": 5.7649,
+        "paris": 5,
         "resultat": null
       },
       {
@@ -93023,7 +93059,7 @@
         "scenario": "PRUDENT_2",
         "statut": "PENDING",
         "portee": "meme_jour",
-        "cote_totale": 2.256,
+        "cote_totale": 2.322,
         "paris": 2,
         "resultat": null
       },
@@ -93041,7 +93077,7 @@
         "scenario": "EQUILIBRE_8",
         "statut": "PENDING",
         "portee": "meme_jour",
-        "cote_totale": 14.1675,
+        "cote_totale": 15.0691,
         "paris": 8,
         "resultat": null
       },
@@ -93079,61 +93115,6 @@
         "portee": "melange",
         "cote_totale": 6.4155,
         "paris": 4,
-        "resultat": null
-      },
-      {
-        "date": "2026-12-08",
-        "scenario": "PRUDENT_3",
-        "statut": "PENDING",
-        "portee": "meme_jour",
-        "cote_totale": 3.3735,
-        "paris": 3,
-        "resultat": null
-      },
-      {
-        "date": "2026-12-08",
-        "scenario": "PRUDENT_3",
-        "statut": "PENDING",
-        "portee": "melange",
-        "cote_totale": 2.9996,
-        "paris": 3,
-        "resultat": null
-      },
-      {
-        "date": "2026-12-08",
-        "scenario": "PRUDENT_2",
-        "statut": "RESOLVED",
-        "portee": "meme_jour",
-        "cote_totale": 2.349,
-        "paris": 2,
-        "resultat": {
-          "paris_justes": 1,
-          "erreurs": 1,
-          "plans": [
-            {
-              "nom": "COMBINE",
-              "tickets_gagnants": 0,
-              "retour": 0.0,
-              "profit": -1.0,
-              "rentable": false
-            },
-            {
-              "nom": "SIMPLES",
-              "tickets_gagnants": 1,
-              "retour": 0.7652,
-              "profit": -0.2348,
-              "rentable": false
-            }
-          ]
-        }
-      },
-      {
-        "date": "2026-12-08",
-        "scenario": "PRUDENT_2",
-        "statut": "PENDING",
-        "portee": "melange",
-        "cote_totale": 2.1098,
-        "paris": 2,
         "resultat": null
       }
     ]
