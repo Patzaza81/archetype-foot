@@ -147,8 +147,8 @@
   function carte(l, i, maintenant) {
     var s = statut(l, maintenant), d = window.drapeauCompetition ? window.drapeauCompetition(l.competition || "") : { symbole: "" };
     var moteurs = (l.moteurs || "").split("+").filter(Boolean), p = l.probabilite, m = etat.modele || {};
-    var seuil = (etat.fichiers[etat.jour] && etat.fichiers[etat.jour].seuil) || m.seuil || 0.714;
-    return '<article class="sx-carte sx-' + s.cle + '">' +
+    var seuil = (etat.fichiers[etat.jour] && etat.fichiers[etat.jour].seuil) || m.seuil || 0.714, h = historique(l);
+    return '<article class="sx-carte sx-' + s.cle + (h ? ' sx-depliable" aria-expanded="false' : "") + '">' +
       '<header class="sx-carte-tete"><span class="sx-rang" aria-label="Rang ' + (i + 1) + '">' + (i + 1) + "</span>" +
       '<span class="sx-compet">' + (d.symbole ? '<span class="sx-drapeau" aria-hidden="true">' + d.symbole + "</span>" : "") + esc(l.competition || "") + "</span>" +
       '<span class="sx-statut sx-statut-' + s.cle + '">' + (s.cle === "gagne" ? "✓ " : s.cle === "perdu" ? "✗ " : s.cle === "encours" ? '<i class="sx-direct"></i>' : "") + esc(s.texte) + "</span></header>" +
@@ -158,7 +158,7 @@
       (p != null ? '<div class="sx-chance"><div class="sx-chance-l"><span>Chance estimée</span><b>' + pct(p) + '</b></div><div class="sx-jauge" role="img" aria-label="Chance estimée ' + pct(p) + ", seuil d'entrée " + pct(seuil, 1) + '"><i style="width:' + (p * 100).toFixed(1) + '%"></i><span class="sx-repere" style="left:' + (seuil * 100).toFixed(1) + '%" title="Seuil d\'entrée ' + pct(seuil, 1) + '"></span></div></div>' : "") +
       (moteurs.length ? '<footer class="sx-moteurs"><span class="sx-doux">' + (moteurs.length > 1 ? moteurs.length + " moteurs d'accord" : "Proposé par") + "</span>" +
         moteurs.map(function (x) { return '<span class="sx-moteur">' + esc(x) + "</span>"; }).join("") + "</footer>" : "") +
-      historique(l) + "</article>";
+      (h || '<p class="sx-sans-histo">Historique des équipes indisponible pour ce championnat</p>') + "</article>";
   }
 
   // Derniers matchs des deux équipes (À domicile / À l'extérieur / H2H) : module commun à tous les moteurs (af-derniers-onglets.js).
@@ -276,7 +276,14 @@
       if (window.getSelection && String(window.getSelection())) return;   // sélection de texte : on ne replie pas
       var c = e.target.closest(".sx-carte"), d = c && c.querySelector(".sx-histo");
       if (!d) return;
-      e.preventDefault(); d.open = !d.open;
+      e.preventDefault();
+      // même comportement que les plaques des moteurs : le haut de la plaque reste à sa place à l'écran
+      var avant = c.getBoundingClientRect().top;
+      d.open = !d.open; c.setAttribute("aria-expanded", String(d.open));
+      var apres = c.getBoundingClientRect().top; if (Math.abs(apres - avant) > 1) window.scrollBy(0, apres - avant);
+      // replié depuis le bas : la plaque revient à l'écran, juste sous la barre de navigation collée en haut
+      var barre = document.querySelector(".af-barre"), haut = (barre ? barre.getBoundingClientRect().bottom : 0) + 12;
+      if (!d.open && c.getBoundingClientRect().top < haut) window.scrollBy(0, c.getBoundingClientRect().top - haut);
     });
     document.querySelector(".sx-tri").addEventListener("click", function (e) {
       var b = e.target.closest("[data-tri]"); if (!b) return;
