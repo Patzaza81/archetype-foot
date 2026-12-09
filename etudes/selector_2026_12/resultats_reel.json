@@ -1,0 +1,1823 @@
+{
+ "pronostics_regles": 6949,
+ "du": "2026-10-27",
+ "au": "2026-12-08",
+ "candidats_par_moteur": {
+  "Catégories": 959,
+  "Omega": 3439,
+  "Sigma": 161,
+  "Sigma Europe": 29,
+  "Verdict": 10426,
+  "Élites": 19
+ },
+ "pronostics_par_moteur_regles": {
+  "Sigma": 26,
+  "Élites": 5,
+  "Verdict TIENT": 3752,
+  "Verdict RÉSERVE": 369,
+  "Catégories": 701,
+  "Best sélection": 0,
+  "Omega": 3072,
+  "Sigma Europe": 3
+ },
+ "A_transfert": {
+  "seuil": 0.7381,
+  "reference": "Sigma",
+  "toute_la_periode": {
+   "seuls": {
+    "Sélecteur": {
+     "n": 710,
+     "jours": 31,
+     "par_jour": 22.9,
+     "reussite": 0.7563,
+     "wilson": 0.7234,
+     "cote_moyenne": 1.269,
+     "temoin": 0.7507,
+     "ecart_temoin": 0.0056,
+     "ic95_jours": [
+      0.7211,
+      0.7824
+     ]
+    },
+    "Sigma": {
+     "n": 26,
+     "jours": 2,
+     "par_jour": 13.0,
+     "reussite": 0.6923,
+     "wilson": 0.5001,
+     "cote_moyenne": 1.295,
+     "temoin": 0.7342,
+     "ecart_temoin": -0.0419,
+     "ic95_jours": [
+      0.6818,
+      0.75
+     ]
+    },
+    "Élites": {
+     "n": 5,
+     "jours": 2,
+     "par_jour": 2.5,
+     "reussite": 0.6,
+     "wilson": 0.2307,
+     "cote_moyenne": 1.308,
+     "temoin": 0.7263,
+     "ecart_temoin": -0.1263,
+     "ic95_jours": [
+      0.5,
+      0.6667
+     ]
+    },
+    "Verdict TIENT": {
+     "n": 3752,
+     "jours": 31,
+     "par_jour": 121.03,
+     "reussite": 0.6794,
+     "wilson": 0.6643,
+     "cote_moyenne": 1.4,
+     "temoin": 0.682,
+     "ecart_temoin": -0.0026,
+     "ic95_jours": [
+      0.6654,
+      0.693
+     ]
+    },
+    "Catégories": {
+     "n": 701,
+     "jours": 14,
+     "par_jour": 50.07,
+     "reussite": 0.7047,
+     "wilson": 0.6699,
+     "cote_moyenne": 1.41,
+     "temoin": 0.6803,
+     "ecart_temoin": 0.0244,
+     "ic95_jours": [
+      0.653,
+      0.7611
+     ]
+    },
+    "Omega": {
+     "n": 3072,
+     "jours": 42,
+     "par_jour": 73.14,
+     "reussite": 0.6725,
+     "wilson": 0.6557,
+     "cote_moyenne": 1.428,
+     "temoin": 0.6606,
+     "ecart_temoin": 0.012,
+     "ic95_jours": [
+      0.6609,
+      0.6835
+     ]
+    },
+    "Sigma Europe": {
+     "n": 3,
+     "jours": 1,
+     "par_jour": 3.0,
+     "reussite": 0.3333,
+     "wilson": 0.0615,
+     "cote_moyenne": 1.28,
+     "temoin": 0.7374,
+     "ecart_temoin": -0.4041,
+     "ic95_jours": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "memes_matchs": {
+    "Sigma": {
+     "matchs_communs": 15,
+     "moteur": {
+      "n": 20,
+      "jours": 2,
+      "par_jour": 10.0,
+      "reussite": 0.65,
+      "wilson": 0.4329,
+      "cote_moyenne": 1.288,
+      "temoin": 0.7396,
+      "ecart_temoin": -0.0896
+     },
+     "selecteur": {
+      "n": 15,
+      "jours": 2,
+      "par_jour": 7.5,
+      "reussite": 0.6667,
+      "wilson": 0.4171,
+      "cote_moyenne": 1.268,
+      "temoin": 0.7526,
+      "ecart_temoin": -0.0859
+     },
+     "part_des_matchs_du_moteur_retenus": 0.7143
+    },
+    "Élites": {
+     "matchs_communs": 2,
+     "moteur": {
+      "n": 2,
+      "jours": 1,
+      "par_jour": 2.0,
+      "reussite": 0.5,
+      "wilson": 0.0945,
+      "cote_moyenne": 1.275,
+      "temoin": 0.7425,
+      "ecart_temoin": -0.2425
+     },
+     "selecteur": {
+      "n": 2,
+      "jours": 1,
+      "par_jour": 2.0,
+      "reussite": 0.5,
+      "wilson": 0.0945,
+      "cote_moyenne": 1.265,
+      "temoin": 0.7515,
+      "ecart_temoin": -0.2515
+     },
+     "part_des_matchs_du_moteur_retenus": 0.4
+    },
+    "Verdict TIENT": {
+     "matchs_communs": 697,
+     "moteur": {
+      "n": 1609,
+      "jours": 31,
+      "par_jour": 51.9,
+      "reussite": 0.7122,
+      "wilson": 0.6896,
+      "cote_moyenne": 1.359,
+      "temoin": 0.7035,
+      "ecart_temoin": 0.0087
+     },
+     "selecteur": {
+      "n": 697,
+      "jours": 31,
+      "par_jour": 22.48,
+      "reussite": 0.7575,
+      "wilson": 0.7244,
+      "cote_moyenne": 1.269,
+      "temoin": 0.7508,
+      "ecart_temoin": 0.0067
+     },
+     "part_des_matchs_du_moteur_retenus": 0.379
+    },
+    "Catégories": {
+     "matchs_communs": 221,
+     "moteur": {
+      "n": 327,
+      "jours": 14,
+      "par_jour": 23.36,
+      "reussite": 0.6972,
+      "wilson": 0.6454,
+      "cote_moyenne": 1.386,
+      "temoin": 0.6942,
+      "ecart_temoin": 0.003
+     },
+     "selecteur": {
+      "n": 221,
+      "jours": 14,
+      "par_jour": 15.79,
+      "reussite": 0.7692,
+      "wilson": 0.7094,
+      "cote_moyenne": 1.269,
+      "temoin": 0.7523,
+      "ecart_temoin": 0.0169
+     },
+     "part_des_matchs_du_moteur_retenus": 0.4547
+    },
+    "Omega": {
+     "matchs_communs": 574,
+     "moteur": {
+      "n": 784,
+      "jours": 31,
+      "par_jour": 25.29,
+      "reussite": 0.6735,
+      "wilson": 0.6399,
+      "cote_moyenne": 1.428,
+      "temoin": 0.6606,
+      "ecart_temoin": 0.0129
+     },
+     "selecteur": {
+      "n": 574,
+      "jours": 31,
+      "par_jour": 18.52,
+      "reussite": 0.7578,
+      "wilson": 0.7212,
+      "cote_moyenne": 1.269,
+      "temoin": 0.7509,
+      "ecart_temoin": 0.007
+     },
+     "part_des_matchs_du_moteur_retenus": 0.2502
+    },
+    "Sigma Europe": {
+     "matchs_communs": 2,
+     "moteur": {
+      "n": 2,
+      "jours": 1,
+      "par_jour": 2.0,
+      "reussite": 0.5,
+      "wilson": 0.0945,
+      "cote_moyenne": 1.265,
+      "temoin": 0.7474,
+      "ecart_temoin": -0.2474
+     },
+     "selecteur": {
+      "n": 2,
+      "jours": 1,
+      "par_jour": 2.0,
+      "reussite": 0.5,
+      "wilson": 0.0945,
+      "cote_moyenne": 1.265,
+      "temoin": 0.7474,
+      "ecart_temoin": -0.2474
+     },
+     "part_des_matchs_du_moteur_retenus": 0.6667
+    }
+   },
+   "meme_volume_par_jour": {
+    "Sigma": {
+     "moteur": {
+      "n": 26,
+      "jours": 2,
+      "par_jour": 13.0,
+      "reussite": 0.6923,
+      "wilson": 0.5001,
+      "cote_moyenne": 1.295,
+      "temoin": 0.7342,
+      "ecart_temoin": -0.0419
+     },
+     "selecteur_meme_volume": {
+      "n": 21,
+      "jours": 2,
+      "par_jour": 10.5,
+      "reussite": 0.619,
+      "wilson": 0.4088,
+      "cote_moyenne": 1.266,
+      "temoin": 0.7554,
+      "ecart_temoin": -0.1363
+     }
+    },
+    "Élites": {
+     "moteur": {
+      "n": 5,
+      "jours": 2,
+      "par_jour": 2.5,
+      "reussite": 0.6,
+      "wilson": 0.2307,
+      "cote_moyenne": 1.308,
+      "temoin": 0.7263,
+      "ecart_temoin": -0.1263
+     },
+     "selecteur_meme_volume": {
+      "n": 5,
+      "jours": 2,
+      "par_jour": 2.5,
+      "reussite": 0.6,
+      "wilson": 0.2307,
+      "cote_moyenne": 1.26,
+      "temoin": 0.7623,
+      "ecart_temoin": -0.1623
+     }
+    },
+    "Verdict TIENT": {
+     "moteur": {
+      "n": 3752,
+      "jours": 31,
+      "par_jour": 121.03,
+      "reussite": 0.6794,
+      "wilson": 0.6643,
+      "cote_moyenne": 1.4,
+      "temoin": 0.682,
+      "ecart_temoin": -0.0026
+     },
+     "selecteur_meme_volume": {
+      "n": 1839,
+      "jours": 31,
+      "par_jour": 59.32,
+      "reussite": 0.7178,
+      "wilson": 0.6968,
+      "cote_moyenne": 1.313,
+      "temoin": 0.7238,
+      "ecart_temoin": -0.006
+     }
+    },
+    "Catégories": {
+     "moteur": {
+      "n": 701,
+      "jours": 14,
+      "par_jour": 50.07,
+      "reussite": 0.7047,
+      "wilson": 0.6699,
+      "cote_moyenne": 1.41,
+      "temoin": 0.6803,
+      "ecart_temoin": 0.0244
+     },
+     "selecteur_meme_volume": {
+      "n": 486,
+      "jours": 14,
+      "par_jour": 34.71,
+      "reussite": 0.7716,
+      "wilson": 0.7322,
+      "cote_moyenne": 1.272,
+      "temoin": 0.749,
+      "ecart_temoin": 0.0226
+     }
+    },
+    "Omega": {
+     "moteur": {
+      "n": 3072,
+      "jours": 42,
+      "par_jour": 73.14,
+      "reussite": 0.6725,
+      "wilson": 0.6557,
+      "cote_moyenne": 1.428,
+      "temoin": 0.6606,
+      "ecart_temoin": 0.012
+     },
+     "selecteur_meme_volume": {
+      "n": 2294,
+      "jours": 42,
+      "par_jour": 54.62,
+      "reussite": 0.7127,
+      "wilson": 0.6939,
+      "cote_moyenne": 1.337,
+      "temoin": 0.7108,
+      "ecart_temoin": 0.0019
+     }
+    },
+    "Sigma Europe": {
+     "moteur": {
+      "n": 3,
+      "jours": 1,
+      "par_jour": 3.0,
+      "reussite": 0.3333,
+      "wilson": 0.0615,
+      "cote_moyenne": 1.28,
+      "temoin": 0.7374,
+      "ecart_temoin": -0.4041
+     },
+     "selecteur_meme_volume": {
+      "n": 3,
+      "jours": 1,
+      "par_jour": 3.0,
+      "reussite": 0.6667,
+      "wilson": 0.2077,
+      "cote_moyenne": 1.26,
+      "temoin": 0.7625,
+      "ecart_temoin": -0.0958
+     }
+    }
+   }
+  },
+  "avant_coupure": {
+   "seuls": {
+    "Sélecteur": {
+     "n": 262,
+     "jours": 15,
+     "par_jour": 17.47,
+     "reussite": 0.7405,
+     "wilson": 0.6842,
+     "cote_moyenne": 1.27,
+     "temoin": 0.7501,
+     "ecart_temoin": -0.0096,
+     "ic95_jours": [
+      0.6783,
+      0.7929
+     ]
+    },
+    "Verdict TIENT": {
+     "n": 1547,
+     "jours": 15,
+     "par_jour": 103.13,
+     "reussite": 0.6787,
+     "wilson": 0.655,
+     "cote_moyenne": 1.404,
+     "temoin": 0.6803,
+     "ecart_temoin": -0.0016,
+     "ic95_jours": [
+      0.658,
+      0.6998
+     ]
+    },
+    "Omega": {
+     "n": 1826,
+     "jours": 26,
+     "par_jour": 70.23,
+     "reussite": 0.6758,
+     "wilson": 0.654,
+     "cote_moyenne": 1.427,
+     "temoin": 0.661,
+     "ecart_temoin": 0.0148,
+     "ic95_jours": [
+      0.6597,
+      0.6913
+     ]
+    }
+   },
+   "memes_matchs": {
+    "Verdict TIENT": {
+     "matchs_communs": 257,
+     "moteur": {
+      "n": 562,
+      "jours": 15,
+      "par_jour": 37.47,
+      "reussite": 0.7331,
+      "wilson": 0.695,
+      "cote_moyenne": 1.345,
+      "temoin": 0.7109,
+      "ecart_temoin": 0.0222
+     },
+     "selecteur": {
+      "n": 257,
+      "jours": 15,
+      "par_jour": 17.13,
+      "reussite": 0.7471,
+      "wilson": 0.6906,
+      "cote_moyenne": 1.27,
+      "temoin": 0.7502,
+      "ecart_temoin": -0.0031
+     },
+     "part_des_matchs_du_moteur_retenus": 0.3282
+    },
+    "Omega": {
+     "matchs_communs": 205,
+     "moteur": {
+      "n": 278,
+      "jours": 15,
+      "par_jour": 18.53,
+      "reussite": 0.6906,
+      "wilson": 0.634,
+      "cote_moyenne": 1.428,
+      "temoin": 0.6605,
+      "ecart_temoin": 0.0302
+     },
+     "selecteur": {
+      "n": 205,
+      "jours": 15,
+      "par_jour": 13.67,
+      "reussite": 0.7512,
+      "wilson": 0.6878,
+      "cote_moyenne": 1.27,
+      "temoin": 0.7505,
+      "ecart_temoin": 0.0007
+     },
+     "part_des_matchs_du_moteur_retenus": 0.1482
+    }
+   },
+   "meme_volume_par_jour": {
+    "Verdict TIENT": {
+     "moteur": {
+      "n": 1547,
+      "jours": 15,
+      "par_jour": 103.13,
+      "reussite": 0.6787,
+      "wilson": 0.655,
+      "cote_moyenne": 1.404,
+      "temoin": 0.6803,
+      "ecart_temoin": -0.0016
+     },
+     "selecteur_meme_volume": {
+      "n": 783,
+      "jours": 15,
+      "par_jour": 52.2,
+      "reussite": 0.6986,
+      "wilson": 0.6655,
+      "cote_moyenne": 1.321,
+      "temoin": 0.7192,
+      "ecart_temoin": -0.0206
+     }
+    },
+    "Omega": {
+     "moteur": {
+      "n": 1826,
+      "jours": 26,
+      "par_jour": 70.23,
+      "reussite": 0.6758,
+      "wilson": 0.654,
+      "cote_moyenne": 1.427,
+      "temoin": 0.661,
+      "ecart_temoin": 0.0148
+     },
+     "selecteur_meme_volume": {
+      "n": 1383,
+      "jours": 26,
+      "par_jour": 53.19,
+      "reussite": 0.6913,
+      "wilson": 0.6664,
+      "cote_moyenne": 1.366,
+      "temoin": 0.6946,
+      "ecart_temoin": -0.0033
+     }
+    }
+   }
+  },
+  "apres_coupure": {
+   "seuls": {
+    "Sélecteur": {
+     "n": 448,
+     "jours": 16,
+     "par_jour": 28.0,
+     "reussite": 0.7656,
+     "wilson": 0.7242,
+     "cote_moyenne": 1.269,
+     "temoin": 0.7511,
+     "ecart_temoin": 0.0145,
+     "ic95_jours": [
+      0.7262,
+      0.7911
+     ]
+    },
+    "Sigma": {
+     "n": 26,
+     "jours": 2,
+     "par_jour": 13.0,
+     "reussite": 0.6923,
+     "wilson": 0.5001,
+     "cote_moyenne": 1.295,
+     "temoin": 0.7342,
+     "ecart_temoin": -0.0419,
+     "ic95_jours": [
+      0.6818,
+      0.75
+     ]
+    },
+    "Élites": {
+     "n": 5,
+     "jours": 2,
+     "par_jour": 2.5,
+     "reussite": 0.6,
+     "wilson": 0.2307,
+     "cote_moyenne": 1.308,
+     "temoin": 0.7263,
+     "ecart_temoin": -0.1263,
+     "ic95_jours": [
+      0.5,
+      0.6667
+     ]
+    },
+    "Verdict TIENT": {
+     "n": 2205,
+     "jours": 16,
+     "par_jour": 137.81,
+     "reussite": 0.6798,
+     "wilson": 0.66,
+     "cote_moyenne": 1.397,
+     "temoin": 0.6832,
+     "ecart_temoin": -0.0033,
+     "ic95_jours": [
+      0.6625,
+      0.7005
+     ]
+    },
+    "Catégories": {
+     "n": 701,
+     "jours": 14,
+     "par_jour": 50.07,
+     "reussite": 0.7047,
+     "wilson": 0.6699,
+     "cote_moyenne": 1.41,
+     "temoin": 0.6803,
+     "ecart_temoin": 0.0244,
+     "ic95_jours": [
+      0.653,
+      0.7611
+     ]
+    },
+    "Omega": {
+     "n": 1246,
+     "jours": 16,
+     "par_jour": 77.88,
+     "reussite": 0.6677,
+     "wilson": 0.6411,
+     "cote_moyenne": 1.429,
+     "temoin": 0.6599,
+     "ecart_temoin": 0.0078,
+     "ic95_jours": [
+      0.649,
+      0.683
+     ]
+    },
+    "Sigma Europe": {
+     "n": 3,
+     "jours": 1,
+     "par_jour": 3.0,
+     "reussite": 0.3333,
+     "wilson": 0.0615,
+     "cote_moyenne": 1.28,
+     "temoin": 0.7374,
+     "ecart_temoin": -0.4041,
+     "ic95_jours": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "memes_matchs": {
+    "Sigma": {
+     "matchs_communs": 15,
+     "moteur": {
+      "n": 20,
+      "jours": 2,
+      "par_jour": 10.0,
+      "reussite": 0.65,
+      "wilson": 0.4329,
+      "cote_moyenne": 1.288,
+      "temoin": 0.7396,
+      "ecart_temoin": -0.0896
+     },
+     "selecteur": {
+      "n": 15,
+      "jours": 2,
+      "par_jour": 7.5,
+      "reussite": 0.6667,
+      "wilson": 0.4171,
+      "cote_moyenne": 1.268,
+      "temoin": 0.7526,
+      "ecart_temoin": -0.0859
+     },
+     "part_des_matchs_du_moteur_retenus": 0.7143
+    },
+    "Élites": {
+     "matchs_communs": 2,
+     "moteur": {
+      "n": 2,
+      "jours": 1,
+      "par_jour": 2.0,
+      "reussite": 0.5,
+      "wilson": 0.0945,
+      "cote_moyenne": 1.275,
+      "temoin": 0.7425,
+      "ecart_temoin": -0.2425
+     },
+     "selecteur": {
+      "n": 2,
+      "jours": 1,
+      "par_jour": 2.0,
+      "reussite": 0.5,
+      "wilson": 0.0945,
+      "cote_moyenne": 1.265,
+      "temoin": 0.7515,
+      "ecart_temoin": -0.2515
+     },
+     "part_des_matchs_du_moteur_retenus": 0.4
+    },
+    "Verdict TIENT": {
+     "matchs_communs": 440,
+     "moteur": {
+      "n": 1047,
+      "jours": 16,
+      "par_jour": 65.44,
+      "reussite": 0.7011,
+      "wilson": 0.6726,
+      "cote_moyenne": 1.366,
+      "temoin": 0.6995,
+      "ecart_temoin": 0.0015
+     },
+     "selecteur": {
+      "n": 440,
+      "jours": 16,
+      "par_jour": 27.5,
+      "reussite": 0.7636,
+      "wilson": 0.7218,
+      "cote_moyenne": 1.269,
+      "temoin": 0.7512,
+      "ecart_temoin": 0.0125
+     },
+     "part_des_matchs_du_moteur_retenus": 0.4167
+    },
+    "Catégories": {
+     "matchs_communs": 221,
+     "moteur": {
+      "n": 327,
+      "jours": 14,
+      "par_jour": 23.36,
+      "reussite": 0.6972,
+      "wilson": 0.6454,
+      "cote_moyenne": 1.386,
+      "temoin": 0.6942,
+      "ecart_temoin": 0.003
+     },
+     "selecteur": {
+      "n": 221,
+      "jours": 14,
+      "par_jour": 15.79,
+      "reussite": 0.7692,
+      "wilson": 0.7094,
+      "cote_moyenne": 1.269,
+      "temoin": 0.7523,
+      "ecart_temoin": 0.0169
+     },
+     "part_des_matchs_du_moteur_retenus": 0.4547
+    },
+    "Omega": {
+     "matchs_communs": 369,
+     "moteur": {
+      "n": 506,
+      "jours": 16,
+      "par_jour": 31.62,
+      "reussite": 0.664,
+      "wilson": 0.6218,
+      "cote_moyenne": 1.428,
+      "temoin": 0.6607,
+      "ecart_temoin": 0.0034
+     },
+     "selecteur": {
+      "n": 369,
+      "jours": 16,
+      "par_jour": 23.06,
+      "reussite": 0.7615,
+      "wilson": 0.7155,
+      "cote_moyenne": 1.269,
+      "temoin": 0.7511,
+      "ecart_temoin": 0.0104
+     },
+     "part_des_matchs_du_moteur_retenus": 0.405
+    },
+    "Sigma Europe": {
+     "matchs_communs": 2,
+     "moteur": {
+      "n": 2,
+      "jours": 1,
+      "par_jour": 2.0,
+      "reussite": 0.5,
+      "wilson": 0.0945,
+      "cote_moyenne": 1.265,
+      "temoin": 0.7474,
+      "ecart_temoin": -0.2474
+     },
+     "selecteur": {
+      "n": 2,
+      "jours": 1,
+      "par_jour": 2.0,
+      "reussite": 0.5,
+      "wilson": 0.0945,
+      "cote_moyenne": 1.265,
+      "temoin": 0.7474,
+      "ecart_temoin": -0.2474
+     },
+     "part_des_matchs_du_moteur_retenus": 0.6667
+    }
+   },
+   "meme_volume_par_jour": {
+    "Sigma": {
+     "moteur": {
+      "n": 26,
+      "jours": 2,
+      "par_jour": 13.0,
+      "reussite": 0.6923,
+      "wilson": 0.5001,
+      "cote_moyenne": 1.295,
+      "temoin": 0.7342,
+      "ecart_temoin": -0.0419
+     },
+     "selecteur_meme_volume": {
+      "n": 21,
+      "jours": 2,
+      "par_jour": 10.5,
+      "reussite": 0.619,
+      "wilson": 0.4088,
+      "cote_moyenne": 1.266,
+      "temoin": 0.7554,
+      "ecart_temoin": -0.1363
+     }
+    },
+    "Élites": {
+     "moteur": {
+      "n": 5,
+      "jours": 2,
+      "par_jour": 2.5,
+      "reussite": 0.6,
+      "wilson": 0.2307,
+      "cote_moyenne": 1.308,
+      "temoin": 0.7263,
+      "ecart_temoin": -0.1263
+     },
+     "selecteur_meme_volume": {
+      "n": 5,
+      "jours": 2,
+      "par_jour": 2.5,
+      "reussite": 0.6,
+      "wilson": 0.2307,
+      "cote_moyenne": 1.26,
+      "temoin": 0.7623,
+      "ecart_temoin": -0.1623
+     }
+    },
+    "Verdict TIENT": {
+     "moteur": {
+      "n": 2205,
+      "jours": 16,
+      "par_jour": 137.81,
+      "reussite": 0.6798,
+      "wilson": 0.66,
+      "cote_moyenne": 1.397,
+      "temoin": 0.6832,
+      "ecart_temoin": -0.0033
+     },
+     "selecteur_meme_volume": {
+      "n": 1056,
+      "jours": 16,
+      "par_jour": 66.0,
+      "reussite": 0.732,
+      "wilson": 0.7045,
+      "cote_moyenne": 1.307,
+      "temoin": 0.7272,
+      "ecart_temoin": 0.0048
+     }
+    },
+    "Catégories": {
+     "moteur": {
+      "n": 701,
+      "jours": 14,
+      "par_jour": 50.07,
+      "reussite": 0.7047,
+      "wilson": 0.6699,
+      "cote_moyenne": 1.41,
+      "temoin": 0.6803,
+      "ecart_temoin": 0.0244
+     },
+     "selecteur_meme_volume": {
+      "n": 486,
+      "jours": 14,
+      "par_jour": 34.71,
+      "reussite": 0.7716,
+      "wilson": 0.7322,
+      "cote_moyenne": 1.272,
+      "temoin": 0.749,
+      "ecart_temoin": 0.0226
+     }
+    },
+    "Omega": {
+     "moteur": {
+      "n": 1246,
+      "jours": 16,
+      "par_jour": 77.88,
+      "reussite": 0.6677,
+      "wilson": 0.6411,
+      "cote_moyenne": 1.429,
+      "temoin": 0.6599,
+      "ecart_temoin": 0.0078
+     },
+     "selecteur_meme_volume": {
+      "n": 911,
+      "jours": 16,
+      "par_jour": 56.94,
+      "reussite": 0.7453,
+      "wilson": 0.7161,
+      "cote_moyenne": 1.293,
+      "temoin": 0.7354,
+      "ecart_temoin": 0.0099
+     }
+    },
+    "Sigma Europe": {
+     "moteur": {
+      "n": 3,
+      "jours": 1,
+      "par_jour": 3.0,
+      "reussite": 0.3333,
+      "wilson": 0.0615,
+      "cote_moyenne": 1.28,
+      "temoin": 0.7374,
+      "ecart_temoin": -0.4041
+     },
+     "selecteur_meme_volume": {
+      "n": 3,
+      "jours": 1,
+      "par_jour": 3.0,
+      "reussite": 0.6667,
+      "wilson": 0.2077,
+      "cote_moyenne": 1.26,
+      "temoin": 0.7625,
+      "ecart_temoin": -0.0958
+     }
+    }
+   }
+  }
+ },
+ "B_reel_seul": {
+  "origine": "journaux réels jusqu'au 2026-11-23",
+  "seuil": 0.7141,
+  "reference": "Verdict TIENT",
+  "reference_reussite": 0.6827,
+  "retenus_validation": 412,
+  "reussite_retenus_validation": 0.7378640776699029,
+  "pertes_validation": {
+   "0.3": 0.64115,
+   "3.0": 0.63259,
+   "30.0": 0.62687,
+   "300.0": 0.62467,
+   "3000.0": 0.62433,
+   "30000.0": 0.6243,
+   "300000.0": 0.6243
+  },
+  "moteurs_validation": {
+   "Verdict TIENT": {
+    "n": 1229,
+    "reussite": 0.6827,
+    "wilson": 0.6561
+   },
+   "Omega": {
+    "n": 734,
+    "reussite": 0.6717,
+    "wilson": 0.6369
+   }
+  },
+  "modele": {
+   "lambda": 300000.0,
+   "marches": [
+    "1",
+    "1&btts_non",
+    "1&total_moins_3.5",
+    "1&total_moins_4.5",
+    "1&total_plus_1.5",
+    "1&total_plus_3.5",
+    "12",
+    "12&btts_non",
+    "12&btts_oui",
+    "12&total_moins_3.5",
+    "12&total_moins_4.5",
+    "12&total_plus_1.5",
+    "12&total_plus_2.5",
+    "1N",
+    "1N&btts_oui",
+    "1N&total_moins_3.5",
+    "1N&total_moins_4.5",
+    "1N&total_plus_1.5",
+    "1N&total_plus_2.5",
+    "2",
+    "N",
+    "N2",
+    "N2&btts_oui",
+    "N2&total_moins_3.5",
+    "N2&total_moins_4.5",
+    "N2&total_plus_1.5",
+    "N2&total_plus_2.5",
+    "btts_non",
+    "btts_oui",
+    "cage_dom_non",
+    "cage_dom_oui",
+    "cage_ext_non",
+    "dom_moins_1.5",
+    "dom_moins_2.5",
+    "dom_plus_1.5",
+    "ext_moins_1.5",
+    "ext_moins_2.5",
+    "ext_plus_1.5",
+    "handicap_-1.5|domicile",
+    "handicap_-1.5|exterieur",
+    "handicap_1.5|domicile",
+    "total_moins_2.5",
+    "total_moins_3.5",
+    "total_moins_4.5",
+    "total_moins_5.5",
+    "total_plus_1.5",
+    "total_plus_2.5",
+    "total_plus_3.5"
+   ],
+   "avec_moteurs": true,
+   "coefficients": {
+    "constante": 0.1006,
+    "prix (logit 1/cote)": 0.7156,
+    "marché 1": 0.0,
+    "marché 1&btts_non": 0.0,
+    "marché 1&total_moins_3.5": 0.0,
+    "marché 1&total_moins_4.5": 0.0,
+    "marché 1&total_plus_1.5": 0.0,
+    "marché 1&total_plus_3.5": -0.0,
+    "marché 12": 0.0,
+    "marché 12&btts_non": 0.0,
+    "marché 12&btts_oui": 0.0,
+    "marché 12&total_moins_3.5": -0.0,
+    "marché 12&total_moins_4.5": -0.0,
+    "marché 12&total_plus_1.5": -0.0,
+    "marché 12&total_plus_2.5": -0.0,
+    "marché 1N": 0.0,
+    "marché 1N&btts_oui": 0.0,
+    "marché 1N&total_moins_3.5": -0.0,
+    "marché 1N&total_moins_4.5": 0.0,
+    "marché 1N&total_plus_1.5": -0.0,
+    "marché 1N&total_plus_2.5": -0.0,
+    "marché 2": 0.0,
+    "marché N": 0.0,
+    "marché N2": -0.0,
+    "marché N2&btts_oui": 0.0,
+    "marché N2&total_moins_3.5": -0.0,
+    "marché N2&total_moins_4.5": 0.0,
+    "marché N2&total_plus_1.5": -0.0,
+    "marché N2&total_plus_2.5": -0.0,
+    "marché btts_non": -0.0,
+    "marché btts_oui": 0.0,
+    "marché cage_dom_non": 0.0,
+    "marché cage_dom_oui": -0.0,
+    "marché cage_ext_non": -0.0,
+    "marché dom_moins_1.5": 0.0,
+    "marché dom_moins_2.5": 0.0,
+    "marché dom_plus_1.5": -0.0,
+    "marché ext_moins_1.5": 0.0,
+    "marché ext_moins_2.5": 0.0,
+    "marché ext_plus_1.5": -0.0,
+    "marché handicap_-1.5|domicile": -0.0,
+    "marché handicap_-1.5|exterieur": 0.0,
+    "marché handicap_1.5|domicile": -0.0,
+    "marché total_moins_2.5": -0.0,
+    "marché total_moins_3.5": 0.0,
+    "marché total_moins_4.5": 0.0,
+    "marché total_moins_5.5": 0.0,
+    "marché total_plus_1.5": -0.0,
+    "marché total_plus_2.5": -0.0,
+    "marché total_plus_3.5": -0.0,
+    "moteur Sigma": 0.0,
+    "moteur Élites": 0.0,
+    "moteur Verdict TIENT": -0.0,
+    "moteur Verdict RÉSERVE": -0.0,
+    "moteur Catégories": 0.0,
+    "moteur Best sélection": 0.0,
+    "moteur Omega": 0.0,
+    "moteur Sigma Europe": 0.0,
+    "accord (moteurs en plus)": -0.0,
+    "désaccord (moteurs opposés)": 0.0,
+    "Verdict : ne tient pas": 0.0
+   }
+  },
+  "test": {
+   "seuls": {
+    "Sélecteur": {
+     "n": 789,
+     "jours": 16,
+     "par_jour": 49.31,
+     "reussite": 0.7465,
+     "wilson": 0.715,
+     "cote_moyenne": 1.283,
+     "temoin": 0.7322,
+     "ecart_temoin": 0.0143,
+     "ic95_jours": [
+      0.7125,
+      0.7879
+     ]
+    },
+    "Sigma": {
+     "n": 26,
+     "jours": 2,
+     "par_jour": 13.0,
+     "reussite": 0.6923,
+     "wilson": 0.5001,
+     "cote_moyenne": 1.295,
+     "temoin": 0.7267,
+     "ecart_temoin": -0.0343,
+     "ic95_jours": [
+      0.6818,
+      0.75
+     ]
+    },
+    "Élites": {
+     "n": 5,
+     "jours": 2,
+     "par_jour": 2.5,
+     "reussite": 0.6,
+     "wilson": 0.2307,
+     "cote_moyenne": 1.308,
+     "temoin": 0.7207,
+     "ecart_temoin": -0.1207,
+     "ic95_jours": [
+      0.5,
+      0.6667
+     ]
+    },
+    "Verdict TIENT": {
+     "n": 2205,
+     "jours": 16,
+     "par_jour": 137.81,
+     "reussite": 0.6798,
+     "wilson": 0.66,
+     "cote_moyenne": 1.397,
+     "temoin": 0.6889,
+     "ecart_temoin": -0.0091,
+     "ic95_jours": [
+      0.6625,
+      0.7005
+     ]
+    },
+    "Catégories": {
+     "n": 701,
+     "jours": 14,
+     "par_jour": 50.07,
+     "reussite": 0.7047,
+     "wilson": 0.6699,
+     "cote_moyenne": 1.41,
+     "temoin": 0.6826,
+     "ecart_temoin": 0.0221,
+     "ic95_jours": [
+      0.653,
+      0.7611
+     ]
+    },
+    "Omega": {
+     "n": 1246,
+     "jours": 16,
+     "par_jour": 77.88,
+     "reussite": 0.6677,
+     "wilson": 0.6411,
+     "cote_moyenne": 1.429,
+     "temoin": 0.6699,
+     "ecart_temoin": -0.0022,
+     "ic95_jours": [
+      0.649,
+      0.683
+     ]
+    },
+    "Sigma Europe": {
+     "n": 3,
+     "jours": 1,
+     "par_jour": 3.0,
+     "reussite": 0.3333,
+     "wilson": 0.0615,
+     "cote_moyenne": 1.28,
+     "temoin": 0.7336,
+     "ecart_temoin": -0.4003,
+     "ic95_jours": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "memes_matchs": {
+    "Sigma": {
+     "matchs_communs": 20,
+     "moteur": {
+      "n": 25,
+      "jours": 2,
+      "par_jour": 12.5,
+      "reussite": 0.68,
+      "wilson": 0.4841,
+      "cote_moyenne": 1.29,
+      "temoin": 0.729,
+      "ecart_temoin": -0.049
+     },
+     "selecteur": {
+      "n": 20,
+      "jours": 2,
+      "par_jour": 10.0,
+      "reussite": 0.75,
+      "wilson": 0.5313,
+      "cote_moyenne": 1.275,
+      "temoin": 0.7359,
+      "ecart_temoin": 0.0141
+     },
+     "part_des_matchs_du_moteur_retenus": 0.9524
+    },
+    "Élites": {
+     "matchs_communs": 4,
+     "moteur": {
+      "n": 4,
+      "jours": 2,
+      "par_jour": 2.0,
+      "reussite": 0.75,
+      "wilson": 0.3006,
+      "cote_moyenne": 1.288,
+      "temoin": 0.7297,
+      "ecart_temoin": 0.0203
+     },
+     "selecteur": {
+      "n": 4,
+      "jours": 2,
+      "par_jour": 2.0,
+      "reussite": 0.75,
+      "wilson": 0.3006,
+      "cote_moyenne": 1.28,
+      "temoin": 0.7335,
+      "ecart_temoin": 0.0165
+     },
+     "part_des_matchs_du_moteur_retenus": 0.8
+    },
+    "Verdict TIENT": {
+     "matchs_communs": 771,
+     "moteur": {
+      "n": 1697,
+      "jours": 16,
+      "par_jour": 106.06,
+      "reussite": 0.69,
+      "wilson": 0.6676,
+      "cote_moyenne": 1.371,
+      "temoin": 0.6983,
+      "ecart_temoin": -0.0083
+     },
+     "selecteur": {
+      "n": 771,
+      "jours": 16,
+      "par_jour": 48.19,
+      "reussite": 0.7471,
+      "wilson": 0.7152,
+      "cote_moyenne": 1.282,
+      "temoin": 0.7323,
+      "ecart_temoin": 0.0148
+     },
+     "part_des_matchs_du_moteur_retenus": 0.7301
+    },
+    "Catégories": {
+     "matchs_communs": 364,
+     "moteur": {
+      "n": 517,
+      "jours": 14,
+      "par_jour": 36.93,
+      "reussite": 0.7079,
+      "wilson": 0.6673,
+      "cote_moyenne": 1.397,
+      "temoin": 0.6884,
+      "ecart_temoin": 0.0196
+     },
+     "selecteur": {
+      "n": 364,
+      "jours": 14,
+      "par_jour": 26.0,
+      "reussite": 0.7473,
+      "wilson": 0.7002,
+      "cote_moyenne": 1.282,
+      "temoin": 0.7326,
+      "ecart_temoin": 0.0146
+     },
+     "part_des_matchs_du_moteur_retenus": 0.749
+    },
+    "Omega": {
+     "matchs_communs": 639,
+     "moteur": {
+      "n": 856,
+      "jours": 16,
+      "par_jour": 53.5,
+      "reussite": 0.6822,
+      "wilson": 0.6503,
+      "cote_moyenne": 1.43,
+      "temoin": 0.6696,
+      "ecart_temoin": 0.0126
+     },
+     "selecteur": {
+      "n": 639,
+      "jours": 16,
+      "par_jour": 39.94,
+      "reussite": 0.7496,
+      "wilson": 0.7146,
+      "cote_moyenne": 1.282,
+      "temoin": 0.7324,
+      "ecart_temoin": 0.0172
+     },
+     "part_des_matchs_du_moteur_retenus": 0.7014
+    },
+    "Sigma Europe": {
+     "matchs_communs": 3,
+     "moteur": {
+      "n": 3,
+      "jours": 1,
+      "par_jour": 3.0,
+      "reussite": 0.3333,
+      "wilson": 0.0615,
+      "cote_moyenne": 1.28,
+      "temoin": 0.7336,
+      "ecart_temoin": -0.4003
+     },
+     "selecteur": {
+      "n": 3,
+      "jours": 1,
+      "par_jour": 3.0,
+      "reussite": 0.3333,
+      "wilson": 0.0615,
+      "cote_moyenne": 1.28,
+      "temoin": 0.7336,
+      "ecart_temoin": -0.4003
+     },
+     "part_des_matchs_du_moteur_retenus": 1.0
+    }
+   },
+   "meme_volume_par_jour": {
+    "Sigma": {
+     "moteur": {
+      "n": 26,
+      "jours": 2,
+      "par_jour": 13.0,
+      "reussite": 0.6923,
+      "wilson": 0.5001,
+      "cote_moyenne": 1.295,
+      "temoin": 0.7267,
+      "ecart_temoin": -0.0343
+     },
+     "selecteur_meme_volume": {
+      "n": 21,
+      "jours": 2,
+      "par_jour": 10.5,
+      "reussite": 0.7143,
+      "wilson": 0.5004,
+      "cote_moyenne": 1.265,
+      "temoin": 0.7411,
+      "ecart_temoin": -0.0268
+     }
+    },
+    "Élites": {
+     "moteur": {
+      "n": 5,
+      "jours": 2,
+      "par_jour": 2.5,
+      "reussite": 0.6,
+      "wilson": 0.2307,
+      "cote_moyenne": 1.308,
+      "temoin": 0.7207,
+      "ecart_temoin": -0.1207
+     },
+     "selecteur_meme_volume": {
+      "n": 5,
+      "jours": 2,
+      "par_jour": 2.5,
+      "reussite": 0.8,
+      "wilson": 0.3755,
+      "cote_moyenne": 1.26,
+      "temoin": 0.7436,
+      "ecart_temoin": 0.0564
+     }
+    },
+    "Verdict TIENT": {
+     "moteur": {
+      "n": 2205,
+      "jours": 16,
+      "par_jour": 137.81,
+      "reussite": 0.6798,
+      "wilson": 0.66,
+      "cote_moyenne": 1.397,
+      "temoin": 0.6889,
+      "ecart_temoin": -0.0091
+     },
+     "selecteur_meme_volume": {
+      "n": 1056,
+      "jours": 16,
+      "par_jour": 66.0,
+      "reussite": 0.7396,
+      "wilson": 0.7123,
+      "cote_moyenne": 1.307,
+      "temoin": 0.7214,
+      "ecart_temoin": 0.0181
+     }
+    },
+    "Catégories": {
+     "moteur": {
+      "n": 701,
+      "jours": 14,
+      "par_jour": 50.07,
+      "reussite": 0.7047,
+      "wilson": 0.6699,
+      "cote_moyenne": 1.41,
+      "temoin": 0.6826,
+      "ecart_temoin": 0.0221
+     },
+     "selecteur_meme_volume": {
+      "n": 486,
+      "jours": 14,
+      "par_jour": 34.71,
+      "reussite": 0.7675,
+      "wilson": 0.7279,
+      "cote_moyenne": 1.271,
+      "temoin": 0.7379,
+      "ecart_temoin": 0.0296
+     }
+    },
+    "Omega": {
+     "moteur": {
+      "n": 1246,
+      "jours": 16,
+      "par_jour": 77.88,
+      "reussite": 0.6677,
+      "wilson": 0.6411,
+      "cote_moyenne": 1.429,
+      "temoin": 0.6699,
+      "ecart_temoin": -0.0022
+     },
+     "selecteur_meme_volume": {
+      "n": 911,
+      "jours": 16,
+      "par_jour": 56.94,
+      "reussite": 0.7453,
+      "wilson": 0.7161,
+      "cote_moyenne": 1.292,
+      "temoin": 0.7278,
+      "ecart_temoin": 0.0175
+     }
+    },
+    "Sigma Europe": {
+     "moteur": {
+      "n": 3,
+      "jours": 1,
+      "par_jour": 3.0,
+      "reussite": 0.3333,
+      "wilson": 0.0615,
+      "cote_moyenne": 1.28,
+      "temoin": 0.7336,
+      "ecart_temoin": -0.4003
+     },
+     "selecteur_meme_volume": {
+      "n": 3,
+      "jours": 1,
+      "par_jour": 3.0,
+      "reussite": 0.3333,
+      "wilson": 0.0615,
+      "cote_moyenne": 1.26,
+      "temoin": 0.7436,
+      "ecart_temoin": -0.4102
+     }
+    }
+   }
+  },
+  "combinaisons_test": [
+   {
+    "n": 1847,
+    "jours": 16,
+    "par_jour": 115.44,
+    "reussite": 0.673,
+    "wilson": 0.6512,
+    "cote_moyenne": 1.412,
+    "temoin": 0.6866,
+    "ecart_temoin": -0.0136,
+    "combinaison": "Verdict",
+    "saisons_ecart_positif": 0,
+    "saisons": 3
+   },
+   {
+    "n": 807,
+    "jours": 16,
+    "par_jour": 50.44,
+    "reussite": 0.6679,
+    "wilson": 0.6347,
+    "cote_moyenne": 1.426,
+    "temoin": 0.6708,
+    "ecart_temoin": -0.0029,
+    "combinaison": "Omega",
+    "saisons_ecart_positif": 2,
+    "saisons": 3
+   },
+   {
+    "n": 359,
+    "jours": 14,
+    "par_jour": 25.64,
+    "reussite": 0.6964,
+    "wilson": 0.6469,
+    "cote_moyenne": 1.439,
+    "temoin": 0.6746,
+    "ecart_temoin": 0.0218,
+    "combinaison": "Catégories",
+    "saisons_ecart_positif": 2,
+    "saisons": 3
+   },
+   {
+    "n": 311,
+    "jours": 16,
+    "par_jour": 19.44,
+    "reussite": 0.6656,
+    "wilson": 0.6114,
+    "cote_moyenne": 1.435,
+    "temoin": 0.6679,
+    "ecart_temoin": -0.0023,
+    "combinaison": "Verdict+Omega",
+    "saisons_ecart_positif": 1,
+    "saisons": 3
+   },
+   {
+    "n": 208,
+    "jours": 13,
+    "par_jour": 16.0,
+    "reussite": 0.7404,
+    "wilson": 0.6768,
+    "cote_moyenne": 1.351,
+    "temoin": 0.7036,
+    "ecart_temoin": 0.0368,
+    "combinaison": "Verdict+Catégories",
+    "saisons_ecart_positif": 3,
+    "saisons": 3
+   },
+   {
+    "n": 67,
+    "jours": 12,
+    "par_jour": 5.58,
+    "reussite": 0.7463,
+    "wilson": 0.6307,
+    "cote_moyenne": 1.424,
+    "temoin": 0.6716,
+    "ecart_temoin": 0.0747,
+    "combinaison": "Catégories+Omega",
+    "saisons_ecart_positif": 2,
+    "saisons": 3
+   },
+   {
+    "n": 59,
+    "jours": 13,
+    "par_jour": 4.54,
+    "reussite": 0.6102,
+    "wilson": 0.4827,
+    "cote_moyenne": 1.441,
+    "temoin": 0.6658,
+    "ecart_temoin": -0.0557,
+    "combinaison": "Verdict+Catégories+Omega",
+    "saisons_ecart_positif": 1,
+    "saisons": 3
+   }
+  ],
+  "retenus_par_marche": [
+   {
+    "canon": "12",
+    "n": 278,
+    "jours": 16,
+    "par_jour": 17.38,
+    "reussite": 0.6871,
+    "wilson": 0.6303,
+    "cote_moyenne": 1.287,
+    "temoin": 0.7303,
+    "ecart_temoin": -0.0432
+   },
+   {
+    "canon": "total_moins_3.5",
+    "n": 81,
+    "jours": 14,
+    "par_jour": 5.79,
+    "reussite": 0.8025,
+    "wilson": 0.703,
+    "cote_moyenne": 1.284,
+    "temoin": 0.7318,
+    "ecart_temoin": 0.0707
+   },
+   {
+    "canon": "cage_ext_non",
+    "n": 75,
+    "jours": 13,
+    "par_jour": 5.77,
+    "reussite": 0.76,
+    "wilson": 0.6522,
+    "cote_moyenne": 1.278,
+    "temoin": 0.7344,
+    "ecart_temoin": 0.0256
+   },
+   {
+    "canon": "total_plus_1.5",
+    "n": 64,
+    "jours": 13,
+    "par_jour": 4.92,
+    "reussite": 0.7812,
+    "wilson": 0.6657,
+    "cote_moyenne": 1.277,
+    "temoin": 0.735,
+    "ecart_temoin": 0.0462
+   },
+   {
+    "canon": "cage_dom_non",
+    "n": 60,
+    "jours": 15,
+    "par_jour": 4.0,
+    "reussite": 0.7667,
+    "wilson": 0.6456,
+    "cote_moyenne": 1.28,
+    "temoin": 0.7336,
+    "ecart_temoin": 0.0331
+   },
+   {
+    "canon": "total_moins_4.5",
+    "n": 50,
+    "jours": 13,
+    "par_jour": 3.85,
+    "reussite": 0.66,
+    "wilson": 0.5215,
+    "cote_moyenne": 1.282,
+    "temoin": 0.7327,
+    "ecart_temoin": -0.0727
+   },
+   {
+    "canon": "1N",
+    "n": 36,
+    "jours": 13,
+    "par_jour": 2.77,
+    "reussite": 0.7778,
+    "wilson": 0.6191,
+    "cote_moyenne": 1.275,
+    "temoin": 0.7359,
+    "ecart_temoin": 0.0419
+   },
+   {
+    "canon": "dom_moins_2.5",
+    "n": 35,
+    "jours": 13,
+    "par_jour": 2.69,
+    "reussite": 0.8857,
+    "wilson": 0.7405,
+    "cote_moyenne": 1.281,
+    "temoin": 0.7331,
+    "ecart_temoin": 0.1526
+   },
+   {
+    "canon": "1N&total_moins_4.5",
+    "n": 23,
+    "jours": 10,
+    "par_jour": 2.3,
+    "reussite": 0.7826,
+    "wilson": 0.581,
+    "cote_moyenne": 1.285,
+    "temoin": 0.7311,
+    "ecart_temoin": 0.0515
+   }
+  ],
+  "retenus_par_championnat": [
+   {
+    "competition": "Italie : Série C Girone A",
+    "n": 36,
+    "jours": 6,
+    "par_jour": 6.0,
+    "reussite": 0.75,
+    "wilson": 0.5893,
+    "cote_moyenne": 1.282,
+    "temoin": 0.7324,
+    "ecart_temoin": 0.0176
+   },
+   {
+    "competition": "Angleterre : Championnat",
+    "n": 34,
+    "jours": 7,
+    "par_jour": 4.86,
+    "reussite": 0.6765,
+    "wilson": 0.5084,
+    "cote_moyenne": 1.283,
+    "temoin": 0.7319,
+    "ecart_temoin": -0.0555
+   },
+   {
+    "competition": "Angleterre : Ligue Nationale",
+    "n": 30,
+    "jours": 7,
+    "par_jour": 4.29,
+    "reussite": 0.8,
+    "wilson": 0.6269,
+    "cote_moyenne": 1.289,
+    "temoin": 0.7293,
+    "ecart_temoin": 0.0707
+   },
+   {
+    "competition": "Italie : Série B",
+    "n": 25,
+    "jours": 8,
+    "par_jour": 3.12,
+    "reussite": 0.6,
+    "wilson": 0.4074,
+    "cote_moyenne": 1.278,
+    "temoin": 0.7343,
+    "ecart_temoin": -0.1343
+   },
+   {
+    "competition": "Angleterre : Premier League",
+    "n": 22,
+    "jours": 8,
+    "par_jour": 2.75,
+    "reussite": 0.6364,
+    "wilson": 0.4295,
+    "cote_moyenne": 1.285,
+    "temoin": 0.7308,
+    "ecart_temoin": -0.0945
+   },
+   {
+    "competition": "Espagne : Première Division RFEF Groupe 1",
+    "n": 21,
+    "jours": 6,
+    "par_jour": 3.5,
+    "reussite": 0.619,
+    "wilson": 0.4088,
+    "cote_moyenne": 1.28,
+    "temoin": 0.7333,
+    "ecart_temoin": -0.1143
+   },
+   {
+    "competition": "Angleterre : League One",
+    "n": 18,
+    "jours": 4,
+    "par_jour": 4.5,
+    "reussite": 0.7778,
+    "wilson": 0.5478,
+    "cote_moyenne": 1.283,
+    "temoin": 0.7319,
+    "ecart_temoin": 0.0459
+   },
+   {
+    "competition": "Portugal : Primeira Liga",
+    "n": 16,
+    "jours": 8,
+    "par_jour": 2.0,
+    "reussite": 0.5625,
+    "wilson": 0.3318,
+    "cote_moyenne": 1.286,
+    "temoin": 0.7304,
+    "ecart_temoin": -0.1679
+   },
+   {
+    "competition": "Angleterre : League Two",
+    "n": 15,
+    "jours": 3,
+    "par_jour": 5.0,
+    "reussite": 0.7333,
+    "wilson": 0.4805,
+    "cote_moyenne": 1.274,
+    "temoin": 0.7365,
+    "ecart_temoin": -0.0032
+   }
+  ],
+  "retenus_par_jour": {
+   "2026-11-23": {
+    "n": 23,
+    "gagnes": 20
+   },
+   "2026-11-24": {
+    "n": 24,
+    "gagnes": 15
+   },
+   "2026-11-25": {
+    "n": 14,
+    "gagnes": 6
+   },
+   "2026-11-26": {
+    "n": 5,
+    "gagnes": 4
+   },
+   "2026-11-27": {
+    "n": 44,
+    "gagnes": 33
+   },
+   "2026-11-28": {
+    "n": 148,
+    "gagnes": 119
+   },
+   "2026-11-29": {
+    "n": 103,
+    "gagnes": 70
+   },
+   "2026-11-30": {
+    "n": 20,
+    "gagnes": 18
+   },
+   "2026-12-01": {
+    "n": 26,
+    "gagnes": 19
+   },
+   "2026-12-02": {
+    "n": 20,
+    "gagnes": 14
+   },
+   "2026-12-03": {
+    "n": 14,
+    "gagnes": 12
+   },
+   "2026-12-04": {
+    "n": 41,
+    "gagnes": 34
+   },
+   "2026-12-05": {
+    "n": 138,
+    "gagnes": 98
+   },
+   "2026-12-06": {
+    "n": 110,
+    "gagnes": 81
+   },
+   "2026-12-07": {
+    "n": 28,
+    "gagnes": 23
+   },
+   "2026-12-08": {
+    "n": 31,
+    "gagnes": 23
+   }
+  },
+  "jours_sans_selection": []
+ }
+}
