@@ -67,13 +67,20 @@ def apprendre_seuil(p: np.ndarray, gagne: np.ndarray, cible: float) -> float:
     return float(x[ok.min()]) if len(ok) else 1.0
 
 
+def probas(P: pd.DataFrame, modele: Modele) -> np.ndarray:
+    """Probabilité estimée de chaque pronostic ; vide (NaN) pour un pronostic non éligible (moteur non calibré seul, cote non vérifiée)."""
+    p = modele.proba(P) if len(P) else np.array([])
+    return np.where(P.eligible.values.astype(bool), p, np.nan) if "eligible" in P else p
+
+
 def classement(P: pd.DataFrame, modele: Modele, seuil: float) -> pd.DataFrame:
-    """Classement global (tous jours confondus de P) : un pronostic par match, du plus au moins probable ; `retenu` si p >= seuil."""
+    """Classement global (tous jours confondus de P) : un pronostic par match, du plus au moins probable ; `retenu` si p >= seuil.
+    Les pronostics non éligibles sont classés après les autres, sans probabilité, et jamais retenus."""
     if P.empty:
         return P.assign(p=[], retenu=[])
-    Q = un_par_match(P, modele.proba(P))
-    Q["retenu"] = Q.p >= seuil
-    Q["rang"] = Q.groupby("jour").p.rank(ascending=False, method="first").astype(int)
+    Q = un_par_match(P, probas(P, modele))
+    Q["retenu"] = (Q.p >= seuil).fillna(False).astype(bool)
+    Q["rang"] = Q.assign(_q=Q.p.fillna(-1)).sort_values(["_q", "cote"], ascending=False).groupby("jour").cumcount().reindex(Q.index) + 1
     return Q.sort_values(["jour", "rang"])
 
 
@@ -81,9 +88,18 @@ def sortie_jour(Q: pd.DataFrame, jour: str, seuil: float, reference_txt: str) ->
     """Le classement d'un jour au format JSON (page ou fichier) ; message explicite si rien n'est retenu."""
     x = Q[Q.jour == jour]
     ret = x[x.retenu]
-    lignes = [{"rang": int(r.rang), "match": r.match, "competition": r.competition, "domicile": getattr(r, "domicile", None),
-               "exterieur": getattr(r, "exterieur", None), "marche": r.canon, "cote": round(float(r.cote), 2), "probabilite": round(float(r.p), 4),
-               "moteurs": r.moteurs, "accord": int(r.n_moteurs), "opposes": int(r.n_opposes), "verdict_contre": bool(r.contre_verdict),
-               "retenu": bool(r.retenu)} for r in x.itertuples()]
+    lignes = []
+    for r in x.itertuples():
+        d = {"rang": int(r.rang), "match": r.match, "competition": r.competition, "domicile": getattr(r, "domicile", None),
+             "exterieur": getattr(r, "exterieur", None), "coup_d_envoi_utc": getattr(r, "coup_d_envoi_utc", None), "marche": r.canon,
+             "sig": str(int(r.sig)),
+             "cote": round(float(r.cote), 2), "probabilite": None if pd.isna(r.p) else round(float(r.p), 4),
+             "moteurs": r.moteurs, "accord": int(r.n_moteurs), "opposes": int(r.n_opposes), "verdict_contre": bool(r.contre_verdict),
+             "retenu": bool(r.retenu)}
+        for c in ("non_calibres", "motif", "cote_betpawa", "entrees"):
+            v = getattr(r, c, None)
+            if v is not None and not (isinstance(v, float) and np.isnan(v)) and v != "":
+                d[c] = v
+        lignes.append(d)
     return {"jour": jour, "seuil": round(seuil, 4), "reference": reference_txt, "retenus": int(len(ret)),
             "message": None if len(ret) else AUCUNE, "classement": lignes}

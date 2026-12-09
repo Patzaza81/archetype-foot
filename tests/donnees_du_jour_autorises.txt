@@ -39,6 +39,9 @@ test_verif_regles.py::test_page_repere_les_paris_des_marches_a_regle_active
 # 08/12/2026 : ces deux tests ne lisent PAS data/ ; ils n'en citent que le chemin (lu par index.html) et servent au navigateur un JSON fabriqué dans tmp_path.
 test_page_accueil.py::test_page_lit_le_fichier_ecrit_par_le_pipeline
 test_page_accueil.py::test_rendu_dans_le_navigateur
-# ARCHETYPE Selector (09/12/2026) : ces deux tests créent leur propre dossier data/ dans un répertoire temporaire (tmp_path) ; ils ne lisent jamais data/ du dépôt.
+# ARCHETYPE Selector (09/12/2026) : ces tests créent leur propre dossier data/ dans un répertoire temporaire (tmp_path) ; ils ne lisent jamais data/ du dépôt.
 test_archetype_selector.py::test_classement_jour_bout_en_bout
-test_archetype_selector.py::test_flux_journaux_et_meilleure_cote
+test_archetype_selector.py::test_journaux_horodatage_versions_et_empreintes
+test_archetype_selector.py::test_cote_non_verifiable_ou_trop_basse
+test_archetype_selector.py::test_omega_seul_affiche_jamais_retenu
+test_archetype_selector.py::test_journal_immuable_verifie_et_bilan

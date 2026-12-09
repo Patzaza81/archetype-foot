@@ -4,7 +4,7 @@ Branche `selector/archetype-selector` : main (`a82fb39`) plus l'audit `audit/tic
 moteur, aucune page et aucun workflow ne sont modifiés ; le sélecteur n'est branché sur rien.
 
 - Code : `archetype_selector/`
-- Tests : `tests/test_archetype_selector.py` (17 tests)
+- Tests : `tests/test_archetype_selector.py` (24 tests)
 - Étude reproductible : `etudes/selector_2026_12/`
 - Résultats complets : `resultats_rejeu.json`, `resultats_reel.json`
 
@@ -31,19 +31,38 @@ moteur, aucune page et aucun workflow ne sont modifiés ; le sélecteur n'est br
    - **Seuil :** la probabilité estimée à partir de laquelle la réussite réelle passée atteint cette référence. Elle est mesurée par une calibration isotonique, sans paramètre.
    - **Volume :** aucun nombre imposé. Un jour sans pronostic au-dessus du seuil affiche : « Aucune sélection retenue : aucun pronostic du jour n'atteint la fiabilité du meilleur moteur seul. »
 
-Commande du jour : `python -m archetype_selector classement --jour AAAA-MM-JJ` écrit `data/selector/classement.json`.
+7. **Il ne garde que des entrées horodatées** (`sources.py`). Chaque pronostic des journaux doit porter son heure de gel (`gele_le`) et l'heure du coup d'envoi (`coup_d_envoi_utc`), le gel strictement avant le coup d'envoi ; sinon il est rejeté, avec son motif. Après une rupture de la chaîne d'empreintes d'un journal, plus rien n'en est accepté.
+8. **Il garde la trace de chaque version gelée.** Chaque entrée garde l'empreinte de la version dont elle vient (celle du journal, sinon le SHA-256 de la ligne brute), sa source (fichier et ligne) et le nombre de versions gelées du même pari ; la dernière version gelée avant le coup d'envoi est celle utilisée.
+9. **Best sélection est recalculée chaque jour** (`best.py`), à l'identique de la page (vérifié contre le JavaScript : 42 paris sur 42 identiques sur la page du 09/12, et test automatique avec Node). Chaque classement dit, pour chaque moteur, s'il est présent (et combien de pronostics) ou absent (et pourquoi).
+10. **Omega et Sigma Europe sont neutralisés.** Un moteur est « calibré » s'il a des pronostics réglés dans chacune des périodes de validation du modèle ; Omega et Sigma Europe n'ont aucun historique dans le rejeu. Ils n'entrent ni dans l'accord, ni dans les désaccords, ni dans la meilleure cote. Un pari proposé par eux seuls est affiché, sans probabilité, et jamais retenu.
+11. **La cote retenue est vérifiée chez BetPawa** : c'est la meilleure cote d'un marché équivalent dans le dernier relevé BetPawa du flux (`data/archive_test`), à condition que ce relevé soit antérieur au moment de la sélection et au coup d'envoi. Le classement donne le marché BetPawa exact, la cote, l'heure du relevé et le fichier source. Sans cote vérifiable, ou sous 1,26 : le pari n'est pas éligible, avec son motif.
 
-Elle produit le classement complet, avec pour chaque pronostic : rang, probabilité, cote, moteurs d'accord, moteurs opposés, et la mention retenu ou non.
+Commandes (aucune n'est branchée sur une page ou un workflow) :
+
+| Commande | Effet |
+|---|---|
+| `python -m archetype_selector classement --jour AAAA-MM-JJ` | affiche le classement complet du jour, n'écrit rien |
+| `python -m archetype_selector geler --jour AAAA-MM-JJ` | écrit `data/selector/classement.json` et ajoute le gel au journal immuable `data/selector/journal.jsonl` |
+| `python -m archetype_selector verifier` | contrôle le journal : chaîne d'empreintes, gel avant chaque coup d'envoi, retenus éligibles et au-dessus du seuil |
+| `python -m archetype_selector bilan` | règle le dernier pronostic gelé avant le coup d'envoi de chaque match → `data/selector/bilan.json` |
+
+Le classement contient tous les matchs du jour pas encore commencés (ceux déjà commencés sont écartés et listés), un pronostic par match : rang, probabilité, cote BetPawa vérifiée, moteurs d'accord, moteurs opposés, moteurs neutralisés, motif d'exclusion, entrées des moteurs avec leurs empreintes, et la mention retenu ou non.
+Le journal est en ajout seul : chaque gel écrit un en-tête (heure, empreinte SHA-256 du modèle, seuil, moteurs calibrés, état des sources) puis une ligne par match ; chaque ligne est chaînée à la précédente par une empreinte SHA-256. Modifier, retirer ou insérer une ligne casse la chaîne.
 
 ## 2. Tests chronologiques
 
 | Test | Données | Cotes | Séparation |
 |---|---|---|---|
 | Rejeu saison par saison | 15 saisons Football-Data (2011-12 → 2025-26), 956 788 pronostics | reconstruites | tout est appris sur les saisons d'avant, puis gelé pour la saison testée |
-| Réel A (transfert) | journaux gelés des moteurs, 27/10 → 08/12/2026, 6 949 pronostics réglés | **vraies BetPawa** | modèle et seuil appris sur le rejeu (jusqu'à 2025-26), appliqués tels quels |
-| Réel B (réel seul) | mêmes journaux | **vraies BetPawa** | tout réappris jusqu'au 22/11, gelé, joué du 23/11 au 08/12 |
+| **Réel A : la validation sur le réel** | journaux gelés des moteurs, 27/10 → 08/12/2026, 6 949 pronostics réglés | **vraies BetPawa** | modèle et seuil appris sur le rejeu (jusqu'à 2025-26), appliqués tels quels |
+| Réel B : variante de sensibilité | mêmes journaux, mêmes journées que A depuis le 23/11 | **vraies BetPawa** | tout réappris jusqu'au 22/11, gelé, joué du 23/11 au 08/12 |
 
 Le rejeu s'arrête le 03/09/2026 et les journaux commencent le 27/10/2026 : aucun match commun.
+
+**A et B portent sur les mêmes journées : B n'est pas une seconde validation indépendante.** La seule validation sur le réel est A, sur toute la période. B dit seulement si le résultat tient quand tout est réappris sur le réel.
+
+Contrôles sur les journaux réels : 15 034 entrées acceptées, **0 rejetée** (toutes horodatées et gelées avant le coup d'envoi, chaînes d'empreintes de Verdict et des sélections intactes) ; 2 313 paris ont plusieurs versions gelées (18 934 versions lues en tout), seule la dernière avant le coup d'envoi compte.
+**Best sélection est absente de l'évaluation sur le réel** : elle n'a pas de journal gelé, et `journal_selections.jsonl` ne garde ni la note de la matrice ni la catégorie qu'elle utilise. Elle est évaluée en rejeu, et intégrée au classement du jour.
 
 ## 3. Résultats : sélecteur contre chaque moteur seul
 
@@ -99,33 +118,43 @@ Le rejeu s'arrête le 03/09/2026 et les journaux commencent le 27/10/2026 : aucu
 
 Le classement sait donc ordonner, mais l'écart entre le haut et le bas reste faible.
 
-### Réel, vraies cotes BetPawa
+### Réel, vraies cotes BetPawa (après les corrections du 09/12)
 
-| Test | Sélecteur | Par jour | Wilson | IC 95 % (jours) | Cote |
-|---|---|---|---|---|---|
-| A, toute la période | **75,6 %** sur 710 | 22,9 | 72,3 % | 72,1-78,2 % | 1,27 |
-| A, après le 23/11 | 76,6 % sur 448 | 28 | 72,4 % | 72,6-79,1 % | 1,27 |
-| B, test après le 23/11 | 74,7 % sur 789 | 49 | 71,5 % | 71,3-78,8 % | 1,28 |
+| Test | Sélecteur | Par jour | Wilson | IC 95 % (jours) | Cote | Témoin « cote seule » |
+|---|---|---|---|---|---|---|
+| **A, toute la période (la validation)** | **75,5 %** sur 711 | 22,9 | 72,2 % | 72,0-78,1 % | 1,27 | 75,1 % |
+| A, avant le 23/11 (descriptif) | 74,1 % sur 262 | 17,5 | 68,4 % | 67,8-79,3 % | 1,27 | 75,0 % |
+| A, depuis le 23/11 (descriptif) | 76,4 % sur 449 | 28,1 | 72,2 % | 72,2-78,8 % | 1,27 | 75,1 % |
+| B, sensibilité, mêmes journées que la ligne précédente | 73,6 % sur 870 | 54,4 | 70,5 % | 70,6-76,8 % | 1,29 | 72,2 % |
 
-Moteurs seuls sur la même période de test (après le 23/11) :
+Moteurs seuls sur toute la période (A) :
 
 | Moteur | Réussite | Paris | Cote |
 |---|---|---|---|
-| Verdict TIENT | 68,0 % | 2 205 | 1,40 |
+| Verdict TIENT | 67,9 % | 3 752 | 1,40 |
 | Catégories | 70,5 % | 701 | 1,41 |
-| Omega | 66,8 % | 1 246 | 1,43 |
-| Sigma | 69,2 % | 26 | — |
-| Élites | 60,0 % | 5 | — |
-| Sigma Europe | 33,3 % | 3 | — |
+| Sigma | 69,2 % | 26 | 1,29 |
+| Élites | 60,0 % | 5 | 1,30 |
+| Omega (neutralisé) | 67,2 % | 3 072 | 1,43 |
+| Sigma Europe (neutralisé) | 33,3 % | 3 | 1,28 |
 
-Mêmes matchs (test B), moteur contre sélecteur :
+Mêmes matchs (A), moteur contre sélecteur : Verdict 71,2 % contre 75,6 % (700 matchs) ; Catégories 69,6 % contre 76,6 % (222) ; Sigma 65,0 % contre 66,7 % (15).
 
-| Moteur | Matchs | Moteur | Sélecteur |
-|---|---|---|---|
-| Verdict | 771 | 69,0 % | 74,7 % |
-| Catégories | 364 | 70,8 % | 74,7 % |
-| Omega | 639 | 68,2 % | 75,0 % |
-| Sigma | 20 | 68,0 % | 75,0 % |
+**Jouabilité réelle des retenus.** Sur les 711 retenus, 701 ont un relevé BetPawa pris avant le coup d'envoi (le matin du match). Dans ce relevé, **147 (21 %) n'étaient plus jouables** : leur meilleure cote était passée sous 1,26 (baisse médiane de 0,02) ; 3 marchés n'y figuraient plus. Les 551 encore jouables ont gagné à 75,7 % (Wilson 71,9 %). Les retenus étant pris tout près de 1,26 (cote moyenne 1,27), une petite baisse de cote suffit à les rendre injouables : il faut jouer tôt, et la vérification de la cote au moment de la sélection est indispensable.
+
+## Finalisation du 09/12 : corrections et avant / après
+
+| Point | Correction | Effet mesuré |
+|---|---|---|
+| 1. Horodatage | rejet de toute entrée sans `gele_le` ou `coup_d_envoi_utc`, ou gelée au coup d'envoi ou après ; journaux chaînés vérifiés | 0 rejet sur 15 034 entrées : les journaux réels étaient déjà propres ; la règle est désormais garantie et testée |
+| 2. Versions gelées | empreinte de la version source, fichier et ligne, nombre de versions, sur chaque entrée et dans le journal du sélecteur | 2 313 paris à plusieurs versions ; la dernière avant le coup d'envoi est utilisée |
+| 3. Best sélection | recalculée chaque jour, identique au JavaScript ; état de chaque source dans le classement | présente le 10/12 (7 paris) ; absente du réel, signalé |
+| 4. Omega, Sigma Europe | neutralisés (ni accord, ni désaccord, ni cote) ; seuls, jamais retenus | A : 75,6 % sur 710 → 75,5 % sur 711. 10/12 : 14 → 13 retenus, seul Rennes - D. Zagreb (Sigma Europe seul) sort |
+| 5. Cote BetPawa | cote vérifiée dans le relevé BetPawa antérieur à la sélection et au coup d'envoi | 10/12 : les 13 retenus ont une cote vérifiée ≥ 1,26 ; en réel, 21 % des retenus n'étaient plus jouables au dernier relevé |
+| 6. A et B | A est la seule validation ; B est une variante de sensibilité sur les mêmes journées | B (moteurs calibrés sur le réel : Verdict seul) : 74,7 % sur 789 → 73,6 % sur 870 |
+| 8. Sorties du jour | `geler` : classement complet, retenus, journal immuable ; `verifier`, `bilan` | premier gel le 09/12 à 12:37 UTC pour le 10/12 : 34 matchs, 13 retenus, journal valide |
+
+Le rejeu (section précédente) ne change pas : Omega et Sigma Europe n'y figurent pas, et le modèle réappris est identique coefficient pour coefficient (seule la liste des moteurs calibrés est ajoutée à `modele.json`).
 
 ## 4. D'où vient le gain (à lire avant toute décision)
 
@@ -143,19 +172,20 @@ Mêmes matchs (test B), moteur contre sélecteur :
 
 - **Cotes du rejeu reconstruites.** Seuls les journaux réels portent les vraies cotes, et ils ne couvrent que six semaines.
 - **Données manquantes par moteur.**
-  - Omega : aucun rejeu, journal réel seulement. Il entre dans le modèle avec un effet nul.
-  - Sigma Europe : coupes d'Europe absentes de la base, et 3 pronostics réglés en réel.
+  - Omega : aucun rejeu, journal réel seulement. Il est neutralisé jusqu'à ce qu'un modèle soit appris sur un historique qui le contienne.
+  - Sigma Europe : coupes d'Europe absentes de la base, et 3 pronostics réglés en réel. Neutralisé de même.
   - Best sélection : pas de journal réel ; elle n'est évaluée qu'en rejeu.
+- **Cote vérifiée sur le dernier relevé seulement.** Le flux garde un seul relevé BetPawa par match (le dernier). La cote est vérifiée sur ce relevé s'il précède la sélection ; un relevé plus ancien n'est pas conservé.
 - **Échantillons réels trop petits** pour juger Sigma (26), Élites (5) et Sigma Europe (3) en production.
 - **Contamination des paramètres.**
   - Sigma et Élites ont été réglés sur 2021-26. Quand ces saisons servent de validation (tests 2023 et 2024), la pénalité choisie devient faible, et 2024 tombe à 73,3 %, la pire saison. La période propre 2017-20 est la référence.
   - Verdict utilise des règles et un modèle xG appris sur le flux de 2026.
   - La matrice de Best sélection a été réglée sur des résultats réels de 2026.
 - **Validation peu sensible à la pénalité.** Les pertes de validation varient à la 5e décimale. Les effets des moteurs ne sont pas mesurables au-delà de la cote, d'où des pénalités très fortes (jusqu'à la plus forte de la grille dans le test B).
-- **La référence dépend des moteurs présents.** En réel seul (B), Sigma est trop rare : Verdict devient la référence (68,3 %), donc le seuil est plus bas et le volume plus grand (49 par jour). Le modèle de production garde la référence du rejeu : Sigma, 74,2 %, seuil 0,738.
+- **La référence dépend des moteurs présents.** En réel seul (B), seul Verdict a un historique dans les deux semaines de validation : il devient la référence (68,3 %), donc le seuil est plus bas et le volume plus grand (54 par jour). Le modèle de production garde la référence du rejeu : Sigma, 74,2 %, seuil 0,738.
 
 ## 6. Avant toute mise en production
 
-1. Faire tourner `python -m archetype_selector classement` chaque jour, et geler son classement avant les matchs, comme les autres moteurs.
-2. Comparer sur ces jours réels, gelés, le sélecteur à chaque moteur. C'est le seul test sans aucune contamination ni cote reconstruite.
+1. Lancer chaque matin, après la mise à jour des moteurs et du flux : `python -m archetype_selector geler --jour AAAA-MM-JJ`, puis `verifier`. Le gel peut être refait dans la journée : chaque gel s'ajoute au journal, et le bilan prend le dernier gel avant chaque coup d'envoi.
+2. Après les matchs : `python -m archetype_selector bilan`. Comparer sur ces jours réels, gelés, le sélecteur à chaque moteur. C'est le seul test sans aucune contamination ni cote reconstruite.
 3. Décider ensuite, avec Patrick, s'il remplace ou complète le Ticket Accord.

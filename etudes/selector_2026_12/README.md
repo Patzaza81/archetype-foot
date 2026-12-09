@@ -13,11 +13,15 @@ Les sorties intermédiaires vont dans `SELECTEUR_DONNEES`.
 3. `evaluer_rejeu.py` : saison par saison, 2011-12 à 2025-26, tout appris sur le passé → `wf_selecteur.pkl`, `wf_meta.json`.
 4. `rapport_rejeu.py` → `resultats_rejeu.json`.
 5. `evaluer_reel.py` : journaux gelés des moteurs (vraies cotes BetPawa) et scores du flux `data/archive_test` → `resultats_reel.json`.
+   Contrôle des horodatages et des empreintes, Omega et Sigma Europe neutralisés ; A (transfert) est la seule validation, B une variante de sensibilité sur les mêmes journées.
    Seule cette étape se refait sans données externes (tout est dans le dépôt, sauf `modele_rejeu.json` et `pronostics_rejeu.pkl` pour le test A).
 
 ## Classement du jour
 
-    python -m archetype_selector classement --jour 2026-12-10
+    python -m archetype_selector geler --jour 2026-12-10
+    python -m archetype_selector verifier
+    python -m archetype_selector bilan
 
-Lit les pronostics actuels des moteurs (`data/*/pronostics.json`, `data/verif_pronostics/page_verif.json`) et le flux du jour ; écrit
-`data/selector/classement.json`. Expérimental : branché sur aucune page et sur aucun workflow.
+Lit les pronostics actuels des moteurs (`data/*/pronostics.json`, `data/verif_pronostics/page_verif.json`, Best sélection recalculée) et le
+flux du jour ; écrit `data/selector/classement.json` et ajoute le gel au journal immuable `data/selector/journal.jsonl`.
+Expérimental : branché sur aucune page et sur aucun workflow.

@@ -20,6 +20,7 @@ from . import marches as M
 
 MOTEURS = ["Sigma", "Élites", "Verdict", "Catégories", "Best sélection", "Omega", "Sigma Europe"]
 COLONNES = ["match", "jour", "saison", "competition", "moteur", "marche", "sig", "cote", "avis", "gagne"]
+TRACES = ["gele_le", "coup_d_envoi_utc", "cote_prise_le", "empreinte", "source", "versions"]   # gardées si présentes (journaux réels)
 COTE_MIN = 1.26                      # cote BetPawa minimale d'un pari jouable (contrainte de Patrick)
 
 
@@ -46,7 +47,7 @@ def table(lignes: list[dict] | pd.DataFrame) -> pd.DataFrame:
     C["cote"] = pd.to_numeric(C["cote"], errors="coerce")
     C = C[C["cote"].notna() & (C["cote"] > 1)].copy()
     C.attrs["marches_inconnus"] = inconnus
-    return C[COLONNES].reset_index(drop=True)
+    return C[COLONNES + [c for c in TRACES if c in C]].reset_index(drop=True)
 
 
 CODES = {("Sigma", "propose"): 1, ("Élites", "propose"): 2, ("Verdict", "TIENT"): 4, ("Verdict", "RESERVE"): 8, ("Catégories", "propose"): 16,
@@ -58,9 +59,40 @@ def _bits_en_moteurs(b: int) -> list[str]:
     return [mo for mo in MOTEURS if b & BIT_MOTEUR[mo]]
 
 
-def regrouper(C: pd.DataFrame) -> pd.DataFrame:
+def regrouper(C: pd.DataFrame, calibres: list[str] | None = None) -> pd.DataFrame:
     """Candidats -> pronostics (match, signature). Seuls les paris jouables (cote >= 1,26) sont des pronostics ;
-    les avis CONTRE de Verdict et les paris non jouables restent comptés comme avis sur le match."""
+    les avis CONTRE de Verdict et les paris non jouables restent comptés comme avis sur le match.
+
+    `calibres` : moteurs dont le modèle connaît l'historique (None = tous). Les autres sont NEUTRALISÉS : ils n'entrent ni dans le code
+    des moteurs, ni dans l'accord, ni dans les désaccords, ni dans la meilleure cote. Un pari proposé uniquement par eux est gardé pour
+    l'affichage, avec `eligible` = False (jamais retenu) ; la colonne `non_calibres` nomme ces moteurs sur chaque pronostic."""
+    if calibres is not None:
+        nc = C[~C.moteur.isin(calibres)]
+        P = _regrouper(C[C.moteur.isin(calibres)])
+        P = P.assign(eligible=True) if len(P) else P
+        J = nc[(nc.avis != "CONTRE") & (nc.cote >= COTE_MIN - 1e-9)]
+        if J.empty:
+            return P.assign(non_calibres="") if len(P) else P
+        N = J.groupby(["match", "sig"], sort=False).agg(non_calibres=("moteur", lambda v: "+".join(sorted(set(v)))), cote_nc=("cote", "max"),
+                                                       jour=("jour", "first"), saison=("saison", "first"), competition=("competition", "first"),
+                                                       marche=("marche", "first"), gagne=("gagne", "first")).reset_index()
+        if len(P):
+            P = P.merge(N[["match", "sig", "non_calibres"]], on=["match", "sig"], how="left")
+            P["non_calibres"] = P.non_calibres.fillna("")
+            N = N.merge(P[["match", "sig"]].assign(_deja=True), on=["match", "sig"], how="left")
+            N = N[N._deja.isna()].drop(columns="_deja")
+        contre = C[(C.avis == "CONTRE") & C.moteur.isin(calibres)][["match", "sig"]].drop_duplicates().assign(contre_verdict=True)
+        N = N.merge(contre, on=["match", "sig"], how="left")
+        N = N.assign(contre_verdict=N.contre_verdict.fillna(False).astype(bool), cote=N.cote_nc, code=0, bm=0, n_moteurs=0, moteurs="",
+                     bm_opposes=0, n_opposes=0, eligible=False,
+                     canon=[M.canonique(s, m) for s, m in zip(N.sig, N.marche)],
+                     gagne=N.gagne.map(lambda g: None if g is None or (isinstance(g, float) and np.isnan(g)) else bool(g)))
+        N = N.drop(columns=["cote_nc", "marche"])
+        return pd.concat([P, N], ignore_index=True) if len(P) else N.reset_index(drop=True)
+    return _regrouper(C)
+
+
+def _regrouper(C: pd.DataFrame) -> pd.DataFrame:
     if C.empty:
         return pd.DataFrame()
     C = C.copy()
