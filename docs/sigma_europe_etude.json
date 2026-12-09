@@ -1,5 +1,5 @@
 {
- "pari": "Double chance 12 (pas de match nul), cote BetPawa 1,26 à 1,35",
+ "pari": "Règle 1 : double chance 12 (pas de match nul), cote BetPawa 1,26 à 1,35. Règle 2 : sinon, le pari le plus probable du moteur Europe (80 % ou plus), cote 1,26 à 1,60",
  "archive": {
   "n": 59,
   "gagnes": 52,
@@ -227,6 +227,100 @@
   "Archive ARCHETYPE : vraies cotes BetPawa, mais 7 semaines de phase de ligue (13/10 → 26/11/2026) : échantillon court, le taux réel attendu est plus bas que 88 %.",
   "Historique 2003-2026 : pas de cotes (aucune source GitHub) ; la force des équipes vient d'un Elo. Dans les matchs équilibrés (favori 40 à 60 %), les coupes d'Europe font 3 à 5 points de nuls de moins que les championnats, sur les deux décennies.",
   "Même pari en championnat avec les mêmes cotes BetPawa : 72 % (prix juste). En coupe d'Europe, BetPawa garde des cotes de championnat sur le nul : c'est l'avance du moteur. Taux attendu : 76 à 80 %.",
-  "Les 20 règles de championnat du moteur Sigma ne marchent pas en coupe d'Europe : 60 % (26 sur 43) ; elles ne sont pas reprises ici."
- ]
+  "Les 20 règles de championnat du moteur Sigma ne marchent pas en coupe d'Europe : 60 % (26 sur 43) ; elles ne sont pas reprises ici.",
+  "Règle 2 (moteur Europe) : 43 paris sur 8 semaines ; seuil de 80 % choisi sur ces mêmes matchs (75, 80 et 85 % donnent 73 à 77 %) : échantillon court, taux attendu 74 à 79 %."
+ ],
+ "moteur_europe": {
+  "definition": "Matchs où la règle 1 ne s'applique pas : le pari le plus probable du moteur Europe (6 derniers matchs européens 70 % + 6 derniers de championnat 30 % de chaque club, au même lieu, Poisson), tous marchés sauf « pas de nul », probabilité 80 % ou plus, cote BetPawa 1,26 à 1,60. Vraies cotes BetPawa, matchs européens joués de l'archive.",
+  "du": "2026-10-13",
+  "au": "2026-12-08",
+  "n": 43,
+  "gagnes": 34,
+  "reussite": 0.7907,
+  "ensemble": {
+   "n": 104,
+   "gagnes": 87,
+   "reussite": 0.8365
+  },
+  "par_competition": [
+   {
+    "cle": "ldc",
+    "titre": "Ligue des champions",
+    "n": 37,
+    "gagnes": 28
+   },
+   {
+    "cle": "el",
+    "titre": "Ligue Europa",
+    "n": 33,
+    "gagnes": 30
+   },
+   {
+    "cle": "ecl",
+    "titre": "Ligue Conférence",
+    "n": 34,
+    "gagnes": 29
+   }
+  ],
+  "seuils": [
+   {
+    "proba_min": 0.75,
+    "n": 60,
+    "reussite": 0.733
+   },
+   {
+    "proba_min": 0.8,
+    "n": 47,
+    "reussite": 0.766
+   },
+   {
+    "proba_min": 0.85,
+    "n": 33,
+    "reussite": 0.758
+   }
+  ],
+  "comparaison": "Tous les marchés européens à cote 1,26-1,35 sans filtre : 67 % (hors « pas de nul »). Le moteur Europe, qui lit l'historique européen de chaque club, trie ces paris : 76 à 79 %.",
+  "marches": [
+   {
+    "pari": "Équipe à domicile : moins de 3,5 buts",
+    "n": 17,
+    "gagnes": 12
+   },
+   {
+    "pari": "Moins de 5,5 buts",
+    "n": 5,
+    "gagnes": 4
+   },
+   {
+    "pari": "Équipe à l'extérieur : moins de 3,5 buts",
+    "n": 5,
+    "gagnes": 5
+   },
+   {
+    "pari": "Moins de 4,5 buts",
+    "n": 4,
+    "gagnes": 3
+   },
+   {
+    "pari": "Équipe à domicile : moins de 2,5 buts",
+    "n": 3,
+    "gagnes": 3
+   },
+   {
+    "pari": "Équipe à domicile marque",
+    "n": 3,
+    "gagnes": 2
+   },
+   {
+    "pari": "Handicaps (+1,5, +2)",
+    "n": 3,
+    "gagnes": 3
+   },
+   {
+    "pari": "Autres",
+    "n": 3,
+    "gagnes": 2
+   }
+  ]
+ }
 }

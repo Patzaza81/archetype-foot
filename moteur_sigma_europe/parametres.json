@@ -1,9 +1,9 @@
 {
- "version": 1,
- "date": "2026-12-07",
+ "version": 2,
+ "date": "2026-12-09",
  "fenetre": 12,
  "min_matchs": 5,
- "note": "Sigma Europe, onglet du moteur Europe : coupes d'Europe seulement (Ligue des champions, Ligue Europa, Ligue Conférence). Les 20 règles de championnat de Sigma ne font que 60 % en coupe d'Europe : non reprises.",
+ "note": "Sigma Europe, onglet du moteur Europe : coupes d'Europe seulement (Ligue des champions, Ligue Europa, Ligue Conférence). Les 20 règles de championnat de Sigma ne font que 60 % en coupe d'Europe : non reprises. Règle 2 (09/12/2026) : quand le « pas de nul » ne s'applique pas, le pari le plus probable du moteur Europe (probabilité 80 % ou plus, cote 1,26-1,60).",
  "competitions": {
   "ldc": "Europe : Ligue des Champions",
   "el": "Europe : Ligue Europa",
@@ -64,6 +64,34 @@
    "archive": {
     "n": 59,
     "gagnes": 52
+   }
+  },
+  {
+   "marche": "moteur_europe",
+   "issue": "meilleur",
+   "famille": null,
+   "proba_min": 0.8,
+   "cote_min": 1.26,
+   "cote_max": 1.6,
+   "exclus": [
+    "double_chance|12"
+   ],
+   "conditions": [],
+   "etude": {
+    "saisons": [
+     "2026-27"
+    ],
+    "n": [
+     43
+    ],
+    "gagnes": [
+     34
+    ],
+    "note": "vraies cotes BetPawa, matchs européens joués de l'archive (13/10 → 08/12/2026), matchs où la règle 1 ne s'applique pas"
+   },
+   "archive": {
+    "n": 43,
+    "gagnes": 34
    }
   }
  ]

@@ -1,4 +1,4 @@
-"""Tests de Sigma Europe (onglet du moteur Europe) : coupes d'Europe seulement, pari « 12 » ; mécanique des règles à conditions, journal gelé, bilan, page."""
+"""Tests de Sigma Europe (onglet du moteur Europe) : coupes d'Europe seulement, règle 1 « 12 », règle 2 « moteur Europe » ; mécanique des règles à conditions, journal gelé, bilan, page."""
 from __future__ import annotations
 
 import json
@@ -35,9 +35,64 @@ def _cotes(ext15=1.28, c1=1.30, c12=1.30):
 
 
 def test_parametres_v2():
-    assert [regle.cle(r) for r in P["regles"]] == ["double_chance|12"]
+    assert [regle.cle(r) for r in P["regles"]] == ["double_chance|12", "moteur_europe|meilleur"]
     r = P["regles"][0]
     assert r["cote_min"] == 1.26 and r["cote_max"] == 1.35 and r["conditions"] == []
+    r2 = P["regles"][1]
+    assert (r2["proba_min"], r2["cote_min"], r2["cote_max"], r2["exclus"]) == (0.80, 1.26, 1.60, ["double_chance|12"])
+    assert r2["archive"] == {"n": 43, "gagnes": 34}
+
+
+@pytest.mark.parametrize("v3,sigma,score", [
+    ("under_4_5", "over_under_4.5|moins", (2, 2)), ("home_under_3_5", "over_under_domicile_3.5|moins", (3, 0)),
+    ("away_over_0_5", "over_under_exterieur_0.5|plus", (0, 1)), ("dc_1X", "double_chance|1N", (1, 1)),
+    ("handicap_-1.5_1", "handicap_1.5|domicile", (0, 1)), ("handicap_0.5_2", "handicap_-0.5|exterieur", (1, 1)),
+    ("handicap_-2_1", "handicap_3issues_2|1", (0, 1)), ("handicap_1_X", "handicap_3issues_-1|X", (2, 1)),
+    ("clean_away_no", "cages_inviolees_exterieur|non", (1, 0)), ("1x2_X", "1x2|N", (0, 0))])
+def test_marches_du_moteur_europe_en_cles_sigma(v3, sigma, score):
+    """Même pari des deux côtés : le score qui fait gagner le marché du moteur Europe fait gagner la clé Sigma, et l'inverse."""
+    from moteur_europe.socle.markets import gagne as gagne_v3
+    assert regle.depuis_moteur_europe(v3) == sigma
+    k, i = sigma.split("|", 1)
+    for h in range(6):
+        for a in range(6):
+            assert regle.gagne(k, i, h, a) == gagne_v3(v3, h, a)
+    assert regle.gagne(k, i, *score)
+    assert regle.depuis_moteur_europe("btts_yes") is None and regle.depuis_moteur_europe("handicap_0.5_X") is None
+
+
+def _cotes2(c12=1.40, u45=1.35, c1=1.10):
+    return {**_cotes(c12=c12, c1=c1), "over_under_4.5": {"plus": 3.0, "moins": u45}}
+
+
+@pytest.mark.parametrize("c12,u45,proba,attendu", [
+    (1.40, 1.35, 0.85, ("retenu", 1, "over_under_4.5|moins")),   # « 12 » hors fenêtre : règle 2
+    (1.30, 1.35, 0.85, ("retenu", 0, "double_chance|12")),        # règle 1 d'abord
+    (1.40, 1.35, 0.79, ("ecarte", None, None)),                   # sous 80 %
+    (1.40, 1.61, 0.85, ("ecarte", None, None)),                   # cote au-dessus de 1,60
+    (1.40, 1.25, 0.85, ("ecarte", None, None))])                  # cote sous 1,26
+def test_regle_2_moteur_europe(c12, u45, proba, attendu):
+    probas = {"over_under_4.5|moins": proba, "double_chance|12": 0.95, "1x2|1": 0.92, "over_under_2.5|moins": 0.10}
+    e = regle.evaluer(DOM[:2], EXT[:1], JOUR, _cotes2(c12, u45), P, probas)
+    assert (e["statut"], e.get("regle"), e.get("marche")) == attendu       # « 12 » exclu, « 1 » à 1,10 hors fenêtre
+    if attendu[1] == 1:
+        assert e["proba"] == proba and e["cote"] == u45
+    assert regle.evaluer(DOM[:2], EXT[:1], JOUR, _cotes2(c12, u45), P)["statut"] == ("retenu" if c12 <= 1.35 else "ecarte")   # sans moteur Europe
+
+
+def _entree():
+    eu_d = _serie([(1, 0)] * 6, True, "2025-09-01")
+    eu_e = _serie([(0, 1)] * 6, False, "2025-09-01")
+    return {"europe_dom": eu_d, "europe_ext": eu_e, "ligue_dom": _serie([(1, 0)] * 6, True), "ligue_ext": _serie([(0, 1)] * 6, False),
+            "handicap_lines": [-1.5, 0.5]}
+
+
+def test_probas_moteur_europe():
+    pr = regle.probas_moteur_europe(_entree())
+    assert pr["over_under_4.5|moins"] > 0.9 and pr["double_chance|1N"] > pr["1x2|1"] and "handicap_1.5|domicile" in pr
+    assert abs(pr["over_under_2.5|plus"] + pr["over_under_2.5|moins"] - 1) < 1e-9
+    assert regle.probas_moteur_europe(None) == {}
+    assert regle.probas_moteur_europe({**_entree(), "europe_ext": _entree()["europe_ext"][:2]}) == {}   # moins de 3 matchs : pas évaluable
     assert set(P["competitions"]) == set(P["familles"]) == {"ldc", "el", "ecl"}
 
 
@@ -146,6 +201,21 @@ def test_nul_perdu_et_ecarte(tmp_path):
     suivi.geler(MAINTENANT, j2, [_match("2026-12-06T19:00:00Z")], P, cartes={})
     assert suivi.geler(MAINTENANT, j2, [_match("2026-12-06T19:00:00Z", _cotes(c12=1.40))], P, cartes={}) == 1
     assert suivi.resultats(j2, [_match("2026-12-06T19:00:00Z", h=0, a=3)]) == 0      # écarté avant le match : aucun pari réglé
+
+
+def test_regle_2_gelee_reglee_et_comptee_a_part(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    m = _match("2026-12-06T19:00:00Z", _cotes2(u45=1.30))
+    assert suivi.geler(MAINTENANT, j, [m], P, cartes={}, entrees={"m1": _entree()}) == 1
+    f = suivi._lire(j)[-1]["fiche"]
+    assert (f["marche"], f["regle"], f["source"], f["proba_min"], f["cote"]) == ("over_under_4.5|moins", 1, "moteur_europe", 0.80, 1.30)
+    assert f["libelle"] == "Moins de 4,5 buts" and f["proba"] > 0.9 and f["archive"] == [34, 43]
+    assert suivi.geler(MAINTENANT, j, [m], P, cartes={}, entrees={}) == 1          # moteur Europe absent : match écarté (ligne ajoutée)
+    j2 = tmp_path / "j2.jsonl"
+    suivi.geler(MAINTENANT, j2, [m], P, cartes={}, entrees={"m1": _entree()})
+    assert suivi.resultats(j2, [_match("2026-12-06T19:00:00Z", h=2, a=2)]) == 1
+    b = suivi.page(MAINTENANT + timedelta(days=1), j2, tmp_path / "p.json", tmp_path / "e.json")["bilan"]
+    assert b["tout"]["gagnes"] == 1 and b["par_marche"]["moteur_europe|meilleur"]["matchs"] == 1 and b["par_marche"]["double_chance|12"]["matchs"] == 0
 
 
 def test_lignes_hors_coupes_ignorees(tmp_path):

@@ -30,6 +30,7 @@ DOSSIER = ROOT / "data" / "sigma_europe"
 JOURNAL = DOSSIER / "journal.jsonl"
 PAGE = DOSSIER / "pronostics.json"
 ETUDE = ROOT / "docs" / "sigma_europe_etude.json"
+ENTREES_EUROPE = ROOT / "data" / "europe" / "entrees_europe.json"      # entrées du moteur Europe (workflow europe.yml), pour la règle 2
 JOURS_REGLES_AFFICHES = 7
 
 
@@ -74,6 +75,21 @@ def charger_matchs(avec_futurs: bool = True) -> list[dict[str, Any]]:
     return matchs
 
 
+def entrees_europe(chemin: Path = ENTREES_EUROPE) -> dict[str, dict[str, Any]]:
+    """Entrées du moteur Europe par match_id (historiques européens et de championnat AVANT le match). {} si le fichier manque."""
+    try:
+        d = json.loads(chemin.read_text(encoding="utf-8"))
+    except Exception:                                          # noqa: BLE001  (sans moteur Europe, la règle 1 reste seule)
+        return {}
+    return {str(x.get("match_id")): x.get("entree") or {} for x in d.get("matchs") or []}
+
+
+def _evaluer(m: dict[str, Any], p: dict[str, Any], entrees: dict[str, dict]) -> dict[str, Any]:
+    mid = str(m.get("match_id") or m.get("id"))
+    probas = regle.probas_moteur_europe(entrees.get(mid)) if any(r["marche"] == regle.MOTEUR_EUROPE for r in p["regles"]) else {}
+    return regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], m.get("cotes"), p, probas)
+
+
 def derniers_matchs(lst: list[dict] | None, domicile: bool, jour: str, fenetre: int) -> list[dict[str, Any]]:
     return [{"date": str(x["date"])[:10], "adversaire": x.get("adversaire"), "marques": x["buts_marques"], "encaisses": x["buts_encaisses"]}
             for x in regle.serie(lst, domicile, jour, fenetre)[::-1]]
@@ -90,8 +106,10 @@ def fiche(m: dict[str, Any], e: dict[str, Any], p: dict[str, Any]) -> dict[str, 
     if e["statut"] == "retenu":
         r = p["regles"][e["regle"]]
         out.update({"regle": e["regle"], "famille": regle.competition(m.get("competition"), p), "conditions": e["conditions"], "cote_min": r["cote_min"], "cote_max": r["cote_max"],
-                    "libelle": regle.libelle(r["marche"], r["issue"], m["domicile"], m["exterieur"]),
+                    "libelle": regle.libelle(*e["marche"].split("|", 1), m["domicile"], m["exterieur"]),
                     "etude": [sum(r["etude"]["gagnes"]), sum(r["etude"]["n"])], "archive": [r["archive"]["gagnes"], r["archive"]["n"]]})
+        if r["marche"] == regle.MOTEUR_EUROPE:
+            out.update({"source": regle.MOTEUR_EUROPE, "proba": e.get("proba"), "proba_min": r["proba_min"]})
     return out
 
 
@@ -122,11 +140,12 @@ def cartes_vf(ids: set[str], maintenant: datetime) -> dict[str, dict[str, Any]]:
 
 
 def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, matchs: list[dict] | None = None, p: dict[str, Any] | None = None,
-          cartes: dict[str, dict] | None = None) -> int:
+          cartes: dict[str, dict] | None = None, entrees: dict[str, dict] | None = None) -> int:
     """`cartes` = cartes d'Analyse Verdict par match_id ; None = calculées ici (une erreur n'empêche jamais le gel)."""
     maintenant = maintenant or datetime.now(timezone.utc)
     p = p or regle.charger_parametres()
     matchs = charger_matchs() if matchs is None else matchs
+    entrees = entrees_europe() if entrees is None else entrees
     lignes = _lire(journal)
     dernier = {l["match_id"]: l["fiche"] for l in lignes if l["type"] == "pronostic"}
     fiches = []
@@ -134,7 +153,7 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, matchs: l
         ko = _ko(m.get("coup_d_envoi_utc"))
         if ko is None or ko <= maintenant or m.get("h") is not None or regle.competition(m.get("competition"), p) is None:
             continue
-        f = fiche(m, regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], m.get("cotes"), p), p)
+        f = fiche(m, _evaluer(m, p, entrees), p)
         if f["statut"] != "retenu" and f["match_id"] not in dernier:          # jamais retenu : rien à geler
             continue
         fiches.append(f)
@@ -206,7 +225,7 @@ def bilan(lignes: list[dict[str, Any]], p: dict[str, Any]) -> dict[str, Any]:
     res = [l for l in lignes if l["type"] == "resultat" and l["match_id"] in gels]
     fam = lambda l: gels[l["match_id"]]["fiche"].get("famille")
     return {"tout": _stats(res, gels), **{k: _stats([l for l in res if fam(l) == k], gels) for k in p["familles"]},
-            "par_marche": {regle.cle(r): _stats([l for l in res if l["marche"] == regle.cle(r)], gels) for r in p["regles"]}}
+            "par_marche": {regle.cle(r): _stats([l for l in res if gels[l["match_id"]]["fiche"].get("regle") == i], gels) for i, r in enumerate(p["regles"])}}
 
 
 def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Path = PAGE, etude_chemin: Path = ETUDE) -> dict[str, Any]:
@@ -247,22 +266,26 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     return out
 
 
-def rejeu(matchs: list[dict] | None = None, p: dict[str, Any] | None = None) -> dict[str, Any]:
+def rejeu(matchs: list[dict] | None = None, p: dict[str, Any] | None = None, entrees: dict[str, dict] | None = None) -> dict[str, Any]:
     """Information (pas un bilan réel) : le portefeuille rejoué sur les matchs joués de l'archive, cotes BetPawa prises avant le coup d'envoi."""
     p = p or regle.charger_parametres()
     matchs = charger_matchs(avec_futurs=False) if matchs is None else matchs
+    entrees = entrees_europe() if entrees is None else entrees
     L = []
     for m in matchs:
         if m.get("h") is None or regle.competition(m.get("competition"), p) is None:
             continue
-        e = regle.evaluer(m.get("dom_matchs"), m.get("ext_matchs"), m["jour"], m.get("cotes"), p)
+        e = _evaluer(m, p, entrees)
         if e["statut"] == "retenu":
             k, s = e["marche"].split("|", 1)
-            L.append({"jour": m["jour"], "gagne": regle.gagne(k, s, m["h"], m["a"]), "cote": e["cote"]})
+            L.append({"jour": m["jour"], "gagne": regle.gagne(k, s, m["h"], m["a"]), "cote": e["cote"], "regle": e["regle"],
+                      "famille": regle.competition(m.get("competition"), p)})
     g = sum(x["gagne"] for x in L)
     jours = sorted(x["jour"] for x in L)
     return {"matchs": len(L), "gagnes": g, "reussite": round(g / len(L), 4) if L else None, "du": jours[0] if jours else None,
-            "au": jours[-1] if jours else None, "cote_moyenne": round(sum(x["cote"] for x in L) / len(L), 3) if L else None}
+            "au": jours[-1] if jours else None, "cote_moyenne": round(sum(x["cote"] for x in L) / len(L), 3) if L else None,
+            "par_regle": [{"n": sum(1 for x in L if x["regle"] == i), "gagnes": sum(x["gagne"] for x in L if x["regle"] == i)} for i in range(len(p["regles"]))],
+            "par_competition": {k: {"n": sum(1 for x in L if x["famille"] == k), "gagnes": sum(x["gagne"] for x in L if x["famille"] == k)} for k in p["familles"]}}
 
 
 def pipeline() -> None:

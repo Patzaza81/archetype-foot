@@ -1,6 +1,10 @@
 """Règles de Sigma Europe (onglet du moteur Europe ; moteur distinct de Sigma) : coupes d'Europe seulement (Ligue des champions, Ligue Europa, Ligue Conférence), depuis le 07/12/2026.
 
-Pari : double chance « 12 » (pas de match nul), cote BetPawa entre 1,26 et 1,35. Un pari par match au plus.
+Règle 1 : double chance « 12 » (pas de match nul), cote BetPawa entre 1,26 et 1,35. Un pari par match au plus.
+Règle 2 (09/12/2026), si la règle 1 ne s'applique pas : le pari le plus probable selon le MOTEUR EUROPE (`moteur_europe` : 6 derniers
+matchs européens 70 % + 6 derniers de championnat 30 % de chaque club, au même lieu, Poisson), tous marchés sauf « pas de nul »,
+probabilité ≥ `proba_min` (80 %) et cote BetPawa entre `cote_min` et `cote_max` (1,26-1,60). Vraies cotes BetPawa 13/10 → 08/12/2026 :
+76,6 % (47 matchs) ; ensemble des deux règles 81,2 % (96). Entrées du moteur Europe : `data/europe/entrees_europe.json`.
 Pourquoi : à niveau d'équipes égal, les coupes d'Europe font 4 à 5 points de nuls de moins que les championnats (historique 2003-2026,
 3 105 matchs équilibrés : « 12 » réussi 77,2 % contre 71-75 % en championnat), et BetPawa cote le nul comme en championnat
 (même pari aux mêmes cotes : 72 % en championnat, 88 % en coupe d'Europe sur l'archive). Détail : docs/MOTEUR_SIGMA.md.
@@ -149,6 +153,46 @@ def libelle(marche: str, issue: str, dom: str, ext: str) -> str:
     return f"{marche} {issue}"
 
 
+MOTEUR_EUROPE = "moteur_europe"
+
+
+def depuis_moteur_europe(k: str) -> str | None:
+    """Nom d'un marché du moteur Europe (convention V3) -> clé Sigma « marche|issue » (None si Sigma ne sait pas le régler)."""
+    r = re.fullmatch(r"(home_|away_)?(over|under)_(\d)_5", k)
+    if r:
+        lieu = {"home_": "domicile_", "away_": "exterieur_"}.get(r.group(1) or "", "")
+        return f"over_under_{lieu}{r.group(3)}.5|{'plus' if r.group(2) == 'over' else 'moins'}"
+    r = re.fullmatch(r"handicap_(-?\d+(?:\.\d+)?)_(1|X|2)", k)   # moteur Europe : domicile − ligne face à l'extérieur
+    if r:
+        x = -float(r.group(1))
+        if x % 1:
+            return None if r.group(2) == "X" else f"handicap_{x:g}|{'domicile' if r.group(2) == '1' else 'exterieur'}"
+        return f"handicap_3issues_{int(x)}|{r.group(2)}"
+    return {"1x2_1": "1x2|1", "1x2_X": "1x2|N", "1x2_2": "1x2|2", "dc_1X": "double_chance|1N", "dc_X2": "double_chance|N2",
+            "dc_12": "double_chance|12", "clean_home": "cages_inviolees_domicile|oui", "clean_home_no": "cages_inviolees_domicile|non",
+            "clean_away": "cages_inviolees_exterieur|oui", "clean_away_no": "cages_inviolees_exterieur|non"}.get(k)
+
+
+def probas_moteur_europe(entree: dict | None) -> dict[str, float]:
+    """Probabilités du moteur Europe (non plafonnées) par clé Sigma ; {} si le match n'est pas évaluable (moins de 3 matchs au lieu voulu)."""
+    if not entree:
+        return {}
+    from moteur_europe.model import build_model_europe
+    from moteur_europe.socle.markets import derive_markets
+    try:
+        mod = build_model_europe(entree.get("europe_dom") or [], entree.get("europe_ext") or [],
+                                 entree.get("ligue_dom") or [], entree.get("ligue_ext") or [])
+    except ValueError:
+        return {}
+    lignes = [x for x in entree.get("handicap_lines") or () if abs(float(x)) <= 2]
+    out: dict[str, float] = {}
+    for k, p in derive_markets(mod, lignes).items():
+        c = depuis_moteur_europe(k)
+        if c is not None:
+            out[c] = float(p)
+    return out
+
+
 def cle(r: dict[str, Any]) -> str:
     return f"{r['marche']}|{r['issue']}"
 
@@ -168,11 +212,25 @@ def competition(nom: Any, p: dict[str, Any]) -> str | None:
 
 
 def evaluer(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, jour: str, cotes: dict | None,
-            p: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Décision pour un match : la PREMIÈRE règle remplie (ordre des paramètres). `statut` : retenu, ecarte ou donnees_insuffisantes."""
+            p: dict[str, Any] | None = None, probas: dict[str, float] | None = None) -> dict[str, Any]:
+    """Décision pour un match : la PREMIÈRE règle remplie (ordre des paramètres). `statut` : retenu, ecarte ou donnees_insuffisantes.
+    `probas` : probabilités du moteur Europe par clé Sigma (`probas_moteur_europe`), pour la règle « moteur_europe »."""
     p = p or charger_parametres()
     mes = mesures(dom_matchs, ext_matchs, jour, cotes, p)
     for i, r in enumerate(p["regles"]):
+        if r["marche"] == MOTEUR_EUROPE:
+            ok = []
+            for k, pr in (probas or {}).items():
+                if k in r.get("exclus", ()) or pr < r["proba_min"] - EPS:
+                    continue
+                c = cote(cotes, *k.split("|", 1))
+                if c is not None and r["cote_min"] - EPS <= c <= r["cote_max"] + EPS:
+                    ok.append((pr, -c, k, c))
+            if ok:
+                pr, _, k, c = max(ok)
+                return {"statut": "retenu", "regle": i, "marche": k, "famille": r.get("famille"), "cote": c, "proba": round(pr, 4),
+                        "mesures": mes, "conditions": [], "cote_max": r["cote_max"], "raisons": []}
+            continue
         if r["conditions"] and ("manque" in mes or not all(condition_ok(mes[k], op, s) for k, op, s in r["conditions"])):
             continue
         c = cote(cotes, r["marche"], r["issue"])
@@ -180,6 +238,6 @@ def evaluer(dom_matchs: list[dict] | None, ext_matchs: list[dict] | None, jour: 
             continue                                            # profil rempli mais cote hors fenêtre : on essaie la règle suivante
         return {"statut": "retenu", "regle": i, "marche": cle(r), "famille": r.get("famille"), "cote": c, "mesures": mes,
                 "conditions": r["conditions"], "cote_max": r["cote_max"], "raisons": []}
-    if "manque" in mes and all(r["conditions"] for r in p["regles"]):
+    if "manque" in mes and all(r["conditions"] or r["marche"] == MOTEUR_EUROPE for r in p["regles"]) and not probas:
         return {"statut": "donnees_insuffisantes", "mesures": mes, "cote": None, "raisons": [mes["manque"]]}
     return {"statut": "ecarte", "mesures": mes, "cote": None, "raisons": ["aucune règle n'est remplie avec sa cote"]}
