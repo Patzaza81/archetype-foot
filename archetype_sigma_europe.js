@@ -36,7 +36,7 @@ function sgLigne(f, fini) {
   const badge = fini && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
   const E = Array.isArray(f.etude) ? f.etude : null, A = Array.isArray(f.archive) ? f.archive : null;
   const pct = E && E[1] ? Math.round((E[0] / E[1]) * 100) : null;
-  const sous = f.source === "moteur_europe" && A ? `<small class="om-sous">Règle 2 (moteur Europe) : réussie ${A[0]} fois sur ${A[1]} avec les vraies cotes BetPawa (coupes d'Europe 2026-27)</small>`
+  const sous = f.source === "moteur_europe" && A ? `<small class="om-sous">Règle 2 (moteur Europe) : réussie ${A[0]} fois sur ${A[1]} avec les vraies cotes BetPawa (coupes d'Europe 2026-27)${E ? ` ; ${E[0]} sur ${E[1]} rejouée sur les coupes d'Europe 2006-2026` : ""}</small>`
     : E ? `<small class="om-sous">${A ? `Réussi ${A[0]} fois sur ${A[1]} avec les vraies cotes BetPawa (coupes d'Europe 2026-27) ; ` : ""}${E[0]} sur ${E[1]} dans l'historique des coupes d'Europe 2016-2026</small>` : "";
   return `<div class="vf-pari"><div class="om-ligne"><span>${sgE(f.libelle || f.marche)}${sous}</span>` +
     `<span class="vf-droite"><span class="om-cote">Cote ${fr(f.cote)}</span> ${badge}</span></div>` +
@@ -181,6 +181,16 @@ function sgChiffres(d) {
       [`<tr class="el-fort"><td style="text-align:left">Règle 2 (moteur Europe)</td><td>${me.n}</td><td>${me.gagnes}</td><td>${sgPct(me.reussite, 1)}</td></tr>`]
         .concat((me.marches || []).map((x) => `<tr><td style="text-align:left">· ${sgE(x.pari)}</td><td>${x.n}</td><td>${x.gagnes}</td><td>${sgPct(x.gagnes / x.n, 1)}</td></tr>`))
         .concat(me.ensemble ? [`<tr class="el-fort"><td style="text-align:left">Règles 1 et 2 ensemble</td><td>${me.ensemble.n}</td><td>${me.ensemble.gagnes}</td><td>${sgPct(me.ensemble.reussite, 1)}</td></tr>`] : [])));
+    const mh = me && me.historique;
+    if (O === "tout" && mh && mh.n) {
+      blocs.push(sgTable("Règle 2 rejouée sur 20 saisons de coupes d'Europe", `${sgE(mh.definition)} Les paris choisis : moteur Europe ${sgPct(mh.proba_moyenne)} en moyenne, championnat seul ${sgPct(mh.championnat_seul_moyenne)}, réussite réelle <b>${sgPct(mh.reussite, 1)}</b>.`,
+        ["Saison", "Paris", "Gagnés", "Réussite"],
+        [`<tr class="el-fort"><td>2006-2026</td><td>${mh.n}</td><td>${mh.gagnes}</td><td>${sgPct(mh.reussite, 1)}</td></tr>`]
+          .concat((mh.par_saison || []).map((x) => `<tr><td>${sgE(x.saison)}</td><td>${x.n}</td><td>${x.gagnes}</td><td>${sgPct(x.reussite, 1)}</td></tr>`))));
+      blocs.push(sgTable("Le moteur Europe dit-il vrai ? (coupes d'Europe 2006-2026, tous marchés)", "Probabilité annoncée par le moteur Europe et part de paris réellement gagnés.",
+        ["Probabilité annoncée", "Paris", "Réussite réelle"],
+        (mh.calibration || []).map((x) => `<tr><td>${sgE(x.proba)}</td><td>${x.n}</td><td>${sgPct(x.reussite, 1)}</td></tr>`)));
+    }
     if (O === "tout") {
       blocs.push(sgTable("Pourquoi : moins de nuls en coupe d'Europe", `Part des matchs sans nul selon la force du favori. Coupes : ${sgE(hi.source || "")} ; championnats : Football-Data 2021-2026 (cotes du marché).`,
         ["Favori", "Coupes d'Europe", "Championnats"],
@@ -189,7 +199,7 @@ function sgChiffres(d) {
         (hi.par_saison || []).map((x) => `<tr><td>${sgE(x.saison)}</td><td>${x.n}</td><td>${sgPct(x.reussite, 1)}</td></tr>`)));
     }
   }
-  blocs.push(sgTable("Les règles", "Règle 1 : historique des coupes d'Europe 2016-2026, matchs équilibrés. Règle 2 : vraies cotes BetPawa 2026-27. Archive : vraies cotes BetPawa.",
+  blocs.push(sgTable("Les règles", "Règle 1 : historique des coupes d'Europe 2016-2026, matchs équilibrés. Règle 2 : moteur Europe rejoué sur les coupes d'Europe 2006-2026. Archive : vraies cotes BetPawa 2026-27.",
     ["N°", "Pari", "Conditions", "Historique", "Archive"],
     sgRegles().map((r, i) => ({ ...r, i })).map((r) => { const E = r.etude, n = E.n.reduce((s, x) => s + x, 0), g = E.gagnes.reduce((s, x) => s + x, 0);
       return `<tr><td>${r.i + 1}</td><td style="text-align:left">${sgE(r.nom)}</td><td style="text-align:left">${sgRegleTexte(r)}</td><td>${sgPct(g / n, 1)}<br><small>${n}</small></td><td>${sgPct(r.archive.gagnes / r.archive.n, 1)}<br><small>${r.archive.n}</small></td></tr>`; })));

@@ -37,6 +37,15 @@ Vraies cotes BetPawa, matchs joués 13/10 → 08/12/2026 (`python -m moteur_sigm
 - règles 1 et 2 ensemble : **87 sur 104 (83,7 %)**, contre 53 sur 61 pour la règle 1 seule ;
 - seuil choisi sur ces mêmes matchs (75, 80, 85 % : 73 à 77 % avec les cotes du moteur Europe) : échantillon court, taux attendu 74 à 79 %.
 
+Rejouée sur 20 saisons (09/12/2026, `etudes/europe_2026_12/sigma_europe_historique_*.py`) : aucune source GitHub n'a de cotes de
+coupes d'Europe sur plusieurs saisons (seulement des relevés de 20 à 31 matchs). Le moteur Europe a donc été rejoué sur l'historique
+`data/historique_europe` (coupes d'Europe, GitHub) avec les championnats Football-Data des clubs de 11 pays (1 988 matchs 2006-2026),
+la fenêtre de cote 1,26-1,60 étant estimée par le modèle du championnat seul (59 à 75 %, BetPawa cotant les coupes comme les championnats) :
+- **739 paris, 83,4 %**, aucune saison sous 70 % (de 71 à 97 %), 2025-26 : 78 % ;
+- les paris choisis : moteur Europe 84 % en moyenne, championnat seul 71 % : la partie européenne apporte 12 points ;
+- le moteur Europe dit vrai en coupe : annoncé 80-85 % → 81,6 % réel, 85-90 % → 87,0 %, 90-95 % → 92,6 % ;
+- limite : clubs des grands championnats seulement (BetPawa propose aussi des petits clubs), cote estimée et non réelle.
+
 Pour les 9-10/12/2026 : 33 paris, 26 « pas de nul » et 7 de la règle 2 (moins de buts d'une équipe ou du match, handicaps).
 Étude : `etudes/europe_2026_12/sigma_europe_moteur.py`.
 
