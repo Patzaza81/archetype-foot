@@ -1,0 +1,107 @@
+name: ARCHETYPE Selector (classement quotidien gelé)
+
+# Workflow NOUVEAU et INDÉPENDANT (09/12/2026) : ne modifie aucun moteur, aucune page, aucun autre workflow.
+# Il LIT les sorties déjà publiées des moteurs (data/*/pronostics.json, data/verif_pronostics/page_verif.json) et le flux
+# data/archive_test, puis écrit uniquement dans data/selector/ :
+#   - classement complet du jour (classement.json) et de chaque jour gelé (classements/AAAA-MM-JJ.json) ;
+#   - journal horodaté immuable (journal.jsonl, chaîné par SHA-256), vérifié à chaque passage ;
+#   - bilan des pronostics gelés avec les scores réels (bilan.json).
+# Déclenchement (corrigé le 09/12/2026) : seulement si « Calibration P1 (mode parallèle) » s'est terminée avec SUCCÈS, sur la
+# branche main de ce dépôt, et si le « Pipeline quotidien » qui l'a précédée a lui aussi réussi (la calibration part après chaque
+# fin du pipeline, même en échec). Décision prise par archetype_selector/automatisation.py (job « garde », testé) : un refus
+# n'occupe pas le groupe de concurrence et ne gèle rien. À la main : Actions > ARCHETYPE Selector > Run workflow, depuis main.
+# Jours gelés : aujourd'hui et demain, à l'heure de Douala. Seuls les matchs pas encore commencés sont classés ; une relance sans
+# changement n'ajoute rien au journal, un nouveau gel (cote, source, matchs commencés) s'ajoute et le bilan retient le dernier gel
+# avant chaque coup d'envoi. Avant chaque push : journal revérifié et fichiers envoyés limités à data/selector/.
+on:
+  workflow_run:
+    workflows: ["Calibration P1 (mode parallèle)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  garde:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      lancer: ${{ steps.decision.outputs.lancer }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: archetype_selector
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Décision (calibration réussie sur main après un pipeline réussi, ou lancement manuel depuis main)
+        id: decision
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python archetype_selector/automatisation.py declenchement
+
+  selector:
+    needs: garde
+    # Double barrière : la décision du job « garde » ET, pour un déclenchement automatique, les conditions minimales relues ici.
+    if: >-
+      needs.garde.outputs.lancer == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # Groupe propre au sélecteur : deux gels ne s'exécutent jamais en même temps (journal chaîné). Il ne partage PAS le groupe du
+    # pipeline : GitHub annule le passage en attente d'un groupe quand un nouveau arrive, un gel aurait pu annuler un pipeline en attente.
+    concurrency:
+      group: archetype-selector
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy pytest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tests du sélecteur (dont Best sélection identique au JavaScript de la page)
+        run: python -m pytest tests/test_archetype_selector.py -q
+      - name: Journal intact avant le gel
+        run: python -m archetype_selector verifier > /dev/null
+      - name: Geler le classement d'aujourd'hui et de demain (heure de Douala)
+        run: |
+          mkdir -p data/selector/classements
+          AUJ=$(TZ=Africa/Douala date +%F); DEM=$(TZ=Africa/Douala date -d tomorrow +%F)
+          python -m archetype_selector geler --jour "$DEM" --sortie "data/selector/classements/$DEM.json"
+          python -m archetype_selector geler --jour "$AUJ" --sortie "data/selector/classements/$AUJ.json"
+          cp "data/selector/classements/$AUJ.json" data/selector/classement.json
+      - name: Vérifier le journal (chaîne d'empreintes, gel avant chaque coup d'envoi, seuils, doublons)
+        run: python -m archetype_selector verifier
+      - name: Bilan des pronostics gelés (scores réels du flux)
+        run: python -m archetype_selector bilan
+      - name: Commit et push (dossier data/selector seulement, journal revérifié après rebase)
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add data/selector
+          AUTRES=$(git diff --name-only)
+          if [ -n "$AUTRES" ]; then echo "::warning::fichiers modifiés hors data/selector, NON publiés : $AUTRES"; fi
+          if git diff --cached --quiet; then echo "rien à publier"; exit 0; fi
+          git commit -m "ARCHETYPE Selector : classement gelé du jour"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main || { git rebase --abort 2>/dev/null; echo "conflit de rebase : rien n'est publié"; exit 1; }
+            python -m archetype_selector verifier > /dev/null || { echo "journal invalide après rebase : rien n'est publié"; exit 1; }
+            python archetype_selector/automatisation.py perimetre origin/main || exit 1
+            git push origin HEAD:main && exit 0
+            sleep $((i * 15))
+          done
+          exit 1

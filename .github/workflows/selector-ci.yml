@@ -1,0 +1,103 @@
+name: ARCHETYPE Selector — vérification de branche
+
+# Contrôle AVANT fusion (09/12/2026) : ne s'exécute que sur les branches selector/** (jamais sur main), ne publie rien
+# (permissions en lecture seule, aucun push). Il prouve sur un vrai runner GitHub :
+#   - la suite de tests complète et celle du sélecteur ;
+#   - la décision de déclenchement de selector.yml dans les quatre cas (calibration réussie sur main, échouée, réussie sur une
+#     autre branche, lancement manuel), avec la vraie ligne de commande et un vrai fichier d'événement ;
+#   - le gel à blanc du jour : une relance identique n'ajoute rien, le journal reste valide, rien n'est modifié hors data/selector.
+on:
+  push:
+    branches: ["selector/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Dépendances (mêmes que le pipeline quotidien)
+        run: |
+          pip install requests beautifulsoup4 pandas numpy scipy lxml playwright pytest
+          playwright install --with-deps chromium
+      - name: Tests du sélecteur
+        run: python -m pytest tests/test_archetype_selector.py -v
+      - name: Suite complète
+        run: python -m pytest tests -q
+
+  declenchement:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Préparer quatre événements (calibration réelle 48251844984 du 09/12 et ses variantes)
+        run: |
+          python - <<'PY'
+          import json
+          base = {"id": 48251844984, "name": "Calibration P1 (mode parallèle)", "conclusion": "success", "head_branch": "main",
+                  "event": "workflow_run", "created_at": "2026-12-09T07:25:14Z", "head_repository": {"full_name": "${{ github.repository }}"}}
+          for nom, maj in {"reussie_main": {}, "echouee": {"conclusion": "failure"}, "annulee": {"conclusion": "cancelled"},
+                           "autre_branche": {"head_branch": "selector/archetype-selector"}}.items():
+              json.dump({"workflow_run": {**base, **maj}}, open(f"/tmp/{nom}.json", "w"))
+          PY
+      - name: "Cas 1 : calibration réussie sur main (après le pipeline réussi 48235919066) -> gel"
+        run: |
+          GITHUB_OUTPUT=/tmp/o1 GITHUB_EVENT_NAME=workflow_run GITHUB_EVENT_PATH=/tmp/reussie_main.json GITHUB_REF=refs/heads/main \
+            python archetype_selector/automatisation.py declenchement
+          grep -qx "lancer=true" /tmp/o1
+      - name: "Cas 2 : calibration échouée ou annulée -> aucun gel"
+        run: |
+          for c in echouee annulee; do
+            GITHUB_OUTPUT=/tmp/o2$c GITHUB_EVENT_NAME=workflow_run GITHUB_EVENT_PATH=/tmp/$c.json GITHUB_REF=refs/heads/main \
+              python archetype_selector/automatisation.py declenchement
+            grep -qx "lancer=false" /tmp/o2$c
+          done
+      - name: "Cas 3 : calibration réussie sur une autre branche -> aucun gel"
+        run: |
+          GITHUB_OUTPUT=/tmp/o3 GITHUB_EVENT_NAME=workflow_run GITHUB_EVENT_PATH=/tmp/autre_branche.json GITHUB_REF=refs/heads/main \
+            python archetype_selector/automatisation.py declenchement
+          grep -qx "lancer=false" /tmp/o3
+      - name: "Cas 4 : lancement manuel depuis main -> gel ; depuis une autre branche -> refus"
+        run: |
+          GITHUB_OUTPUT=/tmp/o4 GITHUB_EVENT_NAME=workflow_dispatch GITHUB_REF=refs/heads/main python archetype_selector/automatisation.py declenchement
+          grep -qx "lancer=true" /tmp/o4
+          GITHUB_OUTPUT=/tmp/o5 GITHUB_EVENT_NAME=workflow_dispatch GITHUB_REF=refs/heads/selector/archetype-selector python archetype_selector/automatisation.py declenchement
+          grep -qx "lancer=false" /tmp/o5
+
+  gel-a-blanc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy
+      - name: Journal intact
+        run: python -m archetype_selector verifier > /dev/null
+      - name: Gel de demain, puis relance identique (ne doit rien ajouter)
+        run: |
+          DEM=$(TZ=Africa/Douala date -d tomorrow +%F)
+          python -m archetype_selector geler --jour "$DEM" --sortie "data/selector/classements/$DEM.json" | tail -1
+          N=$(wc -l < data/selector/journal.jsonl)
+          python -m archetype_selector geler --jour "$DEM" --sortie "data/selector/classements/$DEM.json" | tail -1
+          test "$(wc -l < data/selector/journal.jsonl)" = "$N"
+      - name: Journal valide après le gel
+        run: python -m archetype_selector verifier
+      - name: Rien de modifié hors data/selector
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain | grep -v ' data/selector/')"

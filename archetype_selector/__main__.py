@@ -22,7 +22,8 @@ import pandas as pd
 from . import candidats as K, journal as JO, sources as S
 from .apprentissage import apprendre, vers_json
 from .modele import Modele
-from .selecteur import AUCUNE, avis_marche, classement, controle_marches, sortie_jour, un_par_match
+from .selecteur import (AUCUNE, apprendre_seuil, avis_marche, classement, controle_marches, plancher_moteurs, seuil_productif, sortie_jour,
+                        un_par_match)
 
 DOSSIER = os.path.join(S.RACINE, "data", "selector")
 MODELE = os.path.join(DOSSIER, "modele.json")
@@ -90,7 +91,8 @@ def classement_jour(jour: str, F: dict | None = None, chemin_modele: str = MODEL
             etat[e]["calibre"] = False; etat[e]["note"] = "neutralisé : sans historique de calibration, n'influence ni l'accord, ni les désaccords, ni la cote"
     C = K.table(L)
     P = K.regrouper(C, cal) if len(C) else pd.DataFrame()
-    ref = f"{d['reference']} seul : {d['reference_reussite'] * 100:.1f} % ({d['origine']})"
+    ref = (f"réussite d'ensemble visée : {d['reference']} seul, {d['reference_reussite'] * 100:.1f} % ; aucun retenu sous {d.get('plancher', 0) * 100:.1f} % "
+           f"({d['origine']})" if d.get("regle_seuil") == "ensemble+plancher" else f"{d['reference']} seul : {d['reference_reussite'] * 100:.1f} % ({d['origine']})")
     base = {"jour": jour, "gele_le": maintenant.isoformat(timespec="seconds").replace("+00:00", "Z"), "modele_sha256": sha, "moteurs_calibres": cal,
             "sources": etat, "deja_commences": commences}
     if P.empty:
@@ -140,11 +142,20 @@ def main(argv=None):
     os.makedirs(DOSSIER, exist_ok=True)
     if args.cmd in ("classement", "geler"):
         out = classement_jour(args.jour)
+        deja = None
+        if args.cmd == "geler":            # écrire avant d'afficher : un affichage interrompu ne doit jamais empêcher le gel
+            corps = JO.lignes_du_gel(out, out["modele_sha256"], out["moteurs_calibres"])
+            deja = JO.doublon(corps, args.journal)
+            if deja:                       # relance sans changement : le journal n'est pas touché, la sortie garde l'heure du gel existant
+                out["gele_le"] = deja["gele_le"]
+            os.makedirs(os.path.dirname(os.path.abspath(args.sortie)), exist_ok=True)
+            _ecrire(out, args.sortie)
+            if not deja:
+                JO.ajouter(corps, args.journal)
         _afficher(out)
         if args.cmd == "geler":
-            _ecrire(out, args.sortie)
-            JO.ajouter(JO.lignes_du_gel(out, out["modele_sha256"], out["moteurs_calibres"]), args.journal)
-            print(f"gelé : {args.sortie} et {args.journal}")
+            print(f"inchangé depuis le gel {deja['run']} : rien n'est ajouté au journal ({args.sortie} réécrit à l'identique)" if deja
+                  else f"gelé : {args.sortie} et {args.journal}")
     elif args.cmd == "verifier":
         r = JO.verifier(args.journal); print(json.dumps(r, ensure_ascii=False, indent=1))
         raise SystemExit(0 if r["valide"] else 1)
@@ -153,13 +164,23 @@ def main(argv=None):
         print(json.dumps({k: v for k, v in r.items() if k != "pronostics"}, ensure_ascii=False, indent=1))
     elif args.cmd == "calibrer":
         d = json.load(open(args.modele, encoding="utf-8")); W = pd.read_pickle(args.predictions); W = W[W.gagne.notna()]
-        U = un_par_match(W, W.p.values)
-        d["controle_marches"] = controle_marches(U.canon.values, U.p.values, U.gagne.astype(float).values, d["seuil"], d["reference_reussite"], U.jour.values)
+        U = un_par_match(W, W.p.values); g = U.gagne.astype(float).values
+        # seuil : règle « ensemble + plancher » sur tout l'historique hors échantillon (le plus de gagnants sans dégrader la fiabilité)
+        d.setdefault("seuil_pli_unitaire", d.get("seuil_unitaire", d["seuil"]))
+        d["regle_seuil"] = "ensemble+plancher"; d["plancher"] = round(plancher_moteurs(d["moteurs_validation"], d["reference"]), 4)
+        d["seuil_unitaire"] = round(apprendre_seuil(U.p.values, g, d["reference_reussite"]), 6)
+        d["seuil"] = round(seuil_productif(U.p.values, g, d["reference_reussite"], d["plancher"]), 6)
+        r = U[U.p >= d["seuil"]]
+        d["historique_seuil"] = {"retenus": len(r), "reussite": round(float(r.gagne.astype(float).mean()), 4), "pronostics": len(U)}
+        # un marché est « réellement faible » si ses retenus sont, de façon significative et répétée, sous le plancher de fiabilité unitaire
+        d["controle_marches"] = controle_marches(U.canon.values, U.p.values, g, d["seuil"], d["plancher"], U.jour.values)
         d.setdefault("suspension_marches_active", False)
         d["origine_controle_marches"] = (f"prédictions hors échantillon du walk-forward, saisons {int(W.saison.min())}-{int(W.saison.max())} "
-                                         f"({len(U)} pronostics, un par match), seuil {d['seuil']}, cible {d['reference_reussite']}")
+                                         f"({len(U)} pronostics, un par match), seuil {d['seuil']}, marché comparé au plancher {d['plancher']}")
         _ecrire(d, args.modele)
         t = d["controle_marches"]
+        print(f"seuil {d['seuil']} (règle ensemble+plancher : cible {d['reference_reussite']}, plancher {d['plancher']}) ; "
+              f"seuil unitaire {d['seuil_unitaire']} ; historique : {d['historique_seuil']}")
         print(d["origine_controle_marches"]); print(f"{sum(v['statut'] == 'suffisante' for v in t.values())} marchés à calibration suffisante sur {len(t)} ; "
                                                  f"remplissant les conditions de suspension : {[m for m, v in t.items() if v['suspendu']]} "
                                                  f"(suspension {'active' if d['suspension_marches_active'] else 'désactivée'})")

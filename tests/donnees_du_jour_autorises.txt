@@ -46,3 +46,7 @@ test_archetype_selector.py::test_cote_non_verifiable_ou_trop_basse
 test_archetype_selector.py::test_omega_seul_affiche_jamais_retenu
 test_archetype_selector.py::test_journal_immuable_verifie_et_bilan
 test_archetype_selector.py::test_classement_jour_controle_par_marche
+# ARCHETYPE Selector : ce test lit le fichier du workflow (.github/workflows/selector.yml), pas data/ ; il vérifie qu'il n'écrit que dans data/selector.
+test_archetype_selector.py::test_workflow_automatique_n_ecrit_que_dans_data_selector
+# ARCHETYPE Selector : ce test ne lit pas data/ du dépôt ; il crée un dépôt git jetable (tmp_path) pour exécuter l'étape de publication de selector.yml.
+test_archetype_selector.py::test_etape_de_publication_du_workflow

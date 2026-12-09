@@ -46,10 +46,51 @@ def lignes_du_gel(sortie: dict, modele_sha256: str, moteurs_calibres: list[str])
     return [tete] + [{"type": "pronostic", "run": run, "jour": sortie["jour"], "gele_le": g, **l} for l in sortie["classement"]]
 
 
+_HORODATAGE = ("gele_le", "run", "empreinte")
+
+
+def _sans_horodatage(o):
+    if isinstance(o, dict):
+        return {k: _sans_horodatage(v) for k, v in o.items() if k not in _HORODATAGE}
+    if isinstance(o, list):
+        return [_sans_horodatage(x) for x in o]
+    return o
+
+
+def contenu(corps: list[dict]) -> str:
+    """Contenu d'un gel sans ses horodatages ni empreintes : deux gels de même contenu ne diffèrent que par l'heure."""
+    return json.dumps(_sans_horodatage(corps), ensure_ascii=False, sort_keys=True, default=str)
+
+
+def dernier_gel(jour: str, chemin: str = CHEMIN) -> list[dict] | None:
+    """Lignes (en-tête + pronostics) du dernier gel de ce jour dans le journal, ou None."""
+    L = lire(chemin); runs = [r["run"] for r in L if r.get("type") == "run" and r.get("jour") == jour]
+    if not runs:
+        return None
+    return [r for r in L if r.get("run") == runs[-1]]
+
+
+def doublon(corps: list[dict], chemin: str = CHEMIN) -> dict | None:
+    """En-tête du dernier gel du même jour si son contenu est identique à `corps` (relance sans changement), sinon None.
+    Une relance qui ne change rien n'ajoute rien au journal ; dès qu'une cote, un pronostic, une source ou la liste des matchs
+    déjà commencés change, le nouveau gel est ajouté (et le bilan prend le dernier gel avant chaque coup d'envoi)."""
+    d = dernier_gel(corps[0]["jour"], chemin)
+    return d[0] if d and contenu(d) == contenu(json.loads(json.dumps(corps, default=str))) else None
+
+
 def verifier(chemin: str = CHEMIN) -> dict:
     """Chaîne d'empreintes intacte ; chaque pronostic gelé avant son coup d'envoi ; tout retenu éligible et au-dessus du seuil de son gel."""
     L = S._lignes(chemin); rup = S.rupture_chaine(L); anomalies = []
-    seuils = {r["run"]: r["seuil"] for _, _, r in L if r.get("type") == "run"}
+    seuils, vus = {}, set()
+    for i, _, r in L:
+        if r.get("type") == "run":
+            if r["run"] in seuils:
+                anomalies.append({"ligne": i, "match": None, "motif": f"gel {r['run']} en double (même jour, même seconde)"})
+            seuils[r["run"]] = r["seuil"]
+        elif r.get("type") == "pronostic":
+            if (r.get("run"), r.get("match")) in vus:
+                anomalies.append({"ligne": i, "match": r.get("match"), "motif": "match classé deux fois dans le même gel"})
+            vus.add((r.get("run"), r.get("match")))
     for i, _, r in L:
         if r.get("type") != "pronostic":
             continue
