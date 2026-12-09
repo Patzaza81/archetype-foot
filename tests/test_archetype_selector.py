@@ -654,3 +654,32 @@ def test_modele_de_production_present_et_lisible():
     assert d["suspension_marches_active"] is False
     assert d["regle_seuil"] == "ensemble+plancher" and d["plancher"] < d["seuil"] < d["seuil_unitaire"]
     assert d["historique_seuil"]["reussite"] >= d["reference_reussite"]
+
+
+def test_page_selector_libelles_et_donnees(tmp_path):
+    """La page selector.html lit les fichiers du sélecteur et écrit chaque marché en mots simples (même sens que marches.py)."""
+    racine = os.path.join(os.path.dirname(__file__), "..")
+    html = open(os.path.join(racine, "selector.html"), encoding="utf-8").read()
+    js = open(os.path.join(racine, "af-selector.js"), encoding="utf-8").read()
+    assert 'href="selector.html" aria-current="page"' in html and "af-selector.js" in html and "af-selector.css" in html
+    assert "classements/" in js and "bilan.json" in js and "modele.json" in js
+    if not shutil.which("node"):
+        pytest.skip("node absent")
+    i, j = js.index("  function buts(n)"), js.index("  // ------------------------------------------------------------------ données d'un jour")
+    f = tmp_path / "libelles.js"
+    f.write_text(js[i:j] + "\nconsole.log(JSON.stringify(process.argv.slice(2).map(m => libelle(m, 'A', 'B'))));\n", encoding="utf-8")
+    cas = {"1N": "A ou nul", "N2": "B ou nul", "12": "Pas de match nul", "1": "A gagne",
+           "total_moins_3.5": "3 buts au maximum dans le match", "total_plus_1.5": "Au moins 2 buts dans le match",
+           "cage_dom_non": "B marque", "cage_ext_non": "A marque", "dom_moins_1.5": "A marque 1 but au maximum", "ext_moins_0.5": "B ne marque pas",
+           "N2&total_plus_1.5": "B ou nul et au moins 2 buts dans le match", "handicap_1.5|domicile": "A ne perd pas par 2 buts d'écart ou plus",
+           "handicap_-1.5|exterieur": "B ne perd pas par 2 buts d'écart ou plus", "handicap_-1.5|domicile": "A gagne par 2 buts d'écart ou plus",
+           "handicap_0.5|exterieur": "B gagne", "handicap_3issues_-2|2": "B ne perd pas par 2 buts d'écart ou plus", "handicap_3issues_-1|1": "A gagne par 2 buts d'écart ou plus"}
+    r = subprocess.run(["node", str(f)] + list(cas), capture_output=True, text=True, check=True)
+    assert dict(zip(cas, json.loads(r.stdout))) == cas
+    # même sens que la définition Python des marchés, sur tous les scores de 0-0 à 5-5
+    sens = {"cage_dom_non": lambda h, a: a > 0, "cage_ext_non": lambda h, a: h > 0, "handicap_1.5|domicile": lambda h, a: h - a > -2,
+            "handicap_-1.5|exterieur": lambda h, a: a - h >= -1, "handicap_-1.5|domicile": lambda h, a: h - a >= 2,
+            "handicap_0.5|exterieur": lambda h, a: a > h, "handicap_3issues_-2|2": lambda h, a: a - h >= -1, "handicap_3issues_-1|1": lambda h, a: h - a >= 2}
+    for m, f_ in sens.items():
+        s = M.sig_de(m)
+        assert all(M.gagne_sig(s, h, a) == f_(h, a) for h in range(6) for a in range(6)), m

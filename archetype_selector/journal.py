@@ -116,6 +116,7 @@ def bilan(F: dict, chemin: str = CHEMIN) -> dict:
     for mid, r in sorted(dern.items(), key=lambda kv: (kv[1]["jour"], kv[1]["rang"])):
         sc = (F.get(mid) or {}).get("score")
         lignes.append({"jour": r["jour"], "match": mid, "domicile": r.get("domicile"), "exterieur": r.get("exterieur"), "marche": r["marche"],
+                       "competition": r.get("competition"), "coup_d_envoi_utc": r.get("coup_d_envoi_utc"), "moteurs": r.get("moteurs"), "rang": r.get("rang"),
                        "cote": r["cote"], "probabilite": r.get("probabilite"), "retenu": r["retenu"], "gele_le": r["gele_le"],
                        "score": None if sc is None else f"{sc[0]}-{sc[1]}", "gagne": None if sc is None else M.gagne_sig(int(r["sig"]), *sc)})
 

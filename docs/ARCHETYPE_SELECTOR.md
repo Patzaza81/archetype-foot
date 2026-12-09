@@ -4,7 +4,7 @@ Branche `selector/archetype-selector` : main (`a82fb39`) plus l'audit `audit/tic
 moteur, aucune page et aucun workflow ne sont modifiés ; le sélecteur n'est branché sur rien.
 
 - Code : `archetype_selector/`
-- Tests : `tests/test_archetype_selector.py` (40 tests)
+- Tests : `tests/test_archetype_selector.py` (41 tests)
 - Étude reproductible : `etudes/selector_2026_12/`
 - Résultats complets : `resultats_rejeu.json`, `resultats_reel.json`
 
@@ -208,6 +208,16 @@ Workflow `.github/workflows/selector.yml`, nouveau et indépendant : aucun moteu
 - **Relances :** une relance dont le classement est identique au dernier gel du jour n'ajoute rien au journal (la sortie garde l'heure du gel existant). Un vrai changement (cote, source, match commencé) ajoute un gel ; le bilan règle chaque match une fois, avec le dernier gel avant son coup d'envoi. `verifier` signale un gel en double ou un match classé deux fois dans un gel.
 - **Publication :** seul `data/selector` est ajouté ; un autre fichier modifié est signalé (avertissement) et n'est pas publié. Avant chaque push, après `pull --rebase` : journal revérifié et liste des fichiers envoyés limitée à `data/selector/` ; sinon rien n'est publié. Conflit de rebase : rien n'est publié. Push concurrent d'un autre workflow : rebase et nouvel essai (4 au plus).
 - **Preuves avant fusion :** `.github/workflows/selector-ci.yml` tourne sur les branches `selector/**` seulement, en lecture seule : suite complète, les quatre cas de déclenchement avec la vraie ligne de commande, gel à blanc avec relance identique.
+
+## Page publique (09/12)
+
+`selector.html` (+ `af-selector.css`, `af-selector.js`) : nouvelle page, aucune autre page modifiée. Affichage seul, aucune décision.
+- **En-tête :** nombre de pronostics retenus du jour, réussite visée, cote minimale, heure du gel.
+- **Jours :** les 7 derniers jours, aujourd'hui et demain (heure de Douala), avec pour chacun « gagnés / réglés » ou le nombre de retenus.
+- **Sélection :** une carte par pronostic retenu (championnat et drapeau, équipes, heure ou score final, pari en mots simples, cote BetPawa, chance estimée avec le seuil d'entrée, moteurs d'accord, statut à venir / en cours / gagné / perdu). Tri « les plus sûrs » ou « par heure ». Les matchs non retenus sont repliés en bas, avec leur chance estimée.
+- **Résultats réels :** réussite, gagnés sur réglés, cote moyenne, barre gagnés/perdus jour par jour ; le test sur 12 saisons est affiché à part, comme référence.
+- **Données :** `classements/AAAA-MM-JJ.json` (dernier gel du jour) et `bilan.json` (dernier gel avant chaque coup d'envoi, réglé), qui porte désormais aussi championnat, coup d'envoi, moteurs et rang : un match déjà commencé au moment d'un nouveau gel reste affiché.
+- Libellés des paris vérifiés contre la définition Python des marchés sur tous les scores (test `test_page_selector_libelles_et_donnees`).
 
 ## Calibration par marché (09/12)
 

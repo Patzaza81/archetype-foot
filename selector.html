@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A4A46">
+<meta name="description" content="ARCHETYPE Selector : chaque jour, les pronostics d'ARCHETYPE Foot qui ont le plus de chances de gagner, à cote BetPawa 1,26 ou plus, gelés avant le coup d'envoi et vérifiés sur les scores réels.">
+<title>Archetype Foot — Selector</title>
+<link rel="stylesheet" href="af-barre.css">
+<link rel="stylesheet" href="af-selector.css?v=20261209a">
+</head>
+<body class="af-fond sx-page">
+<script>try{if(localStorage.getItem("archetype_theme_nuit")==="1")document.body.classList.add("theme-nuit")}catch(e){}</script>
+<div class="af-barre">
+  <div class="af-barre-in">
+    <a class="af-logo" href="index.html" aria-label="Archetype Foot, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 18 4h6l12 32h-7l-3-8H14l-3 8z" fill="#087F78"/><path d="M16 22h8l-4-11z" fill="#F7F1E7"/><path d="M27 4h9L22 30l-3-6z" fill="#C49A3A"/></svg><span><b>ARCHETYPE</b><i>FOOT</i></span></a>
+    <nav class="af-nav" aria-label="Navigation principale">
+      <a href="index.html" style="--c:#087F78"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path class="g" d="M10 19.5v-5h4v5"/></svg><span><b>Accueil</b></span></a>
+      <a href="selector.html" aria-current="page" style="--c:#A87412"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle class="g" cx="12" cy="12" r="4.5"/><path d="M12 10.6l.45.95 1.05.15-.76.74.18 1.04L12 12.98l-.92.5.18-1.04-.76-.74 1.05-.15z"/></svg><span><small>Archetype</small><b>Selector</b></span></a>
+      <a href="pronostics_elites.html" style="--c:#8E6C1A"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18h16l1-10-5 4-4-7-4 7-5-4z"/><path class="g" d="M4 21h16"/></svg><span><small>Moteur</small><b>Élites</b></span></a>
+      <a href="pronostics_sigma.html" style="--c:#6D4AA8"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l6 7-6 7h12"/><path class="g" d="M18 5v2M18 17v2"/></svg><span><small>Moteur</small><b>Sigma</b></span></a>
+      <a href="pronostics_verif.html" style="--c:#2B8A3E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path class="g" d="M8 12.5l2.7 2.7L16.3 9.5"/></svg><span><small>Analyse</small><b>Verdict</b></span></a>
+      <a href="pronostics_selections.html" style="--c:#C0392B"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4"/><path class="g" d="M5 5h11l-2 3.5 2 3.5H5"/></svg><span><small>Équipe</small><b class="af-long">nationale</b></span></a>
+      <a href="pronostics_v3.html" style="--c:#2F6FDE"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 6-7"/><path class="g" d="M15 7h5v5"/></svg><span><small>Moteur</small><b>V3</b></span></a>
+      <a href="pronostics_europe.html" style="--c:#7B4FD6"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5A2.5 2.5 0 0 0 8 10M16 6h2.5A2.5 2.5 0 0 1 16 10"/><path d="M12 13v3.5M9 20h6M10 16.5h4V20h-4z"/><path class="g" d="M12 5.8l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.8-1.4.8.3-1.5-1.1-1 1.5-.2z"/></svg><span><small>Moteur</small><b>Europe</b></span></a>
+      <a href="tickets.html" style="--c:#D9672B"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path class="g" d="M14.5 7v10" stroke-dasharray="1.6 2"/></svg><span><b>Tickets</b></span></a>
+      <a href="journal.html" style="--c:#3C8D40"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path class="g" d="M12 6v13"/></svg><span><b>Journal</b></span></a>
+      <a href="corners_cartons.html" style="--c:#C2327D"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 21V3"/><path class="g" d="M6 4l9 3.5L6 11z"/><rect x="13.5" y="13" width="6" height="8" rx="1.2"/></svg><span><b>Corners</b><small>&amp; cartons</small></span></a>
+      <a href="systeme.html" style="--c:#55606E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6"/><circle class="g" cx="12" cy="12" r="2.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><span><b>Système</b></span></a>
+    </nav>
+    <div class="af-actions">
+      <button id="ax-bouton-theme" class="af-bouton-icone" type="button" aria-label="Activer le mode nuit">☾</button>
+      <a class="af-compte" href="compte.html" aria-label="Mon compte"><span aria-hidden="true">👤</span><span>Mon compte</span></a>
+    </div>
+  </div>
+</div>
+<main class="sx">
+
+  <section class="sx-hero" aria-labelledby="sx-titre">
+    <div class="sx-hero-motif" aria-hidden="true"></div>
+    <p class="sx-surtitre">ARCHETYPE <span>Selector</span></p>
+    <h1 id="sx-titre">Les pronostics les plus sûrs du jour</h1>
+    <p class="sx-accroche">Tous les moteurs d'ARCHETYPE Foot réunis en une seule sélection : seuls les paris qui ont le plus de chances de gagner, à <b>cote BetPawa 1,26 ou plus</b>.</p>
+    <div class="sx-chiffre" id="sx-chiffre" aria-live="polite"><span class="sx-chiffre-n">…</span><span class="sx-chiffre-l">chargement de la sélection</span></div>
+    <ul class="sx-puces" id="sx-puces"></ul>
+  </section>
+
+  <nav class="sx-jours" id="sx-jours" aria-label="Choisir le jour"></nav>
+
+  <section class="sx-bloc" id="sx-resume" aria-live="polite"></section>
+
+  <section class="sx-bloc" aria-labelledby="sx-titre-liste">
+    <div class="sx-tete">
+      <h2 id="sx-titre-liste">La sélection</h2>
+      <div class="sx-tri" role="group" aria-label="Ordre d'affichage">
+        <button type="button" data-tri="surs" aria-pressed="true">Les plus sûrs</button>
+        <button type="button" data-tri="heure" aria-pressed="false">Par heure</button>
+      </div>
+    </div>
+    <div id="sx-liste" class="sx-liste"></div>
+    <details class="sx-autres" id="sx-autres" hidden>
+      <summary><span id="sx-autres-titre">Les autres matchs analysés</span><small>non retenus : sous le seuil d'entrée de <span class="sx-seuil">71,4 %</span>, ou moteur sans historique</small></summary>
+      <div id="sx-autres-liste" class="sx-autres-liste"></div>
+    </details>
+  </section>
+
+  <section class="sx-bloc" aria-labelledby="sx-titre-methode">
+    <h2 id="sx-titre-methode">Comment le Selector choisit</h2>
+    <ol class="sx-etapes">
+      <li><span class="sx-etape-n" aria-hidden="true">1</span><div><h3>Tous les moteurs proposent</h3><p>Verdict, Catégories, Sigma, Élites… Chaque pronostic du jour est rassemblé, avec la cote BetPawa relevée avant le match.</p></div></li>
+      <li><span class="sx-etape-n" aria-hidden="true">2</span><div><h3>Chaque pari reçoit une chance estimée</h3><p>Elle tient compte de la cote, du type de pari et des moteurs d'accord, et a été mesurée sur <b id="sx-histo-n">plus de 80 000</b> pronostics de saisons passées.</p></div></li>
+      <li><span class="sx-etape-n" aria-hidden="true">3</span><div><h3>Seuls les plus sûrs sont gardés</h3><p>Le seuil d'entrée, <b class="sx-seuil">71,4 %</b> de chance estimée, est fixé sur l'historique : c'est le plus bas qui garde une réussite d'ensemble au moins égale à celle du meilleur moteur seul (<b id="sx-cible">74 %</b>), sans jamais descendre sous <b id="sx-plancher">70 %</b>. Le plus de gagnants possible, sans baisser la fiabilité. Un seul pari par match.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="sx-bloc" aria-labelledby="sx-titre-bilan">
+    <h2 id="sx-titre-bilan">Résultats réels</h2>
+    <p class="sx-intro">Chaque pronostic retenu est réglé avec le score final. Rien n'est retiré après coup.</p>
+    <div id="sx-bilan"></div>
+  </section>
+
+  <section class="sx-confiance" aria-label="Transparence">
+    <div class="sx-confiance-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-3 8.1-7 9.5-4-1.4-7-5.2-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></div>
+    <div>
+      <p><b>Gelé avant le coup d'envoi.</b> Chaque sélection est enregistrée, heure à l'appui, dans un journal public où toute retouche se voit (empreintes SHA-256 chaînées) : une fois le match commencé, son pronostic ne peut plus être ni ajouté, ni modifié, ni retiré.</p>
+      <p class="sx-petit" id="sx-gel"></p>
+      <p class="sx-petit">Ce sont des estimations, pas des certitudes : même un pari à 76 % de chance est perdu environ une fois sur quatre. Vous décidez seul de jouer ; jouez de façon responsable.</p>
+    </div>
+  </section>
+</main>
+<script src="drapeaux.js"></script>
+<script src="af-selector.js?v=20261209a"></script>
+</body>
+</html>
