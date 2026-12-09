@@ -1,5 +1,7 @@
 # Rejeu des moteurs sur 20 saisons — conclusions (08-09/12/2026)
 
+État final du 09/12/2026 : Ticket Accord à l'accueil, Sigma Europe à deux règles (voir plus bas).
+
 Objectif fixé par Patrick : **le taux de réussite**, avec une cote BetPawa d'au moins 1,26 par pari (filtre appliqué à la fin).
 
 ## Méthode
@@ -10,7 +12,7 @@ Objectif fixé par Patrick : **le taux de réussite**, avec une cote BetPawa d'a
 - Chaque moteur rejoué **avec son propre code** : Sigma, Élites, Analyse Verdict (constat), Catégories (intervalles figés),
   Best sélection (matrice figée), méthode du parieur (accueil du 08/12).
 - Découpage : recherche 2005-2016, contrôle 2016-2020, **test 2020-2025 jamais utilisé pour régler quoi que ce soit**.
-- Non rejouables : Sigma Europe (coupes d'Europe absentes de la base), V3 (choix figés).
+- Non rejouables dans cette base : Sigma Europe (coupes d'Europe absentes ; rejoué à part, voir « Sigma Europe »), V3 (choix figés).
 
 ## Résultats (test 2020-2025, cote ≥ 1,26)
 
@@ -46,4 +48,15 @@ Autres approches testées, sans gain au-delà de Sigma :
    - ordre : nombre de moteurs d'accord, Élites dans l'accord, Verdict d'accord, puis la cote la plus basse ; un pari par match ;
    - jusqu'à une cote totale de 5 ; la forme sur les 6 derniers matchs est affichée pour information et ne trie rien.
 
-Scripts et données de l'étude : hors dépôt (bloc-notes de la session), résultats recopiés ici.
+3. **Sigma Europe** à deux règles (09/12, `moteur_sigma_europe`, détail `docs/MOTEUR_SIGMA_EUROPE.md`) :
+   - règle 1 : « pas de match nul », cote 1,26-1,35 (vraies cotes BetPawa 52/59, historique des coupes 77,2 %) ;
+   - règle 2, sinon : le pari le plus probable du **moteur Europe** (historique européen 70 % + championnat 30 % de chaque club),
+     tous marchés, probabilité ≥ 80 %, cote 1,26-1,60 ;
+   - pourquoi : sans tri, les autres marchés de coupe font moins bien qu'en championnat aux mêmes cotes (67 % contre 73 %) ;
+     le moteur Europe les trie ;
+   - vraies cotes BetPawa 13/10 → 08/12 : règle 2 34/43 (79,1 %), les deux règles 87/104 (83,7 %) ;
+   - rejoué sur 20 saisons de coupes d'Europe (clubs de 11 pays, cote estimée faute de cotes historiques sur GitHub) :
+     739 paris, 83,4 %, aucune saison sous 70 % ; le moteur Europe annonce juste en coupe (80-85 % → 81,6 % réels) ;
+   - le Ticket Accord reçoit ces paris comme ceux des autres moteurs.
+
+Scripts de Sigma Europe : `etudes/europe_2026_12/sigma_europe_*.py`. Scripts et données du rejeu des championnats : hors dépôt (bloc-notes de la session), résultats recopiés ici.
