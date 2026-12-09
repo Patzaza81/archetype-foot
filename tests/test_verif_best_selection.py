@@ -4,10 +4,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_onglets_categories_et_best_selection_retires_de_la_page():
-    js = (ROOT / "archetype_verif.js").read_text(encoding="utf-8")         # Patrick, 08/12/2026 : moins bien qu'un pari au hasard à la même cote
-    onglets = js.split("const ONGLETS_PAGE = ", 1)[1].split(";", 1)[0]
-    assert '"categories"' not in onglets and '"bestSelection"' not in onglets and '["tous", "Tous"]' in onglets
+def test_best_selection_est_place_a_cote_de_categories():
+    js = (ROOT / "archetype_verif.js").read_text(encoding="utf-8")         # onglets remis le 09/12/2026 (Patrick)
+    assert '["categories", "Catégories"], ["bestSelection", "Best sélection"]' in js
 
 
 def test_catalogue_best_selection_reprend_exactement_les_neuf_types_demandes():

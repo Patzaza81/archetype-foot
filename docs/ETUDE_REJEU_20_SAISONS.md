@@ -40,8 +40,8 @@ Autres approches testées, sans gain au-delà de Sigma :
 
 ## Décisions
 
-1. Onglets **Catégories** et **Best sélection** retirés de la page Analyse Verdict (08/12) ; le calcul de Catégories reste
-   (suivi d'Élites +1,5 et journaux).
+1. Onglets **Catégories** et **Best sélection** : retirés de la page Analyse Verdict le 08/12, **remis le 09/12** (Patrick : ce sont
+   des atouts d'Analyse Verdict). Leurs chiffres du rejeu ci-dessus restent une information.
 2. Ticket de l'accueil = **Ticket Accord** (09/12, `accueil_tickets.py`) :
    - paris d'Élites, Sigma et Sigma Europe, chacun gardé tel que le moteur l'a donné, cote ≥ 1,26 ;
    - même pari = mêmes scores gagnants (de 0-0 à 5-5), quel que soit le nom du marché ; Verdict compte quand il juge ce pari « TIENT » ;
