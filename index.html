@@ -138,7 +138,7 @@
     <section class="carte" aria-labelledby="titre-tickets">
       <div class="entete"><span class="date" id="date-jour"></span></div>
       <div id="liste-tickets"><div class="vide-etat">Chargement des tickets…</div></div>
-      <p class="note">Les moteurs (Élites, Sigma, Sigma Europe) désignent les matchs entre 10 h et minuit (heure de Douala). Pour chaque match, le pari est vérifié comme le ferait un parieur : rejoué sur les 6 derniers matchs de l'équipe à domicile chez elle et de l'équipe à l'extérieur dehors (au moins 4 sur 6 de chaque côté et 10 sur 12 au total), et sur toute la saison (6 matchs au moins et 70 % de chaque côté). Victoires sèches écartées ; cote BetPawa de 1,26 ou plus. Le ticket : le pari le plus solide de chaque match, jusqu'à une cote totale de 5. Un ticket sous la cote 5 n'est pas publié : on ne force jamais. Le drapeau est celui du pays du championnat.</p>
+      <p class="note">Ticket Accord : les paris d'Élites, Sigma et Sigma Europe pour les matchs entre 10 h et minuit (heure de Douala), chacun gardé tel que le moteur l'a donné, cote BetPawa de 1,26 ou plus. Les paris donnés par plusieurs moteurs passent en premier (rejoués sur 20 saisons : 78,6 % quand Sigma, Verdict et Élites donnent le même pari, 74,7 % pour Sigma seul), puis les cotes les plus basses, jusqu'à une cote totale de 5. Un ticket sous la cote 5 n'est pas publié : on ne force jamais. Le drapeau est celui du pays du championnat.</p>
     </section>
 
     <h2 class="om-titre" id="titre-coupon">Coupon de pari</h2>
@@ -167,7 +167,7 @@
   <section class="carte" id="methode" aria-labelledby="titre-methode">
     <ol class="etapes">
       <li><h3>Analyse</h3><p>Élites, Sigma, Sigma Europe et les Catégories d'Analyse Verdict appliquent des règles testées sur plusieurs saisons et sur les vraies cotes BetPawa ; chaque pronostic est enregistré avant le coup d'envoi.</p></li>
-      <li><h3>Tickets</h3><p>Deux tickets par jour, cote 5 au moins : le choix du parieur (le pari le plus solide de chaque match) et les Catégories de Verdict vérifiées, enregistrés avant le premier match.</p></li>
+      <li><h3>Tickets</h3><p>Un ticket par jour, cote 5 au moins : le Ticket Accord (les paris donnés par plusieurs moteurs d'abord), enregistré avant le premier match.</p></li>
       <li><h3>Résultats publiés</h3><p>Chaque pari est réglé après le match et compté dans les statistiques, qu'il soit gagné ou perdu.</p></li>
       <li><h3>Votre décision</h3><p>Vous reportez le ticket sur votre plateforme de pari et décidez seul de le jouer, avec la mise de votre choix.</p></li>
     </ol>
@@ -231,7 +231,7 @@
     if (a === b) return a === JOUR_PRESENT ? "Aujourd'hui" : jourCourt(a);
     return jourCourt(a) + " → " + jourCourt(b);
   }
-  var PHRASES = {accueil_1: "Les moteurs désignent les matchs ; pour chacun, le pari le plus solide sur les vrais matchs des deux équipes, jusqu'à la cote 5."};
+  var PHRASES = {accueil_1: "Les paris donnés par plusieurs moteurs d'abord, puis les cotes les plus basses, jusqu'à la cote 5."};
 
   // Chiffres du bandeau : réussite RÉELLEMENT observée (paris réglés), jamais une probabilité de modèle.
   fetch("data/selection_generateur_historique.json", {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(d){

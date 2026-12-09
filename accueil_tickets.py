@@ -1,21 +1,20 @@
-"""Tickets du jour de l'accueil (index.html) — méthode du parieur (Patrick, 08/12/2026). Usage : python accueil_tickets.py
+"""Tickets du jour de l'accueil (index.html) — Ticket Accord (Patrick, 09/12/2026). Usage : python accueil_tickets.py
 
-Les moteurs (Élites, Sigma, Sigma Europe) servent de SOURCE D'INFORMATION : ils désignent les matchs. Catégories et Best sélection d'Analyse Verdict
-sont retirés (Patrick, 08/12/2026) : rejoués sur 20 saisons, ils font moins bien qu'un pari pris au hasard à la même cote.
-Le pari de chaque match est ensuite choisi et vérifié comme le ferait un parieur chevronné, sur les vrais matchs des deux équipes
-(data/verif_pronostics/page_verif.json, `derniers_matchs` : l'équipe à domicile chez elle, l'équipe à l'extérieur dehors, matchs AVANT ce jour) :
+Conclusion de l'étude du 08-09/12/2026 (docs/ETUDE_REJEU_20_SAISONS.md) : chaque moteur rejoué avec ses propres règles sur 20 saisons
+(156 549 matchs), test sur 2020-2025 jamais vu. Seuls Sigma et Élites gagnent plus souvent que les autres paris au même prix, et quand
+plusieurs moteurs donnent LE MÊME pari, il passe plus souvent (Sigma + Verdict + Élites : 78,6 % ; Sigma + Élites : 76,6 % ; Sigma seul :
+74,7 %). Remplacer le pari d'un moteur par un pari « vérifié sur les 6 derniers matchs » faisait moins bien (71,5 %) et donnait moins de matchs.
 
-- Paris possibles d'un match : ceux des moteurs et ceux listés par Verdict pour ce match (`paris`), cote BetPawa ≥ 1,26.
-- Vérification d'un pari (`verifier`) : on rejoue le pari sur chaque match passé des deux équipes.
-    forme  = les 6 derniers de chaque côté : au moins 4 sur 6 de chaque côté ET au moins 10 sur 12 au total ;
-    saison = tous les matchs connus à ce lieu : au moins 6 de chaque côté et au moins 70 % de chaque côté.
-  Victoires sèches écartées (pari perdu sur tous les nuls : 1, 2, handicaps −0,5…), sauf « pas de match nul » quand les xG des deux équipes
-  diffèrent d'au moins 0,4 (dans un match serré, le nul arrive). Pas de bilan Verdict pour le match (ex. Ligue des champions) : pas de pari.
-- Ticket 1 — le choix du parieur : pour chaque match désigné, le meilleur pari vérifié (forme, puis saison, puis cote) ; les matchs sont pris
-  du plus solide au moins solide jusqu'à une cote totale de 5 au moins (le moins de matchs possible). Cote 5 jamais atteinte : pas de ticket.
+- Sources : Élites, Sigma, Sigma Europe (data/<moteur>/pronostics.json). Chaque moteur garde SON pari, cote BetPawa ≥ 1,26.
+- Même pari = mêmes scores gagnants (comparés sur tous les scores de 0-0 à 5-5), quel que soit le nom du marché chez chaque moteur.
+  Verdict compte comme accord quand il juge ce même pari « TIENT » (page_verif.json, `paris`).
+- Un pari par match : celui qui a le plus de moteurs d'accord, puis Élites dans l'accord, puis Verdict d'accord, puis la cote la plus basse.
+- Ticket : les matchs dans cet ordre jusqu'à une cote totale de 5 au moins (le moins de matchs possible). Cote 5 jamais atteinte : pas de ticket.
+  La forme sur les 6 derniers matchs est affichée à titre d'information, elle ne trie rien.
 - Fenêtre : coup d'envoi le jour du ticket entre 10 h et minuit (heure de Douala, UTC+1), pas encore commencé ; sinon le lendemain.
-- Gel : dès que le premier match d'un ticket du jour a commencé, le fichier du jour n'est plus réécrit (data/accueil/historique/<jour>.json).
-- Bilan réel : chaque pari est réglé sur le score du match (scores gardés dans data/accueil/scores.json : page Verdict et journaux des moteurs).
+- Gel : dès que le premier match du ticket du jour a commencé, le fichier du jour n'est plus réécrit (data/accueil/historique/<jour>.json).
+- Bilan réel : chaque pari est réglé sur le score du match (scores gardés dans data/accueil/scores.json : page Verdict et journaux des moteurs) ;
+  seuls les jours faits avec cette méthode (« methode » : « accord ») comptent.
 """
 from __future__ import annotations
 
@@ -37,7 +36,10 @@ SCORES = "scores.json"
 COTE_MIN, COTE_MIN_TICKET, HEURE_MIN = 1.26, 5.0, 10
 FORME_N, FORME_COTE_MIN, FORME_TOTAL_MIN, SAISON_N_MIN, SAISON_MIN, ECART_XG_12 = 6, 4, 10, 6, 0.70, 0.4
 DOUALA = timedelta(hours=1)
-TICKETS = (("accueil_1", "Le choix du parieur"),)
+TICKETS = (("accueil_1", "Ticket Accord"),)
+METHODE = "accord"
+GRILLE = [(h, a) for h in range(6) for a in range(6)]
+MOTEURS = ("elites", "sigma", "sigma_europe")
 ELITES_EN_VERDICT = {"victoire_domicile": "1", "plus_1_5": "total_plus_1.5", "dc_moins_4_5": "1N&total_moins_4.5", "double_chance_1x": "1N"}
 
 
@@ -109,22 +111,6 @@ def designations(pages: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
-def options_verdict(m: dict[str, Any]) -> list[dict[str, Any]]:
-    """Tous les paris que Verdict liste pour ce match (familles de `paris`), cote ≥ 1,26."""
-    out, vus = [], set()
-    listes = [q for L in (m.get("paris") or {}).values() if isinstance(L, list) for q in L]
-    for q in listes:
-        if not isinstance(q, dict) or q.get("marche") in vus:
-            continue
-        lib = {"cage_dom_non": f"{m['exterieur']} marque", "cage_ext_non": f"{m['domicile']} marque",
-               "cage_dom_oui": f"{m['domicile']} n'encaisse aucun but", "cage_ext_oui": f"{m['exterieur']} n'encaisse aucun but"}.get(q["marche"])
-        p = _pari("verdict", m["match_id"], m, q["marche"], lib or q.get("libelle") or q["marche"], q.get("cote"))
-        if p:
-            vus.add(q["marche"])
-            out.append(p)
-    return out
-
-
 # ── Vérification d'un pari sur les vrais matchs des deux équipes ──────────────────────────────────────────────────────────────────────
 def verifier(p: dict[str, Any], m: dict[str, Any] | None) -> dict[str, Any] | None:
     """Bilan du pari `p` sur les matchs passés (domicile chez lui, extérieur dehors). None : pas de bilan ou marché inconnu."""
@@ -151,19 +137,6 @@ def verifier(p: dict[str, Any], m: dict[str, Any] | None) -> dict[str, Any] | No
     return r
 
 
-def _avec_preuve(p: dict[str, Any], v: dict[str, Any], moteurs: list[str]) -> dict[str, Any]:
-    a, b, c, dd = v["forme"]
-    s = v["saison"]
-    return {**p, "moteur": " + ".join(moteurs), "verif": v["forme"] + v["saison"],
-            "preuve": f"6 derniers : {a}/{b} ({p['domicile']} à domicile) et {c}/{dd} ({p['exterieur']} à l'extérieur) ; "
-                      f"saison : {s[0]}/{s[1]} et {s[2]}/{s[3]}"}
-
-
-def _rang(x: dict[str, Any]) -> tuple:
-    v = x["_v"]
-    return (-v["cle"][0], -v["cle"][1], -x["cote"], x["coup_d_envoi_utc"] or "", x["domicile"])
-
-
 def _dans_fenetre(p: dict[str, Any], jour: str, maintenant: datetime) -> bool:
     loc, ko = _local(p), _ko(p.get("coup_d_envoi_utc"))
     return bool(loc and ko and loc.strftime("%Y-%m-%d") == jour and loc.hour >= HEURE_MIN and ko > maintenant)
@@ -172,15 +145,6 @@ def _dans_fenetre(p: dict[str, Any], jour: str, maintenant: datetime) -> bool:
 def _heure(p: dict[str, Any]) -> dict[str, Any]:
     loc = _local(p)
     return {**p, "date": loc.strftime("%Y-%m-%d"), "heure": loc.strftime("%H:%M")}
-
-
-def meilleur_verifie(options: list[dict[str, Any]], m: dict[str, Any] | None) -> dict[str, Any] | None:
-    ok = []
-    for p in options:
-        v = verifier(p, m)
-        if v and v["ok"]:
-            ok.append({**p, "_v": v})
-    return min(ok, key=_rang) if ok else None
 
 
 def _jusqu_a_cote(L: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -192,20 +156,56 @@ def _jusqu_a_cote(L: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return []
 
 
-def ticket_parieur(des: list[dict[str, Any]], matchs: dict[str, dict], jour: str, maintenant: datetime) -> list[dict[str, Any]]:
-    """Ticket 1 : le meilleur pari vérifié de chaque match désigné par un moteur, du plus solide au moins solide, jusqu'à la cote 5."""
+def signature(source: str, cle: str) -> int | None:
+    """Scores gagnants du pari (0-0 à 5-5) : deux paris de même signature sont le même pari, quel que soit leur nom."""
+    f = predicat(source, cle)
+    if f is None:
+        return None
+    return sum(1 << k for k, (h, a) in enumerate(GRILLE) if f(h, a))
+
+
+def verdict_tient(m: dict[str, Any] | None) -> set[int]:
+    """Signatures des paris que Verdict juge « TIENT » pour ce match."""
+    out = set()
+    for L in ((m or {}).get("paris") or {}).values():
+        for q in L if isinstance(L, list) else []:
+            if isinstance(q, dict) and q.get("verdict") == "TIENT":
+                s = signature("verdict", q.get("marche"))
+                if s:
+                    out.add(s)
+    return out
+
+
+def ticket_accord(des: list[dict[str, Any]], matchs: dict[str, dict], jour: str, maintenant: datetime) -> list[dict[str, Any]]:
+    """Ticket Accord : le pari de chaque match qui a le plus de moteurs d'accord, puis la cote la plus basse, jusqu'à la cote 5."""
     par: dict[str, list[dict]] = {}
     for p in des:
-        if _dans_fenetre(p, jour, maintenant):
-            par.setdefault(p["match_id"], []).append(p)
+        if p["source"] in MOTEURS and _dans_fenetre(p, jour, maintenant):
+            s = signature(p["source"], p["marche_cle"])
+            if s:
+                par.setdefault(p["match_id"], []).append({**p, "_s": s})
     choix = []
     for mid, L in par.items():
-        m = matchs.get(mid)
-        b = meilleur_verifie(L + (options_verdict(m) if m else []), m)
-        if b:
-            choix.append(_avec_preuve(_heure(b), b["_v"], sorted({NOMS[x["source"]] for x in L})) | {"_v": b["_v"]})
-    choix.sort(key=_rang)
-    return [{k: v for k, v in c.items() if k != "_v"} for c in _jusqu_a_cote(choix)]
+        m, vt = matchs.get(mid), verdict_tient(matchs.get(mid))
+        cands = []
+        for p in L:
+            srcs = sorted({x["source"] for x in L if x["_s"] == p["_s"]})
+            v = p["_s"] in vt
+            cands.append(((-len(srcs), "elites" not in srcs, not v, p["cote"], p["coup_d_envoi_utc"] or "", p["domicile"]), p, srcs, v))
+        cle, p, srcs, v = min(cands, key=lambda c: c[0])
+        noms = [NOMS[x] for x in srcs] + (["Verdict (tient)"] if v else [])
+        x = {k: w for k, w in _heure(p).items() if k != "_s"}
+        x["moteur"] = " + ".join(noms)
+        x["accord"] = len(noms)
+        f = verifier(p, m) if m else None
+        forme = ""
+        if f:
+            a_, b_, c_, d_ = f["forme"]
+            forme = f" ; pour info, 6 derniers : {a_}/{b_} ({p['domicile']} à domicile) et {c_}/{d_} ({p['exterieur']} à l'extérieur)"
+        x["preuve"] = ("Accord de " + " + ".join(noms) if len(noms) > 1 else "Pari de " + noms[0]) + forme
+        choix.append((cle, x))
+    choix.sort(key=lambda c: c[0])
+    return _jusqu_a_cote([x for _, x in choix])
 
 
 def _cote_totale(sel: list[dict[str, Any]]) -> float | None:
@@ -219,9 +219,9 @@ def construire(pages: dict[str, Any], maintenant: datetime) -> dict[str, Any]:
     jour = auj
     if not any(_dans_fenetre(p, auj, maintenant) for p in des):
         jour = (maintenant + DOUALA + timedelta(days=1)).strftime("%Y-%m-%d")
-    t1 = ticket_parieur(des, matchs, jour, maintenant)
+    t1 = ticket_accord(des, matchs, jour, maintenant)
     tickets = [{"cle": k, "nom": n, "selection": s, "cote_totale": _cote_totale(s)} for (k, n), s in zip(TICKETS, (t1,))]
-    return {"jour": jour, "methode": "parieur", "cote_min": COTE_MIN_TICKET, "sources": list(NOMS.values()),
+    return {"jour": jour, "methode": METHODE, "cote_min": COTE_MIN_TICKET, "sources": list(NOMS.values()),
             "recommande": {"cle": "accueil_recommande", "nom": "", "selection": [], "cote_totale": None}, "tickets": tickets}
 
 
@@ -269,13 +269,13 @@ def gagne(c: dict[str, Any], sc: dict[str, list[int]]) -> bool | None:
 
 def bilan(histo: Path, avant: str, sc: dict[str, list[int]]) -> dict[str, dict[str, Any]]:
     """Par ticket (clé) : tickets réglés (tous leurs matchs réglés), gagnés, paris réglés, rendement moyen pour une mise de 1.
-    Seuls les jours faits avec la méthode du parieur (« methode » : « parieur ») comptent : les clés ont changé de sens le 08/12/2026."""
+    Seuls les jours faits avec la méthode actuelle (« methode » : METHODE) comptent : les clés ont changé de sens le 08/12 puis le 09/12/2026."""
     B: dict[str, dict] = {}
     for f in sorted(histo.glob("*.json")) if histo.exists() else []:
         if f.stem >= avant:
             continue
         d = _lire(f)
-        if not d or d.get("methode") != "parieur":
+        if not d or d.get("methode") != METHODE:
             continue
         for t in _tous(d):
             sel = t.get("selection") or []
@@ -302,7 +302,7 @@ def pipeline(maintenant: datetime | None = None, sources: dict[str, Path] | None
     pages = {k: _lire(p / FICHIER.get(k, "pronostics.json")) for k, p in sources.items()}
     d = construire(pages, maintenant)
     auj = _lire(histo / f"{(maintenant + DOUALA).strftime('%Y-%m-%d')}.json")
-    if auj and auj.get("methode") == "parieur" and _en_jeu(auj, maintenant):
+    if auj and auj.get("methode") == METHODE and _en_jeu(auj, maintenant):
         d = auj                                               # le ticket du jour reste affiché tant que ses matchs se jouent
     ancien = _lire(histo / f"{d['jour']}.json")
     pk = premier_coup_d_envoi(ancien) if ancien else None

@@ -1,6 +1,5 @@
-"""Tickets du jour de l'accueil, méthode du parieur (accueil_tickets.py, 08/12/2026) : les moteurs désignent les matchs, chaque pari est
-vérifié sur les vrais matchs des deux équipes (6 derniers et saison), un seul ticket = le choix du parieur (Catégories retiré le 08/12/2026),
-cote 5 au moins, gel dès le premier match, bilan réglé sur les scores."""
+"""Ticket Accord de l'accueil (accueil_tickets.py, 09/12/2026) : chaque moteur garde son pari, les paris donnés par plusieurs moteurs
+(mêmes scores gagnants) passent d'abord, puis la cote la plus basse ; cote 5 au moins, gel dès le premier match, bilan réglé sur les scores."""
 from __future__ import annotations
 
 import json
@@ -72,8 +71,8 @@ def test_seuils_de_la_verification():
     assert T.verifier(PLUS15, None) is None and T.verifier({**PLUS15, "marche_cle": "inconnu"}, _match("a", KO, BUTS, BUTS)) is None
 
 
-def _pages(matchs, sigma=()):
-    return {"verdict": {"matchs": matchs}, "sigma": {"a_venir": list(sigma)}, "elites": {"a_venir": []}, "sigma_europe": {"a_venir": []}}
+def _pages(matchs, sigma=(), elites=()):
+    return {"verdict": {"matchs": matchs}, "sigma": {"a_venir": list(sigma)}, "elites": {"a_venir": list(elites)}, "sigma_europe": {"a_venir": []}}
 
 
 def _sg(mid, marche, cote, ko="2026-12-08T18:00:00Z"):
@@ -81,20 +80,38 @@ def _sg(mid, marche, cote, ko="2026-12-08T18:00:00Z"):
             "competition": "Italie : Série B", "libelle": "sigma " + marche, "etude": [77, 100]}
 
 
-def test_ticket_parieur_choisit_le_pari_le_plus_solide_et_s_arrete_a_la_cote_5():
+def _el(mid, marche, cote, ko="2026-12-08T18:00:00Z"):
+    return {"match_id": mid, "coup_d_envoi_utc": ko, "marche": marche, "cote": cote, "domicile": "D" + mid, "exterieur": "E" + mid,
+            "competition": "Italie : Série B"}
+
+
+def test_signature_meme_pari_sous_des_noms_differents():
+    assert T.signature("sigma", "over_under_1.5|plus") == T.signature("elites", "plus_1_5") == T.signature("verdict", "total_plus_1.5")
+    assert T.signature("sigma", "double_chance|1N") == T.signature("verdict", "1N") != T.signature("verdict", "N2")
+    assert T.signature("verdict", "inconnu") is None
+
+
+def test_ticket_accord_garde_le_pari_du_moteur_et_met_l_accord_devant():
     ko = "2026-12-08T18:00:00Z"
-    M = [_match(f"m{i}", ko, BUTS, BUTS, paris=[("total_plus_1.5", 1.30), ("total_moins_1.5", 2.5)]) for i in range(8)]
-    S = [_sg(f"m{i}", "over_under_2.5|plus", 1.6) for i in range(8)]               # Sigma propose +2,5 : refusé, le parieur prend +1,5
-    S.append(_sg("cl", "double_chance|12", 1.30))                                   # pas de bilan Verdict (Ligue des champions) : pas de pari
-    t1 = T.construire(_pages(M, sigma=S), MAINTENANT)["tickets"][0]
-    assert t1["cle"] == "accueil_1" and all(c["marche_cle"] == "total_plus_1.5" for c in t1["selection"])
-    assert len(t1["selection"]) == 7 and t1["cote_totale"] >= 5 > T._cote_totale(t1["selection"][:-1])     # 1,3^7 = 6,27 ; 1,3^6 = 4,83
+    M = [_match(f"m{i}", ko, BUTS, BUTS, paris=[("total_plus_1.5", 1.30)]) for i in range(8)]
+    M[3]["paris"]["buts"][0]["verdict"] = "TIENT"                                     # Verdict tient le même +1,5 sur m3
+    S = [_sg(f"m{i}", "over_under_2.5|plus", 1.30) for i in range(8)]                # Sigma propose +2,5 : gardé tel quel
+    S[3] = _sg("m3", "over_under_1.5|plus", 1.40)                                    # m3 : Sigma +1,5 ...
+    E = [_el("m3", "plus_1_5", 1.40)]                                                 # ... et Élites le même pari : accord à 3
+    S.append(_sg("cl", "double_chance|12", 1.27))                                     # pas de fiche Verdict : le pari de Sigma compte quand même
+    t1 = T.construire(_pages(M, sigma=S, elites=E), MAINTENANT)["tickets"][0]
+    ids = [c["match_id"] for c in t1["selection"]]
+    assert ids[0] == "m3" and ids[1] == "cl" and t1["cle"] == "accueil_1"                # accord d'abord, puis la cote la plus basse
     c = t1["selection"][0]
-    assert c["moteur"] == "Sigma" and c["heure"] == "19:00" and c["preuve"].startswith("6 derniers : 6/6 (Dm0 à domicile) et 6/6 (Em0 à l'extérieur)")
+    assert c["moteur"] == "Élites + Sigma + Verdict (tient)" and c["accord"] == 3 and c["heure"] == "19:00"
+    assert c["preuve"].startswith("Accord de Élites + Sigma + Verdict (tient) ; pour info, 6 derniers : 6/6")
+    assert all(x["marche_cle"] == "over_under_2.5|plus" for x in t1["selection"][2:])      # aucun pari remplacé
+    assert t1["selection"][1]["preuve"] == "Pari de Sigma"
+    assert t1["cote_totale"] >= 5 > T._cote_totale(t1["selection"][:-1])
 
 
-def test_ticket_parieur_sous_la_cote_5_rien():
-    M = [_match(f"m{i}", "2026-12-08T18:00:00Z", BUTS, BUTS, paris=[("total_plus_1.5", 1.30)]) for i in range(3)]
+def test_ticket_accord_sous_la_cote_5_rien():
+    M = [_match(f"m{i}", "2026-12-08T18:00:00Z", BUTS, BUTS) for i in range(3)]
     assert T.construire(_pages(M, sigma=[_sg(f"m{i}", "1x2|1", 1.3) for i in range(3)]), MAINTENANT)["tickets"][0]["selection"] == []
 
 
@@ -102,9 +119,7 @@ def test_categories_ne_designe_plus_rien_et_un_seul_ticket():
     M = [_match(f"p{i}", KO, BUTS, BUTS, cats=[("total_plus_1.5", 1.40, 0.81, None)], paris=[("total_plus_1.5", 1.40)]) for i in range(8)]
     d = T.construire(_pages(M), MAINTENANT)
     assert T.designations(_pages(M)) == [] and [t["cle"] for t in d["tickets"]] == ["accueil_1"] and d["tickets"][0]["selection"] == []
-    assert "max_categories" not in d and not hasattr(T, "ticket_categories")
-    opts = T.options_verdict(_match("o", KO, BUTS, BUTS, cats=[("N2", 1.40, 0.8, 0.9)], paris=[("total_plus_1.5", 1.3)]))
-    assert [o["marche_cle"] for o in opts] == ["total_plus_1.5"]                    # les paris de Catégories ne sont plus proposés
+    assert "max_categories" not in d and not hasattr(T, "ticket_categories") and d["methode"] == "accord"
 
 
 def test_jour_suivant_quand_plus_rien_aujourd_hui():
@@ -127,7 +142,7 @@ def test_gel_scores_et_bilan(tmp_path):
     S = [_sg(f"m{i}", "over_under_1.5|plus", 1.4, "2026-12-08T12:00:00Z") for i in range(5)]
     acc = tmp_path / "accueil"
     d = T.pipeline(MAINTENANT, _ecrire(tmp_path / "a", _pages(M, sigma=S)), acc)
-    assert not d["gele"] and len(d["tickets"][0]["selection"]) == 5 and d["methode"] == "parieur"
+    assert not d["gele"] and len(d["tickets"][0]["selection"]) == 5 and d["methode"] == "accord"
     d2 = T.pipeline(datetime(2026, 12, 8, 12, 30, tzinfo=timezone.utc), _ecrire(tmp_path / "b", _pages([])), acc)
     assert d2["gele"] and len(d2["tickets"][0]["selection"]) == 5                 # premier match commencé : rien ne change
     fini = [{**m, "statut": "termine", "resultat": {"buts_dom": 2, "buts_ext": 1 if i else 0}} for i, m in enumerate(M)]
