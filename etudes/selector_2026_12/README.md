@@ -16,6 +16,8 @@ Les sorties intermédiaires vont dans `SELECTEUR_DONNEES`.
    Contrôle des horodatages et des empreintes, Omega et Sigma Europe neutralisés ; A (transfert) est la seule validation, B une variante de sensibilité sur les mêmes journées.
    Seule cette étape se refait sans données externes (tout est dans le dépôt, sauf `modele_rejeu.json` et `pronostics_rejeu.pkl` pour le test A).
 6. `calibration_marches.py` : calibration par marché contre calibration globale, saison par saison 2014-25 → `resultats_calibration_marches.json` ;
+   `garde_fou_marches.py` : garde-fou par marché, règle de 7aa1294 contre règle corrigée, walk-forward 2014-25 et réel A
+   → `resultats_garde_fou_marches.json` (demande `modele_7aa1294.json`, le modèle gelé du commit 7aa1294, dans `SELECTEUR_DONNEES`) ;
    puis `python -m archetype_selector calibrer --predictions $SELECTEUR_DONNEES/wf_selecteur.pkl` (contrôle par marché de `modele.json`).
 
 ## Classement du jour

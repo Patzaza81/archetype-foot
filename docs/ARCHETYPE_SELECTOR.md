@@ -4,7 +4,7 @@ Branche `selector/archetype-selector` : main (`a82fb39`) plus l'audit `audit/tic
 moteur, aucune page et aucun workflow ne sont modifiés ; le sélecteur n'est branché sur rien.
 
 - Code : `archetype_selector/`
-- Tests : `tests/test_archetype_selector.py` (28 tests)
+- Tests : `tests/test_archetype_selector.py` (33 tests)
 - Étude reproductible : `etudes/selector_2026_12/`
 - Résultats complets : `resultats_rejeu.json`, `resultats_reel.json`
 
@@ -37,7 +37,7 @@ moteur, aucune page et aucun workflow ne sont modifiés ; le sélecteur n'est br
 10. **Omega et Sigma Europe sont neutralisés.** Un moteur est « calibré » s'il a des pronostics réglés dans chacune des périodes de validation du modèle ; Omega et Sigma Europe n'ont aucun historique dans le rejeu. Ils n'entrent ni dans l'accord, ni dans les désaccords, ni dans la meilleure cote. Un pari proposé par eux seuls est affiché, sans probabilité, et jamais retenu.
 11. **La cote retenue est vérifiée chez BetPawa** : c'est la meilleure cote d'un marché équivalent dans le dernier relevé BetPawa du flux (`data/archive_test`), à condition que ce relevé soit antérieur au moment de la sélection et au coup d'envoi. Le classement donne le marché BetPawa exact, la cote, l'heure du relevé et le fichier source. Sans cote vérifiable, ou sous 1,26 : le pari n'est pas éligible, avec son motif.
 
-12. **Il contrôle chaque marché séparément** (section « Calibration par marché »). Chaque pronostic affiche l'historique de son marché : nombre de pronostics réglés prédits hors échantillon, réussite, borne basse de Wilson, et statut de calibration (« suffisante » à partir de 1 801 pronostics, « insuffisante » en dessous : aucun taux fiable n'est alors annoncé). Un marché sans historique n'est jamais retenu. Un marché dont les retenus passés sont nettement sous la référence (borne haute à 95 % sous la cible) est suspendu.
+12. **Il contrôle chaque marché séparément** (section « Calibration par marché »). Chaque pronostic affiche l'historique de son marché : nombre de pronostics réglés prédits hors échantillon, réussite, borne basse de Wilson, et statut de calibration (« suffisante » à partir de 1 801 pronostics, « insuffisante » en dessous : aucun taux fiable n'est alors annoncé). **Une calibration insuffisante, ou absente, n'est pas un jugement sur le marché : il reste sélectionnable selon le modèle global.** Un marché n'est déclaré réellement faible qu'avec au moins 100 retenus réglés, un déficit significatif et un déficit répété sur deux périodes chronologiques ; même alors, la suspension est désactivée par défaut et il est seulement signalé (section « Correction du garde-fou »).
 
 Commandes (aucune n'est branchée sur une page ou un workflow) :
 
@@ -125,9 +125,9 @@ Le classement sait donc ordonner, mais l'écart entre le haut et le bas reste fa
 
 | Test | Sélecteur | Par jour | Wilson | IC 95 % (jours) | Cote | Témoin « cote seule » |
 |---|---|---|---|---|---|---|
-| **A, toute la période (la validation)** | **75,7 %** sur 707 | 22,8 | 72,4 % | 72,3-78,2 % | 1,27 | 75,1 % |
-| A, avant le 23/11 (descriptif) | 74,2 % sur 260 | 17,3 | 68,6 % | 68,3-79,2 % | 1,27 | 75,0 % |
-| A, depuis le 23/11 (descriptif) | 76,5 % sur 447 | 27,9 | 72,4 % | 72,5-79,1 % | 1,27 | 75,1 % |
+| **A, toute la période (la validation)** | **75,5 %** sur 711 | 22,9 | 72,2 % | 72,0-78,1 % | 1,27 | 75,1 % |
+| A, avant le 23/11 (descriptif) | 74,1 % sur 262 | 17,5 | 68,4 % | 67,8-79,3 % | 1,27 | 75,0 % |
+| A, depuis le 23/11 (descriptif) | 76,4 % sur 449 | 28,1 | 72,2 % | 72,2-78,8 % | 1,27 | 75,1 % |
 | B, sensibilité, mêmes journées que la ligne précédente | 73,6 % sur 870 | 54,4 | 70,5 % | 70,6-76,8 % | 1,29 | 72,2 % |
 
 Moteurs seuls sur toute la période (A) :
@@ -141,10 +141,10 @@ Moteurs seuls sur toute la période (A) :
 | Omega (neutralisé) | 67,2 % | 3 072 | 1,43 |
 | Sigma Europe (neutralisé) | 33,3 % | 3 | 1,28 |
 
-Mêmes matchs (A), moteur contre sélecteur : Verdict 71,1 % contre 75,7 % (696 matchs) ; Catégories 69,5 % contre 76,5 % (221) ; Sigma 65,0 % contre 66,7 % (15).
-Avec le contrôle par marché (section suivante), A passe de 75,5 % sur 711 à 75,7 % sur 707.
+Mêmes matchs (A), moteur contre sélecteur : Verdict 71,2 % contre 75,6 % (700 matchs) ; Catégories 69,6 % contre 76,6 % (222) ; Sigma 65,0 % contre 66,7 % (15).
+Le garde-fou du commit 7aa1294 faisait passer A à 75,7 % sur 707 en écartant 5 retenus (3 gagnants) ; le garde-fou corrigé n'écarte rien : A revient à 75,5 % sur 711 (section « Correction du garde-fou »).
 
-**Jouabilité réelle des retenus.** Sur les retenus, 697 ont un relevé BetPawa pris avant le coup d'envoi (le matin du match). Dans ce relevé, **149 sur 697 (21 %) n'étaient plus jouables** : leur meilleure cote était passée sous 1,26 (baisse médiane de 0,02), ou, pour quelques-uns, le marché n'y figurait plus. Les 548 encore jouables ont gagné à 75,9 % (Wilson 72,2 %). Les retenus étant pris tout près de 1,26 (cote moyenne 1,27), une petite baisse de cote suffit à les rendre injouables : il faut jouer tôt, et la vérification de la cote au moment de la sélection est indispensable.
+**Jouabilité réelle des retenus.** Sur les 711 retenus, 701 ont un relevé BetPawa pris avant le coup d'envoi (le matin du match). Dans ce relevé, **150 sur 701 (21 %) n'étaient plus jouables** : leur meilleure cote était passée sous 1,26 (baisse médiane de 0,02), ou, pour 3 d'entre eux, le marché n'y figurait plus. Les 551 encore jouables ont gagné à 75,7 % (Wilson 71,9 %). Les retenus étant pris tout près de 1,26 (cote moyenne 1,27), une petite baisse de cote suffit à les rendre injouables : il faut jouer tôt, et la vérification de la cote au moment de la sélection est indispensable.
 
 ## Finalisation du 09/12 : corrections et avant / après
 
@@ -171,7 +171,7 @@ Le rejeu (section précédente) ne change pas : Omega et Sigma Europe n'y figure
 | Règle | Réussite | Retenus par jour | **Gagnants par jour** | Pire marché (≥ 300 retenus) | Marchés nettement sous la cible |
 |---|---|---|---|---|---|
 | **G0 : seuil global (actuel)** | 74,95 % | 16,8 | **12,6** | 73,1 % | 0 |
-| **G0 + contrôle par marché (retenu)** | 74,97 % | 16,7 | **12,6** | 73,1 % | 0 |
+| G0 + garde-fou corrigé, suspension active | 74,96 % | 16,8 | 12,6 | 73,1 % | 0 |
 | G : seuil global, historique long | 75,25 % | 14,4 | 10,8 | 73,1 % | 0 |
 | M : seuil propre à chaque marché ; marché insuffisant exclu | 75,11 % | 12,6 | 9,5 | 74,6 % | 0 |
 | Mg : seuil propre à chaque marché ; marché insuffisant au seuil global | 75,32 % | 15,0 | 11,3 | 73,8 % | 0 |
@@ -182,14 +182,54 @@ Ce que montrent ces chiffres :
 2. **Les écarts entre marchés ne se répètent pas.** Corrélation de l'écart (réussite moins probabilité) entre 2011-17 et 2018-25 : 0,09 pour les retenus, −0,12 pour tous les pronostics. Le test de calibration par marché est compatible avec le hasard (χ² = 32,4 pour 25 marchés). La fourchette de 73,4 à 77,8 % est surtout du bruit.
 3. **Des seuils propres à chaque marché coûtent des gagnants** : de 1,3 à 3,2 gagnants par jour en moins, pour au plus 0,4 point de réussite en plus.
 4. **Il faut 1 801 pronostics réglés pour mesurer la réussite d'un marché à ± 2 points près.** Avec 15 saisons de rejeu, 12 marchés sur 40 les ont. Les retenus des autres marchés ont gagné **75,3 % sur 10 921**, plus que ceux des marchés bien fournis (74,8 %) : les exclure ferait perdre de bons pronostics sans gain de fiabilité.
-5. **Un garde-fou par marché sert, lui** : suspendre un marché dont les retenus passés sont nettement sous la cible (borne haute à 95 % sous la cible). Il ne s'est déclenché que sur deux marchés, toujours les mêmes de saison en saison (N2 & +1,5 buts ; +2,5 buts), dont les retenus suspendus gagnaient 71,5 %.
+5. **Un garde-fou par marché ne fait pas gagner plus** : voir la section suivante.
 
 **Ce qui est en place.**
 - Probabilité propre à chaque pronostic (cote du marché, effet du marché) et exigence commune de fiabilité : inchangées, car c'est ce qui donne le plus de gagnants à fiabilité égale.
-- Contrôle par marché (`controle_marches` dans `modele.json`, calculé sur les 88 863 pronostics hors échantillon du rejeu 2011-25) : statut de calibration, réussite et Wilson de chaque marché, affichés sur chaque pronostic ; marché sans historique jamais retenu ; marché nettement sous la cible suspendu (aujourd'hui : `1N & -2,5 buts`, 2 retenus passés, 2 perdus).
+- Contrôle par marché (`controle_marches` dans `modele.json`, calculé sur les 88 863 pronostics hors échantillon du rejeu 2011-25) : statut de calibration, réussite, Wilson, retenus passés par période chronologique et résultat du contrôle de chaque marché, affichés sur chaque pronostic. Calibration insuffisante ou absente : sélectionnable.
 - Les seuils par marché (M, Mg, R) restent dans la bibliothèque (`calibration_par_marche`, `seuils_lignes`) et dans l'étude, pour être réévalués quand l'historique grandira.
 
-**Sur le réel** (A, 707 retenus), aucun marché n'a assez de pronostics pour être jugé seul : le plus fourni, la double chance 12, en a 134 (73,1 %, Wilson 65,1 %). Les retenus des marchés à calibration insuffisante y gagnent 77,8 % (126), ceux des marchés suffisants 75,2 % (581). Détail complet : `resultats_reel.json`, clé `retenus_par_marche_tous`.
+**Sur le réel** (A, 711 retenus), aucun marché n'a assez de pronostics pour être jugé seul : le plus fourni, la double chance 12, en a 134 (73,1 %, Wilson 65,1 %). Les retenus des marchés à calibration insuffisante y gagnent 77,8 % (126), ceux des marchés suffisants 75,2 % (580), ceux des marchés sans historique 3 sur 5. Détail complet : `resultats_reel.json`, clé `retenus_par_marche_tous`.
+
+## Correction du garde-fou par marché (09/12)
+
+**Le défaut.** Le garde-fou du commit `7aa1294` suspendait un marché dès que la borne haute à 95 % de ses retenus passés passait sous la cible, quel que soit leur nombre, et ne retenait jamais un marché sans historique. Il suspendait ainsi `1N & -2,5 buts` sur 2 pertes, et confondait « historique insuffisant » et « marché mauvais ».
+
+**La règle corrigée** (`controle_marches`). Un marché n'est déclaré réellement faible que si les trois conditions sont réunies :
+1. au moins **100 retenus réglés** ;
+2. un déficit significatif : borne haute à 95 % de leur réussite sous la cible ;
+3. un déficit **répété** : ses retenus, coupés en deux périodes chronologiques successives, sont sous la cible dans chacune.
+
+Une calibration insuffisante ou absente ne déclenche jamais rien : le marché reste sélectionnable selon le modèle global. `1N & -2,5 buts` n'est plus suspendu (test automatique).
+
+**Walk-forward 2014-25** (12 saisons, 2 622 jours ; modèle global et seuil global gelés avant chaque saison ; historique du garde-fou limité aux saisons d'avant) . Le walk-forward complet du modèle (2011-25) a été relancé le 09/12 : les 692 903 probabilités sont identiques à celles utilisées (écart maximal nul), et les résultats ci-dessous aussi :
+
+| Variante | Réussite | Retenus | Gagnants | Gagnants par jour | Cote | Pire / meilleure saison |
+|---|---|---|---|---|---|---|
+| **Seuil global seul** | 74,95 % | 44 151 | **33 090** | **12,62** | 1,272 | 73,3 / 76,1 % |
+| Garde-fou de 7aa1294 | 74,96 % | 43 949 | 32 943 | 12,56 | 1,272 | 73,3 / 76,1 % |
+| Garde-fou corrigé (suspension active) | 74,96 % | 43 968 | 32 959 | 12,57 | 1,272 | 73,3 / 76,1 % |
+
+Ce que chaque garde-fou retire et ajoute, par rapport au seuil global seul (un pari écarté peut être remplacé par un autre pari du même match) :
+
+| Garde-fou | Supprimés | dont gagnants | dont perdants | Ajoutés (gagnants / perdants) | **Gagnants nets** |
+|---|---|---|---|---|---|
+| 7aa1294 | 254 | 181 | 73 | 52 (34 / 18) | **−147** |
+| Corrigé | 231 | 164 | 67 | 48 (33 / 15) | **−131** |
+
+Le garde-fou corrigé ne se déclenche plus que sur deux marchés, ceux dont le déficit se répète : N2 & +1,5 buts (138 retenus supprimés, 97 gagnants) et +2,5 buts (93, 67 gagnants). Les suspensions sur petits échantillons (`1N & -2,5`, `N2 & -2,5`, `dom +2,5`, `-2,5 buts` : 8 retenus, dont 5 gagnants) ont disparu. Par saison, la réussite ne bouge pas de plus de 0,12 point.
+
+**Réel A** (mêmes journées, mêmes entrées, tables gelées avant la période) :
+
+| Variante | Réussite | Retenus | Gagnants | Effet |
+|---|---|---|---|---|
+| Seuil global seul | 75,53 % | 711 | 537 | — |
+| Garde-fou de 7aa1294 | 75,67 % | 707 | 535 | 5 écartés (3 gagnants, 2 perdants : 4 marchés jamais vus dans le rejeu), 1 gagnant ajouté : −2 gagnants |
+| Garde-fou corrigé | 75,53 % | 711 | 537 | rien n'est écarté |
+
+**Décision.** Même corrigé, le garde-fou supprime 164 gagnants pour 67 perdants, soit 131 gagnants de moins sur 12 saisons, pour un gain de 0,01 point de réussite. Selon l'objectif fixé (le maximum de gagnants jouables sans dégrader la fiabilité), ce n'est pas une amélioration. Le contrôle corrigé est donc **calculé et affiché, mais sa suspension est désactivée** (`suspension_marches_active: false` dans `modele.json`). Un marché qui remplirait les trois conditions resterait sélectionnable, avec une alerte « déficit significatif et répété ». Aujourd'hui, sur tout l'historique 2011-25, aucun marché ne les remplit : avec ou sans suspension, le classement est identique.
+
+Fichiers : `garde_fou_marches.py` → `resultats_garde_fou_marches.json`.
 
 ## 4. D'où vient le gain (à lire avant toute décision)
 

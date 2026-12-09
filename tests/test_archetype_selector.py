@@ -370,18 +370,58 @@ def test_calibration_par_marche_et_seuils_propres():
     assert seuils_lignes(np.array(["C"]), t, 0.75, "global")[0] == 0.75
 
 
-def test_controle_marches_suspension_et_statuts():
+def _historique(blocs):
+    """blocs : [(marché, n, réussite, premier jour)] -> canon, p, gagné, jour (un pronostic par jour, réussite répartie uniformément)."""
+    c, p, g, j = [], [], [], []
+    for m, n, r, d0 in blocs:
+        k = round(n * r); gg = np.zeros(n, bool); gg[np.linspace(0, n - 1, k).round().astype(int)] = True
+        c += [m] * n; p += [0.76] * n; g += list(gg); j += list(pd.date_range(d0, periods=n).strftime("%Y-%m-%d"))
+    return np.array(c), np.array(p), np.array(g), np.array(j)
+
+
+def test_controle_marches_aucune_suspension_sur_petit_echantillon():
+    from archetype_selector.selecteur import N_MIN_SUSPENSION, avis_marche, controle_marches
+    assert N_MIN_SUSPENSION == 100
+    # le cas réel 1N & total_moins_2.5 : 2 retenus, 2 perdus -> plus jamais suspendu
+    c, p, g, j = _historique([("1N&total_moins_2.5", 2, 0.0, "2024-10-22")])
+    t = controle_marches(c, p, g, seuil=0.74, cible=0.7422, jours=j)["1N&total_moins_2.5"]
+    assert not t["suspendu"] and t["statut"] == "insuffisante" and "il en faut au moins 100" in t["controle"]
+    assert avis_marche("1N&total_moins_2.5", {"1N&total_moins_2.5": t})[1] is None
+    # 99 retenus à 40 % : toujours pas de suspension
+    c, p, g, j = _historique([("faible", 99, 0.4, "2020-01-01")])
+    assert not controle_marches(c, p, g, 0.74, 0.74, j)["faible"]["suspendu"]
+
+
+def test_controle_marches_historique_insuffisant_reste_selectionnable():
     from archetype_selector.selecteur import avis_marche, controle_marches
-    canon = np.array(["bon"] * 2000 + ["faible"] * 400 + ["rare"] * 20)
-    p = np.full(len(canon), 0.76)
-    g = np.concatenate([np.arange(2000) % 4 != 0, np.arange(400) % 2 == 0, np.ones(20, bool)])   # 75 %, 50 %, 100 %
-    t = controle_marches(canon, p, g, seuil=0.74, cible=0.74)
+    c, p, g, j = _historique([("court", 300, 0.75, "2020-01-01")])
+    t = controle_marches(c, p, g, 0.74, 0.74, j)
+    i, motif = avis_marche("court", t)
+    assert t["court"]["statut"] == "insuffisante" and not t["court"]["suspendu"] and motif is None and "pas un jugement" in i["note"]
+    i, motif = avis_marche("jamais_vu", t)                       # aucun historique : sélectionnable, pas « mauvais »
+    assert motif is None and i["statut"] == "sans historique"
+
+
+def test_controle_marches_suspend_un_marche_reellement_faible_et_confirme():
+    from archetype_selector.selecteur import avis_marche, controle_marches
+    c, p, g, j = _historique([("bon", 2000, 0.75, "2015-01-01"), ("faible", 400, 0.60, "2015-01-01")])
+    t = controle_marches(c, p, g, seuil=0.74, cible=0.74, jours=j)
     assert t["bon"]["statut"] == "suffisante" and not t["bon"]["suspendu"]
-    assert t["faible"]["suspendu"] and t["faible"]["borne_haute_retenus"] < 0.74
-    assert t["rare"]["statut"] == "insuffisante" and not t["rare"]["suspendu"]        # peu de données : jamais suspendu sur un hasard
-    assert avis_marche("bon", t)[1] is None and "suspendu" in avis_marche("faible", t)[1]
-    assert avis_marche("rare", t)[0]["statut"] == "insuffisante" and avis_marche("rare", t)[1] is None
-    assert "sans historique" in avis_marche("inconnu", t)[1] and avis_marche("x", None) == (None, None)
+    f = t["faible"]
+    assert f["suspendu"] and f["borne_haute_retenus"] < 0.74 and len(f["periodes_retenus"]) == 2
+    assert all(q["reussite"] < 0.74 for q in f["periodes_retenus"]) and f["periodes_retenus"][0]["au"] < f["periodes_retenus"][1]["du"]
+    assert "suspendu" in avis_marche("faible", t)[1]
+    i, motif = avis_marche("faible", t, suspension_active=False)   # suspension désactivée : alerte, reste sélectionnable
+    assert motif is None and "déficit significatif et répété" in i["alerte"]
+    assert not controle_marches(c, p, g, 0.74, 0.74)["faible"]["suspendu"]          # sans dates : pas de confirmation possible
+
+
+def test_controle_marches_deficit_non_repete_pas_de_suspension():
+    from archetype_selector.selecteur import controle_marches
+    # 400 retenus : 200 à 50 % puis 200 à 80 % -> déficit global significatif, mais la seconde période atteint la cible
+    c1, p1, g1, j1 = _historique([("m", 200, 0.50, "2015-01-01")]); c2, p2, g2, j2 = _historique([("m", 200, 0.80, "2016-01-01")])
+    t = controle_marches(np.r_[c1, c2], np.r_[p1, p2], np.r_[g1, g2], 0.74, 0.70, np.r_[j1, j2])["m"]
+    assert t["borne_haute_retenus"] < 0.70 and not t["suspendu"] and "non confirmé" in t["controle"]
 
 
 def test_un_par_match_prefere_le_pari_au_dessus_du_seuil_de_son_marche():
@@ -395,15 +435,19 @@ def test_classement_jour_controle_par_marche(tmp_path):
     F = S.flux(_flux(tmp_path, {"handicap_0.5": {"domicile": 1.30}}))
     _sorties(tmp_path, sigma=SIGMA_1N)
     chemin = _modele(tmp_path, 0.5); d = json.loads(open(chemin, encoding="utf-8").read())
-    base = {"n": 500, "reussite": 0.75, "wilson": 0.71, "retenus": 400, "reussite_retenus": 0.75, "borne_haute_retenus": 0.79}
-    for table, retenu, attendu in (({"1N": {**base, "statut": "insuffisante", "suspendu": False}}, True, None),
-                                   ({"1N": {**base, "statut": "suffisante", "reussite_retenus": 0.6, "borne_haute_retenus": 0.65, "suspendu": True}}, False, "marché suspendu"),
-                                   ({}, False, "marché sans historique")):
-        d["controle_marches"] = table; open(chemin, "w", encoding="utf-8").write(json.dumps(d))
+    base = {"n": 500, "reussite": 0.75, "wilson": 0.71, "retenus": 400, "reussite_retenus": 0.75, "borne_haute_retenus": 0.79, "periodes_retenus": []}
+    faible = {**base, "statut": "suffisante", "reussite_retenus": 0.6, "borne_haute_retenus": 0.65, "suspendu": True,
+              "periodes_retenus": [{"du": "2015-01-01", "au": "2016-01-01", "n": 200, "reussite": 0.6}, {"du": "2016-01-02", "au": "2017-01-01", "n": 200, "reussite": 0.6}]}
+    for table, active, retenu, attendu in (({"1N": {**base, "statut": "insuffisante", "suspendu": False}}, True, True, None),
+                                           ({}, True, True, None),                                   # sans historique : sélectionnable
+                                           ({"1N": faible}, True, False, "marché suspendu"),
+                                           ({"1N": faible}, False, True, None)):                     # suspension désactivée : alerte
+        d["controle_marches"] = table; d["suspension_marches_active"] = active; open(chemin, "w", encoding="utf-8").write(json.dumps(d))
         r = classement_jour("2026-12-10", F, chemin, racine=str(tmp_path), maintenant=MAINTENANT)["classement"][0]
-        assert r["retenu"] == retenu and (attendu is None or r["motif"].startswith(attendu))
-        if table:
-            assert r["calibration_marche"]["statut"] == table["1N"]["statut"] and r["calibration_marche"]["n"] == 500
+        assert r["retenu"] == retenu and (attendu is None or r["motif"].startswith(attendu)) and (attendu or not r.get("motif"))
+        assert r["calibration_marche"]["statut"] == (table["1N"]["statut"] if table else "sans historique")
+        if table and not active:
+            assert "suspension désactivée" in r["calibration_marche"]["alerte"]
 
 
 def test_modele_de_production_present_et_lisible():
@@ -415,3 +459,6 @@ def test_modele_de_production_present_et_lisible():
     assert "Omega" not in d["moteurs_calibres"] and "Sigma Europe" not in d["moteurs_calibres"]
     t = d["controle_marches"]
     assert {"12", "1N", "total_plus_1.5"} <= {m for m, v in t.items() if v["statut"] == "suffisante"}
+    assert not t["1N&total_moins_2.5"]["suspendu"] and t["1N&total_moins_2.5"]["retenus"] < 100       # 2 pertes : plus suspendu
+    assert all(v["retenus"] >= 100 and len(v["periodes_retenus"]) == 2 for v in t.values() if v["suspendu"])
+    assert d["suspension_marches_active"] is False

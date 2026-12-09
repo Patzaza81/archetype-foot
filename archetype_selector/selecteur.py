@@ -140,35 +140,75 @@ def seuils_lignes(canon, table: dict | None, seuil_global: float, insuffisant: s
     return np.array([table[c]["seuil"] if c in table and table[c]["statut"] == "suffisante" else autre for c in canon], float)
 
 
-def controle_marches(canon, p, gagne, seuil: float, cible: float, n_min: int = N_MIN_MARCHE) -> dict:
-    """Contrôle par marché sur un historique de pronostics prédits hors échantillon (un par match) :
-    - n, réussite et borne basse de Wilson du marché ; statut de calibration « suffisante » (au moins n_min pronostics réglés) ou
-      « insuffisante » (aucun taux fiable n'est alors annoncé pour le marché) ;
-    - retenus passés du marché (probabilité >= seuil) : n, réussite, bornes de Wilson ;
-    - `suspendu` : la borne HAUTE à 95 % de la réussite de ses retenus passés est sous la cible. Ce marché, nettement moins fiable que
-      la référence malgré la probabilité annoncée, n'est plus retenu. Un marché sans historique n'apparaît pas dans la table."""
-    D = pd.DataFrame({"canon": np.asarray(canon), "p": np.asarray(p, float), "g": np.asarray(gagne, float)}).dropna()
+N_MIN_SUSPENSION = 100       # retenus réglés au minimum avant de pouvoir suspendre un marché
+PERIODES_CONFIRMATION = 2    # périodes chronologiques successives où le déficit doit se répéter
+
+
+def _periodes(r: pd.DataFrame, k: int) -> list[pd.DataFrame]:
+    """Les retenus d'un marché coupés en k périodes chronologiques successives de taille égale."""
+    r = r.sort_values("jour", kind="stable")
+    bornes = np.linspace(0, len(r), k + 1).round().astype(int)
+    return [r.iloc[a:b] for a, b in zip(bornes[:-1], bornes[1:])]
+
+
+def controle_marches(canon, p, gagne, seuil: float, cible: float, jours=None, n_min: int = N_MIN_MARCHE,
+                     n_min_suspension: int = N_MIN_SUSPENSION, periodes: int = PERIODES_CONFIRMATION) -> dict:
+    """Contrôle par marché sur un historique de pronostics prédits hors échantillon (un par match).
+
+    Statistiques (toujours fournies) : n, réussite et borne basse de Wilson du marché ; retenus passés (probabilité >= seuil) : n, réussite,
+    bornes de Wilson, et réussite par période chronologique. Statut de CALIBRATION : « suffisante » (au moins n_min pronostics réglés) ou
+    « insuffisante » (historique trop court pour mesurer la réussite propre du marché à ± 2 points). Une calibration insuffisante ne dit
+    RIEN de la qualité du marché : il reste sélectionnable selon le modèle global.
+
+    Suspension (marché réellement faible), seulement si les trois conditions sont réunies :
+      1. au moins `n_min_suspension` retenus réglés ;
+      2. borne HAUTE à 95 % de leur réussite sous la cible (déficit significatif) ;
+      3. confirmation chronologique : coupés en `periodes` périodes successives, les retenus sont sous la cible dans CHACUNE.
+    Sans dates (`jours`), aucune confirmation n'est possible : aucune suspension. Un marché sans historique n'apparaît pas dans la table."""
+    D = pd.DataFrame({"canon": np.asarray(canon), "p": np.asarray(p, float), "g": np.asarray(gagne, float),
+                      "jour": np.asarray(jours) if jours is not None else np.full(len(np.asarray(canon)), "")})
+    D = D.dropna(subset=["p", "g"])
     out = {}
     for m, x in D.groupby("canon"):
         n, k = len(x), float(x.g.sum()); r = x[x.p >= seuil]; nr, kr = len(r), float(r.g.sum())
         haut = 1 - wilson(nr - kr, nr) if nr else 1.0
+        per = [{"du": str(y.jour.iloc[0]), "au": str(y.jour.iloc[-1]), "n": len(y), "reussite": round(float(y.g.mean()), 4)}
+               for y in _periodes(r, periodes)] if jours is not None and nr >= periodes else []
+        if nr < n_min_suspension:
+            raison = f"pas de suspension possible : {nr} retenus réglés, il en faut au moins {n_min_suspension}"
+        elif haut >= cible:
+            raison = "réussite des retenus compatible avec la cible"
+        elif not per:
+            raison = "pas de suspension possible : aucune date pour confirmer sur plusieurs périodes"
+        elif any(q["reussite"] >= cible for q in per):
+            raison = "déficit non confirmé : au moins une période chronologique atteint la cible"
+        else:
+            raison = None
         out[m] = {"n": n, "reussite": round(k / n, 4), "wilson": round(wilson(k, n), 4), "statut": "suffisante" if n >= n_min else "insuffisante",
                   "retenus": nr, "reussite_retenus": round(kr / nr, 4) if nr else None, "wilson_retenus": round(wilson(kr, nr), 4) if nr else None,
-                  "borne_haute_retenus": round(haut, 4), "suspendu": bool(nr and haut < cible)}
+                  "borne_haute_retenus": round(haut, 4), "periodes_retenus": per, "suspendu": raison is None,
+                  "controle": raison or f"suspendu : déficit significatif et répété sur {periodes} périodes chronologiques"}
     return out
 
 
-def avis_marche(canon: str, table: dict | None) -> tuple[dict | None, str | None]:
-    """-> (résumé de la calibration du marché à afficher, motif d'exclusion ou None)."""
+def avis_marche(canon: str, table: dict | None, suspension_active: bool = True) -> tuple[dict | None, str | None]:
+    """-> (résumé de la calibration du marché à afficher, motif d'exclusion ou None). Un marché qui remplit les conditions de suspension
+    n'est écarté que si `suspension_active` ; sinon il reste sélectionnable, avec une alerte."""
     if table is None:
         return None, None
     t = table.get(canon)
-    if t is None:
-        return {"statut": "sans historique"}, "marché sans historique de calibration : aucune réussite connue, jamais retenu"
-    info = {k: t[k] for k in ("statut", "n", "reussite", "wilson", "retenus", "reussite_retenus", "borne_haute_retenus")}
+    if t is None:   # aucun historique : calibration insuffisante à l'extrême, ce n'est pas un défaut du marché
+        return {"statut": "sans historique", "note": "aucun pronostic passé sur ce marché : réussite propre inconnue ; il reste sélectionnable selon le modèle global"}, None
+    info = {k: t.get(k) for k in ("statut", "n", "reussite", "wilson", "retenus", "reussite_retenus", "borne_haute_retenus", "periodes_retenus", "controle")}
+    if t["statut"] == "insuffisante":
+        info["note"] = "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
     if t["suspendu"]:
-        return info, (f"marché suspendu : ses retenus passés gagnent {t['reussite_retenus'] * 100:.1f} % (borne haute {t['borne_haute_retenus'] * 100:.1f} %), "
-                      "nettement sous la référence")
+        per = ", ".join(f"{q['reussite'] * 100:.1f} %" for q in t.get("periodes_retenus") or [])
+        txt = (f"ses {t['retenus']} retenus passés gagnent {t['reussite_retenus'] * 100:.1f} % (borne haute {t['borne_haute_retenus'] * 100:.1f} %), "
+               f"sous la référence sur chaque période ({per})")
+        if suspension_active:
+            return info, "marché suspendu : " + txt
+        info["alerte"] = "déficit significatif et répété (suspension désactivée) : " + txt
     return info, None
 
 

@@ -58,8 +58,8 @@ out = {"controles": {"entrees_acceptees": len(L), "entrees_rejetees": len(R),
 # A. LA validation : transfert du rejeu sur toute la période réelle
 m = Modele.depuis_json(mj['modele']); CTL = mj.get('controle_marches')
 T = P.copy()
-if CTL:   # contrôle par marché gelé avant la période (historique hors échantillon du rejeu) : marché suspendu ou sans historique écarté
-    T['eligible'] = T.eligible.astype(bool).values & np.array([avis_marche(c, CTL)[1] is None for c in T.canon])
+if CTL:   # contrôle par marché gelé avant la période (historique hors échantillon du rejeu) : marché suspendu écarté si la suspension est active
+    T['eligible'] = T.eligible.astype(bool).values & np.array([avis_marche(c, CTL, bool(mj.get('suspension_marches_active', False)))[1] is None for c in T.canon])
 T['p'] = probas(T, m); T['seuil'] = mj['seuil']
 T['temoin'] = Modele(mj['modele']['lambda'], avec_moteurs=False).ajuster(Rj).proba(T); del Rj   # témoin « la cote seule » appris sur le rejeu
 SA = retenus(T)

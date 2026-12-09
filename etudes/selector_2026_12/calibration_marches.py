@@ -10,8 +10,7 @@ Pour chaque saison testée Y (2014-25, pour disposer d'au moins trois saisons d'
       M   seuil PROPRE à chaque marché (calibration isotonique du marché), cible commune ; marché à calibration insuffisante : jamais retenu ;
       Mg  idem, mais marché à calibration insuffisante : seuil global G (signalé) ;
       R   cible PROPRE à chaque marché (meilleur moteur seul sur ce marché, borne de Wilson), seuil du marché ; insuffisant : G ;
-      G0+garde  seuil global d'origine, plus le contrôle par marché retenu pour le sélecteur : marché suspendu si la borne haute à 95 %
-          de la réussite de ses retenus passés est sous la cible, marché sans historique jamais retenu.
+      G0+garde  seuil global d'origine, plus le contrôle par marché du sélecteur (règle corrigée, voir garde_fou_marches.py).
 Mesures sur Y : réussite, volume, gagnants par jour, et marché par marché (n, réussite, Wilson, écart à la cible, marchés nettement
 sous la cible) ; erreur de calibration par marché hors échantillon (réussite réelle du marché contre réussite annoncée par sa courbe).
 Sortie : resultats_calibration_marches.json."""
@@ -61,16 +60,16 @@ for Y in TESTS:
     cm = cibles_par_marche(UH, N_MIN_MARCHE); tabR = {}
     for m, (c, e) in cm.items():
         x = UH[UH.canon == m]; tabR[m] = {"statut": "suffisante", "seuil": apprendre_seuil(x.p.values, x.g.values, c), "cible": c, "moteur": e}
-    s0 = T.seuil.iloc[0]; ctl = controle_marches(UH.canon.values, UH.p.values, UH.g.values, s0, cible)
+    s0 = T.seuil.iloc[0]; ctl = controle_marches(UH.canon.values, UH.p.values, UH.g.values, s0, cible, UH.jour.values)
     suspensions[Y] = sorted(m for m, t in ctl.items() if t['suspendu'])
-    garde = np.array([s0 if (m in ctl and not ctl[m]['suspendu']) else np.inf for m in T.canon.values])
+    garde = np.array([np.inf if (m in ctl and ctl[m]['suspendu']) else s0 for m in T.canon.values])
     u0 = un_par_match(T, T.p.values); r0 = u0[u0.p >= s0]
     statuts.append(r0.assign(statut=r0.canon.map(lambda m: ctl[m]['statut'] if m in ctl else 'sans historique'))[['statut', 'g']])
     V = {"G0": np.full(len(T), s0), "G0+garde": garde, "G": np.full(len(T), sG),
          "M": seuils_lignes(T.canon.values, tab, sG, "exclure"), "Mg": seuils_lignes(T.canon.values, tab, sG, "global"),
          "R": seuils_lignes(T.canon.values, tabR, sG, "global")}
     for v, s in V.items():
-        u = un_par_match(T, T.p.values, s) if v not in ("G0", "G", "G0+garde") else un_par_match(T, T.p.values).pipe(lambda q: q.assign(seuil_ligne=s[T.index.get_indexer(q.index)]))
+        u = un_par_match(T, T.p.values, s) if v not in ("G0", "G") else un_par_match(T, T.p.values).pipe(lambda q: q.assign(seuil_ligne=s[T.index.get_indexer(q.index)]))
         r = u[u.p >= u.seuil_ligne]
         lignes.append(r.assign(variante=v, Y=Y, cible=cible)[['variante', 'Y', 'jour', 'match', 'canon', 'p', 'g', 'cote', 'cible']])
     # erreur de calibration par marché, hors échantillon : tous les pronostics (un par match) de Y

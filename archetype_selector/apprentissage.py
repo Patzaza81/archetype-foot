@@ -29,7 +29,7 @@ def apprendre(P: pd.DataFrame, periodes_validation: list[int]) -> dict:
     ref_nom, ref_taux, det = reference(V)
     U = un_par_match(V, q.loc[V.index].values)
     seuil = apprendre_seuil(U.p.values, U.gagne.values, ref_taux)
-    ctl = controle_marches(U.canon.values, U.p.values, U.gagne.astype(float).values, seuil, ref_taux)
+    ctl = controle_marches(U.canon.values, U.p.values, U.gagne.astype(float).values, seuil, ref_taux, U.jour.values)
     m = Modele(lam).ajuster(P)
     return {"modele": m, "lambda": lam, "moteurs_calibres": moteurs_calibres(P, periodes_validation), "pertes": pertes, "reference": ref_nom, "reference_reussite": ref_taux,
             "moteurs_validation": det, "seuil": seuil, "controle_marches": ctl,
