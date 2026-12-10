@@ -3,13 +3,18 @@
 Audit en lecture seule. Aucun code, aucune donnée, aucun moteur modifié.
 Mesures faites sur `main` (clone du 10/12/2026, assemblage généré le 10/12/2026 21:02 UTC).
 
-## 0. Point bloquant : la règle « aucune API externe »
+## 0. Décision de Patrick (10/12/2026) : règle levée, sans aucun paiement
 
-`docs/CLAUDE_DATA.md`, décisions du 24/09/2026 : « Aucune comparaison de cotes entre bookmakers, **aucune API externe** ».
-Gemini est une API externe. Comme pour la levée du 19/10/2026 (cotes Football-Data pour l'évaluation), il faut une
-**décision explicite de Patrick**, écrite dans `docs/CLAUDE_DATA.md`, qui en fixe le périmètre. Proposition :
-« Gemini est autorisé à collecter des renseignements factuels sur les matchs à venir (absences, compositions, contexte),
-en mode mesure d'abord ; jamais de statistiques de matchs, jamais de cote, jamais de calcul. »
+La règle « aucune API externe » (`docs/CLAUDE_DATA.md`, 24/09/2026) est levée pour Gemini seulement, à condition de
+**ne rien payer** pour l'API. Le texte de la décision est dans `docs/CLAUDE_DATA.md`.
+
+Ce que la gratuité impose (chiffres à confirmer dans Google AI Studio : les sources consultées le 10/12/2026 se
+contredisent, et la page officielle des tarifs n'était pas lisible depuis la session) :
+- d'après la page de tarifs de Google, la recherche Google n'est **pas** offerte au niveau gratuit pour Gemini 3 ;
+  pour Gemini 2.5 Flash et Flash-Lite, elle le serait jusqu'à environ **500 requêtes ancrées par jour**, partagées
+  avec les autres requêtes du même modèle ;
+- le projet Google ne doit **pas** avoir de facturation activée : sinon il passe au niveau payant ;
+- le collecteur fixe son propre plafond quotidien sous le quota, et un refus de quota = « non collecté ».
 
 ## 1. État réel des données
 
@@ -62,15 +67,20 @@ l'article antérieure au match et postérieure au match précédent de l'équipe
 
 ## 5. Périmètre recommandé
 
-Pas tous les matchs dans un premier temps : les **matchs filtrés** (139 demain), qui sont ceux que les moteurs peuvent
-retenir. Un match n'est jamais écarté faute de renseignements sur les blessures, mais faute d'historique, et Gemini ne
-doit pas fabriquer d'historique : passer sur les 126 autres ne ferait découvrir aucun match. Deux passages :
-la veille au soir pour tous les matchs filtrés, puis environ 1 h 30 avant le coup d'envoi pour les matchs retenus par un
-moteur, au moment où les compositions officielles sont publiées. On élargira si la mesure le justifie.
+Le quota gratuit tranche : **une requête par match et par passage** (les deux équipes dans la même requête).
+- Passage de la veille au soir sur les **matchs filtrés** (139 le 11/12/2026) ;
+- passage environ 1 h 30 avant le coup d'envoi, au moment des compositions officielles, pour les seuls matchs
+  retenus par un moteur.
+
+Ordre de grandeur : 139 + quelques dizaines ≈ 200 requêtes par jour, sous les ~500 gratuites, avec une marge pour les
+relances et les journées chargées du week-end. Tous les matchs (265) sur deux passages dépasseraient le quota.
+Un match n'est jamais écarté faute de renseignements sur les blessures, mais faute d'historique : passer sur les
+matchs non filtrés ne ferait découvrir aucun match.
 
 ## 6. Ordre de travail proposé
 
-1. Décision de Patrick sur la règle « aucune API externe » (§0) et sur le périmètre (§5).
+1. ~~Décision de Patrick sur la règle « aucune API externe »~~ : levée le 10/12/2026, sans paiement (§0). Patrick crée
+   une clé API gratuite dans Google AI Studio (projet sans facturation) et l'ajoute en secret GitHub `GEMINI_API_KEY`.
 2. Enquête sur les 79 % de H2H vides, indépendante de Gemini.
 3. Branche `collecteur-renseignements` : collecteur + vérificateur + registre, mode mesure, tests, aucun moteur touché.
 4. Deux à trois semaines de mesure, avec bilan du taux d'erreur.
