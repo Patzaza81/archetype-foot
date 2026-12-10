@@ -150636,7 +150636,7 @@
     "scenario": "EQUILIBRE_4",
     "date": "2026-12-11",
     "portee": "melange",
-    "genere_le": "2026-12-10T11:54:41.394884+00:00",
+    "genere_le": "2026-12-10T21:02:22.517898+00:00",
     "statut": "PENDING",
     "cote_totale": 4.3977,
     "jambes": [
@@ -151253,7 +151253,7 @@
     "scenario": "PRUDENT_3",
     "date": "2026-12-11",
     "portee": "melange",
-    "genere_le": "2026-12-10T11:54:41.394884+00:00",
+    "genere_le": "2026-12-10T21:02:22.517898+00:00",
     "statut": "PENDING",
     "cote_totale": 2.5459,
     "jambes": [
@@ -151644,7 +151644,7 @@
     "scenario": "EQUILIBRE_5",
     "date": "2026-12-12",
     "portee": "melange",
-    "genere_le": "2026-12-10T11:54:41.394884+00:00",
+    "genere_le": "2026-12-10T21:02:22.517898+00:00",
     "statut": "PENDING",
     "cote_totale": 4.6413,
     "jambes": [
@@ -151896,38 +151896,64 @@
     "resultat": null
   },
   {
-    "cle": "2026-12-12|OBJECTIF_COTE_10",
-    "scenario": "OBJECTIF_COTE_10",
+    "cle": "2026-12-12|EQUILIBRE_8",
+    "scenario": "EQUILIBRE_8",
     "date": "2026-12-12",
     "portee": "melange",
-    "genere_le": "2026-12-10T11:54:41.394884+00:00",
+    "genere_le": "2026-12-10T21:02:22.517898+00:00",
     "statut": "PENDING",
-    "cote_totale": 9.6633,
+    "cote_totale": 12.4466,
     "jambes": [
       {
         "match_id": null,
-        "marche": "Ne perd pas (victoire ou nul)",
-        "cote": 1.75,
-        "probabilite_estimee": 0.840094,
+        "marche": "Match à moins de 3,5 buts",
+        "cote": 1.33,
+        "probabilite_estimee": 0.864676,
         "source": "journal",
         "rang": null,
-        "domicile": "Lazio",
-        "exterieur": "Rome",
+        "domicile": "Nagoya",
+        "exterieur": "M. Hollyhock",
         "date": "2026-12-13",
-        "journal_team": "Lazio",
+        "journal_team": "Nagoya",
         "resultat": null
       },
       {
-        "match_id": "b4uou87midkfaf7wld41640lw",
-        "marche": "handicap_domicile_1.5",
-        "cote": 1.33,
-        "probabilite_estimee": 0.8526,
-        "source": "moteur_v3",
-        "rang": "P1",
-        "domicile": "Universidad",
-        "exterieur": "LDU Quito",
+        "match_id": null,
+        "marche": "Match à moins de 3,5 buts",
+        "cote": 1.41,
+        "probabilite_estimee": 0.802913,
+        "source": "journal",
+        "rang": null,
+        "domicile": "Falkirk FC",
+        "exterieur": "Aberdeen",
+        "date": "2026-12-12",
+        "journal_team": "Falkirk FC",
+        "resultat": null
+      },
+      {
+        "match_id": null,
+        "marche": "Match à moins de 3,5 buts",
+        "cote": 1.49,
+        "probabilite_estimee": 0.802913,
+        "source": "journal",
+        "rang": null,
+        "domicile": "Glentoran",
+        "exterieur": "Portadown",
+        "date": "2026-12-12",
+        "journal_team": "Glentoran",
+        "resultat": null
+      },
+      {
+        "match_id": null,
+        "marche": "Match à moins de 3,5 buts",
+        "cote": 1.27,
+        "probabilite_estimee": 0.802913,
+        "source": "journal",
+        "rang": null,
+        "domicile": "Novare",
+        "exterieur": "Union Brescia",
         "date": "2026-12-13",
-        "journal_team": null,
+        "journal_team": "Novare",
         "resultat": null
       },
       {
@@ -151957,6 +151983,409 @@
         "resultat": null
       },
       {
+        "match_id": "b4uou87midkfaf7wld41640lw",
+        "marche": "handicap_domicile_1.5",
+        "cote": 1.33,
+        "probabilite_estimee": 0.8526,
+        "source": "moteur_v3",
+        "rang": "P1",
+        "domicile": "Universidad",
+        "exterieur": "LDU Quito",
+        "date": "2026-12-13",
+        "journal_team": null,
+        "resultat": null
+      },
+      {
+        "match_id": null,
+        "marche": "Match à moins de 3,5 buts",
+        "cote": 1.47,
+        "probabilite_estimee": 0.802913,
+        "source": "journal",
+        "rang": null,
+        "domicile": "Modène",
+        "exterieur": "Catanzaro",
+        "date": "2026-12-13",
+        "journal_team": "Modène",
+        "resultat": null
+      }
+    ],
+    "analyse": {
+      "paris": 8,
+      "paris_justes_attendus": 6.6337,
+      "plans": [
+        {
+          "nom": "COMBINE",
+          "tickets": 1,
+          "tailles": [
+            8
+          ],
+          "strategie": "COTES_EQUILIBREES",
+          "variantes": [
+            {
+              "strategie": "COTES_EQUILIBREES",
+              "choisie": true,
+              "erreurs_garanties": 0,
+              "proba_profit": 0.2226,
+              "esperance_gain": 1.7702
+            }
+          ],
+          "composition": [
+            {
+              "paris": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "cote": 12.4466,
+              "probabilite": 0.222564,
+              "mise": 1.0
+            }
+          ],
+          "retour_garanti": 12.4466,
+          "gagnants_requis": 1,
+          "erreurs_garanties": 0,
+          "proba_profit": 0.2226,
+          "esperance_gain": 1.7702
+        },
+        {
+          "nom": "TICKETS_2X4",
+          "tickets": 2,
+          "tailles": [
+            4,
+            4
+          ],
+          "strategie": "SECURITE_GROUPEE",
+          "variantes": [
+            {
+              "strategie": "COTES_EQUILIBREES",
+              "choisie": false,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.7231,
+              "esperance_gain": 0.668
+            },
+            {
+              "strategie": "SECURITE_EQUILIBREE",
+              "choisie": false,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.721,
+              "esperance_gain": 0.6572
+            },
+            {
+              "strategie": "SECURITE_GROUPEE",
+              "choisie": true,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.7286,
+              "esperance_gain": 0.6684
+            }
+          ],
+          "composition": [
+            {
+              "paris": [
+                0,
+                4,
+                5,
+                6
+              ],
+              "cote": 3.1734,
+              "probabilite": 0.535525,
+              "mise": 0.5528
+            },
+            {
+              "paris": [
+                1,
+                2,
+                3,
+                7
+              ],
+              "cote": 3.9222,
+              "probabilite": 0.415598,
+              "mise": 0.4472
+            }
+          ],
+          "retour_garanti": 1.7541,
+          "gagnants_requis": 1,
+          "erreurs_garanties": 1,
+          "proba_profit": 0.7286,
+          "esperance_gain": 0.6684
+        },
+        {
+          "nom": "TICKETS_3_DE_2_A_3",
+          "tickets": 3,
+          "tailles": [
+            3,
+            3,
+            2
+          ],
+          "strategie": "COTES_EQUILIBREES",
+          "variantes": [
+            {
+              "strategie": "COTES_EQUILIBREES",
+              "choisie": true,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.662,
+              "esperance_gain": 0.4004
+            },
+            {
+              "strategie": "SECURITE_EQUILIBREE",
+              "choisie": false,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.6609,
+              "esperance_gain": 0.3726
+            },
+            {
+              "strategie": "SECURITE_GROUPEE",
+              "choisie": false,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.6602,
+              "esperance_gain": 0.3906
+            }
+          ],
+          "composition": [
+            {
+              "paris": [
+                2,
+                3,
+                6
+              ],
+              "cote": 2.5168,
+              "probabilite": 0.549645,
+              "mise": 0.3045
+            },
+            {
+              "paris": [
+                0,
+                4,
+                7
+              ],
+              "cote": 2.5416,
+              "probabilite": 0.583243,
+              "mise": 0.3016
+            },
+            {
+              "paris": [
+                1,
+                5
+              ],
+              "cote": 1.9458,
+              "probabilite": 0.69426,
+              "mise": 0.3939
+            }
+          ],
+          "retour_garanti": 0.7665,
+          "gagnants_requis": 2,
+          "erreurs_garanties": 1,
+          "proba_profit": 0.662,
+          "esperance_gain": 0.4004
+        },
+        {
+          "nom": "TICKETS_4X2",
+          "tickets": 4,
+          "tailles": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "strategie": "SECURITE_GROUPEE",
+          "variantes": [
+            {
+              "strategie": "COTES_EQUILIBREES",
+              "choisie": false,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.6303,
+              "esperance_gain": 0.2918
+            },
+            {
+              "strategie": "SECURITE_EQUILIBREE",
+              "choisie": false,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.6285,
+              "esperance_gain": 0.2868
+            },
+            {
+              "strategie": "SECURITE_GROUPEE",
+              "choisie": true,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.6312,
+              "esperance_gain": 0.2897
+            }
+          ],
+          "composition": [
+            {
+              "paris": [
+                0,
+                5
+              ],
+              "cote": 1.8354,
+              "probabilite": 0.747665,
+              "mise": 0.2552
+            },
+            {
+              "paris": [
+                4,
+                6
+              ],
+              "cote": 1.729,
+              "probabilite": 0.716264,
+              "mise": 0.2709
+            },
+            {
+              "paris": [
+                1,
+                2
+              ],
+              "cote": 2.1009,
+              "probabilite": 0.644669,
+              "mise": 0.223
+            },
+            {
+              "paris": [
+                3,
+                7
+              ],
+              "cote": 1.8669,
+              "probabilite": 0.644669,
+              "mise": 0.2509
+            }
+          ],
+          "retour_garanti": 0.4684,
+          "gagnants_requis": 3,
+          "erreurs_garanties": 1,
+          "proba_profit": 0.6312,
+          "esperance_gain": 0.2897
+        },
+        {
+          "nom": "SIMPLES",
+          "tickets": 8,
+          "tailles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strategie": "COTES_EQUILIBREES",
+          "variantes": [
+            {
+              "strategie": "COTES_EQUILIBREES",
+              "choisie": true,
+              "erreurs_garanties": 2,
+              "proba_profit": 0.8579,
+              "esperance_gain": 0.1348
+            },
+            {
+              "strategie": "SECURITE_EQUILIBREE",
+              "choisie": false,
+              "erreurs_garanties": 2,
+              "proba_profit": 0.8579,
+              "esperance_gain": 0.1348
+            },
+            {
+              "strategie": "SECURITE_GROUPEE",
+              "choisie": false,
+              "erreurs_garanties": 2,
+              "proba_profit": 0.8579,
+              "esperance_gain": 0.1348
+            }
+          ],
+          "composition": [
+            {
+              "paris": [
+                2
+              ],
+              "cote": 1.49,
+              "probabilite": 0.802913,
+              "mise": 0.1148
+            },
+            {
+              "paris": [
+                7
+              ],
+              "cote": 1.47,
+              "probabilite": 0.802913,
+              "mise": 0.1164
+            },
+            {
+              "paris": [
+                1
+              ],
+              "cote": 1.41,
+              "probabilite": 0.802913,
+              "mise": 0.1213
+            },
+            {
+              "paris": [
+                5
+              ],
+              "cote": 1.38,
+              "probabilite": 0.864676,
+              "mise": 0.124
+            },
+            {
+              "paris": [
+                0
+              ],
+              "cote": 1.33,
+              "probabilite": 0.864676,
+              "mise": 0.1286
+            },
+            {
+              "paris": [
+                6
+              ],
+              "cote": 1.33,
+              "probabilite": 0.8526,
+              "mise": 0.1286
+            },
+            {
+              "paris": [
+                4
+              ],
+              "cote": 1.3,
+              "probabilite": 0.840094,
+              "mise": 0.1316
+            },
+            {
+              "paris": [
+                3
+              ],
+              "cote": 1.27,
+              "probabilite": 0.802913,
+              "mise": 0.1347
+            }
+          ],
+          "retour_garanti": 0.1711,
+          "gagnants_requis": 6,
+          "erreurs_garanties": 2,
+          "proba_profit": 0.8579,
+          "esperance_gain": 0.1348
+        }
+      ],
+      "meilleur_plan": "COMBINE",
+      "plan_le_plus_regulier": "SIMPLES",
+      "plan_marge_max": "SIMPLES",
+      "rentable": true
+    },
+    "resultat": null
+  },
+  {
+    "cle": "2026-12-12|OBJECTIF_COTE_10",
+    "scenario": "OBJECTIF_COTE_10",
+    "date": "2026-12-12",
+    "portee": "melange",
+    "genere_le": "2026-12-10T21:02:22.517898+00:00",
+    "statut": "PENDING",
+    "cote_totale": 9.8228,
+    "jambes": [
+      {
         "match_id": null,
         "marche": "Match à moins de 3,5 buts",
         "cote": 1.38,
@@ -151967,6 +152396,32 @@
         "exterieur": "Plymouth",
         "date": "2026-12-12",
         "journal_team": "Notts County",
+        "resultat": null
+      },
+      {
+        "match_id": null,
+        "marche": "Ne perd pas (victoire ou nul)",
+        "cote": 1.81,
+        "probabilite_estimee": 0.840094,
+        "source": "journal",
+        "rang": null,
+        "domicile": "Al Zawraa",
+        "exterieur": "Newroz",
+        "date": "2026-12-13",
+        "journal_team": "Newroz",
+        "resultat": null
+      },
+      {
+        "match_id": null,
+        "marche": "Match à moins de 3,5 buts",
+        "cote": 1.3,
+        "probabilite_estimee": 0.864676,
+        "source": "journal",
+        "rang": null,
+        "domicile": "Exeter City",
+        "exterieur": "Rochdale",
+        "date": "2026-12-12",
+        "journal_team": "Exeter City",
         "resultat": null
       },
       {
@@ -151984,27 +152439,40 @@
       },
       {
         "match_id": null,
+        "marche": "Ne perd pas (victoire ou nul)",
+        "cote": 1.75,
+        "probabilite_estimee": 0.840094,
+        "source": "journal",
+        "rang": null,
+        "domicile": "Lazio",
+        "exterieur": "Rome",
+        "date": "2026-12-13",
+        "journal_team": "Lazio",
+        "resultat": null
+      },
+      {
+        "match_id": null,
         "marche": "Match à moins de 3,5 buts",
-        "cote": 1.3,
+        "cote": 1.34,
         "probabilite_estimee": 0.864676,
         "source": "journal",
         "rang": null,
-        "domicile": "Exeter City",
-        "exterieur": "Rochdale",
+        "domicile": "Skalica",
+        "exterieur": "KFC Komarno",
         "date": "2026-12-12",
-        "journal_team": "Exeter City",
+        "journal_team": "KFC Komarno",
         "resultat": null
       }
     ],
     "analyse": {
-      "paris": 7,
-      "paris_justes_attendus": 5.9915,
+      "paris": 6,
+      "paris_justes_attendus": 5.1389,
       "plans": [
         {
           "nom": "COMBINE",
           "tickets": 1,
           "tailles": [
-            7
+            6
           ],
           "strategie": "COTES_EQUILIBREES",
           "variantes": [
@@ -152012,8 +152480,8 @@
               "strategie": "COTES_EQUILIBREES",
               "choisie": true,
               "erreurs_garanties": 0,
-              "proba_profit": 0.3364,
-              "esperance_gain": 2.2504
+              "proba_profit": 0.3945,
+              "esperance_gain": 2.8753
             }
           ],
           "composition": [
@@ -152024,146 +152492,149 @@
                 2,
                 3,
                 4,
-                5,
-                6
+                5
               ],
-              "cote": 9.6633,
-              "probabilite": 0.336368,
+              "cote": 9.8228,
+              "probabilite": 0.39452,
               "mise": 1.0
             }
           ],
-          "retour_garanti": 9.6633,
+          "retour_garanti": 9.8228,
           "gagnants_requis": 1,
           "erreurs_garanties": 0,
-          "proba_profit": 0.3364,
-          "esperance_gain": 2.2504
+          "proba_profit": 0.3945,
+          "esperance_gain": 2.8753
         },
         {
-          "nom": "TICKETS_2_DE_3_A_4",
+          "nom": "TICKETS_2X3",
           "tickets": 2,
           "tailles": [
-            4,
+            3,
             3
           ],
-          "strategie": "COTES_EQUILIBREES",
+          "strategie": "SECURITE_GROUPEE",
           "variantes": [
             {
               "strategie": "COTES_EQUILIBREES",
-              "choisie": true,
-              "erreurs_garanties": 1,
-              "proba_profit": 0.8273,
-              "esperance_gain": 0.7628
-            },
-            {
-              "strategie": "SECURITE_GROUPEE",
               "choisie": false,
               "erreurs_garanties": 1,
-              "proba_profit": 0.8244,
-              "esperance_gain": 0.8035
-            }
-          ],
-          "composition": [
-            {
-              "paris": [
-                0,
-                1,
-                5,
-                6
-              ],
-              "cote": 3.9032,
-              "probabilite": 0.535525,
-              "mise": 0.3881
-            },
-            {
-              "paris": [
-                2,
-                3,
-                4
-              ],
-              "cote": 2.4757,
-              "probabilite": 0.628109,
-              "mise": 0.6119
-            }
-          ],
-          "retour_garanti": 1.5149,
-          "gagnants_requis": 1,
-          "erreurs_garanties": 1,
-          "proba_profit": 0.8273,
-          "esperance_gain": 0.7628
-        },
-        {
-          "nom": "TICKETS_3_DE_2_A_3",
-          "tickets": 3,
-          "tailles": [
-            3,
-            2,
-            2
-          ],
-          "strategie": "COTES_EQUILIBREES",
-          "variantes": [
-            {
-              "strategie": "COTES_EQUILIBREES",
-              "choisie": true,
-              "erreurs_garanties": 1,
-              "proba_profit": 0.7821,
-              "esperance_gain": 0.4496
+              "proba_profit": 0.8617,
+              "esperance_gain": 0.9686
             },
             {
               "strategie": "SECURITE_EQUILIBREE",
               "choisie": false,
               "erreurs_garanties": 1,
-              "proba_profit": 0.7821,
-              "esperance_gain": 0.433
+              "proba_profit": 0.8617,
+              "esperance_gain": 0.9678
             },
             {
               "strategie": "SECURITE_GROUPEE",
-              "choisie": false,
+              "choisie": true,
               "erreurs_garanties": 1,
-              "proba_profit": 0.7804,
-              "esperance_gain": 0.4663
+              "proba_profit": 0.8622,
+              "esperance_gain": 0.8822
             }
           ],
           "composition": [
             {
               "paris": [
                 0,
-                5,
-                6
+                2,
+                3
               ],
-              "cote": 2.9348,
-              "probabilite": 0.628109,
-              "mise": 0.2361
+              "cote": 2.3143,
+              "probabilite": 0.646488,
+              "mise": 0.6471
             },
             {
               "paris": [
                 1,
-                3
+                4,
+                5
               ],
-              "cote": 1.8354,
-              "probabilite": 0.737223,
-              "mise": 0.3776
+              "cote": 4.2445,
+              "probabilite": 0.610252,
+              "mise": 0.3529
+            }
+          ],
+          "retour_garanti": 1.4977,
+          "gagnants_requis": 1,
+          "erreurs_garanties": 1,
+          "proba_profit": 0.8622,
+          "esperance_gain": 0.8822
+        },
+        {
+          "nom": "TICKETS_3X2",
+          "tickets": 3,
+          "tailles": [
+            2,
+            2,
+            2
+          ],
+          "strategie": "SECURITE_GROUPEE",
+          "variantes": [
+            {
+              "strategie": "COTES_EQUILIBREES",
+              "choisie": false,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.8249,
+              "esperance_gain": 0.5622
+            },
+            {
+              "strategie": "SECURITE_EQUILIBREE",
+              "choisie": false,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.8249,
+              "esperance_gain": 0.5583
+            },
+            {
+              "strategie": "SECURITE_GROUPEE",
+              "choisie": true,
+              "erreurs_garanties": 1,
+              "proba_profit": 0.8253,
+              "esperance_gain": 0.5163
+            }
+          ],
+          "composition": [
+            {
+              "paris": [
+                0,
+                2
+              ],
+              "cote": 1.794,
+              "probabilite": 0.747665,
+              "mise": 0.384
             },
             {
               "paris": [
-                2,
+                3,
+                5
+              ],
+              "cote": 1.7286,
+              "probabilite": 0.747665,
+              "mise": 0.3985
+            },
+            {
+              "paris": [
+                1,
                 4
               ],
-              "cote": 1.794,
-              "probabilite": 0.726409,
-              "mise": 0.3863
+              "cote": 3.1675,
+              "probabilite": 0.705758,
+              "mise": 0.2175
             }
           ],
-          "retour_garanti": 0.693,
+          "retour_garanti": 0.6889,
           "gagnants_requis": 2,
           "erreurs_garanties": 1,
-          "proba_profit": 0.7821,
-          "esperance_gain": 0.4496
+          "proba_profit": 0.8253,
+          "esperance_gain": 0.5163
         },
         {
           "nom": "SIMPLES",
-          "tickets": 7,
+          "tickets": 6,
           "tailles": [
-            1,
             1,
             1,
             1,
@@ -152177,92 +152648,84 @@
               "strategie": "COTES_EQUILIBREES",
               "choisie": true,
               "erreurs_garanties": 1,
-              "proba_profit": 0.7331,
-              "esperance_gain": 0.178
+              "proba_profit": 0.7917,
+              "esperance_gain": 0.2415
             },
             {
               "strategie": "SECURITE_EQUILIBREE",
               "choisie": false,
               "erreurs_garanties": 1,
-              "proba_profit": 0.7331,
-              "esperance_gain": 0.178
+              "proba_profit": 0.7917,
+              "esperance_gain": 0.2415
             },
             {
               "strategie": "SECURITE_GROUPEE",
               "choisie": false,
               "erreurs_garanties": 1,
-              "proba_profit": 0.7331,
-              "esperance_gain": 0.178
+              "proba_profit": 0.7917,
+              "esperance_gain": 0.2415
             }
           ],
           "composition": [
             {
               "paris": [
-                0
+                1
               ],
-              "cote": 1.75,
+              "cote": 1.81,
               "probabilite": 0.840094,
-              "mise": 0.1123
-            },
-            {
-              "paris": [
-                3
-              ],
-              "cote": 1.38,
-              "probabilite": 0.864676,
-              "mise": 0.1425
+              "mise": 0.1335
             },
             {
               "paris": [
                 4
               ],
-              "cote": 1.38,
-              "probabilite": 0.864676,
-              "mise": 0.1425
+              "cote": 1.75,
+              "probabilite": 0.840094,
+              "mise": 0.1381
             },
             {
               "paris": [
-                1
+                0
               ],
-              "cote": 1.33,
-              "probabilite": 0.8526,
-              "mise": 0.1478
+              "cote": 1.38,
+              "probabilite": 0.864676,
+              "mise": 0.1751
+            },
+            {
+              "paris": [
+                5
+              ],
+              "cote": 1.34,
+              "probabilite": 0.864676,
+              "mise": 0.1803
             },
             {
               "paris": [
                 2
               ],
               "cote": 1.3,
-              "probabilite": 0.840094,
-              "mise": 0.1512
-            },
-            {
-              "paris": [
-                6
-              ],
-              "cote": 1.3,
               "probabilite": 0.864676,
-              "mise": 0.1512
+              "mise": 0.1858
             },
             {
               "paris": [
-                5
+                3
               ],
               "cote": 1.29,
               "probabilite": 0.864676,
-              "mise": 0.1524
+              "mise": 0.1873
             }
           ],
-          "retour_garanti": 0.1966,
-          "gagnants_requis": 6,
+          "retour_garanti": 0.2416,
+          "gagnants_requis": 5,
           "erreurs_garanties": 1,
-          "proba_profit": 0.7331,
-          "esperance_gain": 0.178
+          "proba_profit": 0.7917,
+          "esperance_gain": 0.2415
         }
       ],
       "meilleur_plan": "COMBINE",
-      "plan_le_plus_regulier": "TICKETS_2_DE_3_A_4",
-      "plan_marge_max": "TICKETS_2_DE_3_A_4",
+      "plan_le_plus_regulier": "TICKETS_2X3",
+      "plan_marge_max": "TICKETS_2X3",
       "rentable": true
     },
     "resultat": null
@@ -152272,7 +152735,7 @@
     "scenario": "PRUDENT_2",
     "date": "2026-12-12",
     "portee": "meme_jour",
-    "genere_le": "2026-12-10T11:54:41.394884+00:00",
+    "genere_le": "2026-12-10T21:02:22.517898+00:00",
     "statut": "PENDING",
     "cote_totale": 2.0148,
     "jambes": [
