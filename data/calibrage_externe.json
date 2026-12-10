@@ -10,10 +10,10 @@
     "lift_minimal": 0.01
   },
   "compteurs": {
-    "observations_resolues": 6552,
-    "regles_decouvertes": 4,
-    "regles_retenues": 4,
-    "actives": 4,
+    "observations_resolues": 6597,
+    "regles_decouvertes": 2,
+    "regles_retenues": 2,
+    "actives": 2,
     "declinantes": 0,
     "regles_championnat": 0,
     "regles_championnat_actives": 0,
@@ -21,52 +21,6 @@
     "regles_historique_fort": 0
   },
   "rules": [
-    {
-      "id": "edge_band=0.00-0.05 + edv_band=0.05-0.10 + engine=moteur_v2_6_10",
-      "conditions": {
-        "edge_band": "0.00-0.05",
-        "edv_band": "0.05-0.10",
-        "engine": "moteur_v2_6_10"
-      },
-      "observations": 341,
-      "gagnes": 182,
-      "taux_reussite": 0.533724,
-      "borne_basse_95": 0.480695,
-      "roi": 0.00173,
-      "cote_moyenne": 2.2249,
-      "marge_vs_implicite": 0.031237,
-      "lift_vs_parent": null,
-      "observations_recentes": 341,
-      "taux_reussite_recent": 0.533724,
-      "marge_recente_vs_implicite": 0.031237,
-      "lift_recent_vs_parent": null,
-      "statut": "ACTIVE",
-      "specificite": 3,
-      "historique_saison_precedente": null
-    },
-    {
-      "id": "edge_band=0.00-0.05 + engine=moteur_v2_6_10 + market_family=HANDICAP",
-      "conditions": {
-        "edge_band": "0.00-0.05",
-        "engine": "moteur_v2_6_10",
-        "market_family": "HANDICAP"
-      },
-      "observations": 163,
-      "gagnes": 110,
-      "taux_reussite": 0.674847,
-      "borne_basse_95": 0.599628,
-      "roi": 0.132331,
-      "cote_moyenne": 1.7542,
-      "marge_vs_implicite": 0.029568,
-      "lift_vs_parent": null,
-      "observations_recentes": 163,
-      "taux_reussite_recent": 0.674847,
-      "marge_recente_vs_implicite": 0.029568,
-      "lift_recent_vs_parent": null,
-      "statut": "ACTIVE",
-      "specificite": 3,
-      "historique_saison_precedente": null
-    },
     {
       "id": "edge_band=0.05-0.10 + market=handicap_exterieur_1.5 + probability_band=0.80-0.85",
       "conditions": {
