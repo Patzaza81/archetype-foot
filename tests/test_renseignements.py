@@ -1,0 +1,311 @@
+"""Collecteur de renseignements Gemini (docs/RENSEIGNEMENTS_GEMINI.md). Aucun appel réseau : Gemini et les pages
+sources sont simulés."""
+import datetime
+import json
+
+import pytest
+
+from renseignements import bilan as B
+from renseignements import collecte as C
+from renseignements import faits as F
+from renseignements import gemini as G
+from renseignements import registre as R
+from renseignements import verification as V
+
+UTC = datetime.timezone.utc
+MAINTENANT = datetime.datetime(2026, 12, 10, 18, 0, tzinfo=UTC)
+CFG = {"modele": "gemini-2.5-flash", "plafond_requetes_jour": 3, "fuseau_du_quota": "America/Los_Angeles",
+       "pause_entre_requetes_secondes": 0, "delai_page_source_secondes": 1, "taille_max_page_octets": 1000,
+       "avant_match_fenetre_minutes": [60, 150], "journaux_moteurs": [], "listes_veille": []}
+SOURCES = [{"uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc", "titre": "lequipe.fr"}]
+PAGE = V.normaliser("AJ Auxerre : Gaëtan Perrin forfait contre Toulouse, blessé à la cuisse. "
+                    "L'entraîneur a confirmé l'absence de son meneur de jeu.")
+
+
+def match(i=1, coup="2026-12-11T19:45:00Z"):
+    return {"match_id": f"m{i}", "domicile": "AJ Auxerre", "exterieur": "Toulouse", "competition": "France : Ligue 1",
+            "date": "2026-12-11", "coup_d_envoi_utc": coup}
+
+
+def fait(**k):
+    f = {"equipe": "domicile", "joueur": "Gaëtan Perrin", "categorie": "blessure", "statut": "confirme",
+         "detail": "Perrin est forfait.", "extrait": "Gaëtan Perrin forfait contre Toulouse, blessé à la cuisse",
+         "source_url": "https://www.lequipe.fr/Football/article/perrin", "date_publication": "2026-12-10"}
+    f.update(k)
+    return f
+
+
+def reponse(faits_=None, texte=None, sources=SOURCES):
+    t = texte if texte is not None else "```json\n" + json.dumps({"faits": faits_ or []}) + "\n```"
+    return G.Reponse(texte=t, sources=sources, recherches=["auxerre blessés"])
+
+
+# --- lecture de la réponse -------------------------------------------------------------------------------------------
+
+def test_lire_faits_bloc_json_et_champs_inconnus_retires():
+    valides, ecartes, err = F.lire_faits(reponse([{**fait(), "impact": "attaque affaiblie", "probabilite": 0.3}]).texte)
+    assert err is None and ecartes == [] and len(valides) == 1
+    assert "impact" not in valides[0] and "probabilite" not in valides[0]   # jamais d'analyse transmise
+
+
+def test_lire_faits_json_nu_accepte():
+    valides, _, err = F.lire_faits('Voici : {"faits": []}')
+    assert err is None and valides == []
+
+
+@pytest.mark.parametrize("texte,erreur", [("rien trouvé", "aucun JSON dans la réponse"),
+                                          ("```json\n{faits: [}\n```", "JSON invalide"),
+                                          ('{"autre": 1}', "champ « faits » absent")])
+def test_lire_faits_reponse_illisible(texte, erreur):
+    assert F.lire_faits(texte) == ([], [], erreur)
+
+
+@pytest.mark.parametrize("modif,raison", [({"equipe": "Auxerre"}, "équipe non précisée (domicile/exterieur)"),
+                                          ({"categorie": "buts_mi_temps"}, "catégorie inconnue"),
+                                          ({"statut": "introuvable"}, "statut inconnu"),
+                                          ({"source_url": ""}, "source sans URL"),
+                                          ({"joueur": None}, "joueur non nommé"),
+                                          ({"date_publication": "hier"}, "date de publication illisible")])
+def test_lire_faits_entrees_ecartees(modif, raison):
+    valides, ecartes, err = F.lire_faits(reponse([fait(**modif)]).texte)
+    assert err is None and valides == [] and ecartes[0]["raison"] == raison
+
+
+def test_aucune_statistique_ni_cote_dans_les_categories():
+    interdits = ("but", "mi_temps", "score", "carton", "h2h", "cote", "corner")
+    assert not [c for c in F.CATEGORIES if any(i in c for i in interdits)]
+
+
+# --- appel Gemini ----------------------------------------------------------------------------------------------------
+
+class FausseSession:
+    def __init__(self, code, donnees=None):
+        self.code, self.donnees, self.appels = code, donnees, []
+
+    def post(self, url, json=None, headers=None, timeout=None):
+        self.appels.append({"url": url, "json": json, "headers": headers})
+        s = self
+
+        class Rep:
+            status_code = s.code
+            text = "erreur"
+
+            def json(self_):
+                return s.donnees
+        return Rep()
+
+
+def test_appel_gemini_lit_texte_et_ancrage_et_ignore_les_pensees():
+    donnees = {"candidates": [{"content": {"parts": [{"text": "réflexion", "thought": True}, {"text": "{\"faits\": []}"}]},
+                               "groundingMetadata": {"webSearchQueries": ["q"], "groundingChunks": [
+                                   {"web": {"uri": "https://redirect/1", "title": "lequipe.fr"}}]}}]}
+    s = FausseSession(200, donnees)
+    r = G.appeler("p", "CLE", "gemini-2.5-flash", session=s)
+    assert r.texte == '{"faits": []}' and r.sources == [{"uri": "https://redirect/1", "titre": "lequipe.fr"}]
+    assert s.appels[0]["json"]["tools"] == [{"google_search": {}}]
+    assert s.appels[0]["headers"]["x-goog-api-key"] == "CLE" and "CLE" not in s.appels[0]["url"]
+
+
+def test_appel_gemini_429_leve_quota_epuise():
+    with pytest.raises(G.QuotaEpuise):
+        G.appeler("p", "CLE", "m", session=FausseSession(429))
+
+
+def test_appel_gemini_sans_cle_ou_reponse_vide():
+    with pytest.raises(G.ErreurGemini):
+        G.appeler("p", "", "m", session=FausseSession(200, {}))
+    with pytest.raises(G.ErreurGemini):
+        G.appeler("p", "CLE", "m", session=FausseSession(200, {"candidates": []}))
+
+
+# --- vérification ----------------------------------------------------------------------------------------------------
+
+def lire(page=PAGE, url="https://www.lequipe.fr/Football/article/perrin", erreur=None):
+    return lambda u: (page, url, erreur)
+
+
+def test_verifie_si_page_ancree_equipe_joueur_et_extrait():
+    v = V.verifier(fait(), match(), SOURCES, "2026-12-10T18:00:00Z", lire())
+    assert v["resultat"] == "verifie" and v["preuves"]["extrait"] == "exact"
+
+
+def test_domaine_hors_recherche_google_non_verifie():
+    v = V.verifier(fait(source_url="https://blog-inconnu.example/perrin"), match(), SOURCES, "2026-12-10T18:00:00Z",
+                   lire())
+    assert v["resultat"] == "non_verifie" and "domaine absent des sources de la recherche Google" in v["raisons"]
+
+
+def test_joueur_absent_de_la_page_non_verifie():
+    v = V.verifier(fait(joueur="Lassine Sinayoko"), match(), SOURCES, "2026-12-10T18:00:00Z", lire())
+    assert v["resultat"] == "non_verifie" and "joueur absent de la page" in v["raisons"]
+
+
+def test_page_illisible_non_verifie():
+    v = V.verifier(fait(), match(), SOURCES, "2026-12-10T18:00:00Z", lire(page=None, erreur="HTTP 403"))
+    assert v["resultat"] == "non_verifie" and "HTTP 403" in v["raisons"]
+
+
+def test_date_de_publication_future_non_verifie():
+    v = V.verifier(fait(date_publication="2026-12-12"), match(), SOURCES, "2026-12-10T18:00:00Z", lire())
+    assert "date de publication postérieure à la consultation" in v["raisons"]
+
+
+def test_sans_extrait_un_mot_du_type_suffit_sinon_refus():
+    assert V.verifier(fait(extrait=None), match(), SOURCES, "2026-12-10T18:00:00Z", lire())["resultat"] == "verifie"
+    v = V.verifier(fait(extrait=None, categorie="suspension"), match(), SOURCES, "2026-12-10T18:00:00Z", lire())
+    assert v["resultat"] == "non_verifie"
+
+
+def test_composition_exige_huit_titulaires_sur_la_page():
+    noms = ["Leon", "Perrin", "Sinayoko", "Mensah", "Joseph", "Akpa", "Danois", "Owusu", "Hein", "Diomande", "Sierro"]
+    page = V.normaliser("Composition officielle AJ Auxerre : " + ", ".join(noms[:9]))
+    f = fait(joueur=None, categorie="composition_officielle", joueurs=noms, extrait=None)
+    assert V.verifier(f, match(), SOURCES, "2026-12-11T18:15:00Z", lire(page))["resultat"] == "verifie"
+    page7 = V.normaliser("Composition officielle AJ Auxerre : " + ", ".join(noms[:7]))
+    assert V.verifier(f, match(), SOURCES, "2026-12-11T18:15:00Z", lire(page7))["resultat"] == "non_verifie"
+
+
+def test_domaine_ancre_sous_domaine():
+    assert V.domaine_ancre("https://m.lequipe.fr/x", SOURCES)
+    assert not V.domaine_ancre("https://lequipe.fr.faux.com/x", SOURCES)
+
+
+# --- quota gratuit ---------------------------------------------------------------------------------------------------
+
+def test_quota_remis_a_zero_au_jour_du_pacifique(tmp_path):
+    q = R.Quota(2, "America/Los_Angeles", tmp_path)
+    t = datetime.datetime(2026, 12, 10, 18, 0, tzinfo=UTC)       # 10/12, 10 h à Los Angeles
+    q.compter(t)
+    q.compter(t)
+    assert q.restantes(t) == 0
+    assert q.restantes(datetime.datetime(2026, 12, 11, 7, 0, tzinfo=UTC)) == 0     # encore le 10/12 à Los Angeles
+    assert q.restantes(datetime.datetime(2026, 12, 11, 9, 0, tzinfo=UTC)) == 2     # 11/12 à Los Angeles
+
+
+# --- collecte --------------------------------------------------------------------------------------------------------
+
+def horloge(t=MAINTENANT):
+    return lambda: t
+
+
+def test_collecte_ecrit_collecte_et_faits_dans_le_registre(tmp_path):
+    b = C.collecter([match()], "veille", CFG, lambda p: reponse([fait()]), horloge(), lire(), tmp_path)
+    assert b["ok"] == 1 and b["faits"] == 1 and b["verifies"] == 1 and b["transmissibles"] == 1
+    lignes = list(R.lire("2026-12-11", tmp_path))
+    assert [l["type"] for l in lignes] == ["collecte", "fait"]
+    f = lignes[1]
+    assert f["nature"] == "information" and f["equipe"] == "AJ Auxerre" and f["consulte_le"] == "2026-12-10T18:00:00Z"
+    assert f["coup_d_envoi_utc"] == "2026-12-11T19:45:00Z" and f["transmissible"] is True
+
+
+def test_collecte_sans_fait_est_introuvable_et_pas_rejouee(tmp_path):
+    appels = []
+    rep = lambda p: appels.append(p) or reponse([])  # noqa: E731
+    assert C.collecter([match()], "veille", CFG, rep, horloge(), lire(), tmp_path)["introuvable"] == 1
+    assert C.collecter([match()], "veille", CFG, rep, horloge(), lire(), tmp_path)["deja_collectes"] == 1
+    assert len(appels) == 1
+    assert C.collecter([match()], "avant_match", CFG, rep, horloge(), lire(), tmp_path)["introuvable"] == 1
+
+
+def test_quota_epuise_arrete_sans_nouvel_essai(tmp_path):
+    appels = []
+
+    def rep(p):
+        appels.append(p)
+        if len(appels) == 2:
+            raise G.QuotaEpuise("HTTP 429")
+        return reponse([])
+    b = C.collecter([match(i) for i in range(5)], "veille", CFG, rep, horloge(), lire(), tmp_path)
+    assert len(appels) == 2 and b["introuvable"] == 1 and b["quota"] == 4 and b["arret"] == "HTTP 429"
+    # le même jour, plus aucun appel
+    b2 = C.collecter([match(9)], "veille", CFG, rep, horloge(), lire(), tmp_path)
+    assert len(appels) == 2 and b2["quota"] == 1
+
+
+def test_plafond_quotidien_respecte(tmp_path):
+    appels = []
+    b = C.collecter([match(i) for i in range(5)], "veille", CFG, lambda p: appels.append(p) or reponse([]), horloge(),
+                    lire(), tmp_path)
+    assert len(appels) == 3 and b["quota"] == 2 and b["arret"] == "plafond quotidien atteint"
+
+
+def test_erreur_gemini_passe_au_match_suivant(tmp_path):
+    appels = []
+
+    def rep(p):
+        appels.append(p)
+        if len(appels) == 1:
+            raise G.ErreurGemini("HTTP 500")
+        return reponse([])
+    b = C.collecter([match(1), match(2)], "veille", CFG, rep, horloge(), lire(), tmp_path)
+    assert b["erreur"] == 1 and b["introuvable"] == 1
+    assert not R.deja_collecte("m1", "veille", "2026-12-11", tmp_path)       # réessayé au prochain passage
+
+
+def test_match_commence_jamais_collecte(tmp_path):
+    appels = []
+    b = C.collecter([match(coup="2026-12-10T17:00:00Z")], "veille", CFG, lambda p: appels.append(p), horloge(),
+                    lire(), tmp_path)
+    assert b["commences"] == 1 and appels == []
+
+
+def test_anti_fuite_consultation_apres_coup_d_envoi_non_transmissible(tmp_path):
+    temps = iter([MAINTENANT, datetime.datetime(2026, 12, 11, 20, 0, tzinfo=UTC)])
+    b = C.collecter([match()], "veille", CFG, lambda p: reponse([fait()]), lambda: next(temps), lire(), tmp_path)
+    assert b["verifies"] == 1 and b["transmissibles"] == 0
+
+
+def test_reponse_illisible_gardee_pour_controle(tmp_path):
+    b = C.collecter([match()], "veille", CFG, lambda p: reponse(texte="désolé"), horloge(), lire(), tmp_path)
+    assert b["reponse_illisible"] == 1
+    assert next(R.lire("2026-12-11", tmp_path))["texte"] == "désolé"
+
+
+# --- sélection des matchs --------------------------------------------------------------------------------------------
+
+def test_selection_veille_demain_non_commences_sans_doublon(tmp_path):
+    f = tmp_path / "demain.json"
+    base = {"domicile": "A", "exterieur": "B", "competition": "France :\n   Ligue 1", "score": None}
+    f.write_text(json.dumps([{**base, "match_id": "x", "date": "2026-12-11", "heure_cameroun": "20:45"},
+                             {**base, "match_id": "x", "date": "2026-12-11", "heure_cameroun": "20:45"},
+                             {**base, "match_id": "y", "date": "2026-12-12", "heure_cameroun": "15:00"},
+                             {**base, "match_id": "z", "date": "2026-12-11", "heure_cameroun": None}]))
+    sel = C.selection_veille({**CFG, "listes_veille": [str(f)]}, MAINTENANT)
+    assert [m["match_id"] for m in sel] == ["x"]
+    assert sel[0]["coup_d_envoi_utc"] == "2026-12-11T19:45:00Z" and sel[0]["competition"] == "France : Ligue 1"
+
+
+def test_selection_avant_match_retenus_dans_la_fenetre(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    def l(mid, ce, statut="retenu", type_="pronostic"):
+        return json.dumps({"type": type_, "match_id": mid, "fiche": {"statut": statut, "coup_d_envoi_utc": ce,
+                           "domicile": "A", "exterieur": "B", "competition": "C", "jour": ce[:10]}})
+    j.write_text("\n".join([l("dans", "2026-12-10T19:30:00Z"), l("trop_tot", "2026-12-10T18:30:00Z"),
+                            l("trop_tard", "2026-12-10T21:00:00Z"), l("ecarte", "2026-12-10T19:30:00Z", "ecarte"),
+                            l("dans", "2026-12-10T19:30:00Z"), '{"type": "resultat", "match_id": "r"}']))
+    sel = C.selection_avant_match({**CFG, "journaux_moteurs": [str(j)]}, MAINTENANT)
+    assert [m["match_id"] for m in sel] == ["dans"]
+
+
+def test_main_sans_cle_ne_collecte_rien(monkeypatch, tmp_path, capsys):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    f = tmp_path / "liste.json"
+    f.write_text(json.dumps([{"match_id": "x", "domicile": "A", "exterieur": "B", "competition": "C",
+                              "date": "2099-01-01", "heure_cameroun": "20:45", "score": None}]))
+    sortie = tmp_path / "registre"
+    monkeypatch.setattr(C, "charger_config", lambda: {**CFG, "listes_veille": [str(f)]})
+    monkeypatch.setattr(R, "DOSSIER", sortie)
+    assert C.main(["--passage", "veille", "--date", "2099-01-01"]) == 0
+    out = capsys.readouterr().out
+    assert "1 match(s)" in out and "GEMINI_API_KEY absente" in out
+    assert not sortie.exists()
+
+
+# --- bilan -----------------------------------------------------------------------------------------------------------
+
+def test_bilan_compte_faits_et_verifications(tmp_path):
+    C.collecter([match(1)], "veille", CFG, lambda p: reponse([fait(), fait(joueur="Inconnu Total")]), horloge(), lire(),
+                tmp_path)
+    b = B.bilan(tmp_path)
+    assert b["total"]["faits"] == 2 and b["total"]["verifies"] == 1 and b["taux_verification"] == 0.5
+    assert b["raisons_de_non_verification"] == {"joueur absent de la page": 1}

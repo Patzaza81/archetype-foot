@@ -1,0 +1,20 @@
+{
+  "_doc": "Collecteur de renseignements Gemini (docs/RENSEIGNEMENTS_GEMINI.md). Décision de Patrick du 10/12/2026 : niveau gratuit seulement, aucun paiement. Mode mesure : rien n'alimente les moteurs.",
+  "modele": "gemini-2.5-flash",
+  "plafond_requetes_jour": 400,
+  "fuseau_du_quota": "America/Los_Angeles",
+  "pause_entre_requetes_secondes": 7,
+  "delai_reponse_gemini_secondes": 120,
+  "delai_page_source_secondes": 20,
+  "taille_max_page_octets": 3000000,
+  "avant_match_fenetre_minutes": [60, 150],
+  "journaux_moteurs": [
+    "data/elites/journal.jsonl",
+    "data/sigma/journal.jsonl",
+    "data/sigma_europe/journal.jsonl"
+  ],
+  "listes_veille": [
+    "matchs_demain_filtre.json",
+    "matchs_du_jour_filtre.json"
+  ]
+}

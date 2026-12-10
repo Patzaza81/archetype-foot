@@ -1,0 +1,217 @@
+"""Collecte des renseignements Gemini — MODE MESURE (rien n'alimente les moteurs).
+
+Deux passages, une requête Gemini par match :
+- `veille` : matchs filtrés du lendemain (`matchs_demain_filtre.json`, `matchs_du_jour_filtre.json`) ;
+- `avant_match` : matchs RETENUS par un moteur (journaux gelés d'Élites, Sigma, Sigma Europe) dont le coup d'envoi
+  est dans la fenêtre `avant_match_fenetre_minutes` (moment où sortent les compositions officielles).
+
+Gratuité (décision de Patrick du 10/12/2026) : plafond quotidien `plafond_requetes_jour` sous le quota gratuit ; un
+refus de quota arrête la collecte du jour, les matchs restants sont notés « quota », jamais de nouvel essai en boucle.
+
+    python -m renseignements.collecte --passage veille [--date AAAA-MM-JJ] [--max N] [--essai]
+    python -m renseignements.collecte --passage avant_match
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import sys
+import time
+from pathlib import Path
+from typing import Any, Callable
+from zoneinfo import ZoneInfo
+
+from archive_donnees_test import coup_d_envoi_utc
+from renseignements import faits as F
+from renseignements import gemini as G
+from renseignements import registre as R
+from renseignements import verification as V
+
+FICHIER_CONFIG = Path("config/renseignements.json")
+PASSAGES = ("veille", "avant_match")
+
+
+def charger_config(fichier: Path = FICHIER_CONFIG) -> dict[str, Any]:
+    return json.loads(Path(fichier).read_text(encoding="utf-8"))
+
+
+def _iso(t: datetime.datetime) -> str:
+    return t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _lire_json(f: str) -> Any:
+    try:
+        return json.loads(Path(f).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def selection_veille(cfg: dict[str, Any], maintenant: datetime.datetime, date_cible: str | None = None) -> list[dict]:
+    date_cible = date_cible or (maintenant.astimezone(ZoneInfo("Europe/Paris")).date()
+                                + datetime.timedelta(days=1)).isoformat()
+    vus, sel = set(), []
+    for f in cfg["listes_veille"]:
+        for m in _lire_json(f) or []:
+            mid = m.get("match_id")
+            if not mid or mid in vus or m.get("date") != date_cible or m.get("score"):
+                continue
+            ce = coup_d_envoi_utc(m.get("date"), m.get("heure_cameroun"))
+            if ce is None or ce <= maintenant:
+                continue
+            vus.add(mid)
+            sel.append({"match_id": mid, "domicile": m["domicile"], "exterieur": m["exterieur"],
+                        "competition": " ".join(str(m.get("competition") or "").split()), "date": m["date"],
+                        "coup_d_envoi_utc": _iso(ce)})
+    return sorted(sel, key=lambda x: (x["coup_d_envoi_utc"], x["match_id"]))
+
+
+def selection_avant_match(cfg: dict[str, Any], maintenant: datetime.datetime) -> list[dict]:
+    dmin, dmax = cfg["avant_match_fenetre_minutes"]
+    debut, fin = maintenant + datetime.timedelta(minutes=dmin), maintenant + datetime.timedelta(minutes=dmax)
+    vus, sel = set(), []
+    for f in cfg["journaux_moteurs"]:
+        p = Path(f)
+        if not p.exists():
+            continue
+        for l in p.read_text(encoding="utf-8").splitlines():
+            try:
+                d = json.loads(l)
+            except ValueError:
+                continue
+            fi = d.get("fiche") or {}
+            if d.get("type") != "pronostic" or fi.get("statut", "retenu") != "retenu":
+                continue
+            mid, ce = d.get("match_id") or fi.get("match_id"), fi.get("coup_d_envoi_utc")
+            if not mid or mid in vus or not ce:
+                continue
+            try:
+                t = datetime.datetime.fromisoformat(ce.replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if not (debut <= t <= fin):
+                continue
+            vus.add(mid)
+            sel.append({"match_id": mid, "domicile": fi.get("domicile"), "exterieur": fi.get("exterieur"),
+                        "competition": fi.get("competition") or "", "date": fi.get("jour") or t.date().isoformat(),
+                        "coup_d_envoi_utc": _iso(t)})
+    return sorted([m for m in sel if m["domicile"] and m["exterieur"]], key=lambda x: x["coup_d_envoi_utc"])
+
+
+def _base(m: dict[str, Any], passage: str, cfg: dict[str, Any], consulte_le: str) -> dict[str, Any]:
+    return {"match_id": m["match_id"], "passage": passage, "date_match": m["date"], "domicile": m["domicile"],
+            "exterieur": m["exterieur"], "competition": m["competition"], "coup_d_envoi_utc": m["coup_d_envoi_utc"],
+            "consulte_le": consulte_le, "modele": cfg["modele"], "version_consigne": F.VERSION_CONSIGNE}
+
+
+def collecter(matchs: list[dict], passage: str, cfg: dict[str, Any], appeler: Callable[[str], G.Reponse],
+              maintenant: Callable[[], datetime.datetime], lire_page: Callable = None,
+              dossier: Path = R.DOSSIER, pause: Callable[[float], None] = time.sleep) -> dict[str, Any]:
+    """Collecte une liste de matchs. `appeler(prompt)` fait UNE requête Gemini. Rend le bilan du passage."""
+    lire_page = lire_page or (lambda u: V.telecharger(u, cfg["delai_page_source_secondes"],
+                                                      cfg["taille_max_page_octets"]))
+    quota = R.Quota(cfg["plafond_requetes_jour"], cfg["fuseau_du_quota"], dossier)
+    bilan = {"passage": passage, "matchs": len(matchs), "requetes": 0, "deja_collectes": 0, "commences": 0,
+             "ok": 0, "introuvable": 0, "erreur": 0, "reponse_illisible": 0, "quota": 0, "faits": 0,
+             "verifies": 0, "transmissibles": 0}
+    arret: str | None = None
+    premiere = True
+    for m in matchs:
+        if R.deja_collecte(m["match_id"], passage, m["date"], dossier):
+            bilan["deja_collectes"] += 1
+            continue
+        t = maintenant()
+        if m["coup_d_envoi_utc"] <= _iso(t):
+            bilan["commences"] += 1
+            continue
+        if arret is None and quota.restantes(t) <= 0:
+            arret = "plafond quotidien atteint"
+        if arret:
+            R.ajouter([{"type": "collecte", **_base(m, passage, cfg, _iso(t)), "resultat": "quota", "raison": arret}],
+                      m["date"], dossier)
+            bilan["quota"] += 1
+            continue
+        if not premiere:
+            pause(cfg["pause_entre_requetes_secondes"])
+        premiere = False
+        quota.compter(t)
+        bilan["requetes"] += 1
+        try:
+            rep = appeler(F.consigne(m, passage, _iso(t)))
+        except G.QuotaEpuise as e:
+            quota.compter(t, quota_atteint=True)
+            arret = str(e)
+            R.ajouter([{"type": "collecte", **_base(m, passage, cfg, _iso(maintenant())), "resultat": "quota",
+                        "raison": arret}], m["date"], dossier)
+            bilan["quota"] += 1
+            continue
+        except G.ErreurGemini as e:
+            R.ajouter([{"type": "collecte", **_base(m, passage, cfg, _iso(maintenant())), "resultat": "erreur",
+                        "raison": str(e)}], m["date"], dossier)
+            bilan["erreur"] += 1
+            continue
+        consulte = _iso(maintenant())
+        base = _base(m, passage, cfg, consulte)
+        valides, ecartes, err = F.lire_faits(rep.texte)
+        collecte = {"type": "collecte", **base, "recherches": rep.recherches, "sources_ancrage": rep.sources,
+                    "ecartes": ecartes}
+        if err:
+            R.ajouter([{**collecte, "resultat": "reponse_illisible", "raison": err, "texte": rep.texte[:2000]}],
+                      m["date"], dossier)
+            bilan["reponse_illisible"] += 1
+            continue
+        lignes = []
+        for f in valides:
+            ver = V.verifier(f, m, rep.sources, consulte, lire_page)
+            transmissible = ver["resultat"] == "verifie" and consulte < m["coup_d_envoi_utc"]
+            lignes.append({"type": "fait", **base, "nature": "information",
+                           "equipe_cote": f["equipe"],
+                           "equipe": m["domicile"] if f["equipe"] == "domicile" else m["exterieur"],
+                           "joueur": f.get("joueur"), "categorie": f["categorie"], "statut_annonce": f["statut"],
+                           "detail": f.get("detail"), "extrait": f.get("extrait"), "source_url": f["source_url"],
+                           "date_publication": f.get("date_publication"), "joueurs": f.get("joueurs"),
+                           "verification": ver, "transmissible": transmissible})
+            bilan["verifies"] += ver["resultat"] == "verifie"
+            bilan["transmissibles"] += transmissible
+        resultat = "ok" if valides else "introuvable"
+        R.ajouter([{**collecte, "resultat": resultat, "faits": len(valides)}] + lignes, m["date"], dossier)
+        bilan[resultat] += 1
+        bilan["faits"] += len(valides)
+    bilan["arret"] = arret
+    return bilan
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--passage", choices=PASSAGES, required=True)
+    ap.add_argument("--date", help="veille : date des matchs (AAAA-MM-JJ), par défaut demain (heure de Paris)")
+    ap.add_argument("--max", type=int, help="nombre maximal de matchs")
+    ap.add_argument("--essai", action="store_true", help="aucun appel : affiche la sélection et la première consigne")
+    a = ap.parse_args(argv)
+    cfg = charger_config()
+    maintenant = lambda: datetime.datetime.now(datetime.timezone.utc)  # noqa: E731
+    t = maintenant()
+    matchs = selection_veille(cfg, t, a.date) if a.passage == "veille" else selection_avant_match(cfg, t)
+    if a.max is not None:
+        matchs = matchs[:a.max]
+    print(f"[renseignements] passage {a.passage} : {len(matchs)} match(s) sélectionné(s)")
+    if a.essai:
+        for m in matchs[:20]:
+            print(f"  {m['coup_d_envoi_utc']}  {m['domicile']} - {m['exterieur']}  ({m['competition']})")
+        if matchs:
+            print("\n--- consigne du premier match ---\n" + F.consigne(matchs[0], a.passage, _iso(t)))
+        return 0
+    cle = G.cle_api()
+    if not cle:
+        print("[renseignements] GEMINI_API_KEY absente : aucune collecte (rien n'est écrit).")
+        return 0
+    if not matchs:
+        return 0
+    appeler = lambda p: G.appeler(p, cle, cfg["modele"], cfg["delai_reponse_gemini_secondes"])  # noqa: E731
+    bilan = collecter(matchs, a.passage, cfg, appeler, maintenant)
+    print("[renseignements] " + json.dumps(bilan, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

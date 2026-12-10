@@ -1,0 +1,80 @@
+name: Renseignements Gemini (mode mesure)
+
+# Décision de Patrick du 10/12/2026 : Gemini collecte des faits sourcés (absences, compositions, contexte), niveau
+# GRATUIT seulement (secret GEMINI_API_KEY d'un projet Google SANS facturation). Mode mesure : rien n'alimente les
+# moteurs. Ne modifie que data/renseignements/. Sans le secret : aucun appel, rien n'est écrit.
+# Voir docs/RENSEIGNEMENTS_GEMINI.md.
+on:
+  schedule:
+    - cron: "41 17 * * *"   # veille : matchs filtrés du lendemain (18 h 41 heure du Cameroun)
+    - cron: "23 * * * *"    # avant-match : matchs retenus par un moteur, coup d'envoi dans 60 à 150 min
+  workflow_dispatch:
+    inputs:
+      passage:
+        description: "veille ou avant_match"
+        default: "veille"
+
+permissions:
+  contents: write
+
+# Groupe propre : ne jamais entrer dans le groupe du pipeline (un run en attente y remplacerait celui du pipeline).
+concurrency:
+  group: renseignements-gemini
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: pip install requests beautifulsoup4 pytest
+
+      - name: Tests du collecteur
+        run: python -m pytest tests/test_renseignements.py -q
+
+      - name: Choisir le passage
+        id: passage
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then p="${{ github.event.inputs.passage }}";
+          elif [ "${{ github.event.schedule }}" = "41 17 * * *" ]; then p="veille";
+          else p="avant_match"; fi
+          echo "passage=$p" >> "$GITHUB_OUTPUT"
+
+      - name: Collecter
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -m renseignements.collecte --passage "${{ steps.passage.outputs.passage }}"
+          if [ -n "$GEMINI_API_KEY" ]; then python -m renseignements.bilan > /dev/null; fi
+
+      - name: Publier data/renseignements
+        run: |
+          set -e
+          [ -d data/renseignements ] || { echo "Rien à publier."; exit 0; }
+          git config user.name "archetype-foot-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/renseignements
+          if git diff --cached --quiet; then echo "Aucune modification."; exit 0; fi
+          git commit -m "Renseignements Gemini (${{ steps.passage.outputs.passage }})"
+          collecte=$(git rev-parse HEAD)   # le commit qui porte les nouvelles lignes : jamais perdu
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then
+              git rebase --abort || true
+              git reset --hard origin/main
+              git checkout "$collecte" -- data/renseignements
+              git commit -m "Renseignements Gemini (${{ steps.passage.outputs.passage }})"
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 10))
+          done
+          echo "::error::Publication impossible"; exit 1
