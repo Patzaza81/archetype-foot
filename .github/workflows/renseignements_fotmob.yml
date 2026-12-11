@@ -1,0 +1,91 @@
+name: Renseignements FotMob (mode mesure)
+
+# Décision de Patrick du 11/12/2026 : absents et compositions lus sur les PAGES publiques de FotMob (pas son API),
+# pour les seuls matchs de l'onglet Catégories. Lecture seule, une page par championnat et par match, pause entre deux
+# pages. Mode mesure : rien n'alimente les moteurs. Ne modifie que data/renseignements/fotmob/.
+# Voir docs/RENSEIGNEMENTS_FOTMOB.md.
+on:
+  schedule:
+    - cron: "47 17 * * *"   # veille : matchs de l'onglet Catégories du lendemain
+    - cron: "29 * * * *"    # avant-match : coup d'envoi dans 60 à 150 min (composition plus sûre)
+    - cron: "13 6 * * *"    # contrôle : composition officielle des matchs de la veille, puis bilan
+  workflow_dispatch:
+    inputs:
+      passage:
+        description: "veille, avant_match, controle ou bilan"
+        type: choice
+        options: [veille, avant_match, controle, bilan]
+        default: veille
+      date:
+        description: "date des matchs AAAA-MM-JJ (vide = lendemain pour veille, veille pour controle)"
+        default: ""
+      max:
+        description: "nombre maximal de matchs (vide = tous)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: renseignements-fotmob
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: pip install requests beautifulsoup4 pytest
+
+      - name: Tests du collecteur
+        run: python -m pytest tests/test_fotmob.py -q
+
+      - name: Choisir le passage
+        id: passage
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then p="${{ github.event.inputs.passage }}";
+          elif [ "${{ github.event.schedule }}" = "47 17 * * *" ]; then p="veille";
+          elif [ "${{ github.event.schedule }}" = "13 6 * * *" ]; then p="controle";
+          else p="avant_match"; fi
+          echo "passage=$p" >> "$GITHUB_OUTPUT"
+
+      - name: Collecter
+        env:
+          PASSAGE: ${{ steps.passage.outputs.passage }}
+          DATE: ${{ github.event.inputs.date }}
+          MAX: ${{ github.event.inputs.max }}
+        run: |
+          python -m renseignements.collecte_fotmob --passage "$PASSAGE" ${DATE:+--date "$DATE"} ${MAX:+--max "$MAX"}
+          if [ "$PASSAGE" != "bilan" ]; then python -m renseignements.collecte_fotmob --passage bilan > /dev/null; fi
+
+      - name: Publier data/renseignements/fotmob
+        run: |
+          set -e
+          [ -d data/renseignements/fotmob ] || { echo "Rien à publier."; exit 0; }
+          git config user.name "archetype-foot-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/renseignements/fotmob
+          if git diff --cached --quiet; then echo "Aucune modification."; exit 0; fi
+          git commit -m "Renseignements FotMob (${{ steps.passage.outputs.passage }})"
+          collecte=$(git rev-parse HEAD)   # le commit qui porte les nouvelles lignes : jamais perdu
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then
+              git rebase --abort || true
+              git reset --hard origin/main
+              git checkout "$collecte" -- data/renseignements/fotmob
+              git commit -m "Renseignements FotMob (${{ steps.passage.outputs.passage }})"
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 10))
+          done
+          echo "::error::Publication impossible"; exit 1
