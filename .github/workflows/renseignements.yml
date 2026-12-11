@@ -11,12 +11,15 @@ on:
   workflow_dispatch:
     inputs:
       passage:
-        description: "modeles (liste des modèles, aucun quota), veille ou avant_match"
+        description: "modeles (liste, aucun quota), diagnostic (2 requêtes), veille ou avant_match"
         type: choice
-        options: [modeles, veille, avant_match]
+        options: [modeles, diagnostic, veille, avant_match]
         default: modeles
       max:
         description: "nombre maximal de matchs (vide = tous ; 3 pour un premier essai)"
+        default: ""
+      modele:
+        description: "modèle à essayer à la place de celui de la config (vide = config)"
         default: ""
 
 permissions:
@@ -57,10 +60,12 @@ jobs:
       - name: Collecter
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAX: ${{ github.event.inputs.max }}
+          MODELE: ${{ github.event.inputs.modele }}
+          PASSAGE: ${{ steps.passage.outputs.passage }}
         run: |
-          MAX="${{ github.event.inputs.max }}"
-          python -m renseignements.collecte --passage "${{ steps.passage.outputs.passage }}" ${MAX:+--max "$MAX"}
-          if [ -n "$GEMINI_API_KEY" ] && [ "${{ steps.passage.outputs.passage }}" != "modeles" ]; then
+          python -m renseignements.collecte --passage "$PASSAGE" ${MAX:+--max "$MAX"} ${MODELE:+--modele "$MODELE"}
+          if [ -n "$GEMINI_API_KEY" ] && [ "$PASSAGE" != "modeles" ] && [ "$PASSAGE" != "diagnostic" ]; then
             python -m renseignements.bilan > /dev/null
           fi
 

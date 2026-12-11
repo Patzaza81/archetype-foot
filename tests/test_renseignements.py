@@ -461,3 +461,33 @@ def test_erreur_de_configuration_arrete_le_passage(tmp_path):
     assert len(appels) == 1 and b["erreur"] == 1 and b["arrete"] == 3 and b["quota"] == 0
     assert b["nature_arret"] == "configuration"
     assert not R.deja_collecte("m2", "veille", "2026-12-11", tmp_path)     # réessayé une fois la config corrigée
+
+
+# --- diagnostic du niveau gratuit ------------------------------------------------------------------------------------
+
+def test_refus_429_garde_le_message_de_google():
+    corps = json.dumps({"error": {"code": 429, "message": "Quota exceeded for metric: free_tier_requests, limit: 0",
+                                  "status": "RESOURCE_EXHAUSTED"}})
+    e = G.lire_refus_quota(corps)
+    assert "limit: 0" in str(e) and not e.par_minute
+
+
+def test_requete_sans_recherche_n_a_pas_d_outil():
+    assert "tools" not in G.corps_requete("p", recherche=False)
+    assert G.corps_requete("p")["tools"] == [{"google_search": {}}]
+
+
+def test_diagnostic_essaie_sans_puis_avec_recherche(monkeypatch, tmp_path, capsys):
+    monkeypatch.setenv("GEMINI_API_KEY", "CLE")
+    monkeypatch.setattr(R, "DOSSIER", tmp_path)
+    vus = []
+
+    def appeler(recherche):
+        vus.append(recherche)
+        if recherche:
+            raise G.QuotaEpuise("HTTP 429 : quota inconnu ; Google : limit: 0")
+        return G.Reponse(texte="OK")
+    assert C.diagnostic(CFG, appeler) == 0
+    out = capsys.readouterr().out
+    assert vus == [False, True] and "sans recherche Google : OK" in out and "AVEC recherche Google : REFUS" in out
+    assert "limit: 0" in out and "CLE" not in out

@@ -42,9 +42,10 @@ class QuotaEpuise(ErreurGemini):
 def lire_refus_quota(texte: str) -> QuotaEpuise:
     """Lit le corps d'un HTTP 429 de Google (détails QuotaFailure et RetryInfo). Dans le doute : quota du jour."""
     try:
-        details = (json.loads(texte).get("error") or {}).get("details") or []
+        erreur = json.loads(texte).get("error") or {}
+        details, message = erreur.get("details") or [], str(erreur.get("message") or "")
     except (ValueError, AttributeError):
-        details = []
+        details, message = [], str(texte or "")
     ids, limite, attente = [], None, None
     for d in details:
         if not isinstance(d, dict):
@@ -58,8 +59,10 @@ def lire_refus_quota(texte: str) -> QuotaEpuise:
     par_jour = any("PerDay" in i for i in ids)
     par_minute = not par_jour and any("PerMinute" in i for i in ids)
     nature = "par jour" if par_jour else "par minute" if par_minute else "inconnu"
-    return QuotaEpuise(f"HTTP 429 : quota {nature}" + (f" (limite Google : {limite})" if limite else ""),
-                       par_minute=par_minute, attente=attente, limite=limite)
+    texte_refus = f"HTTP 429 : quota {nature}" + (f" (limite Google : {limite})" if limite else "")
+    if message:
+        texte_refus += " ; Google : " + " ".join(message.split())[:400]       # le message exact, jamais la clé
+    return QuotaEpuise(texte_refus, par_minute=par_minute, attente=attente, limite=limite)
 
 
 @dataclass
@@ -75,12 +78,11 @@ def cle_api() -> str | None:
     return cle or None
 
 
-def corps_requete(prompt: str) -> dict[str, Any]:
-    return {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {"temperature": 0},
-    }
+def corps_requete(prompt: str, recherche: bool = True) -> dict[str, Any]:
+    corps = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0}}
+    if recherche:
+        corps["tools"] = [{"google_search": {}}]
+    return corps
 
 
 def lire_reponse(donnees: dict[str, Any]) -> Reponse:
@@ -103,13 +105,14 @@ def lire_reponse(donnees: dict[str, Any]) -> Reponse:
     return Reponse(texte=texte, sources=sources, recherches=list(meta.get("webSearchQueries") or []), brut=donnees)
 
 
-def appeler(prompt: str, cle: str, modele: str, delai: float = 120, session: Any = None) -> Reponse:
+def appeler(prompt: str, cle: str, modele: str, delai: float = 120, session: Any = None,
+            recherche: bool = True) -> Reponse:
     """Un appel = une requête comptée dans le quota du jour (le compteur est tenu par l'appelant, AVANT l'appel)."""
     if not cle:
         raise ErreurGemini("clé API absente")
     http = session or requests
     try:
-        r = http.post(URL_API.format(modele=modele), json=corps_requete(prompt),
+        r = http.post(URL_API.format(modele=modele), json=corps_requete(prompt, recherche),
                       headers={"x-goog-api-key": cle, "Content-Type": "application/json"}, timeout=delai)
     except requests.RequestException as e:
         raise ErreurGemini(f"réseau : {type(e).__name__}") from e
