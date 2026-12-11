@@ -212,7 +212,7 @@ def diagnostic(cfg: dict[str, Any], appeler: Callable = None) -> int:
         return 1
     appeler = appeler or (lambda recherche: G.appeler("Réponds seulement : OK. Quel jour sommes-nous ?", cle,
                                                       cfg["modele"], 60, recherche=recherche))
-    quota = R.Quota(cfg["plafond_requetes_jour"], cfg["fuseau_du_quota"])
+    quota = R.Quota(cfg["plafond_requetes_jour"], cfg["fuseau_du_quota"], R.DOSSIER)   # dossier lu à l'appel
     for recherche in (False, True):
         quota.compter(datetime.datetime.now(datetime.timezone.utc))
         libelle = f"{cfg['modele']} {'AVEC' if recherche else 'sans'} recherche Google"
