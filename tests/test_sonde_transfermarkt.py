@@ -63,3 +63,9 @@ def test_sonder_ecrit_seulement_dans_la_sortie(tmp_path):
     assert s.urls[1] == "https://www.transfermarkt.com/udinese-calcio/sperrenundverletzungen/verein/410"
     assert len(s.urls) == 4 and (tmp_path / "sortie" / "resume.json").exists()
     assert sorted(p.name for p in tmp_path.iterdir()) == ["sortie"]
+
+
+def test_apercu_reconnait_un_controle_anti_robot():
+    a = S.apercu(202, "<html><head><title>Human Verification</title></head><script>window.gokuProps={}</script></html>")
+    assert a["http"] == 202 and a["titre"] == "Human Verification" and a["controle_anti_robot"] == ["gokuprops"]
+    assert S.apercu(200, RECHERCHE)["controle_anti_robot"] == []
