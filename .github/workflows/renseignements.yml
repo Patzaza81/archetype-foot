@@ -11,8 +11,13 @@ on:
   workflow_dispatch:
     inputs:
       passage:
-        description: "veille ou avant_match"
-        default: "veille"
+        description: "modeles (liste des modèles, aucun quota), veille ou avant_match"
+        type: choice
+        options: [modeles, veille, avant_match]
+        default: modeles
+      max:
+        description: "nombre maximal de matchs (vide = tous ; 3 pour un premier essai)"
+        default: ""
 
 permissions:
   contents: write
@@ -53,8 +58,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python -m renseignements.collecte --passage "${{ steps.passage.outputs.passage }}"
-          if [ -n "$GEMINI_API_KEY" ]; then python -m renseignements.bilan > /dev/null; fi
+          MAX="${{ github.event.inputs.max }}"
+          python -m renseignements.collecte --passage "${{ steps.passage.outputs.passage }}" ${MAX:+--max "$MAX"}
+          if [ -n "$GEMINI_API_KEY" ] && [ "${{ steps.passage.outputs.passage }}" != "modeles" ]; then
+            python -m renseignements.bilan > /dev/null
+          fi
 
       - name: Publier data/renseignements
         run: |

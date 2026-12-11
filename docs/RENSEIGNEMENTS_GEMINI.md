@@ -96,12 +96,23 @@ vérification, raisons de refus, usage du quota.
 2. Si la mesure est bonne : `contrat_moteur.py` (nouvelle `VERSION_CONTRAT`), archive de test (nouveau
    `SCHEMA_VERSION`, figé au coup d'envoi), puis étude de l'effet sur un moteur avant tout branchement.
 
+## Premier lancement (après fusion dans `main`)
+
+1. GitHub, onglet **Actions**, workflow « Renseignements Gemini (mode mesure) », **Run workflow**, passage
+   `modeles` : le journal du run liste les modèles accessibles à la clé (aucun quota consommé) et dit si le modèle
+   réglé dans `config/renseignements.json` en fait partie. Sinon, changer `modele`.
+2. **Run workflow**, passage `veille`, max `3` : premier vrai essai sur 3 matchs de Catégories ; lire
+   `data/renseignements/` et `quota.json` (limite réelle de Google si un refus est survenu).
+3. Ensuite, les passages programmés tournent seuls. Un modèle inaccessible n'arrête rien en échec : annotation
+   « error » dans Actions, aucune collecte.
+
 ## Commandes
 
 ```bash
 python -m renseignements.collecte --passage veille --essai              # sélection + consigne, aucun appel
 python -m renseignements.collecte --passage veille [--date AAAA-MM-JJ] [--max N]
 python -m renseignements.collecte --passage avant_match
+python -m renseignements.collecte --passage modeles            # modèles accessibles, aucun quota
 python -m renseignements.bilan [--jours 14]
 ```
 Sans `GEMINI_API_KEY`, la collecte n'appelle rien et n'écrit rien.

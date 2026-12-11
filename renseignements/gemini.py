@@ -16,6 +16,7 @@ from typing import Any
 import requests
 
 URL_API = "https://generativelanguage.googleapis.com/v1beta/models/{modele}:generateContent"
+URL_MODELES = "https://generativelanguage.googleapis.com/v1beta/models"
 VARIABLE_CLE = "GEMINI_API_KEY"
 
 
@@ -116,3 +117,26 @@ def appeler(prompt: str, cle: str, modele: str, delai: float = 120, session: Any
     except ValueError as e:
         raise ErreurGemini("réponse non JSON") from e
     return lire_reponse(donnees)
+
+
+def lister_modeles(cle: str, delai: float = 30, session: Any = None) -> list[str]:
+    """Modèles accessibles à la clé qui savent générer du texte (sans le préfixe « models/»). Cette liste ne consomme
+    aucune requête de génération."""
+    http = session or requests
+    noms, jeton = [], None
+    for _ in range(20):
+        params = {"pageSize": 1000, **({"pageToken": jeton} if jeton else {})}
+        try:
+            r = http.get(URL_MODELES, params=params, headers={"x-goog-api-key": cle}, timeout=delai)
+        except requests.RequestException as e:
+            raise ErreurGemini(f"réseau : {type(e).__name__}") from e
+        if r.status_code != 200:
+            raise ErreurGemini(f"HTTP {r.status_code} : {r.text[:300]}")
+        d = r.json()
+        for m in d.get("models") or []:
+            if "generateContent" in (m.get("supportedGenerationMethods") or []):
+                noms.append(str(m.get("name", "")).removeprefix("models/"))
+        jeton = d.get("nextPageToken")
+        if not jeton:
+            break
+    return sorted(set(n for n in noms if n))

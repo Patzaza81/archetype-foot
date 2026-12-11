@@ -392,3 +392,49 @@ def test_bilan_compte_faits_et_verifications(tmp_path):
     b = B.bilan(tmp_path)
     assert b["total"]["faits"] == 2 and b["total"]["verifies"] == 1 and b["taux_verification"] == 0.5
     assert b["raisons_de_non_verification"] == {"joueur absent de la page": 1}
+
+
+# --- modèles accessibles à la clé ------------------------------------------------------------------------------------
+
+class SessionModeles:
+    def __init__(self, pages, code=200):
+        self.pages, self.code, self.appels = list(pages), code, []
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        self.appels.append({"params": params, "headers": headers})
+        page, code = (self.pages.pop(0) if self.pages else {}), self.code
+
+        class Rep:
+            status_code = code
+            text = "refus"
+
+            def json(self_):
+                return page
+        return Rep()
+
+
+def test_lister_modeles_garde_ceux_qui_generent_et_suit_les_pages():
+    s = SessionModeles([
+        {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/text-embedding", "supportedGenerationMethods": ["embedContent"]}],
+         "nextPageToken": "p2"},
+        {"models": [{"name": "models/gemini-2.5-flash", "supportedGenerationMethods": ["generateContent"]}]}])
+    assert G.lister_modeles("CLE", session=s) == ["gemini-2.5-flash", "gemini-4-hydrogen"]
+    assert s.appels[1]["params"]["pageToken"] == "p2" and s.appels[0]["headers"]["x-goog-api-key"] == "CLE"
+    with pytest.raises(G.ErreurGemini):
+        G.lister_modeles("CLE", session=SessionModeles([{}], code=403))
+
+
+def test_modele_non_accessible_aucune_collecte(monkeypatch, tmp_path, capsys):
+    monkeypatch.setenv("GEMINI_API_KEY", "CLE")
+    cfg = page_verdict(tmp_path, [mv("x", "2099-01-01T19:45:00Z", categories=True)])
+    sortie = tmp_path / "registre"
+    monkeypatch.setattr(C, "charger_config", lambda: cfg)
+    monkeypatch.setattr(R, "DOSSIER", sortie)
+    monkeypatch.setattr(G, "lister_modeles", lambda cle: ["gemini-4-hydrogen"])
+    monkeypatch.setattr(G, "appeler", lambda *a, **k: pytest.fail("aucun appel attendu"))
+    assert C.main(["--passage", "veille", "--date", "2099-01-01"]) == 0
+    out = capsys.readouterr().out
+    assert "::error::" in out and "gemini-4-hydrogen" in out and not sortie.exists()
+    assert C.main(["--passage", "modeles"]) == 0
+    assert "NON accessible" in capsys.readouterr().out

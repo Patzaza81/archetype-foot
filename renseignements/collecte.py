@@ -16,6 +16,7 @@ boucle. La limite annoncée par Google est gardée dans `data/renseignements/quo
 
     python -m renseignements.collecte --passage veille [--date AAAA-MM-JJ] [--max N] [--essai]
     python -m renseignements.collecte --passage avant_match
+    python -m renseignements.collecte --passage modeles        # modèles accessibles à la clé (aucun quota consommé)
 """
 from __future__ import annotations
 
@@ -196,14 +197,34 @@ def collecter(matchs: list[dict], passage: str, cfg: dict[str, Any], appeler: Ca
     return bilan
 
 
+def afficher_modeles(cfg: dict[str, Any]) -> int:
+    cle = G.cle_api()
+    if not cle:
+        print("[renseignements] GEMINI_API_KEY absente.")
+        return 1
+    try:
+        modeles = G.lister_modeles(cle)
+    except G.ErreurGemini as e:
+        print(f"[renseignements] liste des modèles impossible : {e}")
+        return 1
+    print(f"[renseignements] {len(modeles)} modèle(s) accessible(s) à cette clé :")
+    for m in modeles:
+        print(f"  {'->' if m == cfg['modele'] else '  '} {m}")
+    print(f"[renseignements] modèle réglé : {cfg['modele']} "
+          f"({'accessible' if cfg['modele'] in modeles else 'NON accessible : changer « modele » dans la config'})")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--passage", choices=PASSAGES, required=True)
+    ap.add_argument("--passage", choices=PASSAGES + ("modeles",), required=True)
     ap.add_argument("--date", help="veille : date des matchs (AAAA-MM-JJ), par défaut demain (heure de Paris)")
     ap.add_argument("--max", type=int, help="nombre maximal de matchs")
     ap.add_argument("--essai", action="store_true", help="aucun appel : affiche la sélection et la première consigne")
     a = ap.parse_args(argv)
     cfg = charger_config()
+    if a.passage == "modeles":
+        return afficher_modeles(cfg)
     maintenant = lambda: datetime.datetime.now(datetime.timezone.utc)  # noqa: E731
     t = maintenant()
     matchs = selection_veille(cfg, t, a.date) if a.passage == "veille" else selection_avant_match(cfg, t)
@@ -222,6 +243,16 @@ def main(argv: list[str] | None = None) -> int:
         print("[renseignements] GEMINI_API_KEY absente : aucune collecte (rien n'est écrit).")
         return 0
     if not matchs:
+        return 0
+    try:
+        modeles = G.lister_modeles(cle)
+    except G.ErreurGemini as e:
+        modeles = None
+        print(f"[renseignements] liste des modèles illisible ({e}) : collecte tentée quand même")
+    if modeles is not None and cfg["modele"] not in modeles:
+        # Annotation visible dans GitHub Actions, sans faire échouer le run (sinon un e-mail d'échec toutes les heures).
+        print(f"::error::Renseignements : le modèle « {cfg['modele']} » n'est pas accessible à cette clé, aucune "
+              f"collecte. Modèles accessibles : {', '.join(modeles) or 'aucun'}")
         return 0
     appeler = lambda p: G.appeler(p, cle, cfg["modele"], cfg["delai_reponse_gemini_secondes"])  # noqa: E731
     bilan = collecter(matchs, a.passage, cfg, appeler, maintenant)
