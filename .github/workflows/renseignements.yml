@@ -6,8 +6,8 @@ name: Renseignements Gemini (mode mesure)
 # Voir docs/RENSEIGNEMENTS_GEMINI.md.
 on:
   schedule:
-    - cron: "41 17 * * *"   # veille : matchs filtrés du lendemain (18 h 41 heure du Cameroun)
-    - cron: "23 * * * *"    # avant-match : matchs retenus par un moteur, coup d'envoi dans 60 à 150 min
+    - cron: "41 17 * * *"   # veille : matchs d'Analyse Verdict du lendemain (18 h 41 heure du Cameroun)
+    - cron: "23 * * * *"    # avant-match : matchs de Catégories / Best sélection, coup d'envoi dans 60 à 150 min
   workflow_dispatch:
     inputs:
       passage:

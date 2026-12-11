@@ -1,9 +1,13 @@
 """Collecte des renseignements Gemini — MODE MESURE (rien n'alimente les moteurs).
 
+Matchs suivis (Patrick, 11/12/2026) : ceux d'Analyse Verdict, de l'onglet Catégories et de Best sélection, lus
+dans `data/verif_pronostics/page_verif.json` (la page elle-même). Best sélection choisit ses paris parmi ceux de
+Catégories (`archetype_verif.js`, calculerBestSelection) : suivre Catégories couvre Best sélection.
+
 Deux passages, une requête Gemini par match :
-- `veille` : matchs filtrés du lendemain (`matchs_demain_filtre.json`, `matchs_du_jour_filtre.json`) ;
-- `avant_match` : matchs RETENUS par un moteur (journaux gelés d'Élites, Sigma, Sigma Europe) dont le coup d'envoi
-  est dans la fenêtre `avant_match_fenetre_minutes` (moment où sortent les compositions officielles).
+- `veille` : matchs à venir du lendemain qui ont au moins un pari sur Analyse Verdict ; ceux de Catégories d'abord ;
+- `avant_match` : matchs de Catégories (donc de Best sélection) dont le coup d'envoi est dans la fenêtre
+  `avant_match_fenetre_minutes`, moment où sortent les compositions officielles.
 
 Gratuité (décision de Patrick du 10/12/2026) : plafond quotidien `plafond_requetes_jour` sous le quota gratuit ; un
 refus de quota arrête la collecte du jour, les matchs restants sont notés « quota », jamais de nouvel essai en boucle.
@@ -22,7 +26,6 @@ from pathlib import Path
 from typing import Any, Callable
 from zoneinfo import ZoneInfo
 
-from archive_donnees_test import coup_d_envoi_utc
 from renseignements import faits as F
 from renseignements import gemini as G
 from renseignements import registre as R
@@ -47,61 +50,56 @@ def _lire_json(f: str) -> Any:
         return None
 
 
+def _ce(texte: str | None) -> datetime.datetime | None:
+    try:
+        return datetime.datetime.fromisoformat(str(texte).replace("Z", "+00:00")) if texte else None
+    except ValueError:
+        return None
+
+
+def matchs_verdict(cfg: dict[str, Any], maintenant: datetime.datetime) -> list[dict]:
+    """Matchs à venir d'Analyse Verdict qui ont au moins un pari, avec les onglets où ils figurent."""
+    page = _lire_json(cfg["page_verdict"]) or {}
+    vus, sel = set(), []
+    for m in page.get("matchs") or []:
+        mid, ce = m.get("match_id"), _ce(m.get("coup_d_envoi_utc"))
+        if not mid or mid in vus or m.get("statut") != "a_venir" or ce is None or ce <= maintenant:
+            continue
+        onglets = []
+        if any((m.get("paris") or {}).values()):
+            onglets.append("verdict")
+        if (m.get("categories") or {}).get("paris"):
+            onglets.append("categories")          # Best sélection en fait partie
+        if not onglets or not m.get("domicile") or not m.get("exterieur"):
+            continue
+        vus.add(mid)
+        sel.append({"match_id": mid, "domicile": m["domicile"], "exterieur": m["exterieur"],
+                    "competition": " ".join(str(m.get("competition") or "").split()),
+                    "date": m.get("date") or ce.date().isoformat(), "coup_d_envoi_utc": _iso(ce), "onglets": onglets})
+    return sel
+
+
 def selection_veille(cfg: dict[str, Any], maintenant: datetime.datetime, date_cible: str | None = None) -> list[dict]:
     date_cible = date_cible or (maintenant.astimezone(ZoneInfo("Europe/Paris")).date()
                                 + datetime.timedelta(days=1)).isoformat()
-    vus, sel = set(), []
-    for f in cfg["listes_veille"]:
-        for m in _lire_json(f) or []:
-            mid = m.get("match_id")
-            if not mid or mid in vus or m.get("date") != date_cible or m.get("score"):
-                continue
-            ce = coup_d_envoi_utc(m.get("date"), m.get("heure_cameroun"))
-            if ce is None or ce <= maintenant:
-                continue
-            vus.add(mid)
-            sel.append({"match_id": mid, "domicile": m["domicile"], "exterieur": m["exterieur"],
-                        "competition": " ".join(str(m.get("competition") or "").split()), "date": m["date"],
-                        "coup_d_envoi_utc": _iso(ce)})
-    return sorted(sel, key=lambda x: (x["coup_d_envoi_utc"], x["match_id"]))
+    sel = [m for m in matchs_verdict(cfg, maintenant) if m["date"] == date_cible]
+    # Catégories (et Best sélection) d'abord : si le plafond du jour est atteint, ce sont eux qui sont couverts.
+    return sorted(sel, key=lambda x: ("categories" not in x["onglets"], x["coup_d_envoi_utc"], x["match_id"]))
 
 
 def selection_avant_match(cfg: dict[str, Any], maintenant: datetime.datetime) -> list[dict]:
     dmin, dmax = cfg["avant_match_fenetre_minutes"]
-    debut, fin = maintenant + datetime.timedelta(minutes=dmin), maintenant + datetime.timedelta(minutes=dmax)
-    vus, sel = set(), []
-    for f in cfg["journaux_moteurs"]:
-        p = Path(f)
-        if not p.exists():
-            continue
-        for l in p.read_text(encoding="utf-8").splitlines():
-            try:
-                d = json.loads(l)
-            except ValueError:
-                continue
-            fi = d.get("fiche") or {}
-            if d.get("type") != "pronostic" or fi.get("statut", "retenu") != "retenu":
-                continue
-            mid, ce = d.get("match_id") or fi.get("match_id"), fi.get("coup_d_envoi_utc")
-            if not mid or mid in vus or not ce:
-                continue
-            try:
-                t = datetime.datetime.fromisoformat(ce.replace("Z", "+00:00"))
-            except ValueError:
-                continue
-            if not (debut <= t <= fin):
-                continue
-            vus.add(mid)
-            sel.append({"match_id": mid, "domicile": fi.get("domicile"), "exterieur": fi.get("exterieur"),
-                        "competition": fi.get("competition") or "", "date": fi.get("jour") or t.date().isoformat(),
-                        "coup_d_envoi_utc": _iso(t)})
-    return sorted([m for m in sel if m["domicile"] and m["exterieur"]], key=lambda x: x["coup_d_envoi_utc"])
+    debut, fin = _iso(maintenant + datetime.timedelta(minutes=dmin)), _iso(maintenant + datetime.timedelta(minutes=dmax))
+    sel = [m for m in matchs_verdict(cfg, maintenant)
+           if "categories" in m["onglets"] and debut <= m["coup_d_envoi_utc"] <= fin]
+    return sorted(sel, key=lambda x: (x["coup_d_envoi_utc"], x["match_id"]))
 
 
 def _base(m: dict[str, Any], passage: str, cfg: dict[str, Any], consulte_le: str) -> dict[str, Any]:
     return {"match_id": m["match_id"], "passage": passage, "date_match": m["date"], "domicile": m["domicile"],
             "exterieur": m["exterieur"], "competition": m["competition"], "coup_d_envoi_utc": m["coup_d_envoi_utc"],
-            "consulte_le": consulte_le, "modele": cfg["modele"], "version_consigne": F.VERSION_CONSIGNE}
+            "consulte_le": consulte_le, "modele": cfg["modele"], "version_consigne": F.VERSION_CONSIGNE,
+            "onglets": m.get("onglets", [])}
 
 
 def collecter(matchs: list[dict], passage: str, cfg: dict[str, Any], appeler: Callable[[str], G.Reponse],
@@ -197,7 +195,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"[renseignements] passage {a.passage} : {len(matchs)} match(s) sélectionné(s)")
     if a.essai:
         for m in matchs[:20]:
-            print(f"  {m['coup_d_envoi_utc']}  {m['domicile']} - {m['exterieur']}  ({m['competition']})")
+            print(f"  {m['coup_d_envoi_utc']}  {'+'.join(m['onglets']):20} {m['domicile']} - {m['exterieur']}  "
+                  f"({m['competition']})")
         if matchs:
             print("\n--- consigne du premier match ---\n" + F.consigne(matchs[0], a.passage, _iso(t)))
         return 0

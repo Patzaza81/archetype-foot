@@ -67,6 +67,9 @@ l'article antérieure au match et postérieure au match précédent de l'équipe
 
 ## 5. Périmètre recommandé
 
+> **Remplacé par la décision de Patrick du 11/12/2026** : matchs d'Analyse Verdict, de Catégories et de Best
+> sélection (voir `docs/RENSEIGNEMENTS_GEMINI.md`). Le texte ci-dessous est la proposition initiale.
+
 Le quota gratuit tranche : **une requête par match et par passage** (les deux équipes dans la même requête).
 - Passage de la veille au soir sur les **matchs filtrés** (139 le 11/12/2026) ;
 - passage environ 1 h 30 avant le coup d'envoi, au moment des compositions officielles, pour les seuls matchs

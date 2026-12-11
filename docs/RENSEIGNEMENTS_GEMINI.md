@@ -31,14 +31,20 @@ des chantiers de collecte classique (voir l'audit), pas des tâches pour Gemini.
 - Plafond atteint ou refus de quota (HTTP 429) : arrêt pour la journée, matchs restants notés `quota`. Jamais de
   nouvel essai en boucle, jamais de changement de modèle.
 
-## Deux passages
+## Matchs suivis : Analyse Verdict, Catégories, Best sélection (Patrick, 11/12/2026)
+
+Lus dans `data/verif_pronostics/page_verif.json`, la page Analyse Verdict elle-même. Best sélection choisit ses paris
+parmi ceux de l'onglet Catégories (`archetype_verif.js`, `calculerBestSelection`) : suivre Catégories couvre Best
+sélection. Chaque ligne du registre porte `onglets` : `verdict` (au moins un pari sur la page) et/ou `categories`.
 
 | Passage | Quand | Matchs |
 |---|---|---|
-| `veille` | chaque jour à 17 h 41 UTC | matchs filtrés du lendemain (`matchs_demain_filtre.json`, plus ceux de `matchs_du_jour_filtre.json` datés du lendemain), non commencés, par heure de coup d'envoi |
-| `avant_match` | toutes les heures (minute 23) | matchs RETENUS par Élites, Sigma ou Sigma Europe (journaux gelés) dont le coup d'envoi est dans 60 à 150 min, au moment où sortent les compositions officielles |
+| `veille` | chaque jour à 17 h 41 UTC | matchs à venir du lendemain qui ont au moins un pari sur Analyse Verdict ; ceux de Catégories (et Best sélection) d'abord, puis par heure de coup d'envoi |
+| `avant_match` | toutes les heures (minute 23) | matchs de Catégories (et Best sélection) dont le coup d'envoi est dans 60 à 150 min, au moment où sortent les compositions officielles |
 
-Ordre de grandeur : environ 135 requêtes la veille, plus quelques dizaines avant les matchs, sous le plafond.
+Mesuré sur la page du 10/12/2026 : 48 matchs le 11/12 (dont 23 de Catégories), 167 le samedi 12/12 (dont 82).
+Un samedi chargé : environ 167 + 82 ≈ 250 requêtes, sous le plafond de 400. Si le plafond est atteint, l'ordre de la
+veille garantit que Catégories et Best sélection passent en premier.
 Un match déjà collecté (`ok` ou `introuvable`) dans un passage n'est pas recollecté ; un échec l'est au passage suivant.
 
 ## Vérification : la citation ne suffit pas

@@ -16,7 +16,7 @@ UTC = datetime.timezone.utc
 MAINTENANT = datetime.datetime(2026, 12, 10, 18, 0, tzinfo=UTC)
 CFG = {"modele": "gemini-2.5-flash", "plafond_requetes_jour": 3, "fuseau_du_quota": "America/Los_Angeles",
        "pause_entre_requetes_secondes": 0, "delai_page_source_secondes": 1, "taille_max_page_octets": 1000,
-       "avant_match_fenetre_minutes": [60, 150], "journaux_moteurs": [], "listes_veille": []}
+       "avant_match_fenetre_minutes": [60, 150], "page_verdict": "absent.json"}
 SOURCES = [{"uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc", "titre": "lequipe.fr"}]
 PAGE = V.normaliser("AJ Auxerre : Gaëtan Perrin forfait contre Toulouse, blessé à la cuisse. "
                     "L'entraîneur a confirmé l'absence de son meneur de jeu.")
@@ -263,37 +263,58 @@ def test_reponse_illisible_gardee_pour_controle(tmp_path):
 
 # --- sélection des matchs --------------------------------------------------------------------------------------------
 
-def test_selection_veille_demain_non_commences_sans_doublon(tmp_path):
-    f = tmp_path / "demain.json"
-    base = {"domicile": "A", "exterieur": "B", "competition": "France :\n   Ligue 1", "score": None}
-    f.write_text(json.dumps([{**base, "match_id": "x", "date": "2026-12-11", "heure_cameroun": "20:45"},
-                             {**base, "match_id": "x", "date": "2026-12-11", "heure_cameroun": "20:45"},
-                             {**base, "match_id": "y", "date": "2026-12-12", "heure_cameroun": "15:00"},
-                             {**base, "match_id": "z", "date": "2026-12-11", "heure_cameroun": None}]))
-    sel = C.selection_veille({**CFG, "listes_veille": [str(f)]}, MAINTENANT)
-    assert [m["match_id"] for m in sel] == ["x"]
-    assert sel[0]["coup_d_envoi_utc"] == "2026-12-11T19:45:00Z" and sel[0]["competition"] == "France : Ligue 1"
+def page_verdict(tmp_path, matchs):
+    f = tmp_path / "page_verif.json"
+    f.write_text(json.dumps({"genere_le": "2026-12-10T11:57:44Z", "matchs": matchs}))
+    return {**CFG, "page_verdict": str(f)}
 
 
-def test_selection_avant_match_retenus_dans_la_fenetre(tmp_path):
-    j = tmp_path / "journal.jsonl"
-    def l(mid, ce, statut="retenu", type_="pronostic"):
-        return json.dumps({"type": type_, "match_id": mid, "fiche": {"statut": statut, "coup_d_envoi_utc": ce,
-                           "domicile": "A", "exterieur": "B", "competition": "C", "jour": ce[:10]}})
-    j.write_text("\n".join([l("dans", "2026-12-10T19:30:00Z"), l("trop_tot", "2026-12-10T18:30:00Z"),
-                            l("trop_tard", "2026-12-10T21:00:00Z"), l("ecarte", "2026-12-10T19:30:00Z", "ecarte"),
-                            l("dans", "2026-12-10T19:30:00Z"), '{"type": "resultat", "match_id": "r"}']))
-    sel = C.selection_avant_match({**CFG, "journaux_moteurs": [str(j)]}, MAINTENANT)
-    assert [m["match_id"] for m in sel] == ["dans"]
+def mv(mid, ce, paris=True, categories=False, statut="a_venir"):
+    return {"match_id": mid, "date": ce[:10], "coup_d_envoi_utc": ce, "statut": statut, "domicile": "A",
+            "exterieur": "B", "competition": "France :\n   Ligue 1",
+            "paris": {"buts": [{"marche": "total_plus_1.5"}] if paris else [], "victoire": []},
+            "categories": {"paris": [{"marche": "dom_plus_0.5"}]} if categories else {"paris": []}}
+
+
+def test_selection_veille_matchs_verdict_du_lendemain_categories_d_abord(tmp_path):
+    cfg = page_verdict(tmp_path, [
+        mv("verdict_tot", "2026-12-11T12:00:00Z"),
+        mv("categorie_tard", "2026-12-11T19:45:00Z", categories=True),
+        mv("verdict_tot", "2026-12-11T12:00:00Z"),                          # doublon
+        mv("sans_pari", "2026-12-11T15:00:00Z", paris=False),
+        mv("apres_demain", "2026-12-12T15:00:00Z", categories=True),
+        mv("termine", "2026-12-11T15:00:00Z", statut="termine"),
+        {**mv("sans_heure", "2026-12-11T15:00:00Z"), "coup_d_envoi_utc": None}])
+    sel = C.selection_veille(cfg, MAINTENANT)
+    assert [m["match_id"] for m in sel] == ["categorie_tard", "verdict_tot"]
+    assert sel[0]["onglets"] == ["verdict", "categories"] and sel[1]["onglets"] == ["verdict"]
+    assert sel[0]["competition"] == "France : Ligue 1"
+
+
+def test_selection_avant_match_categories_dans_la_fenetre(tmp_path):
+    cfg = page_verdict(tmp_path, [
+        mv("dans", "2026-12-10T19:30:00Z", categories=True),
+        mv("verdict_seul", "2026-12-10T19:30:00Z"),
+        mv("trop_tot", "2026-12-10T18:30:00Z", categories=True),
+        mv("trop_tard", "2026-12-10T21:00:00Z", categories=True)])
+    assert [m["match_id"] for m in C.selection_avant_match(cfg, MAINTENANT)] == ["dans"]
+
+
+def test_page_verdict_absente_aucun_match():
+    assert C.selection_veille(CFG, MAINTENANT) == [] and C.selection_avant_match(CFG, MAINTENANT) == []
+
+
+def test_onglets_ecrits_dans_le_registre(tmp_path):
+    m = {**match(), "onglets": ["verdict", "categories"]}
+    C.collecter([m], "veille", CFG, lambda p: reponse([fait()]), horloge(), lire(), tmp_path)
+    assert all(l["onglets"] == ["verdict", "categories"] for l in R.lire("2026-12-11", tmp_path))
 
 
 def test_main_sans_cle_ne_collecte_rien(monkeypatch, tmp_path, capsys):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    f = tmp_path / "liste.json"
-    f.write_text(json.dumps([{"match_id": "x", "domicile": "A", "exterieur": "B", "competition": "C",
-                              "date": "2099-01-01", "heure_cameroun": "20:45", "score": None}]))
+    cfg = page_verdict(tmp_path, [mv("x", "2099-01-01T19:45:00Z", categories=True)])
     sortie = tmp_path / "registre"
-    monkeypatch.setattr(C, "charger_config", lambda: {**CFG, "listes_veille": [str(f)]})
+    monkeypatch.setattr(C, "charger_config", lambda: cfg)
     monkeypatch.setattr(R, "DOSSIER", sortie)
     assert C.main(["--passage", "veille", "--date", "2099-01-01"]) == 0
     out = capsys.readouterr().out
