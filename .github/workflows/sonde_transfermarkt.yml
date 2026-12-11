@@ -1,0 +1,46 @@
+name: Sonde Transfermarkt (lecture seule)
+
+# Décision de Patrick du 11/12/2026 (docs/CLAUDE_DATA.md) : essai en lecture seule de Transfermarkt comme source des
+# blessures et suspensions, sur quelques matchs de l'onglet Catégories. Lancement manuel seulement. Les pages lues
+# sont gardées en artefact du run : rien n'est écrit dans le dépôt, rien n'alimente un moteur.
+on:
+  workflow_dispatch:
+    inputs:
+      matchs:
+        description: "nombre de matchs de Catégories (6 au plus)"
+        default: "4"
+
+permissions:
+  contents: read
+
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: pip install requests beautifulsoup4 pytest
+
+      - name: Tests de la sonde
+        run: python -m pytest tests/test_sonde_transfermarkt.py -q
+
+      - name: Sonder Transfermarkt
+        env:
+          MATCHS: ${{ github.event.inputs.matchs }}
+        run: python -m renseignements.sonde_transfermarkt --matchs "${MATCHS:-4}" --sortie sonde_tm
+
+      - name: Garder les pages lues
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonde-transfermarkt
+          path: sonde_tm
+          retention-days: 7
