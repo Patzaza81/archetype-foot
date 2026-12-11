@@ -276,7 +276,7 @@ def mv(mid, ce, paris=True, categories=False, statut="a_venir"):
             "categories": {"paris": [{"marche": "dom_plus_0.5"}]} if categories else {"paris": []}}
 
 
-def test_selection_veille_matchs_verdict_du_lendemain_categories_d_abord(tmp_path):
+def test_selection_veille_categories_seul_par_defaut(tmp_path):
     cfg = page_verdict(tmp_path, [
         mv("verdict_tot", "2026-12-11T12:00:00Z"),
         mv("categorie_tard", "2026-12-11T19:45:00Z", categories=True),
@@ -285,10 +285,11 @@ def test_selection_veille_matchs_verdict_du_lendemain_categories_d_abord(tmp_pat
         mv("apres_demain", "2026-12-12T15:00:00Z", categories=True),
         mv("termine", "2026-12-11T15:00:00Z", statut="termine"),
         {**mv("sans_heure", "2026-12-11T15:00:00Z"), "coup_d_envoi_utc": None}])
-    sel = C.selection_veille(cfg, MAINTENANT)
-    assert [m["match_id"] for m in sel] == ["categorie_tard", "verdict_tot"]
-    assert sel[0]["onglets"] == ["verdict", "categories"] and sel[1]["onglets"] == ["verdict"]
-    assert sel[0]["competition"] == "France : Ligue 1"
+    sel = C.selection_veille(cfg, MAINTENANT)                    # par défaut : onglet Catégories seul (11/12/2026)
+    assert [m["match_id"] for m in sel] == ["categorie_tard"]
+    assert sel[0]["onglets"] == ["verdict", "categories"] and sel[0]["competition"] == "France : Ligue 1"
+    large = C.selection_veille({**cfg, "onglets_suivis": ["verdict", "categories"]}, MAINTENANT)
+    assert [m["match_id"] for m in large] == ["categorie_tard", "verdict_tot"]     # Catégories d'abord
 
 
 def test_selection_avant_match_categories_dans_la_fenetre(tmp_path):
@@ -320,6 +321,67 @@ def test_main_sans_cle_ne_collecte_rien(monkeypatch, tmp_path, capsys):
     out = capsys.readouterr().out
     assert "1 match(s)" in out and "GEMINI_API_KEY absente" in out
     assert not sortie.exists()
+
+
+def refus(quota_id, delai="30s", valeur="10"):
+    return json.dumps({"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "details": [
+        {"@type": "type.googleapis.com/google.rpc.QuotaFailure",
+         "violations": [{"quotaId": quota_id, "quotaValue": valeur}]},
+        {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": delai}]}})
+
+
+def test_lire_refus_quota_minute_jour_inconnu():
+    e = G.lire_refus_quota(refus("GenerateRequestsPerMinutePerProjectPerModel-FreeTier", "37s"))
+    assert e.par_minute and e.attente == 37.0 and e.limite == "10"
+    e = G.lire_refus_quota(refus("GenerateRequestsPerDayPerProjectPerModel-FreeTier", "3600s", "250"))
+    assert not e.par_minute and e.limite == "250" and "par jour" in str(e)
+    assert not G.lire_refus_quota("pas du json").par_minute            # dans le doute : quota du jour, on s'arrête
+
+
+def test_quota_minute_attend_et_reessaie_une_fois(tmp_path):
+    appels, pauses = [], []
+
+    def rep(p):
+        appels.append(p)
+        if len(appels) == 1:
+            raise G.QuotaEpuise("minute", par_minute=True, attente=30)
+        return reponse([])
+    b = C.collecter([match(1), match(2)], "veille", {**CFG, "plafond_requetes_jour": 10}, rep, horloge(), lire(),
+                    tmp_path, pause=pauses.append)
+    assert len(appels) == 3 and pauses[0] == 31 and b["introuvable"] == 2 and b["arret"] is None
+
+
+def test_second_refus_minute_arrete(tmp_path):
+    appels = []
+
+    def rep(p):
+        appels.append(p)
+        raise G.QuotaEpuise("minute", par_minute=True, attente=30)
+    b = C.collecter([match(1), match(2)], "veille", {**CFG, "plafond_requetes_jour": 10}, rep, horloge(), lire(),
+                    tmp_path, pause=lambda s: None)
+    assert len(appels) == 2 and b["quota"] == 2 and b["arret"] == "minute"
+
+
+def test_quota_jour_arrete_et_garde_la_limite_google(tmp_path):
+    appels = []
+
+    def rep(p):
+        appels.append(p)
+        raise G.QuotaEpuise("jour", par_minute=False, attente=3600, limite="250")
+    b = C.collecter([match(1), match(2)], "veille", CFG, rep, horloge(), lire(), tmp_path, pause=lambda s: None)
+    assert len(appels) == 1 and b["quota"] == 2
+    etat = json.loads((tmp_path / "quota.json").read_text())
+    assert etat["limite_google"] == "250" and etat["quota_atteint"] is True
+
+
+def test_attente_trop_longue_arrete(tmp_path):
+    appels = []
+
+    def rep(p):
+        appels.append(p)
+        raise G.QuotaEpuise("minute", par_minute=True, attente=900)
+    C.collecter([match(1)], "veille", CFG, rep, horloge(), lire(), tmp_path, pause=lambda s: None)
+    assert len(appels) == 1
 
 
 # --- bilan -----------------------------------------------------------------------------------------------------------

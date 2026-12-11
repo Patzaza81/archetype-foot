@@ -70,8 +70,10 @@ class Quota:
         e = self._etat(maintenant)
         return 0 if e.get("quota_atteint") else max(0, self.plafond - e["requetes"])
 
-    def compter(self, maintenant: datetime.datetime, quota_atteint: bool = False) -> None:
+    def compter(self, maintenant: datetime.datetime, quota_atteint: bool = False, limite_google: str | None = None) -> None:
         e = self._etat(maintenant)
+        if limite_google:
+            e["limite_google"] = limite_google      # valeur réelle du quota, lue dans le refus de Google
         if quota_atteint:
             e["quota_atteint"] = True
         else:

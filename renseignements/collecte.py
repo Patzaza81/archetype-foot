@@ -9,8 +9,10 @@ Deux passages, une requête Gemini par match :
 - `avant_match` : matchs de Catégories (donc de Best sélection) dont le coup d'envoi est dans la fenêtre
   `avant_match_fenetre_minutes`, moment où sortent les compositions officielles.
 
-Gratuité (décision de Patrick du 10/12/2026) : plafond quotidien `plafond_requetes_jour` sous le quota gratuit ; un
-refus de quota arrête la collecte du jour, les matchs restants sont notés « quota », jamais de nouvel essai en boucle.
+Gratuité (décision de Patrick du 10/12/2026) : plafond quotidien `plafond_requetes_jour` sous le quota gratuit. Un
+refus du quota de la MINUTE : on attend le délai donné par Google et on réessaie ce match une seule fois. Un refus du
+quota du JOUR (ou un second refus) arrête la collecte du jour : matchs restants notés « quota », jamais d'essais en
+boucle. La limite annoncée par Google est gardée dans `data/renseignements/quota.json`.
 
     python -m renseignements.collecte --passage veille [--date AAAA-MM-JJ] [--max N] [--essai]
     python -m renseignements.collecte --passage avant_match
@@ -79,10 +81,15 @@ def matchs_verdict(cfg: dict[str, Any], maintenant: datetime.datetime) -> list[d
     return sel
 
 
+def _suivi(cfg: dict[str, Any], m: dict[str, Any]) -> bool:
+    """Onglets suivis : `onglets_suivis` de la config ; Catégories seul par défaut (Patrick, 11/12/2026)."""
+    return any(o in m["onglets"] for o in cfg.get("onglets_suivis", ["categories"]))
+
+
 def selection_veille(cfg: dict[str, Any], maintenant: datetime.datetime, date_cible: str | None = None) -> list[dict]:
     date_cible = date_cible or (maintenant.astimezone(ZoneInfo("Europe/Paris")).date()
                                 + datetime.timedelta(days=1)).isoformat()
-    sel = [m for m in matchs_verdict(cfg, maintenant) if m["date"] == date_cible]
+    sel = [m for m in matchs_verdict(cfg, maintenant) if m["date"] == date_cible and _suivi(cfg, m)]
     # Catégories (et Best sélection) d'abord : si le plafond du jour est atteint, ce sont eux qui sont couverts.
     return sorted(sel, key=lambda x: ("categories" not in x["onglets"], x["coup_d_envoi_utc"], x["match_id"]))
 
@@ -91,7 +98,7 @@ def selection_avant_match(cfg: dict[str, Any], maintenant: datetime.datetime) ->
     dmin, dmax = cfg["avant_match_fenetre_minutes"]
     debut, fin = _iso(maintenant + datetime.timedelta(minutes=dmin)), _iso(maintenant + datetime.timedelta(minutes=dmax))
     sel = [m for m in matchs_verdict(cfg, maintenant)
-           if "categories" in m["onglets"] and debut <= m["coup_d_envoi_utc"] <= fin]
+           if "categories" in m["onglets"] and _suivi(cfg, m) and debut <= m["coup_d_envoi_utc"] <= fin]
     return sorted(sel, key=lambda x: (x["coup_d_envoi_utc"], x["match_id"]))
 
 
@@ -135,9 +142,19 @@ def collecter(matchs: list[dict], passage: str, cfg: dict[str, Any], appeler: Ca
         quota.compter(t)
         bilan["requetes"] += 1
         try:
-            rep = appeler(F.consigne(m, passage, _iso(t)))
+            try:
+                rep = appeler(F.consigne(m, passage, _iso(t)))
+            except G.QuotaEpuise as e:
+                # Quota de la MINUTE : on attend le délai donné par Google et on réessaie UNE seule fois ce match.
+                if not (e.par_minute and e.attente is not None and e.attente <= cfg.get("attente_max_secondes", 120)):
+                    raise
+                pause(e.attente + 1)
+                t = maintenant()
+                quota.compter(t)
+                bilan["requetes"] += 1
+                rep = appeler(F.consigne(m, passage, _iso(t)))
         except G.QuotaEpuise as e:
-            quota.compter(t, quota_atteint=True)
+            quota.compter(t, quota_atteint=True, limite_google=e.limite)
             arret = str(e)
             R.ajouter([{"type": "collecte", **_base(m, passage, cfg, _iso(maintenant())), "resultat": "quota",
                         "raison": arret}], m["date"], dossier)

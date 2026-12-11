@@ -1,12 +1,15 @@
 """Appel à l'API Gemini avec la recherche Google (« grounding »), par HTTP simple (`requests`, déjà utilisé partout).
 
 Aucune bibliothèque Google, aucune facturation : la clé vient du secret GEMINI_API_KEY d'un projet SANS facturation
-(décision de Patrick du 10/12/2026). Un refus de quota (HTTP 429) lève `QuotaEpuise` : l'appelant s'arrête, il ne
-réessaie jamais en boucle et ne change jamais de modèle.
+(décision de Patrick du 10/12/2026). Un refus de quota (HTTP 429) lève `QuotaEpuise`, qui dit si c'est le quota de la
+MINUTE (on attend le délai donné par Google, une seule fois) ou celui du JOUR (on s'arrête). Jamais d'essais en boucle,
+jamais de changement de modèle.
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -21,7 +24,35 @@ class ErreurGemini(Exception):
 
 
 class QuotaEpuise(ErreurGemini):
-    """HTTP 429 : quota gratuit atteint. On s'arrête pour la journée."""
+    """HTTP 429. `par_minute` : refus du quota par minute (on peut attendre `attente` secondes) ; sinon quota du jour
+    ou cause inconnue (on s'arrête). `limite` : la valeur du quota annoncée par Google (pour régler le plafond)."""
+
+    def __init__(self, message: str, par_minute: bool = False, attente: float | None = None, limite: str | None = None):
+        super().__init__(message)
+        self.par_minute, self.attente, self.limite = par_minute, attente, limite
+
+
+def lire_refus_quota(texte: str) -> QuotaEpuise:
+    """Lit le corps d'un HTTP 429 de Google (détails QuotaFailure et RetryInfo). Dans le doute : quota du jour."""
+    try:
+        details = (json.loads(texte).get("error") or {}).get("details") or []
+    except (ValueError, AttributeError):
+        details = []
+    ids, limite, attente = [], None, None
+    for d in details:
+        if not isinstance(d, dict):
+            continue
+        for v in d.get("violations") or []:
+            ids.append(str(v.get("quotaId") or ""))
+            limite = limite or (str(v["quotaValue"]) if v.get("quotaValue") is not None else None)
+        m = re.match(r"^\s*([\d.]+)s\s*$", str(d.get("retryDelay") or ""))
+        if m:
+            attente = float(m.group(1))
+    par_jour = any("PerDay" in i for i in ids)
+    par_minute = not par_jour and any("PerMinute" in i for i in ids)
+    nature = "par jour" if par_jour else "par minute" if par_minute else "inconnu"
+    return QuotaEpuise(f"HTTP 429 : quota {nature}" + (f" (limite Google : {limite})" if limite else ""),
+                       par_minute=par_minute, attente=attente, limite=limite)
 
 
 @dataclass
@@ -76,7 +107,7 @@ def appeler(prompt: str, cle: str, modele: str, delai: float = 120, session: Any
     except requests.RequestException as e:
         raise ErreurGemini(f"réseau : {type(e).__name__}") from e
     if r.status_code == 429:
-        raise QuotaEpuise("HTTP 429 : quota gratuit atteint")
+        raise lire_refus_quota(r.text)
     if r.status_code != 200:
         # Le message d'erreur de Google ne contient pas la clé ; on n'en garde que le début.
         raise ErreurGemini(f"HTTP {r.status_code} : {r.text[:300]}")

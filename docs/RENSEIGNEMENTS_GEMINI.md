@@ -28,23 +28,34 @@ des chantiers de collecte classique (voir l'audit), pas des tâches pour Gemini.
   AI Studio : la page officielle n'a pas pu être lue.
 - **Une requête par match et par passage** (les deux équipes ensemble). Plafond `plafond_requetes_jour` = 400,
   compté dans le fuseau du Pacifique, où Google remet le quota à zéro (`data/renseignements/quota.json`).
-- Plafond atteint ou refus de quota (HTTP 429) : arrêt pour la journée, matchs restants notés `quota`. Jamais de
-  nouvel essai en boucle, jamais de changement de modèle.
+- Le facteur limitant est le **nombre de requêtes** (par jour et par minute), pas les tokens : une requête du
+  collecteur reste petite. Pause de 13 s entre deux requêtes (moins de 5 par minute).
+- Refus du quota de la **minute** (HTTP 429 « PerMinute ») : attente du délai donné par Google (120 s au plus), puis
+  un seul nouvel essai du même match.
+- Refus du quota du **jour**, second refus ou refus de nature inconnue : arrêt pour la journée, matchs restants
+  notés `quota`. Jamais d'essais en boucle, jamais de changement de modèle.
+- La limite réelle annoncée par Google dans son refus est gardée dans `quota.json` (`limite_google`) : régler
+  `plafond_requetes_jour` un peu en dessous dès qu'elle est connue.
 
-## Matchs suivis : Analyse Verdict, Catégories, Best sélection (Patrick, 11/12/2026)
+## Matchs suivis : onglet Catégories seul, donc aussi Best sélection (Patrick, 11/12/2026)
 
 Lus dans `data/verif_pronostics/page_verif.json`, la page Analyse Verdict elle-même. Best sélection choisit ses paris
 parmi ceux de l'onglet Catégories (`archetype_verif.js`, `calculerBestSelection`) : suivre Catégories couvre Best
-sélection. Chaque ligne du registre porte `onglets` : `verdict` (au moins un pari sur la page) et/ou `categories`.
+sélection. Raison du choix : le vrai quota gratuit n'est pas connu (il peut être bien plus bas que 400 par jour), et
+c'est dans Catégories et Best sélection que se décident les paris. Pour mesurer la fiabilité des faits, un échantillon
+bien suivi suffit.
+
+Réglage `onglets_suivis` dans `config/renseignements.json` : `["categories"]`. Pour suivre aussi tous les matchs
+d'Analyse Verdict qui ont un pari : `["verdict", "categories"]` (Catégories restent alors en premier). Chaque ligne
+du registre porte `onglets`.
 
 | Passage | Quand | Matchs |
 |---|---|---|
-| `veille` | chaque jour à 17 h 41 UTC | matchs à venir du lendemain qui ont au moins un pari sur Analyse Verdict ; ceux de Catégories (et Best sélection) d'abord, puis par heure de coup d'envoi |
-| `avant_match` | toutes les heures (minute 23) | matchs de Catégories (et Best sélection) dont le coup d'envoi est dans 60 à 150 min, au moment où sortent les compositions officielles |
+| `veille` | chaque jour à 17 h 41 UTC | matchs à venir du lendemain présents dans l'onglet Catégories, par heure de coup d'envoi |
+| `avant_match` | toutes les heures (minute 23) | les mêmes matchs, quand le coup d'envoi est dans 60 à 150 min, au moment où sortent les compositions officielles |
 
-Mesuré sur la page du 10/12/2026 : 48 matchs le 11/12 (dont 23 de Catégories), 167 le samedi 12/12 (dont 82).
-Un samedi chargé : environ 167 + 82 ≈ 250 requêtes, sous le plafond de 400. Si le plafond est atteint, l'ordre de la
-veille garantit que Catégories et Best sélection passent en premier.
+Mesuré sur la page du 10/12/2026 : 23 matchs le 11/12, 82 le samedi 12/12. Un samedi chargé : environ 82 + 82 ≈ 165
+requêtes par jour, contre environ 250 avec tout Analyse Verdict.
 Un match déjà collecté (`ok` ou `introuvable`) dans un passage n'est pas recollecté ; un échec l'est au passage suivant.
 
 ## Vérification : la citation ne suffit pas

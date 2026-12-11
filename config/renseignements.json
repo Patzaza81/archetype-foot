@@ -3,10 +3,12 @@
   "modele": "gemini-2.5-flash",
   "plafond_requetes_jour": 400,
   "fuseau_du_quota": "America/Los_Angeles",
-  "pause_entre_requetes_secondes": 7,
+  "pause_entre_requetes_secondes": 13,
+  "attente_max_secondes": 120,
   "delai_reponse_gemini_secondes": 120,
   "delai_page_source_secondes": 20,
   "taille_max_page_octets": 3000000,
   "avant_match_fenetre_minutes": [60, 150],
-  "page_verdict": "data/verif_pronostics/page_verif.json"
+  "page_verdict": "data/verif_pronostics/page_verif.json",
+  "onglets_suivis": ["categories"]
 }
