@@ -179,3 +179,41 @@ def test_config_reelle_coherente():
     cfg = CF.charger_config()
     assert cfg["onglets_suivis"] == ["categories"]
     assert all(isinstance(v, int) and v > 0 for v in cfg["ligues"].values())
+
+
+def test_page_garde_la_derniere_lecture_avant_le_coup_d_envoi(tmp_path):
+    lire = _lecteur({"/leagues/47/fixtures/x": (LIGUE, None),
+                     "/matches/leeds-united-vs-liverpool/2f6tdb#1": (_page_match(titulaires=("A", "B")), None)})
+    CF.collecter([MATCH], "veille", CFG, lire=lire, maintenant=lambda: datetime.datetime(2026, 12, 11, 18, 0, tzinfo=UTC),
+                 dossier=tmp_path, dormir=lambda s: None)
+    lire2 = _lecteur({"/leagues/47/fixtures/x": (LIGUE, None),
+                      "/matches/leeds-united-vs-liverpool/2f6tdb#1": (_page_match(titulaires=("A", "C")), None)})
+    CF.collecter([MATCH], "avant_match", CFG, lire=lire2,
+                 maintenant=lambda: datetime.datetime(2026, 12, 12, 13, 30, tzinfo=UTC), dossier=tmp_path, dormir=lambda s: None)
+    # lecture après le coup d'envoi : jamais affichée
+    lire3 = _lecteur({"/leagues/47/fixtures/x": (LIGUE, None),
+                      "/matches/leeds-united-vs-liverpool/2f6tdb#1": (_page_match(titulaires=("Z", "Y")), None)})
+    CF.collecter([dict(MATCH)], "veille", CFG, lire=lire3,
+                 maintenant=lambda: datetime.datetime(2026, 12, 12, 15, 10, tzinfo=UTC), dossier=tmp_path / "x", dormir=lambda s: None)
+    for l in R.lire("2026-12-12", tmp_path / "x"):
+        R.ajouter([dict(l, passage="avant_match", consulte_le="2026-12-12T15:10:00Z")], "2026-12-12", tmp_path)
+    p = CF.page(tmp_path, maintenant=datetime.datetime(2026, 12, 12, 16, 0, tzinfo=UTC))
+    m = p["matchs"]["m1"]
+    assert m["passage"] == "avant_match" and m["equipes"]["domicile"]["titulaires"] == ["A", "C"]
+    assert m["equipes"]["exterieur"]["absents"][0]["joueur"] == "Daniel James"
+    assert json.loads((tmp_path / "page.json").read_text(encoding="utf-8")) == p
+    # rien de neuf : le fichier n'est pas réécrit
+    assert CF.page(tmp_path, maintenant=datetime.datetime(2026, 12, 12, 17, 0, tzinfo=UTC))["genere_le"] == p["genere_le"]
+    # au-delà de JOURS_PAGE jours : le match sort de la page
+    assert CF.page(tmp_path, maintenant=datetime.datetime(2026, 12, 20, 0, 0, tzinfo=UTC))["matchs"] == {}
+
+
+def test_page_verdict_affiche_sans_toucher_aux_paris():
+    import pathlib
+    js = (pathlib.Path(__file__).resolve().parent.parent / "archetype_verif.js").read_text(encoding="utf-8")
+    assert "data/renseignements/fotmob/page.json" in js and "blocRens(m)" in js and "resumeRens(m)" in js
+    # le bloc FotMob n'entre dans aucun calcul de sélection
+    for f in ("function calculerBestSelection", "function scoreBest", "function candidatBest", "function top20"):
+        debut = js.index(f)
+        corps = js[debut: js.index("\nfunction ", debut + 10)]
+        assert "RENS" not in corps

@@ -12,9 +12,9 @@ on:
   workflow_dispatch:
     inputs:
       passage:
-        description: "veille, avant_match, controle ou bilan"
+        description: "veille, avant_match, controle, bilan ou page"
         type: choice
-        options: [veille, avant_match, controle, bilan]
+        options: [veille, avant_match, controle, bilan, page]
         default: veille
       date:
         description: "date des matchs AAAA-MM-JJ (vide = lendemain pour veille, veille pour controle)"
@@ -66,6 +66,7 @@ jobs:
         run: |
           python -m renseignements.collecte_fotmob --passage "$PASSAGE" ${DATE:+--date "$DATE"} ${MAX:+--max "$MAX"}
           if [ "$PASSAGE" != "bilan" ]; then python -m renseignements.collecte_fotmob --passage bilan > /dev/null; fi
+          python -m renseignements.collecte_fotmob --passage page
 
       - name: Publier data/renseignements/fotmob
         run: |

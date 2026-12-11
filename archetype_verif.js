@@ -1,6 +1,11 @@
 // Page « Vérification des pronostics » : affiche data/verif_pronostics/page_verif.json (écrit par verif_pronostic.py page). Lecture seule : AUCUN calcul ici.
 "use strict";
 const VF_URL = "data/verif_pronostics/page_verif.json";
+// Absents et compositions FotMob (Patrick, 11/12/2026 : « les informations reçues doivent intégrer les différents matchs respectifs »).
+// AFFICHAGE seulement : rien ici ne touche aux paris, aux notes ni aux sélections. Lu d'abord sur GitHub (à jour sans attendre un
+// déploiement du site), sinon sur le site. Fichier écrit par renseignements/collecte_fotmob.py (passage « page »).
+const RENS_URLS = ["https://raw.githubusercontent.com/Patzaza81/archetype-foot/main/data/renseignements/fotmob/page.json", "data/renseignements/fotmob/page.json"];
+let RENS = {};
 const e = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = (x) => (x != null && Number.isFinite(Number(x)) ? Number(x) : null);
 const fr = (x, d) => (num(x) == null ? "—" : Number(x).toFixed(d == null ? 2 : d).replace(".", ","));
@@ -307,13 +312,41 @@ function derniers(m) {
   const ensExt = { dom: li(L("ext_dom"), true), ext: li(L("ext"), false), h2h: h2h.map((x) => ({ date: x.date, adv: m.domicile, marques: x.encaisses, encaisses: x.marques, dom: !x.domicile })) };
   return `<div class="om-bloc"><div class="om-bloc-titre">Derniers matchs</div><div class="om-dm-grille">${eq(m.domicile, "dom", ensDom)}${eq(m.exterieur, "ext", ensExt)}</div></div>`;
 }
+const MOIS = { January: "janvier", February: "février", March: "mars", April: "avril", May: "mai", June: "juin", July: "juillet", August: "août", September: "septembre", October: "octobre", November: "novembre", December: "décembre" };
+function retourFr(t) {          // texte de FotMob traduit quand sa forme est connue, sinon laissé tel quel
+  if (!t) return "";
+  const m = String(t).match(/^(Early|Mid|Late)\s+(\w+)\s+(\d{4})$/);
+  if (m && MOIS[m[2]]) return `${{ Early: "début", Mid: "mi-", Late: "fin" }[m[1]]}${m[1] === "Mid" ? "" : " "}${MOIS[m[2]]} ${m[3]}`;
+  const fixes = { "Back in training": "de retour à l'entraînement", "Doubtful": "incertain", "Unknown": "inconnu", "Few weeks": "quelques semaines", "Few days": "quelques jours" };
+  return fixes[t] || t;
+}
+const TYPE_ABSENT = { injury: "Blessé", suspension: "Suspendu", international_duty: "En sélection" };
+const TYPE_COMPO = { predicted: "Composition probable", lastStarting11: "Dernier onze aligné (pas une prévision)", standard: "Composition officielle" };
+function resumeRens(m) {       // une ligne sur la carte repliée
+  const r = RENS[m.match_id]; if (!r || !r.equipes) return "";
+  const n = (c) => ((r.equipes[c] || {}).absents || []).length;
+  return `<div class="om-info om-rens-resume">Absents (FotMob) : ${e(m.domicile)} <b>${n("domicile")}</b> · ${e(m.exterieur)} <b>${n("exterieur")}</b>${r.type_composition === "predicted" ? " · composition probable publiée" : ""}</div>`;
+}
+function blocRens(m) {
+  const r = RENS[m.match_id]; if (!r || !r.equipes) return "";
+  const eq = (c, nom) => {
+    const t = r.equipes[c] || {}, A = t.absents || [], tit = t.titulaires || [];
+    const abs = A.length ? `<ul class="om-rens-liste">${A.map((a) => `<li><span class="om-rens-joueur">${e(a.joueur)}</span><span class="om-rens-type">${e(TYPE_ABSENT[a.type] || a.type || "Absent")}</span>${a.retour_prevu ? `<span class="om-rens-retour">retour : ${e(retourFr(a.retour_prevu))}</span>` : ""}</li>`).join("")}</ul>` : `<p class="om-vide">Aucun absent publié par FotMob (ce n'est pas la preuve d'un effectif complet).</p>`;
+    const compo = tit.length ? `<div class="om-rens-compo"><b>${e(TYPE_COMPO[r.type_composition] || "Composition")}</b>${t.formation ? ` (${e(t.formation)})` : ""} : ${tit.map(e).join(" · ")}</div>` : `<div class="om-rens-compo">Composition non publiée.</div>`;
+    return `<div class="om-dm-eq"><div class="om-dm-tete"><span class="om-dm-nom">${e(nom)}</span></div>${abs}${compo}</div>`;
+  };
+  const lu = r.consulte_le ? new Date(r.consulte_le) : null;
+  const quand = lu && !Number.isNaN(lu.getTime()) ? lu.toLocaleString("fr-FR", { timeZone: "Africa/Douala", dateStyle: "medium", timeStyle: "short" }) : "";
+  return `<div class="om-bloc om-rens"><div class="om-bloc-titre">Absents et composition (FotMob)</div><div class="om-dm-grille">${eq("domicile", m.domicile)}${eq("exterieur", m.exterieur)}</div>` +
+    `<p class="om-rens-source">Lu ${quand ? `le ${e(quand)} (heure du Cameroun), ` : ""}avant le coup d'envoi · <a href="https://www.fotmob.com${e(String(r.lien || "").split("#")[0])}" target="_blank" rel="noopener noreferrer">page FotMob</a> · information affichée seulement : elle ne change aucun pronostic.</p></div>`;
+}
 function carte(m, onglet) {
   const h = horaire(m.coup_d_envoi_utc), fin = m.statut === "termine" && m.resultat;
   const section = document.createElement("section"); section.className = "ax-carte ax-replie"; section.setAttribute("aria-expanded", "false");
-  let corps = resume(m, onglet); if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
+  let corps = resume(m, onglet) + resumeRens(m); if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
   section.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${e(m.domicile)}</span><div class="ax-horaire"><strong>${fin ? e(m.resultat.buts_dom + " - " + m.resultat.buts_ext) : e(h.heure)}</strong><span>${e(h.date)}</span></div><span class="ax-equipe ax-ext">${e(m.exterieur)}</span></div>` +
     `<div class="ax-match-bas"><p class="ax-competition">${e(String(m.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
-    `<div class="om-corps">${corps}</div><details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${listes(m, onglet)}${tableau(m)}${derniers(m)}</div></details>`;
+    `<div class="om-corps">${corps}</div><details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${listes(m, onglet)}${blocRens(m)}${tableau(m)}${derniers(m)}</div></details>`;
   section.addEventListener("click", (ev2) => {
     const bo = ev2.target.closest(".om-onglet");
     if (bo) {
@@ -389,3 +422,6 @@ function affiche(d) {
 })();
 fetch(`${VF_URL}?t=${Date.now()}`, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(affiche)
   .catch((err) => { document.getElementById("maj").textContent = "Données indisponibles : aucune valeur n'est affichée."; console.error(err); });
+// Renseignements FotMob : chargés à part ; s'ils manquent, la page reste exactement la même.
+const lireRens = (i) => (i >= RENS_URLS.length ? Promise.resolve(null) : fetch(`${RENS_URLS[i]}?t=${Date.now()}`, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => lireRens(i + 1)));
+lireRens(0).then((d) => { if (!d || !d.matchs) return; RENS = d.matchs; if (DONNEES) rendu(DONNEES); });
