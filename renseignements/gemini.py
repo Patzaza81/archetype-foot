@@ -24,6 +24,12 @@ class ErreurGemini(Exception):
     """Réponse inutilisable (erreur HTTP autre que le quota, réponse vide ou bloquée)."""
 
 
+class ErreurConfiguration(ErreurGemini):
+    """HTTP 400, 401, 403 ou 404 : modèle retiré, clé refusée, requête refusée. Toutes les requêtes suivantes
+    échoueraient de la même façon : on arrête le passage (constat du 11/12/2026 : « gemini-2.5-flash is no longer
+    available to new users »)."""
+
+
 class QuotaEpuise(ErreurGemini):
     """HTTP 429. `par_minute` : refus du quota par minute (on peut attendre `attente` secondes) ; sinon quota du jour
     ou cause inconnue (on s'arrête). `limite` : la valeur du quota annoncée par Google (pour régler le plafond)."""
@@ -111,7 +117,8 @@ def appeler(prompt: str, cle: str, modele: str, delai: float = 120, session: Any
         raise lire_refus_quota(r.text)
     if r.status_code != 200:
         # Le message d'erreur de Google ne contient pas la clé ; on n'en garde que le début.
-        raise ErreurGemini(f"HTTP {r.status_code} : {r.text[:300]}")
+        classe = ErreurConfiguration if r.status_code in (400, 401, 403, 404) else ErreurGemini
+        raise classe(f"HTTP {r.status_code} : {r.text[:300]}")
     try:
         donnees = r.json()
     except ValueError as e:

@@ -118,9 +118,10 @@ def collecter(matchs: list[dict], passage: str, cfg: dict[str, Any], appeler: Ca
                                                       cfg["taille_max_page_octets"]))
     quota = R.Quota(cfg["plafond_requetes_jour"], cfg["fuseau_du_quota"], dossier)
     bilan = {"passage": passage, "matchs": len(matchs), "requetes": 0, "deja_collectes": 0, "commences": 0,
-             "ok": 0, "introuvable": 0, "erreur": 0, "reponse_illisible": 0, "quota": 0, "faits": 0,
+             "ok": 0, "introuvable": 0, "erreur": 0, "reponse_illisible": 0, "quota": 0, "arrete": 0, "faits": 0,
              "verifies": 0, "transmissibles": 0}
     arret: str | None = None
+    nature_arret: str | None = None
     premiere = True
     for m in matchs:
         if R.deja_collecte(m["match_id"], passage, m["date"], dossier):
@@ -131,11 +132,12 @@ def collecter(matchs: list[dict], passage: str, cfg: dict[str, Any], appeler: Ca
             bilan["commences"] += 1
             continue
         if arret is None and quota.restantes(t) <= 0:
-            arret = "plafond quotidien atteint"
+            arret, nature_arret = "plafond quotidien atteint", "quota"
         if arret:
-            R.ajouter([{"type": "collecte", **_base(m, passage, cfg, _iso(t)), "resultat": "quota", "raison": arret}],
+            res = "quota" if nature_arret == "quota" else "arrete"
+            R.ajouter([{"type": "collecte", **_base(m, passage, cfg, _iso(t)), "resultat": res, "raison": arret}],
                       m["date"], dossier)
-            bilan["quota"] += 1
+            bilan[res] += 1
             continue
         if not premiere:
             pause(cfg["pause_entre_requetes_secondes"])
@@ -156,7 +158,7 @@ def collecter(matchs: list[dict], passage: str, cfg: dict[str, Any], appeler: Ca
                 rep = appeler(F.consigne(m, passage, _iso(t)))
         except G.QuotaEpuise as e:
             quota.compter(t, quota_atteint=True, limite_google=e.limite)
-            arret = str(e)
+            arret, nature_arret = str(e), "quota"
             R.ajouter([{"type": "collecte", **_base(m, passage, cfg, _iso(maintenant())), "resultat": "quota",
                         "raison": arret}], m["date"], dossier)
             bilan["quota"] += 1
@@ -165,6 +167,8 @@ def collecter(matchs: list[dict], passage: str, cfg: dict[str, Any], appeler: Ca
             R.ajouter([{"type": "collecte", **_base(m, passage, cfg, _iso(maintenant())), "resultat": "erreur",
                         "raison": str(e)}], m["date"], dossier)
             bilan["erreur"] += 1
+            if isinstance(e, G.ErreurConfiguration):       # même cause pour tous les matchs : on n'insiste pas
+                arret, nature_arret = str(e), "configuration"
             continue
         consulte = _iso(maintenant())
         base = _base(m, passage, cfg, consulte)
@@ -193,7 +197,7 @@ def collecter(matchs: list[dict], passage: str, cfg: dict[str, Any], appeler: Ca
         R.ajouter([{**collecte, "resultat": resultat, "faits": len(valides)}] + lignes, m["date"], dossier)
         bilan[resultat] += 1
         bilan["faits"] += len(valides)
-    bilan["arret"] = arret
+    bilan["arret"], bilan["nature_arret"] = arret, nature_arret
     return bilan
 
 
@@ -257,6 +261,8 @@ def main(argv: list[str] | None = None) -> int:
     appeler = lambda p: G.appeler(p, cle, cfg["modele"], cfg["delai_reponse_gemini_secondes"])  # noqa: E731
     bilan = collecter(matchs, a.passage, cfg, appeler, maintenant)
     print("[renseignements] " + json.dumps(bilan, ensure_ascii=False))
+    if bilan["nature_arret"] == "configuration":
+        print(f"::error::Renseignements : passage arrêté, erreur de configuration : {bilan['arret'][:300]}")
     return 0
 
 

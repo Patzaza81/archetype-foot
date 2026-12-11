@@ -438,3 +438,26 @@ def test_modele_non_accessible_aucune_collecte(monkeypatch, tmp_path, capsys):
     assert "::error::" in out and "gemini-4-hydrogen" in out and not sortie.exists()
     assert C.main(["--passage", "modeles"]) == 0
     assert "NON accessible" in capsys.readouterr().out
+
+
+# --- erreur de configuration (constat du 11/12/2026 : modèle retiré pour les nouveaux utilisateurs) ------------------
+
+def test_http_404_est_une_erreur_de_configuration():
+    with pytest.raises(G.ErreurConfiguration):
+        G.appeler("p", "CLE", "gemini-2.5-flash", session=FausseSession(404))
+    with pytest.raises(G.ErreurGemini) as e:
+        G.appeler("p", "CLE", "m", session=FausseSession(500))
+    assert not isinstance(e.value, G.ErreurConfiguration)
+
+
+def test_erreur_de_configuration_arrete_le_passage(tmp_path):
+    appels = []
+
+    def rep(p):
+        appels.append(p)
+        raise G.ErreurConfiguration("HTTP 404 : model no longer available")
+    b = C.collecter([match(i) for i in range(4)], "veille", {**CFG, "plafond_requetes_jour": 10}, rep, horloge(),
+                    lire(), tmp_path)
+    assert len(appels) == 1 and b["erreur"] == 1 and b["arrete"] == 3 and b["quota"] == 0
+    assert b["nature_arret"] == "configuration"
+    assert not R.deja_collecte("m2", "veille", "2026-12-11", tmp_path)     # réessayé une fois la config corrigée
