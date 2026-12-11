@@ -74,6 +74,18 @@ def lignes_absences(html: str) -> list[list[str]]:
     return lignes
 
 
+MARQUES_CONTROLE = ("awswaf", "challenge", "captcha", "cf-chl", "cloudflare", "gokuprops", "are you a robot",
+                    "verify you are human", "access denied")
+
+
+def apercu(code: int, html: str) -> dict[str, Any]:
+    """Ce qu'il faut pour reconnaître la page reçue (contrôle anti-robot ou vraie page), sans la télécharger."""
+    titre = re.search(r"<title[^>]*>(.*?)</title>", html or "", re.S | re.I)
+    bas = (html or "").lower()
+    return {"http": code, "taille": len(html or ""), "titre": " ".join(titre.group(1).split())[:120] if titre else None,
+            "controle_anti_robot": [m for m in MARQUES_CONTROLE if m in bas]}
+
+
 def lire(url: str, session: Any) -> tuple[int, str]:
     try:
         r = session.get(url, headers=ENTETE, timeout=30)
@@ -101,7 +113,8 @@ def sonder(matchs: list[dict], sortie: Path, session: Any = None, pause: Callabl
             fichier = f"{m['match_id']}_{cote}_recherche.html"
             (sortie / fichier).write_text(html, encoding="utf-8")
             clubs = clubs_de_la_recherche(html) if code == 200 else []
-            e.update({"recherche_http": code, "recherche_fichier": fichier, "clubs_trouves": clubs[:5]})
+            e.update({"recherche_http": code, "recherche_fichier": fichier, "clubs_trouves": clubs[:5],
+                      "recherche_apercu": apercu(code, html)})
             if clubs:
                 c = clubs[0]
                 pause(attente)
@@ -110,6 +123,7 @@ def sonder(matchs: list[dict], sortie: Path, session: Any = None, pause: Callabl
                 fichier = f"{m['match_id']}_{cote}_absences.html"
                 (sortie / fichier).write_text(html, encoding="utf-8")
                 e.update({"club_retenu": c, "absences_url": url, "absences_http": code, "absences_fichier": fichier,
+                          "absences_apercu": apercu(code, html),
                           "lignes": lignes_absences(html) if code == 200 else []})
             res["equipes"][cote] = e
         resume["matchs"].append(res)
@@ -133,6 +147,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {cote:9} {e['nom']!r} : recherche HTTP {e['recherche_http']}, club retenu "
                   f"{club.get('texte')!r} (id {club.get('id')}), page absences HTTP {e.get('absences_http')}, "
                   f"{len(e.get('lignes') or [])} ligne(s)")
+            for k in ("recherche_apercu", "absences_apercu"):
+                if e.get(k):
+                    print(f"      {k} : {json.dumps(e[k], ensure_ascii=False)}")
             for l in (e.get("lignes") or [])[:12]:
                 print("      | " + " | ".join(l)[:220])
     return 0
