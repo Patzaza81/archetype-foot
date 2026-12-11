@@ -10,7 +10,8 @@ Code `renseignements/` · réglages `config/renseignements.json` · registre `da
 > details ») ; `gemini-2.5-flash` est fermé aux nouveaux utilisateurs (HTTP 404). Sans recherche, Gemini est gratuit
 > mais invente (il a donné le « 21 mai 2024 » et le « 11 avril 2025 » comme date du jour). Piste suivante, décidée
 > par Patrick le 11/12/2026 : lire directement les pages « blessures et suspensions » de Transfermarkt
-> (`renseignements/sonde_transfermarkt.py`, essai en lecture seule, voir `docs/CLAUDE_DATA.md`).
+> (`renseignements/sonde_transfermarkt.py`, essai en lecture seule, voir `docs/CLAUDE_DATA.md`) : refusée (HTTP 202,
+> page vide). **Remplacé le 11/12/2026 par la lecture des pages FotMob : `docs/RENSEIGNEMENTS_FOTMOB.md`.**
 
 ## Pourquoi
 
