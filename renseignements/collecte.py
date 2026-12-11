@@ -17,6 +17,7 @@ boucle. La limite annoncée par Google est gardée dans `data/renseignements/quo
     python -m renseignements.collecte --passage veille [--date AAAA-MM-JJ] [--max N] [--essai]
     python -m renseignements.collecte --passage avant_match
     python -m renseignements.collecte --passage modeles        # modèles accessibles à la clé (aucun quota consommé)
+    python -m renseignements.collecte --passage diagnostic [--modele M]   # 2 requêtes : sans / avec recherche Google
 """
 from __future__ import annotations
 
@@ -201,6 +202,28 @@ def collecter(matchs: list[dict], passage: str, cfg: dict[str, Any], appeler: Ca
     return bilan
 
 
+def diagnostic(cfg: dict[str, Any], appeler: Callable = None) -> int:
+    """Deux petites requêtes sur le modèle réglé : sans puis avec la recherche Google. Affiche la réponse exacte de
+    Google (jamais la clé). Sert à savoir ce que le niveau gratuit permet vraiment. Compte 2 requêtes au quota, même
+    si le quota du jour est marqué atteint : c'est justement ce qu'on veut comprendre."""
+    cle = G.cle_api()
+    if not cle:
+        print("[renseignements] GEMINI_API_KEY absente.")
+        return 1
+    appeler = appeler or (lambda recherche: G.appeler("Réponds seulement : OK. Quel jour sommes-nous ?", cle,
+                                                      cfg["modele"], 60, recherche=recherche))
+    quota = R.Quota(cfg["plafond_requetes_jour"], cfg["fuseau_du_quota"])
+    for recherche in (False, True):
+        quota.compter(datetime.datetime.now(datetime.timezone.utc))
+        libelle = f"{cfg['modele']} {'AVEC' if recherche else 'sans'} recherche Google"
+        try:
+            r = appeler(recherche)
+            print(f"[diagnostic] {libelle} : OK, {len(r.sources)} source(s) d'ancrage, texte : {r.texte[:120]!r}")
+        except G.ErreurGemini as e:
+            print(f"[diagnostic] {libelle} : REFUS ({type(e).__name__}) {str(e)[:600]}")
+    return 0
+
+
 def afficher_modeles(cfg: dict[str, Any]) -> int:
     cle = G.cle_api()
     if not cle:
@@ -221,14 +244,19 @@ def afficher_modeles(cfg: dict[str, Any]) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--passage", choices=PASSAGES + ("modeles",), required=True)
+    ap.add_argument("--passage", choices=PASSAGES + ("modeles", "diagnostic"), required=True)
+    ap.add_argument("--modele", help="remplace le modèle de la config pour ce lancement")
     ap.add_argument("--date", help="veille : date des matchs (AAAA-MM-JJ), par défaut demain (heure de Paris)")
     ap.add_argument("--max", type=int, help="nombre maximal de matchs")
     ap.add_argument("--essai", action="store_true", help="aucun appel : affiche la sélection et la première consigne")
     a = ap.parse_args(argv)
     cfg = charger_config()
+    if a.modele:
+        cfg = {**cfg, "modele": a.modele}
     if a.passage == "modeles":
         return afficher_modeles(cfg)
+    if a.passage == "diagnostic":
+        return diagnostic(cfg)
     maintenant = lambda: datetime.datetime.now(datetime.timezone.utc)  # noqa: E731
     t = maintenant()
     matchs = selection_veille(cfg, t, a.date) if a.passage == "veille" else selection_avant_match(cfg, t)
