@@ -4,6 +4,14 @@ Code `renseignements/` · réglages `config/renseignements.json` · registre `da
 `.github/workflows/renseignements.yml` · tests `tests/test_renseignements.py` · audit préalable
 `docs/AUDIT_COLLECTEUR_GEMINI.md` · décision `docs/CLAUDE_DATA.md` (10/12/2026).
 
+> **État au 11/12/2026 : EN PAUSE** (workflow `renseignements.yml` désactivé sur GitHub). Premiers essais réels : sur le
+> compte gratuit, la recherche Google de l'API est refusée sur tous les modèles essayés (`gemini-3.5-flash-lite`,
+> `gemini-3.1-flash-lite`, `gemini-flash-latest`, `gemini-4-hydrogen` : HTTP 429 « check your plan and billing
+> details ») ; `gemini-2.5-flash` est fermé aux nouveaux utilisateurs (HTTP 404). Sans recherche, Gemini est gratuit
+> mais invente (il a donné le « 21 mai 2024 » et le « 11 avril 2025 » comme date du jour). Piste suivante, décidée
+> par Patrick le 11/12/2026 : lire directement les pages « blessures et suspensions » de Transfermarkt
+> (`renseignements/sonde_transfermarkt.py`, essai en lecture seule, voir `docs/CLAUDE_DATA.md`).
+
 ## Pourquoi
 
 Les moteurs ne connaissent que les matchs passés. Ils ignorent qu'un attaquant est blessé, qu'un défenseur est
