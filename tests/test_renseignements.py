@@ -491,3 +491,4 @@ def test_diagnostic_essaie_sans_puis_avec_recherche(monkeypatch, tmp_path, capsy
     out = capsys.readouterr().out
     assert vus == [False, True] and "sans recherche Google : OK" in out and "AVEC recherche Google : REFUS" in out
     assert "limit: 0" in out and "CLE" not in out
+    assert json.loads((tmp_path / "quota.json").read_text())["requetes"] == 2     # jamais le vrai data/renseignements
