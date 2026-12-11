@@ -7,7 +7,10 @@ Passages (une page de championnat par compétition et par passage, puis une page
 - `veille` : matchs de Catégories du lendemain (composition PROBABLE, absents) ;
 - `avant_match` : matchs de Catégories dont le coup d'envoi est dans `avant_match_fenetre_minutes` ;
 - `controle` : le lendemain, la composition OFFICIELLE des matchs déjà trouvés, pour mesurer la probable ;
-- `bilan` : `data/renseignements/fotmob/bilan.json`.
+- `bilan` : `data/renseignements/fotmob/bilan.json` ;
+- `page` : `data/renseignements/fotmob/page.json`, lu par la page Analyse Verdict (`archetype_verif.js`) pour afficher
+  sur la carte de chaque match ses absents et sa composition (décision de Patrick du 11/12/2026 : « les informations
+  reçues doivent intégrer les différents matchs respectifs »). AFFICHAGE seulement : aucun moteur ne lit ces données.
 
 Registre en ajout seulement `data/renseignements/fotmob/AAAA-MM-JJ.jsonl` (date du match) : une ligne par match et par
 passage, même sans résultat. Une ligne n'est « transmissible » que si elle a été lue AVANT le coup d'envoi.
@@ -16,6 +19,7 @@ passage, même sans résultat. Une ligne n'est « transmissible » que si elle a
     python -m renseignements.collecte_fotmob --passage avant_match
     python -m renseignements.collecte_fotmob --passage controle [--date AAAA-MM-JJ]
     python -m renseignements.collecte_fotmob --passage bilan
+    python -m renseignements.collecte_fotmob --passage page
 """
 from __future__ import annotations
 
@@ -35,7 +39,8 @@ from renseignements import registre as R
 
 FICHIER_CONFIG = Path("config/fotmob.json")
 DOSSIER = Path("data/renseignements/fotmob")
-PASSAGES = ("veille", "avant_match", "controle", "bilan")
+PASSAGES = ("veille", "avant_match", "controle", "bilan", "page")
+JOURS_PAGE = 4          # la page garde les matchs des 4 derniers jours et tous ceux à venir
 
 
 def charger_config(fichier: Path = FICHIER_CONFIG) -> dict[str, Any]:
@@ -150,6 +155,35 @@ def controler(date_match: str, cfg: dict[str, Any], lire: FM.Lecteur | None = No
     return compte
 
 
+def page(dossier: Path = DOSSIER, maintenant: datetime.datetime | None = None) -> dict[str, Any]:
+    """Par match : la DERNIÈRE lecture transmissible (faite avant le coup d'envoi), jamais une lecture d'après le match."""
+    dossier = Path(dossier)
+    maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc)
+    debut = (maintenant.date() - datetime.timedelta(days=JOURS_PAGE)).isoformat()
+    matchs: dict[str, dict] = {}
+    for f in sorted(dossier.glob("????-??-??.jsonl")):
+        if f.stem < debut:
+            continue
+        for l in R.lire(f.stem, dossier):
+            if l.get("resultat") != "ok" or not l.get("transmissible") or l.get("passage") not in ("veille", "avant_match"):
+                continue
+            if l["consulte_le"] >= matchs.get(l["match_id"], {}).get("consulte_le", ""):
+                matchs[l["match_id"]] = {k: l.get(k) for k in ("consulte_le", "passage", "type_composition", "fournisseur",
+                                                               "lien", "equipes", "coup_d_envoi_utc")}
+    p = {"genere_le": _iso(maintenant), "source": "FotMob (pages publiques)", "matchs": dict(sorted(matchs.items()))}
+    try:
+        ancien = json.loads((dossier / "page.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        ancien = {}
+    if ancien.get("matchs") == p["matchs"]:
+        return ancien                  # rien de neuf : fichier inchangé, donc aucune publication ni aucun déploiement
+    dossier.mkdir(parents=True, exist_ok=True)
+    tmp = dossier / "page.json.tmp"
+    tmp.write_text(json.dumps(p, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    os.replace(tmp, dossier / "page.json")
+    return p
+
+
 def bilan(dossier: Path = DOSSIER) -> dict[str, Any]:
     """Couverture et justesse de la composition annoncée (titulaires annoncés réellement titulaires), séparée par type
     de composition : `predicted` (probable selon FotMob) n'est pas `lastStarting11` (simple dernier onze aligné)."""
@@ -204,6 +238,9 @@ def main(argv: list[str] | None = None) -> int:
     maintenant = datetime.datetime.now(datetime.timezone.utc)
     if a.passage == "bilan":
         print(json.dumps(bilan(), ensure_ascii=False, indent=1))
+        return 0
+    if a.passage == "page":
+        print(f"{len(page()['matchs'])} match(s) dans data/renseignements/fotmob/page.json")
         return 0
     if a.passage == "controle":
         date = a.date or (maintenant.astimezone(ZoneInfo("Europe/Paris")).date() - datetime.timedelta(days=1)).isoformat()

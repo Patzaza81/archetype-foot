@@ -53,6 +53,7 @@ complet » : beaucoup de petits championnats n'ont aucune donnée d'absence.
 | `avant_match` | chaque heure à 29 | Catégories, coup d'envoi dans 60 à 150 min |
 | `controle` | 6 h 13 | matchs trouvés la veille : composition officielle, une fois le match terminé |
 | `bilan` | après chaque passage | `data/renseignements/fotmob/bilan.json` |
+| `page` | après chaque passage | `data/renseignements/fotmob/page.json` (cartes d'Analyse Verdict) |
 
 Volume : une page par championnat présent et une page par match, pause de 2 s entre deux pages
 (`pause_entre_pages_secondes`). Un match déjà lu (`ok` ou `introuvable`) n'est pas relu au même passage.
@@ -71,8 +72,24 @@ chaque type de composition (`predicted`, `lastStarting11`…) le nombre de titul
 transmissible) réellement titulaires dans la composition officielle. Tout rapport annonce le nombre de matchs et la
 période.
 
-**Mode mesure : rien n'alimente les moteurs.** Tout branchement (affichage sur la page, filtre, note) = nouvelle
-décision de Patrick.
+**Rien n'alimente les moteurs.** Aucun pari, aucune note, aucune sélection ne lit ces données ; tout usage dans un
+calcul (filtre, note, exclusion) = nouvelle décision de Patrick, après mesure.
+
+## Affichage sur les cartes (Patrick, 11/12/2026)
+
+« Les informations reçues doivent intégrer les différents matchs respectifs. » Le passage `page` écrit
+`data/renseignements/fotmob/page.json` : par match d'ARCHETYPE (`match_id`), la DERNIÈRE lecture transmissible (faite
+avant le coup d'envoi), matchs des 4 derniers jours et à venir (`JOURS_PAGE`). Le fichier n'est réécrit que s'il
+change (pas de publication ni de déploiement inutile chaque heure).
+
+La page Analyse Verdict (`archetype_verif.js`) le lit sur GitHub (à jour sans attendre un déploiement du site), sinon
+sur le site ; s'il manque, la page reste exactement la même. Sur la carte de chaque match concerné :
+- carte repliée : « Absents (FotMob) : équipe A n · équipe B n » ;
+- carte dépliée : bloc « Absents et composition (FotMob) » : chaque absent (Blessé, Suspendu, retour prévu traduit),
+  la composition avec son type (« Composition probable », « Dernier onze aligné (pas une prévision) »), l'heure de
+  lecture et le lien vers la page FotMob, avec la mention « information affichée seulement : elle ne change aucun
+  pronostic ».
+Seuls les matchs de l'onglet Catégories sont lus : les autres cartes n'ont pas ce bloc.
 
 ## Commandes
 
@@ -80,4 +97,5 @@ décision de Patrick.
     python -m renseignements.collecte_fotmob --passage avant_match
     python -m renseignements.collecte_fotmob --passage controle [--date AAAA-MM-JJ]
     python -m renseignements.collecte_fotmob --passage bilan
+    python -m renseignements.collecte_fotmob --passage page
     python -m renseignements.fotmob_ligues [--catalogue catalogue.json]   # compléter la table des championnats
