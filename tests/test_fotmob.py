@@ -211,7 +211,7 @@ def test_page_garde_la_derniere_lecture_avant_le_coup_d_envoi(tmp_path):
 def test_page_verdict_affiche_sans_toucher_aux_paris():
     import pathlib
     js = (pathlib.Path(__file__).resolve().parent.parent / "archetype_verif.js").read_text(encoding="utf-8")
-    assert "data/renseignements/fotmob/page.json" in js and "blocRens(m)" in js and "resumeRens(m)" in js
+    assert "renseignements/fotmob/page.json" in js and "blocRens(m)" in js and "resumeRens(m)" in js   # code de la page, pas data
     # le bloc FotMob n'entre dans aucun calcul de sélection
     for f in ("function calculerBestSelection", "function scoreBest", "function candidatBest", "function top20"):
         debut = js.index(f)
