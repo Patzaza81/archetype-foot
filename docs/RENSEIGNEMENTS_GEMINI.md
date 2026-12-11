@@ -23,9 +23,12 @@ des chantiers de collecte classique (voir l'audit), pas des tâches pour Gemini.
 
 - Clé créée dans Google AI Studio, sur un projet **sans facturation**, rangée dans le secret GitHub `GEMINI_API_KEY`.
   Ne jamais activer la facturation sur ce projet : il passerait au niveau payant.
-- Modèle `gemini-2.5-flash` (`config/renseignements.json`). Selon les sources consultées le 10/12/2026, la recherche
-  Google y est gratuite jusqu'à environ 500 requêtes par jour, et elle ne l'est pas pour Gemini 3. À confirmer dans
-  AI Studio : la page officielle n'a pas pu être lue.
+- Modèle `gemini-3.5-flash-lite` (`config/renseignements.json`), celui que Google recommande. Constat du
+  11/12/2026, premier essai réel : `gemini-2.5-flash` figure dans la liste des modèles mais répond « no longer
+  available to new users » (HTTP 404). La gratuité de la recherche Google sur ce modèle se vérifie au premier essai :
+  un refus de facturation ou de quota arrête le passage, rien n'est payé.
+- Erreur de configuration (HTTP 400, 401, 403, 404 : modèle retiré, clé refusée) : le passage s'arrête dès la
+  première requête, matchs restants notés `arrete` (réessayés au passage suivant), annotation « error » dans Actions.
 - **Une requête par match et par passage** (les deux équipes ensemble). Plafond `plafond_requetes_jour` = 400,
   compté dans le fuseau du Pacifique, où Google remet le quota à zéro (`data/renseignements/quota.json`).
 - Le facteur limitant est le **nombre de requêtes** (par jour et par minute), pas les tokens : une requête du
