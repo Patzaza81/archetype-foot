@@ -3,7 +3,8 @@
 Même structure que Sigma et Élites : décision gelée AVANT le coup d'envoi dans un journal en ajout seul, résultats réels réglés ensuite,
 page lue telle quelle par le navigateur (aucun calcul côté page).
 Deux cas de la matrice (Patrick, 12/12/2026 : deux onglets, le travail passé n'est pas annulé), chacun son journal et sa page :
-« buts » (`data/pat_selection/buts/`) et « points » (`data/pat_selection/points/`). L'ancien `data/pat_selection/journal.jsonl`
+« buts » (`data/pat_selection/buts/`) et « points » (`data/pat_selection/points/`) ; et un troisième onglet « robustes »
+(`data/pat_selection/robustes/`, `robuste.py`) : les pronostics des deux onglets qui passent toutes les épreuves. L'ancien `data/pat_selection/journal.jsonl`
 (les deux règles mêlées) est conservé tel quel et n'est plus écrit : ses lignes ont été recopiées, chacune dans le journal de sa règle.
 - geler()     : pour chaque match à venir de l'archive (tous les matchs ; marque « categories » pour ceux de l'onglet Catégories), étude de la matrice
                 (`matrice.evaluer`) avec les cotes BetPawa du dernier run ; AJOUT d'une ligne « pronostic » au journal
@@ -25,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 from . import matrice as M
+from . import robuste as R
 
 ROOT = Path(M.RACINE)
 DOSSIER = ROOT / "data" / "pat_selection"
@@ -77,11 +79,11 @@ def charger_archive() -> dict[str, dict[str, Any]]:
 
 def fiche(x: dict[str, Any], e: dict[str, Any]) -> dict[str, Any]:
     """Ce qui est gelé et affiché pour un match : tout ce qu'il faut pour auditer la décision."""
-    paris = [{k: r[k] for k in ("marche", "libelle", "cote", "reussis", "matchs", "taux")} for r in e["marches"] if r["admis"]]
+    paris = [{k: r[k] for k in ("marche", "libelle", "cote", "reussis", "matchs", "taux", "pire", "onglets", "epreuves") if k in r} for r in e["marches"] if r["admis"]]
     return {"match_id": str(x.get("match_id")), "jour": x["date"], "heure": x.get("heure_cameroun"), "coup_d_envoi_utc": x.get("coup_d_envoi_utc"),
             "competition": x.get("competition"), "domicile": x["domicile"], "exterieur": x["exterieur"], "statut": "retenu" if paris else "ecarte",
             "paris": paris, "profil": e["profil"], "conditions": e["conditions"], "matchs_historiques": e["matchs"], "n_dom": e["n_dom"], "n_ext": e["n_ext"],
-            "marches": [{k: r[k] for k in ("marche", "reussis", "taux", "retenu", "cote", "admis")} for r in e["marches"]],
+            "marches": [{k: r[k] for k in ("marche", "reussis", "taux", "retenu", "cote", "admis", "onglets", "pire", "echecs") if k in r} for r in e["marches"]],
             "exemples": e["exemples"]}
 
 
@@ -115,7 +117,7 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         ko = _ko(x.get("coup_d_envoi_utc"))
         if ko is None or ko <= maintenant or (x.get("score") or {}).get("buts_dom") is not None or x.get("absent_de_la_collecte"):
             continue
-        e = M.evaluer(x, hist, P)
+        e = (R.evaluer if P.get("type") == "robustes" else M.evaluer)(x, hist, P)
         if e is None:                                           # moins de n_min matchs au même lieu : rien de nouveau à geler
             continue
         f = fiche(x, e)
@@ -229,7 +231,7 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
            "variante": P.get("variante"),
-           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre") if k in P} | {"fenetre": M.FENETRE},
+           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas") if k in P} | {"fenetre": M.FENETRE},
            "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES],
            "mesures": dict(M.MESURES),
            "bilan": bilan(lignes),
