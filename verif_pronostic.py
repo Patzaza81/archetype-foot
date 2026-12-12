@@ -550,6 +550,17 @@ def fiche_match(x, maintenant, cfg, totaux=None):
                 if fini: e["gagne"] = bool(TABLE[min(sc["buts_dom"], CAP), min(sc["buts_ext"], CAP), IDX[cat["marche"]]])
                 PC.append(e)
             if PC: CAT = {"mesures": {k: (round(v, 3) if isinstance(v, float) else v) for k, v in mes_c.items()}, "paris": PC}
+    import verif_juste_prix as VJ             # onglet « −3,5 buts » (Patrick, 12/12/2026) : le moins de 3,5 seulement si sa cote BetPawa (>= cote minimale) est au-dessus du juste prix Betfair
+    M35 = None; c35 = cotes_betpawa(x.get("cotes_betpawa") or {}).get(VJ.MARCHE)
+    if c35 is not None and c35 >= cfg["cote_min"]:
+        jp = VJ.evaluer(x, c35)
+        if jp and jp["au_dessus"]:
+            r = constat(x, VJ.MARCHE, c35, cfg)
+            if "A" in r:
+                A, B = r["A"], r["B"]
+                e = {"marche": VJ.MARCHE, "libelle": r["libelle"], "cote": c35, "reussite_dom": [A["reussi"], A["n"]], "reussite_ext": [B["reussi"], B["n"]], "taux": round((A["reussi"] + B["reussi"]) / (A["n"] + B["n"]), 4), "verdict": r["verdict"], "lecture_xg": r["lecture_xg"], "juste_prix": jp}
+                if fini: e["gagne"] = bool(TABLE[min(sc["buts_dom"], CAP), min(sc["buts_ext"], CAP), IDX[VJ.MARCHE]])
+                M35 = {"pari": e}
     arr = lambda u: None if u is None else round(u, 3)
     av = champ["avantage_dom"]
     return {"match_id": x["match_id"], "date": x["date"], "coup_d_envoi_utc": x.get("coup_d_envoi_utc"), "competition": x.get("competition"), "domicile": x["domicile"], "exterieur": x["exterieur"], "statut": statut,
@@ -558,7 +569,7 @@ def fiche_match(x, maintenant, cfg, totaux=None):
             "equipes": {"dom": {k: arr(SA[k]) if isinstance(SA[k], float) else SA[k] for k in ("n", "buts_marques", "buts_encaisses", "xg_cree", "xg_concede", "ecart_xg", "surperformance", "n_xg", "xg_est")},
                         "ext": {k: arr(SB[k]) if isinstance(SB[k], float) else SB[k] for k in ("n", "buts_marques", "buts_encaisses", "xg_cree", "xg_concede", "ecart_xg", "surperformance", "n_xg", "xg_est")},
                         "championnat": {"buts": arr(champ["buts"]), "xg": arr(champ["xg"]), "xg_est": champ["xg_est"], "avantage_dom": arr(av), "matchs": champ["n"]}},
-            "paris": G, "derniers_matchs": derniers_matchs(x), **({"etude": info, "etude_paris": EP} if info else {}), **({"regle_buts": RBL} if RBL else {}), **({"plus15": P15} if P15 and P15["regle_remplie"] else {}), **({"plus25": P25} if P25 else {}), **({"categories": CAT} if CAT else {})}
+            "paris": G, "derniers_matchs": derniers_matchs(x), **({"etude": info, "etude_paris": EP} if info else {}), **({"regle_buts": RBL} if RBL else {}), **({"plus15": P15} if P15 and P15["regle_remplie"] else {}), **({"plus25": P25} if P25 else {}), **({"categories": CAT} if CAT else {}), **({"moins35": M35} if M35 else {})}
 
 def periode_4_jours(ko, maintenant):
     """Fenêtre des 4 jours de la bande de cote 1,24-1,25 : aujourd'hui et les 3 jours suivants (jour de Douala) -> 0 ; un match hors de cette fenêtre (déjà passé, plus tard, sans coup d'envoi) -> None (Patrick, 24/11/2026 : « compter 4 jours à partir d'aujourd'hui »)."""
@@ -636,6 +647,7 @@ def selections_page(d):
         out[(m["match_id"], "plus15")] = [court(m["plus15"]["pari"])] if m.get("plus15") else []
         out[(m["match_id"], "plus25")] = [court(m["plus25"]["pari"])] if m.get("plus25") else []
         out[(m["match_id"], "categories")] = [court(p) for p in (m.get("categories") or {}).get("paris") or []]
+        out[(m["match_id"], "moins35")] = [{**court(m["moins35"]["pari"]), **{k: m["moins35"]["pari"]["juste_prix"][k] for k in ("p_juste", "cote_juste", "ecart", "releve_le")}}] if m.get("moins35") else []   # onglet « −3,5 buts » : juste prix gelé avec le pari
     return out, {m["match_id"]: m for m in d.get("matchs") or []}
 
 def geler_selections(d, maintenant=None, chemin=JOURNAL_SELECTIONS):
@@ -667,9 +679,9 @@ def bilan_selections(chemin=JOURNAL_SELECTIONS, flux=FLUX):
         sc = S.get(mid)
         if sc is None: continue
         for p in r["paris"]:
-            g = out.setdefault(sel, {"paris": 0, "reussis": 0, "cotes": 0.0, "matchs": set(), "jours": set()})
-            g["paris"] += 1; g["reussis"] += bool(TABLE[min(sc["buts_dom"], CAP), min(sc["buts_ext"], CAP), IDX[p["marche"]]]); g["cotes"] += p["cote"]; g["matchs"].add(mid); g["jours"].add(r["date"])
-    return {sel: {"paris": g["paris"], "matchs": len(g["matchs"]), "reussis": g["reussis"], "taux_reel": g["reussis"] / g["paris"], "cote_moyenne": round(g["cotes"] / g["paris"], 3),
+            g = out.setdefault(sel, {"paris": 0, "reussis": 0, "cotes": 0.0, "gain": 0.0, "matchs": set(), "jours": set()}); ok = bool(TABLE[min(sc["buts_dom"], CAP), min(sc["buts_ext"], CAP), IDX[p["marche"]]])
+            g["paris"] += 1; g["reussis"] += ok; g["cotes"] += p["cote"]; g["gain"] += (p["cote"] - 1) if ok else -1.0; g["matchs"].add(mid); g["jours"].add(r["date"])
+    return {sel: {"paris": g["paris"], "matchs": len(g["matchs"]), "reussis": g["reussis"], "taux_reel": g["reussis"] / g["paris"], "cote_moyenne": round(g["cotes"] / g["paris"], 3), "rapport": round(g["gain"] / g["paris"], 4),
                   "du": min(g["jours"]), "au": max(g["jours"])} for sel, g in out.items()}
 
 if __name__ == "__main__":
@@ -679,13 +691,18 @@ if __name__ == "__main__":
     elif cmd == "bilan":
         b = ecrire_bilan(); print(json.dumps({k: {x: round(y, 3) if isinstance(y, float) else y for x, y in v.items()} for k, v in b["par_verdict"].items()}, ensure_ascii=False))
     elif cmd == "page":
+        import verif_juste_prix as VJ, archive_donnees_test as ADT          # onglet « −3,5 buts » : relevé du juste prix des matchs à venir AVANT la page (registre en ajout seulement)
+        maint = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        try: n_jp = VJ.actualiser(ADT.lire_archive(FLUX, maint[:10], None).values(), maint)
+        except Exception as err: n_jp = f"erreur : {err}"                       # réseau ou fichier indisponible : la page garde les relevés déjà enregistrés
         d = page_donnees(JOURS_PASSES_PAGE)
+        d["juste_prix_moins35"] = VJ.resume_page()
         import verif_matrice as VM                                            # matrice de Best sélection (04/12/2026) : recalculée sur les résultats réels à chaque génération ; l'onglet Catégories reste intact
         VM.recalculer(); VM.appliquer(d, VM.matrice_figee()); VM.enregistrer(d, d["genere_le"])      # Best sélection : matrice FIGÉE (Patrick, 05/12/2026) ; la matrice recalculée est seulement écrite, pour lecture
         n = geler_selections(d)        # la page garde 7 jours ; le Top 20 et l'onglet Regles sont geles avant le coup d'envoi
         try: d["bilan_selections"] = bilan_selections()
         except RuntimeError as err: d["bilan_selections"] = {"erreur": str(err)}
-        ecrire_page(d); print(json.dumps({"matchs": d["nb_matchs"], "octets": os.path.getsize(PAGE), "selections_gelees": n}, ensure_ascii=False))
+        ecrire_page(d); print(json.dumps({"matchs": d["nb_matchs"], "octets": os.path.getsize(PAGE), "selections_gelees": n, "releves_juste_prix": n_jp}, ensure_ascii=False))
     elif cmd == "regles":      # audit des regles par marche : gain de chaque regle sur les deux moities des journees (activer ou couper une regle reste une decision, dans config/verif_regles.json)
         import verif_regles as VR
         a = VR.auditer(VR._lignes()); [print(f"{mk:16} {'ACTIVE' if v['actif'] else 'inactive':9} {'tient' if v['tient'] else 'ne tient pas':13} gains par moitié : {[m['gain'] for m in v['moitiés']]} (retenus {[m['retenus'] for m in v['moitiés']]})") for mk, v in a.items()]

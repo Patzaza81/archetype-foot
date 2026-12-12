@@ -271,7 +271,7 @@ class TestGelSelections:
         j = str(tmp_path / "sel.jsonl"); v.geler_selections(self._d(), chemin=j)
         monkeypatch.setattr(p1_page_donnees, "scores", lambda flux: {"m1": {"buts_dom": 2, "buts_ext": 0}})
         b = v.bilan_selections(j)
-        assert b["top20"] == {"paris": 1, "matchs": 1, "reussis": 1, "taux_reel": 1.0, "cote_moyenne": 1.4, "du": "2026-11-20", "au": "2026-11-20"} and b["regles"]["reussis"] == 1
+        assert b["top20"] == {"paris": 1, "matchs": 1, "reussis": 1, "taux_reel": 1.0, "cote_moyenne": 1.4, "rapport": 0.4, "du": "2026-11-20", "au": "2026-11-20"} and b["regles"]["reussis"] == 1
         monkeypatch.setattr(p1_page_donnees, "scores", lambda flux: {"m1": {"buts_dom": 0, "buts_ext": 1}})
         assert v.bilan_selections(j)["top20"]["reussis"] == 0                                 # 0-1 : « 1N » perd
         monkeypatch.setattr(p1_page_donnees, "scores", lambda flux: {})

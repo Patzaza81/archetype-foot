@@ -22,7 +22,7 @@ function horaire(ko) {           // UTC -> heure du Cameroun (UTC+1)
   const c = new Date(d.getTime() + 3600000); return { heure: c.toISOString().slice(11, 16).replace(":", "h"), date: jourFr(c.toISOString().slice(0, 10)) };
 }
 // Onglets Catégories et Best sélection : retirés le 08/12/2026, remis le 09/12/2026 (Patrick : ce sont des atouts d'Analyse Verdict).
-const ONGLETS_PAGE = [["tous", "Tous"], ["top20", "Top 20"], ["regles", "Règles"], ["etude", "Étude"], ["plus15", "+1,5 buts"], ["plus25", "+2,5 buts"], ["categories", "Catégories"], ["bestSelection", "Best sélection"], ["buts", "Buts"], ["equipes", "Équipes"], ["combos", "Combos"], ["victoire", "Victoire"]];
+const ONGLETS_PAGE = [["tous", "Tous"], ["top20", "Top 20"], ["regles", "Règles"], ["etude", "Étude"], ["plus15", "+1,5 buts"], ["plus25", "+2,5 buts"], ["moins35", "−3,5 buts"], ["categories", "Catégories"], ["bestSelection", "Best sélection"], ["buts", "Buts"], ["equipes", "Équipes"], ["combos", "Combos"], ["victoire", "Victoire"]];
 const TITRES = { buts: "Marchés de buts", equipes: "Marchés d'équipes", combos: "Marchés combos", victoire: "Marchés de victoire", regles: "Marchés à règle validée", etude: "Marchés retenus par l'étude" };
 const COTE_TOP = 1.34;
 const ORDRE_FAMILLES = ["buts", "equipes", "victoire", "combos"];
@@ -132,7 +132,7 @@ function calculerBestSelection(d) {
   return resultat;
 }
 const pariTotalEtude = (m) => { if (!m.plus15) return []; const p = m.plus15.pari, E = DONNEES && DONNEES.regle_buts && DONNEES.regle_buts.etude; const nm = (p.reussite_dom[1] || 0) + (p.reussite_ext[1] || 0); return [{ ...p, etude: m.plus15.regle_remplie && E ? { taux: E.taux, n: E.matchs, ecart: "buts", lieu: "match" } : { taux: p.taux, n: nm, ecart: "buts", lieu: "match" } }]; };   // tout le +1,5 de l'onglet « +1,5 buts » est aussi dans l'Étude ; règle remplie = taux de l'étude de la règle, sinon taux du match (même lieu)
-const paris = (m, onglet, f) => (onglet === "bestSelection" ? (BEST_SELECTION.has(m.match_id) ? [BEST_SELECTION.get(m.match_id).pari] : []) : onglet === "plus15" ? (m.plus15 ? [m.plus15.pari] : []) : onglet === "plus25" ? (m.plus25 ? [m.plus25.pari] : []) : onglet === "categories" ? ((m.categories && m.categories.paris) || []) : onglet === "etude" ? (m.etude_paris || []).concat(pariTotalEtude(m)).filter((p) => etudeOk(p, f || ETUDE_F)).sort((a, b) => b.etude.taux - a.etude.taux || b.taux - a.taux) : onglet === "tous" || onglet === "top20" ? ORDRE_FAMILLES.flatMap((k) => (m.paris && m.paris[k]) || []) : onglet === "regles" ? ORDRE_FAMILLES.flatMap((k) => ((m.paris && m.paris[k]) || []).filter((p) => p.regle)) : (m.paris && m.paris[onglet]) || []);
+const paris = (m, onglet, f) => (onglet === "bestSelection" ? (BEST_SELECTION.has(m.match_id) ? [BEST_SELECTION.get(m.match_id).pari] : []) : onglet === "plus15" ? (m.plus15 ? [m.plus15.pari] : []) : onglet === "plus25" ? (m.plus25 ? [m.plus25.pari] : []) : onglet === "moins35" ? (m.moins35 ? [m.moins35.pari] : []) : onglet === "categories" ? ((m.categories && m.categories.paris) || []) : onglet === "etude" ? (m.etude_paris || []).concat(pariTotalEtude(m)).filter((p) => etudeOk(p, f || ETUDE_F)).sort((a, b) => b.etude.taux - a.etude.taux || b.taux - a.taux) : onglet === "tous" || onglet === "top20" ? ORDRE_FAMILLES.flatMap((k) => (m.paris && m.paris[k]) || []) : onglet === "regles" ? ORDRE_FAMILLES.flatMap((k) => ((m.paris && m.paris[k]) || []).filter((p) => p.regle)) : (m.paris && m.paris[onglet]) || []);
 // Onglet Étude : seuls les matchs qui ont au moins un marché retenu par l'étude y figurent ; les filtres (écart, lieu, marché) portent sur ces marchés.
 const etudeMatch = (m, f) => paris(m, "etude", f || ETUDE_F).length > 0;
 const meilleur = (L) => L.slice().sort((a, b) => b.taux - a.taux || (a.verdict === b.verdict ? 0 : a.verdict === "TIENT" ? -1 : 1) || (b.reussite_dom[1] + b.reussite_ext[1]) - (a.reussite_dom[1] + a.reussite_ext[1]))[0];
@@ -141,7 +141,7 @@ function ligne(p, fini, reco) {
   const pct = Math.round(Number(p.taux) * 100), [kd, nd] = p.reussite_dom, [ke, ne] = p.reussite_ext, tient = p.verdict === "TIENT", libVerdict = tient ? "Tient" : p.verdict === "NE TIENT PAS" ? "Ne tient pas" : "Tient avec réserve";
   const badge = fini && p.gagne != null ? `<span class="om-badge om-${p.gagne ? "WIN" : "LOSS"}">${p.gagne ? "GAGNÉ" : "PERDU"}</span>` : "";
   return `<div class="vf-pari"><div class="om-ligne"><span>${e(p.libelle)}<small class="om-sous">Réussi ${kd} sur ${nd} (domicile) et ${ke} sur ${ne} (extérieur) · ${e(maj1(p.lecture_xg))}${p.etude && ONGLET === "etude" ? ` · Étude : ${e(p.etude.n)} ${p.etude.ecart === "buts" ? "matchs, règle de buts + championnat" : "cas, écart de défense " + e(p.etude.ecart)}` : ""}${ONGLET === "plus15" && p.regle ? textePlus15(DONNEES && DONNEES.regle_buts) : ""}${ONGLET === "plus25" ? textePlus25(DONNEES && DONNEES.regle_plus25) : ""}</small></span>` +
-    `<span class="vf-droite"><span class="om-cote">Cote ${fr(p.cote)}</span> ${["plus15", "plus25", "etude", "categories"].includes(ONGLET) ? "" : `<span class="vf-verdict vf-${tient ? "tient" : "reserve"}">${libVerdict}</span>`}${reco ? ` <span class="vf-reco">Recommandé</span>` : ""}${p.etude && ONGLET === "etude" ? ` <span class="vf-etude" title="Réussite de ce marché dans l'étude (matchs déjà joués), pour cette catégorie d'écart de défense et ce lieu">Étude ${Math.round(p.etude.taux * 100)} %</span>` : ""}${p.regle ? ` <span class="vf-regle" title="Ce marché a une condition validée sur les résultats passés, et elle est remplie pour ce match">Règle validée</span>` : ""} ${badge}</span></div>` +
+    `<span class="vf-droite"><span class="om-cote">Cote ${fr(p.cote)}</span> ${["plus15", "plus25", "moins35", "etude", "categories"].includes(ONGLET) ? "" : `<span class="vf-verdict vf-${tient ? "tient" : "reserve"}">${libVerdict}</span>`}${reco ? ` <span class="vf-reco">Recommandé</span>` : ""}${p.etude && ONGLET === "etude" ? ` <span class="vf-etude" title="Réussite de ce marché dans l'étude (matchs déjà joués), pour cette catégorie d'écart de défense et ce lieu">Étude ${Math.round(p.etude.taux * 100)} %</span>` : ""}${p.regle ? ` <span class="vf-regle" title="Ce marché a une condition validée sur les résultats passés, et elle est remplie pour ce match">Règle validée</span>` : ""} ${badge}</span></div>` +
     `<div class="vf-taux"><div class="om-jauge"><i style="width:${pct}%"></i></div><span>${pct} %</span></div></div>`;
 }
 // Critère du Top 20 (09/11, d'après les résultats réels des 7 et 8 nov) : la réussite observée seule ne classe pas (les paris « les plus solides » sont les moins réussis),
@@ -187,6 +187,22 @@ function phraseRegle(m) {
 function textePlus25(R) {
   const E = R && R.etude && R.etude.non_vus; if (!E || E.taux == null) return "";
   return ` · Règle : ${Math.round(E.taux * 100)} % de +2,5 sur ${e(E.matchs)} matchs jamais vus pendant l'étude`;
+}
+// Onglet « −3,5 buts » (Patrick, 12/12/2026) : le moins de 3,5 seulement quand BetPawa le paie plus que son juste prix (bourse Betfair, Football-Data).
+function phraseMoins35(p) {
+  const J = p.juste_prix; if (!J) return "";
+  return `<div class="om-info">Cote BetPawa <b>${fr(p.cote)}</b> · juste prix <b>${fr(J.cote_juste)}</b> (${fr(J.p_juste * 100, 1)} % de chances d'après la bourse Betfair) · écart <b>${J.ecart >= 0 ? "+" : "−"}${fr(Math.abs(J.ecart) * 100, 1)} %</b>.</div>`;
+}
+function noteMoins35(d) {
+  const R = d.juste_prix_moins35; if (!R) return `<p class="om-info" style="margin:8px 14px">Juste prix indisponible : aucun marché n'est affiché.</p>`;
+  const E = R.etude || {}, T = E.retenus || {}, A = E.retenus_1re_moitie || {}, B = E.retenus_2e_moitie || {}, S = (d.bilan_selections || {}).moins35;
+  const pc = (x) => (x == null ? "—" : (x >= 0 ? "+" : "−") + fr(Math.abs(x) * 100, 1) + " %"), dt = (x) => (x ? x.split("-").reverse().join("/") : "—");
+  return `<p class="om-info" style="margin:8px 14px">Le moins de 3,5 buts n'est montré que si sa cote BetPawa (<b>${fr(d.cote_min)}</b> ou plus) est <b>au-dessus de son juste prix</b>. ` +
+    `Juste prix = chances du moins de 3,5 déduites des cotes de la bourse Betfair (ligne de 2,5 buts et 1X2, sans marge), publiées par Football-Data pour les matchs à venir, ` +
+    `d'après ${e(Number((R.calibrage || {}).matchs || 0).toLocaleString("fr-FR"))} matchs joués (${e((R.calibrage || {}).saisons)}). Seuls les championnats couverts par Football-Data peuvent y figurer. ` +
+    `Étude sur l'archive BetPawa (rejeu, pas un résultat réel) : ${e(T.paris)} paris du ${dt(T.du)} au ${dt(T.au)}, ${T.taux == null ? "—" : Math.round(T.taux * 100) + " %"} de réussite, rapport ${pc(T.rapport)} ` +
+    `(${pc(A.rapport)} puis ${pc(B.rapport)} sur les deux moitiés) : échantillon petit, rien n'est encore prouvé.` +
+    (S && S.paris ? ` Résultat réel des pronostics gelés : ${e(S.paris)} paris, ${Math.round(S.taux_reel * 100)} % de réussite, rapport ${pc(S.rapport)}.` : " Résultat réel : aucun pronostic gelé terminé pour l'instant.") + `</p>`;
 }
 function noteRegle25(d) {
   const R = d.regle_plus25; if (!R) return `<p class="om-info" style="margin:8px 14px">Étude indisponible : aucun marché n'est affiché.</p>`;
@@ -245,6 +261,10 @@ function resume(m, onglet) {
     const bandeau = `<div class="vf-cat-marches" role="list" aria-label="Marchés retenus pour ce match">${L.map((q) => `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${e(q.libelle)}</span><span class="vf-cat-cote">Cote ${fr(q.cote)}</span>${badge(q)}</span>`).join("")}</div>`;
     return bandeau + phraseCategories(m, p) + `<div class="om-bloc vf-famille vf-meilleur"><div class="om-bloc-titre">Marché le plus sûr de la catégorie</div>${ligne(p, m.statut === "termine")}</div>`;
   }
+  if (onglet === "moins35") {
+    const p = paris(m, onglet)[0]; if (!p) return "";
+    return phraseMoins35(p) + `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Moins de 3,5 buts · cote au-dessus du juste prix</div>${ligne(p, m.statut === "termine")}</div>`;
+  }
   if (onglet === "plus25") {
     const p = paris(m, onglet)[0]; if (!p) return "";
     return phraseRegle25(m) + `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Plus de 2,5 buts · règle remplie</div>${ligne(p, m.statut === "termine")}</div>`;
@@ -265,7 +285,7 @@ function resume(m, onglet) {
   return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">${onglet === "tous" ? "Meilleur pari du match" : "Meilleur : " + TITRES[onglet].toLowerCase()}</div>${ligne(p, m.statut === "termine")}</div>`;
 }
 function listes(m, onglet) {            // carte dépliée : tous les paris de l'onglet, du plus au moins réussi
-  if (onglet === "bestSelection" || onglet === "plus15" || onglet === "plus25") return "";   // un seul marché : tout est déjà dans le résumé
+  if (onglet === "bestSelection" || onglet === "plus15" || onglet === "plus25" || onglet === "moins35") return "";   // un seul marché : tout est déjà dans le résumé
   if (onglet === "categories") { const L = paris(m, onglet); return L.length > 1 ? `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Marchés de la catégorie (${L.length}) · du plus sûr au moins sûr</div>${L.map((p) => ligne(p, m.statut === "termine") + phraseCategories(m, p)).join("")}</div>` : ""; }
   if (onglet === "etude") { const L = paris(m, onglet); return L.length ? `<div class="om-bloc vf-famille"><div class="om-bloc-titre">${TITRES.etude} (${L.length}) · du plus au moins réussi dans l'étude</div>${L.map((p) => ligne(p, m.statut === "termine")).join("")}</div>` : ""; }
   const fini = m.statut === "termine", cles = onglet === "tous" || onglet === "regles" ? ORDRE_FAMILLES : [onglet];
@@ -380,7 +400,7 @@ function filtresEtude(d) {
 }
 function barreOnglets(d) {
   const n = (o) => o === "top20" ? TOP.size : o === "bestSelection" ? BEST_SELECTION.size : (d.matchs || []).filter((m) => (o === "etude" ? etudeMatch(m, TOUT) : paris(m, o, TOUT).length)).length;
-  return `<div class="om-onglets vf-onglets" role="tablist">${ONGLETS_PAGE.map(([k, t]) => `<button type="button" class="om-onglet${k === ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === ONGLET}" data-vf="${k}">${t} <small>${n(k)}</small></button>`).join("")}</div>` + (ONGLET === "etude" ? filtresEtude(d) : ONGLET === "plus15" ? noteRegle(d) : ONGLET === "plus25" ? noteRegle25(d) : ONGLET === "categories" ? noteCategories(d) : ONGLET === "bestSelection" ? noteMatrice(d) : "");
+  return `<div class="om-onglets vf-onglets" role="tablist">${ONGLETS_PAGE.map(([k, t]) => `<button type="button" class="om-onglet${k === ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === ONGLET}" data-vf="${k}">${t} <small>${n(k)}</small></button>`).join("")}</div>` + (ONGLET === "etude" ? filtresEtude(d) : ONGLET === "plus15" ? noteRegle(d) : ONGLET === "plus25" ? noteRegle25(d) : ONGLET === "moins35" ? noteMoins35(d) : ONGLET === "categories" ? noteCategories(d) : ONGLET === "bestSelection" ? noteMatrice(d) : "");
 }
 function rendu(d) {
   TOP = top20(d);
@@ -395,7 +415,7 @@ function rendu(d) {
 }
 // Réussite réelle du Top 20 et de l'onglet Règles : leur dernier état gelé avant le coup d'envoi (journal_selections.jsonl), matchs terminés. Rien n'est affiché tant qu'aucun n'est terminé.
 function selectionsGelees(d) {
-  const S = d.bilan_selections || {}, noms = [["top20", "Top 20 (recommandé)"], ["regles", "Onglet Règles"], ["etude", "Onglet Étude"], ["plus15", "Onglet +1,5 buts"], ["regle_buts", "+1,5 : règle remplie"], ["plus25", "Onglet +2,5 buts"], ["categories", "Onglet Catégories"]];
+  const S = d.bilan_selections || {}, noms = [["top20", "Top 20 (recommandé)"], ["regles", "Onglet Règles"], ["etude", "Onglet Étude"], ["plus15", "Onglet +1,5 buts"], ["regle_buts", "+1,5 : règle remplie"], ["plus25", "Onglet +2,5 buts"], ["moins35", "Onglet −3,5 buts"], ["categories", "Onglet Catégories"]];
   return noms.filter(([k]) => S[k] && S[k].paris).map(([k, t]) => `<tr><td style="text-align:left">${t}</td><td>${e(S[k].paris)}</td><td>${e(S[k].reussis)}</td><td>${Math.round(S[k].taux_reel * 100)} %</td></tr>`).join("");
 }
 function bilan(d) {
