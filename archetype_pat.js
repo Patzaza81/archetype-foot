@@ -133,7 +133,7 @@ function ptListe(id, liste, vide) {
 }
 function ptVerdict(d) {
   const P = d.parametres || {}, b = P.base || {}, L = ptFiltre(d.a_venir, PT_ONGLET), n = ptNbParis(d.a_venir, PT_ONGLET);
-  const intro = `<p>Pour chaque match, la matrice prend le profil de la carte : buts marqués et encaissés de l'équipe qui reçoit, à domicile, et de celle qui se déplace, à l'extérieur ` +
+  const intro = `<p>Pour chaque match de l'onglet Catégories d'Analyse Verdict, la matrice prend le profil de la carte : buts marqués et encaissés de l'équipe qui reçoit, à domicile, et de celle qui se déplace, à l'extérieur ` +
     `(${ptE(P.fenetre)} derniers matchs de la saison à ce lieu, ${ptE(P.n_min)} au moins). Elle cherche les matchs passés au profil au moins aussi marqué ` +
     `(${ptE(Number(b.matchs || 0).toLocaleString("fr-FR"))} matchs Football-Data depuis 2005, la saison en cours et l'archive BetPawa) et mesure la réussite de chaque marché. ` +
     `Marché retenu si sa réussite dépasse <b>${ptPct(P.seuil)}</b>, admis si sa cote BetPawa atteint <b>${fr(P.cote_min)}</b>. La cote n'intervient qu'à l'admission.</p>`;

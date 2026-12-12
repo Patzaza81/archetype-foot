@@ -2,7 +2,7 @@
 
 Même structure que Sigma et Élites : décision gelée AVANT le coup d'envoi dans un journal en ajout seul, résultats réels réglés ensuite,
 page lue telle quelle par le navigateur (aucun calcul côté page).
-- geler()     : pour chaque match à venir de l'archive (`data/archive_test`, calendrier de la dernière collecte), étude de la matrice
+- geler()     : pour chaque match à venir de l'onglet Catégories d'Analyse Verdict (Patrick, 12/12/2026), étude de la matrice
                 (`matrice.evaluer`) avec les cotes BetPawa du dernier run ; AJOUT d'une ligne « pronostic » au journal
                 `data/pat_selection/journal.jsonl` quand le match a au moins un pari admis, ou quand un match déjà gelé change (autres paris,
                 cote qui bouge, plus aucun pari). Rien n'est modifié ; la DERNIÈRE ligne écrite avant le coup d'envoi compte. Chaque fiche
@@ -81,9 +81,19 @@ def _cle(f: dict[str, Any]) -> str:
     return json.dumps([f["statut"], [(p["marche"], p["cote"]) for p in f["paris"]]])
 
 
+def matchs_categories(maintenant: datetime) -> dict[str, dict[str, Any]]:
+    """Matchs à venir de l'onglet Catégories d'Analyse Verdict (Patrick, 12/12/2026 : Pat sélection ne travaille que sur eux), avec leur carte.
+    Même calcul que la page (`verif_pronostic.page_donnees` : fiche, bande de cote 1,24-1,25 limitée comme sur la page)."""
+    import verif_pronostic as V
+    from moteur_elites.plus15 import _iso, carte_vf
+    D = V.page_donnees(0, _iso(maintenant))
+    return {str(fm["match_id"]): carte_vf(fm, {}) for fm in D["matchs"] if fm.get("categories") and fm.get("statut") == "a_venir"}
+
+
 def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: dict | None = None, P: dict | None = None,
-          hist: M.Historique | None = None, cartes: dict[str, dict] | None = None) -> int:
-    """`cartes` = cartes d'Analyse Verdict par match_id ; None = calculées ici (une erreur n'empêche jamais le gel)."""
+          hist: M.Historique | None = None, cartes: dict[str, dict] | None = None, perimetre: dict[str, dict] | None = None) -> int:
+    """`perimetre` = matchs de l'onglet Catégories {match_id: carte d'Analyse Verdict} (None = tous les matchs, utile aux tests) ; un match gelé
+    qui en sort reçoit une ligne « écarté ». `cartes` = cartes par match_id ; None = celles du périmètre, sinon calculées ici."""
     maintenant = maintenant or datetime.now(timezone.utc)
     P = P or M.charger()
     archive = charger_archive() if archive is None else archive
@@ -95,6 +105,13 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         ko = _ko(x.get("coup_d_envoi_utc"))
         if ko is None or ko <= maintenant or (x.get("score") or {}).get("buts_dom") is not None or x.get("absent_de_la_collecte"):
             continue
+        mid = str(x.get("match_id"))
+        if perimetre is not None and mid not in perimetre:
+            d = dernier.get(mid)
+            if d is not None and d["statut"] == "retenu":            # gelé, puis sorti de l'onglet Catégories : plus aucun pari
+                fiches.append({**{k: v for k, v in d.items() if k != "vf"}, "coup_d_envoi_utc": x.get("coup_d_envoi_utc"), "statut": "ecarte",
+                               "paris": [], "raison": "hors de l'onglet Catégories"})
+            continue
         e = M.evaluer(x, hist, P)
         if e is None:                                           # moins de n_min matchs au même lieu : rien de nouveau à geler
             continue
@@ -102,6 +119,8 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         if f["statut"] != "retenu" and f["match_id"] not in dernier:          # jamais retenu : rien à geler
             continue
         fiches.append(f)
+    if cartes is None and perimetre is not None:
+        cartes = perimetre
     if cartes is None:
         try:
             from moteur_sigma.suivi import cartes_vf
@@ -201,7 +220,7 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
             en_cours.append(f)
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
-           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base") if k in P} | {"fenetre": M.FENETRE},
+           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "perimetre") if k in P} | {"fenetre": M.FENETRE},
            "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES],
            "mesures": dict(M.MESURES),
            "bilan": bilan(lignes),
@@ -215,7 +234,8 @@ def pipeline() -> None:
     archive = charger_archive()
     P = M.charger()
     hist = M.historique(archive, P)
-    n = geler(archive=archive, P=P, hist=hist)
+    maintenant = datetime.now(timezone.utc)
+    n = geler(maintenant, archive=archive, P=P, hist=hist, perimetre=matchs_categories(maintenant))
     r = resultats(archive=archive)
     pg = page()
     print(f"pat sélection : {n} ligne(s) gelée(s), {r} résultat(s) réglé(s), {len(pg['a_venir'])} match(s) à venir, "
