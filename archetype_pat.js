@@ -3,6 +3,7 @@
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
 let PT_ONGLET = "tout";
+let PT_CAT = false;          // bouton « Catégories seulement »
 function ptE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function ptPct(x, d = 0) { const n = Number(x); return x != null && Number.isFinite(n) ? (n * 100).toFixed(d).replace(".", ",") + " %" : "—"; }
 const fr = (x, d) => (x != null && Number.isFinite(Number(x)) ? Number(x).toFixed(d == null ? 2 : d).replace(".", ",") : "—");
@@ -97,7 +98,7 @@ function ptChips(f, fin) {
 function ptCarte(f) {
   const m = ptMatch(f), h = horaire(m.coup_d_envoi_utc), fin = m.statut === "termine" && m.resultat;
   const section = document.createElement("section"); section.className = "ax-carte ax-replie"; section.setAttribute("aria-expanded", "false");
-  let corps = ptChips(f, fin) + ptProfil(f) + ptEtude(f);
+  let corps = ptChips(f, fin) + (f.categories ? `<span class="om-acc">Match de l'onglet Catégories</span>` : "") + ptProfil(f) + ptEtude(f);
   if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
   section.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${ptE(m.domicile)}</span><div class="ax-horaire"><strong>${fin ? ptE(m.resultat.buts_dom + " - " + m.resultat.buts_ext) : ptE(h.heure)}</strong><span>${ptE(h.date)}</span></div><span class="ax-equipe ax-ext">${ptE(m.exterieur)}</span></div>` +
     `<div class="ax-match-bas"><p class="ax-competition">${ptE(String(m.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
@@ -119,11 +120,12 @@ function ptCarte(f) {
   return section;
 }
 // ---------- Onglets (un par marché), verdict, chiffres ----------
-function ptFiltre(liste, onglet) { return (liste || []).filter((f) => onglet === "tout" || (f.paris || []).some((p) => p.marche === onglet)); }
-function ptNbParis(liste, onglet) { return ptFiltre(liste, onglet).reduce((s, f) => s + (f.paris || []).filter((p) => onglet === "tout" || p.marche === onglet).length, 0); }
+function ptFiltre(liste, onglet, cat = PT_CAT) { return (liste || []).filter((f) => (!cat || f.categories) && (onglet === "tout" || (f.paris || []).some((p) => p.marche === onglet))); }
+function ptNbParis(liste, onglet, cat = PT_CAT) { return ptFiltre(liste, onglet, cat).reduce((s, f) => s + (f.paris || []).filter((p) => onglet === "tout" || p.marche === onglet).length, 0); }
 function ptBarre(d) {
   const onglets = [{ cle: "tout", libelle: "Tout" }, ...(d.marches || [])];
-  return `<div class="om-onglets el-onglets" role="tablist">${onglets.map((o) => `<button type="button" class="om-onglet${o.cle === PT_ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${o.cle === PT_ONGLET}" data-pt="${ptE(o.cle)}">${ptE(o.libelle)} <small>${ptNbParis(d.a_venir, o.cle)}</small></button>`).join("")}</div>`;
+  const cat = `<button type="button" class="om-onglet pt-cat${PT_CAT ? " om-onglet-actif" : ""}" aria-pressed="${PT_CAT}" data-ptcat="1">Catégories seulement <small>${ptNbParis(d.a_venir, "tout", true)}</small></button>`;
+  return `<div class="om-onglets el-onglets" role="tablist">${cat}${onglets.map((o) => `<button type="button" class="om-onglet${o.cle === PT_ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${o.cle === PT_ONGLET}" data-pt="${ptE(o.cle)}">${ptE(o.libelle)} <small>${ptNbParis(d.a_venir, o.cle)}</small></button>`).join("")}</div>`;
 }
 function ptListe(id, liste, vide) {
   const el = document.getElementById(id); if (!el) return;
@@ -133,16 +135,19 @@ function ptListe(id, liste, vide) {
 }
 function ptVerdict(d) {
   const P = d.parametres || {}, b = P.base || {}, L = ptFiltre(d.a_venir, PT_ONGLET), n = ptNbParis(d.a_venir, PT_ONGLET);
-  const intro = `<p>Pour chaque match de l'onglet Catégories d'Analyse Verdict, la matrice prend le profil de la carte : buts marqués et encaissés de l'équipe qui reçoit, à domicile, et de celle qui se déplace, à l'extérieur ` +
+  const intro = `<p>Pour chaque match, la matrice prend le profil de la carte : buts marqués et encaissés de l'équipe qui reçoit, à domicile, et de celle qui se déplace, à l'extérieur ` +
     `(${ptE(P.fenetre)} derniers matchs de la saison à ce lieu, ${ptE(P.n_min)} au moins). Elle cherche les matchs passés au profil au moins aussi marqué ` +
     `(${ptE(Number(b.matchs || 0).toLocaleString("fr-FR"))} matchs Football-Data depuis 2005, la saison en cours et l'archive BetPawa) et mesure la réussite de chaque marché. ` +
     `Marché retenu si sa réussite dépasse <b>${ptPct(P.seuil)}</b>, admis si sa cote BetPawa atteint <b>${fr(P.cote_min)}</b>. La cote n'intervient qu'à l'admission.</p>`;
-  if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pari${n > 1 ? "s" : ""} admis sur ${L.length} match${L.length > 1 ? "s" : ""}</b>${intro}</div>`;
+  const quoi = PT_CAT ? " (matchs de l'onglet Catégories)" : "";
+  if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pari${n > 1 ? "s" : ""} admis sur ${L.length} match${L.length > 1 ? "s" : ""}${quoi}</b>${intro}</div>`;
   return `<div class="mp-verdict"><b class="mp-gros">Aucun pari admis pour l'instant</b>${intro}</div>`;
 }
 function ptChiffres(d) {
   const B = d.bilan || {}, T = B.tout || {}, O = PT_ONGLET;
-  const lignes = [["tout", "Tous les paris", T], ...(d.marches || []).map((m) => [m.cle, m.libelle, (B.par_marche || {})[m.cle] || {}])]
+  const C = B.categories || {}, PM = PT_CAT ? B.par_marche_categories || {} : B.par_marche || {};
+  const lignes = [["tout", "Tous les paris (tous les matchs)", T], ["tout", "Tous les paris (matchs Catégories)", C],
+    ...(d.marches || []).map((m) => [m.cle, `${m.libelle}${PT_CAT ? " (Catégories)" : ""}`, PM[m.cle] || {}])]
     .filter(([k, , b]) => (O === "tout" || k === O || k === "tout") && b.paris > 0);
   if (!T.paris) return `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de Pat sélection</div><div class="om-info">Aucun match terminé avec un pari enregistré avant le coup d'envoi pour l'instant.</div></div>`;
   const rd = (r) => (r == null ? "—" : (r >= 0 ? "+" : "−") + ptPct(Math.abs(r), 1));
@@ -164,6 +169,7 @@ function ptAffiche(d) {
   const voulu = (location.hash || "").slice(1);
   if (voulu === "tout" || (d.marches || []).some((o) => o.cle === voulu)) PT_ONGLET = voulu;
   document.getElementById("pt-onglets").addEventListener("click", (ev) => {
+    if (ev.target.closest("[data-ptcat]")) { PT_CAT = !PT_CAT; ptRendu(); return; }
     const b = ev.target.closest("[data-pt]"); if (!b) return;
     PT_ONGLET = b.getAttribute("data-pt");
     try { history.replaceState(null, "", "#" + PT_ONGLET); } catch (e) { /* ignoré */ }
