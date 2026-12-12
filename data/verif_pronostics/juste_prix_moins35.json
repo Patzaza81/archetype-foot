@@ -1,0 +1,143 @@
+{
+ "modele": {
+  "coefficients": [
+   0.96513,
+   1.273758,
+   -0.003904,
+   0.032716,
+   -0.194379,
+   -0.353355
+  ],
+  "variables": [
+   "constante",
+   "l",
+   "l²",
+   "e",
+   "e²",
+   "l·e"
+  ],
+  "calibrage": {
+   "matchs": 161949,
+   "saisons": "2005-06 à 2025-26",
+   "divisions": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "EC",
+    "SC0",
+    "SC1",
+    "SC2",
+    "SC3",
+    "D1",
+    "D2",
+    "I1",
+    "I2",
+    "SP1",
+    "SP2",
+    "F1",
+    "F2",
+    "N1",
+    "B1",
+    "P1",
+    "T1",
+    "G1"
+   ],
+   "moins35_observe": 0.7253,
+   "controle": [
+    {
+     "tranche": [
+      0.5,
+      0.6
+     ],
+     "matchs": 7648,
+     "annonce": 0.5649,
+     "observe": 0.5654
+    },
+    {
+     "tranche": [
+      0.6,
+      0.7
+     ],
+     "matchs": 40856,
+     "annonce": 0.6615,
+     "observe": 0.662
+    },
+    {
+     "tranche": [
+      0.7,
+      0.75
+     ],
+     "matchs": 43915,
+     "annonce": 0.7268,
+     "observe": 0.729
+    },
+    {
+     "tranche": [
+      0.75,
+      0.8
+     ],
+     "matchs": 48257,
+     "annonce": 0.7734,
+     "observe": 0.77
+    },
+    {
+     "tranche": [
+      0.8,
+      0.9
+     ],
+     "matchs": 19750,
+     "annonce": 0.8197,
+     "observe": 0.8225
+    }
+   ]
+  }
+ },
+ "etude": {
+  "methode": "rejeu de la règle de l'onglet sur l'archive BetPawa, juste prix Betfair de Football-Data 2026-27 (jamais vu par le calibrage)",
+  "tous_les_moins35_relies": {
+   "paris": 1351,
+   "reussis": 914,
+   "taux": 0.6765,
+   "cote_moyenne": 1.469,
+   "rapport": -0.0254,
+   "du": "2026-09-29",
+   "au": "2026-12-09"
+  },
+  "retenus": {
+   "paris": 66,
+   "reussis": 43,
+   "taux": 0.6515,
+   "cote_moyenne": 1.608,
+   "rapport": 0.0148,
+   "du": "2026-10-03",
+   "au": "2026-12-08"
+  },
+  "retenus_1re_moitie": {
+   "paris": 49,
+   "reussis": 30,
+   "taux": 0.6122,
+   "cote_moyenne": 1.619,
+   "rapport": -0.0241,
+   "du": "2026-10-03",
+   "au": "2026-11-01"
+  },
+  "retenus_2e_moitie": {
+   "paris": 17,
+   "reussis": 13,
+   "taux": 0.7647,
+   "cote_moyenne": 1.576,
+   "rapport": 0.1271,
+   "du": "2026-11-08",
+   "au": "2026-12-08"
+  },
+  "reference_football_data_2005_2026": "sur 15 saisons de Football-Data, les paris Bet365 au-dessus du juste prix Pinnacle de clôture : +4,8 % (78 945 paris), en dessous : −9,2 % (319 026)"
+ },
+ "regle": {
+  "marche": "total_moins_3.5",
+  "cote_min": 1.26,
+  "condition": "cote BetPawa au-dessus du juste prix (probabilité juste x cote > 1)",
+  "source": "Betfair (bourse), Football-Data",
+  "decision": "Patrick, 12/12/2026"
+ }
+}

@@ -5,7 +5,7 @@ buts marqués par match de l'équipe à domicile **à domicile** + buts marqués
 (même échantillon que le verdict : saison en cours, avant le match, 4 matchs minimum au même lieu). 3,1 exactement passe.
 
 La règle vient **en plus** de la méthode de l'onglet : le match doit d'abord tomber dans l'intervalle figé du marché (`categories_zones.json`, xG attendu du domicile < 1,38 et de l'extérieur < 1,57), puis avoir sa cote, puis passer cette règle. Elle ne remplace rien.
-Les autres onglets d'Analyse Verdict (Tous, Buts, Combos, Top 20, Règles, Étude, +1,5, +2,5) ne changent pas.
+Les autres onglets d'Analyse Verdict (Tous, Buts, Combos, Top 20, Règles, Étude, +1,5, +2,5) ne changent pas. L'onglet « −3,5 buts » (12/12/2026) a sa propre règle, le juste prix : `docs/ONGLET_MOINS_3_5_JUSTE_PRIX.md`.
 Code : `verif_pronostic.moins35_refuse` (constante `MOINS35_MAX`), appelée dans le bloc Catégories de `fiche_match`. Tests : classe `Moins35` de `tests/test_verif_pronostic.py` et fin de `tests/test_verif_categories.py`.
 
 Effet sur la page du 26/11/2026 (814 matchs, 7 jours passés + 4 à venir) : moins de 3,5 dans Catégories 192 → 168 ; aucun autre onglet modifié.
