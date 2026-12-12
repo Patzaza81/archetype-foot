@@ -1,0 +1,227 @@
+"""Suivi de Pat sélection en production. Usage : python -m pat_selection.suivi [pipeline|geler|resultats|page]
+
+Même structure que Sigma et Élites : décision gelée AVANT le coup d'envoi dans un journal en ajout seul, résultats réels réglés ensuite,
+page lue telle quelle par le navigateur (aucun calcul côté page).
+- geler()     : pour chaque match à venir de l'archive (`data/archive_test`, calendrier de la dernière collecte), étude de la matrice
+                (`matrice.evaluer`) avec les cotes BetPawa du dernier run ; AJOUT d'une ligne « pronostic » au journal
+                `data/pat_selection/journal.jsonl` quand le match a au moins un pari admis, ou quand un match déjà gelé change (autres paris,
+                cote qui bouge, plus aucun pari). Rien n'est modifié ; la DERNIÈRE ligne écrite avant le coup d'envoi compte. Chaque fiche
+                porte `vf` : la carte d'Analyse Verdict du match (tableau des équipes, derniers matchs, H2H).
+- resultats() : une ligne « resultat » par match retenu dont le score est connu (chaque pari gagné ou non), jamais modifiée.
+- page()      : `data/pat_selection/pronostics.json`, lu par `pronostics_pat.html`. Le bilan réel ne compte que les paris gelés avant le match.
+Plusieurs paris par match possibles (un par marché admis). Aucun lien avec les autres moteurs, le Journal ni les tickets.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from . import matrice as M
+
+ROOT = Path(M.RACINE)
+DOSSIER = ROOT / "data" / "pat_selection"
+JOURNAL = DOSSIER / "journal.jsonl"
+PAGE = DOSSIER / "pronostics.json"
+JOURS_REGLES_AFFICHES = 7
+
+
+def _commit() -> str:
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip() or "inconnu"
+    except Exception:                                          # noqa: BLE001
+        return "inconnu"
+
+
+def _lire(journal: Path) -> list[dict[str, Any]]:
+    if not journal.exists():
+        return []
+    return [json.loads(l) for l in journal.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def _ajouter(journal: Path, lignes: list[dict[str, Any]]) -> None:
+    if not lignes:
+        return
+    journal.parent.mkdir(parents=True, exist_ok=True)
+    with journal.open("a", encoding="utf-8") as f:
+        for l in lignes:
+            f.write(json.dumps(l, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+def _ko(x: Any) -> datetime | None:
+    try:
+        d = datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+    except Exception:                                          # noqa: BLE001
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def charger_archive() -> dict[str, dict[str, Any]]:
+    """Archive de test, une version par match, calendrier de la dernière collecte (même lecture que la page Analyse Verdict)."""
+    import archive_donnees_test as ADT
+    import verif_pronostic as V
+    return ADT.lire_archive(V.FLUX, None, ADT.calendrier_collecte(os.path.join(V.RACINE, "precalcul.json")))
+
+
+def fiche(x: dict[str, Any], e: dict[str, Any]) -> dict[str, Any]:
+    """Ce qui est gelé et affiché pour un match : tout ce qu'il faut pour auditer la décision."""
+    paris = [{k: r[k] for k in ("marche", "libelle", "cote", "reussis", "matchs", "taux")} for r in e["marches"] if r["admis"]]
+    return {"match_id": str(x.get("match_id")), "jour": x["date"], "heure": x.get("heure_cameroun"), "coup_d_envoi_utc": x.get("coup_d_envoi_utc"),
+            "competition": x.get("competition"), "domicile": x["domicile"], "exterieur": x["exterieur"], "statut": "retenu" if paris else "ecarte",
+            "paris": paris, "profil": e["profil"], "conditions": e["conditions"], "matchs_historiques": e["matchs"], "n_dom": e["n_dom"], "n_ext": e["n_ext"],
+            "marches": [{k: r[k] for k in ("marche", "reussis", "taux", "retenu", "cote", "admis")} for r in e["marches"]],
+            "exemples": e["exemples"]}
+
+
+def _cle(f: dict[str, Any]) -> str:
+    return json.dumps([f["statut"], [(p["marche"], p["cote"]) for p in f["paris"]]])
+
+
+def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: dict | None = None, P: dict | None = None,
+          hist: M.Historique | None = None, cartes: dict[str, dict] | None = None) -> int:
+    """`cartes` = cartes d'Analyse Verdict par match_id ; None = calculées ici (une erreur n'empêche jamais le gel)."""
+    maintenant = maintenant or datetime.now(timezone.utc)
+    P = P or M.charger()
+    archive = charger_archive() if archive is None else archive
+    hist = M.historique(archive, P) if hist is None else hist
+    lignes = _lire(journal)
+    dernier = {l["match_id"]: l["fiche"] for l in lignes if l["type"] == "pronostic"}
+    fiches = []
+    for x in archive.values():
+        ko = _ko(x.get("coup_d_envoi_utc"))
+        if ko is None or ko <= maintenant or (x.get("score") or {}).get("buts_dom") is not None or x.get("absent_de_la_collecte"):
+            continue
+        e = M.evaluer(x, hist, P)
+        if e is None:                                           # moins de n_min matchs au même lieu : rien de nouveau à geler
+            continue
+        f = fiche(x, e)
+        if f["statut"] != "retenu" and f["match_id"] not in dernier:          # jamais retenu : rien à geler
+            continue
+        fiches.append(f)
+    if cartes is None:
+        try:
+            from moteur_sigma.suivi import cartes_vf
+            cartes = cartes_vf({f["match_id"] for f in fiches if f["statut"] == "retenu"}, maintenant)
+        except Exception as err:                               # noqa: BLE001
+            print(f"pat sélection : cartes d'Analyse Verdict non calculées ({err})")
+            cartes = {}
+    nouveaux = []
+    for f in fiches:
+        if f["match_id"] in cartes and f["statut"] == "retenu":
+            f["vf"] = cartes[f["match_id"]]
+        d = dernier.get(f["match_id"])
+        if d is not None and _cle(d) == _cle(f) and not ("vf" in f and "vf" not in d):
+            continue                                            # même décision ; seule exception : la carte d'Analyse Verdict arrive
+        nouveaux.append({"type": "pronostic", "match_id": f["match_id"], "gele_le": maintenant.isoformat(timespec="seconds"),
+                         "commit": _commit(), "fiche": f})
+        dernier[f["match_id"]] = f
+    _ajouter(journal, nouveaux)
+    return len(nouveaux)
+
+
+def derniers_pronostics(lignes: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Pour chaque match, la DERNIÈRE ligne « pronostic » écrite avant le coup d'envoi."""
+    out: dict[str, dict] = {}
+    for l in lignes:
+        if l["type"] != "pronostic":
+            continue
+        ko, gel = _ko(l["fiche"].get("coup_d_envoi_utc")), _ko(l["gele_le"])
+        if ko is None or gel is None or gel >= ko:
+            continue
+        out[l["match_id"]] = l
+    return out
+
+
+def resultats(journal: Path = JOURNAL, archive: dict | None = None) -> int:
+    lignes = _lire(journal)
+    faits = {l["match_id"] for l in lignes if l["type"] == "resultat"}
+    archive = charger_archive() if archive is None else archive
+    scores = {str(x.get("match_id")): ((x.get("score") or {}).get("buts_dom"), (x.get("score") or {}).get("buts_ext")) for x in archive.values()}
+    nouveaux = []
+    for mid, l in derniers_pronostics(lignes).items():
+        f = l["fiche"]
+        h, a = scores.get(mid, (None, None))
+        if mid in faits or h is None or a is None or f["statut"] != "retenu":
+            continue
+        nouveaux.append({"type": "resultat", "match_id": mid, "score": [h, a],
+                         "paris": [{"marche": p["marche"], "cote": p["cote"], "gagne": M.gagne(p["marche"], h, a)} for p in f["paris"]],
+                         "regle_le": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    _ajouter(journal, nouveaux)
+    return len(nouveaux)
+
+
+def _stats(paris: list[dict[str, Any]]) -> dict[str, Any]:
+    """paris = [{match_id, jour, marche, cote, gagne}]"""
+    if not paris:
+        return {"paris": 0}
+    g = sum(p["gagne"] for p in paris)
+    jours = sorted(p["jour"] for p in paris)
+    cotes = [p["cote"] for p in paris if p.get("cote")]
+    gain = sum((p["cote"] if p["gagne"] else 0) - 1 for p in paris if p.get("cote"))
+    return {"paris": len(paris), "matchs": len({p["match_id"] for p in paris}), "gagnes": g, "reussite": round(g / len(paris), 4),
+            "cote_moyenne": round(sum(cotes) / len(cotes), 3) if cotes else None, "rendement": round(gain / len(cotes), 4) if cotes else None,
+            "du": jours[0], "au": jours[-1]}
+
+
+def bilan(lignes: list[dict[str, Any]]) -> dict[str, Any]:
+    """Bilan réel : seulement les paris gelés avant le coup d'envoi, matchs terminés ; au total et par marché."""
+    gels = derniers_pronostics(lignes)
+    paris = [{"match_id": l["match_id"], "jour": gels[l["match_id"]]["fiche"]["jour"], **p}
+             for l in lignes if l["type"] == "resultat" and l["match_id"] in gels for p in l["paris"]]
+    return {"tout": _stats(paris), "par_marche": {k: _stats([p for p in paris if p["marche"] == k]) for k, _, _, _ in M.MARCHES}}
+
+
+def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Path = PAGE) -> dict[str, Any]:
+    maintenant = maintenant or datetime.now(timezone.utc)
+    P = M.charger()
+    lignes = _lire(journal)
+    res = {l["match_id"]: l for l in lignes if l["type"] == "resultat"}
+    tous = {l["match_id"]: l for l in lignes if l["type"] == "pronostic"}
+    gels = derniers_pronostics(lignes)
+    a_venir, en_cours, reglees = [], [], []
+    for mid, l in tous.items():
+        f = dict((gels.get(mid) or l)["fiche"])
+        ko = _ko(f.get("coup_d_envoi_utc"))
+        if ko is None or f["statut"] != "retenu":
+            continue
+        if mid in res:
+            if ko < maintenant - timedelta(days=JOURS_REGLES_AFFICHES):
+                continue
+            g = {p["marche"]: p["gagne"] for p in res[mid]["paris"]}
+            f["score"] = res[mid]["score"]
+            f["paris"] = [{**p, "resultat": "WIN" if g.get(p["marche"]) else "LOSS"} for p in f["paris"]]
+            reglees.append(f)
+        elif ko > maintenant:
+            a_venir.append(f)
+        elif ko > maintenant - timedelta(hours=6):
+            en_cours.append(f)
+    tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
+    out = {"genere_le": maintenant.isoformat(timespec="seconds"),
+           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base") if k in P} | {"fenetre": M.FENETRE},
+           "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES],
+           "mesures": dict(M.MESURES),
+           "bilan": bilan(lignes),
+           "a_venir": sorted(a_venir, key=tri), "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    sortie.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    return out
+
+
+def pipeline() -> None:
+    archive = charger_archive()
+    P = M.charger()
+    hist = M.historique(archive, P)
+    n = geler(archive=archive, P=P, hist=hist)
+    r = resultats(archive=archive)
+    pg = page()
+    print(f"pat sélection : {n} ligne(s) gelée(s), {r} résultat(s) réglé(s), {len(pg['a_venir'])} match(s) à venir, "
+          f"{sum(len(f['paris']) for f in pg['a_venir'])} pari(s)")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "pipeline"
+    {"pipeline": pipeline, "geler": lambda: print(geler()), "resultats": lambda: print(resultats()), "page": lambda: print(len(page()["a_venir"]))}[cmd]()
