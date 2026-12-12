@@ -9,12 +9,12 @@ import pytest
 
 from pat_selection import matrice as M, suivi as S
 
-P = {**M.charger(), "medianes": {"dom_marque": 1.4, "dom_encaisse": 1.1, "ext_marque": 1.1, "ext_encaisse": 1.4}}
+P = {**M.charger(), "medianes": {"dom_marque": 1.4, "dom_encaisse": 1.1, "ext_marque": 1.1, "ext_encaisse": 1.4, "dom_points": 1.6, "ext_points": 1.1}}
 MAINTENANT = datetime(2026, 12, 12, 7, 0, tzinfo=timezone.utc)
 
 
-def _ligne(date, nh, hbm, hbe, na, abm, abe, bd, be, div="D2"):
-    return [date, div, f"H{date}", f"A{date}", nh, hbm, hbe, na, abm, abe, bd, be]
+def _ligne(date, nh, hbm, hbe, na, abm, abe, bd, be, div="D2", hpts=18, apts=0):
+    return [date, div, f"H{date}", f"A{date}", nh, hbm, hbe, na, abm, abe, bd, be, hpts, apts]
 
 
 def _serie(scores, domicile, debut="2026-09-01"):
@@ -38,11 +38,18 @@ def test_arrondi_comme_la_carte():
 
 
 def test_conditions_suivent_la_mediane():
-    C = M.conditions({"dom_marque": 2.5, "dom_encaisse": 0.7, "ext_marque": 0.2, "ext_encaisse": 2.8}, P["medianes"])
+    C = M.conditions({"dom_marque": 2.5, "dom_encaisse": 0.7, "ext_marque": 0.2, "ext_encaisse": 2.8, "dom_points": 3.0, "ext_points": 0.0}, P["medianes"])
     assert [(c["mesure"], c["sens"], c["valeur"]) for c in C] == [("dom_marque", ">=", 2.5), ("dom_encaisse", "<=", 0.7),
-                                                                ("ext_marque", "<=", 0.2), ("ext_encaisse", ">=", 2.8)]
-    C = M.conditions({"dom_marque": 1.0, "dom_encaisse": 1.5, "ext_marque": 1.4, "ext_encaisse": 1.0}, P["medianes"])
-    assert [c["sens"] for c in C] == ["<=", ">=", ">=", "<="]
+                                                                ("ext_marque", "<=", 0.2), ("ext_encaisse", ">=", 2.8),
+                                                                ("dom_points", ">=", 3.0), ("ext_points", "<=", 0.0)]
+    C = M.conditions({"dom_marque": 1.0, "dom_encaisse": 1.5, "ext_marque": 1.4, "ext_encaisse": 1.0, "dom_points": 0.8, "ext_points": 1.9}, P["medianes"])
+    assert [c["sens"] for c in C] == ["<=", ">=", ">=", "<=", "<=", ">="]
+
+
+def test_points_par_match():
+    assert M.points([(2, 0), (1, 1), (0, 3)]) == 4
+    assert M.profil(7, 15, 6, 7, 5, 18, M.points([(1, 0)] * 5 + [(1, 1)] * 2), M.points([(1, 0)] * 2 + [(0, 2)] * 5))["dom_points"] == 2.4   # Madura
+    assert M.profil(7, 15, 6, 7, 5, 18, 17, 6)["ext_points"] == 0.9                                                                   # Isenmulang
 
 
 def test_lignes_saison_fenetre_et_meme_jour():
@@ -50,8 +57,8 @@ def test_lignes_saison_fenetre_et_meme_jour():
     ms.insert(1, {"date": "2026-08-01", "domicile": "X", "exterieur": "Z", "h": 9, "a": 9})          # même jour que le premier match
     L = M.lignes_saison(ms, "D2", fenetre=10)
     assert L[0][4:7] == [0, 0, 0] and L[1][4:7] == [0, 0, 0]          # les matchs du même jour ne se voient pas
-    assert L[2][4:7] == [2, 11, 9]                                     # les deux matchs du 1er août, vus le 2
-    assert L[-1][4:7] == [10, 20, 0]                                   # 10 derniers seulement (le 9-9 du 1er août est sorti)
+    assert L[2][4:7] == [2, 11, 9] and L[2][12] == 4                   # les deux matchs du 1er août, vus le 2 (victoire 3 + nul 1)
+    assert L[-1][4:7] == [10, 20, 0] and L[-1][12] == 30               # 10 derniers seulement (le 9-9 du 1er août est sorti)
 
 
 # ---------- étude ----------
@@ -64,7 +71,8 @@ def test_etude_seuil_strict_et_anti_fuite():
     L.append(_ligne("2026-12-12", 6, 15, 3, 6, 1, 17, 0, 5))          # le jour même : jamais compté
     L.append(_ligne("2025-01-01", 4, 10, 2, 6, 1, 17, 0, 5))          # moins de 5 matchs au même lieu : hors base
     L.append(_ligne("2025-01-01", 6, 6, 3, 6, 1, 17, 0, 5))           # domicile qui marque 1,0 : hors profil (>= 2,5)
-    E = M.etude({"dom_marque": 2.5, "dom_encaisse": 0.5, "ext_marque": 0.2, "ext_encaisse": 2.8}, _hist(L), "2026-12-12", P)
+    L.append(_ligne("2025-01-01", 6, 15, 3, 6, 1, 17, 0, 5, hpts=12))  # domicile à 2,0 points par match : hors profil (>= 3,0)
+    E = M.etude({"dom_marque": 2.5, "dom_encaisse": 0.5, "ext_marque": 0.2, "ext_encaisse": 2.8, "dom_points": 3.0, "ext_points": 0.0}, _hist(L), "2026-12-12", P)
     assert E["matchs"] == 10
     v = next(r for r in E["marches"] if r["marche"] == "victoire_dom")
     assert (v["reussis"], v["taux"], v["retenu"]) == (7, 0.7, False)  # 70 % ne DÉPASSE pas 70 %
@@ -75,7 +83,7 @@ def test_etude_seuil_strict_et_anti_fuite():
 def test_evaluer_profil_de_la_carte_et_admission():
     L = [_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)]               # Trabzonspor–Eyüpspor : 1-0
     e = M.evaluer(_match(), _hist(L), P)
-    assert e["profil"] == {"dom_marque": 3.0, "dom_encaisse": 0.0, "ext_marque": 0.0, "ext_encaisse": 3.0} and e["matchs"] == 1
+    assert e["profil"] == {"dom_marque": 3.0, "dom_encaisse": 0.0, "ext_marque": 0.0, "ext_encaisse": 3.0, "dom_points": 3.0, "ext_points": 0.0} and e["matchs"] == 1
     assert e["paris"] == ["victoire_dom", "x1_moins45"]               # X1 retenu (100 %) mais coté 1,11 : non admis
     dc = next(r for r in e["marches"] if r["marche"] == "dc_x1")
     assert dc["retenu"] and not dc["admis"] and dc["cote"] == 1.11
@@ -97,7 +105,7 @@ def test_libelles_et_resultats_des_marches():
 
 def test_base_figee_lisible():
     L = M.lire_base()
-    assert len(L) > 150000 and all(len(l) == 12 for l in L[:100])
+    assert len(L) > 150000 and all(len(l) == 14 for l in L[:100])
     assert P["base"]["premier"].startswith("2005") and set(P["medianes"]) == {k for k, _ in M.MESURES}
 
 
@@ -170,3 +178,12 @@ def test_tous_les_matchs_et_marque_categories(tmp_path):
     S.resultats(j2, _arch(score={"buts_dom": 3, "buts_ext": 0}))
     b2 = S.bilan(S._lire(j2))
     assert b2["tout"]["paris"] == 2 and b2["categories"] == {"paris": 0}
+
+
+def test_changement_de_regle_regele(tmp_path):
+    """Même paris mais règle changée (version des paramètres) : une nouvelle ligne, pour que la fiche affichée soit celle de la règle en vigueur."""
+    j = tmp_path / "journal.jsonl"
+    H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
+    assert S.geler(MAINTENANT, j, _arch(), {**P, "version": "a"}, H, cartes={}) == 1
+    assert S.geler(MAINTENANT, j, _arch(), {**P, "version": "a"}, H, cartes={}) == 0
+    assert S.geler(MAINTENANT, j, _arch(), {**P, "version": "b"}, H, cartes={}) == 1
