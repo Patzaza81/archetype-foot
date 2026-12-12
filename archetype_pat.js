@@ -25,12 +25,13 @@ function horaire(ko) {           // UTC -> heure du Cameroun (UTC+1)
 }
 const ptLibelle = (k) => (((PT_DONNEES && PT_DONNEES.marches) || []).find((m) => m.cle === k) || {}).libelle || k;
 // ---------- Profil et étude du match ----------
-const PT_EQUIPE = { dom_marque: ["dom", "marque", "chez lui"], dom_encaisse: ["dom", "encaisse", "chez lui"], ext_marque: ["ext", "marque", "dehors"], ext_encaisse: ["ext", "encaisse", "dehors"] };
+const PT_EQUIPE = { dom_marque: ["dom", "marque", "chez lui"], dom_encaisse: ["dom", "encaisse", "chez lui"], ext_marque: ["ext", "marque", "dehors"], ext_encaisse: ["ext", "encaisse", "dehors"], dom_points: ["dom", "points", "chez lui"], ext_points: ["ext", "points", "dehors"] };
 function ptProfil(f) {           // le profil en une phrase : ce que la carte affiche, et le sens de chaque condition
   const C = {}; (f.conditions || []).forEach((c) => { C[c.mesure] = c; });
   const bout = (k) => { const c = C[k] || {}, [, verbe] = PT_EQUIPE[k]; return `${verbe} <b>${c.sens === ">=" ? "≥" : "≤"} ${fr(c.valeur, 1)}</b>`; };
-  return `<div class="om-info">Profil de la carte : <b>${ptE(f.domicile)}</b> chez lui ${bout("dom_marque")}, ${bout("dom_encaisse")} (${ptE(f.n_dom)} matchs) ; ` +
-    `<b>${ptE(f.exterieur)}</b> dehors ${bout("ext_marque")}, ${bout("ext_encaisse")} (${ptE(f.n_ext)} matchs). ` +
+  const pts = (k) => { const c = C[k]; return c ? `, <b>${c.sens === ">=" ? "≥" : "≤"} ${fr(c.valeur, 1)}</b> point par match` : ""; };
+  return `<div class="om-info">Profil de la carte : <b>${ptE(f.domicile)}</b> chez lui ${bout("dom_marque")}, ${bout("dom_encaisse")}${pts("dom_points")} (${ptE(f.n_dom)} matchs) ; ` +
+    `<b>${ptE(f.exterieur)}</b> dehors ${bout("ext_marque")}, ${bout("ext_encaisse")}${pts("ext_points")} (${ptE(f.n_ext)} matchs). Points : 3 par victoire, 1 par nul. ` +
     `<b>${ptE(Number(f.matchs_historiques || 0).toLocaleString("fr-FR"))}</b> match${f.matchs_historiques > 1 ? "s" : ""} passé${f.matchs_historiques > 1 ? "s" : ""} au même profil.</div>`;
 }
 function ptEtude(f) {            // les 10 marchés de la matrice pour ce match
@@ -135,7 +136,7 @@ function ptListe(id, liste, vide) {
 }
 function ptVerdict(d) {
   const P = d.parametres || {}, b = P.base || {}, L = ptFiltre(d.a_venir, PT_ONGLET), n = ptNbParis(d.a_venir, PT_ONGLET);
-  const intro = `<p>Pour chaque match, la matrice prend le profil de la carte : buts marqués et encaissés de l'équipe qui reçoit, à domicile, et de celle qui se déplace, à l'extérieur ` +
+  const intro = `<p>Pour chaque match, la matrice prend le profil de la carte : buts marqués et encaissés, et points par match (3 par victoire, 1 par nul), de l'équipe qui reçoit, à domicile, et de celle qui se déplace, à l'extérieur ` +
     `(${ptE(P.fenetre)} derniers matchs de la saison à ce lieu, ${ptE(P.n_min)} au moins). Elle cherche les matchs passés au profil au moins aussi marqué ` +
     `(${ptE(Number(b.matchs || 0).toLocaleString("fr-FR"))} matchs Football-Data depuis 2005, la saison en cours et l'archive BetPawa) et mesure la réussite de chaque marché. ` +
     `Marché retenu si sa réussite dépasse <b>${ptPct(P.seuil)}</b>, admis si sa cote BetPawa atteint <b>${fr(P.cote_min)}</b>. La cote n'intervient qu'à l'admission.</p>`;

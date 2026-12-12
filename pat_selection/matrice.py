@@ -1,7 +1,8 @@
 """Pat sélection — la matrice (Patrick, 12/12/2026) : pour chaque match, son profil tel que la carte l'affiche, testé sur l'historique.
 
 Profil d'un match = les quatre moyennes affichées sur la carte d'Analyse Verdict (« Marque » / « Encaisse », une décimale) : buts marqués et
-encaissés de l'équipe qui reçoit, À DOMICILE ; buts marqués et encaissés de l'équipe qui se déplace, À L'EXTÉRIEUR. Ce sont les `fenetre`
+encaissés de l'équipe qui reçoit, À DOMICILE ; buts marqués et encaissés de l'équipe qui se déplace, À L'EXTÉRIEUR ; et les points par match
+de chacune à ce lieu (3 par victoire, 1 par nul : victoires, nuls et défaites de la carte ; Patrick, 12/12/2026). Ce sont les `fenetre`
 (10) derniers matchs de la saison en cours à ce lieu, avant le match (`verif_pronostic.derniers_matchs`, la liste de la carte). Au moins `n_min`
 matchs au même lieu de chaque côté.
 
@@ -34,9 +35,11 @@ PARAMS = os.path.join(RACINE, "data", "pat_selection", "parametres.json")
 BASE = os.path.join(RACINE, "data", "pat_selection", "base_historique.csv.gz")
 FENETRE = 10                                              # = verif_pronostic.NB_DERNIERS : la liste « À domicile » / « À l'extérieur » de la carte
 SAISON_EN_COURS = os.path.join(RACINE, "data", "football_data", "raw", "2627")
-COLONNES = ["date", "div", "dom", "ext", "nh", "hbm", "hbe", "na", "abm", "abe", "bd", "be"]
+COLONNES = ["date", "div", "dom", "ext", "nh", "hbm", "hbe", "na", "abm", "abe", "bd", "be", "hpts", "apts"]      # pts = somme des points (3 V, 1 N)
 MESURES = [("dom_marque", "buts marqués par l'équipe qui reçoit, à domicile"), ("dom_encaisse", "buts encaissés par l'équipe qui reçoit, à domicile"),
-           ("ext_marque", "buts marqués par l'équipe qui se déplace, à l'extérieur"), ("ext_encaisse", "buts encaissés par l'équipe qui se déplace, à l'extérieur")]
+           ("ext_marque", "buts marqués par l'équipe qui se déplace, à l'extérieur"), ("ext_encaisse", "buts encaissés par l'équipe qui se déplace, à l'extérieur"),
+           ("dom_points", "points par match de l'équipe qui reçoit, à domicile (3 par victoire, 1 par nul)"),
+           ("ext_points", "points par match de l'équipe qui se déplace, à l'extérieur (3 par victoire, 1 par nul)")]
 
 # Marchés de Patrick (12/12/2026) : clé, libellé, résultat (buts domicile h, buts extérieur a), cote BetPawa (marché, issue)
 MARCHES = [
@@ -62,8 +65,15 @@ def arrondi(somme, n):
     return ((20 * somme + n) // (2 * n)) / 10
 
 
-def profil(nh, hbm, hbe, na, abm, abe):
-    return {"dom_marque": arrondi(hbm, nh), "dom_encaisse": arrondi(hbe, nh), "ext_marque": arrondi(abm, na), "ext_encaisse": arrondi(abe, na)}
+def profil(nh, hbm, hbe, na, abm, abe, hpts, apts):
+    """Profil de la carte : moyennes de buts (une décimale, comme la carte) et points par match (victoires, nuls, défaites ; Patrick, 12/12/2026)."""
+    return {"dom_marque": arrondi(hbm, nh), "dom_encaisse": arrondi(hbe, nh), "ext_marque": arrondi(abm, na), "ext_encaisse": arrondi(abe, na),
+            "dom_points": arrondi(hpts, nh), "ext_points": arrondi(apts, na)}
+
+
+def points(liste):
+    """[(marqués, encaissés)] -> somme des points : 3 par victoire, 1 par nul, 0 par défaite."""
+    return sum(3 if m > e else 1 if m == e else 0 for m, e in liste)
 
 
 def sommes(liste):
@@ -81,7 +91,8 @@ def lignes_saison(matchs, div, fenetre=FENETRE):
             for e in attente:
                 s[(e["domicile"], "d")].append((e["h"], e["a"])); s[(e["exterieur"], "e")].append((e["a"], e["h"]))
             jour, attente = m["date"], []
-        out.append([m["date"], div, m["domicile"], m["exterieur"], *sommes(s[(m["domicile"], "d")]), *sommes(s[(m["exterieur"], "e")]), m["h"], m["a"]])
+        H, A = s[(m["domicile"], "d")], s[(m["exterieur"], "e")]
+        out.append([m["date"], div, m["domicile"], m["exterieur"], *sommes(H), *sommes(A), m["h"], m["a"], points(H), points(A)])
         attente.append(m)
     return out
 
@@ -123,7 +134,7 @@ def lignes_archive(archive):
         if x.get("donnees_football_data") or sc.get("buts_dom") is None or sc.get("buts_ext") is None:
             continue
         H, A = listes_carte(x)
-        out.append([x["date"], x.get("competition") or "", x["domicile"], x["exterieur"], *sommes(H), *sommes(A), sc["buts_dom"], sc["buts_ext"]])
+        out.append([x["date"], x.get("competition") or "", x["domicile"], x["exterieur"], *sommes(H), *sommes(A), sc["buts_dom"], sc["buts_ext"], points(H), points(A)])
     return out
 
 
@@ -134,7 +145,7 @@ class Historique:
         L = [l for l in lignes if l[4] >= n_min and l[7] >= n_min]
         self.lignes = L
         self.date = np.array([l[0] for l in L], dtype=str)
-        P = [profil(*l[4:10]) for l in L]
+        P = [profil(*l[4:10], l[12], l[13]) for l in L]
         self.v = {k: np.array([p[k] for p in P], dtype=float) for k, _ in MESURES}
         self.h = np.array([l[10] for l in L], dtype=int); self.a = np.array([l[11] for l in L], dtype=int)
 
@@ -159,7 +170,7 @@ def etude(p, hist, avant, P):
         k = int(sum(f(int(x), int(y)) for x, y in zip(h, a)))
         t = k / len(idx) if len(idx) else None
         res.append({"marche": cle, "libelle": lib, "reussis": k, "matchs": len(idx), "taux": None if t is None else round(t, 4), "retenu": t is not None and t > P["seuil"]})
-    return {"conditions": C, "matchs": int(len(idx)), "exemples": [hist.lignes[i][:4] + hist.lignes[i][10:] for i in idx[-5:]], "marches": res}
+    return {"conditions": C, "matchs": int(len(idx)), "exemples": [hist.lignes[i][:4] + hist.lignes[i][10:12] for i in idx[-5:]], "marches": res}
 
 
 def evaluer(x, hist, P):
@@ -167,7 +178,7 @@ def evaluer(x, hist, P):
     H, A = listes_carte(x)
     if len(H) < P["n_min"] or len(A) < P["n_min"]:
         return None
-    p = profil(*sommes(H), *sommes(A))
+    p = profil(*sommes(H), *sommes(A), points(H), points(A))
     E = etude(p, hist, x["date"], P)
     cb = x.get("cotes_betpawa") or {}
     for r, (_, _, _, (mk, issue)) in zip(E["marches"], MARCHES):

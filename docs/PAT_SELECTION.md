@@ -19,12 +19,14 @@ marqués pour comparer).
    même calcul que la page) sont **marqués** (`categories` dans la fiche gelée) : le bilan montre tous les matchs ET les seuls matchs
    Catégories, et la page a un bouton « Catégories seulement ». Si la marque change avant le coup d'envoi, une nouvelle ligne est gelée.
 1. **Profil du match** = les quatre moyennes de la carte (« Marque » / « Encaisse », une décimale, arrondi au demi supérieur comme
-   la carte) : buts marqués et encaissés de l'équipe qui reçoit **à domicile**, de l'équipe qui se déplace **à l'extérieur**.
-   Listes de la carte : `verif_pronostic.derniers_matchs` (10 derniers matchs de la saison en cours à ce lieu, avant le match).
-   Au moins `n_min` = 5 matchs de chaque côté, sinon le match n'est pas évalué.
+   la carte) : buts marqués et encaissés de l'équipe qui reçoit **à domicile**, de l'équipe qui se déplace **à l'extérieur** ;
+   **et les points par match** de chacune à ce lieu (3 par victoire, 1 par nul, 0 par défaite, une décimale : les victoires, nuls et
+   défaites de la carte, Patrick, 12/12/2026). Listes de la carte : `verif_pronostic.derniers_matchs` (10 derniers matchs de la
+   saison en cours à ce lieu, avant le match). Au moins `n_min` = 5 matchs de chaque côté, sinon le match n'est pas évalué.
 2. **Matchs du même profil** = matchs passés dont chaque moyenne est au moins aussi marquée, dans le sens où celle du match s'écarte
-   de la médiane de l'historique (`medianes` : 1,4 / 1,1 / 1,1 / 1,4) : valeur ≥ médiane → « ≥ valeur », sinon « ≤ valeur ».
-   Exemple Hertha–Darmstadt : Hertha marque ≥ 2,5 et encaisse ≤ 0,7 chez lui, Darmstadt marque ≤ 0,2 et encaisse ≥ 2,8 dehors.
+   de la médiane de l'historique (`medianes` : buts 1,4 / 1,1 / 1,1 / 1,4 ; points 1,6 / 1,1) : valeur ≥ médiane → « ≥ valeur », sinon « ≤ valeur ».
+   Exemple Hertha–Darmstadt : Hertha marque ≥ 2,5, encaisse ≤ 0,7 et prend ≥ 3,0 points par match chez lui ; Darmstadt marque ≤ 0,2,
+   encaisse ≥ 2,8 et prend ≤ 0,0 point par match dehors.
    Seuls les matchs joués avant le jour du match comptent (le jour même est exclu).
 3. **Marchés** (liste de Patrick) : victoire domicile ; X1 + plus de 1,5 buts ; X1 + moins de 4,5 buts ; plus de 2,5 buts ;
    plus de 1,5 buts ; double chance X1 ; double chance X2 ; les deux équipes marquent ; l'équipe à domicile marque plus de 1,5 buts ;
@@ -33,14 +35,14 @@ marqués pour comparer).
    passés n'est pas un critère (décision de Patrick).
 5. **Admis** si la cote BetPawa du marché est d'au moins `cote_min` = 1,26. Plusieurs paris possibles par match.
 
-Les conditions « aucun nul » et « gagne quand il n'encaisse pas » (test manuel de Madura) ne sont pas dans la matrice : appliquées à
-tous les matchs (victoires et défaites de chaque équipe), le profil de Madura ne trouvait plus aucun match passé. À ajouter seulement
-sur décision de Patrick.
+Victoires, nuls et défaites : comptés par les points par match (Patrick, 12/12/2026, choisi parmi trois versions mesurées sur
+l'historique : victoires, nuls et défaites séparés = aucun match passé pour un match sur trois, Madura compris ; victoires et
+défaites seules = un sur sept ; points par match = un sur vingt-cinq environ). Limite : un nul et un tiers de victoire comptent pareil.
 
 ## Historique
 
 - Football-Data 2005-06 à 2025-26, 22 championnats (162 217 matchs) : base figée, construite par
-  `python etudes/pat_selection/construire_base.py --cache <dossier>` (sommes des 10 derniers matchs de chaque équipe à son lieu,
+  `python etudes/pat_selection/construire_base.py --cache <dossier>` (sommes de buts et de points des 10 derniers matchs de chaque équipe à son lieu,
   même saison, même division, avant le match ; médianes réécrites dans `parametres.json`).
 - Saison 2026-27 de Football-Data (`data/football_data/raw/2627`, mise à jour par la pipeline), recalculée à chaque passage.
 - Matchs terminés de l'archive BetPawa des championnats que Football-Data ne couvre pas (`donnees_football_data` faux), mêmes listes

@@ -78,7 +78,7 @@ def fiche(x: dict[str, Any], e: dict[str, Any]) -> dict[str, Any]:
 
 
 def _cle(f: dict[str, Any]) -> str:
-    return json.dumps([f["statut"], [(p["marche"], p["cote"]) for p in f["paris"]], bool(f.get("categories"))])
+    return json.dumps([f["statut"], [(p["marche"], p["cote"]) for p in f["paris"]], bool(f.get("categories")), f.get("version")])     # règle changée : nouvelle ligne
 
 
 def matchs_verdict(maintenant: datetime) -> tuple[dict[str, dict[str, Any]], set[str]]:
@@ -111,6 +111,7 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         if e is None:                                           # moins de n_min matchs au même lieu : rien de nouveau à geler
             continue
         f = fiche(x, e)
+        f["version"] = P.get("version")
         f["categories"] = f["match_id"] in (categories or set())
         if f["statut"] != "retenu" and f["match_id"] not in dernier:          # jamais retenu : rien à geler
             continue
