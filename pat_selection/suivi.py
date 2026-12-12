@@ -1,7 +1,10 @@
-"""Suivi de Pat sélection en production. Usage : python -m pat_selection.suivi [pipeline|geler|resultats|page]
+"""Suivi de Pat sélection en production. Usage : python -m pat_selection.suivi [pipeline|page]
 
 Même structure que Sigma et Élites : décision gelée AVANT le coup d'envoi dans un journal en ajout seul, résultats réels réglés ensuite,
 page lue telle quelle par le navigateur (aucun calcul côté page).
+Deux cas de la matrice (Patrick, 12/12/2026 : deux onglets, le travail passé n'est pas annulé), chacun son journal et sa page :
+« buts » (`data/pat_selection/buts/`) et « points » (`data/pat_selection/points/`). L'ancien `data/pat_selection/journal.jsonl`
+(les deux règles mêlées) est conservé tel quel et n'est plus écrit : ses lignes ont été recopiées, chacune dans le journal de sa règle.
 - geler()     : pour chaque match à venir de l'archive (tous les matchs ; marque « categories » pour ceux de l'onglet Catégories), étude de la matrice
                 (`matrice.evaluer`) avec les cotes BetPawa du dernier run ; AJOUT d'une ligne « pronostic » au journal
                 `data/pat_selection/journal.jsonl` quand le match a au moins un pari admis, ou quand un match déjà gelé change (autres paris,
@@ -25,8 +28,13 @@ from . import matrice as M
 
 ROOT = Path(M.RACINE)
 DOSSIER = ROOT / "data" / "pat_selection"
-JOURNAL = DOSSIER / "journal.jsonl"
-PAGE = DOSSIER / "pronostics.json"
+JOURNAL = DOSSIER / "points" / "journal.jsonl"
+PAGE = DOSSIER / "points" / "pronostics.json"
+
+
+def chemins(variante: str) -> tuple[Path, Path]:
+    """-> (journal gelé, données de la page) du cas `variante`."""
+    return DOSSIER / variante / "journal.jsonl", DOSSIER / variante / "pronostics.json"
 JOURS_REGLES_AFFICHES = 7
 
 
@@ -112,11 +120,12 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
             continue
         f = fiche(x, e)
         f["version"] = P.get("version")
+        f["variante"] = P.get("variante")
         f["categories"] = f["match_id"] in (categories or set())
         if f["statut"] != "retenu" and f["match_id"] not in dernier:          # jamais retenu : rien à geler
             continue
         fiches.append(f)
-    cartes = dict(cartes or {})
+    cartes = {} if cartes is None else cartes           # complété ici : le cas suivant n'a pas à recalculer les mêmes cartes
     manquantes = {f["match_id"] for f in fiches if f["statut"] == "retenu"} - set(cartes)
     if manquantes:
         try:
@@ -193,9 +202,9 @@ def bilan(lignes: list[dict[str, Any]]) -> dict[str, Any]:
     return {"tout": _stats(paris), "par_marche": par(paris), "categories": _stats(cat), "par_marche_categories": par(cat)}
 
 
-def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Path = PAGE) -> dict[str, Any]:
+def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Path = PAGE, P: dict | None = None) -> dict[str, Any]:
     maintenant = maintenant or datetime.now(timezone.utc)
-    P = M.charger()
+    P = P or M.charger()
     lignes = _lire(journal)
     res = {l["match_id"]: l for l in lignes if l["type"] == "resultat"}
     tous = {l["match_id"]: l for l in lignes if l["type"] == "pronostic"}
@@ -219,7 +228,8 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
             en_cours.append(f)
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
-           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base") if k in P} | {"fenetre": M.FENETRE},
+           "variante": P.get("variante"),
+           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre") if k in P} | {"fenetre": M.FENETRE},
            "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES],
            "mesures": dict(M.MESURES),
            "bilan": bilan(lignes),
@@ -231,21 +241,23 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
 
 def pipeline() -> None:
     archive = charger_archive()
-    P = M.charger()
-    hist = M.historique(archive, P)
+    hist = M.historique(archive, M.charger())               # mêmes matchs passés pour les deux cas (seules les conditions changent)
     maintenant = datetime.now(timezone.utc)
     try:
         cartes, cat = matchs_verdict(maintenant)
     except Exception as err:                                   # noqa: BLE001  (sans la page Verdict : cartes calculées à part, aucune marque)
         print(f"pat sélection : page Analyse Verdict non lue ({err})")
         cartes, cat = {}, set()
-    n = geler(maintenant, archive=archive, P=P, hist=hist, cartes=cartes, categories=cat)
-    r = resultats(archive=archive)
-    pg = page()
-    print(f"pat sélection : {n} ligne(s) gelée(s), {r} résultat(s) réglé(s), {len(pg['a_venir'])} match(s) à venir, "
-          f"{sum(len(f['paris']) for f in pg['a_venir'])} pari(s)")
+    for v in M.variantes():
+        P = M.charger(variante=v)
+        journal, sortie = chemins(v)
+        n = geler(maintenant, journal, archive, P, hist, cartes=cartes, categories=cat)
+        r = resultats(journal, archive)
+        pg = page(None, journal, sortie, P)
+        print(f"pat sélection ({P['libelle']}) : {n} ligne(s) gelée(s), {r} résultat(s) réglé(s), {len(pg['a_venir'])} match(s) à venir, "
+              f"{sum(len(f['paris']) for f in pg['a_venir'])} pari(s)")
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "pipeline"
-    {"pipeline": pipeline, "geler": lambda: print(geler()), "resultats": lambda: print(resultats()), "page": lambda: print(len(page()["a_venir"]))}[cmd]()
+    {"pipeline": pipeline, "page": lambda: [print(v, len(page(None, *chemins(v), M.charger(variante=v))["a_venir"])) for v in M.variantes()]}[cmd]()

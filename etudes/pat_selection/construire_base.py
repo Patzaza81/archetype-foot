@@ -31,7 +31,7 @@ def main():
         for f in sorted(glob.glob(os.path.join(RACINE, "data", "football_data", "snapshots", s, "raw", "*.csv"))):
             lignes += VPR.lignes_saison(lire_division(f), os.path.basename(f)[:-4])
     VPR.ecrire_base(lignes)
-    P = VPR.charger()
+    P = VPR.charger(variante=None)
     hist = VPR.Historique(lignes, P["n_min"])
     P["medianes"] = hist.medianes()
     P["base"] = {"matchs": len(lignes), "matchs_jugeables": len(hist.lignes), "premier": min(l[0] for l in lignes), "dernier": max(l[0] for l in lignes)}
