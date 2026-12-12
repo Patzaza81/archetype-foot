@@ -10,6 +10,9 @@ Matchs du même profil = matchs passés dont chaque moyenne est AU MOINS AUSSI M
 médiane de l'historique : valeur ≥ médiane → « ≥ valeur » ; valeur < médiane → « ≤ valeur ». Exemple Hertha–Darmstadt (12/12/2026) :
 Hertha marque ≥ 2,5 et encaisse ≤ 0,7 chez lui, Darmstadt marque ≤ 0,2 et encaisse ≥ 2,8 dehors.
 
+Deux cas, chacun son onglet, son journal gelé et son bilan (Patrick, 12/12/2026 : « on n'annule pas le travail passé ») :
+« buts » (les quatre moyennes de buts, la matrice d'origine) et « points » (buts + points par match). `parametres.json` : `variantes`.
+
 Pour chaque marché de la liste de Patrick, réussite sur ces matchs : retenu si elle DÉPASSE `seuil` (70 %, règle de l'onglet Étude) ;
 admis si, en plus, la cote BetPawa est d'au moins `cote_min` (1,26). La cote n'entre pas dans l'étude, seulement à l'admission.
 
@@ -56,8 +59,19 @@ MARCHES = [
 ]
 
 
-def charger(chemin=None):
-    return json.load(open(chemin or PARAMS, encoding="utf-8"))
+def charger(chemin=None, variante="points"):
+    """Réglages d'un des deux cas de la matrice (Patrick, 12/12/2026 : deux onglets, le travail passé n'est pas annulé) :
+    « buts » = les quatre moyennes de buts seulement (la matrice d'origine) ; « points » = buts + points par match.
+    Les réglages communs (n_min, seuil, cote_min, medianes, base) et ceux du cas (`variantes`) sont réunis ; variante=None : fichier brut."""
+    P = json.load(open(chemin or PARAMS, encoding="utf-8"))
+    if variante is None:
+        return P
+    return {**P, **P["variantes"][variante], "variante": variante}
+
+
+def variantes(chemin=None):
+    """Les cas de la matrice, dans l'ordre des onglets de la page."""
+    return list(json.load(open(chemin or PARAMS, encoding="utf-8"))["variantes"])
 
 
 def arrondi(somme, n):
@@ -153,13 +167,14 @@ class Historique:
         return {k: float(np.median(v)) for k, v in self.v.items()}
 
 
-def conditions(p, medianes):
-    return [{"mesure": k, "sens": ">=" if p[k] >= medianes[k] else "<=", "valeur": p[k]} for k, _ in MESURES]
+def conditions(p, medianes, mesures=None):
+    """Conditions du profil sur les mesures du cas (`mesures` ; toutes si None)."""
+    return [{"mesure": k, "sens": ">=" if p[k] >= medianes[k] else "<=", "valeur": p[k]} for k, _ in MESURES if mesures is None or k in mesures]
 
 
 def etude(p, hist, avant, P):
     """Matchs du même profil joués avant `avant` (AAAA-MM-JJ) et réussite de chaque marché."""
-    C = conditions(p, P["medianes"])
+    C = conditions(p, P["medianes"], P.get("mesures"))
     ok = hist.date < avant
     for c in C:
         v = hist.v[c["mesure"]]

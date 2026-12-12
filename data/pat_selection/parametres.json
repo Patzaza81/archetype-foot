@@ -1,5 +1,5 @@
 {
- "regle": "Patrick, 12/12/2026 : profil de la carte (4 moyennes au même lieu, une décimale), matchs passés au profil au moins aussi marqué, marché retenu si sa réussite dépasse le seuil, admis si sa cote BetPawa atteint cote_min",
+ "regle": "Patrick, 12/12/2026 : profil de la carte (moyennes au même lieu, une décimale), matchs passés au profil au moins aussi marqué, marché retenu si sa réussite dépasse le seuil, admis si sa cote BetPawa atteint cote_min ; deux cas (variantes), chacun son onglet et son journal",
  "n_min": 5,
  "seuil": 0.7,
  "cote_min": 1.26,
@@ -17,5 +17,30 @@
   "premier": "2005-07-29",
   "dernier": "2026-05-31"
  },
- "version": "2026-12-12 points par match"
+ "variantes": {
+  "buts": {
+   "libelle": "Buts",
+   "titre": "Buts marqués et encaissés",
+   "mesures": [
+    "dom_marque",
+    "dom_encaisse",
+    "ext_marque",
+    "ext_encaisse"
+   ],
+   "version": "2026-12-12 buts"
+  },
+  "points": {
+   "libelle": "Buts + points",
+   "titre": "Buts marqués et encaissés, et points par match",
+   "mesures": [
+    "dom_marque",
+    "dom_encaisse",
+    "ext_marque",
+    "ext_encaisse",
+    "dom_points",
+    "ext_points"
+   ],
+   "version": "2026-12-12 points par match"
+  }
+ }
 }

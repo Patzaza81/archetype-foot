@@ -1,7 +1,10 @@
-// Page PAT SÉLECTION (matrice des profils de Patrick) : lecture seule de data/pat_selection/pronostics.json (écrit par
-// `python -m pat_selection.suivi`). Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
+// Page PAT SÉLECTION (matrice des profils de Patrick) : lecture seule de data/pat_selection/<cas>/pronostics.json (écrit par
+// `python -m pat_selection.suivi`). Deux cas, deux onglets (Patrick, 12/12/2026) : « Buts » (matrice d'origine) et « Buts + points ». Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
+const PT_CAS = [["buts", "Buts"], ["points", "Buts + points"]];
+let PT_VARIANTE = "buts";
+const PT_TOUTES = {};        // cas -> données
 let PT_ONGLET = "tout";
 let PT_CAT = false;          // bouton « Catégories seulement »
 function ptE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -136,7 +139,9 @@ function ptListe(id, liste, vide) {
 }
 function ptVerdict(d) {
   const P = d.parametres || {}, b = P.base || {}, L = ptFiltre(d.a_venir, PT_ONGLET), n = ptNbParis(d.a_venir, PT_ONGLET);
-  const intro = `<p>Pour chaque match, la matrice prend le profil de la carte : buts marqués et encaissés, et points par match (3 par victoire, 1 par nul), de l'équipe qui reçoit, à domicile, et de celle qui se déplace, à l'extérieur ` +
+  const pts = (P.mesures || []).includes("dom_points");
+  const quoi0 = pts ? "buts marqués et encaissés, et points par match (3 par victoire, 1 par nul)," : "buts marqués et encaissés";
+  const intro = `<p><b>${ptE(P.libelle || "")}</b> : pour chaque match, la matrice prend le profil de la carte : ${quoi0} de l'équipe qui reçoit, à domicile, et de celle qui se déplace, à l'extérieur ` +
     `(${ptE(P.fenetre)} derniers matchs de la saison à ce lieu, ${ptE(P.n_min)} au moins). Elle cherche les matchs passés au profil au moins aussi marqué ` +
     `(${ptE(Number(b.matchs || 0).toLocaleString("fr-FR"))} matchs Football-Data depuis 2005, la saison en cours et l'archive BetPawa) et mesure la réussite de chaque marché. ` +
     `Marché retenu si sa réussite dépasse <b>${ptPct(P.seuil)}</b>, admis si sa cote BetPawa atteint <b>${fr(P.cote_min)}</b>. La cote n'intervient qu'à l'admission.</p>`;
@@ -145,19 +150,27 @@ function ptVerdict(d) {
   return `<div class="mp-verdict"><b class="mp-gros">Aucun pari admis pour l'instant</b>${intro}</div>`;
 }
 function ptChiffres(d) {
+  const nomCas = ((d.parametres || {}).libelle) ? ` — ${ptE(d.parametres.libelle)}` : "";
   const B = d.bilan || {}, T = B.tout || {}, O = PT_ONGLET;
   const C = B.categories || {}, PM = PT_CAT ? B.par_marche_categories || {} : B.par_marche || {};
   const lignes = [["tout", "Tous les paris (tous les matchs)", T], ["tout", "Tous les paris (matchs Catégories)", C],
     ...(d.marches || []).map((m) => [m.cle, `${m.libelle}${PT_CAT ? " (Catégories)" : ""}`, PM[m.cle] || {}])]
     .filter(([k, , b]) => (O === "tout" || k === O || k === "tout") && b.paris > 0);
-  if (!T.paris) return `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de Pat sélection</div><div class="om-info">Aucun match terminé avec un pari enregistré avant le coup d'envoi pour l'instant.</div></div>`;
+  if (!T.paris) return `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de Pat sélection${nomCas}</div><div class="om-info">Aucun match terminé avec un pari enregistré avant le coup d'envoi pour l'instant.</div></div>`;
   const rd = (r) => (r == null ? "—" : (r >= 0 ? "+" : "−") + ptPct(Math.abs(r), 1));
-  return ptTable("Résultats réels de Pat sélection", `Paris enregistrés avant le coup d'envoi, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}). Rendement = gain moyen pour une mise de 1.`,
+  return ptTable(`Résultats réels de Pat sélection${nomCas}`, `Paris enregistrés avant le coup d'envoi, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}). Rendement = gain moyen pour une mise de 1.`,
     ["Paris", "Matchs", "Paris joués", "Gagnés", "Réussite", "Cote moyenne", "Rendement"],
     lignes.map(([k, t, b]) => `<tr${k === "tout" ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(t)}</td><td>${b.matchs}</td><td>${b.paris}</td><td>${b.gagnes}</td><td>${ptPct(b.reussite, 1)}</td><td>${fr(b.cote_moyenne)}</td><td>${rd(b.rendement)}</td></tr>`));
 }
+function ptBarreCas() {
+  return `<div class="om-onglets pt-cas" role="tablist" aria-label="Cas de la matrice">${PT_CAS.map(([k, t]) => {
+    const d = PT_TOUTES[k];
+    return `<button type="button" class="om-onglet${k === PT_VARIANTE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PT_VARIANTE}" data-ptcas="${k}"${d ? "" : " disabled"}>${t} <small>${d ? ptNbParis(d.a_venir, "tout") : "—"}</small></button>`;
+  }).join("")}</div>`;
+}
 function ptRendu() {
   const d = PT_DONNEES;
+  document.getElementById("pt-cas").innerHTML = ptBarreCas();
   document.getElementById("pt-onglets").innerHTML = ptBarre(d);
   document.getElementById("pt-verdict").innerHTML = ptVerdict(d);
   ptListe("pt-avenir", ptFiltre(d.a_venir, PT_ONGLET), "Aucun match à venir pour cet onglet.");
@@ -165,16 +178,22 @@ function ptRendu() {
   ptListe("pt-regles", ptFiltre(d.reglees, PT_ONGLET), "Aucun pari réglé ces 7 derniers jours.");
   document.getElementById("pt-chiffres").innerHTML = ptChiffres(d);
 }
-function ptAffiche(d) {
-  PT_DONNEES = d;
-  const voulu = (location.hash || "").slice(1);
+function ptAffiche(toutes) {
+  Object.assign(PT_TOUTES, toutes);
+  const h = (location.hash || "").slice(1), [cas, voulu] = h.includes("/") ? h.split("/") : ["", h];      // #points/btts ; ancien lien #btts
+  if (PT_TOUTES[cas]) PT_VARIANTE = cas; else if (!PT_TOUTES[PT_VARIANTE]) PT_VARIANTE = Object.keys(PT_TOUTES)[0];
+  const d = PT_DONNEES = PT_TOUTES[PT_VARIANTE];
   if (voulu === "tout" || (d.marches || []).some((o) => o.cle === voulu)) PT_ONGLET = voulu;
+  const hash = () => { try { history.replaceState(null, "", `#${PT_VARIANTE}/${PT_ONGLET}`); } catch (e) { /* ignoré */ } };
+  document.getElementById("pt-cas").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-ptcas]"); if (!b || !PT_TOUTES[b.dataset.ptcas]) return;
+    PT_VARIANTE = b.dataset.ptcas; PT_DONNEES = PT_TOUTES[PT_VARIANTE]; hash(); ptRendu();
+  });
   document.getElementById("pt-onglets").addEventListener("click", (ev) => {
     if (ev.target.closest("[data-ptcat]")) { PT_CAT = !PT_CAT; ptRendu(); return; }
     const b = ev.target.closest("[data-pt]"); if (!b) return;
     PT_ONGLET = b.getAttribute("data-pt");
-    try { history.replaceState(null, "", "#" + PT_ONGLET); } catch (e) { /* ignoré */ }
-    ptRendu();
+    hash(); ptRendu();
   });
   ptRendu();
   const g = d.genere_le ? new Date(d.genere_le) : null;
@@ -200,10 +219,14 @@ function ptTheme() {
 if (typeof document !== "undefined") {
   ptTheme();
   if (document.getElementById("pt-avenir")) {
-    fetch(`data/pat_selection/pronostics.json?_=${Date.now()}`)
-      .then((r) => { if (!r.ok) throw new Error(`données de Pat sélection introuvables (${r.status}) : la matrice n'a pas encore tourné`); return r.json(); })
-      .then(ptAffiche)
+    const lire = (k) => fetch(`data/pat_selection/${k}/pronostics.json?_=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    Promise.all(PT_CAS.map(([k]) => lire(k)))
+      .then((L) => {
+        const toutes = {}; PT_CAS.forEach(([k], i) => { if (L[i]) toutes[k] = L[i]; });
+        if (!Object.keys(toutes).length) throw new Error("données de Pat sélection introuvables : la matrice n'a pas encore tourné");
+        ptAffiche(toutes);
+      })
       .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
   }
 }
-if (typeof module !== "undefined") module.exports = { ptCarte, ptVerdict, ptChiffres, ptFiltre, ptNbParis, horaire };
+if (typeof module !== "undefined") module.exports = { ptCarte, ptVerdict, ptChiffres, ptFiltre, ptNbParis, horaire, PT_CAS };

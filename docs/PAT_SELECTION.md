@@ -2,7 +2,8 @@
 
 Page `pronostics_pat.html` (menu « Pat sélection »), code `pat_selection/` (`matrice.py`, `suivi.py`), JS `archetype_pat.js`,
 réglages `data/pat_selection/parametres.json`, base historique figée `data/pat_selection/base_historique.csv.gz`,
-journal gelé `data/pat_selection/journal.jsonl`, données de la page `data/pat_selection/pronostics.json`.
+deux cas (voir plus bas) : journaux gelés `data/pat_selection/buts/journal.jsonl` et `data/pat_selection/points/journal.jsonl`,
+données de la page `data/pat_selection/buts/pronostics.json` et `data/pat_selection/points/pronostics.json`.
 Étape « Pat sélection » de `.github/workflows/pipeline.yml` (`python -m pat_selection.suivi pipeline`). Tests : `tests/test_pat_selection.py`.
 
 ## Origine
@@ -11,6 +12,18 @@ Processus de Patrick : sur une carte d'Analyse Verdict, il lit le profil du matc
 Hertha BSC–Darmstadt) et le teste sur les matchs passés du même profil. **L'étude décide des marchés** ; la cote n'intervient qu'à
 l'admission. Il a demandé une matrice qui fasse ce test pour chaque match, sur une page dédiée (tous les matchs ; ceux de l'onglet Catégories
 marqués pour comparer).
+
+## Deux cas, deux onglets (Patrick, 12/12/2026)
+
+« On n'annule pas le travail passé » : la page a deux onglets, chacun avec ses paris, son journal gelé et son bilan réel.
+- **Buts** (`buts`) : la matrice d'origine, profil = les quatre moyennes de buts seulement (sans les points par match).
+- **Buts + points** (`points`) : les quatre moyennes de buts ET les points par match .
+
+Tout le reste est commun (historique, médianes, marchés, seuil de 70 %, cote de 1,26, marque Catégories). Réglages : `variantes`
+de `parametres.json` (`mesures` = conditions du cas, `version` = règle du cas ; `matrice.charger(variante=...)`).
+L'ancien journal `data/pat_selection/journal.jsonl` (les deux règles mêlées, du 12/12/2026 matin) est conservé tel quel et n'est plus
+écrit : chacune de ses lignes a été recopiée, inchangée (même heure de gel), dans le journal de sa règle (4 conditions → `buts`,
+6 conditions → `points`). Lien direct vers un onglet : `pronostics_pat.html#points/victoire_dom`.
 
 ## La règle
 
@@ -52,6 +65,6 @@ défaites seules = un sur sept ; points par match = un sur vingt-cinq environ). 
 
 Même structure que Sigma et Élites : une ligne « pronostic » ajoutée au journal quand un match a au moins un pari admis, ou quand sa
 décision change (autres paris, cote qui bouge) ; la dernière ligne écrite **avant le coup d'envoi** compte ; une ligne « resultat »
-par match terminé (chaque pari gagné ou non). Le bilan de la page ne compte que ces paris gelés (au total et par marché).
+par match terminé (chaque pari gagné ou non), dans le journal de chaque cas. Le bilan de la page ne compte que ces paris gelés (au total et par marché).
 L'étude sur les matchs passés n'est jamais présentée comme un résultat réel. Autonome : aucun lien avec les autres moteurs, le
 Journal ni les tickets.

@@ -187,3 +187,50 @@ def test_changement_de_regle_regele(tmp_path):
     assert S.geler(MAINTENANT, j, _arch(), {**P, "version": "a"}, H, cartes={}) == 1
     assert S.geler(MAINTENANT, j, _arch(), {**P, "version": "a"}, H, cartes={}) == 0
     assert S.geler(MAINTENANT, j, _arch(), {**P, "version": "b"}, H, cartes={}) == 1
+
+
+# ---------- deux cas : « buts » (matrice d'origine) et « points » (Patrick, 12/12/2026) ----------
+def test_deux_cas_reglages():
+    assert M.variantes() == ["buts", "points"]
+    B, Pt = M.charger(variante="buts"), M.charger(variante="points")
+    assert B["mesures"] == ["dom_marque", "dom_encaisse", "ext_marque", "ext_encaisse"] and B["variante"] == "buts"
+    assert Pt["mesures"] == [k for k, _ in M.MESURES] and B["version"] != Pt["version"]
+    assert B["seuil"] == Pt["seuil"] == 0.7 and B["cote_min"] == Pt["cote_min"] == 1.26 and "variantes" in M.charger(variante=None)
+
+
+def test_cas_buts_ignore_les_points():
+    """Le cas « buts » ne filtre que sur les quatre moyennes de buts : un match passé aux points différents reste dans le profil."""
+    B = {**M.charger(variante="buts"), "medianes": P["medianes"]}
+    L = [_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0), _ligne("2025-03-02", 6, 18, 0, 6, 0, 18, 0, 0, hpts=6, apts=12)]
+    p = {"dom_marque": 3.0, "dom_encaisse": 0.0, "ext_marque": 0.0, "ext_encaisse": 3.0, "dom_points": 3.0, "ext_points": 0.0}
+    eb, ep = M.etude(p, _hist(L), "2026-12-12", B), M.etude(p, _hist(L), "2026-12-12", P)
+    assert len(eb["conditions"]) == 4 and eb["matchs"] == 2
+    assert len(ep["conditions"]) == 6 and ep["matchs"] == 1
+
+
+def test_deux_journaux_separes(tmp_path):
+    H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
+    cartes = {}
+    for v in M.variantes():
+        Pv = {**M.charger(variante=v), "medianes": P["medianes"]}
+        assert S.geler(MAINTENANT, tmp_path / v / "journal.jsonl", _arch(), Pv, H, cartes=cartes) == 1
+        f = json.loads((tmp_path / v / "journal.jsonl").read_text().splitlines()[0])["fiche"]
+        assert f["variante"] == v and len(f["conditions"]) == len(Pv["mesures"])
+        pg = S.page(MAINTENANT, tmp_path / v / "journal.jsonl", tmp_path / v / "p.json", Pv)
+        assert pg["variante"] == v and pg["parametres"]["mesures"] == Pv["mesures"] and len(pg["a_venir"]) == 1
+    assert S.chemins("buts")[0].parts[-2:] == ("buts", "journal.jsonl")
+
+
+@pytest.mark.donnees_du_jour
+def test_journaux_du_passe_recopies():
+    """Le travail passé n'est pas annulé : chaque ligne de l'ancien journal est dans le journal de sa règle, telle quelle."""
+    import pathlib
+    d = pathlib.Path(M.RACINE) / "data" / "pat_selection"
+    ancien = (d / "journal.jsonl").read_text(encoding="utf-8").splitlines()
+    buts = set((d / "buts" / "journal.jsonl").read_text(encoding="utf-8").splitlines())
+    points = set((d / "points" / "journal.jsonl").read_text(encoding="utf-8").splitlines())
+    for l in ancien:
+        n = len(json.loads(l)["fiche"]["conditions"])
+        assert l in (buts if n == 4 else points)
+    for l in buts:
+        assert len(json.loads(l)["fiche"]["conditions"]) == 4
