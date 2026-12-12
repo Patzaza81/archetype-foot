@@ -1,0 +1,202 @@
+// Page PAT SÉLECTION (matrice des profils de Patrick) : lecture seule de data/pat_selection/pronostics.json (écrit par
+// `python -m pat_selection.suivi`). Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
+const PT_CLE_THEME = "archetype_theme_nuit";
+let PT_DONNEES = null;
+let PT_ONGLET = "tout";
+function ptE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function ptPct(x, d = 0) { const n = Number(x); return x != null && Number.isFinite(n) ? (n * 100).toFixed(d).replace(".", ",") + " %" : "—"; }
+const fr = (x, d) => (x != null && Number.isFinite(Number(x)) ? Number(x).toFixed(d == null ? 2 : d).replace(".", ",") : "—");
+function ptJourLong(iso) { if (!iso) return ""; const [a, m, j] = String(iso).split("-"); return `${j}/${m}/${a}`; }
+function ptTable(titre, note, entetes, lignes) {
+  return `<div class="om-bloc"><div class="om-bloc-titre">${titre}</div>${note ? `<div class="om-info">${note}</div>` : ""}<div class="mp-table-zone"><table class="om-table"><tr>${entetes.map((e) => `<th>${e}</th>`).join("")}</tr>${lignes.join("")}</table></div></div>`;
+}
+function jourFr(iso) {
+  const d = new Date(`${iso}T12:00:00`); if (Number.isNaN(d.getTime())) return iso || "";
+  const t = d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").trim(); return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function jourCourt(iso) {
+  const d = new Date(`${iso}T12:00:00`); if (Number.isNaN(d.getTime())) return ptE(iso || "");
+  return ptE(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }).replace(/\./g, ""));
+}
+function horaire(ko) {           // UTC -> heure du Cameroun (UTC+1)
+  const d = ko ? new Date(ko) : null; if (!d || Number.isNaN(d.getTime())) return { heure: "—", date: "" };
+  const c = new Date(d.getTime() + 3600000); return { heure: c.toISOString().slice(11, 16).replace(":", "h"), date: jourFr(c.toISOString().slice(0, 10)) };
+}
+const ptLibelle = (k) => (((PT_DONNEES && PT_DONNEES.marches) || []).find((m) => m.cle === k) || {}).libelle || k;
+// ---------- Profil et étude du match ----------
+const PT_EQUIPE = { dom_marque: ["dom", "marque", "chez lui"], dom_encaisse: ["dom", "encaisse", "chez lui"], ext_marque: ["ext", "marque", "dehors"], ext_encaisse: ["ext", "encaisse", "dehors"] };
+function ptProfil(f) {           // le profil en une phrase : ce que la carte affiche, et le sens de chaque condition
+  const C = {}; (f.conditions || []).forEach((c) => { C[c.mesure] = c; });
+  const bout = (k) => { const c = C[k] || {}, [, verbe] = PT_EQUIPE[k]; return `${verbe} <b>${c.sens === ">=" ? "≥" : "≤"} ${fr(c.valeur, 1)}</b>`; };
+  return `<div class="om-info">Profil de la carte : <b>${ptE(f.domicile)}</b> chez lui ${bout("dom_marque")}, ${bout("dom_encaisse")} (${ptE(f.n_dom)} matchs) ; ` +
+    `<b>${ptE(f.exterieur)}</b> dehors ${bout("ext_marque")}, ${bout("ext_encaisse")} (${ptE(f.n_ext)} matchs). ` +
+    `<b>${ptE(Number(f.matchs_historiques || 0).toLocaleString("fr-FR"))}</b> match${f.matchs_historiques > 1 ? "s" : ""} passé${f.matchs_historiques > 1 ? "s" : ""} au même profil.</div>`;
+}
+function ptEtude(f) {            // les 10 marchés de la matrice pour ce match
+  const P = (PT_DONNEES && PT_DONNEES.parametres) || {};
+  const lignes = (f.marches || []).map((r) => {
+    const etat = r.admis ? `<span class="el-ok">Admis</span>` : r.retenu ? `<span class="om-ko">Cote &lt; ${fr(P.cote_min)}</span>` : `<span class="el-non">Non</span>`;
+    return `<tr${r.admis ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(ptLibelle(r.marche))}</td><td>${ptPct(r.taux, 1)}<br><small>${ptE(r.reussis)}/${ptE(f.matchs_historiques)}</small></td><td>${fr(r.cote)}</td><td>${etat}</td></tr>`;
+  });
+  return ptTable("La matrice pour ce match", `Retenu si la réussite dépasse ${ptPct(P.seuil)} ; admis si la cote BetPawa atteint ${fr(P.cote_min)}.`, ["Marché", "Réussite", "Cote", "Décision"], lignes);
+}
+// ---------- Cartes (format d'Analyse Verdict) ----------
+function tableau(m) {
+  const q = m.equipes; if (!q) return "";
+  const d = q.dom || {}, x = q.ext || {}, c = q.championnat || {};
+  const estime = m.xg_source === "estimé", ap = (q, v) => (v == null ? "—" : (q.xg_est ? "≈ " : "") + fr(v));
+  const xgChamp = c.xg != null ? (c.xg_est ? "≈ " : "") + fr(c.xg) : "—";
+  const signe = (q) => (q.ecart_xg == null ? "—" : (q.xg_est ? "≈ " : "") + (q.ecart_xg >= 0 ? "+" : "−") + fr(Math.abs(q.ecart_xg)));
+  let h = `<div class="om-bloc"><div class="om-bloc-titre">Les deux équipes (saison entière, ${ptE(d.n ?? "—")} et ${ptE(x.n ?? "—")} matchs)</div><table class="om-table"><tr><th></th><th>${ptE(m.domicile)}</th><th>${ptE(m.exterieur)}</th><th>Moyenne du championnat</th></tr>` +
+    `<tr><td>xG créés par match</td><td>${ap(d, d.xg_cree)}</td><td>${ap(x, x.xg_cree)}</td><td>${xgChamp}</td></tr>` +
+    `<tr><td>xG concédés par match</td><td>${ap(d, d.xg_concede)}</td><td>${ap(x, x.xg_concede)}</td><td>—</td></tr>` +
+    `<tr><td>Buts marqués par match</td><td>${fr(d.buts_marques, 1)}</td><td>${fr(x.buts_marques, 1)}</td><td>${fr(c.buts, 1)}</td></tr>` +
+    `<tr><td>Buts encaissés par match</td><td>${fr(d.buts_encaisses, 1)}</td><td>${fr(x.buts_encaisses, 1)}</td><td>${fr(c.buts, 1)}</td></tr>` +
+    `<tr><td>Écart xG (créés − concédés)</td><td><b>${signe(d)}</b></td><td><b>${signe(x)}</b></td><td></td></tr></table>`;
+  if (m.buts_attendus) h += `<div class="om-info">${estime ? "xG estimé avec les buts de la saison (Matchendirect), formule apprise sur Football-Data" : "Buts attendus d'après le xG de la saison"}, avantage du terrain compris : <b>${fr(m.buts_attendus[0], 1)} – ${fr(m.buts_attendus[1], 1)}</b>.</div>`;
+  else h += `<div class="om-info">xG indisponible : trop peu de matchs pour l'estimer.</div>`;
+  if (estime || d.xg_est || x.xg_est) h += `<div class="om-info">≈ = xG estimé (le xG manque) : formule apprise sur les équipes Football-Data, appliquée aux buts de la saison.</div>`;
+  return h + `</div>`;
+}
+const ONGLETS_DM = [["dom", "À domicile"], ["ext", "À l'extérieur"], ["h2h", "H2H"]];
+function derniers(m) {
+  const d = m.derniers_matchs || {}, L = (k) => (Array.isArray(d[k]) ? d[k] : []);
+  if (!["dom", "ext", "dom_ext", "ext_dom", "h2h"].some((k) => L(k).length)) return "";
+  const lignes = (l) => l.map((x) => {
+    const a = Number(x.marques), b = Number(x.encaisses), lettre = a > b ? "V" : a < b ? "D" : "N", cls = a > b ? "om-v" : a < b ? "om-d" : "om-n";
+    const score = x.dom ? `<b>${a}</b> – ${b}` : `${b} – <b>${a}</b>`;
+    return `<li class="om-dm" data-date="${ptE(x.date)}"><span class="om-dm-date">${jourCourt(x.date)}</span><span class="om-dm-adv">${ptE(x.adv || "Adversaire inconnu")}</span><span class="om-dm-score">${score}</span><span class="om-dm-res ${cls}">${lettre}</span></li>`;
+  }).join("");
+  const panneau = (l, vide) => {
+    const moy = (k) => (l.length ? l.reduce((s, x) => s + Number(x[k] || 0), 0) / l.length : NaN);
+    return l.length ? `<div class="om-dm-puces"><span>Marque <b>${fr(moy("marques"), 1)}</b></span><span>Encaisse <b>${fr(moy("encaisses"), 1)}</b></span><span>${l.length} match${l.length > 1 ? "s" : ""}</span></div><ul class="om-dm-liste">${lignes(l)}</ul>` : `<p class="om-vide">${vide}</p>`;
+  };
+  const eq = (nom, defaut, ens) => `<div class="om-dm-eq"><div class="om-dm-tete"><span class="om-dm-nom">${ptE(nom)}</span></div>` +
+    `<div class="om-onglets" role="tablist">${ONGLETS_DM.map(([k, t]) => `<button type="button" class="om-onglet${k === defaut ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === defaut}" data-onglet="${k}">${t}</button>`).join("")}</div>` +
+    ONGLETS_DM.map(([k]) => `<div class="om-dm-panneau" data-panneau="${k}"${k === defaut ? "" : " hidden"}>${panneau(ens[k], k === "h2h" ? "Aucune confrontation trouvée dans les données." : "Matchs indisponibles.")}</div>`).join("") + `</div>`;
+  const li = (liste, dom) => liste.map((x) => ({ date: x.date, adv: x.adversaire, marques: x.marques, encaisses: x.encaisses, dom }));
+  const h2h = L("h2h");
+  const ensDom = { dom: li(L("dom"), true), ext: li(L("dom_ext"), false), h2h: h2h.map((x) => ({ date: x.date, adv: m.exterieur, marques: x.marques, encaisses: x.encaisses, dom: x.domicile })) };
+  const ensExt = { dom: li(L("ext_dom"), true), ext: li(L("ext"), false), h2h: h2h.map((x) => ({ date: x.date, adv: m.domicile, marques: x.encaisses, encaisses: x.marques, dom: !x.domicile })) };
+  return `<div class="om-bloc"><div class="om-bloc-titre">Derniers matchs</div><div class="om-dm-grille">${eq(m.domicile, "dom", ensDom)}${eq(m.exterieur, "ext", ensExt)}</div></div>`;
+}
+function ptMatch(f) {            // le « match » d'Analyse Verdict, reconstruit à partir de la fiche gelée (vf = carte d'Analyse Verdict)
+  const vf = f.vf || {};
+  return { domicile: f.domicile, exterieur: f.exterieur, competition: f.competition, coup_d_envoi_utc: f.coup_d_envoi_utc,
+    statut: f.score ? "termine" : PT_DONNEES && (PT_DONNEES.en_cours || []).includes(f) ? "en_cours_ou_resultat_attendu" : "a_venir",
+    resultat: f.score ? { buts_dom: f.score[0], buts_ext: f.score[1] } : null,
+    equipes: vf.equipes, buts_attendus: vf.buts_attendus, xg_source: vf.xg_source, derniers_matchs: vf.derniers_matchs || {} };
+}
+function ptChips(f, fin) {
+  return `<div class="vf-cat-marches" role="list" aria-label="Paris admis pour ce match">${(f.paris || []).map((p) => {
+    const g = p.resultat ? p.resultat === "WIN" : null;
+    const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
+    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${ptPct(p.taux)}</span>${badge}</span>`;
+  }).join("")}</div>`;
+}
+function ptCarte(f) {
+  const m = ptMatch(f), h = horaire(m.coup_d_envoi_utc), fin = m.statut === "termine" && m.resultat;
+  const section = document.createElement("section"); section.className = "ax-carte ax-replie"; section.setAttribute("aria-expanded", "false");
+  let corps = ptChips(f, fin) + ptProfil(f) + ptEtude(f);
+  if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
+  section.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${ptE(m.domicile)}</span><div class="ax-horaire"><strong>${fin ? ptE(m.resultat.buts_dom + " - " + m.resultat.buts_ext) : ptE(h.heure)}</strong><span>${ptE(h.date)}</span></div><span class="ax-equipe ax-ext">${ptE(m.exterieur)}</span></div>` +
+    `<div class="ax-match-bas"><p class="ax-competition">${ptE(String(m.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
+    `<div class="om-corps">${corps}</div><details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${tableau(m)}${derniers(m)}</div></details>`;
+  section.addEventListener("click", (ev) => {
+    const bo = ev.target.closest(".om-onglet");
+    if (bo) {
+      const eq = bo.closest(".om-dm-eq");
+      eq.querySelectorAll(".om-onglet").forEach((x) => { x.classList.toggle("om-onglet-actif", x === bo); x.setAttribute("aria-selected", String(x === bo)); });
+      eq.querySelectorAll(".om-dm-panneau").forEach((x) => { x.hidden = x.dataset.panneau !== bo.dataset.onglet; });
+      return;
+    }
+    if (ev.target.closest("button, a, summary")) return;
+    const sel = window.getSelection && window.getSelection(); if (sel && String(sel).length) return;
+    const avant = section.getBoundingClientRect().top, replie = !section.classList.contains("ax-replie");
+    section.classList.toggle("ax-replie", replie); section.setAttribute("aria-expanded", String(!replie));
+    const apres = section.getBoundingClientRect().top; if (Math.abs(apres - avant) > 1) window.scrollBy(0, apres - avant);
+  });
+  return section;
+}
+// ---------- Onglets (un par marché), verdict, chiffres ----------
+function ptFiltre(liste, onglet) { return (liste || []).filter((f) => onglet === "tout" || (f.paris || []).some((p) => p.marche === onglet)); }
+function ptNbParis(liste, onglet) { return ptFiltre(liste, onglet).reduce((s, f) => s + (f.paris || []).filter((p) => onglet === "tout" || p.marche === onglet).length, 0); }
+function ptBarre(d) {
+  const onglets = [{ cle: "tout", libelle: "Tout" }, ...(d.marches || [])];
+  return `<div class="om-onglets el-onglets" role="tablist">${onglets.map((o) => `<button type="button" class="om-onglet${o.cle === PT_ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${o.cle === PT_ONGLET}" data-pt="${ptE(o.cle)}">${ptE(o.libelle)} <small>${ptNbParis(d.a_venir, o.cle)}</small></button>`).join("")}</div>`;
+}
+function ptListe(id, liste, vide) {
+  const el = document.getElementById(id); if (!el) return;
+  el.innerHTML = "";
+  if (liste && liste.length) liste.forEach((f) => el.appendChild(ptCarte(f)));
+  else el.innerHTML = `<p class="om-vide">${ptE(vide)}</p>`;
+}
+function ptVerdict(d) {
+  const P = d.parametres || {}, b = P.base || {}, L = ptFiltre(d.a_venir, PT_ONGLET), n = ptNbParis(d.a_venir, PT_ONGLET);
+  const intro = `<p>Pour chaque match, la matrice prend le profil de la carte : buts marqués et encaissés de l'équipe qui reçoit, à domicile, et de celle qui se déplace, à l'extérieur ` +
+    `(${ptE(P.fenetre)} derniers matchs de la saison à ce lieu, ${ptE(P.n_min)} au moins). Elle cherche les matchs passés au profil au moins aussi marqué ` +
+    `(${ptE(Number(b.matchs || 0).toLocaleString("fr-FR"))} matchs Football-Data depuis 2005, la saison en cours et l'archive BetPawa) et mesure la réussite de chaque marché. ` +
+    `Marché retenu si sa réussite dépasse <b>${ptPct(P.seuil)}</b>, admis si sa cote BetPawa atteint <b>${fr(P.cote_min)}</b>. La cote n'intervient qu'à l'admission.</p>`;
+  if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pari${n > 1 ? "s" : ""} admis sur ${L.length} match${L.length > 1 ? "s" : ""}</b>${intro}</div>`;
+  return `<div class="mp-verdict"><b class="mp-gros">Aucun pari admis pour l'instant</b>${intro}</div>`;
+}
+function ptChiffres(d) {
+  const B = d.bilan || {}, T = B.tout || {}, O = PT_ONGLET;
+  const lignes = [["tout", "Tous les paris", T], ...(d.marches || []).map((m) => [m.cle, m.libelle, (B.par_marche || {})[m.cle] || {}])]
+    .filter(([k, , b]) => (O === "tout" || k === O || k === "tout") && b.paris > 0);
+  if (!T.paris) return `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de Pat sélection</div><div class="om-info">Aucun match terminé avec un pari enregistré avant le coup d'envoi pour l'instant.</div></div>`;
+  const rd = (r) => (r == null ? "—" : (r >= 0 ? "+" : "−") + ptPct(Math.abs(r), 1));
+  return ptTable("Résultats réels de Pat sélection", `Paris enregistrés avant le coup d'envoi, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}). Rendement = gain moyen pour une mise de 1.`,
+    ["Paris", "Matchs", "Paris joués", "Gagnés", "Réussite", "Cote moyenne", "Rendement"],
+    lignes.map(([k, t, b]) => `<tr${k === "tout" ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(t)}</td><td>${b.matchs}</td><td>${b.paris}</td><td>${b.gagnes}</td><td>${ptPct(b.reussite, 1)}</td><td>${fr(b.cote_moyenne)}</td><td>${rd(b.rendement)}</td></tr>`));
+}
+function ptRendu() {
+  const d = PT_DONNEES;
+  document.getElementById("pt-onglets").innerHTML = ptBarre(d);
+  document.getElementById("pt-verdict").innerHTML = ptVerdict(d);
+  ptListe("pt-avenir", ptFiltre(d.a_venir, PT_ONGLET), "Aucun match à venir pour cet onglet.");
+  ptListe("pt-encours", ptFiltre(d.en_cours, PT_ONGLET), "Aucun match en cours.");
+  ptListe("pt-regles", ptFiltre(d.reglees, PT_ONGLET), "Aucun pari réglé ces 7 derniers jours.");
+  document.getElementById("pt-chiffres").innerHTML = ptChiffres(d);
+}
+function ptAffiche(d) {
+  PT_DONNEES = d;
+  const voulu = (location.hash || "").slice(1);
+  if (voulu === "tout" || (d.marches || []).some((o) => o.cle === voulu)) PT_ONGLET = voulu;
+  document.getElementById("pt-onglets").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-pt]"); if (!b) return;
+    PT_ONGLET = b.getAttribute("data-pt");
+    try { history.replaceState(null, "", "#" + PT_ONGLET); } catch (e) { /* ignoré */ }
+    ptRendu();
+  });
+  ptRendu();
+  const g = d.genere_le ? new Date(d.genere_le) : null;
+  document.getElementById("maj").textContent = g && !Number.isNaN(g.getTime())
+    ? `Dernière analyse de Pat sélection : ${g.toLocaleDateString("fr-FR")} à ${g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : "";
+}
+function ptTheme() {
+  const bouton = document.getElementById("ax-bouton-theme"); if (!bouton) return;
+  const applique = (nuit) => {
+    document.body.classList.toggle("theme-nuit", nuit);
+    bouton.textContent = nuit ? "☀" : "☾";
+    bouton.setAttribute("aria-label", nuit ? "Activer le mode clair" : "Activer le mode nuit");
+  };
+  let nuit = false;
+  try { nuit = localStorage.getItem(PT_CLE_THEME) === "1"; } catch (e) { /* stockage indisponible */ }
+  applique(nuit);
+  bouton.addEventListener("click", () => {
+    const suivant = !document.body.classList.contains("theme-nuit");
+    try { localStorage.setItem(PT_CLE_THEME, suivant ? "1" : "0"); } catch (e) { /* ignoré */ }
+    applique(suivant);
+  });
+}
+if (typeof document !== "undefined") {
+  ptTheme();
+  if (document.getElementById("pt-avenir")) {
+    fetch(`data/pat_selection/pronostics.json?_=${Date.now()}`)
+      .then((r) => { if (!r.ok) throw new Error(`données de Pat sélection introuvables (${r.status}) : la matrice n'a pas encore tourné`); return r.json(); })
+      .then(ptAffiche)
+      .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
+  }
+}
+if (typeof module !== "undefined") module.exports = { ptCarte, ptVerdict, ptChiffres, ptFiltre, ptNbParis, horaire };

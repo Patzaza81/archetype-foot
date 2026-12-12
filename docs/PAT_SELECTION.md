@@ -1,0 +1,50 @@
+# Pat sélection (matrice des profils de Patrick, 12/12/2026)
+
+Page `pronostics_pat.html` (menu « Pat sélection »), code `pat_selection/` (`matrice.py`, `suivi.py`), JS `archetype_pat.js`,
+réglages `data/pat_selection/parametres.json`, base historique figée `data/pat_selection/base_historique.csv.gz`,
+journal gelé `data/pat_selection/journal.jsonl`, données de la page `data/pat_selection/pronostics.json`.
+Étape « Pat sélection » de `.github/workflows/pipeline.yml` (`python -m pat_selection.suivi pipeline`). Tests : `tests/test_pat_selection.py`.
+
+## Origine
+
+Processus de Patrick : sur une carte d'Analyse Verdict, il lit le profil du match (exemples du 12/12/2026 : Madura Utd–Isenmulang,
+Hertha BSC–Darmstadt) et le teste sur les matchs passés du même profil. **L'étude décide des marchés** ; la cote n'intervient qu'à
+l'admission. Il a demandé une matrice qui fasse ce test pour chaque match, sur une page dédiée.
+
+## La règle
+
+1. **Profil du match** = les quatre moyennes de la carte (« Marque » / « Encaisse », une décimale, arrondi au demi supérieur comme
+   la carte) : buts marqués et encaissés de l'équipe qui reçoit **à domicile**, de l'équipe qui se déplace **à l'extérieur**.
+   Listes de la carte : `verif_pronostic.derniers_matchs` (10 derniers matchs de la saison en cours à ce lieu, avant le match).
+   Au moins `n_min` = 5 matchs de chaque côté, sinon le match n'est pas évalué.
+2. **Matchs du même profil** = matchs passés dont chaque moyenne est au moins aussi marquée, dans le sens où celle du match s'écarte
+   de la médiane de l'historique (`medianes` : 1,4 / 1,1 / 1,1 / 1,4) : valeur ≥ médiane → « ≥ valeur », sinon « ≤ valeur ».
+   Exemple Hertha–Darmstadt : Hertha marque ≥ 2,5 et encaisse ≤ 0,7 chez lui, Darmstadt marque ≤ 0,2 et encaisse ≥ 2,8 dehors.
+   Seuls les matchs joués avant le jour du match comptent (le jour même est exclu).
+3. **Marchés** (liste de Patrick) : victoire domicile ; X1 + plus de 1,5 buts ; X1 + moins de 4,5 buts ; plus de 2,5 buts ;
+   plus de 1,5 buts ; double chance X1 ; double chance X2 ; les deux équipes marquent ; l'équipe à domicile marque plus de 1,5 buts ;
+   l'équipe à l'extérieur marque plus de 1,5 buts.
+4. **Retenu** si la réussite sur les matchs du même profil **dépasse** `seuil` = 70 % (règle de l'onglet Étude). Le nombre de matchs
+   passés n'est pas un critère (décision de Patrick).
+5. **Admis** si la cote BetPawa du marché est d'au moins `cote_min` = 1,26. Plusieurs paris possibles par match.
+
+Les conditions « aucun nul » et « gagne quand il n'encaisse pas » (test manuel de Madura) ne sont pas dans la matrice : appliquées à
+tous les matchs (victoires et défaites de chaque équipe), le profil de Madura ne trouvait plus aucun match passé. À ajouter seulement
+sur décision de Patrick.
+
+## Historique
+
+- Football-Data 2005-06 à 2025-26, 22 championnats (162 217 matchs) : base figée, construite par
+  `python etudes/pat_selection/construire_base.py --cache <dossier>` (sommes des 10 derniers matchs de chaque équipe à son lieu,
+  même saison, même division, avant le match ; médianes réécrites dans `parametres.json`).
+- Saison 2026-27 de Football-Data (`data/football_data/raw/2627`, mise à jour par la pipeline), recalculée à chaque passage.
+- Matchs terminés de l'archive BetPawa des championnats que Football-Data ne couvre pas (`donnees_football_data` faux), mêmes listes
+  que la carte.
+
+## Suivi réel
+
+Même structure que Sigma et Élites : une ligne « pronostic » ajoutée au journal quand un match a au moins un pari admis, ou quand sa
+décision change (autres paris, cote qui bouge) ; la dernière ligne écrite **avant le coup d'envoi** compte ; une ligne « resultat »
+par match terminé (chaque pari gagné ou non). Le bilan de la page ne compte que ces paris gelés (au total et par marché).
+L'étude sur les matchs passés n'est jamais présentée comme un résultat réel. Autonome : aucun lien avec les autres moteurs, le
+Journal ni les tickets.

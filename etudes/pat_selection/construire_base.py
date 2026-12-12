@@ -1,13 +1,13 @@
-"""Construit la base figée de la matrice des profils (Patrick, 12/12/2026) : Football-Data 2005-06 à 2025-26, 22 championnats.
+"""Construit la base figée de Pat sélection (Patrick, 12/12/2026) : Football-Data 2005-06 à 2025-26, 22 championnats.
 
 Saisons 2021-22 à 2025-26 : data/football_data/snapshots/<saison>/raw ; saisons plus anciennes : fichiers <saison>_<div>.csv du dossier
---cache, téléchargés depuis football-data.co.uk s'ils manquent. Écrit data/verif_pronostics/matrice_profils_base.csv.gz (une ligne par
-match : sommes de buts au même lieu de chaque équipe AVANT le match, même saison, même division) et les médianes du profil dans
-data/verif_pronostics/matrice_profils.json. Usage : python etudes/matrice_profils/construire_base.py --cache <dossier>"""
+--cache, téléchargés depuis football-data.co.uk s'ils manquent. Écrit data/pat_selection/base_historique.csv.gz (une ligne par
+match : sommes de buts des 10 derniers matchs de chaque équipe à son lieu AVANT le match, même saison, même division) et les médianes du
+profil dans data/pat_selection/parametres.json. Usage : python etudes/pat_selection/construire_base.py --cache <dossier>"""
 import argparse, glob, json, os, sys, urllib.request
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, RACINE)
-import verif_profils as VPR
+from pat_selection import matrice as VPR
 from moteur_elites.etude import NOMS, lire_division
 
 ANCIENNES = [f"{a:02d}{a + 1:02d}" for a in range(5, 21)]
