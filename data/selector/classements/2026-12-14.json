@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-14",
- "gele_le": "2026-12-12T07:34:00Z",
+ "gele_le": "2026-12-12T12:29:45Z",
  "modele_sha256": "43eb697402954b1e2b1fa72c12a93be85460943a547fa22f21aaf094a8bb36c2",
  "moteurs_calibres": [
   "Sigma",
@@ -12,21 +12,21 @@
  "sources": {
   "Sigma": {
    "statut": "présent",
-   "pronostics": 17,
-   "genere_le": "2026-12-12T07:08:03+00:00"
+   "pronostics": 19,
+   "genere_le": "2026-12-12T12:17:30+00:00"
   },
   "Sigma Europe": {
    "statut": "absent",
    "pronostics": 0,
-   "genere_le": "2026-12-12T07:08:05+00:00",
+   "genere_le": "2026-12-12T12:17:33+00:00",
    "motif": "aucun pronostic pour ce jour sur un match pas encore commencé",
    "calibre": false,
    "note": "neutralisé : sans historique de calibration, n'influence ni l'accord, ni les désaccords, ni la cote"
   },
   "Élites": {
    "statut": "présent",
-   "pronostics": 2,
-   "genere_le": "2026-12-12T07:06:32+00:00"
+   "pronostics": 3,
+   "genere_le": "2026-12-12T12:15:41+00:00"
   },
   "Omega": {
    "statut": "absent",
@@ -38,24 +38,24 @@
   },
   "Verdict": {
    "statut": "présent",
-   "pronostics": 529,
-   "genere_le": "2026-12-12T07:28:34Z"
+   "pronostics": 521,
+   "genere_le": "2026-12-12T12:24:52Z"
   },
   "Catégories": {
    "statut": "présent",
-   "pronostics": 32,
-   "genere_le": "2026-12-12T07:28:34Z"
+   "pronostics": 30,
+   "genere_le": "2026-12-12T12:24:52Z"
   },
   "Best sélection": {
    "statut": "présent",
-   "pronostics": 18,
-   "genere_le": "2026-12-12T07:28:34Z"
+   "pronostics": 16,
+   "genere_le": "2026-12-12T12:24:52Z"
   }
  },
  "deja_commences": [],
  "seuil": 0.7141,
  "reference": "réussite d'ensemble visée : Sigma seul, 74.2 % ; aucun retenu sous 69.7 % (rejeu Football-Data, saisons 2005-2025, validation [2023, 2024, 2025])",
- "retenus": 31,
+ "retenus": 32,
  "message": null,
  "classement": [
   {
@@ -67,10 +67,10 @@
    "coup_d_envoi_utc": "2026-12-14T19:30:00Z",
    "marche": "1N",
    "sig": "2657806478822598680663242626767525889",
-   "cote": 1.26,
-   "probabilite": 0.7628,
-   "moteurs": "Verdict",
-   "accord": 1,
+   "cote": 1.27,
+   "probabilite": 0.7624,
+   "moteurs": "Sigma+Élites+Verdict",
+   "accord": 3,
    "opposes": 0,
    "verdict_contre": false,
    "retenu": true,
@@ -100,20 +100,42 @@
    },
    "cote_betpawa": {
     "marche": "double_chance|1N",
-    "cote": 1.26,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "cote": 1.27,
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
-    "cote_des_moteurs": 1.26
+    "cote_des_moteurs": 1.27
    },
    "entrees": [
     {
+     "moteur": "Élites",
+     "marche": "double_chance_1x",
+     "cote": 1.26,
+     "avis": "propose",
+     "gele_le": "2026-12-12T12:15:41+00:00",
+     "cote_prise_le": "2026-12-12T12:06:00Z",
+     "empreinte": "77c10383b038a84b29486a625051431b7b0cb4db4b8dc6dd0a12132c9f83945f",
+     "source": "data/elites/pronostics.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_3issues_1|1",
+     "cote": 1.26,
+     "avis": "propose",
+     "gele_le": "2026-12-12T12:17:30+00:00",
+     "cote_prise_le": "2026-12-12T12:06:00Z",
+     "empreinte": "25e14d7f297379d6e4a21805f0305cb044f10384a3b0bcd34237487ae40b94cf",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    },
+    {
      "moteur": "Verdict",
      "marche": "1N",
-     "cote": 1.26,
+     "cote": 1.27,
      "avis": "RESERVE",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "b59fb58ea0d0c758da0d7d32a0e1667b9131e5ca2a59cf371aa144a97d6aca7c",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "07fa231e89e3514e5af424ec9c621974b2146c4232b77f2521c6e17bf94f60d8",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -163,7 +185,7 @@
    "cote_betpawa": {
     "marche": "dc_total_1.5|1N|plus",
     "cote": 1.26,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -173,8 +195,8 @@
      "marche": "1N&total_plus_1.5",
      "cote": 1.26,
      "avis": "RESERVE",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "c24413ec092f4989f050fd3ade2db53d15f86616d9bc7f667e058a6c3283b87a",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -184,8 +206,8 @@
      "marche": "1N&total_plus_1.5",
      "cote": 1.26,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "fc0f0ef5704ea16a50bb950c1c03649f089e9d7058dc032fe518e8e66dccd9ad",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -195,8 +217,8 @@
      "marche": "1N&total_plus_1.5",
      "cote": 1.26,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "fc0f0ef5704ea16a50bb950c1c03649f089e9d7058dc032fe518e8e66dccd9ad",
      "source": "data/verif_pronostics/page_verif.json (Best sélection recalculée)",
      "versions": 1
@@ -247,7 +269,7 @@
    "cote_betpawa": {
     "marche": "dc_total_1.5|1N|plus",
     "cote": 1.26,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -257,8 +279,8 @@
      "marche": "1N&total_plus_1.5",
      "cote": 1.26,
      "avis": "RESERVE",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "468917a0e0cd740d8df0a446f4ef41813b09aea82be159e8a0827bd1e125170e",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -268,8 +290,8 @@
      "marche": "1N&total_plus_1.5",
      "cote": 1.26,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "70b8150ccd298323f0e868be0ac361a873981c5fd43d22d917ab824769c0c6d3",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -279,8 +301,8 @@
      "marche": "1N&total_plus_1.5",
      "cote": 1.26,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "70b8150ccd298323f0e868be0ac361a873981c5fd43d22d917ab824769c0c6d3",
      "source": "data/verif_pronostics/page_verif.json (Best sélection recalculée)",
      "versions": 1
@@ -330,7 +352,7 @@
    "cote_betpawa": {
     "marche": "over_under_3.5|moins",
     "cote": 1.26,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -340,8 +362,8 @@
      "marche": "total_moins_3.5",
      "cote": 1.26,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "9ba0540b98bb4bcee327e1523981243be9fc0b231c37e08bfa48a6b2dc11ed5b",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -351,8 +373,8 @@
      "marche": "total_moins_3.5",
      "cote": 1.26,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "010ec332998cdb4ddd41afae181ba864cf3f5750920ec2b6941f707b7968ea31",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -402,7 +424,7 @@
    "cote_betpawa": {
     "marche": "double_chance|1N",
     "cote": 1.26,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -412,9 +434,9 @@
      "marche": "1N",
      "cote": 1.26,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "015260a67b8fe9dbd1749644de28174cc42a4d85fbbfcaabc651fa037f752801",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "54cf76492f9ea78a3eb22c38cd89ed4f225fb1288e1a1152df58e63d2306b649",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -464,7 +486,7 @@
    "cote_betpawa": {
     "marche": "dc_total_1.5|12|plus",
     "cote": 1.26,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -474,8 +496,8 @@
      "marche": "12&total_plus_1.5",
      "cote": 1.26,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "33240f9e8c867e8f3d477db934c0f4cb1afb75829af5cebf2122a2b3667b78a3",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -484,6 +506,78 @@
   },
   {
    "rang": 7,
+   "match": "4rj7fteb7ju9lo5t5i6mei9ec",
+   "competition": "Espagne : Segunda Division",
+   "domicile": "Eldense",
+   "exterieur": "FC Andorra",
+   "coup_d_envoi_utc": "2026-12-14T19:30:00Z",
+   "marche": "cage_ext_non",
+   "sig": "2658455991569831745807614120560687104",
+   "cote": 1.26,
+   "probabilite": 0.7592,
+   "moteurs": "Sigma+Verdict",
+   "accord": 2,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 10706,
+    "reussite": 0.7325,
+    "wilson": 0.724,
+    "retenus": 9350,
+    "reussite_retenus": 0.7328,
+    "borne_haute_retenus": 0.7417,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-11-03",
+      "n": 4675,
+      "reussite": 0.7363
+     },
+     {
+      "du": "2018-11-03",
+      "au": "2026-05-24",
+      "n": 4675,
+      "reussite": 0.7294
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "cages_inviolees_exterieur|non",
+    "cote": 1.26,
+    "prise_le": "2026-12-12T12:06:00Z",
+    "source": "data/archive_test/2026-12-14.json.gz",
+    "cote_des_moteurs": 1.26
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "cages_inviolees_exterieur|non",
+     "cote": 1.26,
+     "avis": "propose",
+     "gele_le": "2026-12-12T12:17:30+00:00",
+     "cote_prise_le": "2026-12-12T12:06:00Z",
+     "empreinte": "680a641d4f0f125787d14acf000c09e683fcf48011127106031d285f60980948",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Verdict",
+     "marche": "cage_ext_non",
+     "cote": 1.26,
+     "avis": "TIENT",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "c67eb03e9379c9b6001a80a9a61319190d6b28b78cf9af22a4e47881d9c7bff8",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 8,
    "match": "d7abcg2655aimiqmbew2mh2qc",
    "competition": "Turquie : Super Ligue",
    "domicile": "Gaziantep FK",
@@ -526,7 +620,7 @@
    "cote_betpawa": {
     "marche": "over_under_4.5|moins",
     "cote": 1.26,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -536,8 +630,8 @@
      "marche": "total_moins_4.5",
      "cote": 1.26,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "196c10fd0a164df7c6200037f11007edb60c792bc9c5b59bd7a4d8260ac82c24",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -545,7 +639,7 @@
    ]
   },
   {
-   "rang": 8,
+   "rang": 9,
    "match": "5a6t8wvxzcq8q9wrbowi0r11w",
    "competition": "Angleterre : Premier League",
    "domicile": "Hull City",
@@ -587,7 +681,7 @@
    "cote_betpawa": {
     "marche": "over_under_domicile_1.5|moins",
     "cote": 1.26,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -597,7 +691,7 @@
      "marche": "over_under_domicile_1.5|moins",
      "cote": 1.26,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:08:03+00:00",
+     "gele_le": "2026-12-12T12:17:30+00:00",
      "cote_prise_le": "2026-12-11T10:34:00Z",
      "empreinte": "4464bf0b4eab9051aec8d149883edb42e731d6d76f66d2f3385f78756c3ce703",
      "source": "data/sigma/pronostics.json",
@@ -608,16 +702,16 @@
      "marche": "dom_moins_1.5",
      "cote": 1.26,
      "avis": "RESERVE",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "43bd2338a96479ff3011703b3a5f17a74c3edb8247576d62bece5f4b23548f5b",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "501bc06ca1bea44d1cd5da13aeed9bcab60472cefb81451086b0cb2132f6d500",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 9,
+   "rang": 10,
    "match": "bm06b7mp6defwguh8xul4ugb8",
    "competition": "Portugal : Liga Portugal 2",
    "domicile": "Felgueiras",
@@ -659,7 +753,7 @@
    "cote_betpawa": {
     "marche": "over_under_3.5|moins",
     "cote": 1.27,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.27
    },
@@ -669,8 +763,8 @@
      "marche": "total_moins_3.5",
      "cote": 1.27,
      "avis": "RESERVE",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "93270dd100bc3a66c315d595467df783d863233034a2459fd9d24d92be6ee64e",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -680,8 +774,8 @@
      "marche": "total_moins_3.5",
      "cote": 1.27,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "daa7c15bad09964dca9a0c6c771052a95015d788feb4494e873108ee2175467b",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -691,8 +785,8 @@
      "marche": "total_moins_3.5",
      "cote": 1.27,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "daa7c15bad09964dca9a0c6c771052a95015d788feb4494e873108ee2175467b",
      "source": "data/verif_pronostics/page_verif.json (Best sélection recalculée)",
      "versions": 1
@@ -700,7 +794,7 @@
    ]
   },
   {
-   "rang": 10,
+   "rang": 11,
    "match": "14xpmd9nx7ckpzdr8zf7n1lhw",
    "competition": "Grèce : Super Ligue",
    "domicile": "Kifisia",
@@ -742,7 +836,7 @@
    "cote_betpawa": {
     "marche": "over_under_3.5|moins",
     "cote": 1.27,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.27
    },
@@ -752,16 +846,100 @@
      "marche": "total_moins_3.5",
      "cote": 1.27,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "5a268de32f7f8c74cd0c9c20164b057d5fa20c0ce9a108730d8c3a410f66acdc",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "46a379f88861a45b85da626efd677b0e91be26fb079a950e5283acd801592e0e",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 11,
+   "rang": 12,
+   "match": "adsvhydnm4k2mlpx6qhvzeivo",
+   "competition": "Égypte : Première Ligue",
+   "domicile": "Al Ahly",
+   "exterieur": "Asyut Petrol",
+   "coup_d_envoi_utc": "2026-12-14T18:00:00Z",
+   "marche": "1N&total_plus_1.5",
+   "sig": "2657806478822598680663242626767523840",
+   "cote": 1.27,
+   "probabilite": 0.7552,
+   "moteurs": "Verdict+Catégories+Best sélection",
+   "accord": 3,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 1728,
+    "reussite": 0.7292,
+    "wilson": 0.7077,
+    "retenus": 1500,
+    "reussite_retenus": 0.74,
+    "borne_haute_retenus": 0.7616,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-23",
+      "au": "2019-12-07",
+      "n": 750,
+      "reussite": 0.744
+     },
+     {
+      "du": "2019-12-08",
+      "au": "2026-05-31",
+      "n": 750,
+      "reussite": 0.736
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "dc_total_1.5|1N|plus",
+    "cote": 1.27,
+    "prise_le": "2026-12-12T12:06:00Z",
+    "source": "data/archive_test/2026-12-14.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "1N&total_plus_1.5",
+     "cote": 1.27,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "ead297bbf1c84ba8e222eb4037968e55893069fe8ad6ec5c766ea58c700b3d88",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Catégories",
+     "marche": "1N&total_plus_1.5",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "61243abbe547383e95f2075027ee580bb74a13cc4d2d36688f2c72caa8cabcda",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Best sélection",
+     "marche": "1N&total_plus_1.5",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "61243abbe547383e95f2075027ee580bb74a13cc4d2d36688f2c72caa8cabcda",
+     "source": "data/verif_pronostics/page_verif.json (Best sélection recalculée)",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 13,
    "match": "8ct6z28znod0qcmcwtt2cw55g",
    "competition": "Espagne : LaLiga",
    "domicile": "Espanyol",
@@ -803,7 +981,7 @@
    "cote_betpawa": {
     "marche": "over_under_3.5|moins",
     "cote": 1.27,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.27
    },
@@ -813,8 +991,8 @@
      "marche": "total_moins_3.5",
      "cote": 1.27,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "61b7bfa11302ca15a1715dadf3c436e5a872e971cebf63013946d33f4df8286d",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -824,8 +1002,8 @@
      "marche": "total_moins_3.5",
      "cote": 1.27,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "1a7c975f698f24fb5a04e00ec982b97bfd9e020aad0551f0d4e225b07de94ed4",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -833,7 +1011,7 @@
    ]
   },
   {
-   "rang": 12,
+   "rang": 14,
    "match": "8ugvtrocx8k0nfwaokc1nb4es",
    "competition": "Allemagne : Bundesliga Femmes",
    "domicile": "Leverkusen",
@@ -875,7 +1053,7 @@
    "cote_betpawa": {
     "marche": "double_chance|1N",
     "cote": 1.27,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.27
    },
@@ -885,8 +1063,8 @@
      "marche": "1N",
      "cote": 1.27,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "927d4bf3138493db5d62434c0e9fcf4510c5bb78902c53c7955ed3ce5cb32a78",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -894,7 +1072,7 @@
    ]
   },
   {
-   "rang": 13,
+   "rang": 15,
    "match": "1ccec0iuagxr911ps7t9e3pjo",
    "competition": "Roumanie : Liga 1",
    "domicile": "Otelul",
@@ -936,7 +1114,7 @@
    "cote_betpawa": {
     "marche": "over_under_1.5|plus",
     "cote": 1.26,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -946,8 +1124,8 @@
      "marche": "total_plus_1.5",
      "cote": 1.26,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "607f326d2e5ecd4f8f8eed5f03b9a151ed91c4e7a02a254404ff529435cac903",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -955,7 +1133,7 @@
    ]
   },
   {
-   "rang": 14,
+   "rang": 16,
    "match": "f0fcdexab5cbclvpxp3d6a5uc",
    "competition": "République Tchèque : Ligue Tchèque",
    "domicile": "Teplice",
@@ -997,7 +1175,7 @@
    "cote_betpawa": {
     "marche": "double_chance|12",
     "cote": 1.26,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -1007,8 +1185,8 @@
      "marche": "12",
      "cote": 1.26,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "54d01ffc622d416dc43f9c0e84d09d8a7ee1afcff09d85a7cc39bb8175fab350",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1016,80 +1194,79 @@
    ]
   },
   {
-   "rang": 15,
-   "match": "1n8q8fblose0n3n03xmky1c7o",
-   "competition": "Ukraine : Première Ligue",
-   "domicile": "Karpaty Lviv",
-   "exterieur": "Kryvbas",
-   "coup_d_envoi_utc": "2026-12-14T16:00:00Z",
-   "marche": "1N&total_plus_1.5",
-   "sig": "2657806478822598680663242626767523840",
-   "cote": 1.29,
-   "probabilite": 0.7422,
-   "moteurs": "Verdict+Catégories",
-   "accord": 2,
+   "rang": 17,
+   "match": "23ooa284o25yp1g9lq0ge7bx0",
+   "competition": "Indonésie : Ligue 1",
+   "domicile": "PSIM",
+   "exterieur": "Arema",
+   "coup_d_envoi_utc": "2026-12-14T08:30:00Z",
+   "marche": "cage_dom_non",
+   "sig": "2657157283220261725413961158117816318",
+   "cote": 1.27,
+   "probabilite": 0.7463,
+   "moteurs": "Verdict",
+   "accord": 1,
    "opposes": 0,
    "verdict_contre": false,
    "retenu": true,
    "calibration_marche": {
-    "statut": "insuffisante",
-    "n": 1728,
-    "reussite": 0.7292,
-    "wilson": 0.7077,
-    "retenus": 1500,
-    "reussite_retenus": 0.74,
-    "borne_haute_retenus": 0.7616,
+    "statut": "suffisante",
+    "n": 6443,
+    "reussite": 0.74,
+    "wilson": 0.7292,
+    "retenus": 5610,
+    "reussite_retenus": 0.7437,
+    "borne_haute_retenus": 0.7549,
     "periodes_retenus": [
      {
-      "du": "2011-09-23",
-      "au": "2019-12-07",
-      "n": 750,
-      "reussite": 0.744
+      "du": "2011-09-17",
+      "au": "2019-04-22",
+      "n": 2805,
+      "reussite": 0.7508
      },
      {
-      "du": "2019-12-08",
-      "au": "2026-05-31",
-      "n": 750,
-      "reussite": 0.736
+      "du": "2019-04-22",
+      "au": "2026-05-30",
+      "n": 2805,
+      "reussite": 0.7365
      }
     ],
-    "controle": "réussite des retenus compatible avec la cible",
-    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+    "controle": "réussite des retenus compatible avec la cible"
    },
    "cote_betpawa": {
-    "marche": "dc_total_1.5|1N|plus",
-    "cote": 1.29,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "marche": "cages_inviolees_domicile|non",
+    "cote": 1.27,
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
-    "cote_des_moteurs": 1.29
+    "cote_des_moteurs": 1.27
    },
    "entrees": [
     {
      "moteur": "Verdict",
-     "marche": "1N&total_plus_1.5",
-     "cote": 1.29,
-     "avis": "RESERVE",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "56ac01c7177acfa4d8120a0dc0fec00928948b223289a9e9835f18042972a5b4",
+     "marche": "cage_dom_non",
+     "cote": 1.27,
+     "avis": "TIENT",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "19c36b6727d75c54617c3fea1dc6ec5e954db1c88b1dec5ed18d15c5cdcf3366",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     },
     {
      "moteur": "Catégories",
-     "marche": "1N&total_plus_1.5",
-     "cote": 1.29,
+     "marche": "ext_plus_0.5",
+     "cote": 1.25,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "adcdc7b50ac77505d8a4d0327aae04884421e2621a8f3b8027237c4f2d3c52e3",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "f57f5d446868b57f34145e882b8ae3c842eb7b966b1a4666d2d8c410fa020e30",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 16,
+   "rang": 18,
    "match": "4a7g94cs0r4dc5vynkftq6w44",
    "competition": "France : Ligue 2 BKT",
    "domicile": "Sochaux",
@@ -1131,7 +1308,7 @@
    "cote_betpawa": {
     "marche": "over_under_3.5|moins",
     "cote": 1.29,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.29
    },
@@ -1141,9 +1318,9 @@
      "marche": "total_moins_3.5",
      "cote": 1.29,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "8833246bf06fd93eaaca60907d47e645b757c6a3080f72820bf518058828f7c4",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "e15567eaa9f3298e2cee8bead87d07f9cc8540617df7b3295345554b7d08c157",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     },
@@ -1152,8 +1329,8 @@
      "marche": "total_moins_3.5",
      "cote": 1.29,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "a38e13e8590ee88d99f9f78e1f09a117fa025d471a4ba7f52eec0f1ef1697250",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1163,8 +1340,8 @@
      "marche": "total_moins_3.5",
      "cote": 1.29,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "a38e13e8590ee88d99f9f78e1f09a117fa025d471a4ba7f52eec0f1ef1697250",
      "source": "data/verif_pronostics/page_verif.json (Best sélection recalculée)",
      "versions": 1
@@ -1172,79 +1349,7 @@
    ]
   },
   {
-   "rang": 17,
-   "match": "4rj7fteb7ju9lo5t5i6mei9ec",
-   "competition": "Espagne : Segunda Division",
-   "domicile": "Eldense",
-   "exterieur": "FC Andorra",
-   "coup_d_envoi_utc": "2026-12-14T19:30:00Z",
-   "marche": "total_plus_1.5",
-   "sig": "2658455991569831745807614120560687100",
-   "cote": 1.28,
-   "probabilite": 0.7417,
-   "moteurs": "Sigma+Verdict",
-   "accord": 2,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "suffisante",
-    "n": 6516,
-    "reussite": 0.7386,
-    "wilson": 0.7278,
-    "retenus": 6504,
-    "reussite_retenus": 0.7388,
-    "borne_haute_retenus": 0.7493,
-    "periodes_retenus": [
-     {
-      "du": "2011-09-17",
-      "au": "2018-10-07",
-      "n": 3252,
-      "reussite": 0.7371
-     },
-     {
-      "du": "2018-10-13",
-      "au": "2026-05-24",
-      "n": 3252,
-      "reussite": 0.7405
-     }
-    ],
-    "controle": "réussite des retenus compatible avec la cible"
-   },
-   "cote_betpawa": {
-    "marche": "over_under_1.5|plus",
-    "cote": 1.28,
-    "prise_le": "2026-12-12T06:58:00Z",
-    "source": "data/archive_test/2026-12-14.json.gz",
-    "cote_des_moteurs": 1.28
-   },
-   "entrees": [
-    {
-     "moteur": "Sigma",
-     "marche": "over_under_1.5|plus",
-     "cote": 1.28,
-     "avis": "propose",
-     "gele_le": "2026-12-12T07:08:03+00:00",
-     "cote_prise_le": "2026-12-12T06:58:00Z",
-     "empreinte": "c03b12c79d1d8e15d34b71bc11aa97aee87782692b614e39ccb7f5a843c93878",
-     "source": "data/sigma/pronostics.json",
-     "versions": 1
-    },
-    {
-     "moteur": "Verdict",
-     "marche": "total_plus_1.5",
-     "cote": 1.28,
-     "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "9b0dcb148492a94c074a8da5048e8f64da4b73c2ccd4fd8ba9e1aea568ca0827",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 18,
+   "rang": 19,
    "match": "e5qitdioglfsfnmvz19y04gt0",
    "competition": "Pays-Bas : Eerste Divisie",
    "domicile": "Volendam",
@@ -1286,7 +1391,7 @@
    "cote_betpawa": {
     "marche": "double_chance|1N",
     "cote": 1.29,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.29
    },
@@ -1296,16 +1401,16 @@
      "marche": "1N",
      "cote": 1.29,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "89ef2669ee1553e666e53f38fc86e75a26aa30a8386c1f680b828c3c278a9169",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "982a525b02c4a15b3a76cee24cd44dd5bdbbeed1ff6655ca95dd56752dc9a102",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 19,
+   "rang": 20,
    "match": "acpslcyi8w158q6brbg7p2jv8",
    "competition": "Égypte : Première Ligue",
    "domicile": "Pyramids",
@@ -1347,7 +1452,7 @@
    "cote_betpawa": {
     "marche": "dc_total_4.5|1N|moins",
     "cote": 1.3,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.3
    },
@@ -1357,8 +1462,8 @@
      "marche": "1N&total_moins_4.5",
      "cote": 1.3,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "e5b04247aac011b568610368ba29c69981df491665b6871a9af898f8dabf8d16",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1368,16 +1473,16 @@
      "marche": "1N&total_moins_4.5",
      "cote": 1.3,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "8e7a2ba3f9ec7df642d28677e4dbc11214205947f1529692132afd28dfd8e2a5",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "2dc2117693a43029d1ca605145751c7a33586ab5b28196ab74651737e381de6b",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 20,
+   "rang": 21,
    "match": "em3ebh5x8bfsydclewdxfsmxg",
    "competition": "Pologne : 1. Ligue",
    "domicile": "C. Glogow",
@@ -1419,7 +1524,7 @@
    "cote_betpawa": {
     "marche": "cages_inviolees_domicile|non",
     "cote": 1.28,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.28
    },
@@ -1429,8 +1534,8 @@
      "marche": "cage_dom_non",
      "cote": 1.28,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "0b340cc78555f885b9c51563c4ad1f25d6ba48ca04d8b9cbec0b85967b58e39a",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1438,7 +1543,7 @@
    ]
   },
   {
-   "rang": 21,
+   "rang": 22,
    "match": "8iah6kg6mb3zer96q815kcjkk",
    "competition": "Chypre : 1. Division",
    "domicile": "Pafos",
@@ -1481,7 +1586,7 @@
    "cote_betpawa": {
     "marche": "over_under_4.5|moins",
     "cote": 1.29,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.29
    },
@@ -1491,8 +1596,8 @@
      "marche": "total_moins_4.5",
      "cote": 1.29,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "36216ccb58e380525555a6ed48dacf7b6f27fd4b70aee6b3413a5d0d28d9a67b",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1500,7 +1605,7 @@
    ]
   },
   {
-   "rang": 22,
+   "rang": 23,
    "match": "e5e6rk47ec7smtsea2opch5hw",
    "competition": "Pays-Bas : Eerste Divisie",
    "domicile": "FC Emmen",
@@ -1543,7 +1648,7 @@
    "cote_betpawa": {
     "marche": "over_under_4.5|moins",
     "cote": 1.29,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.29
    },
@@ -1553,16 +1658,16 @@
      "marche": "total_moins_4.5",
      "cote": 1.29,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "98e46402be8c41cd2a0bea7845c380767443bf853ca8ce0000bfa487d9125da3",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "b4294165eaa1c536459b6984fa845c82bd4e1027c383ddbacc1c42084eef3e47",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 23,
+   "rang": 24,
    "match": "24uf3rmkr05a01clb8msys7bo",
    "competition": "Indonésie : Ligue 1",
    "domicile": "Persib",
@@ -1584,7 +1689,7 @@
    "cote_betpawa": {
     "marche": "1x2_total_1.5|1|plus",
     "cote": 1.29,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.29
    },
@@ -1594,16 +1699,16 @@
      "marche": "1&total_plus_1.5",
      "cote": 1.29,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "4f29b274a56b00110f78b2786504c1a2d5036ff8587bda30c968123d4d6a72e0",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "7324604797f1ce6414f113c83fe351b72dea0c8e4ec001d520ccb2c749035f2e",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 24,
+   "rang": 25,
    "match": "ab3duf2qq294fvzoyvcga9gk4",
    "competition": "Azerbaïdjan : Première Ligue",
    "domicile": "Turan Tovuz",
@@ -1645,7 +1750,7 @@
    "cote_betpawa": {
     "marche": "dc_total_4.5|1N|moins",
     "cote": 1.31,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.31
    },
@@ -1655,8 +1760,8 @@
      "marche": "1N&total_moins_4.5",
      "cote": 1.31,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "08a85b463796e91c5a4f18f8fcbf268cbe3d57e4c8341cf62ae32b6b6d51da62",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1666,8 +1771,8 @@
      "marche": "1N&total_moins_4.5",
      "cote": 1.31,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "ef0af43ef35fec8013713698b04918a518256e791399bff7b081afbe34bf010d",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1677,8 +1782,8 @@
      "marche": "1N&total_moins_4.5",
      "cote": 1.31,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "ef0af43ef35fec8013713698b04918a518256e791399bff7b081afbe34bf010d",
      "source": "data/verif_pronostics/page_verif.json (Best sélection recalculée)",
      "versions": 1
@@ -1686,7 +1791,7 @@
    ]
   },
   {
-   "rang": 25,
+   "rang": 26,
    "match": "24ge30i9chq5t1n9dh64pyxas",
    "competition": "Indonésie : Ligue 1",
    "domicile": "Persik Kediri",
@@ -1729,7 +1834,7 @@
    "cote_betpawa": {
     "marche": "dc_total_1.5|1N|plus",
     "cote": 1.3,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.3
    },
@@ -1739,8 +1844,8 @@
      "marche": "1N&total_plus_1.5",
      "cote": 1.3,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "a77a0c6b0eeb1c7b97b9934c0a725694598f590ab719935212fce6d253330697",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1750,70 +1855,9 @@
      "marche": "1N&total_plus_1.5",
      "cote": 1.3,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "6dbc955bfcf9b4384904ebd648cac37904d4d2598a2d69535284bf4bf2ba7cbb",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 26,
-   "match": "23ooa284o25yp1g9lq0ge7bx0",
-   "competition": "Indonésie : Ligue 1",
-   "domicile": "PSIM",
-   "exterieur": "Arema",
-   "coup_d_envoi_utc": "2026-12-14T08:30:00Z",
-   "marche": "12",
-   "sig": "1328903397983747395279166325955489790",
-   "cote": 1.29,
-   "probabilite": 0.7299,
-   "moteurs": "Verdict",
-   "accord": 1,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "suffisante",
-    "n": 13134,
-    "reussite": 0.7366,
-    "wilson": 0.729,
-    "retenus": 12091,
-    "reussite_retenus": 0.741,
-    "borne_haute_retenus": 0.7488,
-    "periodes_retenus": [
-     {
-      "du": "2011-09-17",
-      "au": "2018-11-05",
-      "n": 6046,
-      "reussite": 0.7461
-     },
-     {
-      "du": "2018-11-05",
-      "au": "2026-05-24",
-      "n": 6045,
-      "reussite": 0.736
-     }
-    ],
-    "controle": "réussite des retenus compatible avec la cible"
-   },
-   "cote_betpawa": {
-    "marche": "double_chance|12",
-    "cote": 1.29,
-    "prise_le": "2026-12-12T06:58:00Z",
-    "source": "data/archive_test/2026-12-14.json.gz",
-    "cote_des_moteurs": 1.29
-   },
-   "entrees": [
-    {
-     "moteur": "Verdict",
-     "marche": "12",
-     "cote": 1.29,
-     "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "b217969a7da1cb4c138a2a87082c4bebe5585f5b442ca7c4c96c38e6a9967eec",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -1862,7 +1906,7 @@
    "cote_betpawa": {
     "marche": "double_chance|12",
     "cote": 1.29,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.29
    },
@@ -1872,8 +1916,8 @@
      "marche": "12",
      "cote": 1.29,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "8740a15a1504b9105361908b9e356494eefd04f0cf5695edaef0d101cbd40633",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1882,78 +1926,202 @@
   },
   {
    "rang": 28,
-   "match": "242hkd1f6nz6adqmisab5i784",
-   "competition": "Indonésie : Ligue 1",
-   "domicile": "Persita",
-   "exterieur": "Bhayangkara",
-   "coup_d_envoi_utc": "2026-12-14T08:30:00Z",
-   "marche": "1N",
-   "sig": "2657806478822598680663242626767525889",
-   "cote": 1.32,
-   "probabilite": 0.7258,
-   "moteurs": "Sigma+Verdict",
-   "accord": 2,
+   "match": "bsor77rfidau27ludbhltzhuc",
+   "competition": "Arménie : 1ère Division",
+   "domicile": "Van",
+   "exterieur": "Alashkert",
+   "coup_d_envoi_utc": "2026-12-14T10:30:00Z",
+   "marche": "N2&total_moins_4.5",
+   "sig": "16805919",
+   "cote": 1.31,
+   "probabilite": 0.7285,
+   "moteurs": "Sigma",
+   "accord": 1,
    "opposes": 0,
    "verdict_contre": false,
    "retenu": true,
    "calibration_marche": {
-    "statut": "suffisante",
-    "n": 6256,
-    "reussite": 0.7513,
-    "wilson": 0.7404,
-    "retenus": 6213,
-    "reussite_retenus": 0.7516,
-    "borne_haute_retenus": 0.7622,
+    "statut": "insuffisante",
+    "n": 1303,
+    "reussite": 0.7206,
+    "wilson": 0.6957,
+    "retenus": 938,
+    "reussite_retenus": 0.7292,
+    "borne_haute_retenus": 0.7567,
     "periodes_retenus": [
      {
-      "du": "2011-09-20",
-      "au": "2019-02-02",
-      "n": 3106,
-      "reussite": 0.7492
+      "du": "2011-09-24",
+      "au": "2019-04-21",
+      "n": 469,
+      "reussite": 0.7143
      },
      {
-      "du": "2019-02-02",
-      "au": "2026-05-31",
-      "n": 3107,
-      "reussite": 0.7541
+      "du": "2019-04-26",
+      "au": "2026-05-24",
+      "n": 469,
+      "reussite": 0.7441
      }
     ],
-    "controle": "réussite des retenus compatible avec la cible"
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
    },
    "cote_betpawa": {
-    "marche": "double_chance|1N",
-    "cote": 1.32,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "marche": "dc_total_4.5|N2|moins",
+    "cote": 1.31,
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
-    "cote_des_moteurs": 1.32
+    "cote_des_moteurs": 1.31
    },
    "entrees": [
     {
      "moteur": "Sigma",
-     "marche": "handicap_0.5|domicile",
-     "cote": 1.32,
+     "marche": "dc_total_4.5|N2|moins",
+     "cote": 1.31,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:08:03+00:00",
-     "cote_prise_le": "2026-12-11T10:34:00Z",
-     "empreinte": "9f5d3eb4d457f6d3cac7490f53cd9c2f60307b3dada7ecdf08d697c7a98a43d4",
+     "gele_le": "2026-12-12T12:17:30+00:00",
+     "cote_prise_le": "2026-12-12T12:06:00Z",
+     "empreinte": "7b16edd36c2fc2f91acfcb1f5d959cbcd1034bbdb79e30136ccfb572584e7260",
      "source": "data/sigma/pronostics.json",
-     "versions": 1
-    },
-    {
-     "moteur": "Verdict",
-     "marche": "1N",
-     "cote": 1.32,
-     "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "c8af2b674007d2a83874d50d51f67ddff41bb93698a725b7f3082b4eeee99a5e",
-     "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
    "rang": 29,
+   "match": "242hkd1f6nz6adqmisab5i784",
+   "competition": "Indonésie : Ligue 1",
+   "domicile": "Persita",
+   "exterieur": "Bhayangkara",
+   "coup_d_envoi_utc": "2026-12-14T08:30:00Z",
+   "marche": "12",
+   "sig": "1328903397983747395279166325955489790",
+   "cote": 1.3,
+   "probabilite": 0.7256,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 13134,
+    "reussite": 0.7366,
+    "wilson": 0.729,
+    "retenus": 12091,
+    "reussite_retenus": 0.741,
+    "borne_haute_retenus": 0.7488,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-11-05",
+      "n": 6046,
+      "reussite": 0.7461
+     },
+     {
+      "du": "2018-11-05",
+      "au": "2026-05-24",
+      "n": 6045,
+      "reussite": 0.736
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|12",
+    "cote": 1.3,
+    "prise_le": "2026-12-12T12:06:00Z",
+    "source": "data/archive_test/2026-12-14.json.gz",
+    "cote_des_moteurs": 1.3
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "12",
+     "cote": 1.3,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "c99bebfa982a470ef4fee84f80b4dd92b8564f2e163c9019cefbefd7fca08279",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 30,
+   "match": "1n8q8fblose0n3n03xmky1c7o",
+   "competition": "Ukraine : Première Ligue",
+   "domicile": "Karpaty Lviv",
+   "exterieur": "Kryvbas",
+   "coup_d_envoi_utc": "2026-12-14T16:00:00Z",
+   "marche": "1N&total_plus_1.5",
+   "sig": "2657806478822598680663242626767523840",
+   "cote": 1.32,
+   "probabilite": 0.7235,
+   "moteurs": "Verdict+Catégories",
+   "accord": 2,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 1728,
+    "reussite": 0.7292,
+    "wilson": 0.7077,
+    "retenus": 1500,
+    "reussite_retenus": 0.74,
+    "borne_haute_retenus": 0.7616,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-23",
+      "au": "2019-12-07",
+      "n": 750,
+      "reussite": 0.744
+     },
+     {
+      "du": "2019-12-08",
+      "au": "2026-05-31",
+      "n": 750,
+      "reussite": 0.736
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "dc_total_1.5|1N|plus",
+    "cote": 1.32,
+    "prise_le": "2026-12-12T12:06:00Z",
+    "source": "data/archive_test/2026-12-14.json.gz",
+    "cote_des_moteurs": 1.32
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "1N&total_plus_1.5",
+     "cote": 1.32,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "f2402b01a8ca3da5988b923b6a7dbfcfbafc83f4e360d5e4a150ee5e973f6852",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Catégories",
+     "marche": "1N&total_plus_1.5",
+     "cote": 1.32,
+     "avis": "propose",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "4c2c07f4ef286c87e9958bef39fb8fe56445cba2e6ccb501d4377be7665e6552",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 31,
    "match": "accocik458ydeszjhtyo2t638",
    "competition": "Égypte : Première Ligue",
    "domicile": "Smouha",
@@ -1995,7 +2163,7 @@
    "cote_betpawa": {
     "marche": "cages_inviolees_domicile|non",
     "cote": 1.31,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.31
    },
@@ -2005,8 +2173,8 @@
      "marche": "cage_dom_non",
      "cote": 1.31,
      "avis": "RESERVE",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "5b3a8b6d3577eaab47ac20e455b38c3aae1e435a14d9c2c71f7f3b64241a61bb",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -2014,7 +2182,7 @@
    ]
   },
   {
-   "rang": 30,
+   "rang": 32,
    "match": "5mrgzw3i5ssxggdklwk4o88pg",
    "competition": "Pologne : Ekstraklasa",
    "domicile": "Piast Gliwice",
@@ -2056,7 +2224,7 @@
    "cote_betpawa": {
     "marche": "double_chance|12",
     "cote": 1.31,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.31
    },
@@ -2066,78 +2234,16 @@
      "marche": "12",
      "cote": 1.31,
      "avis": "RESERVE",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "ddb6e28c83d942381a2cc0e714a0a8d5a9f2465d533190fe7d4d099850b881d7",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "b91fb010ad567096e671d230c26465cda7b89ef0057ed80cb752ac906162c880",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 31,
-   "match": "adsvhydnm4k2mlpx6qhvzeivo",
-   "competition": "Égypte : Première Ligue",
-   "domicile": "Al Ahly",
-   "exterieur": "Asyut Petrol",
-   "coup_d_envoi_utc": "2026-12-14T18:00:00Z",
-   "marche": "12&total_plus_1.5",
-   "sig": "1328903397983747395279166325955487740",
-   "cote": 1.33,
-   "probabilite": 0.718,
-   "moteurs": "Verdict",
-   "accord": 1,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "insuffisante",
-    "n": 849,
-    "reussite": 0.7527,
-    "wilson": 0.7225,
-    "retenus": 815,
-    "reussite_retenus": 0.7534,
-    "borne_haute_retenus": 0.7817,
-    "periodes_retenus": [
-     {
-      "du": "2011-10-01",
-      "au": "2019-05-24",
-      "n": 408,
-      "reussite": 0.7647
-     },
-     {
-      "du": "2019-10-20",
-      "au": "2026-05-21",
-      "n": 407,
-      "reussite": 0.742
-     }
-    ],
-    "controle": "réussite des retenus compatible avec la cible",
-    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
-   },
-   "cote_betpawa": {
-    "marche": "dc_total_1.5|12|plus",
-    "cote": 1.33,
-    "prise_le": "2026-12-12T06:58:00Z",
-    "source": "data/archive_test/2026-12-14.json.gz",
-    "cote_des_moteurs": 1.33
-   },
-   "entrees": [
-    {
-     "moteur": "Verdict",
-     "marche": "12&total_plus_1.5",
-     "cote": 1.33,
-     "avis": "RESERVE",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "a0adcda15779d30aa0c7583382afdecca6eaf55997b6742a2b2b89860e10b4c9",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 32,
+   "rang": 33,
    "match": "diei1qnxb59n3hr7wobxyrh90",
    "competition": "Hongrie : NB I",
    "domicile": "Ferencvaros",
@@ -2180,7 +2286,7 @@
    "cote_betpawa": {
     "marche": "over_under_4.5|moins",
     "cote": 1.33,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.33
    },
@@ -2190,16 +2296,16 @@
      "marche": "total_moins_4.5",
      "cote": 1.33,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "da116309576d4b898e60e16dcad75bc1aa114b2e590a945a9e1eee0f9f9eb37f",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "68db9939a35a329c56282594e7dc82f6d190ee5da60e129a802c0d4d6c6e937f",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 33,
+   "rang": 34,
    "match": "8myhqbctc8ehc5epmnycgv40k",
    "competition": "Israël : Ligat Al",
    "domicile": "Hapoel Haifa",
@@ -2241,7 +2347,7 @@
    "cote_betpawa": {
     "marche": "cages_inviolees_exterieur|non",
     "cote": 1.34,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
     "cote_des_moteurs": 1.34
    },
@@ -2251,82 +2357,9 @@
      "marche": "cage_ext_non",
      "cote": 1.34,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
      "empreinte": "43e3bb81098242137611898540a2914f4bc2a4b1a605d9dd672ad676351b83c3",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 34,
-   "match": "ezrnxgxs0161ncgcdckiwyxhw",
-   "competition": "République Tchèque : Ligue Tchèque",
-   "domicile": "Zlín",
-   "exterieur": "V. Plzeň",
-   "coup_d_envoi_utc": "2026-12-14T16:00:00Z",
-   "marche": "N2&total_moins_4.5",
-   "sig": "16805919",
-   "cote": 1.38,
-   "probabilite": 0.6836,
-   "moteurs": "Verdict+Catégories",
-   "accord": 2,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": false,
-   "calibration_marche": {
-    "statut": "insuffisante",
-    "n": 1303,
-    "reussite": 0.7206,
-    "wilson": 0.6957,
-    "retenus": 938,
-    "reussite_retenus": 0.7292,
-    "borne_haute_retenus": 0.7567,
-    "periodes_retenus": [
-     {
-      "du": "2011-09-24",
-      "au": "2019-04-21",
-      "n": 469,
-      "reussite": 0.7143
-     },
-     {
-      "du": "2019-04-26",
-      "au": "2026-05-24",
-      "n": 469,
-      "reussite": 0.7441
-     }
-    ],
-    "controle": "réussite des retenus compatible avec la cible",
-    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
-   },
-   "cote_betpawa": {
-    "marche": "dc_total_4.5|N2|moins",
-    "cote": 1.38,
-    "prise_le": "2026-12-12T06:58:00Z",
-    "source": "data/archive_test/2026-12-14.json.gz",
-    "cote_des_moteurs": 1.38
-   },
-   "entrees": [
-    {
-     "moteur": "Verdict",
-     "marche": "N2&total_moins_4.5",
-     "cote": 1.38,
-     "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "0b987b250efbf50540bc9fc90bd6feefbee7a226a22516590fdc5d3320c52a59",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    },
-    {
-     "moteur": "Catégories",
-     "marche": "N2&total_moins_4.5",
-     "cote": 1.38,
-     "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "f5ed49a81cdfdf2dba0065c7f8f063e2bd45fd15d4ef89b23ec1335ebe4abf37",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -2341,8 +2374,8 @@
    "coup_d_envoi_utc": "2026-12-14T19:45:00Z",
    "marche": "1",
    "sig": "1328253885236514330134794832162326528",
-   "cote": 1.39,
-   "probabilite": 0.6824,
+   "cote": 1.4,
+   "probabilite": 0.677,
    "moteurs": "Verdict",
    "accord": 1,
    "opposes": 0,
@@ -2375,20 +2408,20 @@
    },
    "cote_betpawa": {
     "marche": "1x2|1",
-    "cote": 1.39,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "cote": 1.4,
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
-    "cote_des_moteurs": 1.39
+    "cote_des_moteurs": 1.4
    },
    "entrees": [
     {
      "moteur": "Verdict",
      "marche": "1",
-     "cote": 1.39,
+     "cote": 1.4,
      "avis": "TIENT",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "60bd7f5b83e5e908e5de41473a8d1c1fa155f8c028571fc6638f142a2fbdbcd5",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "ee3270b3e14298eb65503f2453cf01b5c5787b3348c6d8cf7f278709d1fc5e55",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -2403,8 +2436,8 @@
    "coup_d_envoi_utc": "2026-12-14T20:15:00Z",
    "marche": "1",
    "sig": "1328253885236514330134794832162326528",
-   "cote": 1.46,
-   "probabilite": 0.6483,
+   "cote": 1.43,
+   "probabilite": 0.6631,
    "moteurs": "Verdict+Catégories+Best sélection",
    "accord": 3,
    "opposes": 0,
@@ -2437,42 +2470,42 @@
    },
    "cote_betpawa": {
     "marche": "1x2|1",
-    "cote": 1.46,
-    "prise_le": "2026-12-12T06:58:00Z",
+    "cote": 1.43,
+    "prise_le": "2026-12-12T12:06:00Z",
     "source": "data/archive_test/2026-12-14.json.gz",
-    "cote_des_moteurs": 1.46
+    "cote_des_moteurs": 1.43
    },
    "entrees": [
     {
      "moteur": "Verdict",
      "marche": "1",
-     "cote": 1.46,
+     "cote": 1.43,
      "avis": "RESERVE",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "51524c094dd3f5c53ed830e178e13f26d8ef9ede46eb04c6be491f386a32a044",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "ee0352b91dc116ffeae8433c41bde8251d883c5e6880653e3ac6f09a54fe059c",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     },
     {
      "moteur": "Catégories",
      "marche": "1",
-     "cote": 1.46,
+     "cote": 1.43,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "0accf967b648af4f9666b0c7a4fab90c12b39e80be179b6b23d0ced25591e669",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "fe8ab9cb49c10fc16cad92fb9a9b9af3267eef2d87026d7338f557fe619d9e7e",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     },
     {
      "moteur": "Best sélection",
      "marche": "1",
-     "cote": 1.46,
+     "cote": 1.43,
      "avis": "propose",
-     "gele_le": "2026-12-12T07:28:34Z",
-     "cote_prise_le": "2026-12-12T07:28:34Z",
-     "empreinte": "0accf967b648af4f9666b0c7a4fab90c12b39e80be179b6b23d0ced25591e669",
+     "gele_le": "2026-12-12T12:24:52Z",
+     "cote_prise_le": "2026-12-12T12:24:52Z",
+     "empreinte": "fe8ab9cb49c10fc16cad92fb9a9b9af3267eef2d87026d7338f557fe619d9e7e",
      "source": "data/verif_pronostics/page_verif.json (Best sélection recalculée)",
      "versions": 1
     }
