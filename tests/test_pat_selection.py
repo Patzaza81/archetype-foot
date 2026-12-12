@@ -151,3 +151,18 @@ def test_page_html_et_js():
     assert "archetype_pat.js" in h and 'id="pt-avenir"' in h and 'href="pronostics_pat.html" aria-current="page"' in h
     for page in ("index.html", "pronostics_verif.html", "pronostics_sigma.html", "selector.html"):
         assert 'href="pronostics_pat.html"' in (racine / page).read_text(encoding="utf-8"), page
+
+
+def test_perimetre_onglet_categories(tmp_path):
+    """Patrick, 12/12/2026 : seuls les matchs de l'onglet Catégories ; un match gelé qui en sort reçoit une ligne « écarté »."""
+    j = tmp_path / "journal.jsonl"
+    H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
+    assert S.geler(MAINTENANT, j, _arch(), P, H, perimetre={}) == 0                      # hors Catégories : rien
+    assert not j.exists()
+    assert S.geler(MAINTENANT, j, _arch(), P, H, perimetre={"m1": {"equipes": {"dom": {}}}}) == 1
+    assert json.loads(j.read_text().splitlines()[0])["fiche"]["vf"] == {"equipes": {"dom": {}}}   # carte de l'onglet reprise telle quelle
+    assert S.geler(MAINTENANT + timedelta(hours=1), j, _arch(), P, H, perimetre={}) == 1
+    f = S.derniers_pronostics(S._lire(j))["m1"]["fiche"]
+    assert f["statut"] == "ecarte" and f["paris"] == [] and f["raison"] == "hors de l'onglet Catégories" and "vf" not in f
+    assert S.geler(MAINTENANT + timedelta(hours=2), j, _arch(), P, H, perimetre={}) == 0  # déjà écarté : rien de nouveau
+    assert S.page(MAINTENANT + timedelta(hours=2), j, tmp_path / "p.json")["a_venir"] == []

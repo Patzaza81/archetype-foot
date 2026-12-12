@@ -9,10 +9,14 @@ journal gelé `data/pat_selection/journal.jsonl`, données de la page `data/pat_
 
 Processus de Patrick : sur une carte d'Analyse Verdict, il lit le profil du match (exemples du 12/12/2026 : Madura Utd–Isenmulang,
 Hertha BSC–Darmstadt) et le teste sur les matchs passés du même profil. **L'étude décide des marchés** ; la cote n'intervient qu'à
-l'admission. Il a demandé une matrice qui fasse ce test pour chaque match, sur une page dédiée.
+l'admission. Il a demandé une matrice qui fasse ce test pour chaque match, sur une page dédiée, puis (même jour) de la limiter aux matchs de
+l'onglet Catégories.
 
 ## La règle
 
+0. **Périmètre** (Patrick, 12/12/2026) : seulement les matchs à venir de l'**onglet Catégories** d'Analyse Verdict
+   (`suivi.matchs_categories` = `verif_pronostic.page_donnees`, même calcul que la page, bande de cote 1,24-1,25 comprise). Un match
+   gelé qui sort de l'onglet avant le coup d'envoi reçoit une ligne « écarté » (raison « hors de l'onglet Catégories »).
 1. **Profil du match** = les quatre moyennes de la carte (« Marque » / « Encaisse », une décimale, arrondi au demi supérieur comme
    la carte) : buts marqués et encaissés de l'équipe qui reçoit **à domicile**, de l'équipe qui se déplace **à l'extérieur**.
    Listes de la carte : `verif_pronostic.derniers_matchs` (10 derniers matchs de la saison en cours à ce lieu, avant le match).
