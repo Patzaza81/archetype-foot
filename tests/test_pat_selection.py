@@ -153,16 +153,20 @@ def test_page_html_et_js():
         assert 'href="pronostics_pat.html"' in (racine / page).read_text(encoding="utf-8"), page
 
 
-def test_perimetre_onglet_categories(tmp_path):
-    """Patrick, 12/12/2026 : seuls les matchs de l'onglet Catégories ; un match gelé qui en sort reçoit une ligne « écarté »."""
+def test_tous_les_matchs_et_marque_categories(tmp_path):
+    """Patrick, 12/12/2026 : tous les matchs ; ceux de l'onglet Catégories sont marqués et ont leur propre bilan."""
     j = tmp_path / "journal.jsonl"
     H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
-    assert S.geler(MAINTENANT, j, _arch(), P, H, perimetre={}) == 0                      # hors Catégories : rien
-    assert not j.exists()
-    assert S.geler(MAINTENANT, j, _arch(), P, H, perimetre={"m1": {"equipes": {"dom": {}}}}) == 1
-    assert json.loads(j.read_text().splitlines()[0])["fiche"]["vf"] == {"equipes": {"dom": {}}}   # carte de l'onglet reprise telle quelle
-    assert S.geler(MAINTENANT + timedelta(hours=1), j, _arch(), P, H, perimetre={}) == 1
-    f = S.derniers_pronostics(S._lire(j))["m1"]["fiche"]
-    assert f["statut"] == "ecarte" and f["paris"] == [] and f["raison"] == "hors de l'onglet Catégories" and "vf" not in f
-    assert S.geler(MAINTENANT + timedelta(hours=2), j, _arch(), P, H, perimetre={}) == 0  # déjà écarté : rien de nouveau
-    assert S.page(MAINTENANT + timedelta(hours=2), j, tmp_path / "p.json")["a_venir"] == []
+    assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={"m1": {"equipes": {"dom": {}}}}, categories=set()) == 1   # hors Catégories : gelé aussi
+    f = json.loads(j.read_text().splitlines()[0])["fiche"]
+    assert f["categories"] is False and f["vf"] == {"equipes": {"dom": {}}}             # carte fournie reprise telle quelle
+    assert S.geler(MAINTENANT + timedelta(hours=1), j, _arch(), P, H, cartes={}, categories={"m1"}) == 1     # entre dans Catégories : nouvelle ligne
+    assert S.geler(MAINTENANT + timedelta(hours=2), j, _arch(), P, H, cartes={}, categories={"m1"}) == 0
+    assert S.resultats(j, _arch(score={"buts_dom": 3, "buts_ext": 0})) == 1
+    b = S.bilan(S._lire(j))
+    assert b["tout"]["paris"] == 2 and b["categories"]["paris"] == 2 and b["par_marche_categories"]["victoire_dom"]["gagnes"] == 1
+    j2 = tmp_path / "j2.jsonl"
+    S.geler(MAINTENANT, j2, _arch(), P, H, cartes={})
+    S.resultats(j2, _arch(score={"buts_dom": 3, "buts_ext": 0}))
+    b2 = S.bilan(S._lire(j2))
+    assert b2["tout"]["paris"] == 2 and b2["categories"] == {"paris": 0}

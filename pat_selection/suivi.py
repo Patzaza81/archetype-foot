@@ -2,7 +2,7 @@
 
 Même structure que Sigma et Élites : décision gelée AVANT le coup d'envoi dans un journal en ajout seul, résultats réels réglés ensuite,
 page lue telle quelle par le navigateur (aucun calcul côté page).
-- geler()     : pour chaque match à venir de l'onglet Catégories d'Analyse Verdict (Patrick, 12/12/2026), étude de la matrice
+- geler()     : pour chaque match à venir de l'archive (tous les matchs ; marque « categories » pour ceux de l'onglet Catégories), étude de la matrice
                 (`matrice.evaluer`) avec les cotes BetPawa du dernier run ; AJOUT d'une ligne « pronostic » au journal
                 `data/pat_selection/journal.jsonl` quand le match a au moins un pari admis, ou quand un match déjà gelé change (autres paris,
                 cote qui bouge, plus aucun pari). Rien n'est modifié ; la DERNIÈRE ligne écrite avant le coup d'envoi compte. Chaque fiche
@@ -78,22 +78,24 @@ def fiche(x: dict[str, Any], e: dict[str, Any]) -> dict[str, Any]:
 
 
 def _cle(f: dict[str, Any]) -> str:
-    return json.dumps([f["statut"], [(p["marche"], p["cote"]) for p in f["paris"]]])
+    return json.dumps([f["statut"], [(p["marche"], p["cote"]) for p in f["paris"]], bool(f.get("categories"))])
 
 
-def matchs_categories(maintenant: datetime) -> dict[str, dict[str, Any]]:
-    """Matchs à venir de l'onglet Catégories d'Analyse Verdict (Patrick, 12/12/2026 : Pat sélection ne travaille que sur eux), avec leur carte.
-    Même calcul que la page (`verif_pronostic.page_donnees` : fiche, bande de cote 1,24-1,25 limitée comme sur la page)."""
+def matchs_verdict(maintenant: datetime) -> tuple[dict[str, dict[str, Any]], set[str]]:
+    """-> (carte d'Analyse Verdict de chaque match à venir de la page, matchs de l'onglet Catégories). Même calcul que la page
+    (`verif_pronostic.page_donnees` : fiche, bande de cote 1,24-1,25 limitée comme sur la page). Sert à MARQUER les matchs Catégories
+    (Patrick, 12/12/2026 : Pat sélection travaille sur tous les matchs, le bilan montre aussi les seuls matchs Catégories)."""
     import verif_pronostic as V
     from moteur_elites.plus15 import _iso, carte_vf
-    D = V.page_donnees(0, _iso(maintenant))
-    return {str(fm["match_id"]): carte_vf(fm, {}) for fm in D["matchs"] if fm.get("categories") and fm.get("statut") == "a_venir"}
+    D = [fm for fm in V.page_donnees(0, _iso(maintenant))["matchs"] if fm.get("statut") == "a_venir"]
+    return {str(fm["match_id"]): carte_vf(fm, {}) for fm in D}, {str(fm["match_id"]) for fm in D if fm.get("categories")}
 
 
 def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: dict | None = None, P: dict | None = None,
-          hist: M.Historique | None = None, cartes: dict[str, dict] | None = None, perimetre: dict[str, dict] | None = None) -> int:
-    """`perimetre` = matchs de l'onglet Catégories {match_id: carte d'Analyse Verdict} (None = tous les matchs, utile aux tests) ; un match gelé
-    qui en sort reçoit une ligne « écarté ». `cartes` = cartes par match_id ; None = celles du périmètre, sinon calculées ici."""
+          hist: M.Historique | None = None, cartes: dict[str, dict] | None = None, categories: set[str] | None = None) -> int:
+    """Tous les matchs à venir. `categories` = match_id de l'onglet Catégories (marque « categories » de la fiche ; un changement avant le
+    coup d'envoi écrit une nouvelle ligne). `cartes` = cartes d'Analyse Verdict déjà calculées ; celles qui manquent sont calculées ici
+    (une erreur n'empêche jamais le gel)."""
     maintenant = maintenant or datetime.now(timezone.utc)
     P = P or M.charger()
     archive = charger_archive() if archive is None else archive
@@ -105,29 +107,22 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         ko = _ko(x.get("coup_d_envoi_utc"))
         if ko is None or ko <= maintenant or (x.get("score") or {}).get("buts_dom") is not None or x.get("absent_de_la_collecte"):
             continue
-        mid = str(x.get("match_id"))
-        if perimetre is not None and mid not in perimetre:
-            d = dernier.get(mid)
-            if d is not None and d["statut"] == "retenu":            # gelé, puis sorti de l'onglet Catégories : plus aucun pari
-                fiches.append({**{k: v for k, v in d.items() if k != "vf"}, "coup_d_envoi_utc": x.get("coup_d_envoi_utc"), "statut": "ecarte",
-                               "paris": [], "raison": "hors de l'onglet Catégories"})
-            continue
         e = M.evaluer(x, hist, P)
         if e is None:                                           # moins de n_min matchs au même lieu : rien de nouveau à geler
             continue
         f = fiche(x, e)
+        f["categories"] = f["match_id"] in (categories or set())
         if f["statut"] != "retenu" and f["match_id"] not in dernier:          # jamais retenu : rien à geler
             continue
         fiches.append(f)
-    if cartes is None and perimetre is not None:
-        cartes = perimetre
-    if cartes is None:
+    cartes = dict(cartes or {})
+    manquantes = {f["match_id"] for f in fiches if f["statut"] == "retenu"} - set(cartes)
+    if manquantes:
         try:
             from moteur_sigma.suivi import cartes_vf
-            cartes = cartes_vf({f["match_id"] for f in fiches if f["statut"] == "retenu"}, maintenant)
+            cartes.update(cartes_vf(manquantes, maintenant))
         except Exception as err:                               # noqa: BLE001
             print(f"pat sélection : cartes d'Analyse Verdict non calculées ({err})")
-            cartes = {}
     nouveaux = []
     for f in fiches:
         if f["match_id"] in cartes and f["statut"] == "retenu":
@@ -187,11 +182,14 @@ def _stats(paris: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def bilan(lignes: list[dict[str, Any]]) -> dict[str, Any]:
-    """Bilan réel : seulement les paris gelés avant le coup d'envoi, matchs terminés ; au total et par marché."""
+    """Bilan réel : seulement les paris gelés avant le coup d'envoi, matchs terminés ; au total et par marché, pour tous les matchs et
+    pour les seuls matchs de l'onglet Catégories (marque gelée avec le pari)."""
     gels = derniers_pronostics(lignes)
-    paris = [{"match_id": l["match_id"], "jour": gels[l["match_id"]]["fiche"]["jour"], **p}
+    paris = [{"match_id": l["match_id"], "jour": gels[l["match_id"]]["fiche"]["jour"], "cat": bool(gels[l["match_id"]]["fiche"].get("categories")), **p}
              for l in lignes if l["type"] == "resultat" and l["match_id"] in gels for p in l["paris"]]
-    return {"tout": _stats(paris), "par_marche": {k: _stats([p for p in paris if p["marche"] == k]) for k, _, _, _ in M.MARCHES}}
+    par = lambda L: {k: _stats([p for p in L if p["marche"] == k]) for k, _, _, _ in M.MARCHES}
+    cat = [p for p in paris if p["cat"]]
+    return {"tout": _stats(paris), "par_marche": par(paris), "categories": _stats(cat), "par_marche_categories": par(cat)}
 
 
 def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Path = PAGE) -> dict[str, Any]:
@@ -220,7 +218,7 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
             en_cours.append(f)
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
-           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "perimetre") if k in P} | {"fenetre": M.FENETRE},
+           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base") if k in P} | {"fenetre": M.FENETRE},
            "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES],
            "mesures": dict(M.MESURES),
            "bilan": bilan(lignes),
@@ -235,7 +233,12 @@ def pipeline() -> None:
     P = M.charger()
     hist = M.historique(archive, P)
     maintenant = datetime.now(timezone.utc)
-    n = geler(maintenant, archive=archive, P=P, hist=hist, perimetre=matchs_categories(maintenant))
+    try:
+        cartes, cat = matchs_verdict(maintenant)
+    except Exception as err:                                   # noqa: BLE001  (sans la page Verdict : cartes calculées à part, aucune marque)
+        print(f"pat sélection : page Analyse Verdict non lue ({err})")
+        cartes, cat = {}, set()
+    n = geler(maintenant, archive=archive, P=P, hist=hist, cartes=cartes, categories=cat)
     r = resultats(archive=archive)
     pg = page()
     print(f"pat sélection : {n} ligne(s) gelée(s), {r} résultat(s) réglé(s), {len(pg['a_venir'])} match(s) à venir, "
