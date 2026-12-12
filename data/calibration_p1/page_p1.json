@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-12T07:26:39Z",
+ "genere_le": "2026-12-12T12:23:17Z",
  "source": "journal gele data/calibration_p1/parallele/journal.jsonl + scores data/archive_test",
  "mode": "parallele",
  "calibration": {
@@ -9,9 +9,9 @@
   "texte": "Aucune correction validee : P1 calibre = P1 original."
  },
  "journal": {
-  "lignes": 1498,
+  "lignes": 1499,
   "anomalies": [],
-  "derniere_empreinte": "72ab31e85144c94166b0f278aa5a803a84e6fcd445935064593e90495b6a35f1"
+  "derniere_empreinte": "86a0891e8ea593496bfac0ba779ad9e94d4176852834ac3e2c26d1c7b06fdc8f"
  },
  "apprentissage": {
   "matchs_termines": 1230,
@@ -565257,7 +565257,7 @@
      }
     ]
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -565615,7 +565615,7 @@
     ],
     "h2h": []
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -565922,7 +565922,7 @@
      }
     ]
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -566281,7 +566281,7 @@
      }
     ]
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -566652,7 +566652,7 @@
      }
     ]
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -567035,7 +567035,7 @@
      }
     ]
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -567442,7 +567442,7 @@
      }
     ]
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -567742,7 +567742,7 @@
     ],
     "h2h": []
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -568042,7 +568042,7 @@
     ],
     "h2h": []
    },
-   "statut": "a_venir",
+   "statut": "en_cours_ou_resultat_attendu",
    "resultat": null,
    "evaluation": null
   },
@@ -645790,6 +645790,317 @@
       "domicile": true,
       "marques": 6,
       "encaisses": 1
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
+   "match_id": "4gc631hxb8kjwe3gs3o2rblsk",
+   "date": "2026-12-15",
+   "coup_d_envoi_utc": "2026-12-15T08:30:00Z",
+   "competition": "Australie : A-Ligue",
+   "division": "AU1",
+   "domicile": "Adelaide Utd",
+   "exterieur": "Brisbane",
+   "p1_original": {
+    "dom": 0.4174066493683227,
+    "nul": 0.23905581715317933,
+    "ext": 0.3435375334784981,
+    "o15": 0.8106114112967845,
+    "o25": 0.591611248042151,
+    "o35": 0.36773363343508764,
+    "btts": 0.6134144661120277
+   },
+   "p1_calibre": {
+    "dom": 0.4174066493683227,
+    "nul": 0.23905581715317933,
+    "ext": 0.3435375334784981,
+    "o15": 0.8106114112967845,
+    "o25": 0.591611248042151,
+    "o35": 0.36773363343508764,
+    "btts": 0.6134144661120277
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.6183096295195678,
+    "buts_attendus_ext": 1.4485047227614236,
+    "k": 40,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 174,
+    "matchs_anterieurs_ext": 164,
+    "fd_dom": "Adelaide Utd",
+    "fd_ext": "Brisbane"
+   },
+   "gele_le": "2026-12-12T12:23:07Z",
+   "empreinte": "86a0891e8ea593496bfac0ba779ad9e94d4176852834ac3e2c26d1c7b06fdc8f",
+   "mode": "parallele",
+   "n_historique_competition": 979,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.6322663665649124,
+     "cote": 1.6,
+     "valeur": 0.011626186503859826
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Adelaide Utd",
+      "p1": 0.4174066493683227,
+      "cote": 2.02,
+      "valeur": -0.15683856827598808
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.23905581715317933,
+      "cote": 3.96,
+      "valeur": -0.05333896407340988
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Brisbane",
+      "p1": 0.3435375334784981,
+      "cote": 3.2,
+      "valeur": 0.09932010713119399
+     },
+     {
+      "cle": "1N",
+      "libelle": "Adelaide Utd ou match nul",
+      "p1": 0.6564624665215021,
+      "cote": 1.35,
+      "valeur": -0.11377567019597212
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Brisbane",
+      "p1": 0.5825933506316774,
+      "cote": 1.75,
+      "valeur": 0.01953836360543537
+     },
+     {
+      "cle": "12",
+      "libelle": "Adelaide Utd ou Brisbane (pas de nul)",
+      "p1": 0.7609441828468209,
+      "cote": 1.27,
+      "valeur": -0.033600887784537514
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.8106114112967845,
+      "cote": 1.14,
+      "valeur": -0.07590299112166576
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.1893885887032155,
+      "cote": 5.09,
+      "valeur": -0.03601208350063312
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.591611248042151,
+      "cote": 1.5,
+      "valeur": -0.1125831279367735
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.40838875195784896,
+      "cote": 2.47,
+      "valeur": 0.008720217335886904
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.36773363343508764,
+      "cote": 2.25,
+      "valeur": -0.17259932477105278
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.6322663665649124,
+      "cote": 1.6,
+      "valeur": 0.011626186503859826
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.6134144661120277,
+      "cote": 1.47,
+      "valeur": -0.0982807348153194
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.38658553388797234,
+      "cote": 2.51,
+      "valeur": -0.029670309941189466
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 2.02,
+    "N": 3.96,
+    "2": 3.2,
+    "1N": 1.35,
+    "N2": 1.75,
+    "12": 1.27,
+    "o15+": 1.14,
+    "o15-": 5.09,
+    "o25+": 1.5,
+    "o25-": 2.47,
+    "o35+": 2.25,
+    "o35-": 1.6,
+    "btts+": 1.47,
+    "btts-": 2.51
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-12-11",
+      "adversaire": "Macarthur",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-08",
+      "adversaire": "Melbourne V",
+      "marques": 2,
+      "encaisses": 2
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-11-08",
+      "adversaire": "Macarthur",
+      "marques": 2,
+      "encaisses": 1
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-12-06",
+      "adversaire": "Wellington P",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-20",
+      "adversaire": "Ws Wanderers",
+      "marques": 2,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-11-01",
+      "adversaire": "Perth Glory",
+      "marques": 0,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Sydney",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-21",
+      "adversaire": "Sydney",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-30",
+      "adversaire": "Auckland",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-23",
+      "adversaire": "Perth Glory",
+      "marques": 2,
+      "encaisses": 1
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2024-04-26",
+      "domicile": false,
+      "marques": 4,
+      "encaisses": 3
+     },
+     {
+      "date": "2023-12-10",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2023-02-04",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2022-12-09",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2022-04-30",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2022-01-23",
+      "domicile": false,
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2021-12-04",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2021-06-13",
+      "domicile": false,
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2021-05-16",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2021-01-30",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 3
      }
     ]
    },
