@@ -2,7 +2,8 @@
 // `python -m pat_selection.suivi`). Deux cas, deux onglets (Patrick, 12/12/2026) : « Buts » (matrice d'origine) et « Buts + points ». Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
-const PT_CAS = [["buts", "Buts"], ["points", "Buts + points"]];
+const PT_CAS = [["buts", "Buts"], ["points", "Buts + points"], ["robustes", "Robustes"]];
+const ptRobuste = () => !!(PT_DONNEES && PT_DONNEES.variante === "robustes");
 let PT_VARIANTE = "buts";
 const PT_TOUTES = {};        // cas -> données
 let PT_ONGLET = "tout";
@@ -37,7 +38,23 @@ function ptProfil(f) {           // le profil en une phrase : ce que la carte af
     `<b>${ptE(f.exterieur)}</b> dehors ${bout("ext_marque")}, ${bout("ext_encaisse")}${pts("ext_points")} (${ptE(f.n_ext)} matchs). Points : 3 par victoire, 1 par nul. ` +
     `<b>${ptE(Number(f.matchs_historiques || 0).toLocaleString("fr-FR"))}</b> match${f.matchs_historiques > 1 ? "s" : ""} passé${f.matchs_historiques > 1 ? "s" : ""} au même profil.</div>`;
 }
+function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux onglets et ses épreuves
+  const P = (PT_DONNEES && PT_DONNEES.parametres) || {};
+  const onglet = (o) => (o || []).map((k) => (k === "buts" ? "Buts" : "Buts + points")).join(" et ");
+  const cands = (f.marches || []).filter((r) => (r.onglets || []).length);
+  const lignes = cands.map((r) => {
+    const etat = r.admis ? `<span class="el-ok">Passe tout</span>` : `<span class="el-non">Échoue</span><br><small>${ptE((r.echecs || [])[0] || "")}${(r.echecs || []).length > 1 ? ` (+${r.echecs.length - 1})` : ""}</small>`;
+    return `<tr${r.admis ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(ptLibelle(r.marche))}<br><small>${ptE(onglet(r.onglets))}</small></td><td>${ptPct(r.taux, 1)}<br><small>${ptE(r.pire || "")}</small></td><td>${fr(r.cote)}</td><td>${etat}</td></tr>`;
+  });
+  let h = ptTable("Les épreuves pour ce match", `Candidats = pronostics admis dans l'onglet Buts ou Buts + points. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
+  (f.paris || []).forEach((p) => {
+    const L = (p.epreuves || []).map((e) => `<tr><td style="text-align:left">${ptE(e.epreuve)}</td><td>${ptPct(e.taux, 1)}</td><td>${e.taux == null ? "—" : `${ptE(e.reussis)}/${ptE(e.matchs)}`}</td></tr>`);
+    h += `<details class="pt-epreuves"><summary>Toutes les épreuves : ${ptE(ptLibelle(p.marche))} (${(p.epreuves || []).length})</summary>${ptTable("", "", ["Épreuve", "Réussite", "Matchs"], L)}</details>`;
+  });
+  return h;
+}
 function ptEtude(f) {            // les 10 marchés de la matrice pour ce match
+  if (ptRobuste()) return ptEpreuves(f);
   const P = (PT_DONNEES && PT_DONNEES.parametres) || {};
   const lignes = (f.marches || []).map((r) => {
     const etat = r.admis ? `<span class="el-ok">Admis</span>` : r.retenu ? `<span class="om-ko">Cote &lt; ${fr(P.cote_min)}</span>` : `<span class="el-non">Non</span>`;
@@ -96,7 +113,7 @@ function ptChips(f, fin) {
   return `<div class="vf-cat-marches" role="list" aria-label="Paris admis pour ce match">${(f.paris || []).map((p) => {
     const g = p.resultat ? p.resultat === "WIN" : null;
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
-    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${ptPct(p.taux)}</span>${badge}</span>`;
+    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${ptRobuste() ? "au pire " + ptPct(p.taux, 1) : ptPct(p.taux)}</span>${badge}</span>`;
   }).join("")}</div>`;
 }
 function ptCarte(f) {
@@ -145,9 +162,13 @@ function ptVerdict(d) {
     `(${ptE(P.fenetre)} derniers matchs de la saison à ce lieu, ${ptE(P.n_min)} au moins). Elle cherche les matchs passés au profil au moins aussi marqué ` +
     `(${ptE(Number(b.matchs || 0).toLocaleString("fr-FR"))} matchs Football-Data depuis 2005, la saison en cours et l'archive BetPawa) et mesure la réussite de chaque marché. ` +
     `Marché retenu si sa réussite dépasse <b>${ptPct(P.seuil)}</b>, admis si sa cote BetPawa atteint <b>${fr(P.cote_min)}</b>. La cote n'intervient qu'à l'admission.</p>`;
+  const intro2 = ptRobuste() ? `<p><b>Robustes</b> : tous les pronostics des onglets Buts et Buts + points passent des épreuves, et seuls ceux qui les réussissent <b>toutes</b> (chacune au-dessus de <b>${ptPct(P.seuil)}</b>) sont affichés : ` +
+    `1) la réussite dans les deux onglets ; 2) le retrait d'un match passé gagnant ; 3) la constance avant et depuis ${ptE(String(P.coupure || "").slice(0, 4))} ; ` +
+    `4) les profils voisins (chaque valeur bougée de ${fr(P.pas, 1)}, dans les deux sens) ; 5) les vrais matchs des deux équipes (liste de la carte, à domicile et à l'extérieur). ` +
+    `Le pourcentage affiché est la <b>pire</b> épreuve. La cote n'entre dans aucune épreuve.</p>` : intro;
   const quoi = PT_CAT ? " (matchs de l'onglet Catégories)" : "";
-  if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pari${n > 1 ? "s" : ""} admis sur ${L.length} match${L.length > 1 ? "s" : ""}${quoi}</b>${intro}</div>`;
-  return `<div class="mp-verdict"><b class="mp-gros">Aucun pari admis pour l'instant</b>${intro}</div>`;
+  if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pari${n > 1 ? "s" : ""} admis sur ${L.length} match${L.length > 1 ? "s" : ""}${quoi}</b>${intro2}</div>`;
+  return `<div class="mp-verdict"><b class="mp-gros">Aucun pari admis pour l'instant</b>${intro2}</div>`;
 }
 function ptChiffres(d) {
   const nomCas = ((d.parametres || {}).libelle) ? ` — ${ptE(d.parametres.libelle)}` : "";

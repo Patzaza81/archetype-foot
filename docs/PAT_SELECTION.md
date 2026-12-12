@@ -25,6 +25,19 @@ L'ancien journal `data/pat_selection/journal.jsonl` (les deux règles mêlées, 
 écrit : chacune de ses lignes a été recopiée, inchangée (même heure de gel), dans le journal de sa règle (4 conditions → `buts`,
 6 conditions → `points`). Lien direct vers un onglet : `pronostics_pat.html#points/victoire_dom`.
 
+## Troisième onglet « Robustes » (Patrick, 12/12/2026)
+
+« Ajoute un troisième onglet où tu passes tous les pronostics des deux onglets à ton filtre ; tu n'affiches que ce qui réussit à passer. »
+Code `pat_selection/robuste.py` (`variantes.robustes` : `coupure` 2016-07-01, `pas` 0,1), journal `data/pat_selection/robustes/journal.jsonl`.
+Candidats : les pronostics admis dans l'onglet Buts OU Buts + points. Épreuves, chacune doit DÉPASSER 70 % :
+1. réussite sur le profil « Buts » ET sur le profil « Buts + points » ;
+2. retrait d'un match passé gagnant ((réussis − 1) / (matchs − 1)), pour chaque profil ;
+3. constance : avant le 01/07/2016 ET depuis, pour chaque profil (une période sans match est sautée) ;
+4. profils voisins : chaque valeur du profil bougée de 0,1, une par une, élargie et resserrée, pour chaque profil (voisin sans match sauté) ;
+5. vraies équipes : réussite du marché sur la liste de la carte de l'équipe qui reçoit (à domicile) ET de celle qui se déplace (à l'extérieur).
+Un seul échec élimine le pronostic. Le pourcentage affiché est la PIRE épreuve. La cote n'entre dans aucune épreuve. Plusieurs paris par
+match possibles. Premier passage (12/12/2026, 09h50) : 57 paris sur 51 matchs à venir, dont 38 sur 34 matchs du jour.
+
 ## La règle
 
 0. **Périmètre** : tous les matchs à venir de l'archive (Patrick, 12/12/2026 ; un essai du même jour limité à l'onglet Catégories

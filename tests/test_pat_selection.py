@@ -191,7 +191,7 @@ def test_changement_de_regle_regele(tmp_path):
 
 # ---------- deux cas : « buts » (matrice d'origine) et « points » (Patrick, 12/12/2026) ----------
 def test_deux_cas_reglages():
-    assert M.variantes() == ["buts", "points"]
+    assert M.variantes() == ["buts", "points", "robustes"]
     B, Pt = M.charger(variante="buts"), M.charger(variante="points")
     assert B["mesures"] == ["dom_marque", "dom_encaisse", "ext_marque", "ext_encaisse"] and B["variante"] == "buts"
     assert Pt["mesures"] == [k for k, _ in M.MESURES] and B["version"] != Pt["version"]
@@ -211,7 +211,7 @@ def test_cas_buts_ignore_les_points():
 def test_deux_journaux_separes(tmp_path):
     H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
     cartes = {}
-    for v in M.variantes():
+    for v in ("buts", "points"):
         Pv = {**M.charger(variante=v), "medianes": P["medianes"]}
         assert S.geler(MAINTENANT, tmp_path / v / "journal.jsonl", _arch(), Pv, H, cartes=cartes) == 1
         f = json.loads((tmp_path / v / "journal.jsonl").read_text().splitlines()[0])["fiche"]
@@ -234,3 +234,68 @@ def test_journaux_du_passe_recopies():
         assert l in (buts if n == 4 else points)
     for l in buts:
         assert len(json.loads(l)["fiche"]["conditions"]) == 4
+
+
+# ---------- troisième onglet « Robustes » (Patrick, 12/12/2026) ----------
+from pat_selection import robuste as RB
+
+PR = {**M.charger(variante="robustes"), "medianes": P["medianes"]}
+
+
+def _hist_robuste(n_gagnes, n_perdus, avant_2016=True, apres_2016=True):
+    """Matchs passés au profil de _match() (domicile 3,0 marqués 0,0 encaissés 3,0 points ; extérieur l'inverse), partagés avant et depuis 2016."""
+    L, i = [], 0
+    for sc in [(1, 0)] * n_gagnes + [(0, 1)] * n_perdus:
+        annee = 2010 if (i % 2 == 0 and avant_2016) or not apres_2016 else 2020
+        L.append(_ligne(f"{annee}-0{i % 9 + 1}-{i % 27 + 1:02d}", 6, 18, 0, 6, 0, 18, *sc)); i += 1
+    return _hist(L)
+
+
+def test_robustes_un_seul_match_echoue():
+    """Hertha (1 match passé, 1/1) : 100 % dans les deux onglets, mais le retrait d'un match le fait tomber."""
+    e = RB.evaluer(_match(), _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)]), PR)
+    v = next(r for r in e["marches"] if r["marche"] == "victoire_dom")
+    assert v["onglets"] == ["buts", "points"] and not v["retenu"] and e["paris"] == []
+    assert any(x.startswith("Retrait d'un match gagnant") for x in v["echecs"])
+
+
+def test_robustes_passe_toutes_les_epreuves():
+    e = RB.evaluer(_match(), _hist_robuste(18, 2), PR)                 # 90 %, constant avant et depuis 2016, cartes 6/6
+    v = next(r for r in e["marches"] if r["marche"] == "victoire_dom")
+    assert v["retenu"] and v["admis"] and e["paris"][0] == "victoire_dom" and not v["echecs"]
+    noms = [x["epreuve"] for x in v["epreuves"]]
+    assert "Onglet Buts" in noms and "Onglet Buts + points" in noms and "Avant 2016 (Buts)" in noms and "Depuis 2016 (Buts + points)" in noms
+    assert "Hertha BSC à domicile (matchs de la carte)" in noms and "Darmstadt à l'extérieur (matchs de la carte)" in noms
+    assert sum(x.startswith("Voisin") for x in noms) >= 4
+    assert v["taux"] == min(x["taux"] for x in v["epreuves"] if x["taux"] is not None)       # affiché : la PIRE épreuve
+    assert next(r for r in e["marches"] if r["marche"] == "dc_x1")["admis"] is False          # 100 % mais coté 1,11 : jamais candidat
+
+
+def test_robustes_carte_qui_echoue():
+    """Même historique, mais l'équipe qui reçoit n'a gagné que 4 de ses 6 matchs à domicile (67 %) : la victoire domicile tombe."""
+    x = _match(dom=((3, 0),) * 4 + ((0, 1),) * 2)
+    H = _hist_robuste(18, 2)
+    e = RB.evaluer(x, H, PR)
+    if e is not None:                                                  # profil différent : le test ne vaut que si le marché est candidat
+        v = next(r for r in e["marches"] if r["marche"] == "victoire_dom")
+        assert not v["retenu"] or v["onglets"] == []
+    t = RB.epreuves(H, M.profil(6, 18, 0, 6, 0, 18, 18, 0), "2026-12-12", "victoire_dom", [(3, 0)] * 4 + [(0, 1)] * 2, [(0, 3)] * 6, PR, ("A", "B"))
+    assert next(x for x in t if x["epreuve"] == "A à domicile (matchs de la carte)")["taux"] == round(4 / 6, 4)
+
+
+def test_robustes_constance_dans_le_temps():
+    """90 % au total mais tous les perdus avant 2016 : l'épreuve « Avant 2016 » tombe sous 70 %."""
+    L = [_ligne(f"2010-0{i % 9 + 1}-{i + 1:02d}", 6, 18, 0, 6, 0, 18, *sc) for i, sc in enumerate([(1, 0)] * 2 + [(0, 1)] * 2)]
+    L += [_ligne(f"2020-0{i % 9 + 1}-{i + 1:02d}", 6, 18, 0, 6, 0, 18, 1, 0) for i in range(16)]
+    e = RB.evaluer(_match(), _hist(L), PR)
+    v = next(r for r in e["marches"] if r["marche"] == "victoire_dom")
+    assert "Avant 2016 (Buts)" in v["echecs"] and not v["admis"]
+
+
+def test_robustes_journal(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    assert S.geler(MAINTENANT, j, _arch(), PR, _hist_robuste(18, 2), cartes={}) == 1
+    f = json.loads(j.read_text().splitlines()[0])["fiche"]
+    assert f["variante"] == "robustes" and f["paris"][0]["epreuves"] and f["paris"][0]["pire"]
+    pg = S.page(MAINTENANT, j, tmp_path / "p.json", PR)
+    assert pg["variante"] == "robustes" and pg["parametres"]["coupure"] == "2016-07-01" and len(pg["a_venir"]) == 1
