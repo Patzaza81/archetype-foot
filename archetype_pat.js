@@ -54,7 +54,9 @@ function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux o
   if (!cands.length) return etoiles;
   let h = etoiles + ptTable("Les épreuves pour ce match", `Candidats = pronostics admis dans l'onglet Buts ou Buts + points. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
   (f.paris || []).filter((p) => p.epreuves).forEach((p) => {
-    const L = (p.epreuves || []).map((e) => `<tr><td style="text-align:left">${ptE(e.epreuve)}</td><td>${ptPct(e.taux, 1)}</td><td>${e.taux == null ? "—" : `${ptE(e.reussis)}/${ptE(e.matchs)}`}</td></tr>`);
+    const L = (p.epreuves || []).map((e) => e.valeur != null
+      ? `<tr><td style="text-align:left">${ptE(e.epreuve)}</td><td>${fr(e.valeur, 1)} pt/match</td><td>${e.passe ? `<span class="el-ok">≤ ${fr(e.limite, 1)}</span>` : `<span class="el-non">&gt; ${fr(e.limite, 1)}</span>`}</td></tr>`
+      : `<tr><td style="text-align:left">${ptE(e.epreuve)}</td><td>${ptPct(e.taux, 1)}</td><td>${e.taux == null ? "—" : `${ptE(e.reussis)}/${ptE(e.matchs)}`}</td></tr>`);
     h += `<details class="pt-epreuves"><summary>Toutes les épreuves : ${ptE(ptLibelle(p.marche))} (${(p.epreuves || []).length})</summary>${ptTable("", "", ["Épreuve", "Réussite", "Matchs"], L)}</details>`;
   });
   return h;
@@ -172,7 +174,8 @@ function ptVerdict(d) {
     `Marché retenu si sa réussite dépasse <b>${ptPct(P.seuil)}</b>, admis si sa cote BetPawa atteint <b>${fr(P.cote_min)}</b>. La cote n'intervient qu'à l'admission.</p>`;
   const intro2 = ptRobuste() ? `<p><b>Robustes</b> : tous les pronostics des onglets Buts et Buts + points passent des épreuves, et seuls ceux qui les réussissent <b>toutes</b> (chacune au-dessus de <b>${ptPct(P.seuil)}</b>) sont affichés : ` +
     `1) la réussite dans les deux onglets ; 2) le retrait d'un match passé gagnant ; 3) la constance avant et depuis ${ptE(String(P.coupure || "").slice(0, 4))} ; ` +
-    `4) les profils voisins (chaque valeur bougée de ${fr(P.pas, 1)}, dans les deux sens) ; 5) les vrais matchs des deux équipes (liste de la carte, à domicile et à l'extérieur). ` +
+    `4) les profils voisins (chaque valeur bougée de ${fr(P.pas, 1)}, dans les deux sens) ; 5) les vrais matchs des deux équipes (liste de la carte, à domicile et à l'extérieur)` +
+    (P.x1_points_ext_max != null ? ` ; 6) pour les X1 (victoire domicile, double chance X1, X1 + plus de 1,5, X1 + moins de 4,5) : l'équipe qui se déplace a pris <b>${fr(P.x1_points_ext_max, 1)} point par match ou moins</b> à l'extérieur` : "") + `. ` +
     `Le pourcentage affiché est la <b>pire</b> épreuve. La cote n'entre dans aucune épreuve.</p>` +
     (P.etoile_categories ? `<p><span class="pt-etoile" aria-hidden="true">★</span> <b>Étoile en or</b> : le <b>plus de 1,5 buts de l'onglet Catégories</b> d'Analyse Verdict, le marché qui réussit le mieux en réel, est ajouté tel quel ` +
     `(même règle et même cote que l'onglet Catégories, sans les épreuves). S'il passe aussi les épreuves, le pourcentage « au pire » reste affiché. Son bilan réel est compté à part.</p>` : "") : intro;

@@ -38,6 +38,14 @@ Candidats : les pronostics admis dans l'onglet Buts OU Buts + points. Épreuves,
 3. constance : avant le 01/07/2016 ET depuis, pour chaque profil (une période sans match est sautée) ;
 4. profils voisins : chaque valeur du profil bougée de 0,1, une par une, élargie et resserrée, pour chaque profil (voisin sans match sauté) ;
 5. vraies équipes : réussite du marché sur la liste de la carte de l'équipe qui reçoit (à domicile) ET de celle qui se déplace (à l'extérieur).
+6. marchés X1 seulement (victoire domicile, double chance X1, X1 + plus de 1,5, X1 + moins de 4,5 ; Patrick, 13/12/2026, réglages
+   `marches_x1` et `x1_points_ext_max`) : l'équipe qui se déplace a pris AU PLUS 0,8 point par match à l'extérieur (profil de la carte).
+   C'est une limite, pas un taux : elle n'entre pas dans le « pire » affiché. Origine : les 2 X1 perdus de Robustes le 12/12 (Casarano,
+   Pendikspor) avaient un adversaire à 1,0 et 1,1 point dehors. Vérifié sur l'historique avant d'être adopté : rejeu de Pat sélection
+   sur 79 748 matchs Football-Data (01/07/2012 → 09/12/2026, profil de chaque match, matchs passés seulement, marché retenu au-dessus de
+   70 %, sans cote) ; profil Buts + points, réussite des retenus avec l'extérieur à 0,8 point ou moins / au-dessus : double chance X1
+   78,3 % / 74,1 %, X1 + moins de 4,5 69,7 % / 64,7 %, X1 + plus de 1,5 65,1 % / 59,8 %, victoire domicile 63,3 % / 56,5 % ; même sens
+   sur 2012-2015, 2016-2019 et 2020-2026 et avec le profil Buts. Gain modeste (2 à 3 points), mais constant.
 Un seul échec élimine le pronostic. Le pourcentage affiché est la PIRE épreuve. La cote n'entre dans aucune épreuve. Plusieurs paris par
 match possibles. Premier passage (12/12/2026, 09h50) : 57 paris sur 51 matchs à venir, dont 38 sur 34 matchs du jour.
 
