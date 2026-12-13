@@ -107,6 +107,10 @@ Victoires, nuls et défaites : comptés par les points par match (Patrick, 12/12
 l'historique : victoires, nuls et défaites séparés = aucun match passé pour un match sur trois, Madura compris ; victoires et
 défaites seules = un sur sept ; points par match = un sur vingt-cinq environ). Limite : un nul et un tiers de victoire comptent pareil.
 
+**Buts attendus** (Patrick, 13/12/2026) : sur la carte, sous le profil, la moyenne des buts de l'équipe qui reçoit, de celle qui se
+déplace et du total, sur les matchs passés au même profil (`attendus` de `matrice.etude`, gelé dans la fiche ; Robustes : profil Buts +
+points). Affiché seulement : n'entre dans aucune règle. Une fiche gelée sans ce champ reçoit une nouvelle ligne une seule fois.
+
 ## Historique
 
 - Football-Data 2005-06 à 2025-26, 22 championnats (162 217 matchs) : base figée, construite par

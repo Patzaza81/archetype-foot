@@ -83,7 +83,8 @@ def fiche(x: dict[str, Any], e: dict[str, Any]) -> dict[str, Any]:
     return {"match_id": str(x.get("match_id")), "jour": x["date"], "heure": x.get("heure_cameroun"), "coup_d_envoi_utc": x.get("coup_d_envoi_utc"),
             "competition": x.get("competition"), "domicile": x["domicile"], "exterieur": x["exterieur"], "statut": "retenu" if paris else "ecarte",
             "paris": paris, "profil": e["profil"], "conditions": e["conditions"], "matchs_historiques": e["matchs"], "n_dom": e["n_dom"], "n_ext": e["n_ext"],
-            "marches": [{k: r[k] for k in ("marche", "reussis", "taux", "retenu", "cote", "admis", "onglets", "pire", "echecs") if k in r} for r in e["marches"]],
+            "attendus": e.get("attendus"),
+            "marches": [{k: r[k] for k in ("marche", "reussis", "taux", "retenu", "cote", "admis", "onglets", "pire", "echecs", "filtre_plus15") if k in r} for r in e["marches"]],
             "exemples": e["exemples"]}
 
 
@@ -177,8 +178,8 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         if f["match_id"] in cartes and f["statut"] == "retenu":
             f["vf"] = cartes[f["match_id"]]
         d = dernier.get(f["match_id"])
-        if d is not None and _cle(d) == _cle(f) and not ("vf" in f and "vf" not in d):
-            continue                                            # même décision ; seule exception : la carte d'Analyse Verdict arrive
+        if d is not None and _cle(d) == _cle(f) and not ("vf" in f and "vf" not in d) and not (f.get("attendus") and not d.get("attendus")):
+            continue                                            # même décision ; exceptions : la carte d'Analyse Verdict ou les buts attendus arrivent
         nouveaux.append({"type": "pronostic", "match_id": f["match_id"], "gele_le": maintenant.isoformat(timespec="seconds"),
                          "commit": _commit(), "fiche": f})
         dernier[f["match_id"]] = f
