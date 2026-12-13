@@ -10,62 +10,15 @@
     "lift_minimal": 0.01
   },
   "compteurs": {
-    "observations_resolues": 6719,
-    "regles_decouvertes": 2,
-    "regles_retenues": 2,
-    "actives": 2,
+    "observations_resolues": 6994,
+    "regles_decouvertes": 0,
+    "regles_retenues": 0,
+    "actives": 0,
     "declinantes": 0,
     "regles_championnat": 0,
     "regles_championnat_actives": 0,
     "regles_avec_historique_precedent": 0,
     "regles_historique_fort": 0
   },
-  "rules": [
-    {
-      "id": "edge_band=0.05-0.10 + market=handicap_exterieur_1.5 + probability_band=0.80-0.85",
-      "conditions": {
-        "edge_band": "0.05-0.10",
-        "market": "handicap_exterieur_1.5",
-        "probability_band": "0.80-0.85"
-      },
-      "observations": 52,
-      "gagnes": 46,
-      "taux_reussite": 0.884615,
-      "borne_basse_95": 0.770283,
-      "roi": 0.180192,
-      "cote_moyenne": 1.3342,
-      "marge_vs_implicite": 0.02077,
-      "lift_vs_parent": null,
-      "observations_recentes": 52,
-      "taux_reussite_recent": 0.884615,
-      "marge_recente_vs_implicite": 0.02077,
-      "lift_recent_vs_parent": null,
-      "statut": "ACTIVE",
-      "specificite": 3,
-      "historique_saison_precedente": null
-    },
-    {
-      "id": "edge_band=0.05-0.10 + favorite_side=EXTERIEUR + probability_band=0.80-0.85",
-      "conditions": {
-        "edge_band": "0.05-0.10",
-        "favorite_side": "EXTERIEUR",
-        "probability_band": "0.80-0.85"
-      },
-      "observations": 52,
-      "gagnes": 46,
-      "taux_reussite": 0.884615,
-      "borne_basse_95": 0.770283,
-      "roi": 0.180192,
-      "cote_moyenne": 1.3342,
-      "marge_vs_implicite": 0.02077,
-      "lift_vs_parent": null,
-      "observations_recentes": 52,
-      "taux_reussite_recent": 0.884615,
-      "marge_recente_vs_implicite": 0.02077,
-      "lift_recent_vs_parent": null,
-      "statut": "ACTIVE",
-      "specificite": 3,
-      "historique_saison_precedente": null
-    }
-  ]
+  "rules": []
 }
