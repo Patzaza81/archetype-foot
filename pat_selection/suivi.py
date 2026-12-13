@@ -88,39 +88,76 @@ def fiche(x: dict[str, Any], e: dict[str, Any]) -> dict[str, Any]:
 
 
 def _cle(f: dict[str, Any]) -> str:
-    return json.dumps([f["statut"], [(p["marche"], p["cote"]) for p in f["paris"]], bool(f.get("categories")), f.get("version")])     # règle changée : nouvelle ligne
+    return json.dumps([f["statut"], [(p["marche"], p["cote"], bool(p.get("etoile"))) for p in f["paris"]], bool(f.get("categories")), f.get("version")])   # règle changée : nouvelle ligne
 
 
-def matchs_verdict(maintenant: datetime) -> tuple[dict[str, dict[str, Any]], set[str]]:
-    """-> (carte d'Analyse Verdict de chaque match à venir de la page, matchs de l'onglet Catégories). Même calcul que la page
+ETOILE = "plus15"                       # marché de Pat sélection qui reçoit l'étoile
+ETOILE_VERIF = "total_plus_1.5"         # le même marché dans l'onglet Catégories d'Analyse Verdict
+
+
+def etoile(f: dict[str, Any], q: dict[str, Any]) -> None:
+    """Onglet Robustes (Patrick, 13/12/2026) : le plus de 1,5 buts de l'onglet Catégories d'Analyse Verdict entre tel quel, avec une étoile en or.
+    `q` = le pari de l'onglet Catégories (cote, réussite de sa catégorie, verdict). Si Robustes a déjà admis le plus de 1,5 pour ce match,
+    le pari garde ses épreuves et reçoit l'étoile ; sinon il est ajouté sans épreuve (la règle est celle de l'onglet Catégories)."""
+    cat = {"cote": q.get("cote"), "taux": q.get("taux"), "verdict": q.get("verdict")}
+    p = next((p for p in f["paris"] if p["marche"] == ETOILE), None)
+    if p is None:
+        lib = next((l for k, l, _, _ in M.MARCHES if k == ETOILE), "Plus de 1,5 buts")
+        f["paris"].append({"marche": ETOILE, "libelle": lib, "cote": q.get("cote"), "taux": q.get("taux"), "etoile": True, "categories_plus15": cat})
+    else:
+        p.update(etoile=True, categories_plus15=cat)
+    f["statut"] = "retenu"
+
+
+def _sans_profil(x: dict[str, Any]) -> dict[str, Any]:
+    """Match de l'étoile sans profil Pat sélection (moins de 5 matchs au même lieu cette saison) : fiche sans étude."""
+    return {"marches": [], "profil": None, "conditions": [], "matchs": 0, "n_dom": None, "n_ext": None, "exemples": []}
+
+
+def matchs_verdict(maintenant: datetime) -> tuple[dict[str, dict[str, Any]], set[str], dict[str, dict[str, Any]]]:
+    """-> (carte d'Analyse Verdict de chaque match à venir de la page, matchs de l'onglet Catégories, pari « plus de 1,5 buts » de l'onglet
+    Catégories par match : l'étoile de l'onglet Robustes, Patrick 13/12/2026). Même calcul que la page
     (`verif_pronostic.page_donnees` : fiche, bande de cote 1,24-1,25 limitée comme sur la page). Sert à MARQUER les matchs Catégories
     (Patrick, 12/12/2026 : Pat sélection travaille sur tous les matchs, le bilan montre aussi les seuls matchs Catégories)."""
     import verif_pronostic as V
     from moteur_elites.plus15 import _iso, carte_vf
     D = [fm for fm in V.page_donnees(0, _iso(maintenant))["matchs"] if fm.get("statut") == "a_venir"]
-    return {str(fm["match_id"]): carte_vf(fm, {}) for fm in D}, {str(fm["match_id"]) for fm in D if fm.get("categories")}
+    plus15 = {str(fm["match_id"]): q for fm in D for q in ((fm.get("categories") or {}).get("paris") or []) if q.get("marche") == ETOILE_VERIF}
+    return ({str(fm["match_id"]): carte_vf(fm, {}) for fm in D}, {str(fm["match_id"]) for fm in D if fm.get("categories")}, plus15)
 
 
 def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: dict | None = None, P: dict | None = None,
-          hist: M.Historique | None = None, cartes: dict[str, dict] | None = None, categories: set[str] | None = None) -> int:
+          hist: M.Historique | None = None, cartes: dict[str, dict] | None = None, categories: set[str] | None = None,
+          etoiles: dict[str, dict] | None = None) -> int:
     """Tous les matchs à venir. `categories` = match_id de l'onglet Catégories (marque « categories » de la fiche ; un changement avant le
     coup d'envoi écrit une nouvelle ligne). `cartes` = cartes d'Analyse Verdict déjà calculées ; celles qui manquent sont calculées ici
-    (une erreur n'empêche jamais le gel)."""
+    (une erreur n'empêche jamais le gel). `etoiles` = pari « plus de 1,5 buts » de l'onglet Catégories par match (onglet Robustes seulement,
+    réglage `etoile_categories`) ; None = page Analyse Verdict non lue : l'étoile déjà gelée d'un match est gardée telle quelle."""
     maintenant = maintenant or datetime.now(timezone.utc)
     P = P or M.charger()
     archive = charger_archive() if archive is None else archive
     hist = M.historique(archive, P) if hist is None else hist
     lignes = _lire(journal)
     dernier = {l["match_id"]: l["fiche"] for l in lignes if l["type"] == "pronostic"}
+    avec_etoile = bool(P.get("etoile_categories"))
+    if avec_etoile and etoiles is None:                         # page non lue : on ne retire pas une étoile faute d'information
+        etoiles = {mid: p["categories_plus15"] for mid, f in dernier.items() for p in f.get("paris") or [] if p.get("etoile") and p.get("categories_plus15")}
+    etoiles = (etoiles or {}) if avec_etoile else {}
     fiches = []
     for x in archive.values():
         ko = _ko(x.get("coup_d_envoi_utc"))
         if ko is None or ko <= maintenant or (x.get("score") or {}).get("buts_dom") is not None or x.get("absent_de_la_collecte"):
             continue
         e = (R.evaluer if P.get("type") == "robustes" else M.evaluer)(x, hist, P)
+        mid = str(x.get("match_id"))
+        etoile_gelee = any(p.get("etoile") for p in (dernier.get(mid) or {}).get("paris") or [])
+        if e is None and (mid in etoiles or etoile_gelee):     # sans profil : l'étoile entre, ou sort (nouvelle ligne « écarté »)
+            e = _sans_profil(x)
         if e is None:                                           # moins de n_min matchs au même lieu : rien de nouveau à geler
             continue
         f = fiche(x, e)
+        if mid in etoiles:
+            etoile(f, etoiles[mid])
         f["version"] = P.get("version")
         f["variante"] = P.get("variante")
         f["categories"] = f["match_id"] in (categories or set())
@@ -174,7 +211,8 @@ def resultats(journal: Path = JOURNAL, archive: dict | None = None) -> int:
         if mid in faits or h is None or a is None or f["statut"] != "retenu":
             continue
         nouveaux.append({"type": "resultat", "match_id": mid, "score": [h, a],
-                         "paris": [{"marche": p["marche"], "cote": p["cote"], "gagne": M.gagne(p["marche"], h, a)} for p in f["paris"]],
+                         "paris": [{"marche": p["marche"], "cote": p["cote"], "gagne": M.gagne(p["marche"], h, a), **({"etoile": True} if p.get("etoile") else {})}
+                                   for p in f["paris"]],
                          "regle_le": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     _ajouter(journal, nouveaux)
     return len(nouveaux)
@@ -201,7 +239,8 @@ def bilan(lignes: list[dict[str, Any]]) -> dict[str, Any]:
              for l in lignes if l["type"] == "resultat" and l["match_id"] in gels for p in l["paris"]]
     par = lambda L: {k: _stats([p for p in L if p["marche"] == k]) for k, _, _, _ in M.MARCHES}
     cat = [p for p in paris if p["cat"]]
-    return {"tout": _stats(paris), "par_marche": par(paris), "categories": _stats(cat), "par_marche_categories": par(cat)}
+    return {"tout": _stats(paris), "par_marche": par(paris), "categories": _stats(cat), "par_marche_categories": par(cat),
+            "etoiles": _stats([p for p in paris if p.get("etoile")])}
 
 
 def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Path = PAGE, P: dict | None = None) -> dict[str, Any]:
@@ -231,7 +270,7 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
            "variante": P.get("variante"),
-           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas") if k in P} | {"fenetre": M.FENETRE},
+           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas", "etoile_categories") if k in P} | {"fenetre": M.FENETRE},
            "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES],
            "mesures": dict(M.MESURES),
            "bilan": bilan(lignes),
@@ -246,14 +285,14 @@ def pipeline() -> None:
     hist = M.historique(archive, M.charger())               # mêmes matchs passés pour les deux cas (seules les conditions changent)
     maintenant = datetime.now(timezone.utc)
     try:
-        cartes, cat = matchs_verdict(maintenant)
+        cartes, cat, etoiles = matchs_verdict(maintenant)
     except Exception as err:                                   # noqa: BLE001  (sans la page Verdict : cartes calculées à part, aucune marque)
         print(f"pat sélection : page Analyse Verdict non lue ({err})")
-        cartes, cat = {}, set()
+        cartes, cat, etoiles = {}, set(), None                 # None : les étoiles déjà gelées restent
     for v in M.variantes():
         P = M.charger(variante=v)
         journal, sortie = chemins(v)
-        n = geler(maintenant, journal, archive, P, hist, cartes=cartes, categories=cat)
+        n = geler(maintenant, journal, archive, P, hist, cartes=cartes, categories=cat, etoiles=etoiles)
         r = resultats(journal, archive)
         pg = page(None, journal, sortie, P)
         print(f"pat sélection ({P['libelle']}) : {n} ligne(s) gelée(s), {r} résultat(s) réglé(s), {len(pg['a_venir'])} match(s) à venir, "
