@@ -299,3 +299,13 @@ def test_robustes_journal(tmp_path):
     assert f["variante"] == "robustes" and f["paris"][0]["epreuves"] and f["paris"][0]["pire"]
     pg = S.page(MAINTENANT, j, tmp_path / "p.json", PR)
     assert pg["variante"] == "robustes" and pg["parametres"]["coupure"] == "2016-07-01" and len(pg["a_venir"]) == 1
+
+
+def test_page_recherche_par_date_et_pays():
+    """Même barre qu'Analyse Verdict (Patrick, 13/12/2026), chargée après le script de la page."""
+    import re
+    from pathlib import Path
+    h = (Path(M.RACINE) / "pronostics_pat.html").read_text(encoding="utf-8")
+    scripts = [re.sub(r"\?.*$", "", x) for x in re.findall(r'<script src="([^"]+)"', h)]
+    assert "af-date-navigation.js" in scripts and scripts.index("archetype_pat.js") < scripts.index("af-date-navigation.js")
+    assert "af-date-navigation.css" in h and 'class="ax-conteneur"' in h and 'class="ax-entete"' in h

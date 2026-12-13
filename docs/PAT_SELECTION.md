@@ -6,6 +6,9 @@ deux cas (voir plus bas) : journaux gelés `data/pat_selection/buts/journal.json
 données de la page `data/pat_selection/buts/pronostics.json` et `data/pat_selection/points/pronostics.json`.
 Étape « Pat sélection » de `.github/workflows/pipeline.yml` (`python -m pat_selection.suivi pipeline`). Tests : `tests/test_pat_selection.py`.
 
+Recherche par date et par pays (Patrick, 13/12/2026) : même barre qu'Analyse Verdict (`af-date-navigation.js` : Aujourd'hui, Demain,
+toutes les dates, date précise, championnat avec recherche par pays) ; présentation seulement, aucune donnée ni règle ne change.
+
 ## Origine
 
 Processus de Patrick : sur une carte d'Analyse Verdict, il lit le profil du match (exemples du 12/12/2026 : Madura Utd–Isenmulang,
