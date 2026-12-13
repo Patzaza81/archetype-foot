@@ -65,7 +65,9 @@ function ptEtude(f) {            // les 10 marchés de la matrice pour ce match
   if (ptRobuste()) return ptEpreuves(f);
   const P = (PT_DONNEES && PT_DONNEES.parametres) || {};
   const lignes = (f.marches || []).map((r) => {
-    const etat = r.admis ? `<span class="el-ok">Admis</span>` : r.retenu ? `<span class="om-ko">Cote &lt; ${fr(P.cote_min)}</span>` : `<span class="el-non">Non</span>`;
+    const filtre = r.filtre_plus15 && !r.filtre_plus15.passe && r.retenu;
+    const etat = r.admis ? `<span class="el-ok">Admis</span>` : filtre ? `<span class="el-non">Filtre +1,5</span><br><small>${ptE((r.filtre_plus15.raisons || []).join(" ; "))}</small>` :
+      r.retenu ? `<span class="om-ko">Cote &lt; ${fr(P.cote_min)}</span>` : `<span class="el-non">Non</span>`;
     return `<tr${r.admis ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(ptLibelle(r.marche))}</td><td>${ptPct(r.taux, 1)}<br><small>${ptE(r.reussis)}/${ptE(f.matchs_historiques)}</small></td><td>${fr(r.cote)}</td><td>${etat}</td></tr>`;
   });
   return ptTable("La matrice pour ce match", `Retenu si la réussite dépasse ${ptPct(P.seuil)} ; admis si la cote BetPawa atteint ${fr(P.cote_min)}.`, ["Marché", "Réussite", "Cote", "Décision"], lignes);
@@ -164,6 +166,12 @@ function ptListe(id, liste, vide) {
   if (liste && liste.length) liste.forEach((f) => el.appendChild(ptCarte(f)));
   else el.innerHTML = `<p class="om-vide">${ptE(vide)}</p>`;
 }
+function ptFiltre15(P) {         // filtre du plus de 1,5 (Patrick, 13/12/2026, choix B)
+  const F = P.plus15_filtre; if (!F) return "";
+  return `<p><b>Filtre du plus de 1,5 buts</b> : il n'est admis que si le <b>profil total</b> (buts marqués et encaissés des deux équipes, additionnés) atteint <b>${fr(F.total_min, 1)}</b> ` +
+    `et, quand le championnat est dans la base Football-Data, s'il a fini avec 2 buts ou plus dans au moins <b>${ptPct(F.championnat_min)}</b> de ses matchs des deux dernières années. ` +
+    `Sans ce filtre, le plus de 1,5 de la matrice ne réussissait pas mieux qu'un plus de 1,5 pris au hasard (rejeu 2012-2026). Les ★ étoiles de l'onglet Catégories ne sont pas concernées.</p>`;
+}
 function ptVerdict(d) {
   const P = d.parametres || {}, b = P.base || {}, L = ptFiltre(d.a_venir, PT_ONGLET), n = ptNbParis(d.a_venir, PT_ONGLET);
   const pts = (P.mesures || []).includes("dom_points");
@@ -171,12 +179,12 @@ function ptVerdict(d) {
   const intro = `<p><b>${ptE(P.libelle || "")}</b> : pour chaque match, la matrice prend le profil de la carte : ${quoi0} de l'équipe qui reçoit, à domicile, et de celle qui se déplace, à l'extérieur ` +
     `(${ptE(P.fenetre)} derniers matchs de la saison à ce lieu, ${ptE(P.n_min)} au moins). Elle cherche les matchs passés au profil au moins aussi marqué ` +
     `(${ptE(Number(b.matchs || 0).toLocaleString("fr-FR"))} matchs Football-Data depuis 2005, la saison en cours et l'archive BetPawa) et mesure la réussite de chaque marché. ` +
-    `Marché retenu si sa réussite dépasse <b>${ptPct(P.seuil)}</b>, admis si sa cote BetPawa atteint <b>${fr(P.cote_min)}</b>. La cote n'intervient qu'à l'admission.</p>`;
+    `Marché retenu si sa réussite dépasse <b>${ptPct(P.seuil)}</b>, admis si sa cote BetPawa atteint <b>${fr(P.cote_min)}</b>. La cote n'intervient qu'à l'admission.</p>` + ptFiltre15(P);
   const intro2 = ptRobuste() ? `<p><b>Robustes</b> : tous les pronostics des onglets Buts et Buts + points passent des épreuves, et seuls ceux qui les réussissent <b>toutes</b> (chacune au-dessus de <b>${ptPct(P.seuil)}</b>) sont affichés : ` +
     `1) la réussite dans les deux onglets ; 2) le retrait d'un match passé gagnant ; 3) la constance avant et depuis ${ptE(String(P.coupure || "").slice(0, 4))} ; ` +
     `4) les profils voisins (chaque valeur bougée de ${fr(P.pas, 1)}, dans les deux sens) ; 5) les vrais matchs des deux équipes (liste de la carte, à domicile et à l'extérieur)` +
     (P.x1_points_ext_max != null ? ` ; 6) pour les X1 (victoire domicile, double chance X1, X1 + plus de 1,5, X1 + moins de 4,5) : l'équipe qui se déplace a pris <b>${fr(P.x1_points_ext_max, 1)} point par match ou moins</b> à l'extérieur` : "") + `. ` +
-    `Le pourcentage affiché est la <b>pire</b> épreuve. La cote n'entre dans aucune épreuve.</p>` +
+    `Le pourcentage affiché est la <b>pire</b> épreuve. La cote n'entre dans aucune épreuve.</p>` + ptFiltre15(P) +
     (P.etoile_categories ? `<p><span class="pt-etoile" aria-hidden="true">★</span> <b>Étoile en or</b> : le <b>plus de 1,5 buts de l'onglet Catégories</b> d'Analyse Verdict, le marché qui réussit le mieux en réel, est ajouté tel quel ` +
     `(même règle et même cote que l'onglet Catégories, sans les épreuves). S'il passe aussi les épreuves, le pourcentage « au pire » reste affiché. Son bilan réel est compté à part.</p>` : "") : intro;
   const quoi = PT_CAT ? " (matchs de l'onglet Catégories)" : "";

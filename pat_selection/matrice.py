@@ -21,6 +21,14 @@ Historique (même calcul : `fenetre` derniers matchs au même lieu, même saison
 saison 2026-27 de Football-Data (data/football_data/raw/2627, mise à jour par la pipeline) et matchs terminés de l'archive BetPawa des
 championnats que Football-Data ne couvre pas. Seuls les matchs joués AVANT le match étudié comptent.
 C'est une étude sur des matchs passés : le bilan réel sera celui des paris gelés avant le coup d'envoi.
+
+Filtre du plus de 1,5 buts (Patrick, 13/12/2026, choix « B » ; réglage `plus15_filtre`) : le plus de 1,5 n'est admis que si, EN PLUS,
+(1) le profil total (buts marqués + encaissés de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur) atteint
+`total_min` (6) et (2) le championnat a fini avec 2 buts ou plus dans au moins `championnat_min` (76 %) de ses matchs des `jours` (730)
+derniers jours (base historique, au moins `matchs_min` matchs), quand le championnat est relié à Football-Data
+(`assemblage.equipe_dom/equipe_ext.division_football_data`) ; sinon, seul le profil total compte. Raison : rejeu 2012-2026 (66 071 plus
+de 1,5 retenus, onglet Buts) : 74,9 % de réussite, autant que le plus de 1,5 sur tous les matchs (74,5 %) ; avec le filtre 81,8 %
+(9 300 paris), stable dans les trois périodes 2012-15, 2016-19, 2020-26. Le bilan réel reste celui des paris gelés.
 """
 from __future__ import annotations
 
@@ -156,6 +164,13 @@ class Historique:
     """Tableaux numpy des matchs historiques jugeables (au moins n_min matchs au même lieu de chaque côté)."""
 
     def __init__(self, lignes, n_min):
+        par_div = defaultdict(list)                       # tous les matchs (même non jugeables) : taux de plus de 1,5 du championnat
+        for l in lignes:
+            par_div[l[1]].append((l[0], l[10] + l[11] >= 2))
+        self.championnats = {}
+        for d, v in par_div.items():
+            v.sort()
+            self.championnats[d] = (np.array([x[0] for x in v], dtype=str), np.concatenate(([0], np.cumsum([x[1] for x in v]))))
         L = [l for l in lignes if l[4] >= n_min and l[7] >= n_min]
         self.lignes = L
         self.date = np.array([l[0] for l in L], dtype=str)
@@ -165,6 +180,17 @@ class Historique:
 
     def medianes(self):
         return {k: float(np.median(v)) for k, v in self.v.items()}
+
+    def plus15_championnat(self, div, avant, jours):
+        """(part des matchs du championnat `div` finis avec 2 buts ou plus, nombre de matchs) sur les `jours` jours avant `avant`."""
+        import datetime
+        if div not in self.championnats:
+            return None, 0
+        dates, cum = self.championnats[div]
+        debut = (datetime.date.fromisoformat(avant) - datetime.timedelta(days=jours)).isoformat()
+        i0, i1 = int(np.searchsorted(dates, debut, "left")), int(np.searchsorted(dates, avant, "left"))
+        n = i1 - i0
+        return (float((cum[i1] - cum[i0]) / n) if n else None), n
 
 
 def conditions(p, medianes, mesures=None):
@@ -188,6 +214,27 @@ def etude(p, hist, avant, P):
     return {"conditions": C, "matchs": int(len(idx)), "exemples": [hist.lignes[i][:4] + hist.lignes[i][10:12] for i in idx[-5:]], "marches": res}
 
 
+def division_football_data(x):
+    """Code Football-Data du championnat du match (les deux équipes reliées au même), sinon None."""
+    a = x.get("assemblage") or {}
+    d = [(a.get(c) or {}).get("division_football_data") if (a.get(c) or {}).get("couverte_par_football_data") else None for c in ("equipe_dom", "equipe_ext")]
+    return d[0] if d[0] and d[0] == d[1] else None
+
+
+def filtre_plus15(x, p, hist, F):
+    """Filtre du plus de 1,5 (réglage `plus15_filtre`) : profil total, et taux du championnat quand il est connu."""
+    total = round(p["dom_marque"] + p["dom_encaisse"] + p["ext_marque"] + p["ext_encaisse"], 1)
+    div = division_football_data(x)
+    taux, n = hist.plus15_championnat(div, x["date"], F["jours"]) if div else (None, 0)
+    connu = taux is not None and n >= F["matchs_min"]
+    ok_total = total >= F["total_min"] - 1e-9
+    ok_champ = (taux >= F["championnat_min"] - 1e-9) if connu else None
+    raisons = ([] if ok_total else [f"Profil total {str(total).replace('.', ',')} < {str(F['total_min']).replace('.', ',')}"]) + \
+              ([f"Championnat {str(round(100 * taux, 1)).replace('.', ',')} % de plus de 1,5 < {round(100 * F['championnat_min'])} %"] if ok_champ is False else [])
+    return {"total": total, "total_min": F["total_min"], "division": div, "championnat": None if not connu else round(taux, 4),
+            "championnat_matchs": n if connu else 0, "championnat_min": F["championnat_min"], "passe": not raisons, "raisons": raisons}
+
+
 def evaluer(x, hist, P):
     """Profil du match x (enregistrement de l'archive), étude et admission (cote BetPawa >= cote_min). None si moins de n_min matchs au même lieu."""
     H, A = listes_carte(x)
@@ -200,6 +247,10 @@ def evaluer(x, hist, P):
         c = (cb.get(mk) or {}).get(issue)
         r["cote"] = c
         r["admis"] = bool(r["retenu"] and c is not None and c >= P["cote_min"])
+        if r["marche"] == "plus15" and P.get("plus15_filtre"):
+            r["filtre_plus15"] = filtre_plus15(x, p, hist, P["plus15_filtre"])
+            if not r["filtre_plus15"]["passe"]:
+                r["admis"] = False
     E["paris"] = [r["marche"] for r in E["marches"] if r["admis"]]
     return {"match_id": x.get("match_id"), "date": x["date"], "heure": x.get("heure_cameroun"), "competition": x.get("competition"),
             "domicile": x["domicile"], "exterieur": x["exterieur"], "profil": p, "n_dom": len(H), "n_ext": len(A), **E}

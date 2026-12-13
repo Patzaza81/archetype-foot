@@ -86,6 +86,22 @@ coup d'envoi). Réglage `variantes.robustes.etoile_categories` (version « 2026-
 4. **Retenu** si la réussite sur les matchs du même profil **dépasse** `seuil` = 70 % (règle de l'onglet Étude). Le nombre de matchs
    passés n'est pas un critère (décision de Patrick).
 5. **Admis** si la cote BetPawa du marché est d'au moins `cote_min` = 1,26. Plusieurs paris possibles par match.
+6. **Filtre du plus de 1,5 buts** (Patrick, 13/12/2026, choix « B » ; réglage `plus15_filtre`, `matrice.filtre_plus15`) : le plus de
+   1,5 retenu et coté n'est admis que si, EN PLUS :
+   - le **profil total** (buts marqués + encaissés de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur, les
+     quatre moyennes de la carte additionnées) atteint `total_min` = 6 ;
+   - et, quand le championnat est relié à Football-Data (`assemblage.equipe_dom/equipe_ext.division_football_data`, les deux équipes
+     dans la même division), ce championnat a fini avec 2 buts ou plus dans au moins `championnat_min` = 76 % de ses matchs des
+     `jours` = 730 derniers jours (base historique + saison en cours, au moins `matchs_min` = 100 matchs, sinon inconnu). Championnat
+     inconnu (hors Football-Data) : seul le profil total compte.
+   S'applique aux deux onglets, donc aussi à Robustes (qui ne prend que leurs paris admis). Les ★ étoiles de l'onglet Catégories ne sont
+   pas concernées. Sur la page, la matrice du match affiche « Filtre +1,5 » et la raison.
+   Origine : 18 plus de 1,5 perdus sur 59 le 12/12/2026 (les trois onglets ; tous 0-0, 1-0 ou 0-1). Aucune mesure ne séparait ces
+   perdants des gagnants ce jour-là (profil, xG, buts attendus, championnat, taux affiché). Rejeu 2012-2026 (Football-Data, onglet
+   Buts, 66 071 plus de 1,5 retenus) : 74,9 % de réussite réelle pour 78,7 % annoncés, autant que le plus de 1,5 sur TOUS les matchs
+   (74,5 %) ; profil total ≥ 6 : 79,5 % ; championnat ≥ 76 % : 79,4 % ; les deux : 81,8 % (9 300 paris, 14 %), stable dans les trois
+   périodes (2012-15 81,4 %, 2016-19 80,9 %, 2020-26 82,2 %). Appliqué au 12/12 : il n'aurait gardé qu'un plus de 1,5 sur 59 (APOEL, perdu) ;
+   Robustes 22/24 au lieu de 30/36. Un seul jour réel : le bilan des paris gelés dira s'il tient.
 
 Victoires, nuls et défaites : comptés par les points par match (Patrick, 12/12/2026, choisi parmi trois versions mesurées sur
 l'historique : victoires, nuls et défaites séparés = aucun match passé pour un match sur trois, Madura compris ; victoires et

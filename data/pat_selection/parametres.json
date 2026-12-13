@@ -3,6 +3,13 @@
  "n_min": 5,
  "seuil": 0.7,
  "cote_min": 1.26,
+ "plus15_filtre": {
+  "total_min": 6,
+  "championnat_min": 0.76,
+  "jours": 730,
+  "matchs_min": 100,
+  "regle": "Patrick, 13/12/2026 (choix B) : plus de 1,5 admis seulement si profil total >= 6 et, quand le championnat est relié à Football-Data, 2 buts ou plus dans au moins 76 % de ses matchs des 2 dernières années"
+ },
  "medianes": {
   "dom_marque": 1.4,
   "dom_encaisse": 1.1,
@@ -27,7 +34,7 @@
     "ext_marque",
     "ext_encaisse"
    ],
-   "version": "2026-12-12 buts"
+   "version": "2026-12-13 buts + filtre plus 1,5"
   },
   "points": {
    "libelle": "Buts + points",
@@ -40,7 +47,7 @@
     "dom_points",
     "ext_points"
    ],
-   "version": "2026-12-12 points par match"
+   "version": "2026-12-13 points par match + filtre plus 1,5"
   },
   "robustes": {
    "libelle": "Robustes",
@@ -54,7 +61,7 @@
     "dom_points",
     "ext_points"
    ],
-   "version": "2026-12-13 robustes + etoile Categories + points ext X1",
+   "version": "2026-12-13 robustes + etoile Categories + points ext X1 + filtre plus 1,5",
    "etoile_categories": true,
    "marches_x1": [
     "victoire_dom",
