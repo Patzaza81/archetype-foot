@@ -1,17 +1,17 @@
 {
  "version": "1.0.0",
  "version_contrat": 1,
- "genere_le": "2026-12-13 07:17 UTC",
+ "genere_le": "2026-12-13 11:39 UTC",
  "saison_football_data": "2627",
  "regle": "Football-Data en base ; jours manquants complétés par Matchendirect (provisoire) ; même équipe à ± 1 jour = même match ; reconstruit à chaque run, jamais cumulé",
  "bilan": {
-  "equipes_matchendirect_seul": 432,
-  "matchs_matchendirect_seul": 4859,
-  "equipes_couvertes": 189,
-  "matchs_football_data": 3057,
+  "equipes_matchendirect_seul": 431,
+  "matchs_matchendirect_seul": 4932,
+  "equipes_couvertes": 188,
+  "matchs_football_data": 3045,
   "matchs_provisoires": 12,
   "matchs_sans_date_ignores": 7,
-  "equipes_couvertes_non_reliees": 139,
+  "equipes_couvertes_non_reliees": 142,
   "doublons_evites": 2829
  },
  "equipes": [
@@ -2657,13 +2657,6 @@
    ]
   },
   {
-   "cle_cache": "https://www.matchendirect.fr/equipe/al-ain_az2r2eigg9s0gg7i1l1aknq90.html||éau : ligue du golfe",
-   "competition": "éau : ligue du golfe",
-   "couverte_par_football_data": false,
-   "raison": "championnat non couvert par Football-Data",
-   "matchs": []
-  },
-  {
    "cle_cache": "https://www.matchendirect.fr/equipe/al-dhafra_9wkvmovbahy9zam7zzp70pv7s.html||éau : ligue du golfe",
    "competition": "éau : ligue du golfe",
    "couverte_par_football_data": false,
@@ -4087,13 +4080,6 @@
      "provisoire": false
     }
    ]
-  },
-  {
-   "cle_cache": "https://www.matchendirect.fr/equipe/al-mina-a-bassora_7m8jhzntv60ryrtti1adsddwa.html||iraq : ligue irakienne",
-   "competition": "iraq : ligue irakienne",
-   "couverte_par_football_data": false,
-   "raison": "championnat non couvert par Football-Data",
-   "matchs": []
   },
   {
    "cle_cache": "https://www.matchendirect.fr/equipe/al-nahda_bnimkr5ov2hggi7r2t7y6xgow.html||oman : division 1",
@@ -30261,281 +30247,6 @@
    ]
   },
   {
-   "cle_cache": "https://www.matchendirect.fr/equipe/cologne_8q1ul09cygzswb7tb456bmifv.html||allemagne : bundesliga",
-   "competition": "allemagne : bundesliga",
-   "couverte_par_football_data": true,
-   "division_football_data": "D1",
-   "nom_football_data": "FC Koln",
-   "nom_matchendirect": "Cologne",
-   "matchs_sans_date_ignores": 0,
-   "matchs": [
-    {
-     "date": "2026-08-29",
-     "domicile": true,
-     "adversaire": "Hoffenheim",
-     "buts_marques": 3,
-     "buts_encaisses": 2,
-     "buts_marques_mi_temps": 0,
-     "buts_encaisses_mi_temps": 1,
-     "tirs": 18,
-     "tirs_concedes": 15,
-     "tirs_cadres": 6,
-     "tirs_cadres_concedes": 4,
-     "corners": 6,
-     "corners_concedes": 7,
-     "cartons_jaunes": 0,
-     "cartons_rouges": 0,
-     "xg": 1.95,
-     "xg_concede": 1.88,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-09-04",
-     "domicile": false,
-     "adversaire": "Stuttgart",
-     "buts_marques": 1,
-     "buts_encaisses": 4,
-     "buts_marques_mi_temps": 0,
-     "buts_encaisses_mi_temps": 1,
-     "tirs": 18,
-     "tirs_concedes": 22,
-     "tirs_cadres": 5,
-     "tirs_cadres_concedes": 8,
-     "corners": 8,
-     "corners_concedes": 10,
-     "cartons_jaunes": 3,
-     "cartons_rouges": 0,
-     "xg": 2.86,
-     "xg_concede": 3.47,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-09-12",
-     "domicile": true,
-     "adversaire": "Werder Bremen",
-     "buts_marques": 1,
-     "buts_encaisses": 1,
-     "buts_marques_mi_temps": 1,
-     "buts_encaisses_mi_temps": 0,
-     "tirs": 15,
-     "tirs_concedes": 14,
-     "tirs_cadres": 6,
-     "tirs_cadres_concedes": 5,
-     "corners": 8,
-     "corners_concedes": 5,
-     "cartons_jaunes": 2,
-     "cartons_rouges": 0,
-     "xg": 1.65,
-     "xg_concede": 1.12,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-09-19",
-     "domicile": false,
-     "adversaire": "Hamburg",
-     "buts_marques": 1,
-     "buts_encaisses": 2,
-     "buts_marques_mi_temps": 0,
-     "buts_encaisses_mi_temps": 1,
-     "tirs": 18,
-     "tirs_concedes": 12,
-     "tirs_cadres": 5,
-     "tirs_cadres_concedes": 7,
-     "corners": 5,
-     "corners_concedes": 3,
-     "cartons_jaunes": 3,
-     "cartons_rouges": 0,
-     "xg": 1.41,
-     "xg_concede": 1.45,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-10-11",
-     "domicile": true,
-     "adversaire": "M'gladbach",
-     "buts_marques": 2,
-     "buts_encaisses": 1,
-     "buts_marques_mi_temps": 1,
-     "buts_encaisses_mi_temps": 1,
-     "tirs": 19,
-     "tirs_concedes": 16,
-     "tirs_cadres": 7,
-     "tirs_cadres_concedes": 7,
-     "corners": 6,
-     "corners_concedes": 6,
-     "cartons_jaunes": 1,
-     "cartons_rouges": 0,
-     "xg": 1.32,
-     "xg_concede": 1.17,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-10-16",
-     "domicile": false,
-     "adversaire": "Ein Frankfurt",
-     "buts_marques": 0,
-     "buts_encaisses": 1,
-     "buts_marques_mi_temps": 0,
-     "buts_encaisses_mi_temps": 0,
-     "tirs": 9,
-     "tirs_concedes": 15,
-     "tirs_cadres": 3,
-     "tirs_cadres_concedes": 7,
-     "corners": 3,
-     "corners_concedes": 7,
-     "cartons_jaunes": 2,
-     "cartons_rouges": 0,
-     "xg": 0.8,
-     "xg_concede": 1.8,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-10-24",
-     "domicile": true,
-     "adversaire": "Schalke 04",
-     "buts_marques": 0,
-     "buts_encaisses": 0,
-     "buts_marques_mi_temps": 0,
-     "buts_encaisses_mi_temps": 0,
-     "tirs": 14,
-     "tirs_concedes": 9,
-     "tirs_cadres": 5,
-     "tirs_cadres_concedes": 1,
-     "corners": 6,
-     "corners_concedes": 5,
-     "cartons_jaunes": 2,
-     "cartons_rouges": 0,
-     "xg": 1.24,
-     "xg_concede": 0.61,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-11-01",
-     "domicile": false,
-     "adversaire": "Union Berlin",
-     "buts_marques": 1,
-     "buts_encaisses": 1,
-     "buts_marques_mi_temps": 0,
-     "buts_encaisses_mi_temps": 1,
-     "tirs": 14,
-     "tirs_concedes": 5,
-     "tirs_cadres": 2,
-     "tirs_cadres_concedes": 2,
-     "corners": 6,
-     "corners_concedes": 2,
-     "cartons_jaunes": 3,
-     "cartons_rouges": 0,
-     "xg": 1.18,
-     "xg_concede": 0.68,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-11-08",
-     "domicile": true,
-     "adversaire": "Leverkusen",
-     "buts_marques": 1,
-     "buts_encaisses": 2,
-     "buts_marques_mi_temps": 0,
-     "buts_encaisses_mi_temps": 1,
-     "tirs": 12,
-     "tirs_concedes": 14,
-     "tirs_cadres": 6,
-     "tirs_cadres_concedes": 8,
-     "corners": 2,
-     "corners_concedes": 6,
-     "cartons_jaunes": 6,
-     "cartons_rouges": 0,
-     "xg": 1.61,
-     "xg_concede": 1.87,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-11-20",
-     "domicile": false,
-     "adversaire": "Bayern Munich",
-     "buts_marques": 1,
-     "buts_encaisses": 1,
-     "buts_marques_mi_temps": 1,
-     "buts_encaisses_mi_temps": 1,
-     "tirs": 7,
-     "tirs_concedes": 17,
-     "tirs_cadres": 4,
-     "tirs_cadres_concedes": 1,
-     "corners": 0,
-     "corners_concedes": 5,
-     "cartons_jaunes": 2,
-     "cartons_rouges": 0,
-     "xg": 1.99,
-     "xg_concede": 1.07,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-11-28",
-     "domicile": true,
-     "adversaire": "Elversberg",
-     "buts_marques": 5,
-     "buts_encaisses": 0,
-     "buts_marques_mi_temps": 3,
-     "buts_encaisses_mi_temps": 0,
-     "tirs": 19,
-     "tirs_concedes": 24,
-     "tirs_cadres": 6,
-     "tirs_cadres_concedes": 6,
-     "corners": 5,
-     "corners_concedes": 10,
-     "cartons_jaunes": 1,
-     "cartons_rouges": 0,
-     "xg": 2.88,
-     "xg_concede": 2.16,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    },
-    {
-     "date": "2026-12-05",
-     "domicile": false,
-     "adversaire": "Augsburg",
-     "buts_marques": 0,
-     "buts_encaisses": 2,
-     "buts_marques_mi_temps": 0,
-     "buts_encaisses_mi_temps": 0,
-     "tirs": 7,
-     "tirs_concedes": 17,
-     "tirs_cadres": 3,
-     "tirs_cadres_concedes": 7,
-     "corners": 2,
-     "corners_concedes": 7,
-     "cartons_jaunes": 2,
-     "cartons_rouges": 0,
-     "xg": 1.18,
-     "xg_concede": 1.24,
-     "source": "football-data",
-     "provisoire": false,
-     "saison": "2627"
-    }
-   ]
-  },
-  {
    "cle_cache": "https://www.matchendirect.fr/equipe/cordoba_7tpg5hj5gutjb58m6trjcaika.html||espagne : segunda division",
    "competition": "espagne : segunda division",
    "couverte_par_football_data": true,
@@ -38267,6 +37978,134 @@
      "buts_marques": 0,
      "buts_encaisses": 1,
      "url_match": "/live-score/bendel-ins-enyimba_9oq2a8xwsspve18t45lihqo7o.html",
+     "source": "matchendirect",
+     "provisoire": false
+    }
+   ]
+  },
+  {
+   "cle_cache": "https://www.matchendirect.fr/equipe/es-ben-aknoun_3zlmduyj7rvsew1s6x2myjwzv.html||algérie : ligue 1",
+   "competition": "algérie : ligue 1",
+   "couverte_par_football_data": false,
+   "raison": "championnat non couvert par Football-Data",
+   "matchs": [
+    {
+     "date": "2026-09-03",
+     "domicile": false,
+     "adversaire": "ES Sétif",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/es-setif-es-ben-aknoun_9asd7qrdklheruaz2pd1tdt78.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-10",
+     "domicile": true,
+     "adversaire": "US Biskra",
+     "buts_marques": 2,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/es-ben-aknoun-us-biskra_9d6hyzhyjvyvdxmk28xfj8n4k.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-18",
+     "domicile": false,
+     "adversaire": "USM Khenchela",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/usm-khenchela-es-ben-aknoun_9g92os50vk122rw5dvzns7pqs.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-07",
+     "domicile": true,
+     "adversaire": "JS El Biar",
+     "buts_marques": 2,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/es-ben-aknoun-js-el-biar_9hsgkqzq7xkbjuon46qltjlsk.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-16",
+     "domicile": false,
+     "adversaire": "Olympique Akbou",
+     "buts_marques": 1,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/olympique-akbou-es-ben-aknoun_9li9z9j43gpwykz1rsq73t6ok.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-24",
+     "domicile": false,
+     "adversaire": "JS Saoura",
+     "buts_marques": 0,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/js-saoura-es-ben-aknoun_9qr2w55u38u4gvlyx4avg7cb8.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-31",
+     "domicile": false,
+     "adversaire": "Rouisset",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/rouisset-es-ben-aknoun_9r2bk9w3penh6192bo12s9kwk.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-08",
+     "domicile": true,
+     "adversaire": "CR Belouizdad",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/es-ben-aknoun-cr-belouizdad_9vpnb1baff7yc57f83b58flec.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-18",
+     "domicile": false,
+     "adversaire": "CS Constantine",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/cs-constantine-es-ben-aknoun_9wbzdgrjzmmz6ivajhwqewe8k.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-23",
+     "domicile": true,
+     "adversaire": "USM Alger",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/es-ben-aknoun-usm-alger_9mfmelrctwcoyjtxipzzhmsd0.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-01",
+     "domicile": true,
+     "adversaire": "MC Oran",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/es-ben-aknoun-mc-oran_a0cg5lm2yuhtig2ucjg6uip78.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-06",
+     "domicile": false,
+     "adversaire": "JS Kabylie",
+     "buts_marques": 0,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/js-kabylie-es-ben-aknoun_a1kz3h51rh64ifn7gd2m21gyc.html",
      "source": "matchendirect",
      "provisoire": false
     }
@@ -53518,6 +53357,174 @@
    ]
   },
   {
+   "cle_cache": "https://www.matchendirect.fr/equipe/inter-lagos_a3r3o1ww4i9a7h7c0hajyabdg.html||nigeria : premier ligue",
+   "competition": "nigeria : premier ligue",
+   "couverte_par_football_data": false,
+   "raison": "championnat couvert par Football-Data mais équipe pas encore reliée (A3)",
+   "matchs": [
+    {
+     "date": "2026-08-28",
+     "domicile": false,
+     "adversaire": "Shooting Stars",
+     "buts_marques": 1,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/shooting-stars-inter-lagos_68kp7ffcfsjxmnqzw0skl1es4.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-05",
+     "domicile": true,
+     "adversaire": "Doma United",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/inter-lagos-doma-united_8iz27cu01cd6yuhvkx9vo4844.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-13",
+     "domicile": true,
+     "adversaire": "Sport Lagos",
+     "buts_marques": 0,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/inter-lagos-sport-lagos_8oul05aco77n5d3gzxtzyxkwk.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-20",
+     "domicile": false,
+     "adversaire": "Enyimba",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/enyimba-inter-lagos_8rfdu77m5293i9xy3mfj8sa38.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-23",
+     "domicile": true,
+     "adversaire": "Kano Pillars",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/inter-lagos-kano-pillars_8uaqdbnhlfzttvlbfo8rjpbmc.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-27",
+     "domicile": false,
+     "adversaire": "Plateau Utd",
+     "buts_marques": 0,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/plateau-utd-inter-lagos_8x5vkfrnqcp1foesr9cf031g4.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-04",
+     "domicile": true,
+     "adversaire": "Katsina Utd",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/inter-lagos-katsina-utd_8zr3ne97xeveimr52wj47apec.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-11",
+     "domicile": false,
+     "adversaire": "Warri Wolves",
+     "buts_marques": 1,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/warri-wolves-inter-lagos_92bte7vktizhz6r8aipdz4qhg.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-18",
+     "domicile": true,
+     "adversaire": "Nasarawa Utd",
+     "buts_marques": 0,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/inter-lagos-nasarawa-utd_9571ik5hzhr1d35bb6cs0991w.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-25",
+     "domicile": false,
+     "adversaire": "Kun Khalifat",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/kun-khalifat-inter-lagos_982qh1xd9u8xypan5epxns8pg.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-01",
+     "domicile": true,
+     "adversaire": "Bees",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/inter-lagos-bees_9an8ezjoszwt69u8q2z75ois4.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-09",
+     "domicile": false,
+     "adversaire": "Ikorodu City",
+     "buts_marques": 2,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/ikorodu-city-inter-lagos_9djrw2eejnodzzr48n1d92rro.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-15",
+     "domicile": true,
+     "adversaire": "Abia Warriors",
+     "buts_marques": 2,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/inter-lagos-abia-warriors_9g4a4homc4ouzsjcpied3jx90.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-22",
+     "domicile": false,
+     "adversaire": "Barau",
+     "buts_marques": 0,
+     "buts_encaisses": 5,
+     "url_match": "/live-score/barau-inter-lagos_9izhsp61tq101edeix1aw5iqc.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-29",
+     "domicile": true,
+     "adversaire": "Bendel Ins.",
+     "buts_marques": 1,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/inter-lagos-bendel-ins_9lkrmwqeynnuqa8wn684pokd0.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-05",
+     "domicile": false,
+     "adversaire": "Eng. Rangers",
+     "buts_marques": 1,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/eng-rangers-inter-lagos_9ofodub1t416qgfjbpua9op3o.html",
+     "source": "matchendirect",
+     "provisoire": false
+    }
+   ]
+  },
+  {
    "cle_cache": "https://www.matchendirect.fr/equipe/inter_3vo5mpj7catp66nrwwqiuhuup.html||italie : serie a",
    "competition": "italie : serie a",
    "couverte_par_football_data": true,
@@ -54809,6 +54816,114 @@
    "couverte_par_football_data": false,
    "raison": "championnat non couvert par Football-Data",
    "matchs": []
+  },
+  {
+   "cle_cache": "https://www.matchendirect.fr/equipe/jahra_3cma3zebrzathkrd3y1zdf9o1.html||koweït : première ligue",
+   "competition": "koweït : première ligue",
+   "couverte_par_football_data": false,
+   "raison": "championnat couvert par Football-Data mais équipe pas encore reliée (A3)",
+   "matchs": [
+    {
+     "date": "2026-08-26",
+     "domicile": false,
+     "adversaire": "Shabab",
+     "buts_marques": 2,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/shabab-jahra_15gt75jinlpt8wut2t6kx280k.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-08-30",
+     "domicile": true,
+     "adversaire": "Arabi",
+     "buts_marques": 2,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/jahra-arabi_1736a8tf8fkik2n8js9zohtzo.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-05",
+     "domicile": false,
+     "adversaire": "Koweit",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/koweit-jahra_18higcla0v0hviia13m6ppedw.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-11",
+     "domicile": false,
+     "adversaire": "Sulaibikhat",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/sulaibikhat-jahra_1agbu2kjkftlwpdeafz75mrkk.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-19",
+     "domicile": true,
+     "adversaire": "Kazma",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/jahra-kazma_1ceqn5b25znzwjz6r1x4tj6s4.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-24",
+     "domicile": false,
+     "adversaire": "Al Salmiya",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/al-salmiya-jahra_1ed9v2zdwgbsk8v3mwvcdxo9g.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-01",
+     "domicile": true,
+     "adversaire": "Fahaheel",
+     "buts_marques": 3,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/jahra-fahaheel_1gbt2v3zxxb5rnpcb24oox34k.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-07",
+     "domicile": true,
+     "adversaire": "Al Qadisiya",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/jahra-al-qadisiya_1ia7zzsisxmdnru7mwjxe5444.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-29",
+     "domicile": false,
+     "adversaire": "Al Nasr",
+     "buts_marques": 0,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/al-nasr-jahra_1jyw8zehx1c2v22f16ql26xp0.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-06",
+     "domicile": true,
+     "adversaire": "Al Tadamon",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/jahra-al-tadamon_1led0vqrurvppqnx20w7x25n8.html",
+     "source": "matchendirect",
+     "provisoire": false
+    }
+   ]
   },
   {
    "cle_cache": "https://www.matchendirect.fr/equipe/java-utd_3aw96bbqqmzl9oslzopmlb40k.html||indonésie : ligue 1",
@@ -60940,13 +61055,6 @@
      "provisoire": false
     }
    ]
-  },
-  {
-   "cle_cache": "https://www.matchendirect.fr/equipe/kyoto_6bus1cl4b6zdm93290r02o7cx.html||japon : j1 ligue",
-   "competition": "japon : j1 ligue",
-   "couverte_par_football_data": false,
-   "raison": "championnat couvert par Football-Data mais équipe pas encore reliée (A3)",
-   "matchs": []
   },
   {
    "cle_cache": "https://www.matchendirect.fr/equipe/lamphun_5h1qevpp1fftczcgcotyrtfut.html||thaïlande : 1. ligue",
@@ -68652,6 +68760,114 @@
    ]
   },
   {
+   "cle_cache": "https://www.matchendirect.fr/equipe/mc-alger_3hjibr4pt10o0ifk7tbl7si6i.html||algérie : ligue 1",
+   "competition": "algérie : ligue 1",
+   "couverte_par_football_data": false,
+   "raison": "championnat non couvert par Football-Data",
+   "matchs": [
+    {
+     "date": "2026-09-18",
+     "domicile": true,
+     "adversaire": "Rouisset",
+     "buts_marques": 2,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/mc-alger-rouisset_9epziaej1dvsr5s9heomfo844.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-09",
+     "domicile": true,
+     "adversaire": "Temouchent",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/mc-alger-temouchent_9jbszfv924j16r6juexhae39w.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-13",
+     "domicile": false,
+     "adversaire": "Chlef",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/chlef-mc-alger_9jy3makva0fxonloofmw2191w.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-27",
+     "domicile": false,
+     "adversaire": "US Biskra",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/us-biskra-mc-alger_9p7r2doz1158qsqairqe60x78.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-31",
+     "domicile": true,
+     "adversaire": "USM Khenchela",
+     "buts_marques": 2,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/mc-alger-usm-khenchela_9sm1egdg336w2iitbf2hm8o44.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-04",
+     "domicile": true,
+     "adversaire": "MC Oran",
+     "buts_marques": 2,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/mc-alger-mc-oran_99na6te7n4nh4l427hbv2j9qs.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-08",
+     "domicile": false,
+     "adversaire": "JS El Biar",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/js-el-biar-mc-alger_9ugpqqbi5g2kkcrlj5oz6gm50.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-19",
+     "domicile": true,
+     "adversaire": "Olympique Akbou",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/mc-alger-olympique-akbou_9x9gci1jnb5k18umz594lqyhg.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-23",
+     "domicile": false,
+     "adversaire": "JS Kabylie",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/js-kabylie-mc-alger_9eew87dxkr13h3votc1r62az8.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-10",
+     "domicile": true,
+     "adversaire": "ES Sétif",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/mc-alger-es-setif_9nyzqa8za3qoefcofc5di6rdg.html",
+     "source": "matchendirect",
+     "provisoire": false
+    }
+   ]
+  },
+  {
    "cle_cache": "https://www.matchendirect.fr/equipe/melaka_73rlhoz1d9pgmgdg15ibhot1w.html||malaisie : super ligue",
    "competition": "malaisie : super ligue",
    "couverte_par_football_data": false,
@@ -70357,13 +70573,6 @@
      "provisoire": true
     }
    ]
-  },
-  {
-   "cle_cache": "https://www.matchendirect.fr/equipe/mixco_7zvpa5mvf6mgae5fpqtq573g7.html||guatemala : ligue nationale apertura - semi-finals",
-   "competition": "guatemala : ligue nationale apertura - semi-finals",
-   "couverte_par_football_data": false,
-   "raison": "championnat non couvert par Football-Data",
-   "matchs": []
   },
   {
    "cle_cache": "https://www.matchendirect.fr/equipe/mladost-dg_7xjtcmw7x7pau3v4hsjy0527e.html||monténégro : prva liga",
@@ -72466,13 +72675,6 @@
      "provisoire": false
     }
    ]
-  },
-  {
-   "cle_cache": "https://www.matchendirect.fr/equipe/municipal_1dqnqxuom6omgjpr2a17gvhk4.html||guatemala : ligue nationale apertura - semi-finals",
-   "competition": "guatemala : ligue nationale apertura - semi-finals",
-   "couverte_par_football_data": false,
-   "raison": "championnat non couvert par Football-Data",
-   "matchs": []
   },
   {
    "cle_cache": "https://www.matchendirect.fr/equipe/n-bank-egypt_acok6a5p0a2menyjj5ufyeooa.html||égypte : première ligue",
@@ -87179,13 +87381,6 @@
    ]
   },
   {
-   "cle_cache": "https://www.matchendirect.fr/equipe/quwa_n8hjroixjb18vav5jwpn933s.html||iraq : ligue irakienne",
-   "competition": "iraq : ligue irakienne",
-   "couverte_par_football_data": false,
-   "raison": "championnat non couvert par Football-Data",
-   "matchs": []
-  },
-  {
    "cle_cache": "https://www.matchendirect.fr/equipe/r-casablanca_3l9kyuwcn5wgjz5b1e3qrazqz.html||maroc : botola pro",
    "competition": "maroc : botola pro",
    "couverte_par_football_data": false,
@@ -91503,6 +91698,174 @@
    ]
   },
   {
+   "cle_cache": "https://www.matchendirect.fr/equipe/rivers-utd_aqg0pzg5bs6wizwkjl6wkjnc9.html||nigeria : premier ligue",
+   "competition": "nigeria : premier ligue",
+   "couverte_par_football_data": false,
+   "raison": "championnat couvert par Football-Data mais équipe pas encore reliée (A3)",
+   "matchs": [
+    {
+     "date": "2026-08-30",
+     "domicile": true,
+     "adversaire": "Plateau Utd",
+     "buts_marques": 2,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/rivers-utd-plateau-utd_68sojismfojq69ty06bndht04.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-16",
+     "domicile": true,
+     "adversaire": "Warri Wolves",
+     "buts_marques": 2,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/rivers-utd-warri-wolves_8noxle0qgac0mk43mk7928v84.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-20",
+     "domicile": false,
+     "adversaire": "Nasarawa Utd",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/nasarawa-utd-rivers-utd_8pzvvz771fisyhfim1w5y9qtw.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-24",
+     "domicile": true,
+     "adversaire": "Kun Khalifat",
+     "buts_marques": 5,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/rivers-utd-kun-khalifat_8sv41ub7kf9ibanzac97rf3f8.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-28",
+     "domicile": false,
+     "adversaire": "Bees",
+     "buts_marques": 0,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/bees-rivers-utd_8vq5nvvrrdxto4hqu36x1jhuc.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-30",
+     "domicile": false,
+     "adversaire": "Katsina Utd",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/katsina-utd-rivers-utd_8kf3wwso2q2idg0kagk0xcbh0.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-04",
+     "domicile": true,
+     "adversaire": "Ikorodu City",
+     "buts_marques": 2,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/rivers-utd-ikorodu-city_8ylhzgpcq618coelu07xszxuc.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-11",
+     "domicile": false,
+     "adversaire": "Abia Warriors",
+     "buts_marques": 0,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/abia-warriors-rivers-utd_916rqnvmatc07hu1m0dhqt3pw.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-18",
+     "domicile": true,
+     "adversaire": "Barau",
+     "buts_marques": 0,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/rivers-utd-barau_941hk6nl37wmtztji1g6co2dw.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-25",
+     "domicile": false,
+     "adversaire": "Bendel Ins.",
+     "buts_marques": 1,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/bendel-ins-rivers-utd_96mm48wkn3d8jrfxjcc3vnbpw.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-01",
+     "domicile": true,
+     "adversaire": "Eng. Rangers",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/rivers-utd-eng-rangers_99i2wqa0geble60svmt2wfj10.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-15",
+     "domicile": false,
+     "adversaire": "Kwara Utd",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/kwara-utd-rivers-utd_9f9i57ro03xuz3vbiwowgror8.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-22",
+     "domicile": true,
+     "adversaire": "Tornadoes",
+     "buts_marques": 6,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/rivers-utd-tornadoes_9i4mwny62kuo42t8g7x1qxo2c.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-27",
+     "domicile": false,
+     "adversaire": "Shooting Stars",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/shooting-stars-rivers-utd_9lafdniwfp55nd44hfgzu6nf8.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-02",
+     "domicile": false,
+     "adversaire": "Sport Lagos",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/sport-lagos-rivers-utd_9c49eeyox88lfsb1fhbwfp5as.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-08",
+     "domicile": true,
+     "adversaire": "Doma United",
+     "buts_marques": 2,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/rivers-utd-doma-united_9o5bepycrhx7r5njtfamk2fbo.html",
+     "source": "matchendirect",
+     "provisoire": false
+    }
+   ]
+  },
+  {
    "cle_cache": "https://www.matchendirect.fr/equipe/rizespor_1lbrlj3uu8wi2h9j79snuoae4.html||turquie : super ligue",
    "competition": "turquie : super ligue",
    "couverte_par_football_data": true,
@@ -93931,6 +94294,104 @@
      "buts_marques": 3,
      "buts_encaisses": 2,
      "url_match": "/live-score/safa-al-ghazieh_bhk49uet2ol6vo5gyblarvh0.html",
+     "source": "matchendirect",
+     "provisoire": false
+    }
+   ]
+  },
+  {
+   "cle_cache": "https://www.matchendirect.fr/equipe/sahel_bl0nqplo5zlgj854b29n48p0k.html||koweït : première ligue",
+   "competition": "koweït : première ligue",
+   "couverte_par_football_data": false,
+   "raison": "championnat couvert par Football-Data mais équipe pas encore reliée (A3)",
+   "matchs": [
+    {
+     "date": "2026-08-27",
+     "domicile": true,
+     "adversaire": "Sulaibikhat",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/sahel-sulaibikhat_166e1wh3i6p5vqo6f3mhflixg.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-01",
+     "domicile": false,
+     "adversaire": "Kazma",
+     "buts_marques": 0,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/kazma-sahel_187ie42t7jl92envztsdnxono.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-06",
+     "domicile": false,
+     "adversaire": "Al Salmiya",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/al-salmiya-sahel_19vz7o1aklpqhzspoxob1wsno.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-11",
+     "domicile": true,
+     "adversaire": "Fahaheel",
+     "buts_marques": 0,
+     "buts_encaisses": 4,
+     "url_match": "/live-score/sahel-fahaheel_1bag77umpg0is5hqhs27bwnis.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-24",
+     "domicile": true,
+     "adversaire": "Al Nasr",
+     "buts_marques": 0,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/sahel-al-nasr_1e36kgjaa5ciq25qp01iuobh0.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-31",
+     "domicile": false,
+     "adversaire": "Al Tadamon",
+     "buts_marques": 2,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/al-tadamon-sahel_1fhj9tz1df7v30db4cslv9xqs.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-08",
+     "domicile": true,
+     "adversaire": "Koweit",
+     "buts_marques": 0,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/sahel-koweit_1gvv6qliq2rreprl1j7ffsutw.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-29",
+     "domicile": true,
+     "adversaire": "Shabab",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/sahel-shabab_1iuimkag733e9xlnqiosgjcic.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-05",
+     "domicile": false,
+     "adversaire": "Arabi",
+     "buts_marques": 0,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/arabi-sahel_1ku4d45mf247v6pl8zm1ahv6c.html",
      "source": "matchendirect",
      "provisoire": false
     }
@@ -98188,13 +98649,6 @@
      "provisoire": false
     }
    ]
-  },
-  {
-   "cle_cache": "https://www.matchendirect.fr/equipe/shabab-al-ahli_1kggiuykohnpydzu0k5zfw5uf.html||éau : ligue du golfe",
-   "competition": "éau : ligue du golfe",
-   "couverte_par_football_data": false,
-   "raison": "championnat non couvert par Football-Data",
-   "matchs": []
   },
   {
    "cle_cache": "https://www.matchendirect.fr/equipe/shabab_ajrttnr9a1v1adx1vitrb79ig.html||koweït : première ligue",
