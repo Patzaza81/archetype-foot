@@ -270,7 +270,7 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
            "variante": P.get("variante"),
-           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas", "etoile_categories", "marches_x1", "x1_points_ext_max") if k in P} | {"fenetre": M.FENETRE},
+           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas", "etoile_categories", "marches_x1", "x1_points_ext_max", "plus15_filtre") if k in P} | {"fenetre": M.FENETRE},
            "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES],
            "mesures": dict(M.MESURES),
            "bilan": bilan(lignes),

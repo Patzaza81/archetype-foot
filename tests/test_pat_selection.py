@@ -232,8 +232,9 @@ def test_journaux_du_passe_recopies():
     for l in ancien:
         n = len(json.loads(l)["fiche"]["conditions"])
         assert l in (buts if n == 4 else points)
-    for l in buts:
-        assert len(json.loads(l)["fiche"]["conditions"]) == 4
+    for l in buts:                                                    # lignes « resultat » ajoutées depuis par la pipeline : sans fiche
+        if json.loads(l).get("type") == "pronostic":
+            assert len(json.loads(l)["fiche"]["conditions"]) == 4
 
 
 # ---------- troisième onglet « Robustes » (Patrick, 12/12/2026) ----------
@@ -382,3 +383,70 @@ def test_x1_echoue_si_exterieur_prend_des_points():
     assert v["onglets"] and v["taux"] == 1.0 and not v["admis"]
     assert v["echecs"] == ["Points de Darmstadt à l'extérieur (X1 : 0,8 au plus)"]
     assert next(x for x in v["epreuves"] if x.get("valeur") is not None)["valeur"] == 1.0
+
+
+# ---------- filtre du plus de 1,5 buts (Patrick, 13/12/2026, choix B) ----------
+def _match15(division=None, **kw):
+    x = _match(cotes={"over_under_1.5": {"plus": 1.30}}, **kw)
+    if division:
+        for c in ("equipe_dom", "equipe_ext"):
+            x["assemblage"][c].update(couverte_par_football_data=True, division_football_data=division)
+    return x
+
+
+def _lignes15(n_champ=0, sc_champ=(1, 0)):
+    """10 matchs passés au profil de _match() finis 2-1 (plus de 1,5 à 100 %) + n_champ matchs du même championnat (D2), hors profil."""
+    L = [_ligne(f"2020-0{i % 9 + 1}-{i + 1:02d}", 6, 18, 0, 6, 0, 18, 2, 1) for i in range(10)]
+    d0 = datetime(2025, 6, 1)
+    L += [_ligne((d0 + timedelta(days=3 * i)).strftime("%Y-%m-%d"), 6, 6, 6, 6, 6, 6, *sc_champ) for i in range(n_champ)]
+    return L
+
+
+def test_plus15_filtre_reglage():
+    F = M.charger(variante=None)["plus15_filtre"]
+    assert (F["total_min"], F["championnat_min"], F["jours"], F["matchs_min"]) == (6, 0.76, 730, 100)
+    assert all(M.charger(variante=v)["plus15_filtre"] == F for v in M.variantes())
+
+
+def test_plus15_admis_si_total_atteint_et_championnat_inconnu():
+    e = M.evaluer(_match15(), _hist(_lignes15()), P)                  # profil total 3,0 + 0,0 + 0,0 + 3,0 = 6,0
+    r = next(r for r in e["marches"] if r["marche"] == "plus15")
+    assert r["admis"] and "plus15" in e["paris"]
+    assert r["filtre_plus15"]["total"] == 6.0 and r["filtre_plus15"]["championnat"] is None and r["filtre_plus15"]["passe"]
+
+
+def test_plus15_refuse_si_profil_total_trop_bas():
+    x = _match15(dom=((2, 0),) * 6, ext=((0, 3),) * 6)                # total 2,0 + 0,0 + 0,0 + 3,0 = 5,0
+    L = [_ligne(f"2020-0{i % 9 + 1}-{i + 1:02d}", 6, 12, 0, 6, 0, 18, 2, 1) for i in range(10)]
+    r = next(r for r in M.evaluer(x, _hist(L), P)["marches"] if r["marche"] == "plus15")
+    assert r["retenu"] and not r["admis"] and r["filtre_plus15"]["raisons"] == ["Profil total 5,0 < 6"]
+
+
+def test_plus15_refuse_si_championnat_pauvre_en_buts():
+    """Championnat D2 relié à Football-Data : 120 matchs finis 1-0 en deux ans (0 % de plus de 1,5) : refusé malgré le profil."""
+    e = M.evaluer(_match15(division="D2"), _hist(_lignes15(120)), P)
+    r = next(r for r in e["marches"] if r["marche"] == "plus15")
+    assert r["retenu"] and not r["admis"] and "plus15" not in e["paris"]
+    assert r["filtre_plus15"]["championnat"] == 0.0 and r["filtre_plus15"]["championnat_matchs"] == 120
+    assert r["filtre_plus15"]["raisons"] == ["Championnat 0,0 % de plus de 1,5 < 76 %"]
+
+
+def test_plus15_admis_si_championnat_riche_en_buts():
+    e = M.evaluer(_match15(division="D2"), _hist(_lignes15(120, (2, 1))), P)
+    r = next(r for r in e["marches"] if r["marche"] == "plus15")
+    assert r["admis"] and r["filtre_plus15"]["championnat"] == 1.0
+
+
+def test_plus15_championnat_trop_peu_de_matchs_ignore():
+    """Moins de 100 matchs du championnat sur deux ans : taux inconnu, seul le profil total compte."""
+    r = next(r for r in M.evaluer(_match15(division="D2"), _hist(_lignes15(50)), P)["marches"] if r["marche"] == "plus15")
+    assert r["admis"] and r["filtre_plus15"]["championnat"] is None
+
+
+def test_plus15_filtre_aussi_dans_robustes():
+    """Robustes ne prend que les paris admis des deux onglets : un plus de 1,5 refusé par le filtre n'y est jamais candidat."""
+    L = _lignes15(120)
+    L += [_ligne(f"2010-0{i % 9 + 1}-{i + 1:02d}", 6, 18, 0, 6, 0, 18, 2, 1) for i in range(10)]
+    e = RB.evaluer(_match15(division="D2"), _hist(L), PR)
+    r = next(r for r in e["marches"] if r["marche"] == "plus15")
+    assert r["onglets"] == [] and not r["admis"]
