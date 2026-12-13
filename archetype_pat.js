@@ -37,7 +37,12 @@ function ptProfil(f) {           // le profil en une phrase : ce que la carte af
   const pts = (k) => { const c = C[k]; return c ? `, <b>${c.sens === ">=" ? "≥" : "≤"} ${fr(c.valeur, 1)}</b> point par match` : ""; };
   return `<div class="om-info">Profil de la carte : <b>${ptE(f.domicile)}</b> chez lui ${bout("dom_marque")}, ${bout("dom_encaisse")}${pts("dom_points")} (${ptE(f.n_dom)} matchs) ; ` +
     `<b>${ptE(f.exterieur)}</b> dehors ${bout("ext_marque")}, ${bout("ext_encaisse")}${pts("ext_points")} (${ptE(f.n_ext)} matchs). Points : 3 par victoire, 1 par nul. ` +
-    `<b>${ptE(Number(f.matchs_historiques || 0).toLocaleString("fr-FR"))}</b> match${f.matchs_historiques > 1 ? "s" : ""} passé${f.matchs_historiques > 1 ? "s" : ""} au même profil.</div>`;
+    `<b>${ptE(Number(f.matchs_historiques || 0).toLocaleString("fr-FR"))}</b> match${f.matchs_historiques > 1 ? "s" : ""} passé${f.matchs_historiques > 1 ? "s" : ""} au même profil.</div>` + ptAttendus(f);
+}
+function ptAttendus(f) {         // buts attendus = moyenne des matchs passés au même profil (Patrick, 13/12/2026)
+  const a = f.attendus; if (!a) return "";
+  return `<div class="om-info pt-attendus">Buts attendus d'après ces matchs : <b>${ptE(f.domicile)} ${fr(a.dom, 2)}</b> – <b>${fr(a.ext, 2)} ${ptE(f.exterieur)}</b>, ` +
+    `soit <b>${fr(a.total, 2)} buts</b> par match en moyenne.</div>`;
 }
 function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux onglets et ses épreuves
   const P = (PT_DONNEES && PT_DONNEES.parametres) || {};

@@ -211,7 +211,9 @@ def etude(p, hist, avant, P):
         k = int(sum(f(int(x), int(y)) for x, y in zip(h, a)))
         t = k / len(idx) if len(idx) else None
         res.append({"marche": cle, "libelle": lib, "reussis": k, "matchs": len(idx), "taux": None if t is None else round(t, 4), "retenu": t is not None and t > P["seuil"]})
-    return {"conditions": C, "matchs": int(len(idx)), "exemples": [hist.lignes[i][:4] + hist.lignes[i][10:12] for i in idx[-5:]], "marches": res}
+    att = None if not len(idx) else {"dom": round(float(h.mean()), 2), "ext": round(float(a.mean()), 2), "total": round(float((h + a).mean()), 2)}
+    return {"conditions": C, "matchs": int(len(idx)), "attendus": att,             # buts attendus = moyenne des matchs du même profil (Patrick, 13/12/2026)
+            "exemples": [hist.lignes[i][:4] + hist.lignes[i][10:12] for i in idx[-5:]], "marches": res}
 
 
 def division_football_data(x):

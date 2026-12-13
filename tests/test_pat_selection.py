@@ -450,3 +450,29 @@ def test_plus15_filtre_aussi_dans_robustes():
     e = RB.evaluer(_match15(division="D2"), _hist(L), PR)
     r = next(r for r in e["marches"] if r["marche"] == "plus15")
     assert r["onglets"] == [] and not r["admis"]
+
+
+# ---------- buts attendus d'après les matchs du même profil (Patrick, 13/12/2026) ----------
+def test_buts_attendus_moyenne_des_matchs_du_profil():
+    L = [_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 3, 0), _ligne("2025-04-01", 6, 18, 0, 6, 0, 18, 1, 1)]
+    e = M.evaluer(_match(), _hist(L), P)
+    assert e["attendus"] == {"dom": 2.0, "ext": 0.5, "total": 2.5}
+    assert M.etude(e["profil"], _hist([]), "2026-12-12", P)["attendus"] is None          # aucun match passé : rien d'attendu
+
+
+def test_buts_attendus_et_filtre_dans_la_fiche_gelee(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    L = _lignes15() + [_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)]
+    assert S.geler(MAINTENANT, j, {"m1": _match15(dom=((3, 0),) * 6)}, P, _hist(L), cartes={}) == 1
+    f = json.loads(j.read_text().splitlines()[-1])["fiche"]
+    assert f["attendus"]["total"] > 0 and next(r for r in f["marches"] if r["marche"] == "plus15")["filtre_plus15"]["total"] == 6.0
+
+
+def test_buts_attendus_qui_arrivent_regelent_une_fois(tmp_path):
+    """Fiche gelée avant les buts attendus : une seule nouvelle ligne (comme l'arrivée de la carte d'Analyse Verdict)."""
+    j = tmp_path / "journal.jsonl"
+    H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
+    assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={}) == 1
+    l = json.loads(j.read_text()); l["fiche"].pop("attendus"); j.write_text(json.dumps(l) + "\n")
+    assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={}) == 1
+    assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={}) == 0
