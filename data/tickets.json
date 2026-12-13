@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "genere_le": "2026-12-13T09:24:32.800769+00:00",
+  "genere_le": "2026-12-13T10:27:19.149084+00:00",
   "graine_tirage": "2026-12-13|2026-12-13..2026-12-16",
   "journal_calibrage": "regularites",
   "maximum_matchs": 12,
@@ -18,7 +18,7 @@
   "principe": "Deux sources : V3 et Journal (V2.6.10 est exclu depuis le 09/10/2026). Le générateur trie chaque source (paris jouables, classement) et retient 15 paris au maximum par source, 30 au total, sans doublon de pari. Ces 30 sont à égalité : les tickets sont tirés au hasard (graine = date du jour), sans règle de diversification de marchés, sans jamais réutiliser un match dans les tickets du jour. Aucun quota n'est rempli de force. La cote totale est choisie par le parieur, entre 2 et 20.",
   "avertissement": "La cote totale d'un combiné est exacte comme produit des cotes observées ; la probabilité indépendante affichée n'est pas une probabilité jointe garantie.",
   "candidats_total": 30,
-  "candidats_receptionnes": 452,
+  "candidats_receptionnes": 444,
   "candidats_retenus": 30,
   "sources": {
     "moteur_v3": 15,
@@ -524,12 +524,12 @@
       "domicile": "Cremonese",
       "exterieur": "Carrarese",
       "marche": "over_under_total_3.5_under",
-      "cote": 1.29,
+      "cote": 1.32,
       "probabilite": 0.8466,
       "probabilite_estimee": 0.8466,
-      "ev_estime": 0.092114,
-      "marge_modele": 0.071406,
-      "marge_succes": -0.159542,
+      "ev_estime": 0.117512,
+      "marge_modele": 0.089024,
+      "marge_succes": -0.141924,
       "niveau_confiance": "OBSERVE",
       "historique_observations": 233,
       "calibrage_externe": {
@@ -554,7 +554,7 @@
       "source": "moteur_v3",
       "moteur": "moteur_v3",
       "rang": "P1",
-      "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+      "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
       "betpawa_url": null,
       "aussi_propose_par": [
         "journal"
@@ -1975,12 +1975,12 @@
       "domicile": "Cremonese",
       "exterieur": "Carrarese",
       "marche": "over_under_total_3.5_under",
-      "cote": 1.29,
+      "cote": 1.32,
       "probabilite": 0.8466,
       "probabilite_estimee": 0.8466,
-      "ev_estime": 0.092114,
-      "marge_modele": 0.071406,
-      "marge_succes": -0.159542,
+      "ev_estime": 0.117512,
+      "marge_modele": 0.089024,
+      "marge_succes": -0.141924,
       "niveau_confiance": "OBSERVE",
       "historique_observations": 233,
       "calibrage_externe": {
@@ -2005,7 +2005,7 @@
       "source": "moteur_v3",
       "moteur": "moteur_v3",
       "rang": "P1",
-      "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+      "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
       "betpawa_url": null,
       "aussi_propose_par": [
         "journal"
@@ -2727,12 +2727,12 @@
           "domicile": "Cremonese",
           "exterieur": "Carrarese",
           "marche": "over_under_total_3.5_under",
-          "cote": 1.29,
+          "cote": 1.32,
           "probabilite": 0.8466,
           "probabilite_estimee": 0.8466,
-          "ev_estime": 0.092114,
-          "marge_modele": 0.071406,
-          "marge_succes": -0.159542,
+          "ev_estime": 0.117512,
+          "marge_modele": 0.089024,
+          "marge_succes": -0.141924,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 233,
           "calibrage_externe": {
@@ -2757,7 +2757,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+          "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [
             "journal"
@@ -2813,13 +2813,13 @@
       ],
       "metrics": {
         "matchs": 3,
-        "cote_totale": 2.1293,
+        "cote_totale": 2.1788,
         "ecart_objectif": null,
         "marge_succes_min": -0.20436,
-        "marge_succes_moyenne": -0.180634,
-        "marge_modele_moyenne": 0.079699,
+        "marge_succes_moyenne": -0.174761,
+        "marge_modele_moyenne": 0.085572,
         "probabilite_independante_theorique": 0.629554,
-        "ev_theorique": 0.3405,
+        "ev_theorique": 0.3717,
         "sources": [
           "moteur_v3"
         ],
@@ -2851,7 +2851,7 @@
                 "choisie": true,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.6296,
-                "esperance_gain": 0.3405
+                "esperance_gain": 0.3717
               }
             ],
             "composition": [
@@ -2861,16 +2861,16 @@
                   1,
                   2
                 ],
-                "cote": 2.1293,
+                "cote": 2.1788,
                 "probabilite": 0.629554,
                 "mise": 1.0
               }
             ],
-            "retour_garanti": 2.1293,
+            "retour_garanti": 2.1788,
             "gagnants_requis": 1,
             "erreurs_garanties": 0,
             "proba_profit": 0.6296,
-            "esperance_gain": 0.3405
+            "esperance_gain": 0.3717
           },
           {
             "nom": "SIMPLES",
@@ -2887,39 +2887,39 @@
                 "choisie": true,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.6296,
-                "esperance_gain": 0.1025
+                "esperance_gain": 0.1109
               },
               {
                 "strategie": "SECURITE_EQUILIBREE",
                 "choisie": false,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.6296,
-                "esperance_gain": 0.1025
+                "esperance_gain": 0.1109
               },
               {
                 "strategie": "SECURITE_GROUPEE",
                 "choisie": false,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.6296,
-                "esperance_gain": 0.1025
+                "esperance_gain": 0.1109
               }
             ],
             "composition": [
+              {
+                "paris": [
+                  1
+                ],
+                "cote": 1.32,
+                "probabilite": 0.8466,
+                "mise": 0.3273
+              },
               {
                 "paris": [
                   2
                 ],
                 "cote": 1.31,
                 "probabilite": 0.867,
-                "mise": 0.3273
-              },
-              {
-                "paris": [
-                  1
-                ],
-                "cote": 1.29,
-                "probabilite": 0.8466,
-                "mise": 0.3324
+                "mise": 0.3298
               },
               {
                 "paris": [
@@ -2927,14 +2927,14 @@
                 ],
                 "cote": 1.26,
                 "probabilite": 0.8577,
-                "mise": 0.3403
+                "mise": 0.3429
               }
             ],
-            "retour_garanti": 0.4288,
+            "retour_garanti": 0.432,
             "gagnants_requis": 3,
             "erreurs_garanties": 0,
             "proba_profit": 0.6296,
-            "esperance_gain": 0.1025
+            "esperance_gain": 0.1109
           }
         ],
         "meilleur_plan": "COMBINE",
@@ -5216,7 +5216,7 @@
         "2026-12-13"
       ],
       "candidats_total": 30,
-      "candidats_receptionnes": 332,
+      "candidats_receptionnes": 324,
       "candidats_retenus": 30,
       "sources": {
         "moteur_v3": 15,
@@ -5482,12 +5482,12 @@
           "domicile": "Cremonese",
           "exterieur": "Carrarese",
           "marche": "over_under_total_3.5_under",
-          "cote": 1.29,
+          "cote": 1.32,
           "probabilite": 0.8466,
           "probabilite_estimee": 0.8466,
-          "ev_estime": 0.092114,
-          "marge_modele": 0.071406,
-          "marge_succes": -0.159542,
+          "ev_estime": 0.117512,
+          "marge_modele": 0.089024,
+          "marge_succes": -0.141924,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 233,
           "calibrage_externe": {
@@ -5512,7 +5512,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+          "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [
             "journal"
@@ -6259,12 +6259,12 @@
           "domicile": "Pyunik",
           "exterieur": "Syunik",
           "marche": "over_under_total_2.5_over",
-          "cote": 1.49,
+          "cote": 1.5,
           "probabilite": 0.7421,
           "probabilite_estimee": 0.7421,
-          "ev_estime": 0.105729,
-          "marge_modele": 0.070959,
-          "marge_succes": -0.112142,
+          "ev_estime": 0.11315,
+          "marge_modele": 0.075433,
+          "marge_succes": -0.107668,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 194,
           "calibrage_externe": {
@@ -6289,7 +6289,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 74 % contre 67 % selon la cote 1,49 · marge +10,6 % · 7 matchs au même lieu.",
+          "justification": "Probabilité calibrée 74 % contre 67 % selon la cote 1,50 · marge +11,3 % · 7 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [],
           "journal_calibrage": null
@@ -7209,12 +7209,12 @@
               "domicile": "Pyunik",
               "exterieur": "Syunik",
               "marche": "over_under_total_2.5_over",
-              "cote": 1.49,
+              "cote": 1.5,
               "probabilite": 0.7421,
               "probabilite_estimee": 0.7421,
-              "ev_estime": 0.105729,
-              "marge_modele": 0.070959,
-              "marge_succes": -0.112142,
+              "ev_estime": 0.11315,
+              "marge_modele": 0.075433,
+              "marge_succes": -0.107668,
               "niveau_confiance": "OBSERVE",
               "historique_observations": 194,
               "calibrage_externe": {
@@ -7239,7 +7239,7 @@
               "source": "moteur_v3",
               "moteur": "moteur_v3",
               "rang": "P1",
-              "justification": "Probabilité calibrée 74 % contre 67 % selon la cote 1,49 · marge +10,6 % · 7 matchs au même lieu.",
+              "justification": "Probabilité calibrée 74 % contre 67 % selon la cote 1,50 · marge +11,3 % · 7 matchs au même lieu.",
               "betpawa_url": null,
               "aussi_propose_par": [],
               "journal_calibrage": null
@@ -7253,12 +7253,12 @@
               "domicile": "Cremonese",
               "exterieur": "Carrarese",
               "marche": "over_under_total_3.5_under",
-              "cote": 1.29,
+              "cote": 1.32,
               "probabilite": 0.8466,
               "probabilite_estimee": 0.8466,
-              "ev_estime": 0.092114,
-              "marge_modele": 0.071406,
-              "marge_succes": -0.159542,
+              "ev_estime": 0.117512,
+              "marge_modele": 0.089024,
+              "marge_succes": -0.141924,
               "niveau_confiance": "OBSERVE",
               "historique_observations": 233,
               "calibrage_externe": {
@@ -7283,7 +7283,7 @@
               "source": "moteur_v3",
               "moteur": "moteur_v3",
               "rang": "P1",
-              "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+              "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
               "betpawa_url": null,
               "aussi_propose_par": [
                 "journal"
@@ -7337,13 +7337,13 @@
           ],
           "metrics": {
             "matchs": 4,
-            "cote_totale": 3.9734,
+            "cote_totale": 4.0931,
             "ecart_objectif": null,
             "marge_succes_min": -0.205617,
-            "marge_succes_moyenne": -0.144049,
-            "marge_modele_moyenne": 0.076019,
+            "marge_succes_moyenne": -0.138526,
+            "marge_modele_moyenne": 0.081542,
             "probabilite_independante_theorique": 0.379206,
-            "ev_theorique": 0.5067,
+            "ev_theorique": 0.5521,
             "sources": [
               "moteur_v3"
             ],
@@ -7376,7 +7376,7 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.3792,
-                    "esperance_gain": 0.5067
+                    "esperance_gain": 0.5521
                   }
                 ],
                 "composition": [
@@ -7387,16 +7387,16 @@
                       2,
                       3
                     ],
-                    "cote": 3.9734,
+                    "cote": 4.0931,
                     "probabilite": 0.379206,
                     "mise": 1.0
                   }
                 ],
-                "retour_garanti": 3.9734,
+                "retour_garanti": 4.0931,
                 "gagnants_requis": 1,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.3792,
-                "esperance_gain": 0.5067
+                "esperance_gain": 0.5521
               },
               {
                 "nom": "TICKETS_2X2",
@@ -7405,55 +7405,55 @@
                   2,
                   2
                 ],
-                "strategie": "COTES_EQUILIBREES",
+                "strategie": "SECURITE_GROUPEE",
                 "variantes": [
                   {
                     "strategie": "COTES_EQUILIBREES",
-                    "choisie": true,
-                    "erreurs_garanties": 0,
-                    "proba_profit": 0.3792,
-                    "esperance_gain": 0.2278
+                    "choisie": false,
+                    "erreurs_garanties": 1,
+                    "proba_profit": 0.8529,
+                    "esperance_gain": 0.2463
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": false,
-                    "erreurs_garanties": 0,
-                    "proba_profit": 0.3792,
-                    "esperance_gain": 0.2269
+                    "erreurs_garanties": 1,
+                    "proba_profit": 0.8526,
+                    "esperance_gain": 0.2458
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
-                    "choisie": false,
-                    "erreurs_garanties": 0,
-                    "proba_profit": 0.3792,
-                    "esperance_gain": 0.2241
+                    "choisie": true,
+                    "erreurs_garanties": 1,
+                    "proba_profit": 0.859,
+                    "esperance_gain": 0.2436
                   }
                 ],
                 "composition": [
                   {
                     "paris": [
-                      0,
-                      2
+                      2,
+                      3
                     ],
-                    "cote": 1.9608,
-                    "probabilite": 0.633511,
-                    "mise": 0.5082
+                    "cote": 1.7952,
+                    "probabilite": 0.682868,
+                    "mise": 0.5595
                   },
                   {
                     "paris": [
-                      1,
-                      3
+                      0,
+                      1
                     ],
-                    "cote": 2.0264,
-                    "probabilite": 0.598578,
-                    "mise": 0.4918
+                    "cote": 2.28,
+                    "probabilite": 0.555313,
+                    "mise": 0.4405
                   }
                 ],
-                "retour_garanti": 0.9965,
-                "gagnants_requis": 2,
-                "erreurs_garanties": 0,
-                "proba_profit": 0.3792,
-                "esperance_gain": 0.2278
+                "retour_garanti": 1.0044,
+                "gagnants_requis": 1,
+                "erreurs_garanties": 1,
+                "proba_profit": 0.859,
+                "esperance_gain": 0.2436
               },
               {
                 "nom": "SIMPLES",
@@ -7471,21 +7471,21 @@
                     "choisie": true,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.7982,
-                    "esperance_gain": 0.1071
+                    "esperance_gain": 0.1158
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.7982,
-                    "esperance_gain": 0.1071
+                    "esperance_gain": 0.1158
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.7982,
-                    "esperance_gain": 0.1071
+                    "esperance_gain": 0.1158
                   }
                 ],
                 "composition": [
@@ -7495,15 +7495,15 @@
                     ],
                     "cote": 1.52,
                     "probabilite": 0.7483,
-                    "mise": 0.2317
+                    "mise": 0.2335
                   },
                   {
                     "paris": [
                       1
                     ],
-                    "cote": 1.49,
+                    "cote": 1.5,
                     "probabilite": 0.7421,
-                    "mise": 0.2364
+                    "mise": 0.2366
                   },
                   {
                     "paris": [
@@ -7511,27 +7511,27 @@
                     ],
                     "cote": 1.36,
                     "probabilite": 0.8066,
-                    "mise": 0.2589
+                    "mise": 0.261
                   },
                   {
                     "paris": [
                       2
                     ],
-                    "cote": 1.29,
+                    "cote": 1.32,
                     "probabilite": 0.8466,
-                    "mise": 0.273
+                    "mise": 0.2689
                   }
                 ],
-                "retour_garanti": 0.3522,
+                "retour_garanti": 0.3549,
                 "gagnants_requis": 3,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.7982,
-                "esperance_gain": 0.1071
+                "esperance_gain": 0.1158
               }
             ],
             "meilleur_plan": "COMBINE",
-            "plan_le_plus_regulier": "SIMPLES",
-            "plan_marge_max": "SIMPLES",
+            "plan_le_plus_regulier": "TICKETS_2X2",
+            "plan_marge_max": "TICKETS_2X2",
             "rentable": true
           }
         },
@@ -9394,7 +9394,7 @@
         "2026-12-14"
       ],
       "candidats_total": 30,
-      "candidats_receptionnes": 406,
+      "candidats_receptionnes": 398,
       "candidats_retenus": 30,
       "sources": {
         "moteur_v3": 15,
@@ -9803,12 +9803,12 @@
           "domicile": "Cremonese",
           "exterieur": "Carrarese",
           "marche": "over_under_total_3.5_under",
-          "cote": 1.29,
+          "cote": 1.32,
           "probabilite": 0.8466,
           "probabilite_estimee": 0.8466,
-          "ev_estime": 0.092114,
-          "marge_modele": 0.071406,
-          "marge_succes": -0.159542,
+          "ev_estime": 0.117512,
+          "marge_modele": 0.089024,
+          "marge_succes": -0.141924,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 233,
           "calibrage_externe": {
@@ -9833,7 +9833,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+          "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [
             "journal"
@@ -11436,12 +11436,12 @@
               "domicile": "Cremonese",
               "exterieur": "Carrarese",
               "marche": "over_under_total_3.5_under",
-              "cote": 1.29,
+              "cote": 1.32,
               "probabilite": 0.8466,
               "probabilite_estimee": 0.8466,
-              "ev_estime": 0.092114,
-              "marge_modele": 0.071406,
-              "marge_succes": -0.159542,
+              "ev_estime": 0.117512,
+              "marge_modele": 0.089024,
+              "marge_succes": -0.141924,
               "niveau_confiance": "OBSERVE",
               "historique_observations": 233,
               "calibrage_externe": {
@@ -11466,7 +11466,7 @@
               "source": "moteur_v3",
               "moteur": "moteur_v3",
               "rang": "P1",
-              "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+              "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
               "betpawa_url": null,
               "aussi_propose_par": [
                 "journal"
@@ -11520,13 +11520,13 @@
           ],
           "metrics": {
             "matchs": 4,
-            "cote_totale": 2.9179,
+            "cote_totale": 2.9858,
             "ecart_objectif": null,
             "marge_succes_min": -0.198577,
-            "marge_succes_moyenne": -0.172982,
-            "marge_modele_moyenne": 0.051921,
+            "marge_succes_moyenne": -0.168577,
+            "marge_modele_moyenne": 0.056326,
             "probabilite_independante_theorique": 0.444968,
-            "ev_theorique": 0.2984,
+            "ev_theorique": 0.3286,
             "sources": [
               "moteur_v3"
             ],
@@ -11559,7 +11559,7 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.445,
-                    "esperance_gain": 0.2984
+                    "esperance_gain": 0.3286
                   }
                 ],
                 "composition": [
@@ -11570,16 +11570,16 @@
                       2,
                       3
                     ],
-                    "cote": 2.9179,
+                    "cote": 2.9858,
                     "probabilite": 0.444968,
                     "mise": 1.0
                   }
                 ],
-                "retour_garanti": 2.9179,
+                "retour_garanti": 2.9858,
                 "gagnants_requis": 1,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.445,
-                "esperance_gain": 0.2984
+                "esperance_gain": 0.3286
               },
               {
                 "nom": "TICKETS_2X2",
@@ -11595,14 +11595,14 @@
                     "choisie": false,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.445,
-                    "esperance_gain": 0.1396
+                    "esperance_gain": 0.1527
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.445,
-                    "esperance_gain": 0.1413
+                    "esperance_gain": 0.155
                   }
                 ],
                 "composition": [
@@ -11611,9 +11611,9 @@
                       0,
                       2
                     ],
-                    "cote": 1.6254,
+                    "cote": 1.6632,
                     "probabilite": 0.718933,
-                    "mise": 0.5248
+                    "mise": 0.5191
                   },
                   {
                     "paris": [
@@ -11622,14 +11622,14 @@
                     ],
                     "cote": 1.7952,
                     "probabilite": 0.618929,
-                    "mise": 0.4752
+                    "mise": 0.4809
                   }
                 ],
-                "retour_garanti": 0.853,
+                "retour_garanti": 0.8633,
                 "gagnants_requis": 2,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.445,
-                "esperance_gain": 0.1413
+                "esperance_gain": 0.155
               },
               {
                 "nom": "SIMPLES",
@@ -11647,14 +11647,14 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.445,
-                    "esperance_gain": 0.0678
+                    "esperance_gain": 0.074
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": false,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.445,
-                    "esperance_gain": 0.0678
+                    "esperance_gain": 0.074
                   }
                 ],
                 "composition": [
@@ -11664,7 +11664,7 @@
                     ],
                     "cote": 1.36,
                     "probabilite": 0.7756,
-                    "mise": 0.2402
+                    "mise": 0.2415
                   },
                   {
                     "paris": [
@@ -11672,15 +11672,15 @@
                     ],
                     "cote": 1.32,
                     "probabilite": 0.798,
-                    "mise": 0.2474
+                    "mise": 0.2489
                   },
                   {
                     "paris": [
                       2
                     ],
-                    "cote": 1.29,
+                    "cote": 1.32,
                     "probabilite": 0.8466,
-                    "mise": 0.2532
+                    "mise": 0.2489
                   },
                   {
                     "paris": [
@@ -11688,14 +11688,14 @@
                     ],
                     "cote": 1.26,
                     "probabilite": 0.8492,
-                    "mise": 0.2592
+                    "mise": 0.2607
                   }
                 ],
-                "retour_garanti": 0.3266,
+                "retour_garanti": 0.3285,
                 "gagnants_requis": 4,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.445,
-                "esperance_gain": 0.0678
+                "esperance_gain": 0.074
               }
             ],
             "meilleur_plan": "COMBINE",
@@ -13576,7 +13576,7 @@
         "2026-12-15"
       ],
       "candidats_total": 30,
-      "candidats_receptionnes": 435,
+      "candidats_receptionnes": 427,
       "candidats_retenus": 30,
       "sources": {
         "moteur_v3": 15,
@@ -14082,12 +14082,12 @@
           "domicile": "Cremonese",
           "exterieur": "Carrarese",
           "marche": "over_under_total_3.5_under",
-          "cote": 1.29,
+          "cote": 1.32,
           "probabilite": 0.8466,
           "probabilite_estimee": 0.8466,
-          "ev_estime": 0.092114,
-          "marge_modele": 0.071406,
-          "marge_succes": -0.159542,
+          "ev_estime": 0.117512,
+          "marge_modele": 0.089024,
+          "marge_succes": -0.141924,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 233,
           "calibrage_externe": {
@@ -14112,7 +14112,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+          "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [
             "journal"
@@ -15358,7 +15358,7 @@
               "marge_modele": 0.049099,
               "marge_succes": -0.083649,
               "niveau_confiance": "OBSERVE",
-              "historique_observations": 233,
+              "historique_observations": 194,
               "calibrage_externe": {
                 "statut": "AUCUN_PATTERN",
                 "regles": [],
@@ -16089,12 +16089,12 @@
               "domicile": "Cremonese",
               "exterieur": "Carrarese",
               "marche": "over_under_total_3.5_under",
-              "cote": 1.29,
+              "cote": 1.32,
               "probabilite": 0.8466,
               "probabilite_estimee": 0.8466,
-              "ev_estime": 0.092114,
-              "marge_modele": 0.071406,
-              "marge_succes": -0.159542,
+              "ev_estime": 0.117512,
+              "marge_modele": 0.089024,
+              "marge_succes": -0.141924,
               "niveau_confiance": "OBSERVE",
               "historique_observations": 233,
               "calibrage_externe": {
@@ -16119,7 +16119,7 @@
               "source": "moteur_v3",
               "moteur": "moteur_v3",
               "rang": "P1",
-              "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+              "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
               "betpawa_url": null,
               "aussi_propose_par": [
                 "journal"
@@ -16129,13 +16129,13 @@
           ],
           "metrics": {
             "matchs": 5,
-            "cote_totale": 3.9962,
+            "cote_totale": 4.0892,
             "ecart_objectif": null,
             "marge_succes_min": -0.20436,
-            "marge_succes_moyenne": -0.161339,
-            "marge_modele_moyenne": 0.080333,
+            "marge_succes_moyenne": -0.157816,
+            "marge_modele_moyenne": 0.083857,
             "probabilite_independante_theorique": 0.413537,
-            "ev_theorique": 0.6526,
+            "ev_theorique": 0.691,
             "sources": [
               "moteur_v3"
             ],
@@ -16169,7 +16169,7 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.4135,
-                    "esperance_gain": 0.6526
+                    "esperance_gain": 0.691
                   }
                 ],
                 "composition": [
@@ -16181,16 +16181,16 @@
                       3,
                       4
                     ],
-                    "cote": 3.9962,
+                    "cote": 4.0892,
                     "probabilite": 0.413537,
                     "mise": 1.0
                   }
                 ],
-                "retour_garanti": 3.9962,
+                "retour_garanti": 4.0892,
                 "gagnants_requis": 1,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.4135,
-                "esperance_gain": 0.6526
+                "esperance_gain": 0.691
               },
               {
                 "nom": "TICKETS_2_DE_2_A_3",
@@ -16204,23 +16204,16 @@
                   {
                     "strategie": "COTES_EQUILIBREES",
                     "choisie": true,
-                    "erreurs_garanties": 0,
-                    "proba_profit": 0.4135,
-                    "esperance_gain": 0.2783
+                    "erreurs_garanties": 1,
+                    "proba_profit": 0.8729,
+                    "esperance_gain": 0.2915
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": false,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.4135,
-                    "esperance_gain": 0.2663
-                  },
-                  {
-                    "strategie": "SECURITE_GROUPEE",
-                    "choisie": false,
-                    "erreurs_garanties": 0,
-                    "proba_profit": 0.4135,
-                    "esperance_gain": 0.2749
+                    "esperance_gain": 0.2839
                   }
                 ],
                 "composition": [
@@ -16228,27 +16221,27 @@
                     "paris": [
                       0,
                       2,
-                      4
+                      3
                     ],
-                    "cote": 2.2431,
-                    "probabilite": 0.614975,
-                    "mise": 0.4427
+                    "cote": 2.2778,
+                    "probabilite": 0.629794,
+                    "mise": 0.4408
                   },
                   {
                     "paris": [
                       1,
-                      3
+                      4
                     ],
-                    "cote": 1.7816,
-                    "probabilite": 0.672445,
-                    "mise": 0.5573
+                    "cote": 1.7952,
+                    "probabilite": 0.656623,
+                    "mise": 0.5592
                   }
                 ],
-                "retour_garanti": 0.9929,
-                "gagnants_requis": 2,
-                "erreurs_garanties": 0,
-                "proba_profit": 0.4135,
-                "esperance_gain": 0.2783
+                "retour_garanti": 1.004,
+                "gagnants_requis": 1,
+                "erreurs_garanties": 1,
+                "proba_profit": 0.8729,
+                "esperance_gain": 0.2915
               },
               {
                 "nom": "SIMPLES",
@@ -16267,21 +16260,21 @@
                     "choisie": true,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8149,
-                    "esperance_gain": 0.1059
+                    "esperance_gain": 0.1111
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8149,
-                    "esperance_gain": 0.1059
+                    "esperance_gain": 0.1111
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8149,
-                    "esperance_gain": 0.1059
+                    "esperance_gain": 0.1111
                   }
                 ],
                 "composition": [
@@ -16291,7 +16284,7 @@
                     ],
                     "cote": 1.38,
                     "probabilite": 0.8554,
-                    "mise": 0.1911
+                    "mise": 0.192
                   },
                   {
                     "paris": [
@@ -16299,7 +16292,15 @@
                     ],
                     "cote": 1.36,
                     "probabilite": 0.7756,
-                    "mise": 0.1939
+                    "mise": 0.1948
+                  },
+                  {
+                    "paris": [
+                      4
+                    ],
+                    "cote": 1.32,
+                    "probabilite": 0.8466,
+                    "mise": 0.2007
                   },
                   {
                     "paris": [
@@ -16307,15 +16308,7 @@
                     ],
                     "cote": 1.31,
                     "probabilite": 0.867,
-                    "mise": 0.2013
-                  },
-                  {
-                    "paris": [
-                      4
-                    ],
-                    "cote": 1.29,
-                    "probabilite": 0.8466,
-                    "mise": 0.2044
+                    "mise": 0.2022
                   },
                   {
                     "paris": [
@@ -16323,19 +16316,19 @@
                     ],
                     "cote": 1.26,
                     "probabilite": 0.8492,
-                    "mise": 0.2093
+                    "mise": 0.2103
                   }
                 ],
-                "retour_garanti": 0.2637,
+                "retour_garanti": 0.2649,
                 "gagnants_requis": 4,
                 "erreurs_garanties": 1,
                 "proba_profit": 0.8149,
-                "esperance_gain": 0.1059
+                "esperance_gain": 0.1111
               }
             ],
             "meilleur_plan": "COMBINE",
-            "plan_le_plus_regulier": "SIMPLES",
-            "plan_marge_max": "SIMPLES",
+            "plan_le_plus_regulier": "TICKETS_2_DE_2_A_3",
+            "plan_marge_max": "TICKETS_2_DE_2_A_3",
             "rentable": true
           }
         },
@@ -17766,7 +17759,7 @@
         "2026-12-16"
       ],
       "candidats_total": 30,
-      "candidats_receptionnes": 452,
+      "candidats_receptionnes": 444,
       "candidats_retenus": 30,
       "sources": {
         "moteur_v3": 15,
@@ -18272,12 +18265,12 @@
           "domicile": "Cremonese",
           "exterieur": "Carrarese",
           "marche": "over_under_total_3.5_under",
-          "cote": 1.29,
+          "cote": 1.32,
           "probabilite": 0.8466,
           "probabilite_estimee": 0.8466,
-          "ev_estime": 0.092114,
-          "marge_modele": 0.071406,
-          "marge_succes": -0.159542,
+          "ev_estime": 0.117512,
+          "marge_modele": 0.089024,
+          "marge_succes": -0.141924,
           "niveau_confiance": "OBSERVE",
           "historique_observations": 233,
           "calibrage_externe": {
@@ -18302,7 +18295,7 @@
           "source": "moteur_v3",
           "moteur": "moteur_v3",
           "rang": "P1",
-          "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+          "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
           "betpawa_url": null,
           "aussi_propose_par": [
             "journal"
@@ -19495,12 +19488,12 @@
               "domicile": "Cremonese",
               "exterieur": "Carrarese",
               "marche": "over_under_total_3.5_under",
-              "cote": 1.29,
+              "cote": 1.32,
               "probabilite": 0.8466,
               "probabilite_estimee": 0.8466,
-              "ev_estime": 0.092114,
-              "marge_modele": 0.071406,
-              "marge_succes": -0.159542,
+              "ev_estime": 0.117512,
+              "marge_modele": 0.089024,
+              "marge_succes": -0.141924,
               "niveau_confiance": "OBSERVE",
               "historique_observations": 233,
               "calibrage_externe": {
@@ -19525,7 +19518,7 @@
               "source": "moteur_v3",
               "moteur": "moteur_v3",
               "rang": "P1",
-              "justification": "Probabilité calibrée 85 % contre 78 % selon la cote 1,29 · marge +9,2 % · 7 matchs au même lieu.",
+              "justification": "Probabilité calibrée 85 % contre 76 % selon la cote 1,32 · marge +11,8 % · 7 matchs au même lieu.",
               "betpawa_url": null,
               "aussi_propose_par": [
                 "journal"
@@ -19581,13 +19574,13 @@
           ],
           "metrics": {
             "matchs": 3,
-            "cote_totale": 2.1293,
+            "cote_totale": 2.1788,
             "ecart_objectif": null,
             "marge_succes_min": -0.20436,
-            "marge_succes_moyenne": -0.180634,
-            "marge_modele_moyenne": 0.079699,
+            "marge_succes_moyenne": -0.174761,
+            "marge_modele_moyenne": 0.085572,
             "probabilite_independante_theorique": 0.629554,
-            "ev_theorique": 0.3405,
+            "ev_theorique": 0.3717,
             "sources": [
               "moteur_v3"
             ],
@@ -19619,7 +19612,7 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.6296,
-                    "esperance_gain": 0.3405
+                    "esperance_gain": 0.3717
                   }
                 ],
                 "composition": [
@@ -19629,16 +19622,16 @@
                       1,
                       2
                     ],
-                    "cote": 2.1293,
+                    "cote": 2.1788,
                     "probabilite": 0.629554,
                     "mise": 1.0
                   }
                 ],
-                "retour_garanti": 2.1293,
+                "retour_garanti": 2.1788,
                 "gagnants_requis": 1,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.6296,
-                "esperance_gain": 0.3405
+                "esperance_gain": 0.3717
               },
               {
                 "nom": "SIMPLES",
@@ -19655,39 +19648,39 @@
                     "choisie": true,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.6296,
-                    "esperance_gain": 0.1025
+                    "esperance_gain": 0.1109
                   },
                   {
                     "strategie": "SECURITE_EQUILIBREE",
                     "choisie": false,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.6296,
-                    "esperance_gain": 0.1025
+                    "esperance_gain": 0.1109
                   },
                   {
                     "strategie": "SECURITE_GROUPEE",
                     "choisie": false,
                     "erreurs_garanties": 0,
                     "proba_profit": 0.6296,
-                    "esperance_gain": 0.1025
+                    "esperance_gain": 0.1109
                   }
                 ],
                 "composition": [
+                  {
+                    "paris": [
+                      1
+                    ],
+                    "cote": 1.32,
+                    "probabilite": 0.8466,
+                    "mise": 0.3273
+                  },
                   {
                     "paris": [
                       2
                     ],
                     "cote": 1.31,
                     "probabilite": 0.867,
-                    "mise": 0.3273
-                  },
-                  {
-                    "paris": [
-                      1
-                    ],
-                    "cote": 1.29,
-                    "probabilite": 0.8466,
-                    "mise": 0.3324
+                    "mise": 0.3298
                   },
                   {
                     "paris": [
@@ -19695,14 +19688,14 @@
                     ],
                     "cote": 1.26,
                     "probabilite": 0.8577,
-                    "mise": 0.3403
+                    "mise": 0.3429
                   }
                 ],
-                "retour_garanti": 0.4288,
+                "retour_garanti": 0.432,
                 "gagnants_requis": 3,
                 "erreurs_garanties": 0,
                 "proba_profit": 0.6296,
-                "esperance_gain": 0.1025
+                "esperance_gain": 0.1109
               }
             ],
             "meilleur_plan": "COMBINE",
@@ -20040,7 +20033,7 @@
                     "esperance_gain": 0.1181
                   },
                   {
-                    "strategie": "SECURITE_EQUILIBREE",
+                    "strategie": "SECURITE_GROUPEE",
                     "choisie": false,
                     "erreurs_garanties": 1,
                     "proba_profit": 0.8107,
@@ -20627,7 +20620,7 @@
               "calibrage_rang": 0,
               "calibrage_marge": null,
               "calibrage_lift": null,
-              "probabilite_source": "JOURNAL_REGULARITE",
+              "probabilite_source": "HISTORIQUE_MOTEUR_WILSON",
               "preuve_niveau": "OBSERVEE",
               "probabilite_brute_journal": 1.0,
               "journal_frequency": 1.0,
@@ -20686,13 +20679,13 @@
               "journal_observations": 14,
               "journal_lower_bound": 0.6853129557584889,
               "journal_roi": null,
-              "journal_team": "Modène",
+              "journal_team": "Novare",
               "journal_opportunity": true,
               "source": "journal",
               "moteur": null,
               "rang": null,
-              "justification": "Modène : 13 sur 14 matchs sur ce marché (93%), 6 sur 6 sur les derniers. Pourcentage lissé : 84%. Estimation de réussite pour ce match : 80%.",
-              "betpawa_url": "https://www.betpawa.cm/event/39110820?filter=all",
+              "justification": "Novare : 13 sur 14 matchs sur ce marché (93%), 6 sur 6 sur les derniers. Pourcentage lissé : 84%. Estimation de réussite pour ce match : 80%.",
+              "betpawa_url": "https://www.betpawa.cm/event/39347376?filter=all",
               "aussi_propose_par": [],
               "journal_calibrage": "regularites",
               "journal_affichage": "13 sur 14",
