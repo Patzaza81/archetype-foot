@@ -309,3 +309,52 @@ def test_page_recherche_par_date_et_pays():
     scripts = [re.sub(r"\?.*$", "", x) for x in re.findall(r'<script src="([^"]+)"', h)]
     assert "af-date-navigation.js" in scripts and scripts.index("archetype_pat.js") < scripts.index("af-date-navigation.js")
     assert "af-date-navigation.css" in h and 'class="ax-conteneur"' in h and 'class="ax-entete"' in h
+
+
+# ---------- étoile en or : le plus de 1,5 de l'onglet Catégories dans Robustes (Patrick, 13/12/2026) ----------
+Q15 = {"marche": "total_plus_1.5", "cote": 1.27, "taux": 0.9, "verdict": "TIENT"}
+
+
+def test_etoile_reglage_robustes_seulement():
+    assert PR.get("etoile_categories") is True and not P.get("etoile_categories")
+    assert not M.charger(variante="buts").get("etoile_categories")
+
+
+def test_etoile_entre_meme_sans_profil(tmp_path):
+    """3 matchs à domicile seulement : pas de profil Pat sélection, l'étoile entre quand même, telle que l'onglet Catégories la donne."""
+    j = tmp_path / "journal.jsonl"
+    A = _arch(dom=((3, 0),) * 3)
+    assert RB.evaluer(next(iter(A.values())), _hist([]), PR) is None
+    assert S.geler(MAINTENANT, j, A, PR, _hist([]), cartes={}, etoiles={"m1": Q15}) == 1
+    f = json.loads(j.read_text().splitlines()[0])["fiche"]
+    assert f["statut"] == "retenu" and f["profil"] is None
+    assert f["paris"] == [{"marche": "plus15", "libelle": "Plus de 1,5 buts", "cote": 1.27, "taux": 0.9, "etoile": True,
+                           "categories_plus15": {"cote": 1.27, "taux": 0.9, "verdict": "TIENT"}}]
+
+
+def test_etoile_sur_un_pari_deja_robuste():
+    f = {"statut": "retenu", "paris": [{"marche": "plus15", "cote": 1.27, "taux": 0.786, "pire": "Avant 2016 (Buts)", "epreuves": [{"epreuve": "x"}]}]}
+    S.etoile(f, Q15)
+    assert len(f["paris"]) == 1 and f["paris"][0]["etoile"] and f["paris"][0]["taux"] == 0.786 and f["paris"][0]["epreuves"]
+
+
+def test_etoile_gardee_si_verdict_illisible_retiree_si_categories_la_retire(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    A = _arch(dom=((3, 0),) * 3)
+    assert S.geler(MAINTENANT, j, A, PR, _hist([]), cartes={}, etoiles={"m1": Q15}) == 1
+    assert S.geler(MAINTENANT + timedelta(hours=1), j, A, PR, _hist([]), cartes={}, etoiles=None) == 0       # page non lue : rien ne change
+    assert S.geler(MAINTENANT + timedelta(hours=2), j, A, PR, _hist([]), cartes={}, etoiles={}) == 1         # l'onglet Catégories l'a retirée
+    assert json.loads(j.read_text().splitlines()[-1])["fiche"]["statut"] == "ecarte"
+
+
+def test_etoile_bilan_a_part(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    assert S.geler(MAINTENANT, j, _arch(dom=((3, 0),) * 3), PR, _hist([]), cartes={}, etoiles={"m1": Q15}) == 1
+    assert S.resultats(j, _arch(dom=((3, 0),) * 3, score={"buts_dom": 2, "buts_ext": 1})) == 1
+    b = S.bilan(S._lire(j))
+    assert b["etoiles"]["paris"] == 1 and b["etoiles"]["gagnes"] == 1 and b["tout"]["paris"] == 1
+
+
+def test_etoile_ignoree_hors_robustes(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    assert S.geler(MAINTENANT, j, _arch(dom=((3, 0),) * 3), P, _hist([]), cartes={}, etoiles={"m1": Q15}) == 0

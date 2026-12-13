@@ -41,6 +41,21 @@ Candidats : les pronostics admis dans l'onglet Buts OU Buts + points. Épreuves,
 Un seul échec élimine le pronostic. Le pourcentage affiché est la PIRE épreuve. La cote n'entre dans aucune épreuve. Plusieurs paris par
 match possibles. Premier passage (12/12/2026, 09h50) : 57 paris sur 51 matchs à venir, dont 38 sur 34 matchs du jour.
 
+### Étoile en or : le plus de 1,5 buts de l'onglet Catégories (Patrick, 13/12/2026)
+
+« Ajoute ce marché dans l'onglet Robustes, il doit avoir une étoile en or pour être distingué. » Raison : le plus de 1,5 buts SEUL de
+l'onglet Catégories d'Analyse Verdict est le meilleur marché réel de tous les moteurs (18 sur 20 du 27/11 au 12/12, paris gelés avant le
+coup d'envoi). Réglage `variantes.robustes.etoile_categories` (version « 2026-12-13 robustes + etoile Categories »).
+- Source : `suivi.matchs_verdict` (même calcul que la page Analyse Verdict) donne, pour chaque match à venir, le pari `total_plus_1.5` de
+  l'onglet Catégories. Il est repris TEL QUEL (même règle, même cote, 1,24 accepté comme dans Catégories), SANS les épreuves de Robustes.
+- Si Robustes a déjà admis le plus de 1,5 pour ce match, le pari garde ses épreuves (« au pire ») et reçoit l'étoile ; sinon il est ajouté
+  avec l'étoile seule (`etoile`, `categories_plus15` : cote, réussite de la catégorie, verdict). Un match sans profil Pat sélection (moins de
+  5 matchs au même lieu) reçoit quand même l'étoile (fiche sans étude).
+- Gel : la DERNIÈRE ligne avant le coup d'envoi compte, comme pour tous les paris ; si l'onglet Catégories retire le pari, une nouvelle ligne
+  est écrite. Page Analyse Verdict illisible lors d'un passage : l'étoile déjà gelée reste (on ne retire rien faute d'information).
+- Bilan : compté dans Robustes ET à part (`bilan.etoiles`, ligne « ★ Plus de 1,5 buts de l'onglet Catégories »).
+- Page : étoile ★ dorée sur le pari et son cadre ; texte « onglet Catégories » à la place du « au pire » quand il n'a pas d'épreuve.
+
 ## La règle
 
 0. **Périmètre** : tous les matchs à venir de l'archive (Patrick, 12/12/2026 ; un essai du même jour limité à l'onglet Catégories

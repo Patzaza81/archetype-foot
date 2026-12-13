@@ -1,4 +1,4 @@
-// Page PAT SÉLECTION (matrice des profils de Patrick) : lecture seule de data/pat_selection/<cas>/pronostics.json (écrit par
+// Page PAT SÉLECTION (matrice des profils de Patrick ; onglet Robustes : étoile en or = plus de 1,5 de l'onglet Catégories, 13/12/2026) : lecture seule de data/pat_selection/<cas>/pronostics.json (écrit par
 // `python -m pat_selection.suivi`). Deux cas, deux onglets (Patrick, 12/12/2026) : « Buts » (matrice d'origine) et « Buts + points ». Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
@@ -31,6 +31,7 @@ const ptLibelle = (k) => (((PT_DONNEES && PT_DONNEES.marches) || []).find((m) =>
 // ---------- Profil et étude du match ----------
 const PT_EQUIPE = { dom_marque: ["dom", "marque", "chez lui"], dom_encaisse: ["dom", "encaisse", "chez lui"], ext_marque: ["ext", "marque", "dehors"], ext_encaisse: ["ext", "encaisse", "dehors"], dom_points: ["dom", "points", "chez lui"], ext_points: ["ext", "points", "dehors"] };
 function ptProfil(f) {           // le profil en une phrase : ce que la carte affiche, et le sens de chaque condition
+  if (!f.profil || !(f.conditions || []).length) return `<div class="om-info">Pas de profil Pat sélection pour ce match (moins de ${ptE(((PT_DONNEES && PT_DONNEES.parametres) || {}).n_min || 5)} matchs au même lieu cette saison) : seul le pari à l'étoile, venu de l'onglet Catégories, est proposé.</div>`;
   const C = {}; (f.conditions || []).forEach((c) => { C[c.mesure] = c; });
   const bout = (k) => { const c = C[k] || {}, [, verbe] = PT_EQUIPE[k]; return `${verbe} <b>${c.sens === ">=" ? "≥" : "≤"} ${fr(c.valeur, 1)}</b>`; };
   const pts = (k) => { const c = C[k]; return c ? `, <b>${c.sens === ">=" ? "≥" : "≤"} ${fr(c.valeur, 1)}</b> point par match` : ""; };
@@ -46,8 +47,13 @@ function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux o
     const etat = r.admis ? `<span class="el-ok">Passe tout</span>` : `<span class="el-non">Échoue</span><br><small>${ptE((r.echecs || [])[0] || "")}${(r.echecs || []).length > 1 ? ` (+${r.echecs.length - 1})` : ""}</small>`;
     return `<tr${r.admis ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(ptLibelle(r.marche))}<br><small>${ptE(onglet(r.onglets))}</small></td><td>${ptPct(r.taux, 1)}<br><small>${ptE(r.pire || "")}</small></td><td>${fr(r.cote)}</td><td>${etat}</td></tr>`;
   });
-  let h = ptTable("Les épreuves pour ce match", `Candidats = pronostics admis dans l'onglet Buts ou Buts + points. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
-  (f.paris || []).forEach((p) => {
+  const etoiles = (f.paris || []).filter((p) => p.etoile).map((p) => {
+    const c = p.categories_plus15 || {};
+    return `<div class="om-info"><span class="pt-etoile" aria-hidden="true">★</span> <b>${ptE(ptLibelle(p.marche))}</b> : pari de l'onglet Catégories d'Analyse Verdict, repris tel quel (cote ${fr(c.cote)}, catégorie ${ptPct(c.taux, 1)}${c.verdict ? `, ${ptE(c.verdict.toLowerCase())}` : ""}).${p.epreuves ? " Il passe aussi toutes les épreuves de Robustes." : " Il ne passe pas par les épreuves : sa règle est celle de l'onglet Catégories."}</div>`;
+  }).join("");
+  if (!cands.length) return etoiles;
+  let h = etoiles + ptTable("Les épreuves pour ce match", `Candidats = pronostics admis dans l'onglet Buts ou Buts + points. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
+  (f.paris || []).filter((p) => p.epreuves).forEach((p) => {
     const L = (p.epreuves || []).map((e) => `<tr><td style="text-align:left">${ptE(e.epreuve)}</td><td>${ptPct(e.taux, 1)}</td><td>${e.taux == null ? "—" : `${ptE(e.reussis)}/${ptE(e.matchs)}`}</td></tr>`);
     h += `<details class="pt-epreuves"><summary>Toutes les épreuves : ${ptE(ptLibelle(p.marche))} (${(p.epreuves || []).length})</summary>${ptTable("", "", ["Épreuve", "Réussite", "Matchs"], L)}</details>`;
   });
@@ -113,7 +119,9 @@ function ptChips(f, fin) {
   return `<div class="vf-cat-marches" role="list" aria-label="Paris admis pour ce match">${(f.paris || []).map((p) => {
     const g = p.resultat ? p.resultat === "WIN" : null;
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
-    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${ptRobuste() ? "au pire " + ptPct(p.taux, 1) : ptPct(p.taux)}</span>${badge}</span>`;
+    const star = p.etoile ? `<span class="pt-etoile" title="Plus de 1,5 buts de l'onglet Catégories d'Analyse Verdict" aria-label="Étoile : onglet Catégories">★</span> ` : "";
+    const taux = p.etoile && !p.epreuves ? "onglet Catégories" : ptRobuste() ? "au pire " + ptPct(p.taux, 1) + (p.etoile ? " · onglet Catégories" : "") : ptPct(p.taux);
+    return `<span class="vf-cat-chip${p.etoile ? " pt-chip-etoile" : ""}" role="listitem"><span class="vf-cat-nom">${star}${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${taux}</span>${badge}</span>`;
   }).join("")}</div>`;
 }
 function ptCarte(f) {
@@ -165,7 +173,9 @@ function ptVerdict(d) {
   const intro2 = ptRobuste() ? `<p><b>Robustes</b> : tous les pronostics des onglets Buts et Buts + points passent des épreuves, et seuls ceux qui les réussissent <b>toutes</b> (chacune au-dessus de <b>${ptPct(P.seuil)}</b>) sont affichés : ` +
     `1) la réussite dans les deux onglets ; 2) le retrait d'un match passé gagnant ; 3) la constance avant et depuis ${ptE(String(P.coupure || "").slice(0, 4))} ; ` +
     `4) les profils voisins (chaque valeur bougée de ${fr(P.pas, 1)}, dans les deux sens) ; 5) les vrais matchs des deux équipes (liste de la carte, à domicile et à l'extérieur). ` +
-    `Le pourcentage affiché est la <b>pire</b> épreuve. La cote n'entre dans aucune épreuve.</p>` : intro;
+    `Le pourcentage affiché est la <b>pire</b> épreuve. La cote n'entre dans aucune épreuve.</p>` +
+    (P.etoile_categories ? `<p><span class="pt-etoile" aria-hidden="true">★</span> <b>Étoile en or</b> : le <b>plus de 1,5 buts de l'onglet Catégories</b> d'Analyse Verdict, le marché qui réussit le mieux en réel, est ajouté tel quel ` +
+    `(même règle et même cote que l'onglet Catégories, sans les épreuves). S'il passe aussi les épreuves, le pourcentage « au pire » reste affiché. Son bilan réel est compté à part.</p>` : "") : intro;
   const quoi = PT_CAT ? " (matchs de l'onglet Catégories)" : "";
   if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pari${n > 1 ? "s" : ""} admis sur ${L.length} match${L.length > 1 ? "s" : ""}${quoi}</b>${intro2}</div>`;
   return `<div class="mp-verdict"><b class="mp-gros">Aucun pari admis pour l'instant</b>${intro2}</div>`;
@@ -175,6 +185,7 @@ function ptChiffres(d) {
   const B = d.bilan || {}, T = B.tout || {}, O = PT_ONGLET;
   const C = B.categories || {}, PM = PT_CAT ? B.par_marche_categories || {} : B.par_marche || {};
   const lignes = [["tout", "Tous les paris (tous les matchs)", T], ["tout", "Tous les paris (matchs Catégories)", C],
+    ...(B.etoiles && B.etoiles.paris ? [["plus15", "★ Plus de 1,5 buts de l'onglet Catégories (étoile)", B.etoiles]] : []),
     ...(d.marches || []).map((m) => [m.cle, `${m.libelle}${PT_CAT ? " (Catégories)" : ""}`, PM[m.cle] || {}])]
     .filter(([k, , b]) => (O === "tout" || k === O || k === "tout") && b.paris > 0);
   if (!T.paris) return `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de Pat sélection${nomCas}</div><div class="om-info">Aucun match terminé avec un pari enregistré avant le coup d'envoi pour l'instant.</div></div>`;
