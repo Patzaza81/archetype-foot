@@ -9,7 +9,10 @@ Candidats : les marchés admis dans l'onglet « Buts » OU dans l'onglet « Buts
 4. profils voisins : chaque valeur du profil bougée de `pas` (0,1), une par une, dans les deux sens (condition élargie, condition resserrée),
    pour chacun des deux profils (un voisin sans aucun match est sauté) ;
 5. les vraies équipes : réussite du marché sur la liste de la carte (10 derniers matchs) de l'équipe qui reçoit à domicile ET de l'équipe qui
-   se déplace à l'extérieur.
+   se déplace à l'extérieur ;
+6. les marchés X1 (`marches_x1` : victoire domicile, double chance X1, X1 + plus de 1,5, X1 + moins de 4,5 ; Patrick, 13/12/2026) : l'équipe qui
+   se déplace a pris AU PLUS `x1_points_ext_max` (0,8) point par match à l'extérieur (profil de la carte). Pas un taux : une limite. Rejeu
+   2012-2026 sur 79 748 matchs (Football-Data) : un X1 retenu réussit 2 à 3 points de plus sous cette limite, dans les trois périodes testées.
 Classement : la PIRE réussite sur toutes les épreuves. La cote n'entre dans aucune épreuve (seulement l'admission des deux onglets, 1,26).
 """
 from __future__ import annotations
@@ -96,6 +99,12 @@ def evaluer(x: dict, hist: M.Historique, P: dict) -> dict | None:
             notes = [e for e in E if e["taux"] is not None]
             pire = min(notes, key=lambda e: e["taux"])
             echecs = [e["epreuve"] for e in notes if e["taux"] <= P["seuil"]]
+            if m in (P.get("marches_x1") or []) and P.get("x1_points_ext_max") is not None:
+                pts, lim = ep["profil"]["ext_points"], P["x1_points_ext_max"]
+                lib = f"Points de {x['exterieur']} à l'extérieur (X1 : {str(lim).replace('.', ',')} au plus)"
+                E = E + [{"epreuve": lib, "taux": None, "reussis": None, "matchs": None, "valeur": pts, "limite": lim, "passe": pts <= lim + 1e-9}]
+                if pts > lim + 1e-9:
+                    echecs.append(lib)
             r.update(taux=pire["taux"], pire=pire["epreuve"], echecs=echecs, epreuves=E, retenu=not echecs)
             r["admis"] = bool(r["retenu"] and r["cote"] is not None and r["cote"] >= P["cote_min"])
         marches.append(r)

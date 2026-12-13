@@ -358,3 +358,27 @@ def test_etoile_bilan_a_part(tmp_path):
 def test_etoile_ignoree_hors_robustes(tmp_path):
     j = tmp_path / "journal.jsonl"
     assert S.geler(MAINTENANT, j, _arch(dom=((3, 0),) * 3), P, _hist([]), cartes={}, etoiles={"m1": Q15}) == 0
+
+
+# ---------- épreuve 6 : points de l'équipe qui se déplace pour les X1 (Patrick, 13/12/2026) ----------
+def test_x1_points_exterieur_reglage():
+    assert PR["marches_x1"] == ["victoire_dom", "dc_x1", "x1_plus15", "x1_moins45"] and PR["x1_points_ext_max"] == 0.8
+    assert "x1_points_ext_max" not in M.charger(variante="buts") and "x1_points_ext_max" not in M.charger(variante="points")
+
+
+def test_x1_passe_si_exterieur_faible():
+    e = RB.evaluer(_match(), _hist_robuste(18, 2), PR)                 # Darmstadt : 0,0 point par match dehors
+    v = next(r for r in e["marches"] if r["marche"] == "victoire_dom")
+    t = next(x for x in v["epreuves"] if x.get("valeur") is not None)
+    assert v["admis"] and t["valeur"] == 0.0 and t["passe"] and t["epreuve"] == "Points de Darmstadt à l'extérieur (X1 : 0,8 au plus)"
+
+
+def test_x1_echoue_si_exterieur_prend_des_points():
+    """Darmstadt fait 6 nuls dehors (1,0 point par match) : la double chance X1 réussit partout (100 %), mais l'épreuve 6 l'élimine."""
+    cotes = {"1x2": {"1": 1.31, "N": 5.8, "2": 8.0}, "double_chance": {"1N": 1.30, "N2": 3.0, "12": 1.16}}
+    L = [_ligne(f"{2010 if i % 2 else 2020}-0{i % 9 + 1}-{i % 27 + 1:02d}", 6, 18, 0, 6, 6, 6, 1, 0, apts=6) for i in range(20)]
+    e = RB.evaluer(_match(ext=((1, 1),) * 6, cotes=cotes), _hist(L), PR)
+    v = next(r for r in e["marches"] if r["marche"] == "dc_x1")
+    assert v["onglets"] and v["taux"] == 1.0 and not v["admis"]
+    assert v["echecs"] == ["Points de Darmstadt à l'extérieur (X1 : 0,8 au plus)"]
+    assert next(x for x in v["epreuves"] if x.get("valeur") is not None)["valeur"] == 1.0
