@@ -25,6 +25,7 @@ Usage : python calcule_roi.py
 Sortie : roi_dashboard.json (résumé + détail de chaque pari évalué)
 """
 import json
+import historique_mensuel
 import re
 import sys
 
@@ -336,9 +337,8 @@ def calcule_calibrage(historique, k_min=0.10, k_max=1.00, k_pas=0.02,
 
 def main():
     try:
-        with open(FICHIER_HISTORIQUE, "r", encoding="utf-8") as f:
-            historique = json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError) as e:
+        historique = historique_mensuel.lire(FICHIER_HISTORIQUE)   # un fichier par mois depuis le 14/12/2026
+    except (FileNotFoundError, ValueError) as e:
         print(f"ERREUR : {FICHIER_HISTORIQUE} illisible ({e}).", file=sys.stderr)
         sys.exit(1)
 

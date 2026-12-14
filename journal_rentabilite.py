@@ -36,6 +36,7 @@ Bibliothèque standard uniquement (exigence du test d'intégrité du dépôt). A
 Usage : python journal_rentabilite.py
 """
 import datetime
+import historique_mensuel
 import glob
 import json
 import os
@@ -251,7 +252,7 @@ def charge_matchs_betpawa(fichier_echantillon=FICHIER_ECHANTILLON, fichier_histo
                                      "domicile": m.get("domicile"), "exterieur": m.get("exterieur"), "buts": buts,
                                      "cotes": {k: float(v) for k, v in m["cotes"].items() if v and float(v) > 1.0}}
             diag["echantillon"] += 1
-    historique = _lire_json(fichier_historique, [])
+    historique = historique_mensuel.lire_ou(fichier_historique, [])
     jours = sorted(historique, key=lambda j: str(j.get("date", ""))) if isinstance(historique, list) else []
     for jour in jours:
         for m in jour.get("matchs", []) or []:
@@ -282,7 +283,7 @@ def charge_matchs_betpawa(fichier_echantillon=FICHIER_ECHANTILLON, fichier_histo
 def ids_betpawa(fichier_echantillon=FICHIER_ECHANTILLON, fichier_historique=FICHIER_HISTORIQUE):
     """Identifiants de tous les matchs cotés BetPawa (terminés ou non) : sert à filtrer les archives des moteurs."""
     ids = {m.get("match_id") for m in (_lire_json(fichier_echantillon, {}) or {}).get("matchs", [])}
-    for jour in _lire_json(fichier_historique, []) or []:
+    for jour in historique_mensuel.lire_ou(fichier_historique, []) or []:
         for m in jour.get("matchs", []) or []:
             if m.get("source_cotes") in SOURCES_BETPAWA:
                 ids.add(m.get("match_id"))
@@ -597,7 +598,7 @@ def charge_tous_resultats(fichier_echantillon=FICHIER_ECHANTILLON, fichier_histo
             matchs[m["match_id"]] = {"match_id": m["match_id"], "date": m["date"], "ligue": nom_ligue(m.get("competition")),
                                      "domicile": m.get("domicile"), "exterieur": m.get("exterieur"), "buts": buts,
                                      "cotes": controle_coherence({k: float(v) for k, v in (m.get("cotes") or {}).items() if v and float(v) > 1.0})[0]}
-    historique = _lire_json(fichier_historique, [])
+    historique = historique_mensuel.lire_ou(fichier_historique, [])
     for jour in sorted(historique, key=lambda j: str(j.get("date", ""))) if isinstance(historique, list) else []:
         for m in jour.get("matchs", []) or []:
             mid = m.get("match_id")

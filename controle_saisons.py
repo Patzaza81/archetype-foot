@@ -22,6 +22,7 @@ Ce script n'écrit que controle_saisons.json. Il ne modifie ni le cache, ni le m
 Bibliothèque standard uniquement. Usage : python controle_saisons.py
 """
 import datetime
+import historique_mensuel
 import json
 import os
 import re
@@ -72,7 +73,7 @@ def resultats_connus(fichier_echantillon=FICHIER_ECHANTILLON, fichier_historique
     for m in (_lire(fichier_echantillon, {}) or {}).get("matchs", []):
         if _score(m.get("score")):
             matchs[m["match_id"]] = m
-    for jour in _lire(fichier_historique, []) or []:
+    for jour in historique_mensuel.lire_ou(fichier_historique, []) or []:
         for m in jour.get("matchs", []) or []:
             if m.get("match_id") and m["match_id"] not in matchs and _score(m.get("score")):
                 matchs[m["match_id"]] = m

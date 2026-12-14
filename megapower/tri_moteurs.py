@@ -3,6 +3,7 @@ Jamais d'archive ni de rejeu. Alpha, Omega, DC et Gamma passent par bilan_reel.p
 from __future__ import annotations
 
 import json
+import historique_mensuel
 import math
 import re
 from datetime import datetime, timezone
@@ -54,7 +55,7 @@ def mesures() -> list[dict]:
         out.append(ligne("Europe (tous paris)", _de_bilan(B.paris_gamma(f))))
     # --- Analyse Verdict : journal gelé + scores ---
     sc = {}
-    for j in json.loads((ROOT / "historique_pronostics.json").read_text(encoding="utf-8")):
+    for j in historique_mensuel.lire(ROOT / "historique_pronostics.json"):
         for m in j["matchs"]:
             if re.fullmatch(r"\d+-\d+", str(m.get("score"))):
                 sc[m["match_id"]] = tuple(map(int, m["score"].split("-")))

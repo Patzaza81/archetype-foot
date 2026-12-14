@@ -20,6 +20,7 @@ Rattrapage : sans limite de jours par défaut, tous les jours passés qui ont en
     python enregistre_scores_historique.py --jours 10      # seulement les 10 derniers jours (run nocturne)
 """
 import argparse
+import historique_mensuel
 import datetime
 import json
 import sys
@@ -133,12 +134,10 @@ def main():
     args = parser.parse_args()
     from run_pipeline import aujourdhui_france
     from scraper_details import _memes_equipes
-    with open(FICHIER_HISTORIQUE, encoding="utf-8") as f:
-        historique = json.load(f)
+    historique = historique_mensuel.lire(FICHIER_HISTORIQUE)          # un fichier par mois depuis le 14/12/2026
     bilan = enregistre(historique, aujourdhui_france(), _charge_page_matchendirect, _memes_equipes, jours_max=args.jours)
     if bilan["entrees_remplies"]:
-        with open(FICHIER_HISTORIQUE, "w", encoding="utf-8") as f:
-            json.dump(historique, f, ensure_ascii=False, indent=2)
+        historique_mensuel.ecrire(historique, FICHIER_HISTORIQUE)
     print(f"[scores] {bilan['jours']} jour(s) à compléter ; {bilan['matchs_remplis']} match(s) rempli(s) "
           f"({bilan['entrees_remplies']} entrée(s)) ; {bilan['sans_score_termine']} sans score terminé sur la page ; "
           f"pages en échec : {len(bilan['pages_en_echec'])}")

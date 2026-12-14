@@ -57,3 +57,16 @@
 
 - `data/assemblage/equipes.json` n'est PAS une base de championnats : c'est le reflet du cache `cache_equipes_saison.json`, limité aux équipes des matchs cotés de la fenêtre J0 à J+3 (TTL 30 h, puis purge). Un championnat peut y être incomplet ou absent d'un run à l'autre.
 - Contrôle d'intégrité en lecture seule : `controle_assemblage.py` ; analyse, preuves et correctif proposé du chargeur : `docs/ENQUETE_ASSEMBLAGE.md`. Tests : `tests/test_controle_assemblage.py`.
+
+## Historique des pronostics rangé par mois (Patrick, 14/12/2026)
+
+- Constat : `historique_pronostics.json` faisait 57,6 Mo le 14/12/2026 (36 Mo le 14/11) ; la limite de 100 Mo de GitHub aurait été
+  atteinte vers fin février, et le fichier entier était réécrit à chaque passage.
+- Forme : `historique_pronostics/AAAA-MM.json`, une liste de jours `{date, matchs}` par mois (date du jour), même contenu et même mise
+  en forme qu'avant. Code commun `historique_mensuel.py` : `lire` / `lire_ou` rendent la même liste qu'avant (ancien fichier unique
+  s'il existe encore, puis les mois dans l'ordre) ; `ecrire` range chaque jour dans son mois, ne réécrit que les mois qui changent
+  et retire l'ancien fichier unique (la première écriture du pipeline fait la conversion). Aucun mois n'est jamais supprimé.
+- Tout module qui lit ou écrit l'historique passe par ce code (écriture : `run_pipeline.ajoute_matchs_a_historique`,
+  `enregistre_scores_historique.py`, `corrige_dates_historique.py` ; lecture : journal, contrôle des saisons, assemblage, archive de
+  test, ROI, sélection adaptative, règles d'Analyse Verdict, Megapower, boucle B). Ne jamais relire le fichier avec `json.load` direct.
+- Vérifié sur l'historique réel : relecture identique après conversion ; mois de 2,6 à 18,7 Mo.

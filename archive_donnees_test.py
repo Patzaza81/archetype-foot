@@ -48,6 +48,7 @@ Utilisation :
 from __future__ import annotations
 
 import argparse
+import historique_mensuel
 import copy
 import datetime
 import glob
@@ -643,10 +644,9 @@ def dedoublonner(dossier=DOSSIER, rapport=None, maintenant=None):
 
 def scores_de_l_historique(fichier_historique=FICHIER_HISTORIQUE):
     """{match_id: (buts_dom, buts_ext)} pour les matchs dont historique_pronostics.json a un score lisible."""
-    if not os.path.exists(fichier_historique):
+    if not historique_mensuel.existe(fichier_historique):
         return {}
-    with open(fichier_historique, encoding="utf-8") as f:
-        hist = json.load(f)
+    hist = historique_mensuel.lire(fichier_historique)               # un fichier par mois depuis le 14/12/2026
     out = {}
     for bloc in hist if isinstance(hist, list) else []:
         for m in bloc.get("matchs") or []:

@@ -11,6 +11,8 @@ wrangler.jsonc
 # Trop gros pour Cloudflare (> 25 Mo) et jamais chargés par les pages du site :
 precalcul.json
 historique_pronostics.json
+# 14/12/2026 : l'historique est rangé par mois (historique_pronostics/AAAA-MM.json), jamais chargé par les pages.
+historique_pronostics
 # Trop gros pour Cloudflare (49 Mo) : la page Journal ne pourra pas charger ce fichier sur le site de secours.
 data/journal_intelligence.json
 # 11/11/2026 : journaux gelés (.jsonl). Aucune page du site ne les charge, et data/gamma/journal.jsonl a dépassé 25 Mo le 09/11 :

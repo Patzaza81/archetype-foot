@@ -18,7 +18,7 @@
 Avant toute modification concernée, lire le document spécialisé correspondant :
 - Sélection, double contrôle, justification des marchés : `docs/CLAUDE_SELECTION.md`
 - Journal de rentabilité : `docs/CLAUDE_RENTABILITE.md`
-- Données, saisons, sources et contrat moteur : `docs/CLAUDE_DATA.md`
+- Données, saisons, sources et contrat moteur : `docs/CLAUDE_DATA.md` (dont l'historique des pronostics rangé par mois depuis le 14/12/2026 : `historique_pronostics/AAAA-MM.json`, lu et écrit SEULEMENT par `historique_mensuel.py`)
 - Archive de test, anti-fuite et évaluation : `docs/CLAUDE_ARCHIVE.md`
 - Corners et cartons (modèle, preuves, limites) : `docs/CORNERS_CARTONS.md`
 - Moteur v (conception, tests subis, résultats, suivi) : `docs/MOTEUR_V.md` et `docs/MOTEUR_V_HISTORIQUE.md`

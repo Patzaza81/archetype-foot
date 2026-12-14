@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import historique_mensuel
 import gzip
 import json
 import math
@@ -158,7 +159,7 @@ def iter_archive_records() -> list[dict[str, Any]]:
 
 def score_history() -> dict[str, tuple[int, int]]:
     out: dict[str, tuple[int, int]] = {}
-    hist = load_json(HISTORIQUE, [])
+    hist = historique_mensuel.lire_ou(HISTORIQUE, [])   # un fichier par mois depuis le 14/12/2026
     if not isinstance(hist, list):
         return out
     for day in hist:
