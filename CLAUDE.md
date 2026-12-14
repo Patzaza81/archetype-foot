@@ -53,6 +53,8 @@ Avant toute modification concernée, lire le document spécialisé correspondant
 
 - Règle « moins de 3,5 buts » de l'onglet Catégories (Patrick, 26/11/2026) : EN PLUS de l'intervalle de la catégorie, le moins de 3,5 buts (combos compris) est écarté si buts marqués par match du domicile à domicile + de l'extérieur à l'extérieur > 3,1 ; autres onglets inchangés (`verif_pronostic.moins35_refuse`) : `docs/REGLE_MOINS_3_5.md`
 
+- Filtre du championnat sur le moins de 3,5 buts (Patrick, 14/12/2026 ; `filtre_championnat.py`, `config/filtre_championnat.json`, `data/filtre_championnat/`) : MODE TEST, PARTOUT où le moins de 3,5 est proposé (combinés compris : tous les onglets d'Analyse Verdict, Robustes de Pat sélection) ; moyenne de buts par match du championnat, saison en cours, matchs joués avant le match (`verif_pronostic.championnat_total_avant`, comme l'onglet +2,5) ; moins de 3,0 = gardé, 3,0 ou plus = écarté, moins de 30 matchs = non évaluable ; décision affichée et gelée avant le coup d'envoi (registre en ajout seulement), bilan gardés / écartés à part ; rien n'est retiré, aucun moteur ni ticket ne la lit ; l'activer = décision de Patrick : `docs/FILTRE_CHAMPIONNAT_MOINS_3_5.md`
+
 ## Règles de sécurité
 
 - Les documents spécialisés font partie des instructions du projet : ne pas les ignorer lorsqu'une tâche relève de leur domaine.

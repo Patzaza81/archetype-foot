@@ -370,6 +370,11 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
            "mesures": dict(M.MESURES),
            "bilan": bilan(lignes),
            "a_venir": sorted(a_venir, key=tri), "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}
+    try:                                                       # filtre du championnat sur le moins de 3,5 (Patrick, 14/12/2026, mode mesure) : décision affichée, rien n'est retiré
+        import filtre_championnat as FC
+        FC.annoter_pat(out)
+    except Exception as err:                                   # noqa: BLE001  (sans le filtre, la page reste publiée)
+        out["filtre_championnat"] = {"erreur": str(err)}
     sortie.parent.mkdir(parents=True, exist_ok=True)
     sortie.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     return out

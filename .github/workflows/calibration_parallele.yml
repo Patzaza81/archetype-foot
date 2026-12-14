@@ -39,6 +39,7 @@ jobs:
         run: python derniers_onglets.py
       - name: Données de la page P1 (lecture du journal gelé et des scores du flux)
         run: python p1_page_donnees.py
+      # 14/12/2026 : « page » gèle aussi le filtre du championnat sur le moins de 3,5 (data/filtre_championnat/, mode mesure, voir docs/FILTRE_CHAMPIONNAT_MOINS_3_5.md)
       # 12/12/2026 : « page » relève aussi le juste prix du moins de 3,5 (fichier des matchs à venir de Football-Data) pour l'onglet « −3,5 buts »
       - name: Vérification des pronostics (constat simple, gel avant coup d'envoi, bilan sur résultats réels)
         run: |
@@ -53,5 +54,5 @@ jobs:
       - name: Commit du journal parallèle (dossier dédié seulement)
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add data/calibration_p1/parallele data/calibration_p1/page_p1.json data/calibration_p1/config_med.json data/calibration_p1/apprentissage data/derniers_onglets.json data/verif_pronostics data/accueil
+          git add data/calibration_p1/parallele data/calibration_p1/page_p1.json data/calibration_p1/config_med.json data/calibration_p1/apprentissage data/derniers_onglets.json data/verif_pronostics data/filtre_championnat data/accueil
           git diff --cached --quiet || (git commit -m "Calibration P1: journal parallèle et données de la page" && git pull --rebase origin main && git push origin HEAD:main)

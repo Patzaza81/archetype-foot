@@ -140,12 +140,26 @@ const meilleur = (L) => L.slice().sort((a, b) => b.taux - a.taux || (a.verdict =
 function ligne(p, fini, reco) {
   const pct = Math.round(Number(p.taux) * 100), [kd, nd] = p.reussite_dom, [ke, ne] = p.reussite_ext, tient = p.verdict === "TIENT", libVerdict = tient ? "Tient" : p.verdict === "NE TIENT PAS" ? "Ne tient pas" : "Tient avec réserve";
   const badge = fini && p.gagne != null ? `<span class="om-badge om-${p.gagne ? "WIN" : "LOSS"}">${p.gagne ? "GAGNÉ" : "PERDU"}</span>` : "";
-  return `<div class="vf-pari"><div class="om-ligne"><span>${e(p.libelle)}<small class="om-sous">Réussi ${kd} sur ${nd} (domicile) et ${ke} sur ${ne} (extérieur) · ${e(maj1(p.lecture_xg))}${p.etude && ONGLET === "etude" ? ` · Étude : ${e(p.etude.n)} ${p.etude.ecart === "buts" ? "matchs, règle de buts + championnat" : "cas, écart de défense " + e(p.etude.ecart)}` : ""}${ONGLET === "plus15" && p.regle ? textePlus15(DONNEES && DONNEES.regle_buts) : ""}${ONGLET === "plus25" ? textePlus25(DONNEES && DONNEES.regle_plus25) : ""}</small></span>` +
+  return `<div class="vf-pari"><div class="om-ligne"><span>${e(p.libelle)}<small class="om-sous">Réussi ${kd} sur ${nd} (domicile) et ${ke} sur ${ne} (extérieur) · ${e(maj1(p.lecture_xg))}${p.etude && ONGLET === "etude" ? ` · Étude : ${e(p.etude.n)} ${p.etude.ecart === "buts" ? "matchs, règle de buts + championnat" : "cas, écart de défense " + e(p.etude.ecart)}` : ""}${ONGLET === "plus15" && p.regle ? textePlus15(DONNEES && DONNEES.regle_buts) : ""}${ONGLET === "plus25" ? textePlus25(DONNEES && DONNEES.regle_plus25) : ""}${texteFiltreChamp(p)}</small></span>` +
     `<span class="vf-droite"><span class="om-cote">Cote ${fr(p.cote)}</span> ${["plus15", "plus25", "moins35", "etude", "categories"].includes(ONGLET) ? "" : `<span class="vf-verdict vf-${tient ? "tient" : "reserve"}">${libVerdict}</span>`}${reco ? ` <span class="vf-reco">Recommandé</span>` : ""}${p.etude && ONGLET === "etude" ? ` <span class="vf-etude" title="Réussite de ce marché dans l'étude (matchs déjà joués), pour cette catégorie d'écart de défense et ce lieu">Étude ${Math.round(p.etude.taux * 100)} %</span>` : ""}${p.regle ? ` <span class="vf-regle" title="Ce marché a une condition validée sur les résultats passés, et elle est remplie pour ce match">Règle validée</span>` : ""} ${badge}</span></div>` +
     `<div class="vf-taux"><div class="om-jauge"><i style="width:${pct}%"></i></div><span>${pct} %</span></div></div>`;
 }
 // Critère du Top 20 (09/11, d'après les résultats réels des 7 et 8 nov) : la réussite observée seule ne classe pas (les paris « les plus solides » sont les moins réussis),
 // la probabilité du marché (1 / cote) classe mieux. On garde donc la plus prudente des deux : un pari n'est haut placé que si l'historique ET la cote le jugent sûr.
+// Filtre du championnat sur le moins de 3,5 (Patrick, 14/12/2026, MODE TEST) : moyenne de buts par match du championnat cette saison, matchs déjà joués
+// (filtre_championnat.py). Moins de 3 buts : gardé ; 3 ou plus : écarté. Rien n'est retiré : la décision est seulement affichée et comptée à part.
+function texteFiltreChamp(p) {
+  const F = p && p.filtre_championnat; if (!F) return "";
+  if (F.garde == null) return ` · Championnat : moyenne inconnue (moins de ${e(F.matchs_min)} matchs joués)`;
+  return ` · Championnat : <b>${fr(F.moyenne)}</b> buts par match ${F.garde ? "✅ gardé" : "⚠️ écarté"} par le filtre (test)`;
+}
+const iconeFiltreChamp = (p) => (p && p.filtre_championnat && p.filtre_championnat.garde != null ? (p.filtre_championnat.garde ? " ✅" : " ⚠️") : "");
+function noteFiltreChamp(d) {
+  const F = d.filtre_championnat; if (!F || F.erreur || F.seuil == null) return "";
+  const T = ((((F.bilan || {}).groupes || {}).toutes || {}).seul) || {}, g = (x) => (x && x.paris ? `${e(x.reussis)} sur ${e(x.paris)} (${Math.round(x.taux * 100)} %)` : "aucun pour l'instant");
+  return `<p class="om-info" style="margin:8px 14px">Filtre du championnat (test) sur le moins de 3,5 buts : ✅ gardé si le championnat compte moins de <b>${fr(F.seuil, 1)}</b> buts par match cette saison, ⚠️ écarté sinon. Rien n'est retiré. ` +
+    `Résultat réel des paris gelés : gardés ${g(T.garde)}, écartés ${g(T.ecarte)}.</p>`;
+}
 const score = (p) => Math.min(Number(p.taux), 1 / Number(p.cote));
 function top20(d) {   // les 20 meilleurs paris de chaque journée, toutes familles, cote >= 1,34, un pari (le mieux noté) par match
   const jours = {};
@@ -258,7 +272,7 @@ function resume(m, onglet) {
   if (onglet === "categories") {
     const L = paris(m, onglet), p = L[0]; if (!p) return "";
     const badge = (q) => (m.statut === "termine" && q.gagne != null ? ` <span class="om-badge om-${q.gagne ? "WIN" : "LOSS"}">${q.gagne ? "GAGNÉ" : "PERDU"}</span>` : "");
-    const bandeau = `<div class="vf-cat-marches" role="list" aria-label="Marchés retenus pour ce match">${L.map((q) => `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${e(q.libelle)}</span><span class="vf-cat-cote">Cote ${fr(q.cote)}</span>${badge(q)}</span>`).join("")}</div>`;
+    const bandeau = `<div class="vf-cat-marches" role="list" aria-label="Marchés retenus pour ce match">${L.map((q) => `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${e(q.libelle)}</span><span class="vf-cat-cote">Cote ${fr(q.cote)}${iconeFiltreChamp(q)}</span>${badge(q)}</span>`).join("")}</div>`;
     return bandeau + phraseCategories(m, p) + `<div class="om-bloc vf-famille vf-meilleur"><div class="om-bloc-titre">Marché le plus sûr de la catégorie</div>${ligne(p, m.statut === "termine")}</div>`;
   }
   if (onglet === "moins35") {
@@ -400,7 +414,7 @@ function filtresEtude(d) {
 }
 function barreOnglets(d) {
   const n = (o) => o === "top20" ? TOP.size : o === "bestSelection" ? BEST_SELECTION.size : (d.matchs || []).filter((m) => (o === "etude" ? etudeMatch(m, TOUT) : paris(m, o, TOUT).length)).length;
-  return `<div class="om-onglets vf-onglets" role="tablist">${ONGLETS_PAGE.map(([k, t]) => `<button type="button" class="om-onglet${k === ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === ONGLET}" data-vf="${k}">${t} <small>${n(k)}</small></button>`).join("")}</div>` + (ONGLET === "etude" ? filtresEtude(d) : ONGLET === "plus15" ? noteRegle(d) : ONGLET === "plus25" ? noteRegle25(d) : ONGLET === "moins35" ? noteMoins35(d) : ONGLET === "categories" ? noteCategories(d) : ONGLET === "bestSelection" ? noteMatrice(d) : "");
+  return `<div class="om-onglets vf-onglets" role="tablist">${ONGLETS_PAGE.map(([k, t]) => `<button type="button" class="om-onglet${k === ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === ONGLET}" data-vf="${k}">${t} <small>${n(k)}</small></button>`).join("")}</div>` + (ONGLET === "etude" ? filtresEtude(d) : ONGLET === "plus15" ? noteRegle(d) : ONGLET === "plus25" ? noteRegle25(d) : ONGLET === "moins35" ? noteMoins35(d) : ONGLET === "categories" ? noteCategories(d) : ONGLET === "bestSelection" ? noteMatrice(d) : "") + noteFiltreChamp(d);
 }
 function rendu(d) {
   TOP = top20(d);

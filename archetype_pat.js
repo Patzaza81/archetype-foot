@@ -44,6 +44,14 @@ function ptAttendus(f) {         // buts attendus = moyenne des matchs passés a
   return `<div class="om-info pt-attendus">Buts attendus d'après ces matchs : <b>${ptE(f.domicile)} ${fr(a.dom, 2)}</b> – <b>${fr(a.ext, 2)} ${ptE(f.exterieur)}</b>, ` +
     `soit <b>${fr(a.total, 2)} buts</b> par match en moyenne.</div>`;
 }
+// Filtre du championnat sur le moins de 3,5 (Patrick, 14/12/2026, MODE TEST, filtre_championnat.py) : affiché seulement, rien n'est retiré.
+function ptFiltreChamp(p) {
+  const F = p && p.filtre_championnat; if (!F) return "";
+  const B = (PT_DONNEES && PT_DONNEES.filtre_championnat) || {}, s = B.seuil != null ? fr(B.seuil, 1) : "3,0";
+  if (F.garde == null) return `<div class="om-info">Filtre du championnat (test) : moyenne inconnue (moins de ${ptE(F.matchs_min)} matchs joués cette saison).</div>`;
+  return `<div class="om-info">Filtre du championnat (test) : ${ptE(F.competition || "championnat")} à <b>${fr(F.moyenne, 2)}</b> buts par match cette saison, ` +
+    `${F.garde ? `✅ <b>gardé</b> (moins de ${s})` : `⚠️ <b>écarté</b> (${s} ou plus)`}. Rien n'est retiré : la décision est comptée à part.</div>`;
+}
 function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux onglets et ses épreuves
   const P = (PT_DONNEES && PT_DONNEES.parametres) || {};
   const onglet = (o) => (o || []).map((k) => (k === "buts" ? "Buts" : k === "categories" ? "Onglet Catégories d'Analyse Verdict" : "Buts + points")).join(" et ");
@@ -58,11 +66,11 @@ function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux o
   }).join("") + (f.paris || []).filter((p) => p.categories_moins35).map((p) => {
     const c = p.categories_moins35 || {}, t = p.filtre_moins35;
     const base = `<b>${ptE(ptLibelle(p.marche))}</b> : pari de l'onglet Catégories d'Analyse Verdict (cote ${fr(c.cote)}, catégorie ${ptPct(c.taux, 1)}${c.verdict ? `, ${ptE(c.verdict.toLowerCase())}` : ""})`;
-    if (!t) return `<div class="om-info">${base}, qui passe toutes les épreuves de Robustes (au pire ${ptPct(p.taux, 1)}).</div>`;
+    if (!t) return `<div class="om-info">${base}, qui passe toutes les épreuves de Robustes (au pire ${ptPct(p.taux, 1)}).</div>` + ptFiltreChamp(p);
     const calc = Object.entries(t.ext_calculs || {}).filter(([, v]) => v != null).map(([k, v]) => `${ptE(k)} ${fr(v, 2)}`).join(" ; ");
     return `<div class="om-info">${base}, qui passe le filtre du −3,5 : ${ptE(f.domicile)} marque <b>${fr(t.dom_marque, 2)}</b> but par match à domicile ` +
       `(${fr(P.moins35_filtre && P.moins35_filtre.dom_marque_max, 1)} au plus) ; ${ptE(f.exterieur)} est attendu à <b>${fr(t.ext_attendus, 2)}</b> but au plus ` +
-      `(${fr(P.moins35_filtre && P.moins35_filtre.ext_attendus_max, 1)} au plus ; le plus haut de : ${calc}).</div>`;
+      `(${fr(P.moins35_filtre && P.moins35_filtre.ext_attendus_max, 1)} au plus ; le plus haut de : ${calc}).</div>` + ptFiltreChamp(p);
   }).join("");
   if (!cands.length) return etoiles;
   let h = etoiles + ptTable("Les pronostics retenus pour ce match", `Seuls les pronostics qui passent toutes les épreuves${P.moins35_filtre ? " (ou le filtre, pour le moins de 3,5 buts de l'onglet Catégories)" : ""} sont affichés. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
@@ -138,7 +146,7 @@ function ptChips(f, fin) {
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
     const star = p.etoile ? `<span class="pt-etoile" title="Plus de 1,5 buts de l'onglet Catégories d'Analyse Verdict" aria-label="Étoile : onglet Catégories">★</span> ` : "";
     const taux = p.etoile && !p.epreuves ? "onglet Catégories" : p.filtre_moins35 ? "onglet Catégories, filtré" : ptRobuste() ? "au pire " + ptPct(p.taux, 1) + (p.etoile || p.categories_moins35 ? " · onglet Catégories" : "") : ptPct(p.taux);
-    return `<span class="vf-cat-chip${p.etoile ? " pt-chip-etoile" : ""}" role="listitem"><span class="vf-cat-nom">${star}${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${taux}</span>${badge}</span>`;
+    return `<span class="vf-cat-chip${p.etoile ? " pt-chip-etoile" : ""}" role="listitem"><span class="vf-cat-nom">${star}${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${taux}${p.filtre_championnat && p.filtre_championnat.garde != null ? (p.filtre_championnat.garde ? " ✅" : " ⚠️") : ""}</span>${badge}</span>`;
   }).join("")}</div>`;
 }
 function ptCarte(f) {

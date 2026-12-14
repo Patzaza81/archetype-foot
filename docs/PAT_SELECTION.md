@@ -204,3 +204,7 @@ Deux changements, sans rien perdre ni réécrire :
 - **Carte d'Analyse Verdict écrite une fois par match** (`fiche.vf`, plus de la moitié du poids des lignes) : une nouvelle ligne du même
   match ne la recopie pas si elle est identique à la dernière écrite ; elle n'est réécrite que si elle change. La page reprend, pour
   chaque ligne, la dernière carte écrite avant elle (`suivi.cartes_effectives`). Les décisions, les paris et les bilans ne changent pas.
+
+## Filtre du championnat sur le moins de 3,5 (14/12/2026, mode test)
+
+Le moins de 3,5 de l'onglet Robustes porte aussi la décision du filtre du championnat (moyenne de buts par match du championnat, saison en cours, matchs déjà joués ; 3,0 ou plus = écarté), affichée seulement : rien n'est retiré du journal ni de la page. Voir `docs/FILTRE_CHAMPIONNAT_MOINS_3_5.md`.

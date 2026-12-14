@@ -702,6 +702,10 @@ if __name__ == "__main__":
         n = geler_selections(d)        # la page garde 7 jours ; le Top 20 et l'onglet Regles sont geles avant le coup d'envoi
         try: d["bilan_selections"] = bilan_selections()
         except RuntimeError as err: d["bilan_selections"] = {"erreur": str(err)}
+        try:                           # filtre du championnat sur le moins de 3,5 (Patrick, 14/12/2026, mode mesure) : gel avant le coup d'envoi, bilan, décision affichée sur chaque moins de 3,5
+            import filtre_championnat as FC
+            gel_fc = FC.pipeline(d, maint); FC.annoter_verdict(d); d["filtre_championnat"]["gel"] = gel_fc
+        except Exception as err: d["filtre_championnat"] = {"erreur": str(err)}
         ecrire_page(d); print(json.dumps({"matchs": d["nb_matchs"], "octets": os.path.getsize(PAGE), "selections_gelees": n, "releves_juste_prix": n_jp}, ensure_ascii=False))
     elif cmd == "regles":      # audit des regles par marche : gain de chaque regle sur les deux moities des journees (activer ou couper une regle reste une decision, dans config/verif_regles.json)
         import verif_regles as VR

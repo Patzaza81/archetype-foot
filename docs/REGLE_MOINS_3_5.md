@@ -43,3 +43,7 @@ Intervalle seul (ancienne) contre intervalle + règle 3,1 (nouvelle), moins de 3
 | Total | 76,0 % (47 418) | 76,3 % (43 447) | +0,3 pt | 3 971, 72,7 % gagnants |
 
 Seuil 3,1 retenu par Patrick (« Fusionne avec 3.1 »). Script : `etudes/moins35_2026_11/compare_ancienne_nouvelle.py`.
+
+## Filtre du championnat (14/12/2026, mode test)
+
+En plus de cette règle, chaque moins de 3,5 affiché porte la décision du filtre du championnat (3,0 buts par match ou plus = écarté), seulement affichée et comptée à part. Voir `docs/FILTRE_CHAMPIONNAT_MOINS_3_5.md`.
