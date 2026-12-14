@@ -64,6 +64,34 @@ coup d'envoi). Réglage `variantes.robustes.etoile_categories` (version « 2026-
 - Bilan : compté dans Robustes ET à part (`bilan.etoiles`, ligne « ★ Plus de 1,5 buts de l'onglet Catégories »).
 - Page : étoile ★ dorée sur le pari et son cadre ; texte « onglet Catégories » à la place du « au pire » quand il n'a pas d'épreuve.
 
+### Moins de 3,5 buts de l'onglet Catégories, passé aux épreuves (Patrick, 14/12/2026)
+
+« On va exploiter le bon taux de réussite du marché −3,5 buts de Catégories : tu récupères les −3,5 proposés par l'onglet Catégories, tu
+les passes au test de l'échantillon, tu gardes ce qui passe ; si on obtient un meilleur pourcentage, tu les ajoutes dans l'onglet Robustes. »
+Réglage `variantes.robustes.moins35_categories` (version « 2026-12-14 … + moins 3,5 Categories ») ; code `robuste.tester`, `suivi.moins35`.
+
+- Le moins de 3,5 buts n'est pas un des 10 marchés de la matrice. Quand l'onglet Catégories d'Analyse Verdict le propose pour un match
+  (`total_moins_3.5`, lu par `suivi.matchs_verdict`), il passe les épreuves 1 à 5 de Robustes sur le profil du match (les deux profils,
+  retrait d'un match gagnant, avant et depuis 2016, voisins à ±0,1, matchs de la carte des deux équipes). L'épreuve 6 (X1) ne le concerne pas.
+- Il entre dans Robustes seulement s'il les réussit TOUTES (chacune au-dessus de 70 %), avec la cote de l'onglet Catégories ; affiché =
+  sa pire épreuve, marque « onglet Catégories ». Le test est toujours montré dans les candidats du match, même quand il échoue.
+- Sans profil Pat sélection (moins de 5 matchs au même lieu) : pas de test, il n'entre pas. Page Analyse Verdict illisible lors d'un passage :
+  le pari Catégories déjà gelé reste candidat et est testé à nouveau.
+- Bilan : compté dans Robustes, dans la ligne du marché « Moins de 3,5 buts », et à part (`bilan.moins35_categories`).
+
+Mesure qui a décidé (paris −3,5 de l'onglet Catégories gelés avant le coup d'envoi, matchs terminés, 25/11 au 13/12/2026, épreuves
+calculées sur les seuls matchs passés avant chaque match) :
+
+| Paris −3,5 de l'onglet Catégories | Paris | Gagnés | Réussite |
+|---|---|---|---|
+| Tous | 275 | 206 | 74,9 % |
+| Passent toutes les épreuves | 44 | 34 | 77,3 % |
+| Échouent à au moins une épreuve | 218 | 162 | 74,3 % |
+| Sans profil Pat sélection | 13 | 10 | 76,9 % |
+
+Le test garde 44 paris sur 262 testables et gagne 2,4 points sur l'ensemble : l'écart est petit et la période courte (19 jours) ; le bilan
+réel à part dira s'il tient.
+
 ## La règle
 
 0. **Périmètre** : tous les matchs à venir de l'archive (Patrick, 12/12/2026 ; un essai du même jour limité à l'onglet Catégories

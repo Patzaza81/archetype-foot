@@ -14,6 +14,10 @@ Candidats : les marchés admis dans l'onglet « Buts » OU dans l'onglet « Buts
    se déplace a pris AU PLUS `x1_points_ext_max` (0,8) point par match à l'extérieur (profil de la carte). Pas un taux : une limite. Rejeu
    2012-2026 sur 79 748 matchs (Football-Data) : un X1 retenu réussit 2 à 3 points de plus sous cette limite, dans les trois périodes testées.
 Classement : la PIRE réussite sur toutes les épreuves. La cote n'entre dans aucune épreuve (seulement l'admission des deux onglets, 1,26).
+
+Moins de 3,5 buts de l'onglet Catégories (Patrick, 14/12/2026, réglage `moins35_categories`) : ce marché n'est pas dans les deux onglets ;
+quand l'onglet Catégories d'Analyse Verdict le propose, il passe les épreuves 1 à 5 ci-dessus (`tester`) et entre dans Robustes s'il les
+réussit TOUTES. Sans profil Pat sélection (moins de 5 matchs au même lieu), il ne peut pas être testé et n'entre pas.
 """
 from __future__ import annotations
 
@@ -24,7 +28,9 @@ from . import matrice as M
 # résultat de chaque marché, en vecteurs (h = buts de l'équipe qui reçoit, a = buts de l'équipe qui se déplace) ; mêmes règles que M.MARCHES
 VECTEURS = {"victoire_dom": lambda h, a: h > a, "x1_plus15": lambda h, a: (h >= a) & (h + a >= 2), "x1_moins45": lambda h, a: (h >= a) & (h + a <= 4),
             "plus25": lambda h, a: h + a >= 3, "plus15": lambda h, a: h + a >= 2, "dc_x1": lambda h, a: h >= a, "dc_x2": lambda h, a: a >= h,
-            "btts": lambda h, a: (h > 0) & (a > 0), "dom_plus15": lambda h, a: h >= 2, "ext_plus15": lambda h, a: a >= 2}
+            "btts": lambda h, a: (h > 0) & (a > 0), "dom_plus15": lambda h, a: h >= 2, "ext_plus15": lambda h, a: a >= 2,
+            "moins35": lambda h, a: h + a <= 3}                 # moins de 3,5 buts : seulement pour les paris de l'onglet Catégories (`tester`)
+MOINS35 = "moins35"
 COURT = {"dom_marque": "buts marqués à domicile", "dom_encaisse": "buts encaissés à domicile", "ext_marque": "buts marqués à l'extérieur",
          "ext_encaisse": "buts encaissés à l'extérieur", "dom_points": "points à domicile", "ext_points": "points à l'extérieur"}
 
@@ -109,3 +115,16 @@ def evaluer(x: dict, hist: M.Historique, P: dict) -> dict | None:
             r["admis"] = bool(r["retenu"] and r["cote"] is not None and r["cote"] >= P["cote_min"])
         marches.append(r)
     return {**ep, "marches": marches, "paris": [r["marche"] for r in marches if r["admis"]]}
+
+
+def tester(x: dict, hist: M.Historique, P: dict, m: str, profil: dict) -> dict:
+    """Épreuves 1 à 5 pour un marché venu d'ailleurs (le moins de 3,5 buts de l'onglet Catégories). `profil` = celui de `evaluer`.
+    -> {taux (pire épreuve), pire, echecs, epreuves, passe}."""
+    H, A = M.listes_carte(x)
+    E = epreuves(hist, profil, x["date"], m, H, A, P, (x["domicile"], x["exterieur"]))
+    notes = [e for e in E if e["taux"] is not None]
+    if not notes:
+        return {"taux": None, "pire": None, "echecs": ["Aucun match passé au même profil"], "epreuves": E, "passe": False}
+    pire = min(notes, key=lambda e: e["taux"])
+    echecs = [e["epreuve"] for e in notes if e["taux"] <= P["seuil"]]
+    return {"taux": pire["taux"], "pire": pire["epreuve"], "echecs": echecs, "epreuves": E, "passe": not echecs}
