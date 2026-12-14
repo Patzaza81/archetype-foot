@@ -1,60 +1,52 @@
 {
-  "genere_le": "2026-12-14T13:50:46.316003+00:00",
+  "genere_le": "2026-12-14T20:48:36.953771+00:00",
   "statut": "PRODUCTION_PARALLELE",
   "moteur_actif": "moteur_v2_6_10",
   "moteur_candidat": "moteur_v3",
   "regle_promotion": "Aucune promotion automatique : la V3 doit démontrer un avantage réel sur des données hors échantillon.",
   "v2": {
-    "matchs_avec_selection": 42,
-    "choix": 66,
+    "matchs_avec_selection": 25,
+    "choix": 38,
     "marches": {
-      "buts_equipe_exterieur_1.5_under": 9,
-      "buts_equipe_domicile_0.5_over": 5,
-      "buts_equipe_domicile_1.5_under": 5,
-      "handicap_domicile_1.5": 5,
-      "handicap_exterieur_1.5": 4,
-      "over_under_total_2.5_over": 4,
-      "over_under_total_3.5_under": 4,
-      "1x2_domicile": 3,
-      "buts_equipe_exterieur_0.5_over": 3,
-      "cage_inviolee_exterieur": 3,
-      "handicap_domicile_0.5": 3,
+      "buts_equipe_exterieur_1.5_under": 5,
+      "buts_equipe_domicile_0.5_over": 4,
+      "buts_equipe_domicile_1.5_under": 4,
+      "handicap_domicile_1.5": 3,
       "over_under_total_4.5_under": 3,
-      "1x2_nul": 2,
-      "buts_equipe_domicile_0.5_under": 2,
-      "buts_equipe_domicile_1.5_over": 2,
-      "over_under_total_2.5_under": 2,
-      "1x2_exterieur": 1,
+      "btts_oui": 2,
+      "buts_equipe_exterieur_0.5_over": 2,
+      "cage_inviolee_exterieur": 2,
+      "handicap_exterieur_1.5": 2,
+      "over_under_total_3.5_under": 2,
+      "1x2_domicile": 1,
+      "1x2_nul": 1,
       "btts_non": 1,
-      "btts_oui": 1,
+      "buts_equipe_domicile_0.5_under": 1,
+      "buts_equipe_domicile_1.5_over": 1,
       "double_chance_1X": 1,
+      "handicap_domicile_0.5": 1,
       "over_under_total_1.5_over": 1,
-      "over_under_total_3.5_over": 1,
       "over_under_total_5.5_under": 1
     }
   },
   "v3": {
-    "matchs_avec_selection": 15,
-    "choix": 18,
+    "matchs_avec_selection": 8,
+    "choix": 8,
     "marches": {
-      "over_under_total_3.5_under": 7,
-      "1x2_domicile": 2,
-      "buts_equipe_exterieur_1.5_under": 2,
-      "over_under_total_2.5_over": 2,
-      "buts_equipe_domicile_1.5_over": 1,
-      "handicap3_domicile_1_1": 1,
+      "over_under_total_3.5_under": 4,
+      "double_chance_12": 1,
       "handicap_exterieur_1.5": 1,
-      "over_under_total_2.5_under": 1,
-      "over_under_total_4.5_under": 1
+      "over_under_total_1.5_over": 1,
+      "over_under_total_2.5_under": 1
     }
   },
   "comparaison": {
-    "matchs_communs": 110,
-    "matchs_v2_seulement": 113,
+    "matchs_communs": 84,
+    "matchs_v2_seulement": 141,
     "matchs_v3_seulement": 0,
-    "accord_marche": 6,
-    "divergence_marche": 39,
-    "taux_accord_sur_matchs_communs": 0.0545,
+    "accord_marche": 3,
+    "divergence_marche": 25,
+    "taux_accord_sur_matchs_communs": 0.0357,
     "accords": [
       {
         "match_id": "id:1d61xm6q0nhtnivlhfha0hmvo",
@@ -63,27 +55,9 @@
         ]
       },
       {
-        "match_id": "id:1n8q8fblose0n3n03xmky1c7o",
-        "marches_communs": [
-          "over_under_total_3.5_under"
-        ]
-      },
-      {
         "match_id": "id:4f5z58z2ceeb3x2z9ury1wjys",
         "marches_communs": [
           "over_under_total_3.5_under"
-        ]
-      },
-      {
-        "match_id": "id:8ct6z28znod0qcmcwtt2cw55g",
-        "marches_communs": [
-          "buts_equipe_exterieur_1.5_under"
-        ]
-      },
-      {
-        "match_id": "id:9gvp1wt9ledtrmlym6walx8gk",
-        "marches_communs": [
-          "buts_equipe_exterieur_1.5_under"
         ]
       },
       {
@@ -110,14 +84,6 @@
         "v3": []
       },
       {
-        "match_id": "id:1mt6azmw53a45i6cqx12rcx78",
-        "v2": [
-          "1x2_exterieur",
-          "over_under_total_2.5_over"
-        ],
-        "v3": []
-      },
-      {
         "match_id": "id:260f7i3kkza2hsknxk8dyj1uc",
         "v2": [
           "buts_equipe_exterieur_0.5_over"
@@ -132,53 +98,16 @@
         "v3": []
       },
       {
-        "match_id": "id:4evqxu5qh73093uzz5nyk9g5w",
-        "v2": [
-          "handicap_exterieur_1.5"
-        ],
-        "v3": [
-          "over_under_total_4.5_under"
-        ]
-      },
-      {
-        "match_id": "id:4rj7fteb7ju9lo5t5i6mei9ec",
-        "v2": [
-          "buts_equipe_domicile_1.5_over",
-          "over_under_total_2.5_over",
-          "over_under_total_3.5_over"
-        ],
-        "v3": []
-      },
-      {
-        "match_id": "id:5a6t8wvxzcq8q9wrbowi0r11w",
-        "v2": [
-          "handicap_domicile_1.5",
-          "over_under_total_2.5_under"
-        ],
-        "v3": []
-      },
-      {
         "match_id": "id:82ek4pdfb6mxagpfaboj3kbh0",
-        "v2": [
-          "buts_equipe_exterieur_0.5_over"
-        ],
+        "v2": [],
         "v3": [
-          "1x2_domicile",
-          "buts_equipe_domicile_1.5_over"
+          "over_under_total_1.5_over"
         ]
       },
       {
-        "match_id": "id:8myhqbctc8ehc5epmnycgv40k",
+        "match_id": "id:8hmzgt5ubjnddxgodcrzsnyfo",
         "v2": [
-          "handicap_domicile_0.5",
-          "handicap_domicile_1.5"
-        ],
-        "v3": []
-      },
-      {
-        "match_id": "id:8nadrb82x291hx6so5nvq5fys",
-        "v2": [
-          "buts_equipe_exterieur_1.5_under"
+          "btts_oui"
         ],
         "v3": []
       },
@@ -200,7 +129,8 @@
       {
         "match_id": "id:8szxbymg7bdwgwzuhvwu8nk7o",
         "v2": [
-          "handicap_domicile_1.5"
+          "handicap_domicile_1.5",
+          "over_under_total_4.5_under"
         ],
         "v3": []
       },
@@ -215,44 +145,6 @@
         "match_id": "id:8u98w3i9nlon74caqjk670qok",
         "v2": [
           "buts_equipe_domicile_1.5_under"
-        ],
-        "v3": []
-      },
-      {
-        "match_id": "id:8ugvtrocx8k0nfwaokc1nb4es",
-        "v2": [],
-        "v3": [
-          "over_under_total_2.5_over"
-        ]
-      },
-      {
-        "match_id": "id:99toid7d8ovhxtpifyweoy0b8",
-        "v2": [
-          "buts_equipe_domicile_0.5_over",
-          "over_under_total_4.5_under"
-        ],
-        "v3": []
-      },
-      {
-        "match_id": "id:9qrp07vi4gwfynls7qlaoep04",
-        "v2": [
-          "over_under_total_2.5_over"
-        ],
-        "v3": []
-      },
-      {
-        "match_id": "id:a50a2ldwegikzcaax6yyjpvdg",
-        "v2": [
-          "buts_equipe_domicile_0.5_over",
-          "over_under_total_2.5_over"
-        ],
-        "v3": []
-      },
-      {
-        "match_id": "id:acpslcyi8w158q6brbg7p2jv8",
-        "v2": [
-          "buts_equipe_domicile_1.5_under",
-          "handicap_exterieur_1.5"
         ],
         "v3": []
       },
@@ -276,13 +168,6 @@
         "v2": [],
         "v3": [
           "over_under_total_2.5_under"
-        ]
-      },
-      {
-        "match_id": "id:d9f8fznmj715y2mqzsp0v6mfo",
-        "v2": [],
-        "v3": [
-          "1x2_domicile"
         ]
       },
       {
@@ -338,15 +223,6 @@
         "v3": []
       },
       {
-        "match_id": "id:dg1wndoz685ikdn16sq901xxw",
-        "v2": [
-          "over_under_total_2.5_under"
-        ],
-        "v3": [
-          "over_under_total_3.5_under"
-        ]
-      },
-      {
         "match_id": "id:di28vnnxyrrnkapdvfoqb1c0k",
         "v2": [
           "buts_equipe_domicile_1.5_under"
@@ -357,19 +233,10 @@
       },
       {
         "match_id": "id:e5e6rk47ec7smtsea2opch5hw",
-        "v2": [
-          "1x2_domicile"
-        ],
+        "v2": [],
         "v3": [
-          "over_under_total_2.5_over"
+          "double_chance_12"
         ]
-      },
-      {
-        "match_id": "id:e5qitdioglfsfnmvz19y04gt0",
-        "v2": [
-          "1x2_domicile"
-        ],
-        "v3": []
       },
       {
         "match_id": "id:ehqix36eybpnqfhpfozwi87o",
@@ -383,18 +250,9 @@
         ]
       },
       {
-        "match_id": "id:em3ebh5x8bfsydclewdxfsmxg",
-        "v2": [
-          "buts_equipe_domicile_0.5_under",
-          "cage_inviolee_exterieur",
-          "over_under_total_3.5_under"
-        ],
-        "v3": []
-      },
-      {
         "match_id": "id:n334ex2u4h8osw034m7q7tas",
         "v2": [
-          "buts_equipe_exterieur_1.5_under",
+          "buts_equipe_domicile_0.5_over",
           "handicap_domicile_1.5"
         ],
         "v3": []
