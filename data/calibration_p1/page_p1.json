@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-14T06:05:52Z",
+ "genere_le": "2026-12-14T08:23:36Z",
  "source": "journal gele data/calibration_p1/parallele/journal.jsonl + scores data/archive_test",
  "mode": "parallele",
  "calibration": {
@@ -9,9 +9,9 @@
   "texte": "Aucune correction validee : P1 calibre = P1 original."
  },
  "journal": {
-  "lignes": 1503,
+  "lignes": 1505,
   "anomalies": [],
-  "derniere_empreinte": "4a4aea6684305f0fcb45d20aef09a4be780b1c7c9ee59dee510f1fa0c886b862"
+  "derniere_empreinte": "f69b13d51a29d2bb037f24f3c4813175f8bb01ade217bf05a4c34c57ee15614a"
  },
  "apprentissage": {
   "matchs_termines": 1413,
@@ -657400,6 +657400,880 @@
       "domicile": false,
       "marques": 1,
       "encaisses": 4
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
+   "match_id": "4g6lht594f1yf6cjlynx6cj6c",
+   "date": "2026-12-17",
+   "coup_d_envoi_utc": "2026-12-17T19:00:00Z",
+   "competition": "Pologne : Ekstraklasa",
+   "division": "POL",
+   "domicile": "Wisla Plock SA",
+   "exterieur": "Lech Poznan",
+   "p1_original": {
+    "dom": 0.2684801977730773,
+    "nul": 0.2528289595230772,
+    "ext": 0.4786908427038456,
+    "o15": 0.7429554768421895,
+    "o25": 0.4951528605422453,
+    "o35": 0.275892795646818,
+    "btts": 0.526024477963862
+   },
+   "p1_calibre": {
+    "dom": 0.2684801977730773,
+    "nul": 0.2528289595230772,
+    "ext": 0.4786908427038456,
+    "o15": 0.7429554768421895,
+    "o25": 0.4951528605422453,
+    "o35": 0.275892795646818,
+    "btts": 0.526024477963862
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.098878417037934,
+    "buts_attendus_ext": 1.555573761506033,
+    "k": 20,
+    "demi_vie_jours": 730,
+    "matchs_anterieurs_dom": 118,
+    "matchs_anterieurs_ext": 186,
+    "fd_dom": "Wisla Plock",
+    "fd_ext": "Lech Poznan"
+   },
+   "gele_le": "2026-12-14T08:23:25Z",
+   "empreinte": "f69b13d51a29d2bb037f24f3c4813175f8bb01ade217bf05a4c34c57ee15614a",
+   "mode": "parallele",
+   "n_historique_competition": 1681,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.724107204353182,
+     "cote": 1.52,
+     "valeur": 0.1006429506168367
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Wisla Plock SA",
+      "p1": 0.2684801977730773,
+      "cote": 3.8,
+      "valeur": 0.020224751537693653
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.2528289595230772,
+      "cote": 3.84,
+      "valeur": -0.02913679543138359
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Lech Poznan",
+      "p1": 0.4786908427038456,
+      "cote": 1.86,
+      "valeur": -0.10963503257084717
+     },
+     {
+      "cle": "1N",
+      "libelle": "Wisla Plock SA ou match nul",
+      "p1": 0.5213091572961546,
+      "cote": 1.88,
+      "valeur": -0.019938784283229483
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Lech Poznan",
+      "p1": 0.7315198022269228,
+      "cote": 1.28,
+      "valeur": -0.06365465314953878
+     },
+     {
+      "cle": "12",
+      "libelle": "Wisla Plock SA ou Lech Poznan (pas de nul)",
+      "p1": 0.747171040476923,
+      "cote": 1.28,
+      "valeur": -0.04362106818953859
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7429554768421895,
+      "cote": 1.17,
+      "valeur": -0.13074209209463827
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.25704452315781046,
+      "cote": 4.66,
+      "valeur": 0.1978274779153968
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.4951528605422453,
+      "cote": 1.58,
+      "valeur": -0.21765848034325241
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.5048471394577547,
+      "cote": 2.29,
+      "valeur": 0.15609994935825844
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.275892795646818,
+      "cote": 2.43,
+      "valeur": -0.32958050657823224
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.724107204353182,
+      "cote": 1.52,
+      "valeur": 0.1006429506168367
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.526024477963862,
+      "cote": 1.54,
+      "valeur": -0.18992230393565257
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.473975522036138,
+      "cote": 2.31,
+      "valeur": 0.0948834559034788
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 3.8,
+    "N": 3.84,
+    "2": 1.86,
+    "1N": 1.88,
+    "N2": 1.28,
+    "12": 1.28,
+    "o15+": 1.17,
+    "o15-": 4.66,
+    "o25+": 1.58,
+    "o25-": 2.29,
+    "o35+": 2.43,
+    "o35-": 1.52,
+    "btts+": 1.54,
+    "btts-": 2.31
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-12-07",
+      "adversaire": "Slask Wroclaw",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-22",
+      "adversaire": "Legia",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Piast Gliwice",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-19",
+      "adversaire": "Radomiak Radom",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Cracovia",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-28",
+      "adversaire": "Korona Kielce",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-07-31",
+      "adversaire": "Widzew Lodz",
+      "marques": 0,
+      "encaisses": 0
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-12-05",
+      "adversaire": "Motor Lublin",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-22",
+      "adversaire": "GKS Katowice",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Legia",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Slask Wroclaw",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Gornik Zabrze",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Widzew Lodz",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-01",
+      "adversaire": "Wieczysta Krakow",
+      "marques": 2,
+      "encaisses": 1
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-11-27",
+      "adversaire": "Gornik Zabrze",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-06",
+      "adversaire": "Motor Lublin",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Jagiellonia",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-09",
+      "adversaire": "Wieczysta Krakow",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Zaglebie",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-07",
+      "adversaire": "Pogon Szczecin",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "GKS Katowice",
+      "marques": 0,
+      "encaisses": 5
+     },
+     {
+      "date": "2026-08-07",
+      "adversaire": "Wisla",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-07-26",
+      "adversaire": "Rakow",
+      "marques": 2,
+      "encaisses": 1
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-29",
+      "adversaire": "Pogon Szczecin",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-08",
+      "adversaire": "Zaglebie",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Wisla",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-18",
+      "adversaire": "Korona Kielce",
+      "marques": 6,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Radomiak Radom",
+      "marques": 5,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-06",
+      "adversaire": "Rakow",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-03",
+      "adversaire": "Jagiellonia",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Piast Gliwice",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-07-25",
+      "adversaire": "Cracovia",
+      "marques": 0,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-05-23",
+      "domicile": false,
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2025-11-30",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2023-02-11",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2022-07-31",
+      "domicile": false,
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2022-04-16",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2021-10-22",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 4
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
+   "match_id": "2l7zh2rbmsq4tcl116473rlsk",
+   "date": "2026-12-17",
+   "coup_d_envoi_utc": "2026-12-17T20:00:00Z",
+   "competition": "Angleterre : League Two",
+   "division": "E3",
+   "domicile": "Crewe",
+   "exterieur": "Salford",
+   "p1_original": {
+    "dom": 0.3973239152150898,
+    "nul": 0.26260158141716267,
+    "ext": 0.3400745033677475,
+    "o15": 0.7349804834097212,
+    "o25": 0.4846526593943551,
+    "o35": 0.2666759383144576,
+    "btts": 0.530626280789421
+   },
+   "p1_calibre": {
+    "dom": 0.3973239152150898,
+    "nul": 0.26260158141716267,
+    "ext": 0.3400745033677475,
+    "o15": 0.7349804834097212,
+    "o25": 0.4846526593943551,
+    "o35": 0.2666759383144576,
+    "btts": 0.530626280789421
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.3674026416819682,
+    "buts_attendus_ext": 1.244892518921319,
+    "k": 40,
+    "demi_vie_jours": 730,
+    "matchs_anterieurs_dom": 202,
+    "matchs_anterieurs_ext": 248,
+    "fd_dom": "Crewe",
+    "fd_ext": "Salford"
+   },
+   "gele_le": "2026-12-14T08:23:25Z",
+   "empreinte": "0c432d4b7ba9aa4375d165faecf9245110fab1a85c91cf023911afc1139694e5",
+   "mode": "parallele",
+   "n_historique_competition": 2973,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.7333240616855424,
+     "cote": 1.44,
+     "valeur": 0.05598664882718096
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Crewe",
+      "p1": 0.3973239152150898,
+      "cote": 2.98,
+      "valeur": 0.1840252673409677
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.26260158141716267,
+      "cote": 3.56,
+      "valeur": -0.06513837015490087
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Salford",
+      "p1": 0.3400745033677475,
+      "cote": 2.16,
+      "valeur": -0.26543907272566525
+     },
+     {
+      "cle": "1N",
+      "libelle": "Crewe ou match nul",
+      "p1": 0.6599254966322525,
+      "cote": 1.59,
+      "valeur": 0.04928153964528148
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Salford",
+      "p1": 0.6026760847849102,
+      "cote": 1.35,
+      "valeur": -0.1863872855403712
+     },
+     {
+      "cle": "12",
+      "libelle": "Crewe ou Salford (pas de nul)",
+      "p1": 0.7373984185828373,
+      "cote": 1.28,
+      "valeur": -0.05613002421396829
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7349804834097212,
+      "cote": 1.19,
+      "valeur": -0.12537322474243184
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.2650195165902788,
+      "cote": 4.22,
+      "valeur": 0.11838236001097635
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.4846526593943551,
+      "cote": 1.65,
+      "valeur": -0.20032311199931419
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.5153473406056449,
+      "cote": 2.12,
+      "valeur": 0.0925363620839672
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.2666759383144576,
+      "cote": 2.6,
+      "valeur": -0.30664256038241033
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.7333240616855424,
+      "cote": 1.44,
+      "valeur": 0.05598664882718096
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.530626280789421,
+      "cote": 1.53,
+      "valeur": -0.18814179039218593
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.469373719210579,
+      "cote": 2.23,
+      "valeur": 0.0467033938395911
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 2.98,
+    "N": 3.56,
+    "2": 2.16,
+    "1N": 1.59,
+    "N2": 1.35,
+    "12": 1.28,
+    "o15+": 1.19,
+    "o15-": 4.22,
+    "o25+": 1.65,
+    "o25-": 2.12,
+    "o35+": 2.6,
+    "o35-": 1.44,
+    "btts+": 1.53,
+    "btts-": 2.23
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-11-28",
+      "adversaire": "Grimsby",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-14",
+      "adversaire": "Newport County",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Barnet",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Rochdale",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Bristol Rvs",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Shrewsbury",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "York",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-01",
+      "adversaire": "Walsall",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Northampton",
+      "marques": 1,
+      "encaisses": 0
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-12-05",
+      "adversaire": "Tranmere",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-21",
+      "adversaire": "Accrington",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-26",
+      "adversaire": "Walsall",
+      "marques": 4,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-20",
+      "adversaire": "Bristol Rvs",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Cheltenham",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-26",
+      "adversaire": "Oldham",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Rotherham",
+      "marques": 3,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-29",
+      "adversaire": "Shrewsbury",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-15",
+      "adversaire": "Barnet",
+      "marques": 1,
+      "encaisses": 3
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-12-01",
+      "adversaire": "Accrington",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-21",
+      "adversaire": "Gillingham",
+      "marques": 3,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Chesterfield",
+      "marques": 1,
+      "encaisses": 5
+     },
+     {
+      "date": "2026-10-20",
+      "adversaire": "Exeter",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Swindon",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-26",
+      "adversaire": "Rotherham",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Colchester",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-29",
+      "adversaire": "Port Vale",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-15",
+      "adversaire": "Crawley Town",
+      "marques": 1,
+      "encaisses": 0
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-11-28",
+      "adversaire": "Gillingham",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-14",
+      "adversaire": "Northampton",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Exeter",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Crawley Town",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-03",
+      "adversaire": "Fleetwood Town",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Swindon",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Port Vale",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-01",
+      "adversaire": "Newport County",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Chesterfield",
+      "marques": 0,
+      "encaisses": 1
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-04-06",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2025-08-02",
+      "domicile": false,
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2025-03-08",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2024-10-19",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2024-01-27",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2023-10-07",
+      "domicile": false,
+      "marques": 2,
+      "encaisses": 4
+     },
+     {
+      "date": "2023-03-10",
+      "domicile": true,
+      "marques": 4,
+      "encaisses": 3
+     },
+     {
+      "date": "2022-08-13",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 3
      }
     ]
    },
