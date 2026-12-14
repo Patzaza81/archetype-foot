@@ -64,6 +64,35 @@ coup d'envoi). Réglage `variantes.robustes.etoile_categories` (version « 2026-
 - Bilan : compté dans Robustes ET à part (`bilan.etoiles`, ligne « ★ Plus de 1,5 buts de l'onglet Catégories »).
 - Page : étoile ★ dorée sur le pari et son cadre ; texte « onglet Catégories » à la place du « au pire » quand il n'a pas d'épreuve.
 
+### Moins de 3,5 buts de l'onglet Catégories, FILTRÉ (Patrick, 14/12/2026)
+
+« Trouve un moyen de filtrer les mauvais pronostics −3,5 buts de Catégories ; tu peux utiliser le calcul du nombre de buts attendus par
+match qu'utilise déjà Robustes, ajouter une marge pour le rendre plus robuste, t'appuyer aussi sur l'étude qu'on vient de faire. » puis
+« Mets-le dans Robustes. » Réglage `variantes.robustes.moins35_filtre` ; code `robuste.filtre_moins35`, `suivi.moins35_filtre`.
+
+Le moins de 3,5 buts proposé par l'onglet Catégories entre dans Robustes si les DEUX conditions sont vraies :
+1. l'équipe qui reçoit marque au plus `dom_marque_max` (1,4) but par match à domicile : valeur `hM` de la fiche Catégories (l'étude des
+   défaites : 78 % de réussite à 1,4 ou moins, 65 % au-dessus, sur les deux moitiés de la période) ;
+2. l'équipe qui se déplace est attendue à au plus `ext_attendus_max` (1,3) but. Marge : on prend le PLUS HAUT de trois calculs — buts
+   attendus des matchs passés au profil « Buts », au profil « Buts + points », et (ses buts marqués à l'extérieur + buts encaissés à domicile
+   par l'équipe qui reçoit) / 2.
+
+Sans profil Pat sélection ou sans `hM` : il n'entre pas. Cote = celle de l'onglet Catégories (pas d'épreuve, pas de cote minimale ajoutée).
+Toujours montré dans les candidats du match (raison du refus) ; bilan compté dans Robustes et à part (`bilan.moins35_categories`).
+
+Mesure (paris −3,5 de l'onglet Catégories gelés avant le coup d'envoi, matchs terminés ; seuils choisis sur 25/11-04/12, vérifiés sur la suite) :
+
+| Période | −3,5 Catégories sans filtre | Avec le filtre (étude) |
+|---|---|---|
+| 25/11 → 04/12 | 77 % | 84 % (31/37) |
+| 05/12 → 13/12 | 74 % | 85 % (41/48) |
+| 12/12 | 72 % (31/43) | 90 % (9/10) |
+| 13/12 | 86 % (19/22) | 89 % (8/9) |
+
+Rejeu du code tel qu'il tourne (plus strict : hM ou profil inconnu = refusé) : 65 gagnés sur 78 (83 %) contre 75 % pour tous.
+Historique Football-Data depuis 2016 (4 930 matchs, sans le tri de Catégories) : le même filtre fait passer le moins de 3,5 de 72 % à 76 % ;
+l'effet réel sera sans doute plus petit que sur les paris de Catégories. À juger sur son bilan réel à part.
+
 ### Moins de 3,5 buts de l'onglet Catégories, passé aux épreuves (Patrick, 14/12/2026) — COUPÉ le jour même
 
 **Coupé le 14/12/2026 (Patrick)** : réglage `moins35_categories` à `false`. Raison : du 25/11 au 11/12, les −3,5 qui passaient les épreuves

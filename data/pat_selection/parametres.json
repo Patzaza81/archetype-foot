@@ -61,9 +61,14 @@
     "dom_points",
     "ext_points"
    ],
-   "version": "2026-12-14 robustes + etoile Categories + points ext X1 + filtre plus 1,5 (moins 3,5 Categories coupe)",
+   "version": "2026-12-14 robustes + etoile Categories + points ext X1 + filtre plus 1,5 + moins 3,5 Categories filtre",
    "etoile_categories": true,
    "moins35_categories": false,
+   "moins35_filtre": {
+    "dom_marque_max": 1.4,
+    "ext_attendus_max": 1.3,
+    "regle": "Patrick, 14/12/2026 : moins de 3,5 de l'onglet Catégories gardé si l'équipe qui reçoit marque au plus 1,4 but par match à domicile (fiche Catégories) et si l'équipe qui se déplace est attendue à au plus 1,3 but (plus haut de trois calculs : profil Buts, profil Buts + points, moyenne de ses buts marqués dehors et des buts encaissés à domicile par l'équipe qui reçoit)"
+   },
    "marches_x1": [
     "victoire_dom",
     "dc_x1",

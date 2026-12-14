@@ -18,6 +18,11 @@ Classement : la PIRE réussite sur toutes les épreuves. La cote n'entre dans au
 Moins de 3,5 buts de l'onglet Catégories (Patrick, 14/12/2026, réglage `moins35_categories`) : ce marché n'est pas dans les deux onglets ;
 quand l'onglet Catégories d'Analyse Verdict le propose, il passe les épreuves 1 à 5 ci-dessus (`tester`) et entre dans Robustes s'il les
 réussit TOUTES. Sans profil Pat sélection (moins de 5 matchs au même lieu), il ne peut pas être testé et n'entre pas.
+COUPÉ le 14/12/2026 (Patrick) : `tester` reste, il n'est plus appelé en production.
+REMPLACÉ le 14/12/2026 (Patrick) par un FILTRE (`filtre_moins35`, réglage `moins35_filtre`) : le moins de 3,5 de l'onglet Catégories entre si
+l'équipe qui reçoit marque au plus 1,4 but par match à domicile (hM de la fiche Catégories) ET si l'équipe qui se déplace est attendue à au
+plus 1,3 but, en prenant le PLUS HAUT de trois calculs (la marge) : moyenne des matchs du même profil « Buts », du même profil « Buts + points »,
+et (ses buts marqués à l'extérieur + buts encaissés à domicile par l'équipe qui reçoit) / 2.
 """
 from __future__ import annotations
 
@@ -114,7 +119,7 @@ def evaluer(x: dict, hist: M.Historique, P: dict) -> dict | None:
             r.update(taux=pire["taux"], pire=pire["epreuve"], echecs=echecs, epreuves=E, retenu=not echecs)
             r["admis"] = bool(r["retenu"] and r["cote"] is not None and r["cote"] >= P["cote_min"])
         marches.append(r)
-    return {**ep, "marches": marches, "paris": [r["marche"] for r in marches if r["admis"]]}
+    return {**ep, "attendus_buts": eb.get("attendus"), "marches": marches, "paris": [r["marche"] for r in marches if r["admis"]]}
 
 
 def tester(x: dict, hist: M.Historique, P: dict, m: str, profil: dict) -> dict:
@@ -128,3 +133,28 @@ def tester(x: dict, hist: M.Historique, P: dict, m: str, profil: dict) -> dict:
     pire = min(notes, key=lambda e: e["taux"])
     echecs = [e["epreuve"] for e in notes if e["taux"] <= P["seuil"]]
     return {"taux": pire["taux"], "pire": pire["epreuve"], "echecs": echecs, "epreuves": E, "passe": not echecs}
+
+
+def _fr(v: float) -> str:
+    return f"{v:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
+def filtre_moins35(e: dict, hM: float | None, F: dict) -> dict:
+    """Filtre du moins de 3,5 de l'onglet Catégories (Patrick, 14/12/2026). e = résultat de `evaluer` (profil, buts attendus des deux profils) ;
+    hM = buts marqués par match à domicile de l'équipe qui reçoit (fiche Catégories) ; F = réglage `moins35_filtre`.
+    -> {passe, dom_marque, ext_attendus (le plus haut des trois calculs), ext_calculs, echecs}."""
+    p = e.get("profil") or {}
+    calculs = {"profil Buts": (e.get("attendus_buts") or {}).get("ext"), "profil Buts + points": (e.get("attendus") or {}).get("ext"),
+               "moyenne des deux équipes": round((p["ext_marque"] + p["dom_encaisse"]) / 2, 2) if p else None}
+    vals = [v for v in calculs.values() if v is not None]
+    ext = max(vals) if vals else None
+    echecs = []
+    if hM is None:
+        echecs.append("Buts marqués à domicile inconnus")
+    elif hM > F["dom_marque_max"] + 1e-9:
+        echecs.append(f"Domicile : {_fr(hM)} but(s) marqué(s) par match à domicile > {_fr(F['dom_marque_max'])}")
+    if ext is None:
+        echecs.append("Buts attendus de l'extérieur inconnus")
+    elif ext > F["ext_attendus_max"] + 1e-9:
+        echecs.append(f"Extérieur : {_fr(ext)} but(s) attendu(s) > {_fr(F['ext_attendus_max'])}")
+    return {"passe": not echecs, "dom_marque": hM, "ext_attendus": ext, "ext_calculs": calculs, "echecs": echecs}
