@@ -119,6 +119,19 @@ def gagne(cle: str, h: int, a: int) -> bool:
     return h + a <= 3 if cle == R.MOINS35 else M.gagne(cle, h, a)
 
 
+def moins35_filtre(f: dict[str, Any], q: dict[str, Any], t: dict[str, Any]) -> None:
+    """Onglet Robustes (Patrick, 14/12/2026) : le moins de 3,5 buts de l'onglet Catégories, passé au FILTRE (`robuste.filtre_moins35` -> t) :
+    domicile qui marque peu chez lui, extérieur attendu à peu de buts (plus haut de trois calculs). Toujours montré dans les candidats du match ;
+    le pari n'entre que s'il passe. Cote = celle de l'onglet Catégories. Bilan à part (`bilan.moins35_categories`)."""
+    cat = {"cote": q.get("cote"), "taux": q.get("taux"), "verdict": q.get("verdict"), "hM": q.get("hM")}
+    f["marches"].append({"marche": R.MOINS35, "reussis": None, "taux": None, "retenu": t["passe"], "cote": q.get("cote"), "admis": t["passe"],
+                         "onglets": ["categories"], "echecs": t["echecs"], "filtre_moins35": t})
+    if not t["passe"]:
+        return
+    f["paris"].append({"marche": R.MOINS35, "libelle": MOINS35_LIBELLE, "cote": q.get("cote"), "taux": None, "categories_moins35": cat, "filtre_moins35": t})
+    f["statut"] = "retenu"
+
+
 def moins35(f: dict[str, Any], q: dict[str, Any], t: dict[str, Any]) -> None:
     """Onglet Robustes (Patrick, 14/12/2026) : le moins de 3,5 buts proposé par l'onglet Catégories passe les épreuves de Robustes
     (`robuste.tester` -> t). Le test est toujours montré dans les candidats du match ; le pari n'entre que s'il réussit TOUTES les épreuves.
@@ -147,7 +160,8 @@ def matchs_verdict(maintenant: datetime) -> tuple[dict[str, dict[str, Any]], set
     import verif_pronostic as V
     from moteur_elites.plus15 import _iso, carte_vf
     D = [fm for fm in V.page_donnees(0, _iso(maintenant))["matchs"] if fm.get("statut") == "a_venir"]
-    du_marche = lambda k: {str(fm["match_id"]): q for fm in D for q in ((fm.get("categories") or {}).get("paris") or []) if q.get("marche") == k}
+    hM = lambda fm: ((fm.get("categories") or {}).get("mesures") or {}).get("hM")        # buts marqués à domicile (fiche Catégories) : filtre du −3,5
+    du_marche = lambda k: {str(fm["match_id"]): {**q, "hM": hM(fm)} for fm in D for q in ((fm.get("categories") or {}).get("paris") or []) if q.get("marche") == k}
     return ({str(fm["match_id"]): carte_vf(fm, {}) for fm in D}, {str(fm["match_id"]) for fm in D if fm.get("categories")},
             du_marche(ETOILE_VERIF), du_marche(MOINS35_VERIF))
 
@@ -159,8 +173,8 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
     coup d'envoi écrit une nouvelle ligne). `cartes` = cartes d'Analyse Verdict déjà calculées ; celles qui manquent sont calculées ici
     (une erreur n'empêche jamais le gel). `etoiles` = pari « plus de 1,5 buts » de l'onglet Catégories par match (onglet Robustes seulement,
     réglage `etoile_categories`) ; None = page Analyse Verdict non lue : l'étoile déjà gelée d'un match est gardée telle quelle.
-    `moins35s` = pari « moins de 3,5 buts » de l'onglet Catégories par match (onglet Robustes seulement, réglage `moins35_categories`) :
-    passé aux épreuves de Robustes, il entre s'il les réussit toutes ; None = page non lue : le pari Catégories déjà gelé est testé à nouveau."""
+    `moins35s` = pari « moins de 3,5 buts » de l'onglet Catégories par match, avec hM (onglet Robustes seulement) : réglage
+    `moins35_filtre` = passé au filtre (Patrick, 14/12/2026), sinon `moins35_categories` = passé aux épreuves (coupé) ; il entre s'il passe ; None = page non lue : le pari Catégories déjà gelé est testé à nouveau."""
     maintenant = maintenant or datetime.now(timezone.utc)
     P = P or M.charger()
     archive = charger_archive() if archive is None else archive
@@ -171,7 +185,7 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
     if avec_etoile and etoiles is None:                         # page non lue : on ne retire pas une étoile faute d'information
         etoiles = {mid: p["categories_plus15"] for mid, f in dernier.items() for p in f.get("paris") or [] if p.get("etoile") and p.get("categories_plus15")}
     etoiles = (etoiles or {}) if avec_etoile else {}
-    avec_m35 = bool(P.get("moins35_categories"))
+    avec_m35 = bool(P.get("moins35_categories") or P.get("moins35_filtre"))
     if avec_m35 and moins35s is None:                          # page non lue : le pari Catégories déjà gelé reste candidat
         moins35s = {mid: p["categories_moins35"] for mid, f in dernier.items() for p in f.get("paris") or [] if p.get("categories_moins35")}
     moins35s = (moins35s or {}) if avec_m35 else {}
@@ -189,7 +203,10 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
             continue
         f = fiche(x, e)
         if mid in moins35s and e.get("profil"):                # sans profil : le moins de 3,5 ne peut pas être testé
-            moins35(f, moins35s[mid], R.tester(x, hist, P, R.MOINS35, e["profil"]))
+            if P.get("moins35_filtre"):
+                moins35_filtre(f, moins35s[mid], R.filtre_moins35(e, moins35s[mid].get("hM"), P["moins35_filtre"]))
+            else:
+                moins35(f, moins35s[mid], R.tester(x, hist, P, R.MOINS35, e["profil"]))
         if mid in etoiles:
             etoile(f, etoiles[mid])
         f["version"] = P.get("version")
@@ -306,8 +323,8 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
            "variante": P.get("variante"),
-           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas", "etoile_categories", "marches_x1", "x1_points_ext_max", "plus15_filtre", "moins35_categories") if k in P} | {"fenetre": M.FENETRE},
-           "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES] + ([{"cle": R.MOINS35, "libelle": MOINS35_LIBELLE}] if P.get("moins35_categories") else []),
+           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas", "etoile_categories", "marches_x1", "x1_points_ext_max", "plus15_filtre", "moins35_categories", "moins35_filtre") if k in P} | {"fenetre": M.FENETRE},
+           "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES] + ([{"cle": R.MOINS35, "libelle": MOINS35_LIBELLE}] if P.get("moins35_categories") or P.get("moins35_filtre") else []),
            "mesures": dict(M.MESURES),
            "bilan": bilan(lignes),
            "a_venir": sorted(a_venir, key=tri), "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}

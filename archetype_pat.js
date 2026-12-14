@@ -56,11 +56,16 @@ function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux o
     const c = p.categories_plus15 || {};
     return `<div class="om-info"><span class="pt-etoile" aria-hidden="true">★</span> <b>${ptE(ptLibelle(p.marche))}</b> : pari de l'onglet Catégories d'Analyse Verdict, repris tel quel (cote ${fr(c.cote)}, catégorie ${ptPct(c.taux, 1)}${c.verdict ? `, ${ptE(c.verdict.toLowerCase())}` : ""}).${p.epreuves ? " Il passe aussi toutes les épreuves de Robustes." : " Il ne passe pas par les épreuves : sa règle est celle de l'onglet Catégories."}</div>`;
   }).join("") + (f.paris || []).filter((p) => p.categories_moins35).map((p) => {
-    const c = p.categories_moins35 || {};
-    return `<div class="om-info"><b>${ptE(ptLibelle(p.marche))}</b> : pari de l'onglet Catégories d'Analyse Verdict (cote ${fr(c.cote)}, catégorie ${ptPct(c.taux, 1)}${c.verdict ? `, ${ptE(c.verdict.toLowerCase())}` : ""}), qui passe toutes les épreuves de Robustes (au pire ${ptPct(p.taux, 1)}).</div>`;
+    const c = p.categories_moins35 || {}, t = p.filtre_moins35;
+    const base = `<b>${ptE(ptLibelle(p.marche))}</b> : pari de l'onglet Catégories d'Analyse Verdict (cote ${fr(c.cote)}, catégorie ${ptPct(c.taux, 1)}${c.verdict ? `, ${ptE(c.verdict.toLowerCase())}` : ""})`;
+    if (!t) return `<div class="om-info">${base}, qui passe toutes les épreuves de Robustes (au pire ${ptPct(p.taux, 1)}).</div>`;
+    const calc = Object.entries(t.ext_calculs || {}).filter(([, v]) => v != null).map(([k, v]) => `${ptE(k)} ${fr(v, 2)}`).join(" ; ");
+    return `<div class="om-info">${base}, qui passe le filtre du −3,5 : ${ptE(f.domicile)} marque <b>${fr(t.dom_marque, 2)}</b> but par match à domicile ` +
+      `(${fr(P.moins35_filtre && P.moins35_filtre.dom_marque_max, 1)} au plus) ; ${ptE(f.exterieur)} est attendu à <b>${fr(t.ext_attendus, 2)}</b> but au plus ` +
+      `(${fr(P.moins35_filtre && P.moins35_filtre.ext_attendus_max, 1)} au plus ; le plus haut de : ${calc}).</div>`;
   }).join("");
   if (!cands.length) return etoiles;
-  let h = etoiles + ptTable("Les épreuves pour ce match", `Candidats = pronostics admis dans l'onglet Buts ou Buts + points${P.moins35_categories ? ", et le moins de 3,5 buts de l'onglet Catégories" : ""}. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
+  let h = etoiles + ptTable("Les épreuves pour ce match", `Candidats = pronostics admis dans l'onglet Buts ou Buts + points${P.moins35_categories || P.moins35_filtre ? ", et le moins de 3,5 buts de l'onglet Catégories" : ""}. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
   (f.paris || []).filter((p) => p.epreuves).forEach((p) => {
     const L = (p.epreuves || []).map((e) => e.valeur != null
       ? `<tr><td style="text-align:left">${ptE(e.epreuve)}</td><td>${fr(e.valeur, 1)} pt/match</td><td>${e.passe ? `<span class="el-ok">≤ ${fr(e.limite, 1)}</span>` : `<span class="el-non">&gt; ${fr(e.limite, 1)}</span>`}</td></tr>`
@@ -132,7 +137,7 @@ function ptChips(f, fin) {
     const g = p.resultat ? p.resultat === "WIN" : null;
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
     const star = p.etoile ? `<span class="pt-etoile" title="Plus de 1,5 buts de l'onglet Catégories d'Analyse Verdict" aria-label="Étoile : onglet Catégories">★</span> ` : "";
-    const taux = p.etoile && !p.epreuves ? "onglet Catégories" : ptRobuste() ? "au pire " + ptPct(p.taux, 1) + (p.etoile || p.categories_moins35 ? " · onglet Catégories" : "") : ptPct(p.taux);
+    const taux = p.etoile && !p.epreuves ? "onglet Catégories" : p.filtre_moins35 ? "onglet Catégories, filtré" : ptRobuste() ? "au pire " + ptPct(p.taux, 1) + (p.etoile || p.categories_moins35 ? " · onglet Catégories" : "") : ptPct(p.taux);
     return `<span class="vf-cat-chip${p.etoile ? " pt-chip-etoile" : ""}" role="listitem"><span class="vf-cat-nom">${star}${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${taux}</span>${badge}</span>`;
   }).join("")}</div>`;
 }
@@ -195,6 +200,10 @@ function ptVerdict(d) {
     `Le pourcentage affiché est la <b>pire</b> épreuve. La cote n'entre dans aucune épreuve.</p>` + ptFiltre15(P) +
     (P.etoile_categories ? `<p><span class="pt-etoile" aria-hidden="true">★</span> <b>Étoile en or</b> : le <b>plus de 1,5 buts de l'onglet Catégories</b> d'Analyse Verdict, le marché qui réussit le mieux en réel, est ajouté tel quel ` +
     `(même règle et même cote que l'onglet Catégories, sans les épreuves). S'il passe aussi les épreuves, le pourcentage « au pire » reste affiché. Son bilan réel est compté à part.</p>` : "") +
+    (P.moins35_filtre ? `<p><b>Moins de 3,5 buts de l'onglet Catégories, filtré</b> : le moins de 3,5 buts proposé par l'onglet Catégories entre seulement si ` +
+    `l'équipe qui reçoit marque <b>${fr(P.moins35_filtre.dom_marque_max, 1)} but par match ou moins</b> à domicile, et si l'équipe qui se déplace est attendue à ` +
+    `<b>${fr(P.moins35_filtre.ext_attendus_max, 1)} but ou moins</b>. Pour garder une marge, on prend le plus haut de trois calculs : les matchs passés au profil Buts, ` +
+    `au profil Buts + points, et la moyenne entre ses buts marqués à l'extérieur et les buts encaissés à domicile par l'équipe qui reçoit. Cote de l'onglet Catégories ; bilan réel compté à part.</p>` : "") +
     (P.moins35_categories ? `<p><b>Moins de 3,5 buts de l'onglet Catégories</b> : quand l'onglet Catégories d'Analyse Verdict propose le moins de 3,5 buts, il passe les épreuves 1 à 5 ` +
     `et entre dans Robustes seulement s'il les réussit <b>toutes</b> (cote de l'onglet Catégories). Sans profil Pat sélection (moins de ${ptE(P.n_min)} matchs au même lieu), il ne peut pas être testé et n'entre pas.</p>` : "") : intro;
   const quoi = PT_CAT ? " (matchs de l'onglet Catégories)" : "";

@@ -480,7 +480,7 @@ def test_buts_attendus_qui_arrivent_regelent_une_fois(tmp_path):
 
 # ---------- moins de 3,5 buts de l'onglet Catégories, passé aux épreuves de Robustes (Patrick, 14/12/2026) ----------
 Q35 = {"marche": "total_moins_3.5", "cote": 1.35, "taux": 0.8, "verdict": "TIENT"}
-PR35 = {**PR, "moins35_categories": True}           # coupé en production le 14/12/2026 (Patrick) ; le mécanisme reste testé
+PR35 = {**PR, "moins35_categories": True, "moins35_filtre": None}           # coupé en production le 14/12/2026 (Patrick) ; le mécanisme reste testé
 
 
 def _hist_m35(n_gagnes, n_perdus):
@@ -546,9 +546,57 @@ def test_moins35_garde_si_verdict_illisible_et_bilan_a_part(tmp_path):
 
 
 def test_moins35_coupe_n_entre_plus(tmp_path):
-    """Réglage de production (coupé le 14/12/2026) : le moins de 3,5 de l'onglet Catégories n'est plus ni testé ni ajouté."""
+    """Épreuves coupées le 14/12/2026 : sans le filtre, le moins de 3,5 de l'onglet Catégories n'est plus ni testé ni ajouté."""
     j = tmp_path / "journal.jsonl"
-    S.geler(MAINTENANT, j, _arch(), PR, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35})
+    S.geler(MAINTENANT, j, _arch(), {**PR, "moins35_filtre": None}, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35})
     for l in (j.read_text().splitlines() if j.exists() else []):
         f = json.loads(l)["fiche"]
         assert not any(p["marche"] == "moins35" for p in f["paris"]) and not any(r["marche"] == "moins35" for r in f["marches"])
+
+
+# ---------- moins de 3,5 de l'onglet Catégories, FILTRÉ (Patrick, 14/12/2026) ----------
+def test_moins35_filtre_reglage():
+    F = PR["moins35_filtre"]
+    assert F["dom_marque_max"] == 1.4 and F["ext_attendus_max"] == 1.3 and PR["moins35_categories"] is False
+    assert "moins35_filtre" not in M.charger(variante="buts") and "moins35_filtre" not in M.charger(variante="points")
+
+
+def _e35(ext_pts, ext_buts, ext_marque=0.8, dom_encaisse=0.8):
+    return {"profil": {"ext_marque": ext_marque, "dom_encaisse": dom_encaisse}, "attendus": {"ext": ext_pts}, "attendus_buts": {"ext": ext_buts}}
+
+
+def test_moins35_filtre_prend_le_plus_haut_des_trois_calculs():
+    F = PR["moins35_filtre"]
+    t = RB.filtre_moins35(_e35(0.9, 1.1), 1.2, F)
+    assert t["passe"] and t["ext_attendus"] == 1.1
+    t = RB.filtre_moins35(_e35(0.9, 1.0, ext_marque=1.6, dom_encaisse=1.2), 1.2, F)      # moyenne des deux équipes 1,4 : la marge fait tomber
+    assert not t["passe"] and t["ext_attendus"] == 1.4 and t["echecs"][0].startswith("Extérieur")
+    t = RB.filtre_moins35(_e35(0.9, 1.0), 1.5, F)                                         # domicile qui marque 1,5 chez lui
+    assert not t["passe"] and t["echecs"][0].startswith("Domicile")
+    assert RB.filtre_moins35(_e35(1.3, 1.3, 1.3, 1.3), 1.4, F)["passe"]                    # bornes comprises
+    assert not RB.filtre_moins35(_e35(0.9, 1.0), None, F)["passe"]
+
+
+def test_moins35_filtre_dans_robustes(tmp_path):
+    """_match() : l'extérieur ne marque jamais (profils et cartes à 0) ; domicile à 1,2 but par match chez lui d'après la fiche Catégories."""
+    j = tmp_path / "journal.jsonl"
+    q = {**Q35, "hM": 1.2}
+    assert S.geler(MAINTENANT, j, _arch(), PR, _hist_m35(18, 2), cartes={}, moins35s={"m1": q}) == 1
+    f = json.loads(j.read_text().splitlines()[0])["fiche"]
+    p = next(p for p in f["paris"] if p["marche"] == "moins35")
+    assert p["filtre_moins35"]["passe"] and p["categories_moins35"]["hM"] == 1.2 and p["cote"] == 1.35 and "epreuves" not in p
+    assert S.resultats(j, _arch(score={"buts_dom": 3, "buts_ext": 1})) == 1
+    b = S.bilan(S._lire(j))
+    assert b["moins35_categories"] == {**b["moins35_categories"], "paris": 1, "gagnes": 0}
+    pg = S.page(MAINTENANT, j, tmp_path / "p.json", PR)
+    assert pg["parametres"]["moins35_filtre"]["ext_attendus_max"] == 1.3 and {"cle": "moins35", "libelle": "Moins de 3,5 buts"} in pg["marches"]
+
+
+def test_moins35_filtre_refuse_domicile_trop_offensif(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    S.geler(MAINTENANT, j, _arch(), PR, _hist_m35(18, 2), cartes={}, moins35s={"m1": {**Q35, "hM": 2.0}})
+    for l in j.read_text().splitlines():
+        f = json.loads(l)["fiche"]
+        assert not any(p["marche"] == "moins35" for p in f["paris"])
+        c = next(r for r in f["marches"] if r["marche"] == "moins35")
+        assert not c["admis"] and c["echecs"][0].startswith("Domicile")
