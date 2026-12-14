@@ -192,3 +192,15 @@ décision change (autres paris, cote qui bouge) ; la dernière ligne écrite **a
 par match terminé (chaque pari gagné ou non), dans le journal de chaque cas. Le bilan de la page ne compte que ces paris gelés (au total et par marché).
 L'étude sur les matchs passés n'est jamais présentée comme un résultat réel. Autonome : aucun lien avec les autres moteurs, le
 Journal ni les tickets.
+
+### Fichiers du journal (Patrick, 14/12/2026)
+
+Les journaux grossissaient d'environ 4 Mo par jour (le journal Buts aurait atteint la limite de 100 Mo de GitHub vers la fin janvier).
+Deux changements, sans rien perdre ni réécrire :
+
+- **Un fichier par mois** : les nouvelles lignes vont dans `journal_AAAA-MM.jsonl` (mois de l'heure du gel ou du règlement, UTC),
+  à côté de `journal.jsonl`, qui garde tel quel tout ce qui a été écrit jusqu'au 14/12/2026 et n'est plus écrit. La lecture prend
+  `journal.jsonl` puis les mois dans l'ordre (`suivi.fichiers`, `suivi._lire`) : même suite de lignes qu'avant.
+- **Carte d'Analyse Verdict écrite une fois par match** (`fiche.vf`, plus de la moitié du poids des lignes) : une nouvelle ligne du même
+  match ne la recopie pas si elle est identique à la dernière écrite ; elle n'est réécrite que si elle change. La page reprend, pour
+  chaque ligne, la dernière carte écrite avant elle (`suivi.cartes_effectives`). Les décisions, les paris et les bilans ne changent pas.
