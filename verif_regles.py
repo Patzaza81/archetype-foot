@@ -3,6 +3,7 @@
 TIENT -> TIENT AVEC RÉSERVE -> NE TIENT PAS. Les seuils viennent des données réelles (config/verif_regles.json) ; seules les règles « actif » s'appliquent.
 Commande d'audit : python verif_pronostic.py regles  (mesure chaque règle sur les deux moitiés des journées ; elle ne change rien seule : activer ou couper une règle est une décision, dans config/verif_regles.json)."""
 import json, os
+import historique_mensuel
 
 CHEMIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "verif_regles.json")
 BAS = {"TIENT": "TIENT AVEC RÉSERVE", "TIENT AVEC RÉSERVE": "NE TIENT PAS"}
@@ -35,7 +36,7 @@ def _lignes(flux=None):
     """Paris « tient » (cote minimale, résultat connu) de toutes les journées du flux, jugés SANS règles : base de l'audit."""
     import glob, gzip, re, verif_pronostic as V
     flux = flux or V.FLUX; cfg = {**V.config(), "sans_regles": True}; S = {}
-    for j in json.load(open(os.path.join(os.path.dirname(CHEMIN), "..", "historique_pronostics.json"), encoding="utf-8")):
+    for j in historique_mensuel.lire(os.path.join(os.path.dirname(CHEMIN), "..", "historique_pronostics.json")):
         for m in j["matchs"]:
             if re.fullmatch(r"\d+-\d+", str(m.get("score"))): S[m["match_id"]] = tuple(map(int, m["score"].split("-")))
     L, vus = [], set()

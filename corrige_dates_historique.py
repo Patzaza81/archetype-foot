@@ -32,6 +32,7 @@ Usage : python corrige_dates_historique.py [--dry-run]
 --dry-run : affiche ce qui serait changé sans écrire le fichier.
 """
 import datetime
+import historique_mensuel
 import json
 import sys
 
@@ -44,13 +45,11 @@ FIN_FENETRE_BUGUEE = datetime.date(2026, 8, 30)
 
 
 def charge_historique():
-    with open(FICHIER_HISTORIQUE, "r", encoding="utf-8") as f:
-        return json.load(f)
+    return historique_mensuel.lire(FICHIER_HISTORIQUE)                # un fichier par mois depuis le 14/12/2026
 
 
 def sauve_historique(historique):
-    with open(FICHIER_HISTORIQUE, "w", encoding="utf-8") as f:
-        json.dump(historique, f, ensure_ascii=False, indent=2)
+    historique_mensuel.ecrire(historique, FICHIER_HISTORIQUE)
 
 
 def trouve_score_termine(matchs_page, domicile, exterieur):

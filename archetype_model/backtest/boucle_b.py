@@ -48,6 +48,7 @@ résultat réel par scénario.
 """
 
 import json
+import historique_mensuel
 
 from scraper_details import recupere_details_match
 from cache_equipes import _cle
@@ -64,8 +65,7 @@ def charge_matchs_verifies(chemin_historique="historique_pronostics.json"):
     traités. Ne lit QUE domicile/exterieur/competition/score/url_match/
     date/match_id -- aucun champ calculé par l'ancien moteur (lambda,
     marches, verdict_global...) n'est même chargé."""
-    with open(chemin_historique, "r", encoding="utf-8") as f:
-        jours = json.load(f)
+    jours = historique_mensuel.lire(chemin_historique)               # un fichier par mois depuis le 14/12/2026
     matchs = []
     for jour in jours:
         for m in jour.get("matchs", []):

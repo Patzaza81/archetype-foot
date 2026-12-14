@@ -6,6 +6,7 @@ Un xG manquant reste manquant (jamais inventé) : l'observation est alors lue su
 from __future__ import annotations
 
 import glob
+import historique_mensuel
 import gzip
 import json
 import re
@@ -19,7 +20,7 @@ FLUX = ROOT / "data" / "archive_test"
 
 def scores() -> dict[str, tuple[int, int]]:
     out = {}
-    for j in json.loads((ROOT / "historique_pronostics.json").read_text(encoding="utf-8")):
+    for j in historique_mensuel.lire(ROOT / "historique_pronostics.json"):
         for m in j["matchs"]:
             if re.fullmatch(r"\d+-\d+", str(m.get("score"))):
                 out[m["match_id"]] = tuple(map(int, m["score"].split("-")))

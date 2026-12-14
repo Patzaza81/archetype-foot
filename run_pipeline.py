@@ -9,6 +9,7 @@ devenu sans objet : plus de mode de repli ambigu à surveiller avec une
 seule source de cote par marché.
 """
 import datetime
+import historique_mensuel
 import json
 import re
 import sys
@@ -175,7 +176,7 @@ def ajoute_matchs_a_historique(candidats, fichier=FICHIER_HISTORIQUE):
 
     Retourne le nombre de matchs RÉELLEMENT ajoutés (hors doublons déjà
     présents)."""
-    historique = charge_json_ou_vide(fichier, defaut=[])
+    historique = historique_mensuel.lire_ou(fichier, defaut=[])   # un fichier par mois depuis le 14/12/2026
 
     # CORRECTIF 16/09/2026 (trouvé en auditant un dataset dérivé pour un
     # débat de calibration) -- match_id vient de l'URL matchendirect.fr,
@@ -252,8 +253,7 @@ def ajoute_matchs_a_historique(candidats, fichier=FICHIER_HISTORIQUE):
         print(f"[archivage] {nb_remplaces} entrée(s) remplacée(s) pour cause de score corrigé.", file=sys.stderr)
 
     if nb_ajoutes or nb_remplaces:
-        with open(fichier, "w", encoding="utf-8") as f:
-            json.dump(historique, f, ensure_ascii=False, indent=2)
+        historique_mensuel.ecrire(historique, fichier)
 
     return nb_ajoutes
 

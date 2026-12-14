@@ -23,6 +23,7 @@ Collecte pure : aucun calcul de marché. Deux sorties, entièrement RECONSTRUITE
 Bibliothèque standard uniquement. Usage : python assemblage_equipes.py
 """
 import datetime
+import historique_mensuel
 import difflib
 import glob
 import json
@@ -121,7 +122,7 @@ def charge_matchendirect_resultats(fichier_echantillon=FICHIER_ECHANTILLON, fich
     for m in (_lire(fichier_echantillon, {}) or {}).get("matchs", []):
         if _score(m.get("score")) and m.get("match_id"):
             matchs[m["match_id"]] = m
-    for jour in _lire(fichier_historique, []) or []:
+    for jour in historique_mensuel.lire_ou(fichier_historique, []) or []:
         for m in jour.get("matchs", []) or []:
             if m.get("match_id") and m["match_id"] not in matchs and _score(m.get("score")):
                 matchs[m["match_id"]] = m
