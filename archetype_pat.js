@@ -30,19 +30,23 @@ function horaire(ko) {           // UTC -> heure du Cameroun (UTC+1)
 const ptLibelle = (k) => (((PT_DONNEES && PT_DONNEES.marches) || []).find((m) => m.cle === k) || {}).libelle || k;
 // ---------- Profil et étude du match ----------
 const PT_EQUIPE = { dom_marque: ["dom", "marque", "chez lui"], dom_encaisse: ["dom", "encaisse", "chez lui"], ext_marque: ["ext", "marque", "dehors"], ext_encaisse: ["ext", "encaisse", "dehors"], dom_points: ["dom", "points", "chez lui"], ext_points: ["ext", "points", "dehors"] };
-function ptProfil(f) {           // le profil en une phrase : ce que la carte affiche, et le sens de chaque condition
+function ptProfil(f, attendus = true) {   // le profil en une phrase : ce que la carte affiche, et le sens de chaque condition
   if (!f.profil || !(f.conditions || []).length) return `<div class="om-info">Pas de profil Pat sélection pour ce match (moins de ${ptE(((PT_DONNEES && PT_DONNEES.parametres) || {}).n_min || 5)} matchs au même lieu cette saison) : seul le pari à l'étoile, venu de l'onglet Catégories, est proposé.</div>`;
   const C = {}; (f.conditions || []).forEach((c) => { C[c.mesure] = c; });
   const bout = (k) => { const c = C[k] || {}, [, verbe] = PT_EQUIPE[k]; return `${verbe} <b>${c.sens === ">=" ? "≥" : "≤"} ${fr(c.valeur, 1)}</b>`; };
   const pts = (k) => { const c = C[k]; return c ? `, <b>${c.sens === ">=" ? "≥" : "≤"} ${fr(c.valeur, 1)}</b> point par match` : ""; };
   return `<div class="om-info">Profil de la carte : <b>${ptE(f.domicile)}</b> chez lui ${bout("dom_marque")}, ${bout("dom_encaisse")}${pts("dom_points")} (${ptE(f.n_dom)} matchs) ; ` +
     `<b>${ptE(f.exterieur)}</b> dehors ${bout("ext_marque")}, ${bout("ext_encaisse")}${pts("ext_points")} (${ptE(f.n_ext)} matchs). Points : 3 par victoire, 1 par nul. ` +
-    `<b>${ptE(Number(f.matchs_historiques || 0).toLocaleString("fr-FR"))}</b> match${f.matchs_historiques > 1 ? "s" : ""} passé${f.matchs_historiques > 1 ? "s" : ""} au même profil.</div>` + ptAttendus(f);
+    `<b>${ptE(Number(f.matchs_historiques || 0).toLocaleString("fr-FR"))}</b> match${f.matchs_historiques > 1 ? "s" : ""} passé${f.matchs_historiques > 1 ? "s" : ""} au même profil.</div>` + (attendus ? ptAttendus(f) : "");
 }
 function ptAttendus(f) {         // buts attendus = moyenne des matchs passés au même profil (Patrick, 13/12/2026)
   const a = f.attendus; if (!a) return "";
   return `<div class="om-info pt-attendus">Buts attendus d'après ces matchs : <b>${ptE(f.domicile)} ${fr(a.dom, 2)}</b> – <b>${fr(a.ext, 2)} ${ptE(f.exterieur)}</b>, ` +
     `soit <b>${fr(a.total, 2)} buts</b> par match en moyenne.</div>`;
+}
+function ptCle(f) {             // plaque repliée : une seule ligne utile (buts attendus du profil)
+  const a = f.attendus; if (!a) return "";
+  return `<div class="pt-cle">Buts attendus : <b>${fr(a.dom, 1)} – ${fr(a.ext, 1)}</b> (${fr(a.total, 1)} au total)</div>`;
 }
 // Filtre du championnat sur le moins de 3,5 (Patrick, 14/12/2026, MODE TEST, filtre_championnat.py) : affiché seulement, rien n'est retiré.
 function ptFiltreChamp(p) {
@@ -145,15 +149,18 @@ function ptChips(f, fin) {
     const g = p.resultat ? p.resultat === "WIN" : null;
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
     const star = p.etoile ? `<span class="pt-etoile" title="Plus de 1,5 buts de l'onglet Catégories d'Analyse Verdict" aria-label="Étoile : onglet Catégories">★</span> ` : "";
-    const taux = p.etoile && !p.epreuves ? "onglet Catégories" : p.filtre_moins35 ? "onglet Catégories, filtré" : ptRobuste() ? "au pire " + ptPct(p.taux, 1) + (p.etoile || p.categories_moins35 ? " · onglet Catégories" : "") : ptPct(p.taux);
+    const taux = p.etoile && !p.epreuves ? "Catégories" : p.filtre_moins35 ? "Catégories" : ptPct(p.taux);   // plaque allégée (Patrick, 15/12/2026) : un seul chiffre ; le détail (pire épreuve, filtre) est dans le dépliage
     return `<span class="vf-cat-chip${p.etoile ? " pt-chip-etoile" : ""}" role="listitem"><span class="vf-cat-nom">${star}${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${taux}${p.filtre_championnat && p.filtre_championnat.garde != null ? (p.filtre_championnat.garde ? " ✅" : " ⚠️") : ""}</span>${badge}</span>`;
   }).join("")}</div>`;
 }
 function ptCarte(f) {
   const m = ptMatch(f), h = horaire(m.coup_d_envoi_utc), fin = m.statut === "termine" && m.resultat;
   const section = document.createElement("section"); section.className = "ax-carte ax-replie"; section.setAttribute("aria-expanded", "false");
-  let corps = ptChips(f, fin) + (f.categories ? `<span class="om-acc">Match de l'onglet Catégories</span>` : "") + ptProfil(f) + ptEtude(f);
+  // Plaque allégée (Patrick, 15/12/2026) : repliée = les paris (marché, cote, réussite, ✅/⚠️) et les buts attendus ; tout le reste est dans le dépliage.
+  let corps = ptChips(f, fin) + ptCle(f);
   if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
+  corps += `<span class="pt-voir" aria-hidden="true">Toucher la plaque pour le détail ▾</span>` +
+    `<div class="pt-detail">${f.categories ? `<span class="om-acc">Match de l'onglet Catégories</span>` : ""}${ptProfil(f, false)}${ptEtude(f)}</div>`;
   section.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${ptE(m.domicile)}</span><div class="ax-horaire"><strong>${fin ? ptE(m.resultat.buts_dom + " - " + m.resultat.buts_ext) : ptE(h.heure)}</strong><span>${ptE(h.date)}</span></div><span class="ax-equipe ax-ext">${ptE(m.exterieur)}</span></div>` +
     `<div class="ax-match-bas"><p class="ax-competition">${ptE(String(m.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
     `<div class="om-corps">${corps}</div><details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${tableau(m)}${derniers(m)}</div></details>`;
