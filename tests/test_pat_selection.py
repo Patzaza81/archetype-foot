@@ -480,6 +480,7 @@ def test_buts_attendus_qui_arrivent_regelent_une_fois(tmp_path):
 
 # ---------- moins de 3,5 buts de l'onglet Catégories, passé aux épreuves de Robustes (Patrick, 14/12/2026) ----------
 Q35 = {"marche": "total_moins_3.5", "cote": 1.35, "taux": 0.8, "verdict": "TIENT"}
+PR35 = {**PR, "moins35_categories": True}           # coupé en production le 14/12/2026 (Patrick) ; le mécanisme reste testé
 
 
 def _hist_m35(n_gagnes, n_perdus):
@@ -490,8 +491,8 @@ def _hist_m35(n_gagnes, n_perdus):
     return _hist(L)
 
 
-def test_moins35_reglage_robustes_seulement():
-    assert PR.get("moins35_categories") is True
+def test_moins35_reglage_coupe_en_production():
+    assert PR.get("moins35_categories") is False                # Patrick, 14/12/2026 : ajout coupé
     assert not M.charger(variante="buts").get("moins35_categories") and not M.charger(variante="points").get("moins35_categories")
     assert S.gagne("moins35", 2, 1) and not S.gagne("moins35", 3, 1) and S.gagne("victoire_dom", 1, 0)
 
@@ -499,20 +500,20 @@ def test_moins35_reglage_robustes_seulement():
 def test_moins35_entre_s_il_passe_toutes_les_epreuves(tmp_path):
     """Profil où le moins de 3,5 réussit 18 fois sur 20, constant, et les matchs de la carte (3-0, 0-3) font moins de 3,5 buts."""
     j = tmp_path / "journal.jsonl"
-    assert S.geler(MAINTENANT, j, _arch(), PR, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35}) == 1
+    assert S.geler(MAINTENANT, j, _arch(), PR35, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35}) == 1
     f = json.loads(j.read_text().splitlines()[0])["fiche"]
     p = next(p for p in f["paris"] if p["marche"] == "moins35")
     assert p["cote"] == 1.35 and p["taux"] > 0.7 and p["epreuves"] and p["categories_moins35"] == {"cote": 1.35, "taux": 0.8, "verdict": "TIENT"}
     c = next(r for r in f["marches"] if r["marche"] == "moins35")
     assert c["onglets"] == ["categories"] and c["admis"] and not c["echecs"]
-    pg = S.page(MAINTENANT, j, tmp_path / "p.json", PR)
+    pg = S.page(MAINTENANT, j, tmp_path / "p.json", PR35)
     assert {"cle": "moins35", "libelle": "Moins de 3,5 buts"} in pg["marches"] and pg["parametres"]["moins35_categories"] is True
 
 
 def test_moins35_refuse_s_il_echoue_une_epreuve(tmp_path):
     """Seulement 60 % de moins de 3,5 au même profil : le test échoue, il est montré dans les candidats mais n'entre pas."""
     j = tmp_path / "journal.jsonl"
-    S.geler(MAINTENANT, j, _arch(), PR, _hist_m35(12, 8), cartes={}, moins35s={"m1": Q35})
+    S.geler(MAINTENANT, j, _arch(), PR35, _hist_m35(12, 8), cartes={}, moins35s={"m1": Q35})
     L = j.read_text().splitlines()
     assert L                                                           # le match est retenu pour d'autres marchés (victoire domicile)
     for l in L:
@@ -524,7 +525,7 @@ def test_moins35_refuse_s_il_echoue_une_epreuve(tmp_path):
 
 def test_moins35_sans_profil_n_entre_pas(tmp_path):
     j = tmp_path / "journal.jsonl"
-    assert S.geler(MAINTENANT, j, _arch(dom=((1, 0),) * 3), PR, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35}) == 0
+    assert S.geler(MAINTENANT, j, _arch(dom=((1, 0),) * 3), PR35, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35}) == 0
 
 
 def test_moins35_ignore_hors_robustes(tmp_path):
@@ -536,9 +537,18 @@ def test_moins35_ignore_hors_robustes(tmp_path):
 
 def test_moins35_garde_si_verdict_illisible_et_bilan_a_part(tmp_path):
     j = tmp_path / "journal.jsonl"
-    assert S.geler(MAINTENANT, j, _arch(), PR, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35}) == 1
-    assert S.geler(MAINTENANT + timedelta(hours=1), j, _arch(), PR, _hist_m35(18, 2), cartes={}, moins35s=None) == 0   # page non lue : rien ne change
+    assert S.geler(MAINTENANT, j, _arch(), PR35, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35}) == 1
+    assert S.geler(MAINTENANT + timedelta(hours=1), j, _arch(), PR35, _hist_m35(18, 2), cartes={}, moins35s=None) == 0   # page non lue : rien ne change
     assert S.resultats(j, _arch(score={"buts_dom": 2, "buts_ext": 1})) == 1
     b = S.bilan(S._lire(j))
     assert b["moins35_categories"]["paris"] == 1 and b["moins35_categories"]["gagnes"] == 1 and b["par_marche"]["moins35"]["gagnes"] == 1
     assert S.resultats(j, _arch(score={"buts_dom": 2, "buts_ext": 1})) == 0
+
+
+def test_moins35_coupe_n_entre_plus(tmp_path):
+    """Réglage de production (coupé le 14/12/2026) : le moins de 3,5 de l'onglet Catégories n'est plus ni testé ni ajouté."""
+    j = tmp_path / "journal.jsonl"
+    S.geler(MAINTENANT, j, _arch(), PR, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35})
+    for l in (j.read_text().splitlines() if j.exists() else []):
+        f = json.loads(l)["fiche"]
+        assert not any(p["marche"] == "moins35" for p in f["paris"]) and not any(r["marche"] == "moins35" for r in f["marches"])

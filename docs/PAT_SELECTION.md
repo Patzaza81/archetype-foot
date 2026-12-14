@@ -64,7 +64,12 @@ coup d'envoi). Réglage `variantes.robustes.etoile_categories` (version « 2026-
 - Bilan : compté dans Robustes ET à part (`bilan.etoiles`, ligne « ★ Plus de 1,5 buts de l'onglet Catégories »).
 - Page : étoile ★ dorée sur le pari et son cadre ; texte « onglet Catégories » à la place du « au pire » quand il n'a pas d'épreuve.
 
-### Moins de 3,5 buts de l'onglet Catégories, passé aux épreuves (Patrick, 14/12/2026)
+### Moins de 3,5 buts de l'onglet Catégories, passé aux épreuves (Patrick, 14/12/2026) — COUPÉ le jour même
+
+**Coupé le 14/12/2026 (Patrick)** : réglage `moins35_categories` à `false`. Raison : du 25/11 au 11/12, les −3,5 qui passaient les épreuves
+faisaient 72,7 % (24/33) contre 74,0 % pour tous les −3,5 de Catégories ; seuls le 12 et le 13/12 (10/11) tiraient la moyenne vers le haut,
+et l'ajout faisait entrer dans Robustes (79 %) des paris à 77 %. Le code reste (`robuste.tester`, `suivi.moins35`), il n'est plus appelé.
+Ce qui suit décrit le mécanisme tel qu'il a fonctionné.
 
 « On va exploiter le bon taux de réussite du marché −3,5 buts de Catégories : tu récupères les −3,5 proposés par l'onglet Catégories, tu
 les passes au test de l'échantillon, tu gardes ce qui passe ; si on obtient un meilleur pourcentage, tu les ajoutes dans l'onglet Robustes. »
