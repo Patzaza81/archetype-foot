@@ -49,6 +49,9 @@ Candidats : les pronostics admis dans l'onglet Buts OU Buts + points. Épreuves,
 Un seul échec élimine le pronostic. Le pourcentage affiché est la PIRE épreuve. La cote n'entre dans aucune épreuve. Plusieurs paris par
 match possibles. Premier passage (12/12/2026, 09h50) : 57 paris sur 51 matchs à venir, dont 38 sur 34 matchs du jour.
 
+**Affichage (Patrick, 14/12/2026)** : l'onglet Robustes n'affiche que les marchés qui ont passé les épreuves (ou le filtre du moins de 3,5).
+Les candidats refusés ne sont plus montrés sur la carte ; leur décision et la raison du refus restent gelées dans le journal (`marches`, `echecs`).
+
 ### Étoile en or : le plus de 1,5 buts de l'onglet Catégories (Patrick, 13/12/2026)
 
 « Ajoute ce marché dans l'onglet Robustes, il doit avoir une étoile en or pour être distingué. » Raison : le plus de 1,5 buts SEUL de
@@ -78,7 +81,7 @@ Le moins de 3,5 buts proposé par l'onglet Catégories entre dans Robustes si le
    par l'équipe qui reçoit) / 2.
 
 Sans profil Pat sélection ou sans `hM` : il n'entre pas. Cote = celle de l'onglet Catégories (pas d'épreuve, pas de cote minimale ajoutée).
-Toujours montré dans les candidats du match (raison du refus) ; bilan compté dans Robustes et à part (`bilan.moins35_categories`).
+Refusé : il n'est pas affiché (la raison reste dans la fiche gelée) ; bilan compté dans Robustes et à part (`bilan.moins35_categories`).
 
 Mesure (paris −3,5 de l'onglet Catégories gelés avant le coup d'envoi, matchs terminés ; seuils choisis sur 25/11-04/12, vérifiés sur la suite) :
 
