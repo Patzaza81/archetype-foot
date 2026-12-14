@@ -47,9 +47,9 @@ function ptAttendus(f) {         // buts attendus = moyenne des matchs passés a
 function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux onglets et ses épreuves
   const P = (PT_DONNEES && PT_DONNEES.parametres) || {};
   const onglet = (o) => (o || []).map((k) => (k === "buts" ? "Buts" : k === "categories" ? "Onglet Catégories d'Analyse Verdict" : "Buts + points")).join(" et ");
-  const cands = (f.marches || []).filter((r) => (r.onglets || []).length);
+  const cands = (f.marches || []).filter((r) => (r.onglets || []).length && r.admis);       // seuls les marchés qui passent (Patrick, 14/12/2026)
   const lignes = cands.map((r) => {
-    const etat = r.admis ? `<span class="el-ok">Passe tout</span>` : `<span class="el-non">Échoue</span><br><small>${ptE((r.echecs || [])[0] || "")}${(r.echecs || []).length > 1 ? ` (+${r.echecs.length - 1})` : ""}</small>`;
+    const etat = `<span class="el-ok">${r.filtre_moins35 ? "Passe le filtre" : "Passe tout"}</span>`;
     return `<tr${r.admis ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(ptLibelle(r.marche))}<br><small>${ptE(onglet(r.onglets))}</small></td><td>${ptPct(r.taux, 1)}<br><small>${ptE(r.pire || "")}</small></td><td>${fr(r.cote)}</td><td>${etat}</td></tr>`;
   });
   const etoiles = (f.paris || []).filter((p) => p.etoile).map((p) => {
@@ -65,7 +65,7 @@ function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux o
       `(${fr(P.moins35_filtre && P.moins35_filtre.ext_attendus_max, 1)} au plus ; le plus haut de : ${calc}).</div>`;
   }).join("");
   if (!cands.length) return etoiles;
-  let h = etoiles + ptTable("Les épreuves pour ce match", `Candidats = pronostics admis dans l'onglet Buts ou Buts + points${P.moins35_categories || P.moins35_filtre ? ", et le moins de 3,5 buts de l'onglet Catégories" : ""}. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
+  let h = etoiles + ptTable("Les pronostics retenus pour ce match", `Seuls les pronostics qui passent toutes les épreuves${P.moins35_filtre ? " (ou le filtre, pour le moins de 3,5 buts de l'onglet Catégories)" : ""} sont affichés. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
   (f.paris || []).filter((p) => p.epreuves).forEach((p) => {
     const L = (p.epreuves || []).map((e) => e.valeur != null
       ? `<tr><td style="text-align:left">${ptE(e.epreuve)}</td><td>${fr(e.valeur, 1)} pt/match</td><td>${e.passe ? `<span class="el-ok">≤ ${fr(e.limite, 1)}</span>` : `<span class="el-non">&gt; ${fr(e.limite, 1)}</span>`}</td></tr>`
