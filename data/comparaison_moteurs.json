@@ -1,43 +1,44 @@
 {
-  "genere_le": "2026-12-14T09:05:29.300653+00:00",
+  "genere_le": "2026-12-14T10:00:50.944268+00:00",
   "statut": "PRODUCTION_PARALLELE",
   "moteur_actif": "moteur_v2_6_10",
   "moteur_candidat": "moteur_v3",
   "regle_promotion": "Aucune promotion automatique : la V3 doit démontrer un avantage réel sur des données hors échantillon.",
   "v2": {
     "matchs_avec_selection": 46,
-    "choix": 71,
+    "choix": 72,
     "marches": {
-      "buts_equipe_exterieur_1.5_under": 8,
+      "buts_equipe_exterieur_1.5_under": 9,
       "buts_equipe_exterieur_0.5_over": 6,
-      "handicap_exterieur_1.5": 6,
+      "over_under_total_3.5_under": 6,
       "buts_equipe_domicile_0.5_over": 5,
       "handicap_domicile_1.5": 5,
-      "over_under_total_3.5_under": 5,
-      "1x2_exterieur": 4,
       "buts_equipe_domicile_1.5_under": 4,
+      "handicap_exterieur_1.5": 4,
       "over_under_total_4.5_under": 4,
       "1x2_domicile": 3,
+      "1x2_exterieur": 3,
       "over_under_total_2.5_over": 3,
+      "over_under_total_3.5_over": 3,
       "1x2_nul": 2,
       "btts_oui": 2,
       "cage_inviolee_exterieur": 2,
       "handicap_domicile_0.5": 2,
       "over_under_total_2.5_under": 2,
-      "over_under_total_3.5_over": 2,
       "btts_non": 1,
       "buts_equipe_domicile_0.5_under": 1,
       "buts_equipe_domicile_1.5_over": 1,
       "double_chance_1X": 1,
       "over_under_total_1.5_over": 1,
-      "over_under_total_4.5_over": 1
+      "over_under_total_4.5_over": 1,
+      "over_under_total_5.5_under": 1
     }
   },
   "v3": {
     "matchs_avec_selection": 15,
-    "choix": 17,
+    "choix": 16,
     "marches": {
-      "over_under_total_3.5_under": 7,
+      "over_under_total_3.5_under": 6,
       "over_under_total_2.5_over": 3,
       "1x2_domicile": 2,
       "buts_equipe_domicile_1.5_over": 1,
@@ -48,12 +49,12 @@
     }
   },
   "comparaison": {
-    "matchs_communs": 109,
-    "matchs_v2_seulement": 113,
+    "matchs_communs": 108,
+    "matchs_v2_seulement": 114,
     "matchs_v3_seulement": 0,
-    "accord_marche": 5,
-    "divergence_marche": 44,
-    "taux_accord_sur_matchs_communs": 0.0459,
+    "accord_marche": 6,
+    "divergence_marche": 43,
+    "taux_accord_sur_matchs_communs": 0.0556,
     "accords": [
       {
         "match_id": "id:1d61xm6q0nhtnivlhfha0hmvo",
@@ -63,6 +64,12 @@
       },
       {
         "match_id": "id:1n8q8fblose0n3n03xmky1c7o",
+        "marches_communs": [
+          "over_under_total_3.5_under"
+        ]
+      },
+      {
+        "match_id": "id:4f5z58z2ceeb3x2z9ury1wjys",
         "marches_communs": [
           "over_under_total_3.5_under"
         ]
@@ -146,16 +153,6 @@
         ],
         "v3": [
           "over_under_total_4.5_under"
-        ]
-      },
-      {
-        "match_id": "id:4f5z58z2ceeb3x2z9ury1wjys",
-        "v2": [
-          "buts_equipe_domicile_1.5_under",
-          "handicap_exterieur_1.5"
-        ],
-        "v3": [
-          "over_under_total_3.5_under"
         ]
       },
       {
@@ -261,13 +258,6 @@
         "v3": []
       },
       {
-        "match_id": "id:9hjp80163mujq58kud7djm7f8",
-        "v2": [
-          "1x2_exterieur"
-        ],
-        "v3": []
-      },
-      {
         "match_id": "id:a50a2ldwegikzcaax6yyjpvdg",
         "v2": [
           "buts_equipe_domicile_0.5_over",
@@ -309,7 +299,8 @@
       {
         "match_id": "id:bsor77rfidau27ludbhltzhuc",
         "v2": [
-          "buts_equipe_domicile_0.5_over"
+          "buts_equipe_domicile_0.5_over",
+          "buts_equipe_exterieur_1.5_under"
         ],
         "v3": []
       },
@@ -319,6 +310,13 @@
         "v3": [
           "1x2_domicile"
         ]
+      },
+      {
+        "match_id": "id:d9r37vs7xbvmr34cjviup8d90",
+        "v2": [
+          "over_under_total_5.5_under"
+        ],
+        "v3": []
       },
       {
         "match_id": "id:daf4muf82rtsvxyxxw6c61bf8",
@@ -417,7 +415,8 @@
       {
         "match_id": "id:lwh4y6u9tpc0iwt5702dq2vo",
         "v2": [
-          "1x2_exterieur"
+          "1x2_exterieur",
+          "over_under_total_3.5_over"
         ],
         "v3": [
           "over_under_total_2.5_over"
