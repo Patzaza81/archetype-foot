@@ -62,6 +62,11 @@ def test_lignes_saison_fenetre_et_meme_jour():
 
 
 # ---------- étude ----------
+def _lignes(j):
+    """Lignes du journal, quel que soit son fichier (un fichier par mois depuis le 14/12/2026)."""
+    return S._lire(j)
+
+
 def _hist(lignes):
     return M.Historique(lignes, P["n_min"])
 
@@ -120,7 +125,7 @@ def test_geler_resultats_bilan_page(tmp_path):
     H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
     assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={}) == 1
     assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={}) == 0      # même décision : rien de nouveau
-    l = json.loads(j.read_text().splitlines()[0])
+    l = _lignes(j)[0]
     assert [p["marche"] for p in l["fiche"]["paris"]] == ["victoire_dom", "x1_moins45"] and l["gele_le"] < l["fiche"]["coup_d_envoi_utc"]
     # la cote bouge avant le coup d'envoi : nouvelle ligne, la dernière compte
     c = _match()["cotes_betpawa"]; c["1x2"]["1"] = 1.35
@@ -149,7 +154,7 @@ def test_gel_apres_coup_d_envoi_ignore(tmp_path):
 def test_match_jamais_retenu_pas_gele(tmp_path):
     j = tmp_path / "journal.jsonl"
     assert S.geler(MAINTENANT, j, _arch(), P, _hist([]), cartes={}) == 0        # aucun match passé au même profil : aucun pari
-    assert not j.exists()
+    assert not S.fichiers(j)
 
 
 def test_page_html_et_js():
@@ -166,7 +171,7 @@ def test_tous_les_matchs_et_marque_categories(tmp_path):
     j = tmp_path / "journal.jsonl"
     H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
     assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={"m1": {"equipes": {"dom": {}}}}, categories=set()) == 1   # hors Catégories : gelé aussi
-    f = json.loads(j.read_text().splitlines()[0])["fiche"]
+    f = _lignes(j)[0]["fiche"]
     assert f["categories"] is False and f["vf"] == {"equipes": {"dom": {}}}             # carte fournie reprise telle quelle
     assert S.geler(MAINTENANT + timedelta(hours=1), j, _arch(), P, H, cartes={}, categories={"m1"}) == 1     # entre dans Catégories : nouvelle ligne
     assert S.geler(MAINTENANT + timedelta(hours=2), j, _arch(), P, H, cartes={}, categories={"m1"}) == 0
@@ -214,7 +219,7 @@ def test_deux_journaux_separes(tmp_path):
     for v in ("buts", "points"):
         Pv = {**M.charger(variante=v), "medianes": P["medianes"]}
         assert S.geler(MAINTENANT, tmp_path / v / "journal.jsonl", _arch(), Pv, H, cartes=cartes) == 1
-        f = json.loads((tmp_path / v / "journal.jsonl").read_text().splitlines()[0])["fiche"]
+        f = _lignes(tmp_path / v / "journal.jsonl")[0]["fiche"]
         assert f["variante"] == v and len(f["conditions"]) == len(Pv["mesures"])
         pg = S.page(MAINTENANT, tmp_path / v / "journal.jsonl", tmp_path / v / "p.json", Pv)
         assert pg["variante"] == v and pg["parametres"]["mesures"] == Pv["mesures"] and len(pg["a_venir"]) == 1
@@ -296,7 +301,7 @@ def test_robustes_constance_dans_le_temps():
 def test_robustes_journal(tmp_path):
     j = tmp_path / "journal.jsonl"
     assert S.geler(MAINTENANT, j, _arch(), PR, _hist_robuste(18, 2), cartes={}) == 1
-    f = json.loads(j.read_text().splitlines()[0])["fiche"]
+    f = _lignes(j)[0]["fiche"]
     assert f["variante"] == "robustes" and f["paris"][0]["epreuves"] and f["paris"][0]["pire"]
     pg = S.page(MAINTENANT, j, tmp_path / "p.json", PR)
     assert pg["variante"] == "robustes" and pg["parametres"]["coupure"] == "2016-07-01" and len(pg["a_venir"]) == 1
@@ -327,7 +332,7 @@ def test_etoile_entre_meme_sans_profil(tmp_path):
     A = _arch(dom=((3, 0),) * 3)
     assert RB.evaluer(next(iter(A.values())), _hist([]), PR) is None
     assert S.geler(MAINTENANT, j, A, PR, _hist([]), cartes={}, etoiles={"m1": Q15}) == 1
-    f = json.loads(j.read_text().splitlines()[0])["fiche"]
+    f = _lignes(j)[0]["fiche"]
     assert f["statut"] == "retenu" and f["profil"] is None
     assert f["paris"] == [{"marche": "plus15", "libelle": "Plus de 1,5 buts", "cote": 1.27, "taux": 0.9, "etoile": True,
                            "categories_plus15": {"cote": 1.27, "taux": 0.9, "verdict": "TIENT"}}]
@@ -345,7 +350,7 @@ def test_etoile_gardee_si_verdict_illisible_retiree_si_categories_la_retire(tmp_
     assert S.geler(MAINTENANT, j, A, PR, _hist([]), cartes={}, etoiles={"m1": Q15}) == 1
     assert S.geler(MAINTENANT + timedelta(hours=1), j, A, PR, _hist([]), cartes={}, etoiles=None) == 0       # page non lue : rien ne change
     assert S.geler(MAINTENANT + timedelta(hours=2), j, A, PR, _hist([]), cartes={}, etoiles={}) == 1         # l'onglet Catégories l'a retirée
-    assert json.loads(j.read_text().splitlines()[-1])["fiche"]["statut"] == "ecarte"
+    assert _lignes(j)[-1]["fiche"]["statut"] == "ecarte"
 
 
 def test_etoile_bilan_a_part(tmp_path):
@@ -464,7 +469,7 @@ def test_buts_attendus_et_filtre_dans_la_fiche_gelee(tmp_path):
     j = tmp_path / "journal.jsonl"
     L = _lignes15() + [_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)]
     assert S.geler(MAINTENANT, j, {"m1": _match15(dom=((3, 0),) * 6)}, P, _hist(L), cartes={}) == 1
-    f = json.loads(j.read_text().splitlines()[-1])["fiche"]
+    f = _lignes(j)[-1]["fiche"]
     assert f["attendus"]["total"] > 0 and next(r for r in f["marches"] if r["marche"] == "plus15")["filtre_plus15"]["total"] == 6.0
 
 
@@ -473,7 +478,7 @@ def test_buts_attendus_qui_arrivent_regelent_une_fois(tmp_path):
     j = tmp_path / "journal.jsonl"
     H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
     assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={}) == 1
-    l = json.loads(j.read_text()); l["fiche"].pop("attendus"); j.write_text(json.dumps(l) + "\n")
+    m, = S.fichiers(j); l = json.loads(m.read_text()); l["fiche"].pop("attendus"); m.write_text(json.dumps(l) + "\n")
     assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={}) == 1
     assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={}) == 0
 
@@ -501,7 +506,7 @@ def test_moins35_entre_s_il_passe_toutes_les_epreuves(tmp_path):
     """Profil où le moins de 3,5 réussit 18 fois sur 20, constant, et les matchs de la carte (3-0, 0-3) font moins de 3,5 buts."""
     j = tmp_path / "journal.jsonl"
     assert S.geler(MAINTENANT, j, _arch(), PR35, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35}) == 1
-    f = json.loads(j.read_text().splitlines()[0])["fiche"]
+    f = _lignes(j)[0]["fiche"]
     p = next(p for p in f["paris"] if p["marche"] == "moins35")
     assert p["cote"] == 1.35 and p["taux"] > 0.7 and p["epreuves"] and p["categories_moins35"] == {"cote": 1.35, "taux": 0.8, "verdict": "TIENT"}
     c = next(r for r in f["marches"] if r["marche"] == "moins35")
@@ -514,10 +519,10 @@ def test_moins35_refuse_s_il_echoue_une_epreuve(tmp_path):
     """Seulement 60 % de moins de 3,5 au même profil : le test échoue, il est montré dans les candidats mais n'entre pas."""
     j = tmp_path / "journal.jsonl"
     S.geler(MAINTENANT, j, _arch(), PR35, _hist_m35(12, 8), cartes={}, moins35s={"m1": Q35})
-    L = j.read_text().splitlines()
+    L = _lignes(j)
     assert L                                                           # le match est retenu pour d'autres marchés (victoire domicile)
     for l in L:
-        f = json.loads(l)["fiche"]
+        f = l["fiche"]
         assert not any(p["marche"] == "moins35" for p in f["paris"])
         c = next(r for r in f["marches"] if r["marche"] == "moins35")
         assert not c["admis"] and "Onglet Buts" in c["echecs"]
@@ -531,8 +536,8 @@ def test_moins35_sans_profil_n_entre_pas(tmp_path):
 def test_moins35_ignore_hors_robustes(tmp_path):
     j = tmp_path / "journal.jsonl"
     S.geler(MAINTENANT, j, _arch(), P, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35})
-    for l in (j.read_text().splitlines() if j.exists() else []):
-        assert not any(p["marche"] == "moins35" for p in json.loads(l)["fiche"]["paris"])
+    for l in _lignes(j):
+        assert not any(p["marche"] == "moins35" for p in l["fiche"]["paris"])
 
 
 def test_moins35_garde_si_verdict_illisible_et_bilan_a_part(tmp_path):
@@ -549,8 +554,8 @@ def test_moins35_coupe_n_entre_plus(tmp_path):
     """Épreuves coupées le 14/12/2026 : sans le filtre, le moins de 3,5 de l'onglet Catégories n'est plus ni testé ni ajouté."""
     j = tmp_path / "journal.jsonl"
     S.geler(MAINTENANT, j, _arch(), {**PR, "moins35_filtre": None}, _hist_m35(18, 2), cartes={}, moins35s={"m1": Q35})
-    for l in (j.read_text().splitlines() if j.exists() else []):
-        f = json.loads(l)["fiche"]
+    for l in _lignes(j):
+        f = l["fiche"]
         assert not any(p["marche"] == "moins35" for p in f["paris"]) and not any(r["marche"] == "moins35" for r in f["marches"])
 
 
@@ -582,7 +587,7 @@ def test_moins35_filtre_dans_robustes(tmp_path):
     j = tmp_path / "journal.jsonl"
     q = {**Q35, "hM": 1.2}
     assert S.geler(MAINTENANT, j, _arch(), PR, _hist_m35(18, 2), cartes={}, moins35s={"m1": q}) == 1
-    f = json.loads(j.read_text().splitlines()[0])["fiche"]
+    f = _lignes(j)[0]["fiche"]
     p = next(p for p in f["paris"] if p["marche"] == "moins35")
     assert p["filtre_moins35"]["passe"] and p["categories_moins35"]["hM"] == 1.2 and p["cote"] == 1.35 and "epreuves" not in p
     assert S.resultats(j, _arch(score={"buts_dom": 3, "buts_ext": 1})) == 1
@@ -595,8 +600,42 @@ def test_moins35_filtre_dans_robustes(tmp_path):
 def test_moins35_filtre_refuse_domicile_trop_offensif(tmp_path):
     j = tmp_path / "journal.jsonl"
     S.geler(MAINTENANT, j, _arch(), PR, _hist_m35(18, 2), cartes={}, moins35s={"m1": {**Q35, "hM": 2.0}})
-    for l in j.read_text().splitlines():
-        f = json.loads(l)["fiche"]
+    for l in _lignes(j):
+        f = l["fiche"]
         assert not any(p["marche"] == "moins35" for p in f["paris"])
         c = next(r for r in f["marches"] if r["marche"] == "moins35")
         assert not c["admis"] and c["echecs"][0].startswith("Domicile")
+
+
+# ---------- journaux : un fichier par mois, carte d'Analyse Verdict écrite une seule fois par match (Patrick, 14/12/2026) ----------
+def test_journal_un_fichier_par_mois_et_ancien_garde(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    ancien = {"type": "pronostic", "match_id": "vieux", "gele_le": "2026-12-01T10:00:00+00:00", "commit": "x", "fiche": {"statut": "ecarte"}}
+    j.write_text(json.dumps(ancien) + "\n", encoding="utf-8")         # l'ancien journal unique reste tel quel et reste lu
+    H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
+    assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={}) == 1
+    mois = tmp_path / f"journal_{MAINTENANT:%Y-%m}.jsonl"
+    assert mois.exists() and j.read_text(encoding="utf-8") == json.dumps(ancien) + "\n"
+    assert S.fichiers(j) == [j, mois] and [l["match_id"] for l in _lignes(j)] == ["vieux", "m1"]
+    # le règlement va dans le fichier du mois où il est écrit
+    S._ajouter(j, [{"type": "resultat", "match_id": "m1", "regle_le": "2027-01-02T09:00:00+00:00"}])
+    assert (tmp_path / "journal_2027-01.jsonl").exists() and _lignes(j)[-1]["type"] == "resultat"
+
+
+def test_carte_ecrite_une_fois_par_match(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    H = _hist([_ligne("2025-03-01", 6, 18, 0, 6, 0, 18, 1, 0)])
+    carte = {"equipes": {"dom": {"buts": [1, 2]}}}
+    assert S.geler(MAINTENANT, j, _arch(), P, H, cartes={"m1": carte}) == 1
+    c = _match()["cotes_betpawa"]; c["1x2"]["1"] = 1.35                # la cote bouge : nouvelle ligne, même carte
+    assert S.geler(MAINTENANT + timedelta(hours=1), j, _arch(cotes=c), P, H, cartes={"m1": carte}) == 1
+    L = _lignes(j)
+    assert L[0]["fiche"]["vf"] == carte and "vf" not in L[1]["fiche"]    # pas recopiée
+    pg = S.page(MAINTENANT + timedelta(hours=2), j, tmp_path / "p.json")
+    m, = pg["a_venir"] + pg["en_cours"]
+    assert m["vf"] == carte and m["paris"][0]["cote"] == 1.35            # la page reprend la carte écrite plus tôt
+    # la carte change : réécrite une fois
+    c2 = {**c, "1x2": {**c["1x2"], "1": 1.4}}; carte2 = {"equipes": {"dom": {"buts": [2, 2]}}}
+    assert S.geler(MAINTENANT + timedelta(hours=2), j, _arch(cotes=c2), P, H, cartes={"m1": carte2}) == 1
+    assert _lignes(j)[-1]["fiche"]["vf"] == carte2
+    assert S.geler(MAINTENANT + timedelta(hours=3), j, _arch(cotes=c2), P, H, cartes={"m1": carte2}) == 0

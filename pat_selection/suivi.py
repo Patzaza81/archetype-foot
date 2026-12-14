@@ -47,19 +47,50 @@ def _commit() -> str:
         return "inconnu"
 
 
+def fichiers(journal: Path) -> list[Path]:
+    """Fichiers d'un journal, dans l'ordre : `journal.jsonl` (lignes écrites jusqu'au 14/12/2026, gardé tel quel) puis un fichier par mois
+    `journal_AAAA-MM.jsonl` (Patrick, 14/12/2026 : aucun fichier n'approche la limite de 100 Mo de GitHub)."""
+    mois = sorted(journal.parent.glob(f"{journal.stem}_????-??{journal.suffix}"))
+    return ([journal] if journal.exists() else []) + mois
+
+
+def _du_mois(journal: Path, l: dict[str, Any]) -> Path:
+    """Fichier du mois où la ligne est écrite (heure du gel ou du règlement, UTC)."""
+    m = str(l.get("gele_le") or l.get("regle_le") or "")[:7] or datetime.now(timezone.utc).strftime("%Y-%m")
+    return journal.with_name(f"{journal.stem}_{m}{journal.suffix}")
+
+
 def _lire(journal: Path) -> list[dict[str, Any]]:
-    if not journal.exists():
-        return []
-    return [json.loads(l) for l in journal.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [json.loads(l) for fi in fichiers(journal) for l in fi.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
 def _ajouter(journal: Path, lignes: list[dict[str, Any]]) -> None:
+    """Ajout seul, dans le fichier du mois de chaque ligne ; rien n'est jamais réécrit."""
     if not lignes:
         return
     journal.parent.mkdir(parents=True, exist_ok=True)
-    with journal.open("a", encoding="utf-8") as f:
-        for l in lignes:
+    for l in lignes:
+        with _du_mois(journal, l).open("a", encoding="utf-8") as f:
             f.write(json.dumps(l, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+def _json(x: Any) -> str:
+    """Forme JSON normalisée (tuples = listes, clés triées) : comparer une carte calculée à celle relue du journal."""
+    return json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def cartes_effectives(lignes: list[dict[str, Any]]) -> dict[int, dict[str, Any]]:
+    """Carte d'Analyse Verdict valable pour chaque ligne « pronostic » (clé : id de la ligne). Depuis le 14/12/2026 (Patrick), la carte n'est
+    écrite qu'une fois par match, puis seulement quand elle change : une ligne sans « vf » reprend la dernière carte écrite avant elle."""
+    vf, out = {}, {}
+    for l in lignes:
+        if l["type"] != "pronostic":
+            continue
+        if "vf" in l["fiche"]:
+            vf[l["match_id"]] = l["fiche"]["vf"]
+        if l["match_id"] in vf:
+            out[id(l)] = vf[l["match_id"]]
+    return out
 
 
 def _ko(x: Any) -> datetime | None:
@@ -181,6 +212,7 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
     hist = M.historique(archive, P) if hist is None else hist
     lignes = _lire(journal)
     dernier = {l["match_id"]: l["fiche"] for l in lignes if l["type"] == "pronostic"}
+    vf_connu = {l["match_id"]: l["fiche"]["vf"] for l in lignes if l["type"] == "pronostic" and "vf" in l["fiche"]}   # dernière carte écrite
     avec_etoile = bool(P.get("etoile_categories"))
     if avec_etoile and etoiles is None:                         # page non lue : on ne retire pas une étoile faute d'information
         etoiles = {mid: p["categories_plus15"] for mid, f in dernier.items() for p in f.get("paris") or [] if p.get("etoile") and p.get("categories_plus15")}
@@ -228,8 +260,14 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         if f["match_id"] in cartes and f["statut"] == "retenu":
             f["vf"] = cartes[f["match_id"]]
         d = dernier.get(f["match_id"])
-        if d is not None and _cle(d) == _cle(f) and not ("vf" in f and "vf" not in d) and not (f.get("attendus") and not d.get("attendus")):
+        mid = f["match_id"]
+        if d is not None and _cle(d) == _cle(f) and not ("vf" in f and mid not in vf_connu) and not (f.get("attendus") and not d.get("attendus")):
             continue                                            # même décision ; exceptions : la carte d'Analyse Verdict ou les buts attendus arrivent
+        if "vf" in f:
+            if mid in vf_connu and _json(vf_connu[mid]) == _json(f["vf"]):
+                del f["vf"]                                     # carte déjà écrite pour ce match : pas recopiée (Patrick, 14/12/2026)
+            else:
+                vf_connu[mid] = f["vf"]
         nouveaux.append({"type": "pronostic", "match_id": f["match_id"], "gele_le": maintenant.isoformat(timespec="seconds"),
                          "commit": _commit(), "fiche": f})
         dernier[f["match_id"]] = f
@@ -303,9 +341,13 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     res = {l["match_id"]: l for l in lignes if l["type"] == "resultat"}
     tous = {l["match_id"]: l for l in lignes if l["type"] == "pronostic"}
     gels = derniers_pronostics(lignes)
+    vf = cartes_effectives(lignes)
     a_venir, en_cours, reglees = [], [], []
     for mid, l in tous.items():
-        f = dict((gels.get(mid) or l)["fiche"])
+        lg = gels.get(mid) or l
+        f = dict(lg["fiche"])
+        if "vf" not in f and id(lg) in vf:
+            f["vf"] = vf[id(lg)]
         ko = _ko(f.get("coup_d_envoi_utc"))
         if ko is None or f["statut"] != "retenu":
             continue
