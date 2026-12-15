@@ -196,7 +196,7 @@ def test_changement_de_regle_regele(tmp_path):
 
 # ---------- deux cas : « buts » (matrice d'origine) et « points » (Patrick, 12/12/2026) ----------
 def test_deux_cas_reglages():
-    assert M.variantes() == ["buts", "points", "robustes"]
+    assert M.variantes() == ["buts", "points", "robustes", "classement"]
     B, Pt = M.charger(variante="buts"), M.charger(variante="points")
     assert B["mesures"] == ["dom_marque", "dom_encaisse", "ext_marque", "ext_encaisse"] and B["variante"] == "buts"
     assert Pt["mesures"] == [k for k, _ in M.MESURES] and B["version"] != Pt["version"]

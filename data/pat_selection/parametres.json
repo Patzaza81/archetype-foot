@@ -78,6 +78,35 @@
    "x1_points_ext_max": 0.8,
    "coupure": "2016-07-01",
    "pas": 0.1
+  },
+  "classement": {
+   "libelle": "Classement",
+   "titre": "Victoire, double chance et combinés, avec l'avance au classement",
+   "type": "classement",
+   "mesures": [
+    "dom_marque",
+    "dom_encaisse",
+    "ext_marque",
+    "ext_encaisse"
+   ],
+   "version": "2026-12-15 classement",
+   "j_min": 6,
+   "pourcentage": {
+    "victoire_dom": 0.7,
+    "dc_x1": 0.7,
+    "dc_x2": 0.7,
+    "x1_plus15": 0.7,
+    "x1_moins45": 0.7
+   },
+   "avance_min": {
+    "victoire_dom": null,
+    "dc_x1": -0.1,
+    "dc_x2": 1.4,
+    "x1_plus15": 0.6,
+    "x1_moins45": 0.1
+   },
+   "etude": "etudes/ecart_classement_2026_12/seuils.json",
+   "regle": "Patrick, 15/12/2026 : pronostics de la matrice Buts pour la victoire domicile, la double chance X1 / X2 et les combinés X1 + plus de 1,5 / X1 + moins de 4,5, validés seulement si l'avance au classement (points par match de l'équipe qui reçoit moins ceux de l'équipe qui se déplace, toute la saison avant le match ; X2 : en faveur de l'équipe qui se déplace) atteint l'avance minimum du marché. Pourcentage de Patrick : 70 % pour chaque marché ; avances minimum calculées par etudes/ecart_classement_2026_12/seuils.py (None = pourcentage jamais atteint : marché jamais validé)"
   }
  }
 }

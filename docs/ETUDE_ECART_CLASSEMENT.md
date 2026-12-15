@@ -93,7 +93,20 @@ domicile 42 % au lieu de 62 % quand les deux vont dans le même sens. **Le class
 pour corriger un profil trompeur, mais il ne donne **pas d'avantage sur la cote**. En l'ajoutant, on gagnera des pronostics plus
 sûrs, en moins grand nombre et à des cotes plus basses. Il n'aide pas les marchés de buts, sauf aux écarts extrêmes.
 
-## Intégration possible dans Analyse Verdict (à décider par Patrick)
+## Décision de Patrick (15/12/2026) : intégré à la matrice de Pat sélection
+
+« On tient un paramètre décisif, on doit l'intégrer à ma matrice des marchés victoire, double chance et combos ; un pourcentage acceptable
+par marché ; rien ne doit être inventé. » Puis : 70 % pour chaque marché. Les options A / B / C ci-dessous ne sont pas retenues.
+
+Rejeu de la matrice Buts :
+- Ajouter l'écart comme condition de recherche des matchs passés (même écart à 0,1 ou 0,2 près, ou écart « au moins aussi marqué ») ne
+  change presque rien : les victoires retenues font 61 à 64 % dans tous les cas (12 000 matchs tirés de 2016-2026).
+- En revanche, parmi les pronostics de la matrice, l'avance au classement sépare nettement ceux qui gagnent : d'où l'onglet « Classement »
+  (avance minimum par marché, `etudes/ecart_classement_2026_12/seuils.py` ; règle et chiffres : `docs/PAT_SELECTION.md`).
+- Persija – Madura Utd (16/12/2026, avance +0,4) : victoire refusée (jamais validée), X1 + plus de 1,5 refusé (+0,6 exigé),
+  X1 + moins de 4,5 validé (+0,1 exigé).
+
+## Options proposées avant la décision (non retenues)
 
 Le classement des matchs à venir existe déjà : `cache_classement.json` (54 championnats, Matchendirect ; points et matchs joués de
 chaque équipe, ex. Indonésie : Persija 29 pts / 14 j, Madura Utd 24 pts / 14 j). Options :

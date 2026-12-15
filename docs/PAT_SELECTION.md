@@ -129,6 +129,41 @@ calculées sur les seuls matchs passés avant chaque match) :
 Le test garde 44 paris sur 262 testables et gagne 2,4 points sur l'ensemble : l'écart est petit et la période courte (19 jours) ; le bilan
 réel à part dira s'il tient.
 
+## Quatrième onglet « Classement » (Patrick, 15/12/2026)
+
+« On tient un paramètre décisif, on doit l'intégrer à ma matrice des marchés victoire, double chance et combos. On doit pouvoir définir un
+pourcentage acceptable pour que le marché soit validé, chaque marché individuellement. Rien ne doit être inventé et pris au hasard. »
+Puis : « Descendre tout à 70 %. » Code `pat_selection/classement.py`, réglages `variantes.classement` de `parametres.json`, journal
+`data/pat_selection/classement/`, lien direct `pronostics_pat.html#classement/tout`. Les onglets Buts, Buts + points et Robustes ne changent pas.
+
+- **Candidats** : les pronostics de la matrice **Buts** (même profil, mêmes matchs passés, > 70 %, cote BetPawa ≥ 1,26) pour 5 marchés
+  seulement : victoire domicile, double chance X1, double chance X2, X1 + plus de 1,5, X1 + moins de 4,5.
+- **Avance au classement** = points par match (3 par victoire, 1 par nul) de l'équipe qui reçoit − ceux de l'équipe qui se déplace, sur
+  TOUS leurs matchs de la saison joués avant le match (domicile et extérieur, listes de la carte), une décimale. Ex. Persija 29 pts en 14,
+  Madura Utd 24 pts en 14 : +0,4. Pour la double chance X2, l'avance est comptée pour l'équipe qui se déplace. Une équipe à moins de
+  `j_min` (6) matchs joués : marché refusé.
+- **Validé** si l'avance atteint l'avance minimum du marché (`avance_min`). `null` = le pourcentage n'est jamais atteint : marché jamais validé.
+- **Avances minimum** (pourcentage de Patrick : 70 % pour chaque marché, `pourcentage`) : calculées par
+  `etudes/ecart_classement_2026_12/seuils.py`, résultats `seuils.json`, jamais posées à la main. Rejeu de la matrice Buts sur Football-Data
+  (22 championnats), chaque match avec les seuls matchs joués avant lui ; paris joués = cote Football-Data ≥ 1,26 (victoire, X1, X2 ;
+  les combinés n'ont pas de cote dans Football-Data) ; avance minimum = la plus petite (pas de 0,1) qui atteint 70 % sur 2008-2016 avec
+  au moins 30 paris, vérifiée sur 2016-2026 :
+
+| Marché | Sans classement 2008-16 / 2016-26 | Avance minimum | Avec 2008-16 / 2016-26 |
+|---|---|---|---|
+| Victoire domicile | 57,0 % / 59,4 % | jamais (70 % jamais atteint) | — |
+| Double chance X1 | 67,6 % / 67,3 % | −0,1 | 70,1 % / 69,9 % |
+| Double chance X2 | 62,8 % / 62,6 % | +1,4 (pour l'extérieur) | 73,2 % / 71,6 % (41 et 74 paris) |
+| X1 + plus de 1,5 | 62,9 % / 67,0 % | +0,6 | 70,5 % / 72,8 % |
+| X1 + moins de 4,5 | 67,9 % / 69,1 % | +0,1 | 70,5 % / 71,2 % |
+
+Victoire domicile : au mieux 66 % sur 2008-2016 et 69-70 % sur 2016-2026, avec une avance de +1,0 à +1,2 ; jamais 70 % sur la période
+d'apprentissage, donc jamais validée avec le pourcentage de 70 %.
+
+Constat du rejeu : la matrice seule annonce plus de 70 % mais ses victoires, X1 et X2 joués (cote ≥ 1,26) réussissent 57 à 68 % ;
+l'avance au classement les ramène à 70 %, sauf la victoire domicile. X2 ne passe que très rarement (avance de +1,4 pour l'extérieur).
+C'est une étude (rejeu) : le bilan réel de l'onglet est celui de son journal gelé.
+
 ## La règle
 
 0. **Périmètre** : tous les matchs à venir de l'archive (Patrick, 12/12/2026 ; un essai du même jour limité à l'onglet Catégories
