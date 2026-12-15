@@ -1,9 +1,11 @@
 // Page PAT SÉLECTION (matrice des profils de Patrick ; onglet Robustes : étoile en or = plus de 1,5 de l'onglet Catégories, 13/12/2026) : lecture seule de data/pat_selection/<cas>/pronostics.json (écrit par
-// `python -m pat_selection.suivi`). Deux cas, deux onglets (Patrick, 12/12/2026) : « Buts » (matrice d'origine) et « Buts + points ». Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
+// `python -m pat_selection.suivi`). Deux cas, deux onglets (Patrick, 12/12/2026) : « Buts » (matrice d'origine) et « Buts + points » ; « Robustes » ; « Classement » (Patrick, 15/12/2026 : avance au classement par marché). Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
-const PT_CAS = [["buts", "Buts"], ["points", "Buts + points"], ["robustes", "Robustes"]];
+const PT_CAS = [["buts", "Buts"], ["points", "Buts + points"], ["robustes", "Robustes"], ["classement", "Classement"]];
 const ptRobuste = () => !!(PT_DONNEES && PT_DONNEES.variante === "robustes");
+const ptClassementCas = () => !!(PT_DONNEES && PT_DONNEES.variante === "classement");
+const ptAvance = (v) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + fr(Math.abs(v), 1));
 let PT_VARIANTE = "buts";
 const PT_TOUTES = {};        // cas -> données
 let PT_ONGLET = "tout";
@@ -86,8 +88,25 @@ function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux o
   });
   return h;
 }
+function ptClassement(f) {       // onglet Classement (Patrick, 15/12/2026) : la matrice Buts, puis l'avance au classement exigée par marché
+  const P = (PT_DONNEES && PT_DONNEES.parametres) || {}, C = f.classement || {}, d = C.dom || {}, e = C.ext || {};
+  const pm = (x) => (x && x.joues ? fr(x.points / x.joues, 2) : "—");
+  const tete = `<div class="om-info">Classement avant le match : <b>${ptE(f.domicile)}</b> ${ptE(d.points)} points en ${ptE(d.joues)} matchs (${pm(d)} par match), ` +
+    `<b>${ptE(f.exterieur)}</b> ${ptE(e.points)} points en ${ptE(e.joues)} matchs (${pm(e)} par match). ` +
+    `Avance de ${ptE(f.domicile)} : <b>${ptAvance(C.avance)} point par match</b> (${ptE(C.ecart_points > 0 ? "+" : "")}${ptE(C.ecart_points)} points).</div>`;
+  const lignes = (f.marches || []).map((r) => {
+    const k = r.classement || {}, matrice = r.retenu_matrice;
+    const etat = r.admis ? `<span class="el-ok">Validé</span>` : !matrice ? `<span class="el-non">Matrice : non</span>` :
+      !k.passe ? `<span class="el-non">Classement : non</span>` : `<span class="om-ko">Cote &lt; ${fr(P.cote_min)}</span>`;
+    const av = r.marche === "dc_x2" ? `${ptAvance(k.avance)}<br><small>pour ${ptE(f.exterieur)}</small>` : ptAvance(k.avance);
+    return `<tr${r.admis ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(ptLibelle(r.marche))}</td><td>${ptPct(r.taux, 1)}</td><td>${av}</td><td>${k.avance_min == null ? "jamais" : ptAvance(k.avance_min)}</td><td>${fr(r.cote)}</td><td>${etat}</td></tr>`;
+  });
+  return tete + ptTable("Le classement pour ce match", `Validé si la matrice dépasse ${ptPct(P.seuil)}, si l'avance atteint le minimum du marché, et si la cote BetPawa atteint ${fr(P.cote_min)}.`,
+    ["Marché", "Matrice", "Avance", "Minimum", "Cote", "Décision"], lignes);
+}
 function ptEtude(f) {            // les 10 marchés de la matrice pour ce match
   if (ptRobuste()) return ptEpreuves(f);
+  if (ptClassementCas()) return ptClassement(f);
   const P = (PT_DONNEES && PT_DONNEES.parametres) || {};
   const lignes = (f.marches || []).map((r) => {
     const filtre = r.filtre_plus15 && !r.filtre_plus15.passe && r.retenu;
@@ -208,7 +227,7 @@ function ptVerdict(d) {
     `(${ptE(P.fenetre)} derniers matchs de la saison à ce lieu, ${ptE(P.n_min)} au moins). Elle cherche les matchs passés au profil au moins aussi marqué ` +
     `(${ptE(Number(b.matchs || 0).toLocaleString("fr-FR"))} matchs Football-Data depuis 2005, la saison en cours et l'archive BetPawa) et mesure la réussite de chaque marché. ` +
     `Marché retenu si sa réussite dépasse <b>${ptPct(P.seuil)}</b>, admis si sa cote BetPawa atteint <b>${fr(P.cote_min)}</b>. La cote n'intervient qu'à l'admission.</p>` + ptFiltre15(P);
-  const intro2 = ptRobuste() ? `<p><b>Robustes</b> : tous les pronostics des onglets Buts et Buts + points passent des épreuves, et seuls ceux qui les réussissent <b>toutes</b> (chacune au-dessus de <b>${ptPct(P.seuil)}</b>) sont affichés : ` +
+  let intro2 = ptRobuste() ? `<p><b>Robustes</b> : tous les pronostics des onglets Buts et Buts + points passent des épreuves, et seuls ceux qui les réussissent <b>toutes</b> (chacune au-dessus de <b>${ptPct(P.seuil)}</b>) sont affichés : ` +
     `1) la réussite dans les deux onglets ; 2) le retrait d'un match passé gagnant ; 3) la constance avant et depuis ${ptE(String(P.coupure || "").slice(0, 4))} ; ` +
     `4) les profils voisins (chaque valeur bougée de ${fr(P.pas, 1)}, dans les deux sens) ; 5) les vrais matchs des deux équipes (liste de la carte, à domicile et à l'extérieur)` +
     (P.x1_points_ext_max != null ? ` ; 6) pour les X1 (victoire domicile, double chance X1, X1 + plus de 1,5, X1 + moins de 4,5) : l'équipe qui se déplace a pris <b>${fr(P.x1_points_ext_max, 1)} point par match ou moins</b> à l'extérieur` : "") + `. ` +
@@ -221,6 +240,14 @@ function ptVerdict(d) {
     `au profil Buts + points, et la moyenne entre ses buts marqués à l'extérieur et les buts encaissés à domicile par l'équipe qui reçoit. Cote de l'onglet Catégories ; bilan réel compté à part.</p>` : "") +
     (P.moins35_categories ? `<p><b>Moins de 3,5 buts de l'onglet Catégories</b> : quand l'onglet Catégories d'Analyse Verdict propose le moins de 3,5 buts, il passe les épreuves 1 à 5 ` +
     `et entre dans Robustes seulement s'il les réussit <b>toutes</b> (cote de l'onglet Catégories). Sans profil Pat sélection (moins de ${ptE(P.n_min)} matchs au même lieu), il ne peut pas être testé et n'entre pas.</p>` : "") : intro;
+  if (ptClassementCas()) {
+    const A = P.avance_min || {}, lib = (k) => ptE(ptLibelle(k)), mini = (k) => (A[k] == null ? "jamais validé" : `${ptAvance(A[k])} point par match`);
+    intro2 = `<p><b>Classement</b> : les pronostics de la matrice <b>Buts</b> pour la victoire, la double chance et les combinés, validés seulement si ` +
+      `l'<b>avance au classement</b> est assez grande. Avance = points par match de l'équipe qui reçoit moins ceux de l'équipe qui se déplace, sur toute la saison ` +
+      `(exemple : 29 points en 14 matchs contre 24 en 14 = +0,4). Chaque équipe doit avoir joué au moins ${ptE(P.j_min)} matchs.</p>` +
+      `<p>Avance minimum, trouvée sur les matchs passés pour que chaque marché réussisse au moins <b>70 %</b> du temps : ` +
+      Object.keys(A).map((k) => `${lib(k)} <b>${mini(k)}</b>${k === "dc_x2" ? " (en faveur de l'équipe qui se déplace)" : ""}`).join(" ; ") + `.</p>`;
+  }
   const quoi = PT_CAT ? " (matchs de l'onglet Catégories)" : "";
   if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pari${n > 1 ? "s" : ""} admis sur ${L.length} match${L.length > 1 ? "s" : ""}${quoi}</b>${intro2}</div>`;
   return `<div class="mp-verdict"><b class="mp-gros">Aucun pari admis pour l'instant</b>${intro2}</div>`;
