@@ -16,6 +16,10 @@ permissions:
 concurrency:
   group: pipeline-archetype-foot
   cancel-in-progress: false
+  # 15/12/2026 (mission 2) : file d'attente FIFO (jusqu'à 100 passages) au lieu du remplacement du passage en attente.
+  # Avant : un seul passage en attente par groupe, l'ancien était annulé (24 passages annulés du 15/11 au 15/12, surtout
+  # Journal et Calibration P1 lancés ensemble à la fin du pipeline). Interdit avec cancel-in-progress: true.
+  queue: max
 
 jobs:
   capture:

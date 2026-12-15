@@ -26,6 +26,10 @@ permissions:
 concurrency:
   group: pipeline-archetype-foot
   cancel-in-progress: false
+  # 15/12/2026 (mission 2) : file d'attente FIFO (jusqu'à 100 passages) au lieu du remplacement du passage en attente.
+  # Avant : un seul passage en attente par groupe, l'ancien était annulé (24 passages annulés du 15/11 au 15/12, surtout
+  # Journal et Calibration P1 lancés ensemble à la fin du pipeline). Interdit avec cancel-in-progress: true.
+  queue: max
 
 jobs:
   journal:
@@ -99,7 +103,9 @@ jobs:
           # CORRECTIF 12/10/2026 : liste de fichiers remplacée par les dossiers/fichiers produits. L'ancienne liste oubliait
           # data/suivi_journal_regularites.json (ajouté le 11/10) : un fichier modifié mais non indexé fait refuser
           # `git pull --rebase` ("You have unstaged changes") et l'étape échouait après tout le calcul.
-          git add -A data journal.json etat_systeme.json controle_saisons.json
+          # 15/12/2026 (mission 2, stockage) : même ajout, fait par le helper en mode « observation » (signale les fichiers
+          # absents de config/publication_git.json, ne retire rien). Filet : toute erreur du helper -> ajout d'origine.
+          python3 .github/scripts/ajout_cible.py journal || git add -A data journal.json etat_systeme.json controle_saisons.json
           git diff --staged --quiet || git commit -m "Journal de rentabilité"
           # Filet : tout reste non indexé (fichier régénéré au prochain run) ne doit jamais bloquer le rebase.
           git stash push -u -q || true

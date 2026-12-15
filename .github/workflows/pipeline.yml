@@ -29,6 +29,10 @@ permissions:
 concurrency:
   group: pipeline-archetype-foot
   cancel-in-progress: false
+  # 15/12/2026 (mission 2) : file d'attente FIFO (jusqu'à 100 passages) au lieu du remplacement du passage en attente.
+  # Avant : un seul passage en attente par groupe, l'ancien était annulé (24 passages annulés du 15/11 au 15/12, surtout
+  # Journal et Calibration P1 lancés ensemble à la fin du pipeline). Interdit avec cancel-in-progress: true.
+  queue: max
 
 jobs:
   run-pipeline:
@@ -232,7 +236,9 @@ jobs:
           find . -type d -name "__pycache__" -prune -exec rm -rf {} +
 
           # Capturer toutes les sorties produites par le run.
-          git add -A
+          # 15/12/2026 (mission 2, stockage) : ajout fait par le helper, en mode « observation » = `git add -A` à l'identique,
+          # plus un signalement des fichiers absents de config/publication_git.json. Filet : toute erreur du helper -> `git add -A`.
+          python3 .github/scripts/ajout_cible.py pipeline || git add -A
 
           # 27/11/2026 : GitHub refuse tout fichier de plus de 100 Mo, et le push entier échouait (data/gamma/journal.jsonl à 104,6 Mo).
           # Un fichier trop gros est retiré de la publication ; le reste est publié, puis l'étape échoue avec son nom (erreur visible, jamais masquée).
@@ -276,7 +282,7 @@ jobs:
               # Fichiers supprimés par le run : absents de MON_COMMIT, on les ignore (ils restent tels quels sur main).
               xargs -0 -a "$FICHIERS_DU_RUN" sh -c 'for f; do git cat-file -e "'"$MON_COMMIT"':$f" 2>/dev/null && git checkout "'"$MON_COMMIT"'" -- "$f"; done; true' sh
             fi
-            git add -A
+            python3 .github/scripts/ajout_cible.py pipeline --sans-rapport || git add -A
             exclure_trop_gros
             git commit -m "Mise à jour pipeline" || true
           }
