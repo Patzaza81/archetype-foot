@@ -152,7 +152,7 @@ Hébergé sur Netlify (`netlify.toml` : publie la racine du dépôt, en-têtes a
 | `archetype.html` — Pronostics | `archetype.js`, `archetype.css`, `traduction_marches.js`, `ui_mappings.js` | `precalcul_leger.json` |
 | `panier.html` — Panier | `panier.js` + ceux d'Archetype | `precalcul_leger.json` + panier du navigateur |
 | `systeme.html` — Bilan système | `systeme.js`, `style.css`, `theme.css` | `etat_systeme.json` |
-| `tickets.html` — Générateur de tickets | `tickets.js`, `style.css`, `theme.css` | `data/tickets.json` |
+| `tickets.html` — Tickets de la note | `tickets_note.js`, `theme.js` | `data/tickets_note/page.json` |
 | `admin.html` — Audit / calibration | `admin.js`, `style.css`, `theme.css` | `data/audit_status.json`, `data/audit_telemetry.json`, `config/journal_promotion.jsonl` |
 | `journal.html` — Journal de rentabilité | `journal.js`, `journal.css` + `archetype.css` | `journal.json` |
 
@@ -210,7 +210,7 @@ seulement (des centaines de segments étant scrutés, une partie de ces gains vi
 | `historique_pronostics.json`, `archive/AAAA-MM.json` | Historique et archive des observations à régler |
 | `data/selection_intelligence.json` | Top 10 par source, marge de succès et performance historique des moteurs |
 | `data/v3/historique_selection.json` | Historique résolu indépendant des sélections V3 |
-| `data/tickets.json` | Scénarios de tickets, maximum 12 matchs |
+| `data/tickets_note/` | Tickets de la note (registre gelé et page), voir `docs/TICKETS_NOTE.md` |
 | `bilan_archetype_model.json`, `etat_systeme.json`, `data/audit_*.json` | Bilans et audit |
 | `config/*` | Paramètres calibrables, état et journaux de calibration |
 | `export_moteur/` | Entrées exactes du moteur (un fichier par date, écrasés à chaque run) et `diagnostic_pont.json` (matchs rejetés, avec la raison) |

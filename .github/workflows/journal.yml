@@ -88,9 +88,7 @@ jobs:
       - name: Construire l intelligence de sélection multi-source
         run: python selection_adaptative.py
 
-      - name: Générer les scénarios de tickets
-        run: python generateur_tickets.py
-
+      # 15/12/2026 (Patrick) : l'ancien générateur de tickets (generateur_tickets.py) est supprimé ; la page Tickets = tickets_note.py (Calibration P1).
       - name: Consolider l état système
         run: python construit_etat_systeme.py
 

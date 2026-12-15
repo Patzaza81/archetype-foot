@@ -73,3 +73,11 @@ def test_page_tickets_n_affiche_plus_l_ancien_tirage():
     assert 'fetch("' + d + 'tickets_note/page.json' in js and 'fetch("' + d + 'tickets.json' not in js
     wf = open(os.path.join(RACINE, ".github", "workflows", "calibration_parallele.yml"), encoding="utf-8").read()
     assert "python tickets_note.py page" in wf and d + "tickets_note" in wf
+
+
+def test_ancien_systeme_de_tickets_supprime():
+    # Patrick, 15/12/2026 : l'ancien tirage au hasard n'a rien prouvé, il est supprimé (code, données, page, validation BetPawa).
+    for f in ("tickets.js", "tickets_analyse.js", "generateur_tickets.py", "suivi_tickets.py", "suivi_selection_generateur.py",
+              "betpawa_validation.py", "betpawa-validation.html", ".github/workflows/betpawa-validation-tests.yml"):
+        assert not os.path.exists(os.path.join(RACINE, f)), f
+    assert "betpawa_validation" not in open(os.path.join(RACINE, "netlify.toml"), encoding="utf-8").read()

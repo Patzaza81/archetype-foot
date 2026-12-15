@@ -4,7 +4,7 @@ Le site est statique (aucune page n'appelle la fonction Netlify `trigger`). Il p
 
 Réglages Cloudflare Pages (Workers & Pages → Create → Pages → Connect to Git → `Patzaza81/archetype-foot`) :
 - Branche de production : `main`
-- Commande de build : `python3 betpawa_validation.py --input data/tickets.json --output data/betpawa_validation.json`
+- Commande de build : aucune (site statique ; ancienne commande `betpawa_validation.py` supprimée le 15/12/2026). Laisser vide.
 - Dossier de sortie : `/` (racine)
 - Variable d'environnement : `PYTHON_VERSION` = `3.12`
 

@@ -38,7 +38,7 @@ def test_identifiants_lus_par_le_script_presents():
     ids = set(re.findall(r'texte\("([\w-]+)"', PAGE)) | set(re.findall(r'getElementById\("([\w-]+)"\)', PAGE))
     for t in re.findall(r'\["\w+","([\w-]+)","([\w-]+)"', PAGE):
         ids |= set(t)
-    assert {"d-n", "d-cote", "d-dates", "d-gain", "d-net", "liste-tickets", "c-v3", "c-journal", "c-total"} <= ids
+    assert {"d-n", "d-cote", "d-dates", "d-gain", "d-net", "liste-tickets"} <= ids
     for i in ids:
         assert PAGE.count(f'id="{i}"') == 1, i
 
@@ -88,14 +88,11 @@ def _navigateur(p):
 def test_rendu_dans_le_navigateur(tmp_path):
     sync = pytest.importorskip("playwright.sync_api")
     tickets = _tickets(tmp_path)
-    stats = json.dumps({"bilan": {"par_source": {"moteur_v3": {"regles": 200, "reussis": 130}, "journal": {"regles": 100, "reussis": 64}}}}).encode()
 
     def sert(route):
         chemin = route.request.url.split("http://af.local/", 1)[1].split("?")[0]
         if chemin == "data/accueil/tickets_accueil.json":
             return route.fulfill(body=tickets, content_type="application/json")
-        if chemin == "data/selection_generateur_historique.json":
-            return route.fulfill(body=stats, content_type="application/json")
         f = RACINE / chemin
         if f.is_file():
             return route.fulfill(body=f.read_bytes(), content_type=mimetypes.guess_type(str(f))[0] or "text/plain")
@@ -112,7 +109,6 @@ def test_rendu_dans_le_navigateur(tmp_path):
         page.route("http://af.local/**", sert)
         page.goto("http://af.local/index.html")
         page.wait_for_function("document.querySelectorAll('#liste-tickets .ticket').length > 0")
-        page.wait_for_function("document.getElementById('c-total').textContent !== '…'")
 
         assert erreurs == []
         assert page.locator("#liste-tickets .ticket").count() == 1                     # un seul ticket (Catégories retiré le 08/12/2026)
@@ -120,7 +116,7 @@ def test_rendu_dans_le_navigateur(tmp_path):
         t1 = page.locator("#liste-tickets .ticket").nth(0)
         assert t1.locator(".sel").count() == 5                                         # cote 5 minimum : 1,40^5 = 5,38
         assert "6 derniers : 6/6" in t1.inner_text() and "Sigma" in t1.inner_text() and "Catégories" not in page.inner_text("#liste-tickets")
-        assert page.inner_text("#c-v3") == "65 %" and page.inner_text("#c-journal") == "64 %" and page.inner_text("#c-total") == "300"
+        assert page.locator("#c-v3").count() == 0                                       # ancien bandeau (archive du générateur supprimée le 15/12/2026)
         assert "Matchs du" in page.inner_text("#date-jour")
         t1.click()                                                                     # choisir un ticket remplit les détails
         assert page.inner_text("#d-n") == "5" and "FCFA" in page.inner_text("#d-gain")

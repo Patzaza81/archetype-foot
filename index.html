@@ -126,15 +126,6 @@
     <div class="ac-boutons"><a class="btn plein" href="#titre-tickets">Voir les tickets</a><a class="btn vide" href="#methode">Découvrir la méthode</a></div>
   </div>
 
-  <h2 class="om-titre">Résultats publiés</h2>
-  <section class="carte" aria-label="Résultats publiés">
-    <div class="chiffres" id="chiffres" aria-live="polite">
-      <div class="chiffre"><b class="num" id="c-v3">…</b><small id="c-v3-txt">Réussite observée du moteur V3</small></div>
-      <div class="chiffre"><b class="num" id="c-journal">…</b><small id="c-journal-txt">Réussite observée du Journal</small></div>
-      <div class="chiffre"><b class="num" id="c-total">…</b><small>Paris suivis et réglés, gagnés ou perdus</small></div>
-    </div>
-  </section>
-
   <main>
     <h2 class="om-titre" id="titre-tickets">Les tickets du jour — Élites, Sigma, Sigma Europe, Verdict</h2>
     <section class="carte" aria-labelledby="titre-tickets">
@@ -234,20 +225,6 @@
     return jourCourt(a) + " → " + jourCourt(b);
   }
   var PHRASES = {accueil_1: "Les paris donnés par plusieurs moteurs d'abord, puis les cotes les plus basses, jusqu'à la cote 5."};
-
-  // Chiffres du bandeau : réussite RÉELLEMENT observée (paris réglés), jamais une probabilité de modèle.
-  fetch("data/selection_generateur_historique.json", {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(d){
-    var s = (d.bilan || {}).par_source || {}, total = 0;
-    [["moteur_v3","c-v3","c-v3-txt","du moteur V3"],["journal","c-journal","c-journal-txt","du Journal"]].forEach(function(t){
-      var x = s[t[0]];
-      if (x && x.regles) {
-        texte(t[1], Math.round(100 * x.reussis / x.regles) + " %");
-        texte(t[2], "Réussite observée " + t[3] + " sur " + entier.format(x.regles) + " paris réglés");
-      } else { texte(t[1], "—"); texte(t[2], "Pas encore assez de paris réglés " + t[3]); }
-    });
-    Object.keys(s).forEach(function(k){ total += s[k].regles || 0; });
-    texte("c-total", entier.format(total));
-  }).catch(function(){ ["c-v3","c-journal","c-total"].forEach(function(id){ texte(id, "—"); }); texte("c-v3-txt", "Statistiques indisponibles pour le moment"); });
 
   // Tickets du jour (07/12/2026, ménage des moteurs) : data/accueil/tickets_accueil.json, écrit à chaque run par accueil_tickets.py (Élites, Sigma, Sigma Europe ; Catégories retiré le 08/12/2026)
   // (gelés avant le premier match). Aucun calcul ici : la page affiche ce qui est suivi.

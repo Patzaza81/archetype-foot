@@ -1,8 +1,12 @@
 # Page Tickets : tickets de la note (Patrick, 15/12/2026)
 
 La page `tickets.html` affiche désormais les tickets faits avec la **note des pronostics d'Analyse Verdict**. L'ancien tirage au hasard
-(`tickets.js`, `data/tickets.json`, `generateur_tickets.py`) n'est plus affiché sur la page. Le générateur continue de tourner seulement
-parce que la page de validation BetPawa (`betpawa_validation.py`) lit encore `data/tickets.json`.
+n'a rien prouvé : il est **supprimé** depuis le 15/12/2026 (décision de Patrick). Retirés : `tickets.js`, `tickets_analyse.js`,
+`generateur_tickets.py`, `suivi_tickets.py`, `suivi_selection_generateur.py`, la validation BetPawa (`betpawa_validation.py`,
+`betpawa-validation.html` et son workflow), leurs données (`data/tickets*.json`, `data/selection_generateur_historique.json`,
+`data/suivi_journal_regularites.json`), leurs étapes du pipeline, le bandeau « Résultats publiés » de l'accueil (il lisait l'archive
+du générateur) et le suivi des tickets de la page Système. Le règlement des marchés (gagné / perdu), utilisé par d'autres modules,
+est gardé dans `reglement_marches.py`. Netlify n'a plus de commande de build (site statique).
 
 ## Méthode (aucune cote dans le choix)
 

@@ -3,8 +3,6 @@ import math
 from pathlib import Path
 
 import pytest
-
-import generateur_tickets as gt
 import selection_adaptative as sa
 
 
@@ -59,35 +57,6 @@ def candidate(mid, source, odds=1.5, p=0.72, rank=4, margin=0.08):
     }
 
 
-def test_ticket_ne_depasse_jamais_12_et_un_match_une_seule_fois():
-    rows = [candidate(str(i), "moteur_v2_6_10", 1.35 + (i % 4) * .05) for i in range(20)]
-    chosen = gt.tirage_cible(rows, 20.0, "2026-10-08", "T")
-    assert 2 <= len(chosen) <= 12
-    assert len({gt.match_key(x) for x in chosen}) == len(chosen)
-
-
-def test_objectif_10_cherche_une_cote_proche():
-    rows = [
-        candidate("a", "moteur_v2_6_10", 2.0),
-        candidate("b", "moteur_v3", 2.0),
-        candidate("c", "journal", 2.5, p=None, rank=4, margin=.10),
-        candidate("d", "moteur_v2_6_10", 1.4),
-        candidate("e", "moteur_v3", 1.8),
-        candidate("f", "journal", 1.6, p=None, rank=4, margin=.08),
-    ]
-    rows = gt.dedupe(rows)
-    chosen = gt.tirage_cible(rows, 10.0, "2026-10-08", "T")
-    assert len(chosen) >= 2
-    product = math.prod(float(x["cote"]) for x in chosen)
-    assert 10 / 1.25 <= product <= 10 * 1.25
-
-
-def test_ticket_vide_est_signale_et_non_rempli():
-    result = gt.ticket([], "TEST")
-    assert result["statut"] == "AUCUN_TICKET_SOLIDE"
-    assert result["selection"] == []
-
-
 def test_avantage_par_marche_exige_un_echantillon_minimum():
     history = {
         "par_marche": {
@@ -97,22 +66,6 @@ def test_avantage_par_marche_exige_un_echantillon_minimum():
     }
     x = sa.advantage_by_market(history)["m"]
     assert x["meilleur"] == "moteur_v2_6_10"
-
-
-def test_calibrage_externe_prime_les_candidats_sans_modifier_le_moteur():
-    rows = [
-        candidate("a", "moteur_v2_6_10", odds=1.60, p=0.72, rank=4),
-        candidate("b", "moteur_v2_6_10", odds=1.60, p=0.80, rank=4),
-    ]
-    rows[0]["calibrage_rang"] = 2
-    rows[0]["calibrage_marge"] = 0.04
-    rows[0]["calibrage_lift"] = 0.05
-    rows[1]["calibrage_rang"] = 0
-    rows[1]["calibrage_marge"] = None
-    rows[1]["calibrage_lift"] = None
-    import generateur_tickets as gt
-    assert gt.candidate_rank(rows[0]) > gt.candidate_rank(rows[1])
-    assert rows[0]["probabilite"] == 0.72
 
 
 def test_journal_equipe_5_sur_5_devient_une_opportunite_sans_precalcul_detaille():
@@ -142,37 +95,6 @@ def test_journal_equipe_5_sur_5_devient_une_opportunite_sans_precalcul_detaille(
     assert rows[0]["journal_observations"] == 5
     assert rows[0]["probabilite_source"] == "JOURNAL_WILSON"
     assert rows[0]["probabilite_estimee"] < 1.0
-
-
-def test_preuve_journal_5_sur_5_passe_devant_un_modele_v2_non_calibre():
-    journal = {
-        "source": "journal",
-        "journal_team": "Equipe Forte",
-        "journal_frequency": 1.0,
-        "journal_wins": 5,
-        "journal_observations": 5,
-        "journal_lower_bound": sa.wilson_lower(5, 5),
-        "journal_roi": 0.30,
-        "cote": 1.60,
-        "rang": None,
-        "probabilite_estimee": sa.wilson_lower(5, 5),
-        # champs normalisés par enrich() : le générateur ne lit que ceux-là
-        "selection_evidence_rank": 3,
-        "selection_evidence_lower_bound": sa.wilson_lower(5, 5),
-        "selection_evidence_rate": 1.0,
-        "selection_evidence_roi": 0.30,
-        "selection_evidence_observations": 5,
-    }
-    v2 = {
-        "source": "moteur_v2_6_10",
-        "rang": "P1",
-        "cote": 1.60,
-        "probabilite": 0.90,
-        "probabilite_estimee": 0.90,
-        "historique_observations": 0,
-        "ev_estime": 0.44,
-    }
-    assert gt.candidate_rank(journal) > gt.candidate_rank(v2)
 
 
 # --- AJOUT 08/10/2026 : probabilité du Journal lissée vers la fréquence générale du marché (remplace Wilson) -----------
