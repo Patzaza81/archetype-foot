@@ -12,6 +12,12 @@ Méthode (étude du 15/12/2026, SANS AUCUNE COTE dans le choix) :
 Étude : appris sur 12/11 -> 01/12 (2 523 paris), testé une fois sur 01/12 -> 14/12 (2 523 paris jamais vus) : 70,8 % contre 63,3 %, même avance
 chaque semaine. La cote BetPawa est seulement AFFICHÉE (pour jouer le ticket) et lue pour compter le gain réel ; elle ne choisit rien.
 
+TICKETS DES DEUX MARCHÉS CORIACES (Patrick, 15/12/2026, en plus des tickets de la note) : les plus de 1,5 et moins de 3,5 buts recommandés par
+Analyse Verdict, QUELLE QUE SOIT leur note, sauf le moins de 3,5 proposé par le seul onglet Top 20 (63,6 % puis 59,6 %) ; chaque jour, quand il y
+en a assez, UN ticket des 2 meilleurs et UN ticket des 3 meilleurs (rangés par la note, un pronostic par match, 2 du même championnat au plus).
+Étude (paris gelés, sans cote, règle choisie sur 12/11 -> 30/11, testée sur 01/12 -> 14/12) : 75,6 % contre 71,4 % ; ticket des 2 meilleurs
+10 jours gagnés sur 14 contre 7 avec la note, des 3 meilleurs 8 sur 14 contre 6. Réglages dans config/tickets_note.json (`coriaces`).
+
 Réglages FIGÉS dans config/tickets_note.json (`apprendre` les refait : décision de Patrick).
 Registre en ajout seulement (empreintes chaînées) : data/tickets_note/journal.jsonl, une ligne par jour quand les tickets changent,
 seulement AVANT le premier coup d'envoi du jour ; bilan réel = la dernière version gelée avant ce premier coup d'envoi.
@@ -118,8 +124,8 @@ def apprendre(jusqu_au=None, k=30, part=0.10):
 
 
 # ---------------------------------------------------------------- les pronostics notés et les tickets du jour
-def pronostics(d, cfg):
-    """Pronostics à venir de la page Analyse Verdict, notés ; seulement ceux qui atteignent le seuil. -> liste triée par note."""
+def pronostics(d, cfg, tous=False):
+    """Pronostics à venir de la page Analyse Verdict, notés ; seulement ceux qui atteignent le seuil (tous=True : tous). -> liste triée par note."""
     import verif_pronostic as VP
     M = {m["match_id"]: m for m in d.get("matchs") or []}; grp = {}
     for (mid, sel), L in VP.selections_page(d)[0].items():
@@ -131,13 +137,25 @@ def pronostics(d, cfg):
         m = M[mid]; p = e["p"]
         c = criteres(mk, p.get("verdict"), p.get("taux"), moyenne_championnat(mid), e["onglets"])
         n = note(c, cfg)
-        if n < cfg["seuil"]: continue
+        if n < cfg["seuil"] and not tous: continue
         libelle = next((q.get("libelle") for k in VP.ORDRE_FAMILLES for q in (m.get("paris") or {}).get(k) or [] if q["marche"] == mk), None) \
             or next((q.get("libelle") for q in ((m.get("categories") or {}).get("paris") or []) + (m.get("etude_paris") or []) if q["marche"] == mk), None) or mk
         out.append({"match_id": mid, "jour": jour_douala(m["coup_d_envoi_utc"]), "coup_d_envoi_utc": m["coup_d_envoi_utc"], "competition": m.get("competition"),
                     "domicile": m.get("domicile"), "exterieur": m.get("exterieur"), "marche": mk, "libelle": libelle, "cote": p["cote"],
                     "verdict": p.get("verdict"), "taux": p.get("taux"), "onglets": sorted(e["onglets"]), "note": round(n, 4)})
     return sorted(out, key=lambda x: (-x["note"], x["coup_d_envoi_utc"], x["match_id"], x["marche"]))
+
+
+def coriace(p, cfg):
+    """Plus de 1,5 ou moins de 3,5 buts (réglage `coriaces`), sauf s'il n'est proposé que par un onglet écarté (le moins de 3,5 du seul Top 20)."""
+    C = cfg.get("coriaces") or {}
+    if p["marche"] not in C.get("marches", []): return False
+    return set(p["onglets"]) - set((C.get("exclure_si_seulement") or {}).get(p["marche"], [])) != set()
+
+
+def coriaces(tous, cfg):
+    """Les pronostics coriaces parmi TOUS les pronostics notés (quelle que soit la note), triés par note."""
+    return [p for p in tous if coriace(p, cfg)]
 
 
 def tickets(pronos, taille, meme_championnat_max=2):
@@ -156,12 +174,17 @@ def tickets(pronos, taille, meme_championnat_max=2):
         T.append(t); ids = {p["match_id"] for p in t}; pool = [p for p in pool if p["match_id"] not in ids]
 
 
-def jours(pronos, cfg, maintenant):
-    """{jour: {pronostics, tickets {taille: [[pronostics]]}}} pour les matchs pas encore commencés."""
-    out = {}
-    for j in sorted({p["jour"] for p in pronos}):
+def jours(pronos, cfg, maintenant, cor=None):
+    """{jour: {pronostics, tickets {taille: [[pronostics]]}, coriaces {pronostics, tickets {taille: [le ticket des meilleurs]}}}}
+    pour les matchs pas encore commencés ; cor = pronostics coriaces (sinon aucun)."""
+    out, cor = {}, cor or []
+    tc = (cfg.get("coriaces") or {}).get("tailles", [])
+    for j in sorted({p["jour"] for p in pronos} | {p["jour"] for p in cor}):
         P = [p for p in pronos if p["jour"] == j and p["coup_d_envoi_utc"] > maintenant]
-        if P: out[j] = {"pronostics": P, "tickets": {str(k): tickets(P, k, cfg["meme_championnat_max"]) for k in cfg["tailles"]}}
+        C = [p for p in cor if p["jour"] == j and p["coup_d_envoi_utc"] > maintenant]
+        if not P and not C: continue
+        out[j] = {"pronostics": P, "tickets": {str(k): tickets(P, k, cfg["meme_championnat_max"]) for k in cfg["tailles"]}}
+        if C: out[j]["coriaces"] = {"pronostics": C, "tickets": {str(k): tickets(C, k, cfg["meme_championnat_max"])[:1] for k in tc}}
     return out
 
 
@@ -191,15 +214,19 @@ def _court(p):
 def geler(J, maintenant, chemin=None):
     """Une ligne par jour quand ses tickets ou ses pronostics changent, seulement AVANT le premier coup d'envoi du jour. -> nb de lignes."""
     chemin = chemin or JOURNAL; ex = lire_journal(chemin); prec = ex[-1]["empreinte"] if ex else ""
-    dernier = {r["jour"]: (r["pronostics"], r["tickets"]) for r in ex}; n = 0
+    dernier = {r["jour"]: (r["pronostics"], r["tickets"], r.get("coriaces")) for r in ex}; n = 0
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
     with open(chemin, "a", encoding="utf-8") as fh:
         for j, v in sorted(J.items()):
-            premier = min(p["coup_d_envoi_utc"] for p in v["pronostics"])
+            vc = v.get("coriaces") or {"pronostics": [], "tickets": {}}
+            premier = min(p["coup_d_envoi_utc"] for p in v["pronostics"] + vc["pronostics"])
             if premier <= maintenant: continue
-            contenu = ([_court(p) for p in v["pronostics"]], {k: [[_court(p) for p in t] for t in T] for k, T in v["tickets"].items()})
+            court = lambda w: ([_court(p) for p in w["pronostics"]], {k: [[_court(p) for p in t] for t in T] for k, T in w["tickets"].items()})
+            cc = court(vc) if vc["pronostics"] else None
+            contenu = court(v) + ({"pronostics": cc[0], "tickets": cc[1]} if cc else None,)
             if dernier.get(j) == contenu: continue
             rec = {"jour": j, "gele_le": maintenant, "premier_coup_d_envoi": premier, "pronostics": contenu[0], "tickets": contenu[1]}
+            if cc: rec["coriaces"] = contenu[2]
             rec["empreinte"] = prec = _empreinte(prec, rec)
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n"); n += 1
     return n
@@ -215,30 +242,35 @@ def bilan(chemin=None):
         s = S.get(p["match_id"])
         s = (tuple(s) if isinstance(s, (list, tuple)) else (s.get("buts_dom"), s.get("buts_ext"))) if s else (None, None)
         return None if s[0] is None else FC.gagne(p["marche"], *s)
-    pr = {"paris": 0, "gagnes": 0}; tk = {}
-    for j, r in sorted(fin.items()):
-        R = [res(p) for p in r["pronostics"]]
-        if any(x is None for x in R): continue                      # jour pas encore fini
-        pr["paris"] += len(R); pr["gagnes"] += sum(bool(x) for x in R)
-        for k, T in r["tickets"].items():
-            b = tk.setdefault(k, {"tickets": 0, "gagnes": 0, "mise": 0, "retour": 0.0})
-            for t in T:
-                ok = all(res(p) for p in t); c = 1.0
-                for p in t: c *= p["cote"]
-                b["tickets"] += 1; b["gagnes"] += ok; b["mise"] += 1; b["retour"] += c if ok else 0
-    jrs = [j for j, r in fin.items()]
-    pr["reussite"] = round(pr["gagnes"] / pr["paris"], 4) if pr["paris"] else None
-    for b in tk.values():
-        b["reussite"] = round(b["gagnes"] / b["tickets"], 4) if b["tickets"] else None
-        b["rendement"] = round(b["retour"] / b["mise"] - 1, 4) if b["mise"] else None; b["retour"] = round(b["retour"], 2)
-    return {"jours": len(jrs), "du": min(jrs) if jrs else None, "au": max(jrs) if jrs else None, "pronostics": pr, "tickets": tk}
+    def compte(versions):
+        pr = {"paris": 0, "gagnes": 0}; tk = {}; jrs = []
+        for j, r in sorted(versions.items()):
+            R = [res(p) for p in r["pronostics"]]
+            if any(x is None for x in R): continue                  # jour pas encore fini
+            jrs.append(j); pr["paris"] += len(R); pr["gagnes"] += sum(bool(x) for x in R)
+            for k, T in r["tickets"].items():
+                b = tk.setdefault(k, {"tickets": 0, "gagnes": 0, "mise": 0, "retour": 0.0})
+                for t in T:
+                    ok = all(res(p) for p in t); c = 1.0
+                    for p in t: c *= p["cote"]
+                    b["tickets"] += 1; b["gagnes"] += ok; b["mise"] += 1; b["retour"] += c if ok else 0
+        pr["reussite"] = round(pr["gagnes"] / pr["paris"], 4) if pr["paris"] else None
+        for b in tk.values():
+            b["reussite"] = round(b["gagnes"] / b["tickets"], 4) if b["tickets"] else None
+            b["rendement"] = round(b["retour"] / b["mise"] - 1, 4) if b["mise"] else None; b["retour"] = round(b["retour"], 2)
+        return {"jours": len(jrs), "du": min(jrs) if jrs else None, "au": max(jrs) if jrs else None, "pronostics": pr, "tickets": tk}
+    out = compte({j: r for j, r in fin.items() if r["pronostics"]})
+    out["coriaces"] = compte({j: r["coriaces"] for j, r in fin.items() if r.get("coriaces")})  # tickets des deux marchés coriaces, à part
+    return out
 
 
 def page(maintenant=None, page_verdict=PAGE_VERDICT, chemin=PAGE):
     maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     cfg = config(); d = json.load(open(page_verdict, encoding="utf-8"))
-    J = jours(pronostics(d, cfg), cfg, maintenant); n = geler(J, maintenant)
+    tous = pronostics(d, cfg, tous=True)
+    J = jours([p for p in tous if p["note"] >= cfg["seuil"]], cfg, maintenant, coriaces(tous, cfg)); n = geler(J, maintenant)
     out = {"genere_le": maintenant, "verdict_genere_le": d.get("genere_le"), "seuil": cfg["seuil"], "tailles": cfg["tailles"],
+           "coriaces": {k: (cfg.get("coriaces") or {}).get(k) for k in ("marches", "tailles", "etude")},
            "appris_sur": cfg["appris_sur"], "etude": cfg["etude"], "jours": J, "bilan": bilan(), "lignes_gelees": n}
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
     json.dump(out, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
