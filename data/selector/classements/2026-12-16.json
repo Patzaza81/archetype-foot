@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-16",
- "gele_le": "2026-12-15T01:17:27Z",
+ "gele_le": "2026-12-15T11:40:12Z",
  "modele_sha256": "43eb697402954b1e2b1fa72c12a93be85460943a547fa22f21aaf094a8bb36c2",
  "moteurs_calibres": [
   "Sigma",
@@ -13,12 +13,12 @@
   "Sigma": {
    "statut": "présent",
    "pronostics": 3,
-   "genere_le": "2026-12-15T00:50:22+00:00"
+   "genere_le": "2026-12-15T11:08:33+00:00"
   },
   "Sigma Europe": {
    "statut": "absent",
    "pronostics": 0,
-   "genere_le": "2026-12-15T00:50:28+00:00",
+   "genere_le": "2026-12-15T11:08:40+00:00",
    "motif": "aucun pronostic pour ce jour sur un match pas encore commencé",
    "calibre": false,
    "note": "neutralisé : sans historique de calibration, n'influence ni l'accord, ni les désaccords, ni la cote"
@@ -26,7 +26,7 @@
   "Élites": {
    "statut": "présent",
    "pronostics": 1,
-   "genere_le": "2026-12-15T00:49:56+00:00"
+   "genere_le": "2026-12-15T11:07:58+00:00"
   },
   "Omega": {
    "statut": "absent",
@@ -38,18 +38,18 @@
   },
   "Verdict": {
    "statut": "présent",
-   "pronostics": 138,
-   "genere_le": "2026-12-15T01:12:18Z"
+   "pronostics": 139,
+   "genere_le": "2026-12-15T11:34:27Z"
   },
   "Catégories": {
    "statut": "présent",
    "pronostics": 6,
-   "genere_le": "2026-12-15T01:12:18Z"
+   "genere_le": "2026-12-15T11:34:27Z"
   },
   "Best sélection": {
    "statut": "présent",
    "pronostics": 4,
-   "genere_le": "2026-12-15T01:12:18Z"
+   "genere_le": "2026-12-15T11:34:27Z"
   }
  },
  "deja_commences": [],
@@ -67,10 +67,10 @@
    "coup_d_envoi_utc": "2026-12-16T08:30:00Z",
    "marche": "1",
    "sig": "1328253885236514330134794832162326528",
-   "cote": 1.26,
-   "probabilite": 0.7637,
-   "moteurs": "Sigma",
-   "accord": 1,
+   "cote": 1.27,
+   "probabilite": 0.7626,
+   "moteurs": "Sigma+Élites+Verdict",
+   "accord": 3,
    "opposes": 0,
    "verdict_contre": false,
    "retenu": true,
@@ -101,8 +101,8 @@
    },
    "cote_betpawa": {
     "marche": "handicap_-0.5|domicile",
-    "cote": 1.26,
-    "prise_le": "2026-12-15T00:46:00Z",
+    "cote": 1.27,
+    "prise_le": "2026-12-15T11:02:00Z",
     "source": "data/archive_test/2026-12-16.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -110,23 +110,34 @@
     {
      "moteur": "Élites",
      "marche": "victoire_domicile",
-     "cote": 1.25,
+     "cote": 1.26,
      "avis": "propose",
-     "gele_le": "2026-12-15T00:49:56+00:00",
-     "cote_prise_le": "2026-12-13T05:38:00Z",
-     "empreinte": "418db625b5f318f0f973d7a9135eace56fc0d17a06622a27ba9d291d91c445c6",
+     "gele_le": "2026-12-15T11:07:58+00:00",
+     "cote_prise_le": "2026-12-15T11:02:00Z",
+     "empreinte": "49cae58ec7d3d23dabad52efb9a2bf2cd5c04bd410ac265760ee3a0594817f63",
      "source": "data/elites/pronostics.json",
      "versions": 1
     },
     {
      "moteur": "Sigma",
-     "marche": "handicap_-0.5|domicile",
+     "marche": "1x2|1",
      "cote": 1.26,
      "avis": "propose",
-     "gele_le": "2026-12-15T00:50:22+00:00",
-     "cote_prise_le": "2026-12-13T05:38:00Z",
-     "empreinte": "502600b1102a63cf34f20f928e839171ed804097dc5b2bf355b0327652167a9b",
+     "gele_le": "2026-12-15T11:08:33+00:00",
+     "cote_prise_le": "2026-12-15T11:02:00Z",
+     "empreinte": "5090d22d241ea2c5aa989641afaebf41a4dbd784608d880b5ef54eedabfbbf61",
      "source": "data/sigma/pronostics.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Verdict",
+     "marche": "1",
+     "cote": 1.26,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-15T11:34:27Z",
+     "cote_prise_le": "2026-12-15T11:34:27Z",
+     "empreinte": "ed1ab5a8828de388bf588df1dbfc912e90e5c45ce2afa23be4e90389f22b1b23",
+     "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
@@ -174,7 +185,7 @@
    "cote_betpawa": {
     "marche": "over_under_exterieur_1.5|moins",
     "cote": 1.26,
-    "prise_le": "2026-12-15T00:46:00Z",
+    "prise_le": "2026-12-15T11:02:00Z",
     "source": "data/archive_test/2026-12-16.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -184,9 +195,9 @@
      "marche": "ext_moins_1.5",
      "cote": 1.26,
      "avis": "RESERVE",
-     "gele_le": "2026-12-15T01:12:18Z",
-     "cote_prise_le": "2026-12-15T01:12:18Z",
-     "empreinte": "43a7a501fd15ece5ca3fb8d606d60181d95053d4380dd3ab0e00c65d21fd593f",
+     "gele_le": "2026-12-15T11:34:27Z",
+     "cote_prise_le": "2026-12-15T11:34:27Z",
+     "empreinte": "4ad0db2b4e3ca68c32b8a48540855c0e05aeb7bb3bed26a55e0136e6f66688bb",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -235,7 +246,7 @@
    "cote_betpawa": {
     "marche": "double_chance|12",
     "cote": 1.26,
-    "prise_le": "2026-12-15T00:46:00Z",
+    "prise_le": "2026-12-15T11:02:00Z",
     "source": "data/archive_test/2026-12-16.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -245,9 +256,9 @@
      "marche": "12",
      "cote": 1.26,
      "avis": "RESERVE",
-     "gele_le": "2026-12-15T01:12:18Z",
-     "cote_prise_le": "2026-12-15T01:12:18Z",
-     "empreinte": "64931ec2fe3701659bccba1b55e51a5e3d580d919c2824a5d2547ed4490574e3",
+     "gele_le": "2026-12-15T11:34:27Z",
+     "cote_prise_le": "2026-12-15T11:34:27Z",
+     "empreinte": "5a95f538914569385dde22018249d4c6568bc784262a6ef31a5aea8582352efe",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -297,7 +308,7 @@
    "cote_betpawa": {
     "marche": "dc_total_1.5|12|plus",
     "cote": 1.28,
-    "prise_le": "2026-12-15T00:46:00Z",
+    "prise_le": "2026-12-15T11:02:00Z",
     "source": "data/archive_test/2026-12-16.json.gz",
     "cote_des_moteurs": 1.28
    },
@@ -307,8 +318,8 @@
      "marche": "12&total_plus_1.5",
      "cote": 1.28,
      "avis": "TIENT",
-     "gele_le": "2026-12-15T01:12:18Z",
-     "cote_prise_le": "2026-12-15T01:12:18Z",
+     "gele_le": "2026-12-15T11:34:27Z",
+     "cote_prise_le": "2026-12-15T11:34:27Z",
      "empreinte": "61c16673564a7dc44d1bb177e2b7df072b51f679e033b246fcf7da894767636f",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -358,7 +369,7 @@
    "cote_betpawa": {
     "marche": "double_chance|12",
     "cote": 1.27,
-    "prise_le": "2026-12-15T00:46:00Z",
+    "prise_le": "2026-12-15T11:02:00Z",
     "source": "data/archive_test/2026-12-16.json.gz",
     "cote_des_moteurs": 1.27
    },
@@ -368,9 +379,9 @@
      "marche": "12",
      "cote": 1.27,
      "avis": "TIENT",
-     "gele_le": "2026-12-15T01:12:18Z",
-     "cote_prise_le": "2026-12-15T01:12:18Z",
-     "empreinte": "e0864b7b3e5a5d3f4963d2f2dd3e7d29de4486f2ea34006ff555c08f0e859cd8",
+     "gele_le": "2026-12-15T11:34:27Z",
+     "cote_prise_le": "2026-12-15T11:34:27Z",
+     "empreinte": "6f8d3113c0760807a77b0b945f145782f7f8be587b7621251f25d8ab704afa9e",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -385,8 +396,8 @@
    "coup_d_envoi_utc": "2026-12-16T18:00:00Z",
    "marche": "12",
    "sig": "1328903397983747395279166325955489790",
-   "cote": 1.29,
-   "probabilite": 0.7299,
+   "cote": 1.28,
+   "probabilite": 0.7366,
    "moteurs": "Verdict",
    "accord": 1,
    "opposes": 0,
@@ -418,20 +429,20 @@
    },
    "cote_betpawa": {
     "marche": "double_chance|12",
-    "cote": 1.29,
-    "prise_le": "2026-12-15T00:46:00Z",
+    "cote": 1.28,
+    "prise_le": "2026-12-15T11:02:00Z",
     "source": "data/archive_test/2026-12-16.json.gz",
-    "cote_des_moteurs": 1.29
+    "cote_des_moteurs": 1.28
    },
    "entrees": [
     {
      "moteur": "Verdict",
      "marche": "12",
-     "cote": 1.29,
+     "cote": 1.28,
      "avis": "TIENT",
-     "gele_le": "2026-12-15T01:12:18Z",
-     "cote_prise_le": "2026-12-15T01:12:18Z",
-     "empreinte": "5096102e9b19414faef9acee104952bcebbdb05114d6119358d15b1f9abd9de0",
+     "gele_le": "2026-12-15T11:34:27Z",
+     "cote_prise_le": "2026-12-15T11:34:27Z",
+     "empreinte": "c3e2409fa2071d691c2c0916ca8142eb980f539319300d38f5b340e70923a5ed",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -480,7 +491,7 @@
    "cote_betpawa": {
     "marche": "double_chance|12",
     "cote": 1.29,
-    "prise_le": "2026-12-15T00:46:00Z",
+    "prise_le": "2026-12-15T11:02:00Z",
     "source": "data/archive_test/2026-12-16.json.gz",
     "cote_des_moteurs": 1.29
    },
@@ -490,9 +501,9 @@
      "marche": "12",
      "cote": 1.29,
      "avis": "TIENT",
-     "gele_le": "2026-12-15T01:12:18Z",
-     "cote_prise_le": "2026-12-15T01:12:18Z",
-     "empreinte": "2850e69ec228e8e24138b1723c28603564238d8d5820faf05714874143d6f476",
+     "gele_le": "2026-12-15T11:34:27Z",
+     "cote_prise_le": "2026-12-15T11:34:27Z",
+     "empreinte": "8acaa9c8290cd20d984b0a7d762f978042e83a602a6a84bce413c7d202a09076",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -507,10 +518,10 @@
    "coup_d_envoi_utc": "2026-12-16T17:00:00Z",
    "marche": "N2&total_moins_4.5",
    "sig": "16805919",
-   "cote": 1.34,
-   "probabilite": 0.7064,
-   "moteurs": "Verdict+Catégories",
-   "accord": 2,
+   "cote": 1.35,
+   "probabilite": 0.7044,
+   "moteurs": "Sigma+Verdict+Catégories",
+   "accord": 3,
    "opposes": 0,
    "verdict_contre": false,
    "retenu": false,
@@ -541,31 +552,42 @@
    },
    "cote_betpawa": {
     "marche": "dc_total_4.5|N2|moins",
-    "cote": 1.34,
-    "prise_le": "2026-12-15T00:46:00Z",
+    "cote": 1.35,
+    "prise_le": "2026-12-15T11:02:00Z",
     "source": "data/archive_test/2026-12-16.json.gz",
-    "cote_des_moteurs": 1.34
+    "cote_des_moteurs": 1.35
    },
    "entrees": [
     {
+     "moteur": "Sigma",
+     "marche": "dc_total_4.5|N2|moins",
+     "cote": 1.35,
+     "avis": "propose",
+     "gele_le": "2026-12-15T11:08:33+00:00",
+     "cote_prise_le": "2026-12-15T11:02:00Z",
+     "empreinte": "e483a8b5ecce75bf9a5944d04e8241ba03d88e833c8e976cec277bfeba29f63f",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    },
+    {
      "moteur": "Verdict",
      "marche": "N2&total_moins_4.5",
-     "cote": 1.34,
+     "cote": 1.35,
      "avis": "TIENT",
-     "gele_le": "2026-12-15T01:12:18Z",
-     "cote_prise_le": "2026-12-15T01:12:18Z",
-     "empreinte": "5696529d0f6ec2a0a39b977f0e735191aef55d4cc36174e7838b894e5644bb2c",
+     "gele_le": "2026-12-15T11:34:27Z",
+     "cote_prise_le": "2026-12-15T11:34:27Z",
+     "empreinte": "5eb39df669172652e3a99707c3f1d767d939b83cec2ea910e9b273cbbc43613d",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     },
     {
      "moteur": "Catégories",
      "marche": "N2&total_moins_4.5",
-     "cote": 1.34,
+     "cote": 1.35,
      "avis": "propose",
-     "gele_le": "2026-12-15T01:12:18Z",
-     "cote_prise_le": "2026-12-15T01:12:18Z",
-     "empreinte": "de4f8e01577063bf24f1b31c75d665169ac853890043ae29deb583b1a80fa185",
+     "gele_le": "2026-12-15T11:34:27Z",
+     "cote_prise_le": "2026-12-15T11:34:27Z",
+     "empreinte": "f6084aca95d1986dd9bbb9eaa129fa1cb70425d935bd94c2178429f26c286edd",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
