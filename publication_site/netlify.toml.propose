@@ -1,0 +1,10 @@
+# PROPOSITION — NON APPLIQUÉE (mission 2). Le netlify.toml de production n'est pas modifié par cette PR.
+# Pour l'appliquer (décision de Patrick) : remplacer le bloc [build] de netlify.toml par celui-ci.
+# Tout le reste de netlify.toml ([functions], [[headers]]) reste identique.
+# Retour arrière : remettre `command = "echo Site statique : aucune etape de build"` et `publish = "."`.
+
+[build]
+  # Publie seulement les pages et ce qu'elles chargent (94 fichiers, 63,6 Mio au 15/12/2026 au lieu de 1 887 et 681 Mio).
+  # Les URL restent identiques : les fichiers sont copiés à leurs chemins actuels. Voir publication_site/README.md.
+  command = "python3 publication_site/construire_site.py --sortie _site"
+  publish = "_site"

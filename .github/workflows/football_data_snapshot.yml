@@ -19,6 +19,13 @@ on:
 permissions:
   contents: write
 
+# 15/12/2026 (mission 2) : rejoint le groupe des workflows qui écrivent sur main (il n'en avait aucun) ; passage annuel,
+# attendre la fin d'un pipeline ne coûte rien et évite un push concurrent sans nouvel essai.
+concurrency:
+  group: pipeline-archetype-foot
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   snapshot:
     runs-on: ubuntu-latest
