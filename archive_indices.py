@@ -265,8 +265,8 @@ def execute(depuis: str | None = None, dossier: str = DOSSIER, dossier_archive: 
 def evaluateur() -> Callable[[dict[str, Any], int, int], str | None]:
     """Règle un pari avec le règlement du pipeline : V3 par moteur_v3.markets.gagne, V2/Journal par le règlement canonique."""
     from moteur_v3.markets import gagne
-    import suivi_tickets
-    ev = suivi_tickets.evaluateur_defaut()
+    import reglement_marches
+    ev = reglement_marches.evaluateur_defaut()
 
     def regle(l: dict[str, Any], h: int, a: int) -> str | None:
         if l["source"] == "v3":

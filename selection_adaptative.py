@@ -189,11 +189,11 @@ def sync_v3_history() -> list[dict[str, Any]]:
     # CORRECTIF 24/10/2026 : aucune sélection V3 n'était jamais réglée (367 sur 367 « PENDING »). Les marchés de
     # l'historique sont déjà au nom du site (« over_under_total_3.5_under »...) : nom_canonique() renvoie None pour
     # eux, et le règlement était sauté. Le handicap à 3 choix (« handicap3_domicile_... ») n'était reconnu par aucun
-    # évaluateur. On règle désormais avec l'évaluateur des tickets (suivi_tickets.evaluateur_defaut), qui essaie le nom
+    # évaluateur. On règle désormais avec l'évaluateur des tickets (reglement_marches.evaluateur_defaut, repris de l'ancien suivi_tickets), qui essaie le nom
     # tel quel, puis son nom canonique, puis la règle V3 du handicap à 3 choix. Rien n'est inventé : un marché non
     # reconnu reste PENDING.
     try:
-        from suivi_tickets import evaluateur_defaut
+        from reglement_marches import evaluateur_defaut
         evaluer = evaluateur_defaut()
     except Exception:
         evaluer = None

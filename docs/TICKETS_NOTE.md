@@ -1,0 +1,47 @@
+# Page Tickets : tickets de la note (Patrick, 15/12/2026)
+
+La page `tickets.html` affiche désormais les tickets faits avec la **note des pronostics d'Analyse Verdict**. L'ancien tirage au hasard
+n'a rien prouvé : il est **supprimé** depuis le 15/12/2026 (décision de Patrick). Retirés : `tickets.js`, `tickets_analyse.js`,
+`generateur_tickets.py`, `suivi_tickets.py`, `suivi_selection_generateur.py`, la validation BetPawa (`betpawa_validation.py`,
+`betpawa-validation.html` et son workflow), leurs données (`data/tickets*.json`, `data/selection_generateur_historique.json`,
+`data/suivi_journal_regularites.json`), leurs étapes du pipeline, le bandeau « Résultats publiés » de l'accueil (il lisait l'archive
+du générateur) et le suivi des tickets de la page Système. Le règlement des marchés (gagné / perdu), utilisé par d'autres modules,
+est gardé dans `reglement_marches.py`. Netlify n'a plus de commande de build (site statique).
+
+## Méthode (aucune cote dans le choix)
+
+1. **Candidats** : les pronostics qu'Analyse Verdict recommande pour les matchs à venir (`verif_pronostic.selections_page` : Top 20, Règles,
+   Étude, +1,5, +2,5, Catégories, −3,5). Un pronostic = un match + un marché, avec la liste des onglets qui le proposent.
+2. **Note** = moyenne de 6 réussites apprises sur les paris gelés et terminés d'Analyse Verdict :
+   marché, verdict, taux du match (< 70, 70-80, 80-90, ≥ 90), moyenne de buts du championnat (saison en cours, matchs joués avant le match :
+   < 2,5, 2,5-3, ≥ 3), nombre d'onglets (1, 2, 3+), et lesquels. Chaque réussite est tirée vers la moyenne (poids 30 paris).
+3. **Gardés** : les pronostics dont la note atteint le seuil = les 10 % les mieux notés de l'apprentissage.
+4. **Tickets** du jour (heure de Douala) de 2, 3, 4 et 5 matchs : un pronostic par match (le mieux noté), les mieux notés d'abord,
+   aucun match dans deux tickets de même taille, 2 matchs du même championnat au plus par ticket.
+
+La cote BetPawa est seulement affichée (pour jouer) et lue pour compter le gain réel.
+
+## Étude (15/12/2026)
+
+5 046 paris gelés d'Analyse Verdict (12/11 → 14/12), dans l'ordre des coups d'envoi :
+- apprentissage sur la 1re moitié, coupée en deux pour contrôler chaque critère (un critère appris sur le premier morceau doit se vérifier
+  sur le second) : les 6 critères ont tenu ; part gardée choisie sur le second morceau : 10 % ;
+- test UNE fois sur la 2de moitié (01/12 → 14/12, jamais vue) : **346 retenus, 70,8 % gagnés contre 63,3 %** pour tous ;
+  semaine du 30/11 : 70,2 % contre 63,4 % ; semaine du 07/12 : 70,3 % contre 63,0 %.
+- Refait par le module (appris jusqu'au 30/11) : 370 retenus, 71,4 % contre 63,5 %.
+- Tickets du test, réussite : 2 matchs 49 % (hasard 40 %), 3 matchs 34 % (26 %), 4 matchs 26 % (16 %), 5 matchs 19 % (11 %).
+- Gain à mise fixe encore négatif (−13 à −17 % de 2 à 5 matchs) : les pronostics retenus sont plus sûrs, donc moins bien payés.
+
+## Réglages figés
+
+`config/tickets_note.json`, appris le 15/12/2026 sur 5 046 paris (12/11 → 14/12). `python tickets_note.py apprendre [AAAA-MM-JJ]` les refait :
+décision de Patrick seulement.
+
+## Registre et bilan réel
+
+- `python tickets_note.py page` (workflow « Calibration P1 », après la page Verdict) écrit `data/tickets_note/page.json` et gèle
+  `data/tickets_note/journal.jsonl` (ajout seulement, empreintes chaînées) : une ligne par jour quand ses pronostics ou ses tickets changent,
+  seulement AVANT le premier coup d'envoi du jour.
+- Bilan réel = la dernière version gelée avant le premier coup d'envoi du jour, jours terminés seulement : pronostics gagnés, tickets
+  gagnés par taille, gain pour une mise de 1.
+- Tests : `tests/test_tickets_note.py`.

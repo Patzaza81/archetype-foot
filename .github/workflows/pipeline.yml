@@ -184,10 +184,7 @@ jobs:
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
         run: python selection_adaptative.py
 
-      - name: Générer les scénarios de tickets
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
-        run: python generateur_tickets.py
-
+      # 15/12/2026 (Patrick) : l'ancien générateur de tickets (generateur_tickets.py) est supprimé ; la page Tickets = tickets_note.py (Calibration P1).
       - name: Consolider l'état système pour la page systeme.html
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
         run: python construit_etat_systeme.py

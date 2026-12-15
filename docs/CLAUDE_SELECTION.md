@@ -95,6 +95,8 @@ La variation doit être déterministe et fondée sur la preuve disponible, pas a
 
 ## Tickets : marge d'erreur et rentabilité — 07/10/2026
 
+> **SUPPRIMÉ le 15/12/2026 (Patrick)** : l'ancien générateur de tickets, son suivi et son archive n'ont rien prouvé et sont retirés (voir `docs/TICKETS_NOTE.md`). Les sections sur les tickets ci-dessous décrivent l'historique ; le règlement des marchés est gardé dans `reglement_marches.py`.
+
 Les deux moteurs (V2.6.10, V3) et le Journal fournissent chacun leurs paris au générateur de tickets (`generateur_tickets.py`). Cette règle n'en change ni la sélection ni l'éligibilité : elle ajoute une analyse à chaque ticket (`analyse` dans `data/tickets.json`, calculée aussi côté site par `tickets_analyse.js`).
 
 **Modèle : plans de tickets disjoints.** Les n paris sont répartis en t tickets séparés (ex. 12 paris en 4 tickets de 3). Plans testés : 1 combiné, 2 à n/2 tickets, n paris simples. Pour chaque plan, 4 répartitions sont comparées (déterministes) : cotes équilibrées, sécurité équilibrée, paris sûrs ensemble, ligues séparées. La retenue maximise les erreurs garanties, puis la chance d'être rentable, puis le gain espéré ; à égalité, cotes équilibrées. Les 4 résultats sont publiés (`variantes`). Choisir la meilleure de 4 répartitions sur un modèle indépendant est un léger sur-ajustement : le suivi statistique reste le juge.

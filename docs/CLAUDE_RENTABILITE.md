@@ -40,7 +40,7 @@ Autres règles :
 5. La fenêtre de cote 1,26–3,01 du générateur (`eligible`) reste une contrainte de tickets, pas un critère de sélection.
 6. `ev_estime` et `journal_roi` valent `null` pour ces paris ; les paris par segment (basés sur un ROI de segment) sont ignorés ; le Journal n'entre jamais dans les tickets « prudents ».
 7. Affichage : « x sur y » + estimation de réussite pour ce match (`taux x réalisme`). Ni fréquence brute ni borne de Wilson en pourcentage.
-8. Suivi : `data/suivi_journal_regularites.json` (liste du jour + résultat réel des jours passés), mis à jour par `generateur_tickets.py`. `journal.yml` ne l'ajoute pas à son commit explicite ; `pipeline.yml` (`git add -A`) le fait.
+8. Suivi (SUPPRIMÉ le 15/12/2026 avec l'ancien générateur de tickets) : `data/suivi_journal_regularites.json` (liste du jour + résultat réel des jours passés), mis à jour par `generateur_tickets.py`. `journal.yml` ne l'ajoute pas à son commit explicite ; `pipeline.yml` (`git add -A`) le fait.
 9. Diagnostic : `data/selection_intelligence.json` → `journal_classement` (réalisme par marché, nombre de cas passés).
 
 Mesures du 09/10 (14 jours, 351 régularités passées) : un taux affiché de 85 % se réalise à 58 % en moyenne (réalisme 0,68). Par marché : « moins de 3,5 buts » 0,75, « ne perd pas » 0,75, « plus de 2,5 buts » 0,72, « les deux équipes marquent » 0,68 ; faibles : « moins de 2,5 buts » 0,35 (17 cas), « marque 2 buts ou plus » 0,48, « au moins une équipe ne marque pas » 0,47. Classement des 15 par jour (59 paris) : formule 64 %, borne de Wilson seule 71 %, hasard 63 % (± 12 points : aucune différence démontrée entre les trois). Le suivi dira si le classement apporte quelque chose.

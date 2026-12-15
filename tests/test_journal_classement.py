@@ -7,8 +7,6 @@ import re
 from pathlib import Path
 
 import pytest
-
-import generateur_tickets as gt
 import journal_classement as jc
 import journal_rentabilite as jr
 import selection_adaptative as sa
@@ -268,13 +266,6 @@ def test_mode_preuves_utilise_la_probabilite_calibree_et_marque_l_admissibilite(
     assert fort["journal_admissible"] is True and fort["journal_motifs_rejet"] == []
 
 
-def test_mode_preuves_sans_calibrage_rien_n_est_admissible():
-    for classement in (None, {}, {"calibrage": None, "erreur": "boom"}):
-        c = sa._journal_team_market_candidate(_ligne(), "preuves", classement)
-        assert c["journal_admissible"] is False and "CALIBRAGE_ABSENT" in c["journal_motifs_rejet"]
-        assert gt.eligible({**c, "cote": 1.6}) is False
-
-
 def test_enrich_garde_la_probabilite_calibree_et_classe_les_non_admissibles_en_dernier():
     bon = sa._journal_team_market_candidate(_ligne(gagnes=40, joues=40, frequence=1.0, frequence_generale=0.9), "preuves", CLASSEMENT)
     mauvais = sa._journal_team_market_candidate(_ligne(equipe="Autre"), "preuves", CLASSEMENT)
@@ -311,50 +302,6 @@ def _pari(i, admissible, low=0.70, p=0.80, cote=1.60, **extra):
          "journal_stabilite": 0.8, "journal_observations": 10}
     c.update(extra)
     return c
-
-
-def test_eligibilite_exige_l_admissibilite_pour_le_journal_calibre():
-    assert gt.eligible(_pari(1, True)) is True
-    assert gt.eligible(_pari(2, False)) is False                       # rejeté : probabilité haute et marge positive n'y changent rien
-    assert gt.eligible(_pari(3, None)) is False
-    assert gt.eligible(_pari(4, False), "prudent") is False
-    assert gt.eligible({**_pari(5, False), "probabilite_source": "JOURNAL_WILSON"}) is True       # anciens modes inchangés
-
-
-def test_un_rejete_au_meilleur_rang_n_entre_ni_dans_le_pool_ni_dans_un_ticket():
-    rejetes = [_pari(100 + i, False, low=0.99, p=0.99) for i in range(5)]                         # « meilleurs » sur le papier
-    admis = [_pari(i, True, low=0.70 - i * 0.001) for i in range(8)]
-    data = {"sources": {"journal": {"candidats": rejetes + admis}}}
-    retenus, _ = gt.selection_par_source(data)
-    assert {x["domicile"] for x in retenus["journal"]} == {f"D{i}" for i in range(8)}
-    out = gt.build(data)
-    interdits = {f"D{100 + i}" for i in range(5)}
-    assert not interdits & {x["domicile"] for x in out["pool"]}
-    for sc in out["scenarios"]:
-        assert not interdits & {x["domicile"] for x in sc["selection"]}
-
-
-def test_le_classement_calibre_prime_et_le_generateur_le_respecte():
-    a, b = _pari(1, True, low=0.80, p=0.90), _pari(2, True, low=0.70, p=0.99, cote=1.5)
-    assert gt.candidate_rank(a) > gt.candidate_rank(b)                                            # fiabilité avant probabilité
-    assert gt.candidate_rank(_pari(3, True, low=0.50)) > gt.candidate_rank(_pari(4, False, low=0.99))
-    retenus, _ = gt.selection_par_source({"sources": {"journal": {"candidats": [b, a]}}})
-    assert [x["domicile"] for x in retenus["journal"]] == ["D1", "D2"]
-
-
-def test_generateur_un_seul_pari_du_journal_par_match_et_quinze_au_maximum():
-    m1 = _pari(1, True, low=0.80)
-    m1b = {**m1, "marche": "Les deux équipes marquent", "journal_borne_basse_calibree": 0.75}
-    beaucoup = [_pari(10 + i, True, low=0.70 - i * 0.001) for i in range(25)]
-    retenus, _ = gt.selection_par_source({"sources": {"journal": {"candidats": [m1b, m1] + beaucoup}}})
-    j = retenus["journal"]
-    assert len(j) == 15 and [x["marche"] for x in j if x["domicile"] == "D1"] == ["Match à moins de 3,5 buts"]
-
-
-def test_six_admis_six_publies_aucun_complement():
-    data = {"sources": {"journal": {"candidats": [_pari(i, True) for i in range(6)] + [_pari(50 + i, False) for i in range(20)]}}}
-    retenus, _ = gt.selection_par_source(data)
-    assert len(retenus["journal"]) == 6
 
 
 def test_resume_classement_compte_les_admissibles_et_les_motifs():

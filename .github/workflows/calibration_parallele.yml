@@ -51,8 +51,13 @@ jobs:
       - name: Tickets du jour de l'accueil (avec les Catégories de Verdict à jour)
         continue-on-error: true
         run: python accueil_tickets.py
+      # 15/12/2026 (Patrick) : page Tickets = tickets de la note des pronostics d'Analyse Verdict (remplace l'ancien tirage au hasard) ;
+      # registre gelé avant le premier match du jour et bilan réel dans data/tickets_note/ (voir docs/TICKETS_NOTE.md). Non bloquant.
+      - name: Page Tickets (tickets de la note, Analyse Verdict à jour)
+        continue-on-error: true
+        run: python tickets_note.py page
       - name: Commit du journal parallèle (dossier dédié seulement)
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add data/calibration_p1/parallele data/calibration_p1/page_p1.json data/calibration_p1/config_med.json data/calibration_p1/apprentissage data/derniers_onglets.json data/verif_pronostics data/filtre_championnat data/accueil
+          git add data/calibration_p1/parallele data/calibration_p1/page_p1.json data/calibration_p1/config_med.json data/calibration_p1/apprentissage data/derniers_onglets.json data/verif_pronostics data/filtre_championnat data/accueil data/tickets_note
           git diff --cached --quiet || (git commit -m "Calibration P1: journal parallèle et données de la page" && git pull --rebase origin main && git push origin HEAD:main)
