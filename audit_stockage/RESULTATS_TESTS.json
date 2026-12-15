@@ -1,0 +1,77 @@
+{
+ "mission": "Mission 1 — tests existants, exécutés sans modifier les données",
+ "reference": {
+  "sha": "913aa04ef58aa087d37bbe2912b5ee8dbde0c42c"
+ },
+ "environnement": "Python 3.12.3, dépendances de .github/workflows/pipeline.yml (requests beautifulsoup4 pandas numpy scipy lxml playwright pytest), PYTHONDONTWRITEBYTECODE=1, pytest -p no:cacheprovider",
+ "executions": [
+  {
+   "ou": "SHA de référence, arbre de travail séparé (git worktree détaché), sans le dossier audit_stockage/",
+   "fin": "2026-12-15T16:19:15Z",
+   "resultats": [
+    {
+     "commande": "python -m moteur_v2_6_10 --autotest",
+     "code_retour": 0,
+     "resultat": "TOUS LES TESTS PASSENT"
+    },
+    {
+     "commande": "python pont_moteur.py --autotest",
+     "code_retour": 0,
+     "resultat": "TOUS LES TESTS PASSENT"
+    },
+    {
+     "commande": "python -m pytest tests -q -p no:cacheprovider -m \"not donnees_du_jour\"",
+     "code_retour": 0,
+     "resultat": "4283 passed, 1 skipped, 3 deselected in 372.81s"
+    },
+    {
+     "commande": "python -m pytest tests -q -p no:cacheprovider -m donnees_du_jour",
+     "code_retour": 0,
+     "resultat": "3 passed, 4284 deselected in 16.19s"
+    },
+    {
+     "commande": "git status --porcelain=v1 --untracked-files=all",
+     "resultat": "0 ligne : les tests n'ont rien modifié"
+    }
+   ]
+  },
+  {
+   "ou": "branche audit/stockage-mission-1 (HEAD = SHA de référence + dossier audit_stockage/ non encore commité)",
+   "debut": "2026-12-15T16:41:15Z",
+   "fin": "2026-12-15T16:47:21Z",
+   "resultats": [
+    {
+     "commande": "python -m moteur_v2_6_10 --autotest",
+     "code_retour": 0,
+     "resultat": "TOUS LES TESTS PASSENT"
+    },
+    {
+     "commande": "python pont_moteur.py --autotest",
+     "code_retour": 0,
+     "resultat": "TOUS LES TESTS PASSENT"
+    },
+    {
+     "commande": "python -m pytest tests -q -p no:cacheprovider -m \"not donnees_du_jour\"",
+     "code_retour": 0,
+     "resultat": "4291 passed, 1 skipped, 3 deselected in 347.50s"
+    },
+    {
+     "commande": "python -m pytest tests -q -p no:cacheprovider -m donnees_du_jour",
+     "code_retour": 0,
+     "resultat": "3 passed, 4293 deselected in 14.69s"
+    },
+    {
+     "commande": "python -m pytest tests/test_integrite_du_depot.py -k audit_stockage (après l'ajout de liste_classee.py)",
+     "code_retour": 0,
+     "resultat": "9 passed, 582 deselected"
+    },
+    {
+     "commande": "git status --porcelain=v1 --untracked-files=all",
+     "resultat": "20 lignes, toutes dans audit_stockage/ (fichiers de l'audit, non encore commités) : les tests n'ont rien modifié ailleurs"
+    }
+   ]
+  }
+ ],
+ "ecart_explique": "La branche compte 8 tests de plus (puis 9) : tests/test_integrite_du_depot.py::test_tout_fichier_python_compile vérifie que chaque fichier .py du dépôt compile, et s'applique donc aussi aux scripts de audit_stockage/. Liste des tests collectés comparée ligne à ligne : aucune autre différence. Le 9e script (liste_classee.py) a été écrit pendant l'exécution ; son test de compilation a été lancé à part (9 passed).",
+ "conclusion": "Aucun échec, ni sur la référence ni sur la branche. L'ajout du dossier audit_stockage/ ne change le résultat d'aucun test existant."
+}

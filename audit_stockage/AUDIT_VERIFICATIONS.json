@@ -1,0 +1,150 @@
+{
+ "genere_le": "2026-12-15T16:49:46+00:00",
+ "reference": {
+  "depot": "Patzaza81/archetype-foot",
+  "branche_reference": "main",
+  "sha_reference": "913aa04ef58aa087d37bbe2912b5ee8dbde0c42c",
+  "date_commit_reference": "2026-12-15T16:04:28+00:00",
+  "message_commit_reference": "Mise à jour pipeline",
+  "arbre_reference": "39301f7c3b62c3c326e39147c8cbca8d0da693aa",
+  "releve_le": "2026-12-15T16:07:00Z",
+  "branche_audit": "audit/stockage-mission-1",
+  "references_distantes_au_releve": {
+   "refs/heads": 276,
+   "refs/pull/*/head": 230,
+   "refs/pull/*/merge": 17,
+   "tags": 0
+  },
+  "taille_depot_api_github_ko": 993020,
+  "note": "main avance chaque jour (workflows). Tous les chiffres de l'arbre sont calculés sur ce SHA ; ceux de l'historique sur toutes les références récupérées au relevé."
+ },
+ "methode": "Contrôles de cohérence de l'audit → AUDIT_VERIFICATIONS.json (et code de sortie 1 au premier échec).\n\nChaque contrôle recalcule une valeur par un AUTRE chemin que celui du script qui l'a produite :\n- empreintes SHA-256 recalculées depuis les fichiers du disque (l'inventaire les a calculées depuis `git cat-file`) ;\n- identifiant de blob recalculé par `git hash-object` sur le disque ;\n- totaux recalculés par somme des fichiers, des familles et des dossiers ;\n- poids de l'historique comparé au pack réellement mesuré par la simulation (copie miroir repackée) ;\n- références de code : le fichier source existe au SHA de référence et la ligne citée existe ;\n- classement : chaque fichier de l'arbre classé une et une seule fois ;\n- périmètre : aucun fichier hors de `audit_stockage/` ne diffère du SHA de référence.\n\nUsage : python audit_stockage/verifier_audit.py",
+ "controles": [
+  {
+   "controle": "inventaire : même liste de fichiers que git ls-tree au SHA de référence",
+   "resultat": "OK",
+   "detail": "1887 fichiers"
+  },
+  {
+   "controle": "inventaire : chaque fichier a un chemin, une taille, un SHA-256 (64 hex) et un blob",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "inventaire : tailles identiques à git ls-tree",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "inventaire : total = somme des fichiers",
+   "resultat": "OK",
+   "detail": "713787188 octets"
+  },
+  {
+   "controle": "inventaire : total = somme par_famille",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "inventaire : total = somme par_dossier_niveau1",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "inventaire : total = somme par_dossier_niveau2",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "inventaire : SHA-256 recalculés depuis le disque identiques (1 887 fichiers)",
+   "resultat": "OK",
+   "detail": "différents=[] absents=[]"
+  },
+  {
+   "controle": "inventaire : identifiants de blob recalculés par git hash-object identiques",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "inventaire : publication Cloudflare, deux calculs indépendants d'accord (git check-ignore / pathspec)",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "historique : somme des poids attribués par chemin = poids total des blobs",
+   "resultat": "OK",
+   "detail": "1031238761 octets"
+  },
+  {
+   "controle": "historique : somme par famille = poids total des blobs",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "historique : chemins présents dans main = fichiers de l'inventaire",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "historique : somme des types d'objets = total",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "historique : aucun blob sans chemin (tous retrouvés dans les diffs)",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "historique : pack mesuré par la simulation ≈ somme des objets (écart < 0,01 %)",
+   "resultat": "OK",
+   "detail": "pack 1034251507 / objets 1034250948 (écart 559 o : en-tête du pack et repack de la copie)"
+  },
+  {
+   "controle": "simulation : arbre de main de la base = total de l'inventaire",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "simulation : chaque scénario réduit (ou garde) le pack",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "dépendances : chaque référence de code cite un fichier existant et une ligne existante",
+   "resultat": "OK",
+   "detail": "29990 références vérifiées ; anomalies=[]"
+  },
+  {
+   "controle": "dépendances : chaque lecteur cité dans les listes a une référence détaillée",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "classement : chaque fichier de l'arbre classé une et une seule fois",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "classement : décisions valides et lot renseigné pour chaque fichier à externaliser",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "classement : somme des octets par décision = total de l'arbre",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "classement : composants protégés présents dans l'arbre",
+   "resultat": "OK",
+   "detail": ""
+  },
+  {
+   "controle": "périmètre : aucun fichier hors de audit_stockage/ ne diffère du SHA de référence",
+   "resultat": "OK",
+   "detail": "hors périmètre=[]"
+  }
+ ],
+ "echecs": 0
+}
