@@ -26,6 +26,12 @@ class CommercialisationSecuriteTests(unittest.TestCase):
                 self.assertNotIn('type="password"', html)
                 self.assertNotIn('type="tel"', html)
 
+    def test_assets_cloudflare_excluent_sources_et_documents(self):
+        ignore = self.lire(".assetsignore")
+        for motif in ("docs", "etudes", "*.py", "requirements.txt", ".github", "tests"):
+            with self.subTest(motif=motif):
+                self.assertIn(motif, ignore)
+
     def test_pages_disent_que_les_services_ne_sont_pas_ouverts(self):
         compte = self.lire("compte.html").lower()
         inscription = self.lire("inscription.html").lower()
