@@ -1,0 +1,104 @@
+# Étude « écart au classement » + profil (Patrick, 15/12/2026)
+
+Demande de Patrick : « On va intégrer un paramètre important dans l'analyse des pronostics, avec Analyse Verdict comme moteur test.
+1. On calcule l'écart de points au classement entre les deux équipes ; on le teste sur un grand échantillon pour voir ce que l'on peut tirer.
+2. On prend le profil de chaque équipe (moyenne de buts marqués et encaissés par match), on compare avec des équipes qui ont le même
+profil, on tire les conclusions. » Exemple de la carte : Persija – Madura Utd (Indonésie, Ligue 1, 17/12/2026).
+
+**C'est une ÉTUDE sur des matchs passés (rejeu)**, pas un bilan de pronostics gelés. Rien n'est branché : aucun onglet, aucun moteur,
+aucun ticket ne lit ce paramètre. L'intégrer = décision de Patrick (options en fin de document).
+
+## Données et méthode
+
+- Code : `etudes/ecart_classement_2026_12/construire.py` (table d'étude), `analyse.py` (calculs) ; résultats complets :
+  `etudes/ecart_classement_2026_12/resultats.json`.
+- Football-Data, 22 championnats, saisons 2005-06 à 2026-27 (jusqu'au 14/12/2026) : 165 497 matchs ; 138 735 où chaque équipe a joué
+  au moins 6 matchs (le classement a un sens).
+- **Classement avant le match** reconstruit avec les seuls matchs de la même saison et de la même division joués à une date antérieure
+  (anti-fuite). Les retraits de points administratifs ne sont pas dans Football-Data.
+- **Écart** : brut (points de l'équipe qui reçoit − points de celle qui se déplace) et **par match joué** (points par match de l'une −
+  de l'autre). Le brut dépend de la journée (12 points d'écart à la 8e journée ≠ à la 30e) : l'écart par match est la bonne mesure.
+- **Profil** = celui de la carte d'Analyse Verdict : 10 derniers matchs de la saison au même lieu (5 minimum), buts marqués, encaissés,
+  points par match ; « force du profil » = (marqués − encaissés de l'équipe qui reçoit, à domicile) − (marqués − encaissés de celle qui
+  se déplace, à l'extérieur).
+- **Deux périodes** : apprentissage 2005-06 → 2015-16, vérification 2016-17 → 2026-27 (jamais vue pendant l'apprentissage).
+- Cotes Football-Data (moyenne de clôture, sans marge) : **évaluation seulement** (décision du 19/10/2026) ; elles servent à savoir si le
+  marché connaît déjà l'information, jamais à faire un pronostic.
+
+## Volet 1 — l'écart de points au classement, seul
+
+Réussite selon l'écart de points PAR MATCH (équipe qui reçoit − équipe qui se déplace), période de vérification 2016-2026 :
+
+| Écart par match | Matchs | Victoire dom. | Nul | Victoire ext. | X1 | X2 | +1,5 | +2,5 | −3,5 |
+|---|---|---|---|---|---|---|---|---|---|
+| ≤ −1,0 | 4 072 | 20,2 | 22,1 | 57,8 | 42,2 | 79,8 | 77,1 | 53,4 | 69,6 |
+| −1,0 à −0,6 | 7 683 | 28,8 | 26,5 | 44,7 | 55,3 | 71,2 | 74,7 | 50,1 | 72,2 |
+| −0,6 à −0,3 | 9 725 | 34,0 | 28,2 | 37,9 | 62,1 | 66,0 | 73,3 | 48,6 | 73,6 |
+| −0,3 à −0,1 | 8 178 | 39,8 | 29,2 | 31,1 | 68,9 | 60,2 | 74,0 | 48,0 | 73,3 |
+| −0,1 à +0,1 | 8 447 | 42,8 | 29,1 | 28,0 | 72,0 | 57,2 | 73,2 | 47,2 | 74,3 |
+| +0,1 à +0,3 | 7 908 | 46,9 | 27,3 | 25,8 | 74,2 | 53,1 | 73,7 | 48,5 | 74,0 |
+| +0,3 à +0,6 | 9 273 | 51,7 | 25,7 | 22,6 | 77,4 | 48,3 | 75,0 | 50,5 | 71,8 |
+| +0,6 à +1,0 | 6 869 | 60,2 | 22,3 | 17,5 | 82,5 | 39,8 | 76,9 | 54,0 | 70,0 |
+| ≥ +1,0 | 4 397 | 72,2 | 17,6 | 10,3 | 89,7 | 27,8 | 80,9 | 59,7 | 62,4 |
+
+Constats (mêmes chiffres à 1-2 points près sur 2005-2016) :
+1. **L'écart au classement trie très fortement le résultat 1X2** : la victoire à domicile passe de 20 % à 72 %, le X1 de 42 % à 90 %.
+2. **Le nul est le plus fréquent quand les équipes sont proches** (29 %) et tombe à 18 % quand l'écart est grand.
+3. **Les buts bougent peu**, et seulement aux extrêmes : un grand écart (≥ 1,0 point par match, dans un sens ou l'autre) donne plus de
+   buts (+1,5 à 77-81 %, −3,5 à 62-70 %). Entre −0,6 et +0,6, rien ne change.
+4. **L'écart brut doit se lire avec la journée** : 12 à 20 points d'avance donnent 70 % de victoires à domicile entre les journées 6 et 12,
+   62 % entre 13 et 24, 56 % à partir de la 25e.
+
+## Volet 2 — le profil, et ce que le classement ajoute
+
+Pat sélection teste déjà le profil de la carte sur les matchs passés du même profil (`docs/PAT_SELECTION.md`). La question utile est donc :
+**le classement apporte-t-il quelque chose EN PLUS du profil ?**
+
+Modèle appris sur 2005-2016, jugé sur 2016-2026 (56 986 matchs), perte logarithmique (plus bas = meilleur) :
+
+| Marché | Profil seul → profil + classement | Gain |
+|---|---|---|
+| Victoire dom. / X2 | 0,654 → 0,642 | **1,9 %**, certain |
+| Victoire ext. / X1 | 0,584 → 0,573 | **1,9 %**, certain |
+| Nul | 0,5727 → 0,5724 | aucun gain utile |
+| +1,5 / +2,5 / −3,5 / les deux marquent | — | **aucun** gain |
+
+**À profil égal, l'écart au classement change complètement le 1X2.** Profils très favorables à l'équipe qui reçoit (force ≥ 2,0, comme
+Persija – Madura Utd), 2005-2026 :
+
+| Écart par match | Matchs | Victoire dom. | X1 | +1,5 |
+|---|---|---|---|---|
+| < +0,1 | 733 | 51,0 | 76,8 | 77,2 |
+| +0,1 à +0,5 (Persija – Madura : +0,36) | 2 300 | 54,9 | 79,7 | 74,5 |
+| +0,5 à +1,0 | 4 590 | 64,4 | 86,3 | 78,1 |
+| ≥ +1,0 | 4 229 | 77,9 | 92,3 | 81,9 |
+
+Exemple de la carte : Persija marque 2,7 et encaisse 0,6 chez lui (7 victoires sur 7), Madura Utd marque 1,0 et encaisse 1,3 dehors.
+Le profil seul crie « victoire Persija ». Mais au classement, Persija (29 pts en 14 matchs) n'a que 5 points d'avance sur Madura
+(24 pts en 14 matchs). Les matchs passés de ce type n'ont fini en victoire à domicile que 55 fois sur 100, contre 78 quand le
+classement confirme le profil (≥ 1 point par match d'écart).
+
+**Signaux contraires** (profil favorable à l'équipe qui reçoit, force ≥ 1,0, mais l'autre est devant au classement) : victoire à
+domicile 42 % au lieu de 62 % quand les deux vont dans le même sens. **Le classement corrige le profil**, et pas l'inverse.
+
+## Ce que la cote sait déjà (la limite)
+
+À cote égale, l'écart au classement **n'ajoute presque rien** : le marché le connaît déjà.
+- Gain en plus de la cote (même modèle, même période) : 0,02 à 0,03 % sur le 1X2, **non distinct de zéro** ; rien sur les buts.
+- Simulation à la manière d'Analyse Verdict (profil favorable au pari, cote ≥ 1,26) : la réussite monte bien avec l'écart (victoire
+  domicile 40 % → 67 %, X1 62 % → 73 %), mais elle **suit la probabilité de la cote** à 0-3 points près, dans les deux périodes.
+  Le petit surplus au-dessus de la cote existe aussi sans écart au classement (favoris un peu sous-estimés par la cote moyenne).
+
+**Conclusion** : l'écart au classement est un excellent **filtre de réussite** pour les marchés 1X2 et double chance, surtout
+pour corriger un profil trompeur, mais il ne donne **pas d'avantage sur la cote**. En l'ajoutant, on gagnera des pronostics plus
+sûrs, en moins grand nombre et à des cotes plus basses. Il n'aide pas les marchés de buts, sauf aux écarts extrêmes.
+
+## Intégration possible dans Analyse Verdict (à décider par Patrick)
+
+Le classement des matchs à venir existe déjà : `cache_classement.json` (54 championnats, Matchendirect ; points et matchs joués de
+chaque équipe, ex. Indonésie : Persija 29 pts / 14 j, Madura Utd 24 pts / 14 j). Options :
+- **A — affichage seul** : l'écart (brut + par match) et la réussite historique de sa tranche sur la carte. Rien d'autre ne change.
+- **B — mode test (comme le filtre du championnat sur le −3,5)** : décision « confirmé / contraire » gelée avant le coup d'envoi sur
+  les pronostics victoire, X1, X2 de tous les onglets ; bilan réel gardés / écartés à part ; rien n'est retiré.
+- **C — filtre actif** : un pronostic 1X2 / double chance n'est gardé que si le classement ne le contredit pas (seuil à fixer sur
+  l'étude, puis jugé sur le bilan réel).
