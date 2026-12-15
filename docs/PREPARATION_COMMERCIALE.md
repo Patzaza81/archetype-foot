@@ -69,6 +69,10 @@ Les taux de réussite ne sont pas des taux de rendement. Les résultats historiq
 - Ajouter une surveillance des échecs de pipeline, des données périmées, du quota API et des erreurs de paiement.
 - Mettre en place sauvegarde et procédure de restauration des profils, abonnements et journaux gelés.
 
+### Publication Cloudflare
+
+Le fichier `.assetsignore` excluait déjà plusieurs éléments non destinés au site (sources GitHub, tests, fonctions Netlify, journaux volumineux et fichiers dépassant les limites de taille documentées). Cette branche étend cette liste aux documents, études et sources Python, tout en conservant les JSON nécessaires aux pages. Les règles suivent le format `.gitignore` reconnu par Cloudflare Workers Static Assets. Les archives JSON non exclues restent à auditer individuellement avant tout déplacement.
+
 ## 5. Architecture cible minimale
 
 - Frontend statique Cloudflare : pages publiques, analyses du jour et archives compactes.
