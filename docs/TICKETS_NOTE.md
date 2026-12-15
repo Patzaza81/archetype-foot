@@ -45,3 +45,26 @@ décision de Patrick seulement.
 - Bilan réel = la dernière version gelée avant le premier coup d'envoi du jour, jours terminés seulement : pronostics gagnés, tickets
   gagnés par taille, gain pour une mise de 1.
 - Tests : `tests/test_tickets_note.py`.
+
+
+## Tickets des deux marchés coriaces : +1,5 et −3,5 buts (Patrick, 15/12/2026)
+
+En plus des tickets de la note, la page montre en haut, chaque jour, **un ticket des 2 meilleurs** et **un ticket des 3 meilleurs**
+pronostics « plus de 1,5 buts » et « moins de 3,5 buts » recommandés par Analyse Verdict.
+
+- Candidats : ces deux marchés, **quelle que soit leur note** (`tickets_note.coriace`, réglage `coriaces` de `config/tickets_note.json`).
+- Écarté : le moins de 3,5 proposé par le **seul onglet Top 20** (`exclure_si_seulement`) : 63,6 % sur la 1re moitié, 59,6 % sur la 2e.
+- Rangement : par la note, un pronostic par match, 2 du même championnat au plus ; pas de ticket si le jour n'a pas assez de pronostics.
+- Aucune cote dans le choix (affichée seulement).
+- Gel : dans la même ligne du registre (`coriaces`), avant le premier match du jour ; bilan réel à part (`bilan()["coriaces"]`).
+
+Étude (paris d'Analyse Verdict gelés avant le coup d'envoi, matchs terminés ; règle choisie sur 12/11 -> 30/11, testée une fois sur
+01/12 -> 14/12, jamais vue) :
+
+| 01/12 -> 14/12 | Tickets de la note | +1,5 et −3,5 |
+|---|---|---|
+| Pronostics gagnés | 71,4 % (264/370) | 75,6 % (201/266) |
+| Ticket des 2 meilleurs du jour | 7 jours sur 14 | 10 jours sur 14 |
+| Ticket des 3 meilleurs du jour | 6 jours sur 14 | 8 jours sur 14 |
+
+Mieux sur chacune des deux semaines du test. Sur la 1re moitié (apprentissage), les deux règles font à peu près pareil.
