@@ -1,0 +1,31 @@
+name: Garde-fous de préparation commerciale
+
+on:
+  push:
+    branches:
+      - "commercialisation/**"
+  pull_request:
+    paths:
+      - "admin.js"
+      - "admin.html"
+      - "compte.html"
+      - "inscription.html"
+      - "abonnement.html"
+      - "tests/test_commercialisation_securite.py"
+      - ".github/workflows/commercial-readiness.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  garde-fous-statiques:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier les pages commerciales et l'admin
+        run: python -m unittest discover -s tests -p "test_commercialisation_securite.py" -v
