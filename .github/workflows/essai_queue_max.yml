@@ -1,0 +1,17 @@
+# ESSAI JETABLE (mission 2, 15/12/2026) : vérifie que GitHub accepte `queue: max` et garde tous les passages en attente.
+# Ne s'exécute que sur la branche essai/queue-max ; n'écrit rien, ne publie rien. Groupe isolé (aucun lien avec la production).
+name: Essai queue max (jetable)
+on:
+  push:
+    branches: [essai/queue-max]
+concurrency:
+  group: essai-queue-max
+  cancel-in-progress: false
+  queue: max
+permissions:
+  contents: read
+jobs:
+  attendre:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "passage ${{ github.sha }}" && sleep 45
