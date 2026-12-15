@@ -106,6 +106,26 @@ Rejeu de la matrice Buts :
 - Persija – Madura Utd (16/12/2026, avance +0,4) : victoire refusée (jamais validée), X1 + plus de 1,5 refusé (+0,6 exigé),
   X1 + moins de 4,5 validé (+0,1 exigé).
 
+## Test sur les vrais pronostics d'Analyse Verdict (15/12/2026)
+
+Demande de Patrick : tester d'abord sur les anciens matchs d'Analyse Verdict avant tout affichage. `etudes/ecart_classement_2026_12/bilan_verdict.py`
+(résultats `bilan_verdict.json`) : pronostics gelés avant le coup d'envoi (journal des sélections, tous onglets, un même pronostic compté
+une fois), matchs terminés du 12/11 au 14/12/2026, 1 149 matchs. Avance calculée avec les seuls matchs joués avant chaque match.
+Période courte (un mois) : résultats à lire avec prudence.
+
+| Marché | Tous | Avance minimum de l'onglet Classement : gardés / écartés | Avance +1,0 et plus |
+|---|---|---|---|
+| Victoire domicile | 54,0 % (637) | jamais validée | 64,2 % (120) |
+| X1 + plus de 1,5 | 61,5 % (439) | 62,3 % (239) / 60,5 % (190) | 68,5 % (89) |
+| Double chance X1 | 71,6 % (363) | 72,1 % (283) / 71,0 % (69) | 72,7 % (11) |
+| X1 + moins de 4,5 | 72,8 % (272) | 73,2 % (254) / 66,7 % (18) | 78,3 % (92) |
+| Double chance X2 | 65,3 % (75) | 66,7 % (6) / 65,2 % (69) | 80,0 % (25, pour l'extérieur) |
+
+Constat : avec les avances minimum apprises sur Football-Data, **pas de progrès réel** sur les pronostics d'Analyse Verdict (gardés et
+écartés réussissent presque autant). Seule une très grande avance (+1,0 point par match et plus) fait mieux, mais ce seuil a été repéré
+en regardant ces mêmes résultats et la progression n'est pas régulière (la tranche +0,6 à +0,9 fait moins bien que +0,3 à +0,5) :
+rien n'est prouvé. L'onglet « Classement » n'est pas mis en ligne (branche non fusionnée).
+
 ## Options proposées avant la décision (non retenues)
 
 Le classement des matchs à venir existe déjà : `cache_classement.json` (54 championnats, Matchendirect ; points et matchs joués de
