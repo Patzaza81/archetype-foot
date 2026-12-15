@@ -28,7 +28,7 @@
 3. **La croissance est forte et s'accélère :** 515 Mio ajoutés au pack en 30 jours, soit **17,2 Mio par jour**, avec 15,1 commits par jour sur `main`. Par mois : septembre 80 Mio, octobre 256, novembre 351, puis 296 Mio pour les seules deux premières semaines de décembre. À ce rythme, le pack dépasserait 5 Gio vers l'été 2027.
 4. **Les fichiers `.gz` réécrits coûtent très cher :** 40,6 Mio dans l'arbre, mais **189,6 Mio dans l'historique** (4,7 fois plus). Git ne sait pas calculer de delta entre deux versions d'un fichier gzip, donc chaque réécriture ajoute le fichier entier. Exemples : `data/gamma/journal.jsonl.gz` (20,4 Mio, 19 versions, 39,7 Mio d'historique) et `data/archive_test/*.json.gz` (14,2 Mio dans l'arbre, **135,7 Mio** d'historique, car chaque jour est réécrit environ 10 à 15 fois au fil des scores).
 5. **Les branches ne pèsent presque rien.** `main` seule représente 950,8 Mio des 987,6 Mio atteignables, et les 276 autres branches ajoutent 36,7 Mio. 176 d'entre elles sont entièrement fusionnées. Les supprimer ne ferait rien gagner.
-6. **Les chemins déjà supprimés de l'arbre pèsent 100,9 Mio** dans l'historique (693 chemins). Les principaux : `historique_pronostics.json` (16 Mio), l'ancien `data/gamma/journal.jsonl` (12,6 Mio, avec une version à 97,7 Mio, juste sous la limite de 100 Mo de GitHub) et `experiences_megapower/sorties/*.npz` (22,7 Mio).
+6. **Les chemins déjà supprimés de l'arbre pèsent 100,9 Mio** dans l'historique (693 chemins). Les principaux : `historique_pronostics.json` (16 Mio), l'ancien `data/gamma/journal.jsonl` (12,6 Mio, avec une version de **102 412 158 octets**, voir l'erratum ci-dessous) et `experiences_megapower/sorties/*.npz` (22,7 Mio).
 7. **`contrat_moteur.py` n'est pas aujourd'hui la porte d'entrée des archives.** Il ne couvre que `data/assemblage/equipes.json` et `data/correspondances/equipes.json`. Les blocs de saisons, l'archive de test, la base Pat sélection et les journaux sont lus **directement** par les moteurs (voir §5). La couche d'accès de la phase 3 doit en tenir compte (voir §8).
 8. **L'hébergement principal est Netlify, pas Cloudflare.** `netlify.toml` publie `publish = "."`, c'est-à-dire **tout le dépôt, données comprises (681 Mio)**, et Netlify n'a pas d'équivalent de `.assetsignore`. Cloudflare (`wrangler.jsonc`) est le site de secours : il sert 405,5 Mio et exclut 303 fichiers (275,4 Mio).
 9. **Publication concurrente sur `main` :** 12 workflows poussent sur `main`. `pipeline.yml` fait un `git add -A` de **tout le dépôt** puis `git rebase -X theirs` avec 5 tentatives. Les workflows `renseignements*` (cron toutes les heures) et `selector` utilisent d'autres groupes de concurrence que le pipeline, donc leurs pushes peuvent se croiser.
@@ -46,7 +46,7 @@
 | PR ouvertes | 18, dont **#235** `commercialisation/fiabilisation-2026-12`. Elle modifie `.assetsignore`, c'est-à-dire le même fichier que la phase 7. **Ne pas mélanger** (voir §9). |
 | Objets Git | 35 707 (21 427 blobs, 10 800 arbres, 3 454 commits) |
 | Pack local | 988,5 Mio (1 012 231 Kio). GitHub annonce 993 020 Kio pour le dépôt : c'est cohérent. |
-| Plus gros blob | 97,7 Mio (`data/gamma/journal.jsonl`, branche `moins35-partout`) |
+| Plus gros blob | **102 412 158 octets** = 102,4 Mo décimaux = 97,67 Mio (`data/gamma/journal.jsonl`, blob `cbd4d278`, branche `correctif-journal-gamma-gz`). Voir l'erratum. |
 | Version de Git / outils | git 2.43.0, git-sizer 1.5.0, git-filter-repo 2.47.0 (analyse seule) |
 
 La sauvegarde complète hors du dépôt (phase 0) **n'est pas faite par cette mission**, car aucune publication externe n'était permise. Un `git clone --mirror` complet suffit et prend environ 2 minutes (1 Gio). À faire avant la phase 2.
@@ -223,7 +223,6 @@ Ces fichiers ne peuvent pas être externalisés sans une couche qui leur présen
 Les données dont dépend l'affichage pèsent environ 103 Mio. Les principales :
 
 - `data/journal_intelligence.json` (42 Mio) → `journal.html`
-- `data/gamma/pronostics.json` (15 Mio) → `pronostics_europe.html`
 - `data/verif_pronostics/page_verif.json` et `journal_selections.jsonl` → `pronostics_verif.html`, `pronostics_selections.html`
 - `journal.json` → `journal.html`
 - `precalcul_leger.json` → `panier.html`, `pronostics_v3.html`
@@ -394,3 +393,12 @@ python audit_stockage/audit_stockage.py --depot . --sortie /tmp/audit --filter-r
 | `PLAN_MIGRATION_LOTS.json` | Décision par fichier (externaliser, conserver, ne jamais toucher), lots 1 à 7 avec tailles, croissance, moteurs, pages, workflows et fichiers protégés |
 | `audit_stockage.py` | Script en lecture seule qui produit les quatre JSON |
 | `journaux/` | Sorties des outils et des tests |
+
+---
+
+## Erratum du 15/12/2026 (vérifications de la mission 2)
+
+1. **Plus gros blob.** Il fait **102 412 158 octets**, soit 102,4 Mo décimaux et 97,67 Mio. Il est donc **au-dessus de 100 Mo décimaux**. La première version du rapport le disait « juste sous la limite de 100 Mo », ce qui ne pouvait pas s'affirmer sans vérification. La limite de GitHub est de **100 Mio, soit 104 857 600 octets** ([documentation GitHub](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) : avertissement au-delà de 50 Mio, refus au-delà de 100 Mio). Ce blob passe sous cette limite avec une marge de **2 445 442 octets**. GitHub l'a d'ailleurs accepté, puisqu'il est sur le serveur. Le garde-fou de `pipeline.yml` (99 000 000 octets) reste plus prudent que la limite réelle.
+2. **Page Europe.** `data/gamma/pronostics.json` et `data/omega/pronostics.json` ne sont **plus chargés par aucune page** depuis le ménage du 07/12. Le rattachement du §5.3 venait d'une ressemblance de noms de fichiers. La liste exacte des fichiers chargés par les pages est établie par la mission 2 (`publication_site/`), contrôlée dans un navigateur.
+3. **Croissance.** Les chiffres « ajouté en 30 jours » attribuent à chaque version sa taille actuelle dans le pack. Or Git garde la version la plus récente en entier et les plus anciennes sous forme de différences, ce qui gonfle les jours récents. La mesure fiable est celle des bundles incrémentaux, c'est-à-dire ce qu'un push transmet : **14,7 Mio par jour depuis le 15/11, 16,0 depuis le 01/12 et 15,9 depuis le 08/12**. L'ordre de grandeur (environ 16 Mio par jour) et les conclusions ne changent pas.
+4. **Fichiers JSON de cet audit.** Les 4 fichiers totalisent 5 155 168 octets (158 989 lignes à cause de l'indentation, 549 Ko compressés). Ce sont des instantanés écrits une seule fois, sans croissance s'ils ne sont pas régénérés. Ils sont copiés hors de Git avec la sauvegarde de la mission 2 (SHA-256 vérifiés). Recommandation : ne fusionner que le rapport et le script, et garder les 4 JSON hors de `main`.
