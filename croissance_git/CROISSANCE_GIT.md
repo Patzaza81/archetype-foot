@@ -110,6 +110,14 @@ Retour arrière : annuler le commit.
   dans le résumé du run et en annotation `::warning::` chaque fichier indexé hors liste. Rien n'est retiré.
 - `pipeline.yml` (2 endroits) et `journal.yml` (1 endroit) appellent le helper avec un filet :
   `python3 .github/scripts/ajout_cible.py pipeline || git add -A`. Si le helper ou ses réglages échouent, l'ajout d'origine est fait.
+- Mesure du risque (rejeu) : liste construite avec les seuls commits antérieurs au 08/12, puis rejeu des vrais commits du 08/12 au
+  15/12. **Journal : 30 commits, 458 fichiers, 0 hors liste. Pipeline : 25 commits, 1 734 fichiers, 246 hors liste (28 fichiers
+  distincts)**, dont `data/sigma/journal.jsonl`, `data/sigma/pronostics.json`, `data/pat_selection/*/journal.jsonl` et
+  `data/accueil/tickets_accueil.json`. Ce sont des moteurs créés entre le 07/12 et le 12/12. En mode ciblé, ces nouveaux journaux
+  gelés n'auraient pas été publiés. En mode observation, ils l'ont été, avec un signalement.
+  Conclusion : le journal peut passer en mode ciblé sans risque mesuré. Le pipeline ne le doit pas tant que chaque nouvelle
+  sortie n'est pas déclarée dans `config/publication_git.json` au moment où on l'ajoute. Le signalement du mode observation sert
+  justement de rappel.
 - Passage en mode **ciblee** (plus tard, décision de Patrick) : seulement après plusieurs jours sans signalement. Pour le pipeline,
   il faut aussi mettre de côté les restes non indexés avant le rebase (`git stash push -u`, comme `journal.yml`).
 - Le reste de la logique de publication du pipeline est inchangé : garde des 99 000 000 octets, `rebase -X theirs`, 5 essais,
