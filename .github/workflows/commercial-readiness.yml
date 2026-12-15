@@ -21,8 +21,17 @@ jobs:
   garde-fous-statiques:
     runs-on: ubuntu-latest
     steps:
-      - name: Récupérer le dépôt
+      - name: Récupérer uniquement les fichiers contrôlés
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            admin.js
+            admin.html
+            compte.html
+            inscription.html
+            abonnement.html
+            tests/test_commercialisation_securite.py
+          sparse-checkout-cone-mode: false
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
