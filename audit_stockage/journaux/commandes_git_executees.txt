@@ -1,0 +1,12 @@
+git rev-parse refs/remotes/origin/main
+git rev-parse HEAD
+git rev-parse --is-shallow-repository
+git ls-tree -r -l --full-tree cc65bafe06052ac28badac0450df8cfca7f5907b
+git rev-list refs/remotes/origin/main
+git log --all --no-renames --raw --no-abbrev --format=C %H %ct %P
+git rev-list --objects --all
+git cat-file --batch-all-objects --batch-check=%(objectname) %(objecttype) %(objectsize) %(objectsize:disk) %(deltabase)
+git count-objects -v
+git rev-list --objects --all --disk-usage
+git rev-list --objects --disk-usage refs/remotes/origin/main
+git rev-list --all
