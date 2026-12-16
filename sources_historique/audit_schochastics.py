@@ -43,39 +43,76 @@ def audit(destination: str = "data/schochastics") -> dict:
 
     summary = con.execute(
         """
-        SELECT continent, home_country AS country, competition,
+        SELECT continent, competition,
                COUNT(*) AS matches,
                COUNT(*) FILTER (WHERE full_time = 'F') AS regular_time_matches,
                COUNT(*) FILTER (WHERE full_time = 'E') AS extra_time_matches,
                COUNT(*) FILTER (WHERE full_time = 'P') AS penalty_matches,
                COUNT(*) FILTER (WHERE gh IS NULL OR ga IS NULL) AS missing_scores,
+               COUNT(*) FILTER (WHERE lower(coalesce(home_country, '')) = lower(coalesce(competition, ''))) AS home_country_matches,
+               COUNT(*) FILTER (WHERE lower(coalesce(away_country, '')) = lower(coalesce(competition, ''))) AS away_country_matches,
+               COUNT(*) FILTER (
+                   WHERE lower(coalesce(home_country, '')) = lower(coalesce(competition, ''))
+                     AND lower(coalesce(away_country, '')) = lower(coalesce(competition, ''))
+               ) AS both_country_matches,
+               COUNT(DISTINCT home_country) AS home_country_labels,
+               COUNT(DISTINCT away_country) AS away_country_labels,
                MIN(TRY_CAST(date AS DATE)) AS first_date,
                MAX(TRY_CAST(date AS DATE)) AS last_date,
                COUNT(DISTINCT YEAR(TRY_CAST(date AS DATE))) AS calendar_years
         FROM read_parquet(?)
         WHERE level = 'national'
           AND continent IN ('Africa', 'Asia')
-        GROUP BY continent, home_country, competition
-        ORDER BY continent, home_country, competition
+        GROUP BY continent, competition
+        ORDER BY continent, competition
+        """,
+        [str(parquet)],
+    ).fetchall()
+    mismatch_samples = con.execute(
+        """
+        SELECT continent, competition, date, home, away, home_country, away_country, gh, ga
+        FROM read_parquet(?)
+        WHERE level = 'national'
+          AND continent IN ('Africa', 'Asia')
+          AND (
+              lower(coalesce(home_country, '')) <> lower(coalesce(competition, ''))
+              OR lower(coalesce(away_country, '')) <> lower(coalesce(competition, ''))
+          )
+        ORDER BY continent, competition, date
+        LIMIT 100
         """,
         [str(parquet)],
     ).fetchall()
     rows = [
         {
-            "continent": r[0], "country": r[1], "competition": r[2],
-            "matches": r[3], "regular_time_matches": r[4],
-            "extra_time_matches": r[5], "penalty_matches": r[6],
-            "missing_scores": r[7],
-            "first_date": str(r[8]) if r[8] else None,
-            "last_date": str(r[9]) if r[9] else None,
-            "calendar_years": r[10],
+            "continent": r[0], "competition": r[1],
+            "matches": r[2], "regular_time_matches": r[3],
+            "extra_time_matches": r[4], "penalty_matches": r[5],
+            "missing_scores": r[6], "home_country_matches": r[7],
+            "away_country_matches": r[8], "both_country_matches": r[9],
+            "home_country_labels": r[10], "away_country_labels": r[11],
+            "first_date": str(r[12]) if r[12] else None,
+            "last_date": str(r[13]) if r[13] else None,
+            "calendar_years": r[14],
         }
         for r in summary
+    ]
+    mismatch_rows = [
+        {
+            "continent": r[0], "competition": r[1],
+            "date": str(r[2]) if r[2] else None,
+            "home": r[3], "away": r[4],
+            "home_country": r[5], "away_country": r[6],
+            "home_goals": r[7], "away_goals": r[8],
+        }
+        for r in mismatch_samples
     ]
     totals = {
         "competitions": len(rows),
         "matches": sum(r["matches"] for r in rows),
         "regular_time_matches": sum(r["regular_time_matches"] for r in rows),
+        "matches_with_both_countries_matching_competition": sum(r["both_country_matches"] for r in rows),
+        "matches_with_country_mismatch": sum(r["matches"] - r["both_country_matches"] for r in rows),
         "extra_time_matches": sum(r["extra_time_matches"] for r in rows),
         "penalty_matches": sum(r["penalty_matches"] for r in rows),
         "missing_scores": sum(r["missing_scores"] for r in rows),
@@ -96,6 +133,7 @@ def audit(destination: str = "data/schochastics") -> dict:
         ],
         "totals": totals,
         "competitions": rows,
+        "country_mapping_mismatch_samples": mismatch_rows,
     }
     (out / "coverage_audit.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
