@@ -35,10 +35,16 @@ def _parse_date_heading(line: str, year: int) -> date | None:
         month = MONTHS.get(m.group(1))
         if not month:
             return None
-        return date(int(m.group(3) or year), month, int(m.group(2)))
+        try:
+            return date(int(m.group(3) or year), month, int(m.group(2)))
+        except ValueError:
+            return date.min
     m = DATE_NUM.match(line)
     if m:
-        return date(year, int(m.group(2)), int(m.group(1)))
+        try:
+            return date(year, int(m.group(2)), int(m.group(1)))
+        except ValueError:
+            return date.min
     return None
 
 
@@ -55,9 +61,13 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
             break
     declared_match = DECLARED.search(content)
     declared = int(declared_match.group(1)) if declared_match else None
-    rows, invalid = [], 0
+    rows, invalid, invalid_dates = [], 0, 0
     for line in content.splitlines():
         candidate = _parse_date_heading(line, year)
+        if candidate == date.min:
+            current = None
+            invalid_dates += 1
+            continue
         if candidate:
             if current and candidate.year == year and previous_month and candidate.month < previous_month - 6:
                 candidate = date(year + 1, candidate.month, candidate.day)
@@ -91,7 +101,8 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
         })
     return rows, {
         "declared_matches": declared, "parsed_matches": len(rows),
-        "unparsed_score_lines": invalid, "country": country, "competition": competition,
+        "unparsed_score_lines": invalid, "invalid_date_headings": invalid_dates,
+        "country": country, "competition": competition,
     }
 
 

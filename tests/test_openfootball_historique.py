@@ -37,3 +37,17 @@ def test_rejet_mi_temps_incoherent():
     rows, stats = parse_file(raw, "asia/kazakhstan/2024_kz1.txt", "abc123")
     assert rows == []
     assert stats["unparsed_score_lines"] == 1
+
+
+def test_date_calendaire_invalide_ne_propage_pas_la_date_precedente():
+    raw = """= Test | League 2024
+  Sat Sep 7 2024
+    Team A v Team B 1-0
+  31.04.
+    Team C v Team D 2-0
+"""
+    rows, stats = parse_file(raw, "asia/kazakhstan/2024_kz1.txt", "abc123")
+    assert len(rows) == 1
+    assert rows[0]["date"] == "2024-09-07"
+    assert stats["invalid_date_headings"] == 1
+    assert stats["unparsed_score_lines"] == 1
