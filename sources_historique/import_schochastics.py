@@ -68,13 +68,13 @@ def _as_date(value) -> date | None:
 
 
 def _snapshot_year(folder: str) -> int | None:
-    match = re.match(r"^(\d{2})", folder or "")
+    if len(folder or "") == 4 and folder.isdigit() and int(folder) >= 1900:
+        return int(folder)
+    match = re.match(r"^(\\d{2})", folder or "")
     if not match:
         return None
     yy = int(match.group(1))
     return 2000 + yy if yy < 70 else 1900 + yy
-
-
 def earliest_existing_year(data_root: Path) -> dict[str, int]:
     earliest: dict[str, int] = {}
     manifest = data_root / "openfootball" / "manifest.json"
@@ -220,7 +220,7 @@ def import_parquet(source: Path, destination: Path, data_root: Path = Path("data
                 handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
         file_entries.append({
             "country": country_label(slug), "competition_code": "SC-" + slug.upper(),
-            "source_competition": slug, "matches": len(records),
+            "source_competition": slug, "continent": records[0]["source_continent"], "matches": len(records),
             "first_date": records[0]["date"], "last_date": records[-1]["date"],
             "country_match_ratio": round(quality.get(slug, 0.0), 5),
             "source_cutoff_year": cutoffs.get(slug), "normalized_path": rel,
