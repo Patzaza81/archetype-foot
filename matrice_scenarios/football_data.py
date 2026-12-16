@@ -153,7 +153,8 @@ def _openfootball_rows(path: Path) -> tuple[list[dict], Counter]:
                     "code": code, "country": country, "competition": competition,
                     "date": day, "home": home, "away": away, "hg": hg, "ag": ag,
                     "source": "openfootball", "source_path": item.get("source_path"),
-                    "source_url": item.get("source_url"), "odds": {},
+                    "source_url": item.get("source_url"),
+                    "source_coverage_status": item.get("source_coverage_status"), "odds": {},
                 })
             except (json.JSONDecodeError, TypeError, ValueError):
                 stats["OPENFOOTBALL_LIGNE_INVALIDE"] += 1
@@ -207,6 +208,8 @@ def load_football_data(root: str | Path = "data/football_data", *, until: str | 
             "target_odds": dict(r.get("odds") or {}) if with_proxy_odds else {},
             "source_archive": "openfootball" if r.get("source") == "openfootball" else "football_data",
             "source_url": r.get("source_url"), "source_path": r.get("source_path"),
+            "source_coverage_status": r.get("source_coverage_status"),
+            "result_status": r.get("result_status"),
         })
         if with_proxy_odds and {"home_win", "draw", "away_win"} <= set(records[-1]["target_odds"]):
             o = records[-1]["target_odds"]

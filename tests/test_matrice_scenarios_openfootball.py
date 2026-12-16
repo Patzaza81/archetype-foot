@@ -11,7 +11,7 @@ def test_openfootball_est_integre_a_la_matrice_sans_cotes(tmp_path):
         "date": "2024-09-08", "country": "Ghana", "competition": "Premier League",
         "competition_code": "OF-GHANA-GH1", "home_team": "Team A", "away_team": "Team B",
         "full_time_home_goals": 2, "full_time_away_goals": 0,
-        "source": "openfootball", "source_path": "africa/ghana/2024-25_gh1.txt",
+        "source": "openfootball", "source_path": "africa/ghana/2024-25_gh1.txt", "source_coverage_status": "COMPLETE",
         "source_url": "https://github.com/openfootball/world/blob/abc/africa/ghana/2024-25_gh1.txt"
     }) + "\n", encoding="utf-8")
 
@@ -21,4 +21,5 @@ def test_openfootball_est_integre_a_la_matrice_sans_cotes(tmp_path):
     assert records[0]["home_goals"] == 2
     assert records[0]["target_odds"] == {}
     assert records[0]["source_archive"] == "openfootball"
+    assert records[0]["source_coverage_status"] == "COMPLETE"
     assert diagnostic["sources"] == {"openfootball": 1}

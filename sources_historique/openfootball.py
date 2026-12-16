@@ -144,6 +144,11 @@ def import_all(destination: Path) -> dict:
         raw = _get(f"{RAW_BASE}/{commit}/{path}")
         text = raw.decode("utf-8-sig", errors="replace")
         rows, stats = parse_file(text, path, commit)
+        declared = stats["declared_matches"]
+        parsed = stats["parsed_matches"]
+        coverage_status = "COMPLETE" if declared is not None and parsed == declared else ("PARTIAL" if declared is not None else "NOT_MEASURED")
+        for row in rows:
+            row["source_coverage_status"] = coverage_status
         rel = Path(path)
         raw_path = raw_root / rel
         raw_path.parent.mkdir(parents=True, exist_ok=True)

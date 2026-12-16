@@ -5,6 +5,7 @@ on:
     branches: ["data/openfootball-historique"]
     paths:
       - "sources_historique/openfootball.py"
+      - "matrice_scenarios/football_data.py"
       - "tests/test_openfootball_historique.py"
       - ".github/workflows/openfootball_historique.yml"
   workflow_dispatch:
