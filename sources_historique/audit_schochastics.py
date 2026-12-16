@@ -36,7 +36,7 @@ def audit(destination: str = "data/schochastics") -> dict:
         "DESCRIBE SELECT * FROM read_parquet(?)", [str(parquet)]
     ).fetchall()
     columns = {row[0] for row in schema}
-    required = {"home", "away", "date", "gh", "ga", "competition", "home_country", "continent", "level", "full_time"}
+    required = {"home", "away", "date", "gh", "ga", "competition", "home_country", "away_country", "continent", "level", "full_time"}
     missing = sorted(required - columns)
     if missing:
         raise RuntimeError(f"Colonnes attendues absentes: {missing}")
@@ -49,11 +49,12 @@ def audit(destination: str = "data/schochastics") -> dict:
                COUNT(*) FILTER (WHERE full_time = 'E') AS extra_time_matches,
                COUNT(*) FILTER (WHERE full_time = 'P') AS penalty_matches,
                COUNT(*) FILTER (WHERE gh IS NULL OR ga IS NULL) AS missing_scores,
-               COUNT(*) FILTER (WHERE lower(coalesce(home_country, '')) = lower(coalesce(competition, ''))) AS home_country_matches,
-               COUNT(*) FILTER (WHERE lower(coalesce(away_country, '')) = lower(coalesce(competition, ''))) AS away_country_matches,
+               COUNT(*) FILTER (WHERE competition IS NOT NULL AND lower(coalesce(home_country, '')) = lower(competition)) AS home_country_matches,
+               COUNT(*) FILTER (WHERE competition IS NOT NULL AND lower(coalesce(away_country, '')) = lower(competition)) AS away_country_matches,
                COUNT(*) FILTER (
-                   WHERE lower(coalesce(home_country, '')) = lower(coalesce(competition, ''))
-                     AND lower(coalesce(away_country, '')) = lower(coalesce(competition, ''))
+                   WHERE competition IS NOT NULL
+                     AND lower(coalesce(home_country, '')) = lower(competition)
+                     AND lower(coalesce(away_country, '')) = lower(competition)
                ) AS both_country_matches,
                COUNT(DISTINCT home_country) AS home_country_labels,
                COUNT(DISTINCT away_country) AS away_country_labels,
@@ -75,8 +76,9 @@ def audit(destination: str = "data/schochastics") -> dict:
         WHERE level = 'national'
           AND continent IN ('Africa', 'Asia')
           AND (
-              lower(coalesce(home_country, '')) <> lower(coalesce(competition, ''))
-              OR lower(coalesce(away_country, '')) <> lower(coalesce(competition, ''))
+              competition IS NULL
+              OR lower(coalesce(home_country, '')) <> lower(competition)
+              OR lower(coalesce(away_country, '')) <> lower(competition)
           )
         ORDER BY continent, competition, date
         LIMIT 100
