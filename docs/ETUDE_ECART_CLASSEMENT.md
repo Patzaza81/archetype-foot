@@ -147,3 +147,22 @@ chaque équipe, ex. Indonésie : Persija 29 pts / 14 j, Madura Utd 24 pts / 14 j
   les pronostics victoire, X1, X2 de tous les onglets ; bilan réel gardés / écartés à part ; rien n'est retiré.
 - **C — filtre actif** : un pronostic 1X2 / double chance n'est gardé que si le classement ne le contredit pas (seuil à fixer sur
   l'étude, puis jugé sur le bilan réel).
+
+## Test sur les marchés de buts et « les deux équipes marquent » (16/12/2026)
+
+Demande de Patrick : tester la même règle (+1,0) sur les buts et les deux équipes marquent. `etudes/ecart_classement_2026_12/bilan_buts.py`
+(résultats `bilan_buts.json`) : mêmes vrais pronostics gelés d'Analyse Verdict, du 12/11 au 14/12/2026, 1 254 matchs. Marché de buts du
+match : écart au classement dans un sens ou dans l'autre ; marché de buts d'une équipe : avance comptée pour cette équipe.
+
+| Marché | Écart +1,0 et plus | Écart moins de +1,0 | Deux moitiés (écart +1,0 et plus) |
+|---|---|---|---|
+| Plus de 2,5 buts | 73,3 % (90, +7,2 %) | 58,9 % (268, −10,6 %) | 82,9 % puis 65,3 % |
+| Les deux équipes marquent | 62,4 % (93, −0,4 %) | 56,3 % (357, −14,6 %) | 63,8 % puis 60,9 % (écartés 61,5 % en 2ᵉ moitié) |
+| Moins de 3,5 buts | 70,8 % (24) | 74,1 % (301) | aucun effet (un peu moins bien) |
+| Plus de 1,5 buts | 84,6 % (13) | 76,7 % (116) | trop peu de paris |
+| Moins de 2,5 buts | 54,5 % (22) | 51,1 % (90) | perd partout |
+| Domicile plus de 1,5 (avance du domicile) | 70,8 % (48, +0,8 %) | 52,1 % (188, −9,4 %) | 66,7 % puis 74,1 % |
+
+Constat : les deux équipes marquent n'atteint jamais 70 % et l'effet disparaît sur la 2ᵉ moitié ; le moins de 3,5 n'en profite pas.
+Le plus de 2,5 et le « domicile plus de 1,5 » montrent un vrai écart, mais le plus de 2,5 retombe à 65 % sur la 2ᵉ moitié. Rien n'est
+appliqué : décision de Patrick.
