@@ -6,7 +6,8 @@ import argparse
 import hashlib
 import json
 import re
-import urllib.request
+import subprocess
+import tempfile
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -151,41 +152,42 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
     }
 
 
-def _get(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "ARCHETYPE-Foot-open-data-import/1.0"})
-    with urllib.request.urlopen(request, timeout=45) as response:
-        return response.read()
-
-
-def discover_files() -> tuple[str, list[str]]:
-    tree = json.loads(_get(TREE_URL))
-    commit = tree["sha"]
+def discover_files(source_root: Path) -> tuple[str, list[str]]:
+    subprocess.run(
+        ["git", "clone", "--depth", "1", "https://github.com/openfootball/world.git", str(source_root)],
+        check=True, capture_output=True, text=True,
+    )
+    commit = subprocess.check_output(
+        ["git", "-C", str(source_root), "rev-parse", "HEAD"], text=True
+    ).strip()
     selected = []
-    for item in tree["tree"]:
-        path = item.get("path", "")
-        if item.get("type") != "blob" or not path.endswith(".txt"):
-            continue
-        parts = path.split("/")
-        if len(parts) != 3 or parts[0] not in {"africa", "asia"}:
-            continue
-        if parts[1] in {"champions-league", "african-football-league"}:
-            continue
-        # Ces saisons sont déjà couvertes par les snapshots Football-Data.
-        if parts[1] == "china" and _season_year(path) > 2020:
-            continue
-        if parts[1] == "japan" and _season_year(path) > 2020:
-            continue
-        selected.append(path)
+    for region in ("africa", "asia"):
+        for file in sorted((source_root / region).glob("*/*.txt")):
+            path = file.relative_to(source_root).as_posix()
+            parts = path.split("/")
+            if len(parts) != 3:
+                continue
+            if parts[1] in {"champions-league", "african-football-league"}:
+                continue
+            try:
+                season = _season_year(path)
+            except ValueError:
+                continue
+            # Chine/Japon : ne pas dupliquer les saisons déjà présentes dans Football-Data.
+            if parts[1] == "china" and season > 2020:
+                continue
+            if parts[1] == "japan" and season > 2020:
+                continue
+            selected.append(path)
     return commit, sorted(selected)
 
 
-def import_all(destination: Path) -> dict:
-    commit, paths = discover_files()
+def _import_files(destination: Path, source_root: Path, commit: str, paths: list[str]) -> dict:
     normalized = destination / "normalized"
     raw_root = destination / "raw"
     entries, totals = [], Counter()
     for path in paths:
-        raw = _get(f"{RAW_BASE}/{commit}/{path}")
+        raw = (source_root / path).read_bytes()
         text = raw.decode("utf-8-sig", errors="replace")
         rows, stats = parse_file(text, path, commit)
         declared = stats["declared_matches"]
@@ -199,15 +201,13 @@ def import_all(destination: Path) -> dict:
         raw_path.write_bytes(raw)
         out = normalized / rel.parts[1] / (rel.stem + ".jsonl")
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text("".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in rows), encoding="utf-8")
-        declared = stats["declared_matches"]
-        parsed = stats["parsed_matches"]
+        out.write_text("".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\\n" for row in rows), encoding="utf-8")
         entry = {
             "source_path": path, "source_url": f"https://github.com/{REPO}/blob/{commit}/{path}",
             "raw_sha256": hashlib.sha256(raw).hexdigest(), "raw_bytes": len(raw),
             "normalized_path": str(out.relative_to(destination)),
             "coverage_ratio": round(parsed / declared, 4) if declared else None,
-            "coverage_status": "COMPLETE" if declared is not None and parsed == declared else ("PARTIAL" if declared is not None else "NOT_MEASURED"),
+            "coverage_status": coverage_status,
             **stats,
         }
         entries.append(entry)
@@ -225,8 +225,15 @@ def import_all(destination: Path) -> dict:
         "generated_for": "ARCHETYPE Foot", "totals": dict(totals), "files": entries,
     }
     destination.mkdir(parents=True, exist_ok=True)
-    (destination / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (destination / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     return manifest
+
+
+def import_all(destination: Path) -> dict:
+    with tempfile.TemporaryDirectory(prefix="archetype-openfootball-") as temp:
+        source_root = Path(temp) / "world"
+        commit, paths = discover_files(source_root)
+        return _import_files(destination, source_root, commit, paths)
 
 
 def main() -> int:
