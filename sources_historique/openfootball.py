@@ -13,8 +13,6 @@ from datetime import date
 from pathlib import Path
 
 REPO = "openfootball/world"
-TREE_URL = "https://api.github.com/repos/openfootball/world/git/trees/master?recursive=1"
-RAW_BASE = "https://raw.githubusercontent.com/openfootball/world"
 MONTHS = {m: i for i, m in enumerate(("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec").split(), 1)}
 SCORE = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)\s*-\s*(\d+)(?:\s+\((\d+)\s*-\s*(\d+)\))?(?:\s+\[(awarded)\])?\s*$")
 DATE_WORD = re.compile(r"^\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?([A-Z][a-z]{2})\s+(\d{1,2})(?:\s+(\d{4}))?\s*$")
@@ -201,7 +199,7 @@ def _import_files(destination: Path, source_root: Path, commit: str, paths: list
         raw_path.write_bytes(raw)
         out = normalized / rel.parts[1] / (rel.stem + ".jsonl")
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text("".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\\n" for row in rows), encoding="utf-8")
+        out.write_text("".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in rows), encoding="utf-8")
         entry = {
             "source_path": path, "source_url": f"https://github.com/{REPO}/blob/{commit}/{path}",
             "raw_sha256": hashlib.sha256(raw).hexdigest(), "raw_bytes": len(raw),
@@ -225,7 +223,7 @@ def _import_files(destination: Path, source_root: Path, commit: str, paths: list
         "generated_for": "ARCHETYPE Foot", "totals": dict(totals), "files": entries,
     }
     destination.mkdir(parents=True, exist_ok=True)
-    (destination / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    (destination / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 
