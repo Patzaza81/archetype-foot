@@ -146,7 +146,7 @@ def _openfootball_rows(path: Path) -> tuple[list[dict], Counter]:
                 code = str(item.get("competition_code") or "")
                 country = str(item.get("country") or "").strip()
                 competition = str(item.get("competition") or "").strip()
-                if item.get("source_date_status") in {"OUTSIDE_DECLARED_RANGE", "INFERRED_NO_RANGE"}:
+                if item.get("source_date_status") not in {"WITHIN_DECLARED_RANGE", "EXPLICIT_YEAR"}:
                     stats["OPENFOOTBALL_DATE_NON_VERIFIEE"] += 1
                     continue
                 if not (day and home and away and code and country and competition) or hg is None or ag is None:
