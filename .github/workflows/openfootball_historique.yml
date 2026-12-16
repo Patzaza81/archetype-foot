@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Installer pytest
+        run: python -m pip install pytest
       - name: Tests du parseur
         run: python -m pytest tests/test_openfootball_historique.py -q
       - name: Import des résultats publics CC0
