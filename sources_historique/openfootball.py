@@ -217,6 +217,8 @@ def import_all(destination: Path) -> dict:
         totals["undated_results"] += stats["undated_results"]
         totals["out_of_range_matches"] += stats["out_of_range_matches"]
         totals["inferred_no_range_matches"] += sum(1 for row in rows if row["source_date_status"] == "INFERRED_NO_RANGE")
+        totals["backtest_eligible_matches"] += sum(1 for row in rows if row["source_date_status"] in {"WITHIN_DECLARED_RANGE", "EXPLICIT_YEAR"})
+        totals["date_unverified_matches"] += sum(1 for row in rows if row["source_date_status"] not in {"WITHIN_DECLARED_RANGE", "EXPLICIT_YEAR"})
     manifest = {
         "schema_version": 1, "source": REPO, "source_commit": commit,
         "license": "CC0-1.0 (source repository)", "license_url": f"https://github.com/{REPO}/blob/{commit}/LICENSE.md",
