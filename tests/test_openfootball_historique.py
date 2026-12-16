@@ -63,3 +63,13 @@ def test_parse_score_officiel_attribue():
     assert rows[0]["full_time_home_goals"] == 3
     assert rows[0]["result_status"] == "awarded"
     assert rows[0]["half_time_home_goals"] is None
+
+
+def test_result_sans_date_exclu_et_comptabilise():
+    raw = """= Egypt | Premier League 2001/02
+# No date    Team A v Team B 2-1
+"""
+    rows, stats = parse_file(raw, "africa/egypt/2001-02_eg1.txt", "abc123")
+    assert rows == []
+    assert stats["undated_results"] == 1
+    assert stats["unparsed_score_lines"] == 0

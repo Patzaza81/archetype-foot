@@ -61,8 +61,12 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
             break
     declared_match = DECLARED.search(content)
     declared = int(declared_match.group(1)) if declared_match else None
-    rows, invalid, invalid_dates = [], 0, 0
+    rows, invalid, invalid_dates, undated = [], 0, 0, 0
     for line in content.splitlines():
+        no_date = re.match(r"^\\s*#\\s*No date\\s+(.+)$", line)
+        if no_date and SCORE.match(no_date.group(1)):
+            undated += 1
+            continue
         candidate = _parse_date_heading(line, year)
         if candidate == date.min:
             current = None
@@ -102,8 +106,8 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
         })
     return rows, {
         "declared_matches": declared, "parsed_matches": len(rows),
-        "unparsed_score_lines": invalid, "invalid_date_headings": invalid_dates,
-        "country": country, "competition": competition,
+        "unparsed_score_lines": invalid, "undated_results": undated,
+        "invalid_date_headings": invalid_dates, "country": country, "competition": competition,
     }
 
 
@@ -170,6 +174,7 @@ def import_all(destination: Path) -> dict:
         totals["files"] += 1
         totals["matches"] += len(rows)
         totals["unparsed_score_lines"] += stats["unparsed_score_lines"]
+        totals["undated_results"] += stats["undated_results"]
     manifest = {
         "schema_version": 1, "source": REPO, "source_commit": commit,
         "license": "CC0-1.0 (source repository)", "license_url": f"https://github.com/{REPO}/blob/{commit}/LICENSE.md",
