@@ -73,3 +73,16 @@ def test_result_sans_date_exclu_et_comptabilise():
     assert rows == []
     assert stats["undated_results"] == 1
     assert stats["unparsed_score_lines"] == 0
+
+def test_dates_hors_plage_declaree_ne_sont_pas_fiabilisees():
+    raw = """= Nigeria | Premier League 2023/24
+# Date Fri Jan 06 2023 - Thu Dec 28 2023 (356d)
+  02.10.
+    Team A v Team B 1-0
+  10.01.
+    Team C v Team D 2-0
+"""
+    rows, stats = parse_file(raw, "africa/nigeria/2023-24_ng1.txt", "abc123")
+    assert rows[0]["source_date_status"] == "WITHIN_DECLARED_RANGE"
+    assert rows[1]["source_date_status"] == "OUTSIDE_DECLARED_RANGE"
+    assert stats["out_of_range_matches"] == 1

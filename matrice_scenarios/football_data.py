@@ -146,6 +146,9 @@ def _openfootball_rows(path: Path) -> tuple[list[dict], Counter]:
                 code = str(item.get("competition_code") or "")
                 country = str(item.get("country") or "").strip()
                 competition = str(item.get("competition") or "").strip()
+                if item.get("source_date_status") in {"OUTSIDE_DECLARED_RANGE", "INFERRED_NO_RANGE"}:
+                    stats["OPENFOOTBALL_DATE_NON_VERIFIEE"] += 1
+                    continue
                 if not (day and home and away and code and country and competition) or hg is None or ag is None:
                     stats["OPENFOOTBALL_SANS_SCORE_OU_INCOMPLET"] += 1
                     continue
@@ -155,6 +158,7 @@ def _openfootball_rows(path: Path) -> tuple[list[dict], Counter]:
                     "source": "openfootball", "source_path": item.get("source_path"),
                     "source_url": item.get("source_url"),
                     "source_coverage_status": item.get("source_coverage_status"),
+                    "source_date_status": item.get("source_date_status"),
                     "result_status": item.get("result_status"), "odds": {},
                 })
             except (json.JSONDecodeError, TypeError, ValueError):
@@ -210,6 +214,7 @@ def load_football_data(root: str | Path = "data/football_data", *, until: str | 
             "source_archive": "openfootball" if r.get("source") == "openfootball" else "football_data",
             "source_url": r.get("source_url"), "source_path": r.get("source_path"),
             "source_coverage_status": r.get("source_coverage_status"),
+            "source_date_status": r.get("source_date_status"),
             "result_status": r.get("result_status"),
         })
         if with_proxy_odds and {"home_win", "draw", "away_win"} <= set(records[-1]["target_odds"]):

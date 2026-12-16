@@ -48,8 +48,34 @@ def _parse_date_heading(line: str, year: int) -> date | None:
     return None
 
 
+
+def _declared_date_range(content: str, season_year: int) -> tuple[date | None, date | None]:
+    match = DATE_RANGE.search(content)
+    if not match:
+        return None, None
+    start_month, start_day = MONTHS.get(match.group(1)), int(match.group(2))
+    end_month, end_day = MONTHS.get(match.group(4)), int(match.group(5))
+    if not start_month or not end_month:
+        return None, None
+    start_year = int(match.group(3)) if match.group(3) else None
+    end_year = int(match.group(6)) if match.group(6) else None
+    if start_year is None and end_year is None:
+        start_year = season_year
+        end_year = season_year + (1 if end_month < start_month else 0)
+    elif start_year is None:
+        start_year = end_year - (1 if start_month > end_month else 0)
+    elif end_year is None:
+        end_year = start_year + (1 if end_month < start_month else 0)
+    try:
+        return date(start_year, start_month, start_day), date(end_year, end_month, end_day)
+    except ValueError:
+        return None, None
+
+
 def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
-    year = _season_year(path)
+    season_year = _season_year(path)
+    year = season_year
+    range_start, range_end = _declared_date_range(content, season_year)
     current: date | None = None
     previous_month: int | None = None
     country = path.split("/")[1].replace("-", " ").title()
@@ -61,7 +87,8 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
             break
     declared_match = DECLARED.search(content)
     declared = int(declared_match.group(1)) if declared_match else None
-    rows, invalid, invalid_dates, undated = [], 0, 0, 0
+    rows, invalid, invalid_dates, undated, out_of_range = [], 0, 0, 0, 0
+    current_explicit_year = False
     for line in content.splitlines():
         no_date = re.match(r"^\s*#\s*No date\s+(.+)$", line)
         if no_date and SCORE.match(no_date.group(1)):
@@ -73,6 +100,8 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
             invalid_dates += 1
             continue
         if candidate:
+            word_date = DATE_WORD.match(line)
+            current_explicit_year = bool(word_date and word_date.group(3))
             if current and candidate.year == year and previous_month and candidate.month < previous_month - 6:
                 candidate = date(year + 1, candidate.month, candidate.day)
             current = candidate
@@ -94,8 +123,15 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
         if ht_h is not None and (ht_h > hg or ht_a > ag):
             invalid += 1
             continue
+        if range_start and range_end:
+            date_status = "WITHIN_DECLARED_RANGE" if range_start <= current <= range_end else "OUTSIDE_DECLARED_RANGE"
+        else:
+            date_status = "EXPLICIT_YEAR" if current_explicit_year else "INFERRED_NO_RANGE"
+        if date_status == "OUTSIDE_DECLARED_RANGE":
+            out_of_range += 1
         rows.append({
-            "date": current.isoformat(), "country": country, "competition": competition,
+            "date": current.isoformat(), "source_date_status": date_status,
+            "country": country, "competition": competition,
             "competition_code": "OF-" + path.split("/")[1].upper() + "-" + Path(path).stem.rsplit("_", 1)[-1].upper(),
             "season": Path(path).stem.split("_", 1)[0], "home_team": home, "away_team": away,
             "full_time_home_goals": hg, "full_time_away_goals": ag,
@@ -107,7 +143,10 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
     return rows, {
         "declared_matches": declared, "parsed_matches": len(rows),
         "unparsed_score_lines": invalid, "undated_results": undated,
-        "invalid_date_headings": invalid_dates, "country": country, "competition": competition,
+        "invalid_date_headings": invalid_dates, "out_of_range_matches": out_of_range,
+        "date_range_start": range_start.isoformat() if range_start else None,
+        "date_range_end": range_end.isoformat() if range_end else None,
+        "country": country, "competition": competition,
     }
 
 
@@ -175,6 +214,8 @@ def import_all(destination: Path) -> dict:
         totals["matches"] += len(rows)
         totals["unparsed_score_lines"] += stats["unparsed_score_lines"]
         totals["undated_results"] += stats["undated_results"]
+        totals["out_of_range_matches"] += stats["out_of_range_matches"]
+        totals["inferred_no_range_matches"] += sum(1 for row in rows if row["source_date_status"] == "INFERRED_NO_RANGE")
     manifest = {
         "schema_version": 1, "source": REPO, "source_commit": commit,
         "license": "CC0-1.0 (source repository)", "license_url": f"https://github.com/{REPO}/blob/{commit}/LICENSE.md",
