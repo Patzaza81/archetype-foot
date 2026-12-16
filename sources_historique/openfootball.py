@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Importe les résultats OpenFootball CC0 (Afrique/Asie) sans toucher aux archives Football-Data."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import urllib.request
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+REPO = "openfootball/world"
+TREE_URL = "https://api.github.com/repos/openfootball/world/git/trees/master?recursive=1"
+RAW_BASE = "https://raw.githubusercontent.com/openfootball/world"
+MONTHS = {m: i for i, m in enumerate(("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec").split(), 1)}
+SCORE = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)\s*-\s*(\d+)(?:\s+\((\d+)\s*-\s*(\d+)\))?\s*$")
+DATE_WORD = re.compile(r"^\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?([A-Z][a-z]{2})\s+(\d{1,2})(?:\s+(\d{4}))?\s*$")
+DATE_NUM = re.compile(r"^\s*(\d{1,2})\.(\d{1,2})\.\s*$")
+TITLE = re.compile(r"^=\s*([^|]+?)\s*\|\s*(.+?)\s*$")
+DECLARED = re.compile(r"^#\s*Matches\s+(\d+)\s*$", re.M)
+
+
+def _season_year(path: str) -> int:
+    m = re.search(r"/(\d{4})(?:-\d{2,4})?_", path)
+    if not m:
+        raise ValueError(f"Saison non identifiable: {path}")
+    return int(m.group(1))
+
+
+def _parse_date_heading(line: str, year: int) -> date | None:
+    m = DATE_WORD.match(line)
+    if m:
+        month = MONTHS.get(m.group(1))
+        if not month:
+            return None
+        return date(int(m.group(3) or year), month, int(m.group(2)))
+    m = DATE_NUM.match(line)
+    if m:
+        return date(year, int(m.group(2)), int(m.group(1)))
+    return None
+
+
+def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
+    year = _season_year(path)
+    current: date | None = None
+    previous_month: int | None = None
+    country = path.split("/")[1].replace("-", " ").title()
+    competition = Path(path).stem
+    for line in content.splitlines():
+        mt = TITLE.match(line.strip())
+        if mt:
+            country, competition = mt.group(1).strip(), mt.group(2).strip()
+            break
+    declared_match = DECLARED.search(content)
+    declared = int(declared_match.group(1)) if declared_match else None
+    rows, invalid = [], 0
+    for line in content.splitlines():
+        candidate = _parse_date_heading(line, year)
+        if candidate:
+            if current and candidate.year == year and previous_month and candidate.month < previous_month - 6:
+                candidate = date(year + 1, candidate.month, candidate.day)
+            current = candidate
+            year = candidate.year
+            previous_month = candidate.month
+            continue
+        m = SCORE.match(line)
+        if not m:
+            continue
+        if current is None:
+            invalid += 1
+            continue
+        home, away = m.group(1).strip(), m.group(2).strip()
+        if not home or not away:
+            invalid += 1
+            continue
+        hg, ag = int(m.group(3)), int(m.group(4))
+        ht_h, ht_a = (int(m.group(5)), int(m.group(6))) if m.group(5) is not None else (None, None)
+        if ht_h is not None and (ht_h > hg or ht_a > ag):
+            invalid += 1
+            continue
+        rows.append({
+            "date": current.isoformat(), "country": country, "competition": competition,
+            "competition_code": "OF-" + path.split("/")[1].upper() + "-" + Path(path).stem.rsplit("_", 1)[-1].upper(),
+            "season": Path(path).stem.split("_", 1)[0], "home_team": home, "away_team": away,
+            "full_time_home_goals": hg, "full_time_away_goals": ag,
+            "half_time_home_goals": ht_h, "half_time_away_goals": ht_a,
+            "source": REPO, "source_path": path,
+            "source_url": f"https://github.com/{REPO}/blob/{commit}/{path}",
+        })
+    return rows, {
+        "declared_matches": declared, "parsed_matches": len(rows),
+        "unparsed_score_lines": invalid, "country": country, "competition": competition,
+    }
+
+
+def _get(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "ARCHETYPE-Foot-open-data-import/1.0"})
+    with urllib.request.urlopen(request, timeout=45) as response:
+        return response.read()
+
+
+def discover_files() -> tuple[str, list[str]]:
+    tree = json.loads(_get(TREE_URL))
+    commit = tree["sha"]
+    selected = []
+    for item in tree["tree"]:
+        path = item.get("path", "")
+        if item.get("type") != "blob" or not path.endswith(".txt"):
+            continue
+        parts = path.split("/")
+        if len(parts) != 3 or parts[0] not in {"africa", "asia"}:
+            continue
+        if parts[1] in {"champions-league", "african-football-league"}:
+            continue
+        # Ces saisons sont déjà couvertes par les snapshots Football-Data.
+        if parts[1] == "china" and _season_year(path) > 2020:
+            continue
+        if parts[1] == "japan" and _season_year(path) > 2020:
+            continue
+        selected.append(path)
+    return commit, sorted(selected)
+
+
+def import_all(destination: Path) -> dict:
+    commit, paths = discover_files()
+    normalized = destination / "normalized"
+    raw_root = destination / "raw"
+    entries, totals = [], Counter()
+    for path in paths:
+        raw = _get(f"{RAW_BASE}/{commit}/{path}")
+        text = raw.decode("utf-8-sig", errors="replace")
+        rows, stats = parse_file(text, path, commit)
+        rel = Path(path)
+        raw_path = raw_root / rel
+        raw_path.parent.mkdir(parents=True, exist_ok=True)
+        raw_path.write_bytes(raw)
+        out = normalized / rel.parts[1] / (rel.stem + ".jsonl")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text("".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in rows), encoding="utf-8")
+        entry = {
+            "source_path": path, "source_url": f"https://github.com/{REPO}/blob/{commit}/{path}",
+            "raw_sha256": hashlib.sha256(raw).hexdigest(), "raw_bytes": len(raw),
+            "normalized_path": str(out.relative_to(destination)),
+            **stats,
+        }
+        entries.append(entry)
+        totals["files"] += 1
+        totals["matches"] += len(rows)
+        totals["unparsed_score_lines"] += stats["unparsed_score_lines"]
+    manifest = {
+        "schema_version": 1, "source": REPO, "source_commit": commit,
+        "license": "CC0-1.0 (source repository)", "license_url": f"https://github.com/{REPO}/blob/{commit}/LICENSE.md",
+        "generated_for": "ARCHETYPE Foot", "totals": dict(totals), "files": entries,
+    }
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--destination", default="data/openfootball")
+    args = parser.parse_args()
+    manifest = import_all(Path(args.destination))
+    print(json.dumps(manifest["totals"], ensure_ascii=False))
+    if manifest["totals"]["matches"] == 0:
+        raise SystemExit("Aucun résultat importé")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

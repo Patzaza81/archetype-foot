@@ -1,0 +1,53 @@
+name: OpenFootball — archives historiques gratuites
+
+on:
+  push:
+    branches: ["data/openfootball-historique"]
+    paths:
+      - "sources_historique/openfootball.py"
+      - "tests/test_openfootball_historique.py"
+      - ".github/workflows/openfootball_historique.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openfootball-historique
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests du parseur
+        run: python -m pytest tests/test_openfootball_historique.py -q
+      - name: Import des résultats publics CC0
+        run: python -m sources_historique.openfootball --destination data/openfootball
+      - name: Contrôles d'intégrité
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m = json.loads(Path("data/openfootball/manifest.json").read_text())
+          assert m["totals"]["files"] > 0
+          assert m["totals"]["matches"] > 0
+          for item in m["files"]:
+              p = Path("data/openfootball") / item["normalized_path"]
+              assert p.exists()
+              assert item["parsed_matches"] == sum(1 for line in p.read_text().splitlines() if line.strip())
+          print(m["totals"])
+          PY
+      - name: Publier uniquement les archives OpenFootball
+        run: |
+          git config user.name "openfootball-import-bot"
+          git config user.email "openfootball-import-bot@users.noreply.github.com"
+          git add data/openfootball
+          git diff --cached --quiet || git commit -m "data: importer les résultats historiques OpenFootball CC0"
+          git push origin "HEAD:${{ github.ref_name }}"
