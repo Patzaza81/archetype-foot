@@ -55,3 +55,12 @@ def test_rejette_chevauchement_archive_existante():
     record, reason = normalize_row(_row(date=date(2022, 1, 1)), cutoff_years={"cameroon": 2022}, quality_ratio=1.0)
     assert record is None
     assert reason == "chevauchement_archive_existante"
+
+
+def test_rejette_niveau_et_continent_hors_perimetre():
+    record, reason = normalize_row(_row(level="cup"), cutoff_years={}, quality_ratio=1.0)
+    assert record is None
+    assert reason == "niveau_non_national"
+    record, reason = normalize_row(_row(continent="Europe"), cutoff_years={}, quality_ratio=1.0)
+    assert record is None
+    assert reason == "continent_non_cible"

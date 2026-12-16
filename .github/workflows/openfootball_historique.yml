@@ -9,6 +9,7 @@ on:
       - "tests/test_openfootball_historique.py"
       - "sources_historique/audit_schochastics.py"
       - "sources_historique/import_schochastics.py"
+      - "sources_historique/audit_matrix_integration.py"
       - "tests/test_import_schochastics.py"
       - "tests/test_matrice_scenarios_schochastics.py"
       - ".github/workflows/openfootball_historique.yml"
@@ -75,11 +76,13 @@ jobs:
         run: python -m sources_historique.audit_schochastics
       - name: Importer les résultats historiques validés
         run: python -m sources_historique.import_schochastics --source data/schochastics/games.parquet
+      - name: Vérifier le chargement réel dans la matrice
+        run: python -m sources_historique.audit_matrix_integration
       - name: Publier les archives et les rapports
         run: |
           rm -f data/schochastics/games.parquet
           git config user.name "open-data-import-bot"
           git config user.email "open-data-import-bot@users.noreply.github.com"
-          git add data/schochastics/coverage_audit.json data/schochastics/import_manifest.json data/schochastics/normalized
+          git add data/schochastics/coverage_audit.json data/schochastics/import_manifest.json data/schochastics/matrix_integration_audit.json data/schochastics/normalized
           git diff --cached --quiet || git commit -m "data: auditer la couverture historique ODC-BY Afrique/Asie"
           git push origin "HEAD:${{ github.ref_name }}"

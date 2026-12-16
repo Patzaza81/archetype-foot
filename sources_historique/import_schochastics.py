@@ -109,6 +109,10 @@ def earliest_existing_year(data_root: Path) -> dict[str, int]:
 
 
 def normalize_row(row: dict, *, cutoff_years: dict[str, int], quality_ratio: float) -> tuple[dict | None, str | None]:
+    if row.get("level") != "national":
+        return None, "niveau_non_national"
+    if row.get("continent") not in {"Africa", "Asia"}:
+        return None, "continent_non_cible"
     competition_raw = row.get("competition")
     comp = country_key(competition_raw)
     if not comp:
@@ -150,6 +154,7 @@ def normalize_row(row: dict, *, cutoff_years: dict[str, int], quality_ratio: flo
         "source_date_status": "EXPLICIT_DATE", "source_coverage_status": "NOT_MEASURED",
         "source_mapping_status": "COUNTRY_MATCH_GE_95",
         "source_mapping_ratio": round(quality_ratio, 5),
+        "source_continent": row.get("continent"),
         "source_competition": str(competition_raw),
         "source_cutoff_year": cutoff,
     }, None
@@ -222,6 +227,12 @@ def import_parquet(source: Path, destination: Path, data_root: Path = Path("data
         })
 
     source_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+    excluded_competitions = [
+        {"source_competition": comp, "source_rows": total, "country_match_ratio": round(quality.get(comp, 0.0), 5),
+         "reason": "mapping_competition_trop_incoherent"}
+        for comp, total in sorted(total_by_comp.items())
+        if quality.get(comp, 0.0) < MIN_COUNTRY_MATCH_RATIO
+    ]
     manifest = {
         "schema_version": 1, "source": SOURCE_REPO, "source_commit": SOURCE_COMMIT,
         "source_url": SOURCE_URL, "license": LICENSE,
@@ -242,6 +253,7 @@ def import_parquet(source: Path, destination: Path, data_root: Path = Path("data
             "skipped_by_reason": dict(skipped),
         },
         "existing_archive_cutoff_years": cutoffs,
+        "excluded_competitions": excluded_competitions,
         "competitions": file_entries,
     }
     destination.mkdir(parents=True, exist_ok=True)
