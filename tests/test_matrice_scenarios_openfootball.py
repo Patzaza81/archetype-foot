@@ -19,7 +19,10 @@ def test_openfootball_est_integre_a_la_matrice_sans_cotes(tmp_path):
     assert len(records) == 1
     assert records[0]["league"] == "Ghana : Premier League"
     assert records[0]["home_goals"] == 2
+    assert records[0]["half_time_home_goals"] == 1
+    assert records[0]["half_time_away_goals"] == 0
     assert records[0]["target_odds"] == {}
     assert records[0]["source_archive"] == "openfootball"
     assert records[0]["source_coverage_status"] == "COMPLETE"
     assert diagnostic["sources"] == {"openfootball": 1}
+    assert diagnostic["rejected"]["OPENFOOTBALL_RESULT_AWARDED_EXCLUDED"] == 1

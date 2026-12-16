@@ -191,6 +191,7 @@ def _import_files(destination: Path, source_root: Path, commit: str, paths: list
         declared = stats["declared_matches"]
         parsed = stats["parsed_matches"]
         coverage_status = "COMPLETE" if declared is not None and parsed == declared else ("PARTIAL" if declared is not None else "NOT_MEASURED")
+        stats["awarded_matches"] = sum(1 for row in rows if row.get("result_status") == "awarded")
         for row in rows:
             row["source_coverage_status"] = coverage_status
         rel = Path(path)
@@ -213,9 +214,11 @@ def _import_files(destination: Path, source_root: Path, commit: str, paths: list
         totals["matches"] += len(rows)
         totals["unparsed_score_lines"] += stats["unparsed_score_lines"]
         totals["undated_results"] += stats["undated_results"]
+        totals["awarded_matches"] += stats["awarded_matches"]
         totals["out_of_range_matches"] += stats["out_of_range_matches"]
         totals["inferred_no_range_matches"] += sum(1 for row in rows if row["source_date_status"] == "INFERRED_NO_RANGE")
         totals["backtest_eligible_matches"] += sum(1 for row in rows if row["source_date_status"] in {"WITHIN_DECLARED_RANGE", "EXPLICIT_YEAR"})
+        totals["goal_backtest_eligible_matches"] += sum(1 for row in rows if row["source_date_status"] in {"WITHIN_DECLARED_RANGE", "EXPLICIT_YEAR"} and row.get("result_status") != "awarded")
         totals["date_unverified_matches"] += sum(1 for row in rows if row["source_date_status"] not in {"WITHIN_DECLARED_RANGE", "EXPLICIT_YEAR"})
     manifest = {
         "schema_version": 1, "source": REPO, "source_commit": commit,

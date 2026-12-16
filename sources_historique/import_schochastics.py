@@ -146,7 +146,7 @@ def normalize_row(row: dict, *, cutoff_years: dict[str, int], quality_ratio: flo
         "date": day.isoformat(), "country": label,
         "competition": "Top-tier national league",
         "competition_code": "SC-" + comp.upper(),
-        "season": str(day.year),
+        "calendar_year": day.year,
         "home_team": home, "away_team": away,
         "full_time_home_goals": hg, "full_time_away_goals": ag,
         "half_time_home_goals": None, "half_time_away_goals": None,

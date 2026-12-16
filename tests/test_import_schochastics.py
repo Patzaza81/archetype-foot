@@ -28,6 +28,8 @@ def test_importe_un_resultat_national_90_minutes():
     assert record["half_time_home_goals"] is None
     assert record["source_date_status"] == "EXPLICIT_DATE"
     assert record["source_coverage_status"] == "NOT_MEASURED"
+    assert record["calendar_year"] == 2010
+    assert "season" not in record
 
 
 def test_rejette_mismatch_pays_equipes():

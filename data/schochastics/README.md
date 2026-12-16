@@ -6,7 +6,7 @@ Les résultats des fichiers `normalized/` sont importés depuis `openfootball/wo
 
 ## schochastics/football-data (ODC-BY 1.0)
 
-Le rapport `coverage_audit.json` décrit la couverture Afrique/Asie du Parquet source. Les fichiers `normalized/*.jsonl.gz` ne contiennent qu'un sous-ensemble contrôlé :
+Le rapport `coverage_audit.json` décrit la couverture Afrique/Asie du Parquet source. Les fichiers `normalized/*.jsonl.gz` ne contiennent qu'un sous-ensemble contrôlé. La source ne fournit pas de saison normalisée : seul `calendar_year` est conservé, sans inventer de saison sportive :
 - compétitions nationales Afrique/Asie ;
 - résultats à 90 minutes (`full_time=F`) et scores présents ;
 - dates à partir de 2000 ;

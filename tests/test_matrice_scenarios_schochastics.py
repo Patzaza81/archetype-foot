@@ -26,4 +26,5 @@ def test_schochastics_est_charge_sans_cotes(tmp_path):
     assert records[0]["source_archive"] == "schochastics"
     assert records[0]["country"] == "Cameroon"
     assert records[0]["target_odds"] == {}
+    assert records[0]["half_time_home_goals"] is None
     assert diagnostic["sources"]["schochastics"] == 1

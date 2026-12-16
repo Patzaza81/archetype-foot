@@ -145,11 +145,16 @@ def _openfootball_rows(path: Path) -> tuple[list[dict], Counter]:
                 away = str(item.get("away_team") or "").strip()
                 hg = _int_or_none(item.get("full_time_home_goals"))
                 ag = _int_or_none(item.get("full_time_away_goals"))
+                hthg = _int_or_none(item.get("half_time_home_goals"))
+                htag = _int_or_none(item.get("half_time_away_goals"))
                 code = str(item.get("competition_code") or "")
                 country = str(item.get("country") or "").strip()
                 competition = str(item.get("competition") or "").strip()
                 if item.get("source_date_status") not in {"WITHIN_DECLARED_RANGE", "EXPLICIT_YEAR"}:
                     stats["OPENFOOTBALL_DATE_NON_VERIFIEE"] += 1
+                    continue
+                if item.get("result_status") == "awarded":
+                    stats["OPENFOOTBALL_RESULT_AWARDED_EXCLUDED"] += 1
                     continue
                 if not (day and home and away and code and country and competition) or hg is None or ag is None:
                     stats["OPENFOOTBALL_SANS_SCORE_OU_INCOMPLET"] += 1
@@ -157,7 +162,7 @@ def _openfootball_rows(path: Path) -> tuple[list[dict], Counter]:
                 rows.append({
                     "code": code, "country": country, "competition": competition,
                     "date": day, "home": home, "away": away, "hg": hg, "ag": ag,
-                    "source": "openfootball", "source_path": item.get("source_path"),
+                    "hthg": hthg, "htag": htag, "source": "openfootball", "source_path": item.get("source_path"),
                     "source_url": item.get("source_url"),
                     "source_coverage_status": item.get("source_coverage_status"),
                     "source_date_status": item.get("source_date_status"),
@@ -198,7 +203,7 @@ def _schochastics_rows(path: Path) -> tuple[list[dict], Counter]:
                         rows.append({
                             "code": code, "country": country, "competition": competition,
                             "date": day, "home": home, "away": away, "hg": hg, "ag": ag,
-                            "source": "schochastics/football-data", "source_path": item.get("source_path"),
+                            "hthg": None, "htag": None, "source": "schochastics/football-data", "source_path": item.get("source_path"),
                             "source_url": item.get("source_url"), "source_license": item.get("source_license"),
                             "source_attribution": item.get("source_attribution"),
                             "source_coverage_status": item.get("source_coverage_status"),
@@ -260,6 +265,7 @@ def load_football_data(root: str | Path = "data/football_data", *, until: str | 
             "country": r["country"], "competition": r["competition"],
             "league": f'{r["country"]} : {r["competition"]}', "home_team": r["home"], "away_team": r["away"],
             "home_goals": r["hg"], "away_goals": r["ag"],
+            "half_time_home_goals": r.get("hthg"), "half_time_away_goals": r.get("htag"),
             "home_history": history[(r["country"], r["home"])], "away_history": history[(r["country"], r["away"])],
             "target_odds": dict(r.get("odds") or {}) if with_proxy_odds else {},
             "source_archive": "schochastics" if r.get("source") == "schochastics/football-data" else ("openfootball" if r.get("source") == "openfootball" else "football_data"),

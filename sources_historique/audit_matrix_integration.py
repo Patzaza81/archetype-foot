@@ -12,7 +12,7 @@ def main() -> int:
     open_manifest = json.loads(Path("data/openfootball/manifest.json").read_text(encoding="utf-8"))
     sch_manifest = json.loads(Path("data/schochastics/import_manifest.json").read_text(encoding="utf-8"))
     sources = diagnostic.get("sources", {})
-    expected_open = open_manifest["totals"]["backtest_eligible_matches"]
+    expected_open = open_manifest["totals"]["goal_backtest_eligible_matches"]
     expected_sch = sch_manifest["totals"]["imported_matches"]
     loaded_open = sources.get("openfootball", 0)
     loaded_sch = sources.get("schochastics", 0)
@@ -22,7 +22,8 @@ def main() -> int:
     report = {
         "matrix_loaded_matches": diagnostic["matches"],
         "sources_loaded": sources,
-        "openfootball_expected_backtest_eligible": expected_open,
+        "openfootball_expected_goal_backtest_eligible": expected_open,
+        "openfootball_awarded_excluded": open_manifest["totals"].get("awarded_matches", 0),
         "openfootball_not_loaded_after_matrix_dedup": expected_open - loaded_open,
         "schochastics_expected_imported": expected_sch,
         "schochastics_not_loaded": expected_sch - loaded_sch,
