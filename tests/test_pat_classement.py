@@ -56,11 +56,16 @@ def test_reglage_quatrieme_onglet():
 
 
 def test_avances_minimum_viennent_de_l_etude():
-    """Rien n'est posé à la main : les avances minimum sont celles calculées par etudes/ecart_classement_2026_12/seuils.py."""
-    E = json.load(open(os.path.join(M.RACINE, "etudes", "ecart_classement_2026_12", "seuils.json"), encoding="utf-8"))
+    """Règle unique de Patrick (16/12/2026) : +1,0 pour tous les marchés sauf la victoire domicile (jamais validée). Le palier est celui
+    du test sur les vrais pronostics d'Analyse Verdict (etudes/ecart_classement_2026_12/bilan_verdict.json, partie regle_unique)."""
+    E = json.load(open(os.path.join(M.RACINE, "etudes", "ecart_classement_2026_12", "bilan_verdict.json"), encoding="utf-8"))["regle_unique"]
     P = M.charger(variante="classement")
-    assert {k: v["avance_min"] for k, v in E["marches"].items()} == P["avance_min"]
-    assert {k: v["pourcentage"] for k, v in E["marches"].items()} == P["pourcentage"]
+    assert P["avance_min"] == {k: (None if k == "victoire_dom" else E["palier_retenu"]) for k in CINQ}
+    assert E["palier_retenu"] == 1.0 and E["plus_petit_palier_au_dessus_de_70"] <= E["palier_retenu"]
+    assert E["gardes"]["reussite"] > 0.7 > E["ecartes"]["reussite"]                                  # au-dessus des 70 % de Patrick
+    assert all(m["gardes"]["reussite"] > 0.7 for m in E["moities"])                                   # sur les deux moitiés
+    assert E["victoire_domicile"]["+1.0"]["reussite"] < 0.7                                           # victoire domicile : refusée
+    assert set(P["pourcentage"].values()) == {0.7} and P["etude"].endswith("bilan_verdict.json")
 
 
 def test_classement_comme_le_tableau_officiel():

@@ -1,5 +1,5 @@
 // Page PAT SÉLECTION (matrice des profils de Patrick ; onglet Robustes : étoile en or = plus de 1,5 de l'onglet Catégories, 13/12/2026) : lecture seule de data/pat_selection/<cas>/pronostics.json (écrit par
-// `python -m pat_selection.suivi`). Deux cas, deux onglets (Patrick, 12/12/2026) : « Buts » (matrice d'origine) et « Buts + points » ; « Robustes » ; « Classement » (Patrick, 15/12/2026 : avance au classement par marché). Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
+// `python -m pat_selection.suivi`). Deux cas, deux onglets (Patrick, 12/12/2026) : « Buts » (matrice d'origine) et « Buts + points » ; « Robustes » ; « Classement » (Patrick, 15/12/2026 ; règle +1,0 depuis le 16/12/2026, reprise par Robustes). Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
 const PT_CAS = [["buts", "Buts"], ["points", "Buts + points"], ["robustes", "Robustes"], ["classement", "Classement"]];
@@ -79,21 +79,27 @@ function ptEpreuves(f) {         // onglet Robustes : chaque candidat des deux o
       `(${fr(P.moins35_filtre && P.moins35_filtre.ext_attendus_max, 1)} au plus ; le plus haut de : ${calc}).</div>` + ptFiltreChamp(p);
   }).join("");
   if (!cands.length) return etoiles;
-  let h = etoiles + ptTable("Les pronostics retenus pour ce match", `Seuls les pronostics qui passent toutes les épreuves${P.moins35_filtre ? " (ou le filtre, pour le moins de 3,5 buts de l'onglet Catégories)" : ""} sont affichés. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
+  let h = etoiles + (f.classement ? ptTeteClassement(f) : "") + ptTable("Les pronostics retenus pour ce match", `Seuls les pronostics qui passent toutes les épreuves${P.moins35_filtre ? " (ou le filtre, pour le moins de 3,5 buts de l'onglet Catégories)" : ""} sont affichés. Chaque épreuve doit dépasser ${ptPct(P.seuil)} ; « pire » = la plus basse.`, ["Pronostic", "Pire épreuve", "Cote", "Décision"], lignes);
   (f.paris || []).filter((p) => p.epreuves).forEach((p) => {
-    const L = (p.epreuves || []).map((e) => e.valeur != null
+    const L = (p.epreuves || []).map((e) => "avance_min" in e
+      ? `<tr><td style="text-align:left">${ptE(e.epreuve)}</td><td>${e.avance == null ? "inconnue" : `${ptAvance(e.avance)} pt/match`}</td><td>${e.passe ? `<span class="el-ok">≥ ${ptAvance(e.avance_min)}</span>` : `<span class="el-non">${ptE(e.raison || "non")}</span>`}</td></tr>`
+      : e.valeur != null
       ? `<tr><td style="text-align:left">${ptE(e.epreuve)}</td><td>${fr(e.valeur, 1)} pt/match</td><td>${e.passe ? `<span class="el-ok">≤ ${fr(e.limite, 1)}</span>` : `<span class="el-non">&gt; ${fr(e.limite, 1)}</span>`}</td></tr>`
       : `<tr><td style="text-align:left">${ptE(e.epreuve)}</td><td>${ptPct(e.taux, 1)}</td><td>${e.taux == null ? "—" : `${ptE(e.reussis)}/${ptE(e.matchs)}`}</td></tr>`);
     h += `<details class="pt-epreuves"><summary>Toutes les épreuves : ${ptE(ptLibelle(p.marche))} (${(p.epreuves || []).length})</summary>${ptTable("", "", ["Épreuve", "Réussite", "Matchs"], L)}</details>`;
   });
   return h;
 }
-function ptClassement(f) {       // onglet Classement (Patrick, 15/12/2026) : la matrice Buts, puis l'avance au classement exigée par marché
-  const P = (PT_DONNEES && PT_DONNEES.parametres) || {}, C = f.classement || {}, d = C.dom || {}, e = C.ext || {};
+function ptTeteClassement(f) {   // phrase du classement avant le match (onglets Classement et Robustes)
+  const C = f.classement || {}, d = C.dom || {}, e = C.ext || {};
   const pm = (x) => (x && x.joues ? fr(x.points / x.joues, 2) : "—");
-  const tete = `<div class="om-info">Classement avant le match : <b>${ptE(f.domicile)}</b> ${ptE(d.points)} points en ${ptE(d.joues)} matchs (${pm(d)} par match), ` +
+  return `<div class="om-info">Classement avant le match : <b>${ptE(f.domicile)}</b> ${ptE(d.points)} points en ${ptE(d.joues)} matchs (${pm(d)} par match), ` +
     `<b>${ptE(f.exterieur)}</b> ${ptE(e.points)} points en ${ptE(e.joues)} matchs (${pm(e)} par match). ` +
     `Avance de ${ptE(f.domicile)} : <b>${ptAvance(C.avance)} point par match</b> (${ptE(C.ecart_points > 0 ? "+" : "")}${ptE(C.ecart_points)} points).</div>`;
+}
+function ptClassement(f) {       // onglet Classement (Patrick, 15/12/2026) : la matrice Buts, puis l'avance au classement exigée par marché
+  const P = (PT_DONNEES && PT_DONNEES.parametres) || {};
+  const tete = ptTeteClassement(f);
   const lignes = (f.marches || []).map((r) => {
     const k = r.classement || {}, matrice = r.retenu_matrice;
     const etat = r.admis ? `<span class="el-ok">Validé</span>` : !matrice ? `<span class="el-non">Matrice : non</span>` :
@@ -230,7 +236,9 @@ function ptVerdict(d) {
   let intro2 = ptRobuste() ? `<p><b>Robustes</b> : tous les pronostics des onglets Buts et Buts + points passent des épreuves, et seuls ceux qui les réussissent <b>toutes</b> (chacune au-dessus de <b>${ptPct(P.seuil)}</b>) sont affichés : ` +
     `1) la réussite dans les deux onglets ; 2) le retrait d'un match passé gagnant ; 3) la constance avant et depuis ${ptE(String(P.coupure || "").slice(0, 4))} ; ` +
     `4) les profils voisins (chaque valeur bougée de ${fr(P.pas, 1)}, dans les deux sens) ; 5) les vrais matchs des deux équipes (liste de la carte, à domicile et à l'extérieur)` +
-    (P.x1_points_ext_max != null ? ` ; 6) pour les X1 (victoire domicile, double chance X1, X1 + plus de 1,5, X1 + moins de 4,5) : l'équipe qui se déplace a pris <b>${fr(P.x1_points_ext_max, 1)} point par match ou moins</b> à l'extérieur` : "") + `. ` +
+    (P.x1_points_ext_max != null ? ` ; 6) pour les X1 (victoire domicile, double chance X1, X1 + plus de 1,5, X1 + moins de 4,5) : l'équipe qui se déplace a pris <b>${fr(P.x1_points_ext_max, 1)} point par match ou moins</b> à l'extérieur` : "") +
+    (P.avance_classement ? ` ; 7) l'<b>avance au classement</b> (règle de l'onglet Classement) : double chance X1 / X2 et combinés X1 seulement si l'équipe choisie a ` +
+    `<b>${ptAvance((P.avance_classement.avance_min || {}).dc_x1)} point par match</b> d'avance au moins (${ptE(P.avance_classement.j_min)} matchs joués minimum) ; la <b>victoire domicile n'est plus jamais retenue</b>` : "") + `. ` +
     `Le pourcentage affiché est la <b>pire</b> épreuve. La cote n'entre dans aucune épreuve.</p>` + ptFiltre15(P) +
     (P.etoile_categories ? `<p><span class="pt-etoile" aria-hidden="true">★</span> <b>Étoile en or</b> : le <b>plus de 1,5 buts de l'onglet Catégories</b> d'Analyse Verdict, le marché qui réussit le mieux en réel, est ajouté tel quel ` +
     `(même règle et même cote que l'onglet Catégories, sans les épreuves). S'il passe aussi les épreuves, le pourcentage « au pire » reste affiché. Son bilan réel est compté à part.</p>` : "") +
@@ -245,8 +253,11 @@ function ptVerdict(d) {
     intro2 = `<p><b>Classement</b> : les pronostics de la matrice <b>Buts</b> pour la victoire, la double chance et les combinés, validés seulement si ` +
       `l'<b>avance au classement</b> est assez grande. Avance = points par match de l'équipe qui reçoit moins ceux de l'équipe qui se déplace, sur toute la saison ` +
       `(exemple : 29 points en 14 matchs contre 24 en 14 = +0,4). Chaque équipe doit avoir joué au moins ${ptE(P.j_min)} matchs.</p>` +
-      `<p>Avance minimum, trouvée sur les matchs passés pour que chaque marché réussisse au moins <b>70 %</b> du temps : ` +
-      Object.keys(A).map((k) => `${lib(k)} <b>${mini(k)}</b>${k === "dc_x2" ? " (en faveur de l'équipe qui se déplace)" : ""}`).join(" ; ") + `.</p>`;
+      `<p>Avance minimum : ` +
+      Object.keys(A).map((k) => `${lib(k)} <b>${mini(k)}</b>${k === "dc_x2" ? " (en faveur de l'équipe qui se déplace)" : ""}`).join(" ; ") + `.</p>` +
+      `<p>Pourquoi +1,0 : sur les vrais pronostics d'Analyse Verdict (12/11 au 14/12/2026), avec +1,0 point par match d'avance ou plus, ` +
+      `330 paris ont réussi à <b>73,9 %</b> (rendement +3,8 %) ; en dessous, 938 paris à 65,8 % (−6,7 %). La victoire domicile reste refusée : ` +
+      `64,2 % seulement, même avec +1,0 d'avance.</p>`;
   }
   const quoi = PT_CAT ? " (matchs de l'onglet Catégories)" : "";
   if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pari${n > 1 ? "s" : ""} admis sur ${L.length} match${L.length > 1 ? "s" : ""}${quoi}</b>${intro2}</div>`;

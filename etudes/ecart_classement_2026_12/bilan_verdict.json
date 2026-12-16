@@ -493,5 +493,304 @@
     }
    }
   }
+ },
+ "regle_unique": {
+  "marches": "tous sauf la victoire domicile",
+  "paliers": {
+   "-0.5": {
+    "paris": 1255,
+    "gagnes": 853,
+    "reussite": 0.6797,
+    "rendement": -0.0384
+   },
+   "-0.4": {
+    "paris": 1250,
+    "gagnes": 850,
+    "reussite": 0.68,
+    "rendement": -0.0377
+   },
+   "-0.3": {
+    "paris": 1236,
+    "gagnes": 840,
+    "reussite": 0.6796,
+    "rendement": -0.0383
+   },
+   "-0.2": {
+    "paris": 1217,
+    "gagnes": 826,
+    "reussite": 0.6787,
+    "rendement": -0.0394
+   },
+   "-0.1": {
+    "paris": 1176,
+    "gagnes": 799,
+    "reussite": 0.6794,
+    "rendement": -0.0382
+   },
+   "+0.0": {
+    "paris": 1134,
+    "gagnes": 769,
+    "reussite": 0.6781,
+    "rendement": -0.04
+   },
+   "+0.1": {
+    "paris": 1102,
+    "gagnes": 745,
+    "reussite": 0.676,
+    "rendement": -0.0432
+   },
+   "+0.2": {
+    "paris": 1049,
+    "gagnes": 709,
+    "reussite": 0.6759,
+    "rendement": -0.0425
+   },
+   "+0.3": {
+    "paris": 947,
+    "gagnes": 641,
+    "reussite": 0.6769,
+    "rendement": -0.0422
+   },
+   "+0.4": {
+    "paris": 838,
+    "gagnes": 561,
+    "reussite": 0.6695,
+    "rendement": -0.0562
+   },
+   "+0.5": {
+    "paris": 747,
+    "gagnes": 501,
+    "reussite": 0.6707,
+    "rendement": -0.0533
+   },
+   "+0.6": {
+    "paris": 659,
+    "gagnes": 443,
+    "reussite": 0.6722,
+    "rendement": -0.055
+   },
+   "+0.7": {
+    "paris": 550,
+    "gagnes": 378,
+    "reussite": 0.6873,
+    "rendement": -0.0332
+   },
+   "+0.8": {
+    "paris": 478,
+    "gagnes": 333,
+    "reussite": 0.6967,
+    "rendement": -0.0215
+   },
+   "+0.9": {
+    "paris": 380,
+    "gagnes": 276,
+    "reussite": 0.7263,
+    "rendement": 0.0162
+   },
+   "+1.0": {
+    "paris": 330,
+    "gagnes": 244,
+    "reussite": 0.7394,
+    "rendement": 0.0375
+   },
+   "+1.1": {
+    "paris": 262,
+    "gagnes": 195,
+    "reussite": 0.7443,
+    "rendement": 0.0481
+   },
+   "+1.2": {
+    "paris": 204,
+    "gagnes": 154,
+    "reussite": 0.7549,
+    "rendement": 0.0623
+   },
+   "+1.3": {
+    "paris": 175,
+    "gagnes": 136,
+    "reussite": 0.7771,
+    "rendement": 0.0933
+   },
+   "+1.4": {
+    "paris": 127,
+    "gagnes": 102,
+    "reussite": 0.8031,
+    "rendement": 0.1337
+   },
+   "+1.5": {
+    "paris": 92,
+    "gagnes": 73,
+    "reussite": 0.7935,
+    "rendement": 0.1173
+   },
+   "+1.6": {
+    "paris": 68,
+    "gagnes": 58,
+    "reussite": 0.8529,
+    "rendement": 0.1956
+   },
+   "+1.7": {
+    "paris": 60,
+    "gagnes": 51,
+    "reussite": 0.85,
+    "rendement": 0.1857
+   },
+   "+1.8": {
+    "paris": 39,
+    "gagnes": 34,
+    "reussite": 0.8718,
+    "rendement": 0.2367
+   },
+   "+1.9": {
+    "paris": 20,
+    "gagnes": 15,
+    "reussite": 0.75,
+    "rendement": 0.0635
+   },
+   "+2.0": {
+    "paris": 12,
+    "gagnes": 11,
+    "reussite": 0.9167,
+    "rendement": 0.3275
+   }
+  },
+  "plus_petit_palier_au_dessus_de_70": 0.9,
+  "palier_retenu": 1.0,
+  "gardes": {
+   "paris": 330,
+   "gagnes": 244,
+   "reussite": 0.7394,
+   "rendement": 0.0375
+  },
+  "ecartes": {
+   "paris": 938,
+   "gagnes": 617,
+   "reussite": 0.6578,
+   "rendement": -0.0668
+  },
+  "contre_le_pari": {
+   "paris": 18,
+   "gagnes": 11,
+   "reussite": 0.6111,
+   "rendement": -0.1728
+  },
+  "moities": [
+   {
+    "du": "2026-11-12",
+    "au": "2026-12-04",
+    "gardes": {
+     "paris": 126,
+     "gagnes": 97,
+     "reussite": 0.7698,
+     "rendement": 0.075
+    },
+    "ecartes": {
+     "paris": 508,
+     "gagnes": 346,
+     "reussite": 0.6811,
+     "rendement": -0.0286
+    }
+   },
+   {
+    "du": "2026-12-04",
+    "au": "2026-12-14",
+    "gardes": {
+     "paris": 204,
+     "gagnes": 147,
+     "reussite": 0.7206,
+     "rendement": 0.0144
+    },
+    "ecartes": {
+     "paris": 430,
+     "gagnes": 271,
+     "reussite": 0.6302,
+     "rendement": -0.1119
+    }
+   }
+  ],
+  "par_onglet": {
+   "categories": {
+    "gardes": {
+     "paris": 252,
+     "gagnes": 188,
+     "reussite": 0.746,
+     "rendement": 0.0476
+    },
+    "ecartes": {
+     "paris": 259,
+     "gagnes": 160,
+     "reussite": 0.6178,
+     "rendement": -0.1261
+    }
+   },
+   "etude": {
+    "gardes": {
+     "paris": 96,
+     "gagnes": 74,
+     "reussite": 0.7708,
+     "rendement": 0.0621
+    },
+    "ecartes": {
+     "paris": 43,
+     "gagnes": 21,
+     "reussite": 0.4884,
+     "rendement": -0.3163
+    }
+   },
+   "regles": {
+    "gardes": {
+     "paris": 95,
+     "gagnes": 64,
+     "reussite": 0.6737,
+     "rendement": -0.0585
+    },
+    "ecartes": {
+     "paris": 656,
+     "gagnes": 432,
+     "reussite": 0.6585,
+     "rendement": -0.0625
+    }
+   },
+   "top20": {
+    "gardes": {
+     "paris": 25,
+     "gagnes": 20,
+     "reussite": 0.8,
+     "rendement": 0.0848
+    },
+    "ecartes": {
+     "paris": 90,
+     "gagnes": 64,
+     "reussite": 0.7111,
+     "rendement": -0.0301
+    }
+   }
+  },
+  "victoire_domicile": {
+   "+0.0": {
+    "paris": 497,
+    "gagnes": 279,
+    "reussite": 0.5614,
+    "rendement": -0.0672
+   },
+   "+0.5": {
+    "paris": 314,
+    "gagnes": 180,
+    "reussite": 0.5732,
+    "rendement": -0.1022
+   },
+   "+1.0": {
+    "paris": 120,
+    "gagnes": 77,
+    "reussite": 0.6417,
+    "rendement": -0.0696
+   },
+   "+1.5": {
+    "paris": 15,
+    "gagnes": 11,
+    "reussite": 0.7333,
+    "rendement": 0.0433
+   }
+  }
  }
 }

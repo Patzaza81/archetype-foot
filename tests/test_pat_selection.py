@@ -246,6 +246,7 @@ def test_journaux_du_passe_recopies():
 from pat_selection import robuste as RB
 
 PR = {**M.charger(variante="robustes"), "medianes": P["medianes"]}
+PR0 = {**PR, "avance_classement": None}            # sans l'épreuve 7 (avance au classement) : épreuves 1 à 6 seules
 
 
 def _hist_robuste(n_gagnes, n_perdus, avant_2016=True, apres_2016=True):
@@ -266,7 +267,7 @@ def test_robustes_un_seul_match_echoue():
 
 
 def test_robustes_passe_toutes_les_epreuves():
-    e = RB.evaluer(_match(), _hist_robuste(18, 2), PR)                 # 90 %, constant avant et depuis 2016, cartes 6/6
+    e = RB.evaluer(_match(), _hist_robuste(18, 2), PR0)                 # 90 %, constant avant et depuis 2016, cartes 6/6
     v = next(r for r in e["marches"] if r["marche"] == "victoire_dom")
     assert v["retenu"] and v["admis"] and e["paris"][0] == "victoire_dom" and not v["echecs"]
     noms = [x["epreuve"] for x in v["epreuves"]]
@@ -373,7 +374,7 @@ def test_x1_points_exterieur_reglage():
 
 
 def test_x1_passe_si_exterieur_faible():
-    e = RB.evaluer(_match(), _hist_robuste(18, 2), PR)                 # Darmstadt : 0,0 point par match dehors
+    e = RB.evaluer(_match(), _hist_robuste(18, 2), PR0)                # Darmstadt : 0,0 point par match dehors
     v = next(r for r in e["marches"] if r["marche"] == "victoire_dom")
     t = next(x for x in v["epreuves"] if x.get("valeur") is not None)
     assert v["admis"] and t["valeur"] == 0.0 and t["passe"] and t["epreuve"] == "Points de Darmstadt à l'extérieur (X1 : 0,8 au plus)"
@@ -388,6 +389,54 @@ def test_x1_echoue_si_exterieur_prend_des_points():
     assert v["onglets"] and v["taux"] == 1.0 and not v["admis"]
     assert v["echecs"] == ["Points de Darmstadt à l'extérieur (X1 : 0,8 au plus)"]
     assert next(x for x in v["epreuves"] if x.get("valeur") is not None)["valeur"] == 1.0
+
+
+# ---------- épreuve 7 : avance au classement, règle de l'onglet Classement (Patrick, 16/12/2026) ----------
+def test_robustes_avance_classement_reglage():
+    assert PR["avance_classement"] == "classement"
+    A = M.charger(variante="classement")["avance_min"]
+    assert A == {"victoire_dom": None, "dc_x1": 1.0, "dc_x2": 1.0, "x1_plus15": 1.0, "x1_moins45": 1.0}
+    assert "avance_classement" not in M.charger(variante="buts") and "avance_classement" not in M.charger(variante="points")
+
+
+def test_robustes_victoire_domicile_jamais_retenue():
+    """Hertha 18 points en 6 matchs, Darmstadt 0 en 6 : avance +3,0. Le X1 + moins de 4,5 passe ; la victoire domicile tombe toujours."""
+    e = RB.evaluer(_match(), _hist_robuste(18, 2), PR)
+    r = {x["marche"]: x for x in e["marches"]}
+    assert e["classement"]["avance"] == 3.0
+    v = r["victoire_dom"]
+    assert not v["admis"] and v["echecs"] == ["Avance au classement de Hertha BSC (jamais validé pour ce marché)"]
+    x = r["x1_moins45"]
+    assert x["admis"] and x["classement"] == {"avance": 3.0, "avance_min": 1.0, "passe": True}
+    t = next(t for t in x["epreuves"] if "avance_min" in t)
+    assert t["epreuve"] == "Avance au classement de Hertha BSC (+1,0 au moins)" and t["passe"] and t["taux"] is None
+    assert e["paris"] == ["x1_moins45"]
+    assert not any("avance_min" in t for t in r["plus15"].get("epreuves") or [])              # marchés de buts : pas concernés
+
+
+def test_robustes_avance_trop_petite():
+    import copy
+    Q = copy.deepcopy(PR)
+    Q["variantes"]["classement"]["avance_min"]["x1_moins45"] = 3.1        # +3,0 < +3,1
+    x = next(r for r in RB.evaluer(_match(), _hist_robuste(18, 2), Q)["marches"] if r["marche"] == "x1_moins45")
+    assert not x["admis"] and x["echecs"] == ["Avance au classement de Hertha BSC (+3,1 au moins)"]
+    assert x["classement"]["raison"] == "avance +3,0 < +3,1"
+
+
+def test_robustes_classement_trop_jeune():
+    x = next(r for r in RB.evaluer(_match(dom=((3, 0),) * 5, ext=((0, 3),) * 5), _hist_robuste(18, 2), PR)["marches"] if r["marche"] == "x1_moins45")
+    assert not x["admis"] and x["classement"]["raison"] == "moins de 6 matchs joués"
+
+
+def test_robustes_page_montre_la_regle(tmp_path):
+    j = tmp_path / "journal.jsonl"
+    assert S.geler(MAINTENANT, j, _arch(), PR, _hist_robuste(18, 2), cartes={}) == 1
+    f = _lignes(j)[0]["fiche"]
+    assert f["classement"]["avance"] == 3.0 and [p["marche"] for p in f["paris"]] == ["x1_moins45"]
+    pg = S.page(MAINTENANT, j, tmp_path / "p.json", PR)
+    assert pg["parametres"]["avance_classement"] == {"j_min": 6, "avance_min": M.charger(variante="classement")["avance_min"]}
+    js = open(f"{M.RACINE}/archetype_pat.js", encoding="utf-8").read()
+    assert "P.avance_classement" in js and "function ptTeteClassement" in js
 
 
 # ---------- filtre du plus de 1,5 buts (Patrick, 13/12/2026, choix B) ----------

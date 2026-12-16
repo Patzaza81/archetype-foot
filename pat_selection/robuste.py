@@ -13,6 +13,9 @@ Candidats : les marchés admis dans l'onglet « Buts » OU dans l'onglet « Buts
 6. les marchés X1 (`marches_x1` : victoire domicile, double chance X1, X1 + plus de 1,5, X1 + moins de 4,5 ; Patrick, 13/12/2026) : l'équipe qui
    se déplace a pris AU PLUS `x1_points_ext_max` (0,8) point par match à l'extérieur (profil de la carte). Pas un taux : une limite. Rejeu
    2012-2026 sur 79 748 matchs (Football-Data) : un X1 retenu réussit 2 à 3 points de plus sous cette limite, dans les trois périodes testées.
+7. l'avance au classement (Patrick, 16/12/2026 ; réglage `avance_classement` = nom de la variante dont on lit `j_min` et `avance_min`) : la règle
+   de l'onglet Classement (`classement.decision`) pour la double chance X1 / X2 et les deux combinés X1 (+1,0 point par match au moins pour
+   l'équipe choisie) ; la victoire domicile n'est jamais validée. Pas un taux : une limite. Les marchés de buts ne sont pas concernés.
 Classement : la PIRE réussite sur toutes les épreuves. La cote n'entre dans aucune épreuve (seulement l'admission des deux onglets, 1,26).
 
 Moins de 3,5 buts de l'onglet Catégories (Patrick, 14/12/2026, réglage `moins35_categories`) : ce marché n'est pas dans les deux onglets ;
@@ -28,6 +31,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from . import classement as CL
 from . import matrice as M
 
 # résultat de chaque marché, en vecteurs (h = buts de l'équipe qui reçoit, a = buts de l'équipe qui se déplace) ; mêmes règles que M.MARCHES
@@ -99,6 +103,8 @@ def evaluer(x: dict, hist: M.Historique, P: dict) -> dict | None:
     if eb is None or ep is None:
         return None
     H, A = M.listes_carte(x)
+    Pc = cas(P, P["avance_classement"]) if P.get("avance_classement") else None
+    C = CL.classement(x) if Pc else None
     marches = []
     for rb, rp in zip(eb["marches"], ep["marches"]):
         m = rp["marche"]
@@ -116,10 +122,20 @@ def evaluer(x: dict, hist: M.Historique, P: dict) -> dict | None:
                 E = E + [{"epreuve": lib, "taux": None, "reussis": None, "matchs": None, "valeur": pts, "limite": lim, "passe": pts <= lim + 1e-9}]
                 if pts > lim + 1e-9:
                     echecs.append(lib)
+            if Pc and m in Pc["avance_min"]:                    # 7. avance au classement (Patrick, 16/12/2026) : règle de l'onglet Classement
+                k = CL.decision(m, C, Pc)
+                qui = x["exterieur"] if m == "dc_x2" else x["domicile"]
+                lib = (f"Avance au classement de {qui} (jamais validé pour ce marché)" if k["avance_min"] is None else
+                       f"Avance au classement de {qui} ({CL.M_fr(k['avance_min'])} au moins)")
+                E = E + [{"epreuve": lib, "taux": None, "reussis": None, "matchs": None, **k}]
+                r["classement"] = k
+                if not k["passe"]:
+                    echecs.append(lib)
             r.update(taux=pire["taux"], pire=pire["epreuve"], echecs=echecs, epreuves=E, retenu=not echecs)
             r["admis"] = bool(r["retenu"] and r["cote"] is not None and r["cote"] >= P["cote_min"])
         marches.append(r)
-    return {**ep, "attendus_buts": eb.get("attendus"), "marches": marches, "paris": [r["marche"] for r in marches if r["admis"]]}
+    return {**ep, "attendus_buts": eb.get("attendus"), "marches": marches, "paris": [r["marche"] for r in marches if r["admis"]],
+            **({"classement": C} if C else {})}
 
 
 def tester(x: dict, hist: M.Historique, P: dict, m: str, profil: dict) -> dict:

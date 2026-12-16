@@ -126,6 +126,18 @@ Constat : avec les avances minimum apprises sur Football-Data, **pas de progrès
 en regardant ces mêmes résultats et la progression n'est pas régulière (la tranche +0,6 à +0,9 fait moins bien que +0,3 à +0,5) :
 rien n'est prouvé. L'onglet « Classement » n'est pas mis en ligne (branche non fusionnée).
 
+## Décision de Patrick (16/12/2026) : règle unique +1,0, en ligne, reprise par Robustes
+
+Tous marchés sauf la victoire domicile (mêmes pronostics, même période), par palier d'avance (partie `regle_unique` de `bilan_verdict.json`) :
++0,8 et plus 69,7 % (478 paris, −2,2 %), **+0,9 72,6 % (380, +1,6 %)**, +1,0 73,9 % (330, +3,8 %), +1,2 75,5 % (204, +6,2 %),
++1,5 79,3 % (92, +11,7 %) ; moins de +1,0 : 65,8 % (938, −6,7 %) ; avance contre l'équipe choisie (−0,5 ou moins) : 61,1 % (18, −17,3 %).
+Deux moitiés : gardés 77,0 % puis 72,1 %. Victoire domicile à +1,0 ou plus : 64,2 % (120, −7,0 %).
+
+Règle adoptée : **+1,0 point par match d'avance au moins** pour la double chance X1 / X2 et les combinés X1 ; **victoire domicile jamais
+validée**. +0,9 est le premier palier au-dessus des 70 % de Patrick ; +1,0 garde une marge. Appliquée à l'onglet Classement (remplace les
+avances par marché) et à l'onglet Robustes (épreuve 7). Limites : un mois, et le palier vient de ces mêmes résultats ; la confirmation
+viendra des journaux gelés à partir du 16/12/2026. Détail : `docs/PAT_SELECTION.md`.
+
 ## Options proposées avant la décision (non retenues)
 
 Le classement des matchs à venir existe déjà : `cache_classement.json` (54 championnats, Matchendirect ; points et matchs joués de

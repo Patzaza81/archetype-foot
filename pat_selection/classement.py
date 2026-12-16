@@ -13,8 +13,11 @@ matchs de la saison en cours joués avant le match (domicile et extérieur : les
 Exemple : 29 points en 14 matchs contre 24 points en 14 matchs -> 2,07 − 1,71 = +0,4. Pour la double chance X2, l'avance est comptée
 en faveur de l'équipe qui se déplace. Moins de `j_min` (6) matchs joués par l'une des équipes : classement trop jeune, marché refusé.
 
-Les avances minimum ne sont pas posées à la main : elles sortent de `etudes/ecart_classement_2026_12/seuils.py` (rejeu de la matrice
-« Buts » sur Football-Data, apprises sur 2008-2016, vérifiées sur 2016-2026 ; résultats `etudes/ecart_classement_2026_12/seuils.json`).
+RÈGLE UNIQUE depuis le 16/12/2026 (Patrick) : avance de +1,0 point par match au moins pour la double chance X1 / X2 et les deux combinés
+X1 ; victoire domicile jamais validée. Mesurée sur les VRAIS pronostics gelés d'Analyse Verdict (`etudes/ecart_classement_2026_12/bilan_verdict.py`,
+`bilan_verdict.json`, partie `regle_unique` : +0,9 est le plus petit palier au-dessus de 70 %, +1,0 garde une marge). Elle remplace les avances
+par marché du 15/12, apprises sur Football-Data (`seuils.py`, `seuils.json`), qui n'apportaient aucun progrès sur les vrais pronostics.
+La même règle s'applique à l'onglet Robustes (`robuste.evaluer`, réglage `avance_classement` : il lit les réglages de cette variante).
 Rapport : docs/ETUDE_ECART_CLASSEMENT.md.
 """
 from __future__ import annotations
@@ -54,6 +57,19 @@ def avance_du_marche(cle: str, avance: float) -> float:
     return -avance if cle == "dc_x2" else avance
 
 
+def decision(cle: str, C: dict[str, Any], Pc: dict[str, Any]) -> dict[str, Any]:
+    """Avance au classement exigée pour un marché. C = `classement(x)` ; Pc = réglages de la variante « classement » (`j_min`, `avance_min`).
+    -> {avance (pour le pari), avance_min, passe, raison si refusé}. Utilisé par l'onglet Classement et par l'onglet Robustes."""
+    mini = Pc["avance_min"][cle]
+    jeune = min(C["dom"]["joues"], C["ext"]["joues"]) < Pc["j_min"]
+    av = None if jeune or C["avance"] is None else avance_du_marche(cle, C["avance"])
+    passe = mini is not None and av is not None and av >= mini - 1e-9
+    raison = (f"moins de {Pc['j_min']} matchs joués" if av is None else
+              "jamais validé (règle de Patrick)" if mini is None else
+              None if passe else f"avance {M_fr(av)} < {M_fr(mini)}")
+    return {"avance": av, "avance_min": mini, "passe": passe, **({"raison": raison} if raison else {})}
+
+
 def evaluer(x: dict[str, Any], hist: M.Historique, P: dict[str, Any]) -> dict[str, Any] | None:
     """Étude de la matrice « Buts » (`matrice.evaluer` avec les mesures du cas), puis le classement pour les 5 marchés de l'onglet.
     Les autres marchés de la matrice ne font pas partie de cet onglet."""
@@ -61,21 +77,15 @@ def evaluer(x: dict[str, Any], hist: M.Historique, P: dict[str, Any]) -> dict[st
     if e is None:
         return None
     C = classement(x)
-    jeune = min(C["dom"]["joues"], C["ext"]["joues"]) < P["j_min"]
     marches = []
     for r in e["marches"]:
         if r["marche"] not in P["avance_min"]:
             continue
-        mini = P["avance_min"][r["marche"]]
-        av = None if jeune or C["avance"] is None else avance_du_marche(r["marche"], C["avance"])
-        passe = mini is not None and av is not None and av >= mini - 1e-9
-        raison = (f"moins de {P['j_min']} matchs joués" if av is None else
-                  "jamais validé (pourcentage jamais atteint dans l'étude)" if mini is None else
-                  None if passe else f"avance {M_fr(av)} < {M_fr(mini)}")
-        r["classement"] = {"avance": av, "avance_min": mini, "passe": passe, **({"raison": raison} if raison else {})}
+        k = decision(r["marche"], C, P)
+        r["classement"] = k
         r["retenu_matrice"] = r["retenu"]
-        r["retenu"] = bool(r["retenu"] and passe)
-        r["admis"] = bool(r["admis"] and passe)
+        r["retenu"] = bool(r["retenu"] and k["passe"])
+        r["admis"] = bool(r["admis"] and k["passe"])
         marches.append(r)
     e["marches"] = marches
     e["paris"] = [r["marche"] for r in marches if r["admis"]]

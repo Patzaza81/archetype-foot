@@ -6,7 +6,7 @@ Deux cas de la matrice (Patrick, 12/12/2026 : deux onglets, le travail passé n'
 « buts » (`data/pat_selection/buts/`) et « points » (`data/pat_selection/points/`) ; et un troisième onglet « robustes »
 (`data/pat_selection/robustes/`, `robuste.py`) : les pronostics des deux onglets qui passent toutes les épreuves ; un quatrième onglet
 « classement » (`data/pat_selection/classement/`, `classement.py`, Patrick 15/12/2026) : victoire, double chance et combinés de la matrice
-« Buts », validés seulement si l'avance au classement atteint le minimum de leur marché. L'ancien `data/pat_selection/journal.jsonl`
+« Buts », validés seulement si l'avance au classement atteint le minimum de leur marché (+1,0 depuis le 16/12/2026 ; règle reprise par Robustes). L'ancien `data/pat_selection/journal.jsonl`
 (les deux règles mêlées) est conservé tel quel et n'est plus écrit : ses lignes ont été recopiées, chacune dans le journal de sa règle.
 - geler()     : pour chaque match à venir de l'archive (tous les matchs ; marque « categories » pour ceux de l'onglet Catégories), étude de la matrice
                 (`matrice.evaluer`) avec les cotes BetPawa du dernier run ; AJOUT d'une ligne « pronostic » au journal
@@ -368,7 +368,8 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
            "variante": P.get("variante"),
-           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas", "etoile_categories", "marches_x1", "x1_points_ext_max", "plus15_filtre", "moins35_categories", "moins35_filtre", "j_min", "pourcentage", "avance_min", "etude") if k in P} | {"fenetre": M.FENETRE},
+           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas", "etoile_categories", "marches_x1", "x1_points_ext_max", "plus15_filtre", "moins35_categories", "moins35_filtre", "j_min", "pourcentage", "avance_min", "etude") if k in P} | {"fenetre": M.FENETRE}
+           | ({"avance_classement": {k: R.cas(P, P["avance_classement"])[k] for k in ("j_min", "avance_min")}} if P.get("avance_classement") else {}),
            "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES if P.get("type") != "classement" or k in P["avance_min"]] + ([{"cle": R.MOINS35, "libelle": MOINS35_LIBELLE}] if P.get("moins35_categories") or P.get("moins35_filtre") else []),
            "mesures": dict(M.MESURES),
            "bilan": bilan(lignes),

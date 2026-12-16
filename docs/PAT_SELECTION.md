@@ -46,6 +46,12 @@ Candidats : les pronostics admis dans l'onglet Buts OU Buts + points. Épreuves,
    70 %, sans cote) ; profil Buts + points, réussite des retenus avec l'extérieur à 0,8 point ou moins / au-dessus : double chance X1
    78,3 % / 74,1 %, X1 + moins de 4,5 69,7 % / 64,7 %, X1 + plus de 1,5 65,1 % / 59,8 %, victoire domicile 63,3 % / 56,5 % ; même sens
    sur 2012-2015, 2016-2019 et 2020-2026 et avec le profil Buts. Gain modeste (2 à 3 points), mais constant.
+7. avance au classement (Patrick, 16/12/2026 : « cette règle doit être appliquée sur les pronostics de Robustes » ; réglage
+   `avance_classement` = "classement", la variante dont on lit `j_min` et `avance_min` : une seule source pour les deux onglets ;
+   `classement.decision`) : double chance X1 / X2, X1 + plus de 1,5 et X1 + moins de 4,5 seulement si l'équipe choisie a **+1,0 point
+   par match d'avance au moins** (X2 : l'équipe qui se déplace ; 6 matchs joués minimum) ; la **victoire domicile n'est plus jamais
+   retenue**. Une limite, pas un taux (hors du « pire »). Les marchés de buts (plus de 1,5 / 2,5, les deux marquent, équipe + 1,5,
+   étoile, moins de 3,5 filtré) ne sont pas concernés. La carte montre le classement avant le match. Preuve : section « Règle unique +1,0 ».
 Un seul échec élimine le pronostic. Le pourcentage affiché est la PIRE épreuve. La cote n'entre dans aucune épreuve. Plusieurs paris par
 match possibles. Premier passage (12/12/2026, 09h50) : 57 paris sur 51 matchs à venir, dont 38 sur 34 matchs du jour.
 
@@ -142,7 +148,34 @@ Puis : « Descendre tout à 70 %. » Code `pat_selection/classement.py`, réglag
   TOUS leurs matchs de la saison joués avant le match (domicile et extérieur, listes de la carte), une décimale. Ex. Persija 29 pts en 14,
   Madura Utd 24 pts en 14 : +0,4. Pour la double chance X2, l'avance est comptée pour l'équipe qui se déplace. Une équipe à moins de
   `j_min` (6) matchs joués : marché refusé.
-- **Validé** si l'avance atteint l'avance minimum du marché (`avance_min`). `null` = le pourcentage n'est jamais atteint : marché jamais validé.
+- **Validé** si l'avance atteint l'avance minimum du marché (`avance_min`). `null` = marché jamais validé.
+
+### Règle unique +1,0 (Patrick, 16/12/2026) — en ligne, reprise par Robustes
+
+« Cette règle doit être affichée maintenant et devrait être appliquée sur les pronostics de Robustes. » `avance_min` : **+1,0** pour la
+double chance X1, la double chance X2 (pour l'équipe qui se déplace), X1 + plus de 1,5 et X1 + moins de 4,5 ; victoire domicile `null`
+(jamais validée). Elle remplace les avances par marché du 15/12 (tableau ci-dessous, apprises sur Football-Data), qui n'apportaient aucun
+progrès sur les vrais pronostics. Mesure : `etudes/ecart_classement_2026_12/bilan_verdict.py`, `bilan_verdict.json` partie `regle_unique`
+(pronostics gelés d'Analyse Verdict avant le coup d'envoi, matchs terminés du 12/11 au 14/12/2026, 1 149 matchs, tous marchés sauf la
+victoire domicile, un même pronostic compté une fois) :
+
+| Avance pour l'équipe choisie | Paris | Réussite | Rendement |
+|---|---|---|---|
+| moins de +1,0 | 938 | 65,8 % | −6,7 % |
+| +0,9 et plus | 380 | 72,6 % | +1,6 % |
+| **+1,0 et plus** | **330** | **73,9 %** | **+3,8 %** |
+| +1,2 et plus | 204 | 75,5 % | +6,2 % |
+| +1,5 et plus | 92 | 79,3 % | +11,7 % |
+| contre l'équipe choisie (−0,5 ou moins) | 18 | 61,1 % | −17,3 % |
+
+Deux moitiés (par ordre de date, 634 paris chacune) : gardés 77,0 % puis 72,1 %, écartés 68,1 % puis 63,0 %. +0,9 est le plus petit palier
+au-dessus des 70 % de Patrick ; +1,0 garde une marge. Victoire domicile : 64,2 % (120 paris, −7,0 %) même à +1,0 ou plus, donc refusée.
+Par onglet d'Analyse Verdict, +1,0 et plus / moins : Catégories 74,6 % / 61,8 %, Étude 77,1 % / 48,8 %, Top 20 80,0 % / 71,1 %, Règles
+67,4 % / 65,9 % (pas d'effet). Un mois seulement, et le palier a été choisi en regardant ces résultats : le bilan réel des journaux gelés
+de Classement et de Robustes, à partir du 16/12/2026, est la vraie confirmation.
+
+### Avances par marché du 15/12/2026 (remplacées le 16/12)
+
 - **Avances minimum** (pourcentage de Patrick : 70 % pour chaque marché, `pourcentage`) : calculées par
   `etudes/ecart_classement_2026_12/seuils.py`, résultats `seuils.json`, jamais posées à la main. Rejeu de la matrice Buts sur Football-Data
   (22 championnats), chaque match avec les seuls matchs joués avant lui ; paris joués = cote Football-Data ≥ 1,26 (victoire, X1, X2 ;

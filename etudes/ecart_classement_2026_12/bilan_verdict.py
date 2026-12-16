@@ -46,6 +46,9 @@ def pronostics():
     return P
 
 
+PALIER = 1.0          # palier choisi par Patrick le 16/12/2026 (le plus petit au-dessus de 70 % est +0,9 : +1,0 garde une marge)
+
+
 def main():
     S = PD.scores(V.FLUX)
     A = ADT.lire_archive(V.FLUX, None, None)
@@ -84,9 +87,33 @@ def main():
             r["gardes"] = st([l for l in connus if mini is not None and l["avance"] >= mini - 1e-9])
             r["ecartes"] = st([l for l in connus if not (mini is not None and l["avance"] >= mini - 1e-9)])
         out["marches"][m] = r
+    # Règle unique (Patrick, 16/12/2026) : une seule avance minimum pour tous les marchés sauf la victoire domicile, toujours refusée.
+    # Paliers de 0,1 : réussite des paris gardés ; « plus petit palier > 70 % » = le premier qui dépasse le pourcentage de Patrick.
+    connus = [l for l in lignes if l["avance"] is not None]
+    autres, vic = [l for l in connus if l["marche"] != "1"], [l for l in connus if l["marche"] == "1"]
+    paliers = [round(p / 10, 1) for p in range(-5, 21)]
+    P1 = {f"{p:+.1f}": st([l for l in autres if l["avance"] >= p - 1e-9]) for p in paliers}
+    tri = sorted(autres, key=lambda l: (l["date"], l["match_id"]))
+    moitie = len(tri) // 2
+    out["regle_unique"] = {
+        "marches": "tous sauf la victoire domicile",
+        "paliers": P1,
+        "plus_petit_palier_au_dessus_de_70": next((p for p in paliers if p >= 0 and (P1[f"{p:+.1f}"]["reussite"] or 0) > 0.7), None),
+        "palier_retenu": PALIER,
+        "gardes": st([l for l in autres if l["avance"] >= PALIER - 1e-9]),
+        "ecartes": st([l for l in autres if l["avance"] < PALIER - 1e-9]),
+        "contre_le_pari": st([l for l in autres if l["avance"] <= -0.5 + 1e-9]),
+        "moities": [{"du": L[0]["date"], "au": L[-1]["date"], "gardes": st([l for l in L if l["avance"] >= PALIER - 1e-9]),
+                     "ecartes": st([l for l in L if l["avance"] < PALIER - 1e-9])} for L in (tri[:moitie], tri[moitie:])],
+        "par_onglet": {o: {"gardes": st([l for l in autres if o in l["onglets"] and l["avance"] >= PALIER - 1e-9]),
+                           "ecartes": st([l for l in autres if o in l["onglets"] and l["avance"] < PALIER - 1e-9])}
+                       for o in sorted({o for l in autres for o in l["onglets"]})},
+        "victoire_domicile": {f"{p:+.1f}": st([l for l in vic if l["avance"] >= p - 1e-9]) for p in (0.0, 0.5, 1.0, 1.5)},
+    }
     if len(sys.argv) > 1:
         json.dump({**out, "pronostics": lignes}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(json.dumps({k: v for k, v in out.items() if k != "marches"}, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in out.items() if k not in ("marches", "regle_unique")}, ensure_ascii=False))
+    print(json.dumps(out["regle_unique"], ensure_ascii=False, indent=1))
     for m, r in out["marches"].items():
         print(f"\n{r['libelle']} ({m}) : tous {r['tous']} ; classement connu {r['classement_connu']}")
         if "avance_min" in r:
