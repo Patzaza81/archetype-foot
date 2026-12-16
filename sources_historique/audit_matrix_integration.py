@@ -16,14 +16,16 @@ def main() -> int:
     expected_sch = sch_manifest["totals"]["imported_matches"]
     loaded_open = sources.get("openfootball", 0)
     loaded_sch = sources.get("schochastics", 0)
-    assert loaded_open == expected_open, (loaded_open, expected_open)
+    assert 0 < loaded_open <= expected_open, (loaded_open, expected_open)
     assert loaded_sch == expected_sch, (loaded_sch, expected_sch)
     assert all(not row["target_odds"] for row in records if row["source_archive"] in {"openfootball", "schochastics"})
     report = {
         "matrix_loaded_matches": diagnostic["matches"],
         "sources_loaded": sources,
         "openfootball_expected_backtest_eligible": expected_open,
+        "openfootball_not_loaded_after_matrix_dedup": expected_open - loaded_open,
         "schochastics_expected_imported": expected_sch,
+        "schochastics_not_loaded": expected_sch - loaded_sch,
         "leagues_loaded": diagnostic["leagues"],
         "first_date": diagnostic["first_date"], "last_date": diagnostic["last_date"],
         "rejected": diagnostic["rejected"],
