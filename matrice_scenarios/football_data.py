@@ -16,6 +16,7 @@ de capture n'existe pour ces sources ; cette limite est publiée dans le diagnos
 from __future__ import annotations
 
 import csv
+import gzip
 import io
 import json
 from collections import Counter, defaultdict
@@ -166,6 +167,53 @@ def _openfootball_rows(path: Path) -> tuple[list[dict], Counter]:
     return rows, stats
 
 
+def _schochastics_rows(path: Path) -> tuple[list[dict], Counter]:
+    """Lit les résultats 90 minutes ODC-BY filtrés et attribués."""
+    rows, stats = [], Counter()
+    if not path.exists():
+        return rows, stats
+    for file in sorted(path.glob("normalized/*.jsonl.gz")):
+        try:
+            with gzip.open(file, "rt", encoding="utf-8") as handle:
+                for line in handle:
+                    if not line.strip():
+                        continue
+                    try:
+                        item = json.loads(line)
+                        day = _parse_fd_date(item.get("date"))
+                        home = str(item.get("home_team") or "").strip()
+                        away = str(item.get("away_team") or "").strip()
+                        hg = _int_or_none(item.get("full_time_home_goals"))
+                        ag = _int_or_none(item.get("full_time_away_goals"))
+                        code = str(item.get("competition_code") or "")
+                        country = str(item.get("country") or "").strip()
+                        competition = str(item.get("competition") or "").strip()
+                        if item.get("source_date_status") != "EXPLICIT_DATE":
+                            stats["SCHOCHASTICS_DATE_NON_EXPLICITE"] += 1
+                            continue
+                        if not (day and home and away and code and country and competition) or hg is None or ag is None:
+                            stats["SCHOCHASTICS_SANS_SCORE_OU_INCOMPLET"] += 1
+                            continue
+                        rows.append({
+                            "code": code, "country": country, "competition": competition,
+                            "date": day, "home": home, "away": away, "hg": hg, "ag": ag,
+                            "source": "schochastics/football-data", "source_path": item.get("source_path"),
+                            "source_url": item.get("source_url"), "source_license": item.get("source_license"),
+                            "source_attribution": item.get("source_attribution"),
+                            "source_coverage_status": item.get("source_coverage_status"),
+                            "source_date_status": item.get("source_date_status"),
+                            "source_mapping_status": item.get("source_mapping_status"),
+                            "source_mapping_ratio": item.get("source_mapping_ratio"),
+                            "source_cutoff_year": item.get("source_cutoff_year"),
+                            "result_status": item.get("result_status"), "odds": {},
+                        })
+                    except (json.JSONDecodeError, TypeError, ValueError):
+                        stats["SCHOCHASTICS_LIGNE_INVALIDE"] += 1
+        except OSError:
+            stats["SCHOCHASTICS_FICHIER_ILLISIBLE"] += 1
+    return rows, stats
+
+
 def load_football_data(root: str | Path = "data/football_data", *, until: str | None = None, with_proxy_odds: bool = False) -> tuple[list[dict], dict]:
     """Charge toutes les archives Football-Data en enregistrements de la matrice.
 
@@ -177,11 +225,12 @@ def load_football_data(root: str | Path = "data/football_data", *, until: str | 
     raw, raw_stats = _raw_rows(base, countries)
     norm, norm_stats = _normalized_rows(base, countries)
     openfootball, openfootball_stats = _openfootball_rows(base.parent / "openfootball")
-    candidates = raw + norm + openfootball
+    schochastics, schochastics_stats = _schochastics_rows(base.parent / "schochastics")
+    candidates = raw + norm + openfootball + schochastics
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for row in candidates:
         groups[(row["code"], row["date"], row["home"], row["away"])].append(row)
-    rejected = Counter(raw_stats) + Counter(norm_stats) + Counter(openfootball_stats)
+    rejected = Counter(raw_stats) + Counter(norm_stats) + Counter(openfootball_stats) + Counter(schochastics_stats)
     kept, duplicates, conflicts = [], 0, 0
     for versions in groups.values():
         if len(versions) > 1:
@@ -206,15 +255,19 @@ def load_football_data(root: str | Path = "data/football_data", *, until: str | 
     records = []
     for r in kept:
         records.append({
-            "match_id": f'fd|{r["code"]}|{r["date"]}|{r["home"]}|{r["away"]}', "date": r["date"],
+            "match_id": f'{("sc" if r.get("source") == "schochastics/football-data" else "of" if r.get("source") == "openfootball" else "fd")}|{r["code"]}|{r["date"]}|{r["home"]}|{r["away"]}', "date": r["date"],
             "league": f'{r["country"]} : {r["competition"]}', "home_team": r["home"], "away_team": r["away"],
             "home_goals": r["hg"], "away_goals": r["ag"],
             "home_history": history[(r["country"], r["home"])], "away_history": history[(r["country"], r["away"])],
             "target_odds": dict(r.get("odds") or {}) if with_proxy_odds else {},
-            "source_archive": "openfootball" if r.get("source") == "openfootball" else "football_data",
+            "source_archive": "schochastics" if r.get("source") == "schochastics/football-data" else ("openfootball" if r.get("source") == "openfootball" else "football_data"),
             "source_url": r.get("source_url"), "source_path": r.get("source_path"),
             "source_coverage_status": r.get("source_coverage_status"),
             "source_date_status": r.get("source_date_status"),
+            "source_mapping_status": r.get("source_mapping_status"),
+            "source_mapping_ratio": r.get("source_mapping_ratio"),
+            "source_cutoff_year": r.get("source_cutoff_year"),
+            "source_license": r.get("source_license"), "source_attribution": r.get("source_attribution"),
             "result_status": r.get("result_status"),
         })
         if with_proxy_odds and {"home_win", "draw", "away_win"} <= set(records[-1]["target_odds"]):
@@ -223,7 +276,7 @@ def load_football_data(root: str | Path = "data/football_data", *, until: str | 
     by_league = Counter(rec["league"] for rec in records)
     months = Counter(rec["date"][:7] for rec in records)
     return records, {
-        "source": "data/football_data + data/openfootball (résultats seulement ; aucune cote OpenFootball)",
+        "source": "Football-Data + OpenFootball CC0 + schochastics ODC-BY (résultats seulement ; aucune cote des archives ouvertes)",
         "matches": len(records), "duplicate_rows": duplicates, "conflicting_matches": conflicts,
         "sources": dict(Counter(rec["source_archive"] for rec in records)),
         "rejected": dict(rejected), "leagues": len(by_league),

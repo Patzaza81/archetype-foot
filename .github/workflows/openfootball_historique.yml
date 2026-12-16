@@ -34,7 +34,7 @@ jobs:
       - name: Installer pytest
         run: python -m pip install pytest
       - name: Tests du parseur
-        run: python -m pytest tests/test_openfootball_historique.py tests/test_matrice_scenarios_openfootball.py -q
+        run: python -m pytest tests/test_openfootball_historique.py tests/test_matrice_scenarios_openfootball.py tests/test_import_schochastics.py tests/test_matrice_scenarios_schochastics.py -q
       - name: Import des résultats publics CC0
         run: python -m sources_historique.openfootball --destination data/openfootball
       - name: Contrôles d'intégrité
