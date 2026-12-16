@@ -20,6 +20,7 @@ DATE_WORD = re.compile(r"^\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?([A-Z][a-z]{
 DATE_NUM = re.compile(r"^\s*(\d{1,2})\.(\d{1,2})\.\s*$")
 TITLE = re.compile(r"^=\s*([^|]+?)\s*\|\s*(.+?)\s*$")
 DECLARED = re.compile(r"^#\s*Matches\s+(\d+)\s*$", re.M)
+DATE_RANGE = re.compile(r"^#\s*Date\s+(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?([A-Z][a-z]{2})\s+(\d{1,2})(?:\s+(\d{4}))?\s*-\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?([A-Z][a-z]{2})\s+(\d{1,2})(?:\s+(\d{4}))?", re.M)
 
 
 def _season_year(path: str) -> int:
