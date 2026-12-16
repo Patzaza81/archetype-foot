@@ -14,8 +14,10 @@ Candidats : les marchés admis dans l'onglet « Buts » OU dans l'onglet « Buts
    se déplace a pris AU PLUS `x1_points_ext_max` (0,8) point par match à l'extérieur (profil de la carte). Pas un taux : une limite. Rejeu
    2012-2026 sur 79 748 matchs (Football-Data) : un X1 retenu réussit 2 à 3 points de plus sous cette limite, dans les trois périodes testées.
 7. l'avance au classement (Patrick, 16/12/2026 ; réglage `avance_classement` = nom de la variante dont on lit `j_min` et `avance_min`) : la règle
-   de l'onglet Classement (`classement.decision`) pour la double chance X1 / X2 et les deux combinés X1 (+1,0 point par match au moins pour
-   l'équipe choisie) ; la victoire domicile n'est jamais validée. Pas un taux : une limite. Les marchés de buts ne sont pas concernés.
+   de l'onglet Classement (`classement.decision`) pour les marchés de `avance_classement_marches` : double chance X1 / X2 et les deux combinés
+   X1 (+1,0 point par match au moins pour l'équipe choisie). Pas un taux : une limite. La VICTOIRE DOMICILE reste comme avant, sans cette
+   épreuve (Patrick, 16/12/2026 : « la victoire domicile doit être maintenue comme cela était déjà, sans changement »). Les marchés de buts
+   ne sont pas concernés.
 Classement : la PIRE réussite sur toutes les épreuves. La cote n'entre dans aucune épreuve (seulement l'admission des deux onglets, 1,26).
 
 Moins de 3,5 buts de l'onglet Catégories (Patrick, 14/12/2026, réglage `moins35_categories`) : ce marché n'est pas dans les deux onglets ;
@@ -122,7 +124,7 @@ def evaluer(x: dict, hist: M.Historique, P: dict) -> dict | None:
                 E = E + [{"epreuve": lib, "taux": None, "reussis": None, "matchs": None, "valeur": pts, "limite": lim, "passe": pts <= lim + 1e-9}]
                 if pts > lim + 1e-9:
                     echecs.append(lib)
-            if Pc and m in Pc["avance_min"]:                    # 7. avance au classement (Patrick, 16/12/2026) : règle de l'onglet Classement
+            if Pc and m in P["avance_classement_marches"]:      # 7. avance au classement (Patrick, 16/12/2026) : règle de l'onglet Classement
                 k = CL.decision(m, C, Pc)
                 qui = x["exterieur"] if m == "dc_x2" else x["domicile"]
                 lib = (f"Avance au classement de {qui} (jamais validé pour ce marché)" if k["avance_min"] is None else

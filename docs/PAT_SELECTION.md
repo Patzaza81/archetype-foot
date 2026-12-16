@@ -49,8 +49,9 @@ Candidats : les pronostics admis dans l'onglet Buts OU Buts + points. Épreuves,
 7. avance au classement (Patrick, 16/12/2026 : « cette règle doit être appliquée sur les pronostics de Robustes » ; réglage
    `avance_classement` = "classement", la variante dont on lit `j_min` et `avance_min` : une seule source pour les deux onglets ;
    `classement.decision`) : double chance X1 / X2, X1 + plus de 1,5 et X1 + moins de 4,5 seulement si l'équipe choisie a **+1,0 point
-   par match d'avance au moins** (X2 : l'équipe qui se déplace ; 6 matchs joués minimum) ; la **victoire domicile n'est plus jamais
-   retenue**. Une limite, pas un taux (hors du « pire »). Les marchés de buts (plus de 1,5 / 2,5, les deux marquent, équipe + 1,5,
+   par match d'avance au moins** (X2 : l'équipe qui se déplace ; 6 matchs joués minimum ; liste `avance_classement_marches`). La
+   **victoire domicile reste comme avant**, sans cette épreuve (Patrick, 16/12/2026 : « la victoire domicile doit être maintenue comme cela
+   était déjà, sans changement »). Une limite, pas un taux (hors du « pire »). Les marchés de buts (plus de 1,5 / 2,5, les deux marquent, équipe + 1,5,
    étoile, moins de 3,5 filtré) ne sont pas concernés. La carte montre le classement avant le match. Preuve : section « Règle unique +1,0 ».
 Un seul échec élimine le pronostic. Le pourcentage affiché est la PIRE épreuve. La cote n'entre dans aucune épreuve. Plusieurs paris par
 match possibles. Premier passage (12/12/2026, 09h50) : 57 paris sur 51 matchs à venir, dont 38 sur 34 matchs du jour.
@@ -150,7 +151,7 @@ Puis : « Descendre tout à 70 %. » Code `pat_selection/classement.py`, réglag
   `j_min` (6) matchs joués : marché refusé.
 - **Validé** si l'avance atteint l'avance minimum du marché (`avance_min`). `null` = marché jamais validé.
 
-### Règle unique +1,0 (Patrick, 16/12/2026) — en ligne, reprise par Robustes
+### Règle unique +1,0 (Patrick, 16/12/2026) — en ligne, reprise par Robustes (sauf la victoire domicile)
 
 « Cette règle doit être affichée maintenant et devrait être appliquée sur les pronostics de Robustes. » `avance_min` : **+1,0** pour la
 double chance X1, la double chance X2 (pour l'équipe qui se déplace), X1 + plus de 1,5 et X1 + moins de 4,5 ; victoire domicile `null`

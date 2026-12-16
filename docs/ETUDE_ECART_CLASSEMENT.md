@@ -135,7 +135,7 @@ Deux moitiés : gardés 77,0 % puis 72,1 %. Victoire domicile à +1,0 ou plus : 
 
 Règle adoptée : **+1,0 point par match d'avance au moins** pour la double chance X1 / X2 et les combinés X1 ; **victoire domicile jamais
 validée**. +0,9 est le premier palier au-dessus des 70 % de Patrick ; +1,0 garde une marge. Appliquée à l'onglet Classement (remplace les
-avances par marché) et à l'onglet Robustes (épreuve 7). Limites : un mois, et le palier vient de ces mêmes résultats ; la confirmation
+avances par marché) et à l'onglet Robustes (épreuve 7), où la victoire domicile reste comme avant, sans cette épreuve (Patrick, 16/12/2026). Limites : un mois, et le palier vient de ces mêmes résultats ; la confirmation
 viendra des journaux gelés à partir du 16/12/2026. Détail : `docs/PAT_SELECTION.md`.
 
 ## Options proposées avant la décision (non retenues)

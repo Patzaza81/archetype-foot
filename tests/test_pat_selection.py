@@ -397,20 +397,22 @@ def test_robustes_avance_classement_reglage():
     A = M.charger(variante="classement")["avance_min"]
     assert A == {"victoire_dom": None, "dc_x1": 1.0, "dc_x2": 1.0, "x1_plus15": 1.0, "x1_moins45": 1.0}
     assert "avance_classement" not in M.charger(variante="buts") and "avance_classement" not in M.charger(variante="points")
+    assert PR["avance_classement_marches"] == ["dc_x1", "dc_x2", "x1_plus15", "x1_moins45"]                  # victoire domicile : inchangée
 
 
-def test_robustes_victoire_domicile_jamais_retenue():
-    """Hertha 18 points en 6 matchs, Darmstadt 0 en 6 : avance +3,0. Le X1 + moins de 4,5 passe ; la victoire domicile tombe toujours."""
+def test_robustes_victoire_domicile_inchangee():
+    """Hertha 18 points en 6 matchs, Darmstadt 0 en 6 : avance +3,0. Le X1 + moins de 4,5 passe l'épreuve 7 ; la victoire domicile reste comme
+    avant, sans cette épreuve (Patrick, 16/12/2026)."""
     e = RB.evaluer(_match(), _hist_robuste(18, 2), PR)
     r = {x["marche"]: x for x in e["marches"]}
     assert e["classement"]["avance"] == 3.0
-    v = r["victoire_dom"]
-    assert not v["admis"] and v["echecs"] == ["Avance au classement de Hertha BSC (jamais validé pour ce marché)"]
+    v, v0 = r["victoire_dom"], next(x for x in RB.evaluer(_match(), _hist_robuste(18, 2), PR0)["marches"] if x["marche"] == "victoire_dom")
+    assert v["admis"] and "classement" not in v and v["epreuves"] == v0["epreuves"] and v["echecs"] == v0["echecs"] == []
     x = r["x1_moins45"]
     assert x["admis"] and x["classement"] == {"avance": 3.0, "avance_min": 1.0, "passe": True}
     t = next(t for t in x["epreuves"] if "avance_min" in t)
     assert t["epreuve"] == "Avance au classement de Hertha BSC (+1,0 au moins)" and t["passe"] and t["taux"] is None
-    assert e["paris"] == ["x1_moins45"]
+    assert e["paris"] == ["victoire_dom", "x1_moins45"]
     assert not any("avance_min" in t for t in r["plus15"].get("epreuves") or [])              # marchés de buts : pas concernés
 
 
@@ -432,7 +434,7 @@ def test_robustes_page_montre_la_regle(tmp_path):
     j = tmp_path / "journal.jsonl"
     assert S.geler(MAINTENANT, j, _arch(), PR, _hist_robuste(18, 2), cartes={}) == 1
     f = _lignes(j)[0]["fiche"]
-    assert f["classement"]["avance"] == 3.0 and [p["marche"] for p in f["paris"]] == ["x1_moins45"]
+    assert f["classement"]["avance"] == 3.0 and [p["marche"] for p in f["paris"]] == ["victoire_dom", "x1_moins45"]
     pg = S.page(MAINTENANT, j, tmp_path / "p.json", PR)
     assert pg["parametres"]["avance_classement"] == {"j_min": 6, "avance_min": M.charger(variante="classement")["avance_min"]}
     js = open(f"{M.RACINE}/archetype_pat.js", encoding="utf-8").read()

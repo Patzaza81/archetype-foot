@@ -238,7 +238,7 @@ function ptVerdict(d) {
     `4) les profils voisins (chaque valeur bougée de ${fr(P.pas, 1)}, dans les deux sens) ; 5) les vrais matchs des deux équipes (liste de la carte, à domicile et à l'extérieur)` +
     (P.x1_points_ext_max != null ? ` ; 6) pour les X1 (victoire domicile, double chance X1, X1 + plus de 1,5, X1 + moins de 4,5) : l'équipe qui se déplace a pris <b>${fr(P.x1_points_ext_max, 1)} point par match ou moins</b> à l'extérieur` : "") +
     (P.avance_classement ? ` ; 7) l'<b>avance au classement</b> (règle de l'onglet Classement) : double chance X1 / X2 et combinés X1 seulement si l'équipe choisie a ` +
-    `<b>${ptAvance((P.avance_classement.avance_min || {}).dc_x1)} point par match</b> d'avance au moins (${ptE(P.avance_classement.j_min)} matchs joués minimum) ; la <b>victoire domicile n'est plus jamais retenue</b>` : "") + `. ` +
+    `<b>${ptAvance((P.avance_classement.avance_min || {}).dc_x1)} point par match</b> d'avance au moins (${ptE(P.avance_classement.j_min)} matchs joués minimum) (la victoire domicile reste comme avant, sans cette épreuve)` : "") + `. ` +
     `Le pourcentage affiché est la <b>pire</b> épreuve. La cote n'entre dans aucune épreuve.</p>` + ptFiltre15(P) +
     (P.etoile_categories ? `<p><span class="pt-etoile" aria-hidden="true">★</span> <b>Étoile en or</b> : le <b>plus de 1,5 buts de l'onglet Catégories</b> d'Analyse Verdict, le marché qui réussit le mieux en réel, est ajouté tel quel ` +
     `(même règle et même cote que l'onglet Catégories, sans les épreuves). S'il passe aussi les épreuves, le pourcentage « au pire » reste affiché. Son bilan réel est compté à part.</p>` : "") +
