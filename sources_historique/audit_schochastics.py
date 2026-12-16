@@ -109,8 +109,12 @@ def audit(destination: str = "data/schochastics") -> dict:
         }
         for r in mismatch_samples
     ]
+    first_date = min((r["first_date"] for r in rows if r["first_date"]), default=None)
+    last_date = max((r["last_date"] for r in rows if r["last_date"]), default=None)
     totals = {
         "competitions": len(rows),
+        "first_date": first_date,
+        "last_date": last_date,
         "matches": sum(r["matches"] for r in rows),
         "regular_time_matches": sum(r["regular_time_matches"] for r in rows),
         "matches_with_both_countries_matching_competition": sum(r["both_country_matches"] for r in rows),
@@ -126,7 +130,13 @@ def audit(destination: str = "data/schochastics") -> dict:
         "license": LICENSE,
         "license_url": "https://opendatacommons.org/licenses/by/1-0/",
         "attribution": "Dataset by schochastics, repository schochastics/football-data.",
-        "scope": "national competitions in Africa and Asia; audit only, not imported",
+        "scope": "national competitions in Africa and Asia; audited and selectively imported into a separate archive",
+        "source_documentation": {
+            "upstream_readme_period": "1888-2023",
+            "observed_filtered_parquet_period": {"first_date": first_date, "last_date": last_date},
+            "readme_end_date_older_than_parquet": bool(last_date and last_date > "2023-12-31"),
+            "note": "The upstream README states 1888-2023, while the pinned Parquet rows in this Africa/Asia national subset extend beyond 2023. Actual dates are reported from the file; this does not imply complete seasonal coverage."
+        },
         "limitations": [
             "The author warns that older matches may contain errors.",
             "Team merges, splits and dissolutions may not be resolved consistently.",

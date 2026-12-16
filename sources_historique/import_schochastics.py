@@ -248,6 +248,10 @@ def import_parquet(source: Path, destination: Path, data_root: Path = Path("data
             "overlap_policy": "import only dates before the earliest existing Football-Data/OpenFootball season for that country",
             "no_odds_or_half_time_scores": True,
         },
+        "imported_period": {
+            "first_date": min((r["date"] for r in kept), default=None),
+            "last_date": max((r["date"] for r in kept), default=None),
+        },
         "totals": {
             "source_rows_africa_asia_national": len(source_rows),
             "imported_matches": len(kept), "competitions_imported": len(file_entries),

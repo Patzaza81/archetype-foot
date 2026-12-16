@@ -21,3 +21,8 @@ Attribution obligatoire : **Dataset by schochastics, repository schochastics/foo
 ## Limites communes
 
 Ces archives fournissent des résultats et des dates, pas des cotes BetPawa, pas de xG, pas de tirs/corners/cartons et pas de scores à la mi-temps pour la source schochastics. Elles ne permettent donc pas, à elles seules, de calculer un ROI BetPawa. Les anciennes données schochastics sont signalées par leur auteur comme susceptibles de contenir des erreurs ; l'import est limité à 2000+ et filtre les incohérences pays/compétition.
+
+
+## Décalage de documentation source
+
+Le README amont annonce une couverture globale 1888–2023. L'audit du Parquet épinglé à ce dépôt observe toutefois des résultats Afrique/Asie jusqu'au **30/09/2025**. Le sous-ensemble effectivement importé (après filtres et coupures anti-chevauchement) s'arrête au **22/09/2025**. Ces dates sont mesurées dans les fichiers ; elles ne constituent pas une garantie de complétude des saisons. Le rapport `coverage_audit.json` conserve cet écart explicitement.
