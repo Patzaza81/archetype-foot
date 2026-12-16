@@ -63,7 +63,7 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
     declared = int(declared_match.group(1)) if declared_match else None
     rows, invalid, invalid_dates, undated = [], 0, 0, 0
     for line in content.splitlines():
-        no_date = re.match(r"^\\s*#\\s*No date\\s+(.+)$", line)
+        no_date = re.match(r"^\s*#\s*No date\s+(.+)$", line)
         if no_date and SCORE.match(no_date.group(1)):
             undated += 1
             continue
