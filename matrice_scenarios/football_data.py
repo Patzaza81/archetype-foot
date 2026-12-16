@@ -154,7 +154,8 @@ def _openfootball_rows(path: Path) -> tuple[list[dict], Counter]:
                     "date": day, "home": home, "away": away, "hg": hg, "ag": ag,
                     "source": "openfootball", "source_path": item.get("source_path"),
                     "source_url": item.get("source_url"),
-                    "source_coverage_status": item.get("source_coverage_status"), "odds": {},
+                    "source_coverage_status": item.get("source_coverage_status"),
+                    "result_status": item.get("result_status"), "odds": {},
                 })
             except (json.JSONDecodeError, TypeError, ValueError):
                 stats["OPENFOOTBALL_LIGNE_INVALIDE"] += 1
