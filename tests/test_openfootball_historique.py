@@ -51,3 +51,15 @@ def test_date_calendaire_invalide_ne_propage_pas_la_date_precedente():
     assert rows[0]["date"] == "2024-09-07"
     assert stats["invalid_date_headings"] == 1
     assert stats["unparsed_score_lines"] == 1
+
+
+def test_parse_score_officiel_attribue():
+    raw = """= Ghana | Premier League 2024/25
+  Sun May 18 2025
+    Dreams FC v Nsoatreman FC 3-0 [awarded]
+"""
+    rows, _ = parse_file(raw, "africa/ghana/2024-25_gh1.txt", "abc123")
+    assert len(rows) == 1
+    assert rows[0]["full_time_home_goals"] == 3
+    assert rows[0]["result_status"] == "awarded"
+    assert rows[0]["half_time_home_goals"] is None

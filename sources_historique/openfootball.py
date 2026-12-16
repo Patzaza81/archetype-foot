@@ -96,6 +96,7 @@ def parse_file(content: str, path: str, commit: str) -> tuple[list[dict], dict]:
             "season": Path(path).stem.split("_", 1)[0], "home_team": home, "away_team": away,
             "full_time_home_goals": hg, "full_time_away_goals": ag,
             "half_time_home_goals": ht_h, "half_time_away_goals": ht_a,
+            "result_status": "awarded" if m.group(7) else "played",
             "source": REPO, "source_path": path,
             "source_url": f"https://github.com/{REPO}/blob/{commit}/{path}",
         })
@@ -150,10 +151,14 @@ def import_all(destination: Path) -> dict:
         out = normalized / rel.parts[1] / (rel.stem + ".jsonl")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text("".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in rows), encoding="utf-8")
+        declared = stats["declared_matches"]
+        parsed = stats["parsed_matches"]
         entry = {
             "source_path": path, "source_url": f"https://github.com/{REPO}/blob/{commit}/{path}",
             "raw_sha256": hashlib.sha256(raw).hexdigest(), "raw_bytes": len(raw),
             "normalized_path": str(out.relative_to(destination)),
+            "coverage_ratio": round(parsed / declared, 4) if declared else None,
+            "coverage_status": "COMPLETE" if declared is not None and parsed == declared else ("PARTIAL" if declared is not None else "NOT_MEASURED"),
             **stats,
         }
         entries.append(entry)
