@@ -166,3 +166,14 @@ match : écart au classement dans un sens ou dans l'autre ; marché de buts d'un
 Constat : les deux équipes marquent n'atteint jamais 70 % et l'effet disparaît sur la 2ᵉ moitié ; le moins de 3,5 n'en profite pas.
 Le plus de 2,5 et le « domicile plus de 1,5 » montrent un vrai écart, mais le plus de 2,5 retombe à 65 % sur la 2ᵉ moitié. Rien n'est
 appliqué : décision de Patrick.
+
+## Marché « l'équipe qui reçoit marque » (+0,5 but du domicile, 16/12/2026)
+
+Demande de Patrick. Étude de marché (pas un bilan de moteur) : Football-Data 2005-2026 (138 735 matchs, 6 matchs joués minimum) et
+archive BetPawa (vraies cotes, 3 649 matchs terminés du 28/09 au 14/12/2026).
+- Football-Data : l'avance trie très bien, et de façon stable (2005-16 / 2016-26) : avance < −1,0 62 %, 0 à +0,4 79 %, +0,5 à +0,9 84 %,
+  +1,0 à +1,4 89 %, +1,5 et plus 93-96 %. À cote 1X2 égale, l'avance n'ajoute que 1 à 2 points : la cote le sait déjà.
+- BetPawa : avec +1,0 d'avance ou plus, le domicile marque 86-93 % du temps, mais sa cote moyenne est de 1,09 à 1,12 (jamais jouable à
+  1,26). Aux cotes de 1,26 ou plus : 11 matchs seulement en deux mois et demi avec +1,0 d'avance (63,6 %, −15,9 %), contre 1 353 en
+  dessous (66,9 %, −5,7 %). Vrais pronostics d'Analyse Verdict sur ce marché : 45 paris, 2 avec +1,0 d'avance.
+Conclusion : la règle ne donne rien d'exploitable sur ce marché ; rien n'est appliqué.
