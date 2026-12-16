@@ -15,7 +15,7 @@ REPO = "openfootball/world"
 TREE_URL = "https://api.github.com/repos/openfootball/world/git/trees/master?recursive=1"
 RAW_BASE = "https://raw.githubusercontent.com/openfootball/world"
 MONTHS = {m: i for i, m in enumerate(("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec").split(), 1)}
-SCORE = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)\s*-\s*(\d+)(?:\s+\((\d+)\s*-\s*(\d+)\))?\s*$")
+SCORE = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)\s*-\s*(\d+)(?:\s+\((\d+)\s*-\s*(\d+)\))?(?:\s+\[(awarded)\])?\s*$")
 DATE_WORD = re.compile(r"^\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?([A-Z][a-z]{2})\s+(\d{1,2})(?:\s+(\d{4}))?\s*$")
 DATE_NUM = re.compile(r"^\s*(\d{1,2})\.(\d{1,2})\.\s*$")
 TITLE = re.compile(r"^=\s*([^|]+?)\s*\|\s*(.+?)\s*$")
