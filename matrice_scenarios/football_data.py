@@ -127,6 +127,39 @@ def _normalized_rows(root: Path, countries: dict[str, tuple[str, str]]) -> tuple
     return rows, stats
 
 
+def _openfootball_rows(path: Path) -> tuple[list[dict], Counter]:
+    """Lit les résultats OpenFootball CC0 importés séparément des snapshots Football-Data."""
+    rows, stats = [], Counter()
+    if not path.exists():
+        return rows, stats
+    for file in sorted(path.glob("normalized/**/*.jsonl")):
+        for line in file.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                item = json.loads(line)
+                day = _parse_fd_date(item.get("date"))
+                home = str(item.get("home_team") or "").strip()
+                away = str(item.get("away_team") or "").strip()
+                hg = _int_or_none(item.get("full_time_home_goals"))
+                ag = _int_or_none(item.get("full_time_away_goals"))
+                code = str(item.get("competition_code") or "")
+                country = str(item.get("country") or "").strip()
+                competition = str(item.get("competition") or "").strip()
+                if not (day and home and away and code and country and competition) or hg is None or ag is None:
+                    stats["OPENFOOTBALL_SANS_SCORE_OU_INCOMPLET"] += 1
+                    continue
+                rows.append({
+                    "code": code, "country": country, "competition": competition,
+                    "date": day, "home": home, "away": away, "hg": hg, "ag": ag,
+                    "source": "openfootball", "source_path": item.get("source_path"),
+                    "source_url": item.get("source_url"), "odds": {},
+                })
+            except (json.JSONDecodeError, TypeError, ValueError):
+                stats["OPENFOOTBALL_LIGNE_INVALIDE"] += 1
+    return rows, stats
+
+
 def load_football_data(root: str | Path = "data/football_data", *, until: str | None = None, with_proxy_odds: bool = False) -> tuple[list[dict], dict]:
     """Charge toutes les archives Football-Data en enregistrements de la matrice.
 
@@ -137,11 +170,12 @@ def load_football_data(root: str | Path = "data/football_data", *, until: str | 
     countries = _country_by_code(base)
     raw, raw_stats = _raw_rows(base, countries)
     norm, norm_stats = _normalized_rows(base, countries)
-    candidates = raw + norm
+    openfootball, openfootball_stats = _openfootball_rows(base.parent / "openfootball")
+    candidates = raw + norm + openfootball
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for row in candidates:
         groups[(row["code"], row["date"], row["home"], row["away"])].append(row)
-    rejected = Counter(raw_stats) + Counter(norm_stats)
+    rejected = Counter(raw_stats) + Counter(norm_stats) + Counter(openfootball_stats)
     kept, duplicates, conflicts = [], 0, 0
     for versions in groups.values():
         if len(versions) > 1:
@@ -170,7 +204,9 @@ def load_football_data(root: str | Path = "data/football_data", *, until: str | 
             "league": f'{r["country"]} : {r["competition"]}', "home_team": r["home"], "away_team": r["away"],
             "home_goals": r["hg"], "away_goals": r["ag"],
             "home_history": history[(r["country"], r["home"])], "away_history": history[(r["country"], r["away"])],
-            "target_odds": dict(r.get("odds") or {}) if with_proxy_odds else {}, "source_archive": "football_data",
+            "target_odds": dict(r.get("odds") or {}) if with_proxy_odds else {},
+            "source_archive": "openfootball" if r.get("source") == "openfootball" else "football_data",
+            "source_url": r.get("source_url"), "source_path": r.get("source_path"),
         })
         if with_proxy_odds and {"home_win", "draw", "away_win"} <= set(records[-1]["target_odds"]):
             o = records[-1]["target_odds"]
@@ -178,8 +214,9 @@ def load_football_data(root: str | Path = "data/football_data", *, until: str | 
     by_league = Counter(rec["league"] for rec in records)
     months = Counter(rec["date"][:7] for rec in records)
     return records, {
-        "source": "data/football_data (résultats seulement ; aucune cote lue)",
+        "source": "data/football_data + data/openfootball (résultats seulement ; aucune cote OpenFootball)",
         "matches": len(records), "duplicate_rows": duplicates, "conflicting_matches": conflicts,
+        "sources": dict(Counter(rec["source_archive"] for rec in records)),
         "rejected": dict(rejected), "leagues": len(by_league),
         "first_date": records[0]["date"] if records else None, "last_date": records[-1]["date"] if records else None,
         "matches_by_month": dict(sorted(months.items())),
