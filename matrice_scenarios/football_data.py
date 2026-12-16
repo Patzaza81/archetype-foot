@@ -1,8 +1,9 @@
 """Adaptateur lecture seule des archives Football-Data du dépôt vers le format de la matrice.
 
 Sources lues (jamais modifiées) :
-  - data/football_data/snapshots/<saison>/raw/*.csv et .../nouvelles_ligues/raw/*.csv (saisons terminées) ;
-  - data/football_data/normalized/<saison>/*.jsonl (saison en cours).
+  - snapshots Football-Data ;
+  - résultats OpenFootball CC0 à dates vérifiées ;
+  - résultats schochastics ODC-BY filtrés, sans chevauchement avec les archives existantes.
 
 Ces fichiers contiennent des RÉSULTATS et des dates, pas des cotes du run : le contrat du dépôt
 (`data/football_data/CONTRAT.md`) précise que leurs colonnes de cotes ne sont pas interprétées comme
@@ -256,6 +257,7 @@ def load_football_data(root: str | Path = "data/football_data", *, until: str | 
     for r in kept:
         records.append({
             "match_id": f'{("sc" if r.get("source") == "schochastics/football-data" else "of" if r.get("source") == "openfootball" else "fd")}|{r["code"]}|{r["date"]}|{r["home"]}|{r["away"]}', "date": r["date"],
+            "country": r["country"], "competition": r["competition"],
             "league": f'{r["country"]} : {r["competition"]}', "home_team": r["home"], "away_team": r["away"],
             "home_goals": r["hg"], "away_goals": r["ag"],
             "home_history": history[(r["country"], r["home"])], "away_history": history[(r["country"], r["away"])],
