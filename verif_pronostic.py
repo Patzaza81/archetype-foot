@@ -616,7 +616,8 @@ def ecrire_page(d=None, chemin=PAGE):
 # ---------------------------------------------------------------- selections de la page gelees AVANT le coup d'envoi (Top 20 et onglet Regles) : pour mesurer leur reussite REELLE
 JOURNAL_SELECTIONS = os.path.join(DOSSIER, "journal_selections.jsonl")
 JOURS_PASSES_PAGE = 7      # la page garde les matchs des 7 derniers jours (comme les pages des moteurs), pour les retrouver par date
-COTE_TOP = 1.34            # cote minimale du Top 20 (regle de l'utilisateur, 07/11) : meme valeur que dans archetype_verif.js
+COTE_TOP = 1.34            # cote minimale de l'ancien Top 20 (supprimé le 18/12/2026) : top20_page garde la règle pour relire l'historique
+SELECTIONS_SUPPRIMEES = {"top20"}     # Top 20 SUPPRIMÉ le 18/12/2026 (Patrick : « inutile et obsolète ») : plus gelé ; son journal reste (historique)
 NB_TOP = 20
 ORDRE_FAMILLES = ("buts", "equipes", "victoire", "combos")
 
@@ -641,10 +642,9 @@ def top20_page(d):
 
 def selections_page(d):
     """Ce que la page recommande pour chaque match A VENIR : son pari du Top 20 (s'il y est) et ses paris de l'onglet Regles. -> {(match_id, selection): [paris]}"""
-    T = top20_page(d); out = {}; court = lambda p: {"marche": p["marche"], "cote": p["cote"], "verdict": p["verdict"], "taux": p["taux"]}
+    out = {}; court = lambda p: {"marche": p["marche"], "cote": p["cote"], "verdict": p["verdict"], "taux": p["taux"]}       # Top 20 SUPPRIMÉ le 18/12/2026 (Patrick) : plus gelé ni proposé
     for m in d.get("matchs") or []:
         if m.get("statut") != "a_venir" or not m.get("coup_d_envoi_utc"): continue
-        out[(m["match_id"], "top20")] = [court(T[m["match_id"]]["pari"])] if m["match_id"] in T else []
         out[(m["match_id"], "regles")] = [court(p) for k in ORDRE_FAMILLES for p in (m.get("paris") or {}).get(k) or [] if p.get("regle")]
         out[(m["match_id"], "etude")] = [court(p) for p in m.get("etude_paris") or []]
         out[(m["match_id"], "regle_buts")] = [court(m["regle_buts"]["pari"])] if m.get("regle_buts") else []
@@ -660,6 +660,8 @@ def geler_selections(d, maintenant=None, chemin=JOURNAL_SELECTIONS):
     maintenant = maintenant or d.get("genere_le") or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     S, M = selections_page(d); ex = lire_journal(chemin); prec = ex[-1]["empreinte"] if ex else ""; n = 0
     dernier = {(r["match_id"], r["selection"]): json.dumps(r["paris"], sort_keys=True) for r in ex}
+    for (mid, sel), P in dernier.items():                                    # onglet supprimé (Top 20, 18/12/2026) : liste vide pour les matchs à venir qui y figuraient
+        if sel in SELECTIONS_SUPPRIMEES and P != "[]" and mid in M and M[mid].get("statut") == "a_venir" and M[mid].get("coup_d_envoi_utc"): S.setdefault((mid, sel), [])
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
     with open(chemin, "a", encoding="utf-8") as f:
         for (mid, sel), P in sorted(S.items()):

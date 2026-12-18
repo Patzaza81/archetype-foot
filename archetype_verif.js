@@ -22,9 +22,9 @@ function horaire(ko) {           // UTC -> heure du Cameroun (UTC+1)
   const c = new Date(d.getTime() + 3600000); return { heure: c.toISOString().slice(11, 16).replace(":", "h"), date: jourFr(c.toISOString().slice(0, 10)) };
 }
 // Onglets Catégories et Best sélection : retirés le 08/12/2026, remis le 09/12/2026 (Patrick : ce sont des atouts d'Analyse Verdict).
-const ONGLETS_PAGE = [["tous", "Tous"], ["top20", "Top 20"], ["regles", "Règles"], ["etude", "Étude"], ["plus15", "+1,5 buts"], ["plus25", "+2,5 buts"], ["moins35", "−3,5 buts"], ["categories", "Catégories"], ["bestSelection", "Best sélection"], ["buts", "Buts"], ["equipes", "Équipes"], ["combos", "Combos"], ["victoire", "Victoire"]];
+const ONGLETS_PAGE = [["tous", "Tous"], ["regles", "Règles"], ["etude", "Étude"], ["plus15", "+1,5 buts"], ["plus25", "+2,5 buts"], ["moins35", "−3,5 buts"], ["categories", "Catégories"], ["bestSelection", "Best sélection"], ["buts", "Buts"], ["equipes", "Équipes"], ["combos", "Combos"], ["victoire", "Victoire"]];
 const TITRES = { buts: "Marchés de buts", equipes: "Marchés d'équipes", combos: "Marchés combos", victoire: "Marchés de victoire", regles: "Marchés à règle validée", etude: "Marchés retenus par l'étude" };
-const COTE_TOP = 1.34;
+// Onglet « Top 20 » SUPPRIMÉ le 18/12/2026 (Patrick : « inutile et obsolète » ; son moins de 3,5 faisait 38/63, 48 % depuis le 05/12).
 const ORDRE_FAMILLES = ["buts", "equipes", "victoire", "combos"];
 let ONGLET = "tous", DONNEES = null;
 // Onglet Étude : filtres (écart de défense, lieu de l'équipe, type de marché). Le classement des autres onglets n'est pas touché.
@@ -33,7 +33,6 @@ let ETUDE_F = { ...TOUT };
 const typeEtude = (m) => (m === "total_plus_1.5" ? "total" : m.includes("&") ? "combos" : /^[12]$/.test(m) ? "victoire" : /^(1N|N2)$/.test(m) ? "dc" : "equipe");
 const etudeOk = (p, f) => p.etude && (f.ecart === "tous" || p.etude.ecart === f.ecart) && (f.lieu === "tous" || p.etude.lieu === f.lieu) && (f.marche === "tous" || typeEtude(p.marche) === f.marche);
 const maj1 = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
-let TOP = new Map();
 let BEST_SELECTION = new Map();
 
 // « Best sélection » : classement exclusif des marchés de l'onglet Catégories.
@@ -132,7 +131,7 @@ function calculerBestSelection(d) {
   return resultat;
 }
 const pariTotalEtude = (m) => { if (!m.plus15) return []; const p = m.plus15.pari, E = DONNEES && DONNEES.regle_buts && DONNEES.regle_buts.etude; const nm = (p.reussite_dom[1] || 0) + (p.reussite_ext[1] || 0); return [{ ...p, etude: m.plus15.regle_remplie && E ? { taux: E.taux, n: E.matchs, ecart: "buts", lieu: "match" } : { taux: p.taux, n: nm, ecart: "buts", lieu: "match" } }]; };   // tout le +1,5 de l'onglet « +1,5 buts » est aussi dans l'Étude ; règle remplie = taux de l'étude de la règle, sinon taux du match (même lieu)
-const paris = (m, onglet, f) => (onglet === "bestSelection" ? (BEST_SELECTION.has(m.match_id) ? [BEST_SELECTION.get(m.match_id).pari] : []) : onglet === "plus15" ? (m.plus15 ? [m.plus15.pari] : []) : onglet === "plus25" ? (m.plus25 ? [m.plus25.pari] : []) : onglet === "moins35" ? (m.moins35 ? [m.moins35.pari] : []) : onglet === "categories" ? ((m.categories && m.categories.paris) || []) : onglet === "etude" ? (m.etude_paris || []).concat(pariTotalEtude(m)).filter((p) => etudeOk(p, f || ETUDE_F)).sort((a, b) => b.etude.taux - a.etude.taux || b.taux - a.taux) : onglet === "tous" || onglet === "top20" ? ORDRE_FAMILLES.flatMap((k) => (m.paris && m.paris[k]) || []) : onglet === "regles" ? ORDRE_FAMILLES.flatMap((k) => ((m.paris && m.paris[k]) || []).filter((p) => p.regle)) : (m.paris && m.paris[onglet]) || []);
+const paris = (m, onglet, f) => (onglet === "bestSelection" ? (BEST_SELECTION.has(m.match_id) ? [BEST_SELECTION.get(m.match_id).pari] : []) : onglet === "plus15" ? (m.plus15 ? [m.plus15.pari] : []) : onglet === "plus25" ? (m.plus25 ? [m.plus25.pari] : []) : onglet === "moins35" ? (m.moins35 ? [m.moins35.pari] : []) : onglet === "categories" ? ((m.categories && m.categories.paris) || []) : onglet === "etude" ? (m.etude_paris || []).concat(pariTotalEtude(m)).filter((p) => etudeOk(p, f || ETUDE_F)).sort((a, b) => b.etude.taux - a.etude.taux || b.taux - a.taux) : onglet === "tous" ? ORDRE_FAMILLES.flatMap((k) => (m.paris && m.paris[k]) || []) : onglet === "regles" ? ORDRE_FAMILLES.flatMap((k) => ((m.paris && m.paris[k]) || []).filter((p) => p.regle)) : (m.paris && m.paris[onglet]) || []);
 // Onglet Étude : seuls les matchs qui ont au moins un marché retenu par l'étude y figurent ; les filtres (écart, lieu, marché) portent sur ces marchés.
 const etudeMatch = (m, f) => paris(m, "etude", f || ETUDE_F).length > 0;
 const meilleur = (L) => L.slice().sort((a, b) => b.taux - a.taux || (a.verdict === b.verdict ? 0 : a.verdict === "TIENT" ? -1 : 1) || (b.reussite_dom[1] + b.reussite_ext[1]) - (a.reussite_dom[1] + a.reussite_ext[1]))[0];
@@ -144,8 +143,6 @@ function ligne(p, fini, reco) {
     `<span class="vf-droite"><span class="om-cote">Cote ${fr(p.cote)}</span> ${["plus15", "plus25", "moins35", "etude", "categories"].includes(ONGLET) ? "" : `<span class="vf-verdict vf-${tient ? "tient" : "reserve"}">${libVerdict}</span>`}${reco ? ` <span class="vf-reco">Recommandé</span>` : ""}${p.etude && ONGLET === "etude" ? ` <span class="vf-etude" title="Réussite de ce marché dans l'étude (matchs déjà joués), pour cette catégorie d'écart de défense et ce lieu">Étude ${Math.round(p.etude.taux * 100)} %</span>` : ""}${p.regle ? ` <span class="vf-regle" title="Ce marché a une condition validée sur les résultats passés, et elle est remplie pour ce match">Règle validée</span>` : ""} ${badge}</span></div>` +
     `<div class="vf-taux"><div class="om-jauge"><i style="width:${pct}%"></i></div><span>${pct} %</span></div></div>`;
 }
-// Critère du Top 20 (09/11, d'après les résultats réels des 7 et 8 nov) : la réussite observée seule ne classe pas (les paris « les plus solides » sont les moins réussis),
-// la probabilité du marché (1 / cote) classe mieux. On garde donc la plus prudente des deux : un pari n'est haut placé que si l'historique ET la cote le jugent sûr.
 // Filtre du championnat sur le moins de 3,5 (Patrick, 14/12/2026, MODE TEST) : moyenne de buts par match du championnat cette saison, matchs déjà joués
 // (filtre_championnat.py). Moins de 3 buts : gardé ; 3 ou plus : écarté. ACTIF depuis le 18/12/2026 (Patrick) : les écartés sont retirés par verif_pronostic.page_donnees ; la décision reste affichée et comptée à part.
 function texteFiltreChamp(p) {
@@ -160,18 +157,6 @@ function noteFiltreChamp(d) {
   const actif = F.mode === "actif";   // filtre ACTIF depuis le 18/12/2026 (Patrick) : les moins de 3,5 écartés sont retirés de tous les onglets
   return `<p class="om-info" style="margin:8px 14px">Filtre du championnat${actif ? "" : " (test)"} sur le moins de 3,5 buts : ✅ gardé si le championnat compte moins de <b>${fr(F.seuil, 1)}</b> buts par match cette saison, ⚠️ écarté sinon. ${actif ? "Les moins de 3,5 écartés (seuls et combinés) sont retirés de tous les onglets." : "Rien n'est retiré."} ` +
     `Résultat réel des paris gelés : gardés ${g(T.garde)}, écartés ${g(T.ecarte)}.</p>`;
-}
-const score = (p) => Math.min(Number(p.taux), 1 / Number(p.cote));
-function top20(d) {   // les 20 meilleurs paris de chaque journée, toutes familles, cote >= 1,34, un pari (le mieux noté) par match
-  const jours = {};
-  (d.matchs || []).forEach((m) => {
-    const L = paris(m, "tous").filter((x) => Number(x.cote) >= COTE_TOP); if (!L.length) return;
-    const p = L.slice().sort((a, b) => score(b) - score(a) || b.taux - a.taux)[0], j = horaire(m.coup_d_envoi_utc).date;
-    (jours[j] = jours[j] || []).push({ m, p });
-  });
-  const sortie = new Map();
-  Object.values(jours).forEach((L) => L.sort((a, b) => score(b.p) - score(a.p) || b.p.taux - a.p.taux).slice(0, 20).forEach((x, i) => sortie.set(x.m.match_id, { p: x.p, rang: i + 1, nb: Math.min(20, L.length) })));
-  return sortie;
 }
 const ECARTS = { mince: "mince", moyen: "moyen", grand: "grand" };
 function phraseEtude(m) {   // la condition remplie, en une phrase simple (valeurs écrites par verif_etude.py : aucun calcul ici)
@@ -292,10 +277,7 @@ function resume(m, onglet) {
     const p = paris(m, onglet)[0]; if (!p) return "";
     return (p.etude.ecart === "buts" ? phraseRegle(m) : phraseEtude(m)) + `<div class="om-bloc vf-famille vf-meilleur"><div class="om-bloc-titre">Meilleur marché de l'étude</div>${ligne(p, m.statut === "termine")}</div>`;
   }
-  if (onglet === "top20") {
-    const t = TOP.get(m.match_id); if (!t) return "";
-    return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Top 20 du jour · n° ${t.rang}</div>${ligne(t.p, m.statut === "termine", true)}</div>`;
-  }            // carte repliée : UN SEUL pari, le mieux classé de l'onglet
+  // carte repliée : UN SEUL pari, le mieux classé de l'onglet
   const p = meilleur(paris(m, onglet)); if (!p) return "";
   return `<div class="om-bloc vf-famille"><div class="om-bloc-titre">${onglet === "tous" ? "Meilleur pari du match" : "Meilleur : " + TITRES[onglet].toLowerCase()}</div>${ligne(p, m.statut === "termine")}</div>`;
 }
@@ -414,23 +396,21 @@ function filtresEtude(d) {
     `<details class="om-bloc" style="margin:8px 14px"><summary>Résultats de l'étude, case par case</summary><table class="om-table"><tr><th>Case</th><th>Cas</th><th>Marchés retenus</th></tr>${lignes}</table></details>`;
 }
 function barreOnglets(d) {
-  const n = (o) => o === "top20" ? TOP.size : o === "bestSelection" ? BEST_SELECTION.size : (d.matchs || []).filter((m) => (o === "etude" ? etudeMatch(m, TOUT) : paris(m, o, TOUT).length)).length;
+  const n = (o) => o === "bestSelection" ? BEST_SELECTION.size : (d.matchs || []).filter((m) => (o === "etude" ? etudeMatch(m, TOUT) : paris(m, o, TOUT).length)).length;
   return `<div class="om-onglets vf-onglets" role="tablist">${ONGLETS_PAGE.map(([k, t]) => `<button type="button" class="om-onglet${k === ONGLET ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === ONGLET}" data-vf="${k}">${t} <small>${n(k)}</small></button>`).join("")}</div>` + (ONGLET === "etude" ? filtresEtude(d) : ONGLET === "plus15" ? noteRegle(d) : ONGLET === "plus25" ? noteRegle25(d) : ONGLET === "moins35" ? noteMoins35(d) : ONGLET === "categories" ? noteCategories(d) : ONGLET === "bestSelection" ? noteMatrice(d) : "") + noteFiltreChamp(d);
 }
 function rendu(d) {
-  TOP = top20(d);
   BEST_SELECTION = calculerBestSelection(d);
   let L = (d.matchs || []).filter((m) => (ONGLET === "etude" ? etudeMatch(m) : paris(m, ONGLET).length));
   // Best sélection : même ordre que l'onglet Catégories, date et heure du coup d'envoi (Patrick, 04/12/2026) ; aucun tri propre à l'onglet.
-  if (ONGLET === "top20") L = L.filter((m) => TOP.has(m.match_id)).sort((a, b) => String(a.coup_d_envoi_utc).slice(0, 10) === String(b.coup_d_envoi_utc).slice(0, 10) && 0 || (horaire(a.coup_d_envoi_utc).date === horaire(b.coup_d_envoi_utc).date ? TOP.get(a.match_id).rang - TOP.get(b.match_id).rang : String(a.coup_d_envoi_utc).localeCompare(b.coup_d_envoi_utc)));
   if (ONGLET === "plus15") { const jours = []; const cle = (m) => { const j = horaire(m.coup_d_envoi_utc).date; if (!jours.includes(j)) jours.push(j); return jours.indexOf(j); }; L = L.map((m, i) => [cle(m), m.plus15 && m.plus15.regle_remplie ? 0 : 1, i, m]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map((t) => t[3]); }   // règle remplie d'abord, sans mélanger les jours
   const av = L.filter((m) => m.statut === "a_venir"), ec = L.filter((m) => m.statut === "en_cours_ou_resultat_attendu"), tm = L.filter((m) => m.statut === "termine").reverse();
   document.getElementById("vf-onglets").innerHTML = barreOnglets(d);
   liste("om-avenir", av, "Aucun match à venir pour cet onglet."); liste("om-encours", ec, "Aucun match en cours."); liste("om-regles", tm, "Aucun match terminé pour l'instant.");
 }
-// Réussite réelle du Top 20 et de l'onglet Règles : leur dernier état gelé avant le coup d'envoi (journal_selections.jsonl), matchs terminés. Rien n'est affiché tant qu'aucun n'est terminé.
+// Réussite réelle des onglets (Règles, Étude…) : leur dernier état gelé avant le coup d'envoi (journal_selections.jsonl), matchs terminés. Rien n'est affiché tant qu'aucun n'est terminé.
 function selectionsGelees(d) {
-  const S = d.bilan_selections || {}, noms = [["top20", "Top 20 (recommandé)"], ["regles", "Onglet Règles"], ["etude", "Onglet Étude"], ["plus15", "Onglet +1,5 buts"], ["regle_buts", "+1,5 : règle remplie"], ["plus25", "Onglet +2,5 buts"], ["moins35", "Onglet −3,5 buts"], ["categories", "Onglet Catégories"]];
+  const S = d.bilan_selections || {}, noms = [["regles", "Onglet Règles"], ["etude", "Onglet Étude"], ["plus15", "Onglet +1,5 buts"], ["regle_buts", "+1,5 : règle remplie"], ["plus25", "Onglet +2,5 buts"], ["moins35", "Onglet −3,5 buts"], ["categories", "Onglet Catégories"]];
   return noms.filter(([k]) => S[k] && S[k].paris).map(([k, t]) => `<tr><td style="text-align:left">${t}</td><td>${e(S[k].paris)}</td><td>${e(S[k].reussis)}</td><td>${Math.round(S[k].taux_reel * 100)} %</td></tr>`).join("");
 }
 function bilan(d) {

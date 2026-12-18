@@ -257,25 +257,36 @@ class TestGelSelections:
                                                                 _match("m3", "2026-11-20T09:00:00Z", [_pari("1N", 1.40, 0.8, regle=True)], "en_cours_ou_resultat_attendu"), *extra]}
     def test_gel_seulement_avant_le_coup_d_envoi(self, tmp_path):
         j = str(tmp_path / "sel.jsonl")
-        assert v.geler_selections(self._d(), chemin=j) == 2                                   # m1 : top20 + regles ; m2 : rien ; m3 : deja commence
-        L = v.lire_journal(j); assert {(r["match_id"], r["selection"]) for r in L} == {("m1", "top20"), ("m1", "regles")} and v.verifier_journal(j) == []
+        assert v.geler_selections(self._d(), chemin=j) == 1                                   # m1 : regles (Top 20 supprimé le 18/12/2026) ; m2 : rien ; m3 : deja commence
+        L = v.lire_journal(j); assert {(r["match_id"], r["selection"]) for r in L} == {("m1", "regles")} and v.verifier_journal(j) == []
         assert v.geler_selections(self._d(), chemin=j) == 0                                   # rien n'a change : aucune ligne
         assert v.geler_selections(self._d(), maintenant="2026-11-20T18:30:00Z", chemin=j) == 0   # apres le coup d'envoi : plus aucun gel
     def test_sortie_d_une_selection_enregistree(self, tmp_path):
         j = str(tmp_path / "sel.jsonl"); v.geler_selections(self._d(), chemin=j)
         d = self._d(); d["matchs"][0] = _match("m1", "2026-11-20T18:00:00Z", [_pari("total_plus_1.5", 1.30, 0.7)]); d["genere_le"] = "2026-11-20T12:00:00Z"
-        assert v.geler_selections(d, chemin=j) == 2                                           # m1 sort du Top 20 et des Regles : deux listes vides ecrites
-        assert [r["paris"] for r in v.lire_journal(j)[-2:]] == [[], []]
+        assert v.geler_selections(d, chemin=j) == 1                                           # m1 sort des Regles : une liste vide ecrite
+        assert [r["paris"] for r in v.lire_journal(j)[-1:]] == [[]]
     def test_bilan_reel_sur_le_dernier_etat(self, tmp_path, monkeypatch):
         import p1_page_donnees
         j = str(tmp_path / "sel.jsonl"); v.geler_selections(self._d(), chemin=j)
         monkeypatch.setattr(p1_page_donnees, "scores", lambda flux: {"m1": {"buts_dom": 2, "buts_ext": 0}})
         b = v.bilan_selections(j)
-        assert b["top20"] == {"paris": 1, "matchs": 1, "reussis": 1, "taux_reel": 1.0, "cote_moyenne": 1.4, "rapport": 0.4, "du": "2026-11-20", "au": "2026-11-20"} and b["regles"]["reussis"] == 1
+        assert b["regles"] == {"paris": 1, "matchs": 1, "reussis": 1, "taux_reel": 1.0, "cote_moyenne": 1.4, "rapport": 0.4, "du": "2026-11-20", "au": "2026-11-20"} and "top20" not in b
         monkeypatch.setattr(p1_page_donnees, "scores", lambda flux: {"m1": {"buts_dom": 0, "buts_ext": 1}})
-        assert v.bilan_selections(j)["top20"]["reussis"] == 0                                 # 0-1 : « 1N » perd
+        assert v.bilan_selections(j)["regles"]["reussis"] == 0                                # 0-1 : « 1N » perd
         monkeypatch.setattr(p1_page_donnees, "scores", lambda flux: {})
         assert v.bilan_selections(j) == {}                                                     # match pas termine : pas compte
+    def test_top20_supprime_ferme_ses_paris_a_venir(self, tmp_path):     # Patrick, 18/12/2026 : un ancien pari du Top 20 d'un match à venir est fermé (liste vide), puis plus rien
+        import json as _j
+        j = str(tmp_path / "sel.jsonl")
+        rec = {"match_id": "m1", "date": "2026-11-20", "coup_d_envoi_utc": "2026-11-20T18:00:00Z", "gele_le": "2026-11-19T10:00:00Z", "selection": "top20", "regles": v._version_regles(),
+               "paris": [{"marche": "1N", "cote": 1.4, "verdict": "TIENT", "taux": 0.8}]}
+        open(j, "w", encoding="utf-8").write(_j.dumps({**rec, "empreinte": v._empreinte("", rec)}, ensure_ascii=False, separators=(",", ":")) + "\n")
+        assert v.geler_selections(self._d(), chemin=j) == 2                                   # regles de m1 + fermeture du Top 20 de m1
+        assert [r["paris"] for r in v.lire_journal(j) if r["selection"] == "top20"] == [rec["paris"], []] and v.verifier_journal(j) == []
+        assert v.geler_selections(self._d(), chemin=j) == 0
+        d = self._d(); d["matchs"][0]["coup_d_envoi_utc"] = None                              # match sans heure de coup d'envoi : jamais de gel, pas d'erreur
+        assert v.geler_selections(d, chemin=j) == 0
     def test_journal_altere_refuse(self, tmp_path):
         j = str(tmp_path / "sel.jsonl"); v.geler_selections(self._d(), chemin=j)
         texte = open(j, encoding="utf-8").read().replace("1.4", "1.9", 1)                      # une cote modifiee apres coup
@@ -285,7 +296,7 @@ class TestGelSelections:
 def test_page_garde_sept_jours_et_meme_cote_que_la_page():
     import pathlib
     js = (pathlib.Path(v.RACINE) / "archetype_verif.js").read_text(encoding="utf-8")
-    assert v.JOURS_PASSES_PAGE == 7 and f"const COTE_TOP = {v.COTE_TOP};" in js and "selectionsGelees(d)" in js
+    assert v.JOURS_PASSES_PAGE == 7 and "selectionsGelees(d)" in js and '["top20", "Top 20"]' not in js      # Top 20 supprimé le 18/12/2026 (Patrick)
 
 
 # Le 25/11/2026 un NaN (rapport de buts divise par zero) dans page_verif.json a rendu le fichier illisible pour le navigateur : page vide.

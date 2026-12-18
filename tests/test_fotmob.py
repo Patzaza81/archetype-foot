@@ -213,7 +213,7 @@ def test_page_verdict_affiche_sans_toucher_aux_paris():
     js = (pathlib.Path(__file__).resolve().parent.parent / "archetype_verif.js").read_text(encoding="utf-8")
     assert "renseignements/fotmob/page.json" in js and "blocRens(m)" in js and "resumeRens(m)" in js   # code de la page, pas data
     # le bloc FotMob n'entre dans aucun calcul de sélection
-    for f in ("function calculerBestSelection", "function scoreBest", "function candidatBest", "function top20"):
+    for f in ("function calculerBestSelection", "function scoreBest", "function candidatBest"):      # Top 20 supprimé le 18/12/2026
         debut = js.index(f)
         corps = js[debut: js.index("\nfunction ", debut + 10)]
         assert "RENS" not in corps

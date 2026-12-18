@@ -72,7 +72,7 @@
       "La cote ne compte pas dans le choix. Un seul pronostic par match, les mieux notés d'abord. " +
       "Étude sur des matchs jamais vus : <b>71 % de pronostics gagnés</b> contre 63 % pour l'ensemble.";
     document.getElementById("tn-coriaces-methode").innerHTML = "Les deux marchés les plus solides d'Analyse Verdict : <b>plus de 1,5 buts</b> et <b>moins de 3,5 buts</b>, quelle que soit leur note " +
-      "(sauf le moins de 3,5 proposé par le seul onglet Top 20, plus faible). Chaque jour : un ticket des <b>2 meilleurs</b> et un des <b>3 meilleurs</b>, rangés par la note. " +
+      "(l'onglet Top 20, plus faible, a été supprimé le 18/12/2026). Chaque jour : un ticket des <b>2 meilleurs</b> et un des <b>3 meilleurs</b>, rangés par la note. " +
       "La cote ne compte pas dans le choix. Étude sur des matchs jamais vus : <b>76 % de pronostics gagnés</b>.";
     coriaces(); tailles(); jours(); bilan();
   }
