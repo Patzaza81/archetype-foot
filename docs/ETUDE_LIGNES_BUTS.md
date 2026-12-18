@@ -41,3 +41,6 @@ toujours −4,5 : 72 % et 68 % ; toujours +1,5 : 62 % et 59 % ; toujours −3,5 
 équipes (modèle ajusté sur les adversaires) : 70 % et 66 %. Par buts attendus du match (2,2-2,5 / 2,5-2,8 / 2,8-3,1 / 3,1 et plus) :
 −4,5 fait 74 / 70 / 69 / 74 %, toujours au-dessus de +1,5 (60 / 59 / 62 / 65 %) et de −3,5 (59 / 56 / 55 / 54 %), sur les trois périodes.
 **Le −4,5 est la meilleure ligne quel que soit le nombre de buts attendu** ; le reste de la réussite se joue sur la double chance.
+Sans filtre de cote (Patrick : la cote de 1,26 n'est pas nécessaire puisqu'on joue le combo ; script `choix2.py`) : favori des moteurs,
+900 matchs : −4,5 69 %, +1,5 64 %, −3,5 54 %, ligne la plus sûre selon les buts des équipes 70 % ; Catégories, 355 matchs : 70 %, 62 %, 55 %, 69 %.
+Par buts attendus : −4,5 devant jusqu'à 3,1 (70 / 70 / 69 % contre 58 / 61 / 64 %) ; à 3,1 et plus, +1,5 71 % contre −4,5 69 % (égalité selon les périodes).
