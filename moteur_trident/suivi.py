@@ -164,6 +164,9 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
            "marches": [{"cle": k, "libelle": v[0]} for k, v in R.MARCHES.items() if k in utilises],
            "bilan": bilan(lignes),
            "a_venir": sorted(a_venir, key=tri), "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}
+    if "trident_sigma" in P:                                   # onglet « Trident + Sigma » (Patrick, 18/12/2026), journal et bilan à part
+        from . import sigma as TS
+        out["trident_sigma"] = TS.bloc_page(maintenant, P)
     sortie.parent.mkdir(parents=True, exist_ok=True)
     sortie.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     return out
@@ -197,6 +200,14 @@ def pipeline() -> None:
         cartes, cat = {}, set()
     n = geler(maintenant, JOURNAL, archive, cartes=cartes, categories=cat)
     r = resultats(JOURNAL, archive)
+    try:                                                       # onglet « Trident + Sigma » : une erreur n'empêche jamais Trident
+        from . import sigma as TS
+        P = R.charger()
+        champ, passe = R.Championnats(archive, P["championnat_min_matchs"]), R.signaux_passes(archive, P)
+        ns, rs = TS.geler(maintenant, archive, champ, passe, P, cartes=cartes, categories=cat), TS.resultats(archive)
+        print(f"trident + sigma : {ns} ligne(s) gelée(s), {rs} résultat(s) réglé(s)")
+    except Exception as err:                                   # noqa: BLE001
+        print(f"trident + sigma : ERREUR {err}")
     pg = page()
     print(f"trident : {n} ligne(s) gelée(s), {r} résultat(s) réglé(s), {len(pg['a_venir'])} match(s) à venir")
 

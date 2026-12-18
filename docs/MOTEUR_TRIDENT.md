@@ -26,3 +26,6 @@ cote, son palier ou la marque Catégories change ; la dernière ligne avant le c
 match puis seulement si elle change. Page `data/trident/pronostics.json` : onglets Tout / ★ Accord de sources / Fort / Bon, onglets par marché,
 bouton « Catégories seulement », plaque repliée (pari, cote, palier, première raison), dépliage « Pourquoi ce pari » (chaque repère en mots simples),
 tableau des équipes et derniers matchs ; bilan réel au total, par palier, par marché. Tests : `tests/test_moteur_trident.py`.
+
+## Onglet « Trident + Sigma » (18/12/2026)
+Voir `docs/TRIDENT_SIGMA.md`.
