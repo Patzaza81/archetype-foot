@@ -34,3 +34,10 @@ Scripts : `hist.py`, `feat.py`, `model.py`, `biais.py` (même dossier). 4 711 ma
    Sur les 1X + plus de 1,5 de Catégories, le 1X + moins de 4,5 du même match aurait fait 64 % contre 56 %.
 **Règle qui en sort** : pour un combo double chance, la ligne de buts est −4,5 ; jamais −2,5, jamais +2,5, jamais −3,5 à cote basse ;
 le 1X + plus de 1,5 est notre combo faible.
+
+## Troisième partie (18/12/2026) : le taux de réussite seul, la cote ne sert qu'au filtre de 1,26 (Patrick : « battre BetPawa n'est pas le but »)
+Script `choix.py`. Favori des moteurs (581 matchs avec les trois lignes cotées 1,26 ou plus) et combos gelés de Catégories (266) :
+toujours −4,5 : 72 % et 68 % ; toujours +1,5 : 62 % et 59 % ; toujours −3,5 : 58 % et 56 % ; ligne la plus sûre selon les buts des
+équipes (modèle ajusté sur les adversaires) : 70 % et 66 %. Par buts attendus du match (2,2-2,5 / 2,5-2,8 / 2,8-3,1 / 3,1 et plus) :
+−4,5 fait 74 / 70 / 69 / 74 %, toujours au-dessus de +1,5 (60 / 59 / 62 / 65 %) et de −3,5 (59 / 56 / 55 / 54 %), sur les trois périodes.
+**Le −4,5 est la meilleure ligne quel que soit le nombre de buts attendu** ; le reste de la réussite se joue sur la double chance.
