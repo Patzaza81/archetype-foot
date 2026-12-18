@@ -104,5 +104,40 @@ def test_bilan_garde_contre_ecarte(monkeypatch, tmp_path):
 
 
 def test_reglages_du_depot():
+    """Mode ACTIF depuis le 18/12/2026 (Patrick) ; seuil 3,0 vérifié sur les vrais paris gelés d'Analyse Verdict."""
     c = FC.config()
-    assert c["mode"] == "mesure" and c["seuil_buts"] == 3.0 and c["matchs_min"] >= 1
+    assert c["mode"] == "actif" and c["seuil_buts"] == 3.0 and c["matchs_min"] >= 1
+
+
+# ---------- mode actif (Patrick, 18/12/2026) : les moins de 3,5 écartés sont retirés de tous les onglets ----------
+def _fm():
+    m35 = lambda: {"marche": "total_moins_3.5", "cote": 1.30}
+    return {"match_id": "m", "paris": {"buts": [m35(), {"marche": "total_plus_1.5", "cote": 1.30}], "combos": [{"marche": "1N&total_moins_3.5", "cote": 1.8}, {"marche": "1N&total_moins_4.5", "cote": 1.4}]},
+            "categories": {"paris": [m35(), {"marche": "1N", "cote": 1.3}]}, "etude_paris": [m35()], "moins35": {"pari": m35()},
+            "plus15": {"pari": {"marche": "total_plus_1.5", "cote": 1.25}}}
+
+
+def test_actif_retire_les_moins35_ecartes_partout():
+    fm = _fm(); out = FC.retirer_match(fm, {"garde": False})
+    assert {o for o, _ in out} == {"tous", "categories", "etude", "moins35"} and len(out) == 5
+    assert [p["marche"] for p in fm["paris"]["buts"]] == ["total_plus_1.5"]
+    assert [p["marche"] for p in fm["paris"]["combos"]] == ["1N&total_moins_4.5"]          # le combiné avec moins de 3,5 part, le −4,5 reste
+    assert [p["marche"] for p in fm["categories"]["paris"]] == ["1N"] and fm["etude_paris"] == [] and fm["moins35"] is None
+    assert fm["plus15"]["pari"]["marche"] == "total_plus_1.5"                                   # autres marchés intacts
+
+
+def test_actif_garde_ou_non_evaluable_ne_retire_rien():
+    for info in ({"garde": True}, {"garde": None}, None):
+        fm = _fm(); assert FC.retirer_match(fm, info) == [] and fm == _fm()
+
+
+def test_actif_selon_le_reglage():
+    assert FC.actif({"mode": "actif"}) and not FC.actif({"mode": "mesure"})
+
+
+def test_retires_comptes_dans_le_registre():
+    page = {"matchs": [], "filtre_championnat_retires": [{"match_id": "m", "date": "2026-12-20", "coup_d_envoi_utc": "2026-12-20T15:00:00Z", "statut": "a_venir",
+                                                          "onglet": "categories", "pari": {"marche": "total_moins_3.5", "cote": 1.3}},
+                                                         {"match_id": "n", "statut": "termine", "onglet": "tous", "pari": {"marche": "total_moins_3.5", "cote": 1.3}}]}
+    C = FC.candidats(page)
+    assert list(C) == ["m"] and C["m"]["paris"][("verdict", "total_moins_3.5")]["onglets"] == ["categories"]

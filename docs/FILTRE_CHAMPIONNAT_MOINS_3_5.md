@@ -1,4 +1,4 @@
-# Filtre du championnat sur le moins de 3,5 buts (Patrick, 14/12/2026) — MODE TEST
+# Filtre du championnat sur le moins de 3,5 buts (Patrick, 14/12/2026) — ACTIF depuis le 18/12/2026
 
 Code : `filtre_championnat.py` · réglages : `config/filtre_championnat.json` · données : `data/filtre_championnat/` · tests : `tests/test_filtre_championnat.py`
 
@@ -48,6 +48,26 @@ Limite connue : à cote égale (juste prix déduit des cotes moyennes), l'écart
 Sur les paris gelés d'Analyse Verdict du 13/11 au 13/12/2026 (un mois) : moins de 3,5 à 3,0 buts ou plus 58,8 % (34 paris), ailleurs
 74,6 % (284 paris) : période courte.
 
-## Décision
+## Décision : ACTIF depuis le 18/12/2026 (Patrick)
 
-Rendre le filtre actif (retirer les moins de 3,5 écartés) reste une décision de Patrick, après lecture du bilan réel.
+« Applique le filtre de la moyenne de buts à tous les marchés −3,5 buts d'Analyse Verdict et ses onglets ; vérifie avant sur l'impact
+des résultats passés. » Réglage `mode` = `actif` (`config/filtre_championnat.json`).
+
+- `filtre_championnat.retirer_match`, appelé par `verif_pronostic.page_donnees` pour chaque match : un moins de 3,5 écarté (seul ou combiné)
+  est RETIRÉ de tous les onglets (Tous, Top 20, Règles, Étude, −3,5 buts, Catégories) ; Best sélection et l'onglet Robustes de Pat sélection,
+  qui lisent l'onglet Catégories, ne le voient donc plus. Gardé ou non évaluable : rien ne change. Les autres marchés du match restent.
+- Les retirés sont gardés dans `filtre_championnat_retires` (données de la page) : le registre et le bilan « gardés contre écartés »
+  continuent de les compter, pour juger le filtre sur la suite.
+
+### Vérification du seuil sur les vrais paris gelés (18/12/2026, `etudes/filtre_championnat_2026_12/seuil.py`)
+334 moins de 3,5 distincts d'Analyse Verdict, tous onglets, gelés avant le coup d'envoi, 14/11-17/12/2026 :
+
+| Seuil | Gardés | Écartés |
+|---|---|---|
+| 2,8 | 162/222 (73 %) | 81/109 (74 %) |
+| 2,9 | 200/268 (75 %) | 43/63 (68 %) |
+| **3,0** | **221/296 (75 %)** | **22/35 (63 %)** |
+| 3,1 | 237/317 (75 %) | 6/14 (43 %) |
+
+En dessous de 2,9 le filtre retirerait des paris aussi bons que les autres ; 3,0 retire des paris nettement moins bons et c'est le seuil
+de l'étude Football-Data (149 639 matchs) : gardé. Échantillon court (un mois) : à suivre dans le bilan réel.

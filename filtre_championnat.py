@@ -5,7 +5,10 @@ Règle : moyenne de buts par match du championnat du match, SAISON EN COURS, mat
 (3,0) : le moins de 3,5 est gardé ; `seuil_buts` ou plus : il est écarté. Moins de `matchs_min` matchs joués : non évaluable.
 Réglages : config/filtre_championnat.json.
 
-MODE MESURE : rien n'est retiré d'aucune page ni d'aucun moteur. La décision est
+MODE ACTIF depuis le 18/12/2026 (Patrick) : les moins de 3,5 écartés (seuls et combinés) sont RETIRÉS d'Analyse Verdict, tous les onglets
+(`retirer_match`, appelé par verif_pronostic.page_donnees ; Best sélection et Robustes de Pat sélection lisent l'onglet Catégories filtré).
+Seuil vérifié le 18/12/2026 sur les vrais paris gelés d'Analyse Verdict (docs/FILTRE_CHAMPIONNAT_MOINS_3_5.md). Avant (MODE MESURE) : rien
+n'était retiré. Dans les deux modes, la décision est
   - affichée à côté de chaque moins de 3,5 (combinés compris) d'Analyse Verdict (tous les onglets) et de Pat sélection (Robustes) ;
   - gelée AVANT le coup d'envoi dans un registre en ajout seulement (empreintes chaînées) : data/filtre_championnat/journal.jsonl ;
   - comptée à part : data/filtre_championnat/bilan.json (paris gardés contre paris écartés, résultats réels).
@@ -72,6 +75,34 @@ def pour_match(match_id, flux=FLUX, cfg=None):
     A, I = charger(flux)
     x = A.get(match_id)
     return evaluer(x, I, cfg) if x else None
+
+
+# ---------------------------------------------------------------- MODE ACTIF (Patrick, 18/12/2026) : les moins de 3,5 écartés sont retirés d'Analyse Verdict
+def actif(cfg=None):
+    return (cfg or config()).get("mode") == "actif"
+
+
+def retirer_match(fm, info):
+    """Retire de la fiche Analyse Verdict d'un match (tous les onglets : Tous, Top 20, Règles, Étude, −3,5 buts, Catégories, donc aussi Best
+    sélection et Robustes de Pat sélection qui lisent Catégories) chaque moins de 3,5, seul ou combiné, quand le filtre l'écarte
+    (info["garde"] is False). Gardé ou non évaluable : rien ne change. -> [(onglet, pari)] retirés (gardés pour le registre et le bilan)."""
+    if not info or info.get("garde") is not False:
+        return []
+    out = []
+    for k, onglet in ONGLETS_VERDICT.items():
+        v = fm.get(k)
+        if isinstance(v, dict) and isinstance(v.get("pari"), dict):                  # onglets à un seul pari (−3,5 buts, +1,5, +2,5)
+            if type_marche(v["pari"].get("marche")):
+                out.append((onglet, v["pari"])); fm[k] = None
+            continue
+        conteneurs = list(v.values()) if k == "paris" and isinstance(v, dict) else [v.get("paris")] if isinstance(v, dict) else [v]
+        for L in conteneurs:
+            if not isinstance(L, list):
+                continue
+            garde = [p for p in L if not (isinstance(p, dict) and type_marche(p.get("marche")))]
+            out += [(onglet, p) for p in L if isinstance(p, dict) and type_marche(p.get("marche"))]
+            L[:] = garde
+    return out
 
 
 # ---------------------------------------------------------------- affichage : chaque moins de 3,5 des pages reçoit la décision
@@ -173,6 +204,9 @@ def candidats(page_verdict=None, page_pat=None):
             continue
         for onglet, p in paris_moins35_verdict(m):
             ajouter(m["match_id"], m.get("coup_d_envoi_utc"), m.get("date"), "verdict", onglet, p)
+    for r in (page_verdict or {}).get("filtre_championnat_retires") or []:      # mode actif : les écartés retirés de la page restent comptés
+        if r.get("statut") == "a_venir":
+            ajouter(r["match_id"], r.get("coup_d_envoi_utc"), r.get("date"), "verdict", r["onglet"], r["pari"])
     for cle in ("a_venir",):
         for f in (page_pat or {}).get(cle) or []:
             for p in f.get("paris") or []:

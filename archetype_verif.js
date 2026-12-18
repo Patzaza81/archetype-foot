@@ -147,17 +147,18 @@ function ligne(p, fini, reco) {
 // Critère du Top 20 (09/11, d'après les résultats réels des 7 et 8 nov) : la réussite observée seule ne classe pas (les paris « les plus solides » sont les moins réussis),
 // la probabilité du marché (1 / cote) classe mieux. On garde donc la plus prudente des deux : un pari n'est haut placé que si l'historique ET la cote le jugent sûr.
 // Filtre du championnat sur le moins de 3,5 (Patrick, 14/12/2026, MODE TEST) : moyenne de buts par match du championnat cette saison, matchs déjà joués
-// (filtre_championnat.py). Moins de 3 buts : gardé ; 3 ou plus : écarté. Rien n'est retiré : la décision est seulement affichée et comptée à part.
+// (filtre_championnat.py). Moins de 3 buts : gardé ; 3 ou plus : écarté. ACTIF depuis le 18/12/2026 (Patrick) : les écartés sont retirés par verif_pronostic.page_donnees ; la décision reste affichée et comptée à part.
 function texteFiltreChamp(p) {
   const F = p && p.filtre_championnat; if (!F) return "";
   if (F.garde == null) return ` · Championnat : moyenne inconnue (moins de ${e(F.matchs_min)} matchs joués)`;
-  return ` · Championnat : <b>${fr(F.moyenne)}</b> buts par match ${F.garde ? "✅ gardé" : "⚠️ écarté"} par le filtre (test)`;
+  return ` · Championnat : <b>${fr(F.moyenne)}</b> buts par match ${F.garde ? "✅ gardé" : "⚠️ écarté"} par le filtre${F.mode === "actif" ? "" : " (test)"}`;
 }
 const iconeFiltreChamp = (p) => (p && p.filtre_championnat && p.filtre_championnat.garde != null ? (p.filtre_championnat.garde ? " ✅" : " ⚠️") : "");
 function noteFiltreChamp(d) {
   const F = d.filtre_championnat; if (!F || F.erreur || F.seuil == null) return "";
   const T = ((((F.bilan || {}).groupes || {}).toutes || {}).seul) || {}, g = (x) => (x && x.paris ? `${e(x.reussis)} sur ${e(x.paris)} (${Math.round(x.taux * 100)} %)` : "aucun pour l'instant");
-  return `<p class="om-info" style="margin:8px 14px">Filtre du championnat (test) sur le moins de 3,5 buts : ✅ gardé si le championnat compte moins de <b>${fr(F.seuil, 1)}</b> buts par match cette saison, ⚠️ écarté sinon. Rien n'est retiré. ` +
+  const actif = F.mode === "actif";   // filtre ACTIF depuis le 18/12/2026 (Patrick) : les moins de 3,5 écartés sont retirés de tous les onglets
+  return `<p class="om-info" style="margin:8px 14px">Filtre du championnat${actif ? "" : " (test)"} sur le moins de 3,5 buts : ✅ gardé si le championnat compte moins de <b>${fr(F.seuil, 1)}</b> buts par match cette saison, ⚠️ écarté sinon. ${actif ? "Les moins de 3,5 écartés (seuls et combinés) sont retirés de tous les onglets." : "Rien n'est retiré."} ` +
     `Résultat réel des paris gelés : gardés ${g(T.garde)}, écartés ${g(T.ecarte)}.</p>`;
 }
 const score = (p) => Math.min(Number(p.taux), 1 / Number(p.cote));

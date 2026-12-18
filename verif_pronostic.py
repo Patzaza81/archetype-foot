@@ -580,11 +580,15 @@ def page_donnees(jours_passes=0, maintenant=None, flux=FLUX, cfg=None):
     """Toutes les fiches (matchs a partir de J - jours_passes, avec cotes et au moins un pari qui passe les filtres). Deterministe, aucune valeur inventee."""
     maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"); cfg = cfg or config()
     depuis = (datetime.date.fromisoformat(maintenant[:10]) - datetime.timedelta(days=jours_passes)).isoformat(); M = []; totaux = totaux_championnats(flux)
-    import archive_donnees_test as ADT
+    import archive_donnees_test as ADT, filtre_championnat as FC
+    cfc, retires = FC.config(), []
     collecte = ADT.calendrier_collecte(os.path.join(RACINE, "precalcul.json")) if flux == FLUX else None      # calendrier de la dernière collecte
     for x in sorted(ADT.lire_archive(flux, depuis, collecte).values(), key=lambda y: (y.get("date") or "", y.get("match_id") or "")):     # une seule version par match : sa date et son heure les plus récentes (04/12/2026)
         if not x.get("cotes_betpawa") or not ADT.a_venir_confirme(x): continue                       # match que la dernière collecte ne donne plus : pas montré
         fm = fiche_match(x, maintenant, cfg, totaux)
+        if FC.actif(cfc):                                   # filtre du championnat ACTIF (Patrick, 18/12/2026) : moins de 3,5 écartés retirés de tous les onglets
+            for onglet, p in FC.retirer_match(fm, FC.evaluer(x, totaux, cfc)):
+                retires.append({"match_id": fm.get("match_id"), "date": fm.get("date"), "coup_d_envoi_utc": fm.get("coup_d_envoi_utc"), "statut": fm.get("statut"), "onglet": onglet, "pari": p})
         if fm.get("statut") == "a_venir" and len((fm.get("categories") or {}).get("paris") or []) >= 2:       # Best sélection (Patrick, 05/12/2026) : cote Betpawa du combiné de deux tendances du match
             fm["cotes_combines"] = {k: v for k, v in x["cotes_betpawa"].items() if k.startswith(("1x2_total_", "dc_total_"))}
         if any(fm["paris"].values()) or fm.get("etude_paris") or fm.get("regle_buts") or fm.get("plus15") or fm.get("plus25") or fm.get("categories"): M.append(fm)       # onglet Étude : un match sans marché retenu par l'étude est écarté
@@ -595,7 +599,7 @@ def page_donnees(jours_passes=0, maintenant=None, flux=FLUX, cfg=None):
     try: b = bilan()
     except RuntimeError as err: b = {"erreur": str(err), "par_verdict": {}}
     import verif_etude as VE
-    return {"genere_le": maintenant, "cote_min": cfg["cote_min"], "minimum_matchs_meme_lieu": NMIN, "modele_xg": modele_xg(), "bilan": b.get("par_verdict", {}), "nb_matchs": len(M), "etude": VE.resume(VE.charger()), "regle_buts": __import__("verif_regle_buts").charger(), "regle_plus25": __import__("verif_regle_plus25").charger(), "categories": __import__("verif_categories").resume(), "matchs": M}
+    return {"genere_le": maintenant, "cote_min": cfg["cote_min"], "minimum_matchs_meme_lieu": NMIN, "modele_xg": modele_xg(), "bilan": b.get("par_verdict", {}), "nb_matchs": len(M), "etude": VE.resume(VE.charger()), "regle_buts": __import__("verif_regle_buts").charger(), "regle_plus25": __import__("verif_regle_plus25").charger(), "categories": __import__("verif_categories").resume(), "matchs": M, "filtre_championnat_retires": retires}
 
 def _sans_nan(o):
     """NaN / infini ne sont pas du JSON valide : le navigateur refuse alors tout le fichier et la page reste vide (25/11/2026). Ils deviennent null."""
