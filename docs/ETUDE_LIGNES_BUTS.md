@@ -44,3 +44,11 @@ toujours −4,5 : 72 % et 68 % ; toujours +1,5 : 62 % et 59 % ; toujours −3,5 
 Sans filtre de cote (Patrick : la cote de 1,26 n'est pas nécessaire puisqu'on joue le combo ; script `choix2.py`) : favori des moteurs,
 900 matchs : −4,5 69 %, +1,5 64 %, −3,5 54 %, ligne la plus sûre selon les buts des équipes 70 % ; Catégories, 355 matchs : 70 %, 62 %, 55 %, 69 %.
 Par buts attendus : −4,5 devant jusqu'à 3,1 (70 / 70 / 69 % contre 58 / 61 / 64 %) ; à 3,1 et plus, +1,5 71 % contre −4,5 69 % (égalité selon les périodes).
+
+## Quatrième partie (18/12/2026) : les vrais paris gelés des moteurs (Patrick : « utilise les données des autres moteurs »)
+Script `moteurs.py`. Combos double chance + buts gelés avant le coup d'envoi, matchs terminés, 12/11-17/12/2026 : 1 293 paris sur 678 matchs
+(Analyse Verdict : Catégories, Règles, Top 20, Étude ; Pat sélection : Buts, Buts + points, Robustes, Classement ; Sigma ; Élites).
+- Tous moteurs : double chance + moins de 4,5 = 420/568 (74 %) ; double chance + plus de 1,5 = 448/722 (62 %).
+- Moteur par moteur, le −4,5 est devant partout où les deux existent : Catégories 72 % contre 63 %, Étude 78 % contre 59 %, Top 20 77 % contre 68 %,
+  Pat Buts 77 % contre 69 %, Pat Buts + points 69 % contre 60 % ; Sigma (−4,5 seul) 12/14, Robustes 9/9.
+- Sur les 722 paris +1,5, la même double chance avec moins de 4,5 aurait fait 67 % au lieu de 62 % (6 moteurs sur 7).
