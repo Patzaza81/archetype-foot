@@ -1,0 +1,34 @@
+{
+  "version": "2026-12-18 trident",
+  "libelle": "Trident",
+  "cote_min": 1.26,
+  "n_min_lieu": 4,
+  "championnat_min_matchs": 10,
+  "equipe_fiable": {"n_min": 5, "taux_min": 0.8, "confirmations_min": 4},
+  "paliers": {"accord_sources_min": 2, "fort_min": 80, "bon_min": 75},
+  "profils": [
+    {"marche": "dom_1plus", "conditions": [["f5d_PPG", ">=", 1.8], ["ch_vdom", ">=", 0.422]], "precision": 85, "texte": "le domicile a pris 9 points ou plus sur ses 5 derniers matchs, dans un championnat où le domicile gagne 42 % des matchs ou plus"},
+    {"marche": "o15", "conditions": [["a_GF", ">=", 1.5], ["f5d_PPG", "<=", 1.2]], "precision": 80, "texte": "l'extérieur marque 1,5 but ou plus par match dehors, et le domicile a pris 6 points ou moins sur ses 5 derniers"},
+    {"marche": "u35", "conditions": [["h_CS", "<=", 0.143], ["total_croise", "<=", 5.25]], "precision": 81, "texte": "le domicile ne garde presque jamais sa cage inviolée chez lui, et le total croisé des attaques et défenses est de 5,25 ou moins"},
+    {"marche": "u35", "conditions": [["h_D", ">=", 0.4], ["f5d_PPG", ">=", 2.0]], "precision": 90, "texte": "le domicile perd 40 % ou plus de ses matchs chez lui, mais a pris 10 points ou plus sur ses 5 derniers"},
+    {"marche": "ext_moins15", "conditions": [["a_DIFF", "<=", -1.0], ["somme_encaisses", "<=", 2.967]], "precision": 80, "texte": "l'extérieur a une différence de buts de −1 ou moins par match dehors, et les deux défenses sont solides à leur lieu"},
+    {"marche": "1N_u45", "conditions": [["td_DIFF", ">=", -0.417], ["att_ext", "<=", 1.5]], "precision": 77, "texte": "l'attaque de l'extérieur dehors et la défense du domicile chez lui donnent 1,5 but ou moins"},
+    {"marche": "1N", "conditions": [["a_GA", ">=", 1.833], ["td_DIFF", ">=", -0.077]], "precision": 78, "texte": "l'extérieur encaisse 1,83 but ou plus par match dehors, et le domicile a une différence de buts positive ou nulle"},
+    {"marche": "dom_moins15", "conditions": [["td_DIFF", "<=", -0.609], ["ch_buts", "<=", 2.667]], "precision": 82, "texte": "le domicile a une différence de buts de −0,6 ou moins par match, dans un championnat à 2,67 buts par match ou moins"},
+    {"marche": "u35", "conditions": [["a_GF", "<=", 0.917], ["a_V", "<=", 0.125]], "precision": 75, "texte": "l'extérieur marque moins d'1 but par match dehors et y gagne une fois sur 8 au plus"},
+    {"marche": "o25", "conditions": [["h_O25", ">=", 0.8], ["ecart_croise", ">=", 2.167]], "precision": 70, "texte": "3 buts ou plus dans 80 % des matchs du domicile chez lui, et un net avantage croisé du domicile"},
+    {"marche": "N2_o15", "conditions": [["ecart_pts", "<=", -12], ["ch_vdom", "<=", 0.562]], "precision": 71, "texte": "l'extérieur a 12 points de plus ou davantage, dans un championnat où le domicile gagne 56 % des matchs ou moins"}
+  ],
+  "championnats": [
+    {"competition": "Pologne : Ekstraklasa", "marche": "12", "precision": 86},
+    {"competition": "Angleterre : Ligue Nationale", "marche": "12", "precision": 75},
+    {"competition": "Pologne : 1. Ligue", "marche": "1N", "precision": 85},
+    {"competition": "Pays-Bas : Eerste Divisie", "marche": "12_o15", "precision": 84},
+    {"competition": "Angleterre : League One", "marche": "u35", "precision": 76},
+    {"competition": "Autriche : Bundesliga", "marche": "o25", "precision": 73},
+    {"competition": "Angleterre : Championnat", "marche": "ext_moins15", "precision": 69}
+  ],
+  "precision_equipe_seule": 65,
+  "precision_accord": 85,
+  "etude": "docs/ETUDE_PROFILS.md : 4 592 matchs du 28/09 au 16/12/2026, recherche sur le 28/09-28/11, contrôle sur le 29/11-16/12 jamais vu"
+}
