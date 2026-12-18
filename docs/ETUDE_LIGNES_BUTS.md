@@ -17,3 +17,20 @@ recherche jusqu'au 28/11, contrôle sur le 29/11-16/12 jamais vu ; cote BetPawa 
    milliers : à confirmer).
 5. **Conclusion.** La réussite vient du choix du MATCH (scénarios de l'onglet Trident + Sigma : 80-81 %), pas de la ligne : par défaut −4,5 est la
    ligne la plus stable, +1,5 la moins stable.
+
+## Deuxième étude (18/12/2026, demandée par Patrick : la première « pas assez convaincante »)
+Scripts : `hist.py`, `feat.py`, `model.py`, `biais.py` (même dossier). 4 711 matchs joués, buts SEULS (sans la double chance).
+1. **Statistiques d'équipes corrigées par la force des adversaires** (buts marqués moins ce que l'adversaire encaisse d'habitude, buts
+   encaissés moins ce qu'il marque d'habitude, xG quand il existe, 10 derniers matchs au même lieu) -> modèle de Poisson appris jusqu'au 28/11.
+   Sur le contrôle (29/11-16/12, ~1 200 matchs), il prévoit MOINS bien que les cotes BetPawa sans marge (log-loss plus de 1,5 : 0,559 contre
+   0,546 ; moins de 3,5 : 0,613 contre 0,602 ; moins de 4,5 : 0,438 contre 0,425) ; mélangé à la cote, il ne change presque rien.
+2. **BetPawa se trompe sur certains combinés, toujours dans le même sens** (saison entière, cote 1,26 à 2,00, réel contre ce que dit la cote) :
+   - pièges : double chance + moins de 2,5 (40 % contre 63 %), double chance + plus de 2,5 (47 % contre 60 %), 1X ou X2 + moins de 3,5 à
+     cote 1,26-1,45 (46-49 % contre 73-74 %), pas de nul + moins de 3,5 ou 4,5 à cote basse (56-61 % contre 71-73 %) ; vrai sur les trois périodes ;
+   - fidèles à leur cote : double chance + moins de 4,5 (1X 69 % contre 73 % à 1,26-1,45 ; 63 % contre 64 % à 1,46-1,70), moins de 3,5 seul,
+     plus de 1,5 seul.
+3. **Vrais paris gelés d'Analyse Verdict** (tous onglets) : 1X + moins de 4,5 = 74 % (251 paris à 1,26-1,45) et 75 % (76 paris à 1,46 et
+   plus, la cote disait 65 %) ; 1X + plus de 1,5 = 66 % (338) et 53 % (246) ; X2 + plus de 1,5 = 79 % (28) ; X2 + moins de 4,5 = 79 % (67) à 1,26-1,45.
+   Sur les 1X + plus de 1,5 de Catégories, le 1X + moins de 4,5 du même match aurait fait 64 % contre 56 %.
+**Règle qui en sort** : pour un combo double chance, la ligne de buts est −4,5 ; jamais −2,5, jamais +2,5, jamais −3,5 à cote basse ;
+le 1X + plus de 1,5 est notre combo faible.
