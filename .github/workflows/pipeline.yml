@@ -155,6 +155,14 @@ jobs:
         continue-on-error: true
         run: python -m pat_selection.suivi pipeline
 
+      # AJOUT 18/12/2026 (Patrick) : moteur Trident = méthode de l'étude des profils gagnants (docs/ETUDE_PROFILS.md) : trois repères (profils de match,
+      # championnats réguliers, équipes fiables) validés sur des matchs jamais vus ; un pari par match, cote 1,26 ou plus. Autonome, hors tickets,
+      # journal gelé avant le coup d'envoi (data/trident/), page pronostics_trident.html. Voir docs/MOTEUR_TRIDENT.md.
+      - name: Trident (paris et journal gelé, hors tickets)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
+        continue-on-error: true
+        run: python -m moteur_trident.suivi pipeline
+
       # AJOUT 07/12/2026 (ménage des moteurs) : tickets du jour de l'accueil faits avec Élites, Sigma et Sigma Europe (le moteur alpha est retiré).
       # Gelés dès le premier match du jour (data/accueil/historique/), bilan réel lu dans les journaux des trois moteurs. Voir accueil_tickets.py.
       - name: Tickets du jour de l'accueil (Élites, Sigma, Sigma Europe, Catégories de Verdict)
