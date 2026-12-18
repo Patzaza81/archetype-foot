@@ -30,5 +30,17 @@
   ],
   "precision_equipe_seule": 65,
   "precision_accord": 85,
-  "etude": "docs/ETUDE_PROFILS.md : 4 592 matchs du 28/09 au 16/12/2026, recherche sur le 28/09-28/11, contrôle sur le 29/11-16/12 jamais vu"
+  "etude": "docs/ETUDE_PROFILS.md : 4 592 matchs du 28/09 au 16/12/2026, recherche sur le 28/09-28/11, contrôle sur le 29/11-16/12 jamais vu",
+  "trident_sigma": {
+    "version": "2026-12-18 trident+sigma",
+    "libelle": "Trident + Sigma",
+    "cote_min": 1.26,
+    "scenarios": {
+      "A": {"fav_buts_marques_min": 2.0, "precision": 81, "controle": "21 sur 26",
+            "texte": "un moteur désigne un favori et voit des buts, et ce favori marque 2 buts ou plus par match à son lieu"},
+      "B": {"attaque_adv_defense_fav_max": 2.262, "precision": 80, "controle": "52 sur 65",
+            "texte": "un moteur dit que l'adversaire marquera moins de 2,5 buts, et attaque de l'adversaire + défense du favori font 2,26 buts par match ou moins"}
+    },
+    "etude": "docs/TRIDENT_SIGMA.md : paris de Sigma et Trident rejoués sur 900 matchs avec un favori, recherche jusqu'au 28/11, contrôle sur le 29/11-16/12 jamais vu"
+  }
 }

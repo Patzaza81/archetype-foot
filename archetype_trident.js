@@ -3,7 +3,9 @@
 // Même page que Pat sélection (cartes d'Analyse Verdict, onglets, bilan réel) ; aucun calcul ici.
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
-const PT_CAS = [["tout", "Tout"], ["Accord de sources", "Accord de sources"], ["Fort", "Fort"], ["Bon", "Bon"]];
+const PT_CAS = [["tout", "Tout"], ["Accord de sources", "Accord de sources"], ["Fort", "Fort"], ["Bon", "Bon"], ["sigma", "Trident + Sigma"]];
+const PT_VIDE = { a_venir: [], en_cours: [], reglees: [], marches: [], bilan: {}, parametres: {} };
+const ptSrc = (pal = PT_VARIANTE) => (pal === "sigma" ? (PT_DONNEES && PT_DONNEES.trident_sigma) || PT_VIDE : PT_DONNEES);   // onglet Trident + Sigma : ses propres données
 let PT_VARIANTE = "tout";     // palier choisi
 let PT_ONGLET = "tout";       // marché choisi
 let PT_CAT = false;           // bouton « Catégories seulement »
@@ -28,7 +30,14 @@ function horaire(ko) {           // UTC -> heure du Cameroun (UTC+1)
 }
 const ptLibelle = (k) => (((PT_DONNEES && PT_DONNEES.marches) || []).find((m) => m.cle === k) || {}).libelle || k;
 const PT_REPERE = { profil: ["Profil", "1"], championnat: ["Championnat", "2"], equipe: ["Équipe fiable", "3"] };
+function ptSourcesSigma(f) {     // onglet Trident + Sigma : les paris des moteurs et la déduction
+  const P = ((ptSrc("sigma").parametres || {}).scenarios) || {};
+  return (f.paris || []).map((p) => { const S = P[p.scenario] || {};
+    return `<div class="om-bloc"><div class="om-bloc-titre">Pourquoi ce pari (scénario ${ptE(p.scenario)})</div><ul class="el-regle">${(p.raisons || []).map((r) => `<li>${ptE(r)}</li>`).join("")}</ul>` +
+      `<div class="om-info">Scénario ${ptE(p.scenario)} : ${ptE(S.texte)}. Sur la période de contrôle, que la recherche n'avait pas vue : ${ptE(S.controle)} gagnés (${ptE(S.precision)} %).</div></div>`; }).join("");
+}
 function ptSources(f) {          // les repères qui désignent le pari, en mots simples
+  if ((f.paris || []).some((p) => p.scenario)) return ptSourcesSigma(f);
   const p = (f.paris || [])[0]; if (!p) return "";
   const L = (p.sources || []).map((s) => `<li><b>${ptE((PT_REPERE[s.repere] || [s.repere])[0])}</b> : ${ptE(s.texte)}${s.repere === "equipe" ? "" : ` <small>(${ptE(s.precision)} % sur la période de contrôle)</small>`}</li>`).join("");
   const pal = p.palier === "Accord de sources" ? `${(p.sources || []).length} repères désignent le même pari : c'est un <b>accord de sources</b>, le palier le plus sûr.` :
@@ -93,6 +102,7 @@ function ptChips(f, fin) {
 }
 function ptCle(f) {
   const p = (f.paris || [])[0]; if (!p) return "";
+  if (p.scenario) return (p.raisons || [])[1] ? `<div class="pt-cle">${ptE(p.raisons[1].charAt(0).toUpperCase() + p.raisons[1].slice(1))}</div>` : "";
   const s = (p.sources || [])[0]; return s ? `<div class="pt-cle">${ptE(s.texte.charAt(0).toUpperCase() + s.texte.slice(1))}${(p.sources || []).length > 1 ? ` <small>(+ ${(p.sources || []).length - 1} autre repère)</small>` : ""}</div>` : "";
 }
 function ptCarte(f) {
@@ -122,7 +132,7 @@ function ptCarte(f) {
   return section;
 }
 // ---------- Onglets (palier, marché), verdict, chiffres ----------
-const ptDuPalier = (f, pal = PT_VARIANTE) => pal === "tout" || (f.paris || []).some((p) => p.palier === pal);
+const ptDuPalier = (f, pal = PT_VARIANTE) => pal === "tout" || pal === "sigma" || (f.paris || []).some((p) => p.palier === pal);
 function ptFiltre(liste, onglet, cat = PT_CAT, pal = PT_VARIANTE) { return (liste || []).filter((f) => ptDuPalier(f, pal) && (!cat || f.categories) && (onglet === "tout" || (f.paris || []).some((p) => p.marche === onglet))); }
 function ptNbParis(liste, onglet, cat = PT_CAT, pal = PT_VARIANTE) { return ptFiltre(liste, onglet, cat, pal).reduce((s, f) => s + (f.paris || []).filter((p) => onglet === "tout" || p.marche === onglet).length, 0); }
 function ptBarre(d) {
@@ -168,23 +178,41 @@ function ptChiffres(d) {
 function ptBarreCas() {
   const d = PT_DONNEES;
   return `<div class="om-onglets pt-cas" role="tablist" aria-label="Paliers de Trident">${PT_CAS.map(([k, t]) =>
-    `<button type="button" class="om-onglet${k === PT_VARIANTE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PT_VARIANTE}" data-ptcas="${ptE(k)}">${k === "Accord de sources" ? "★ " : ""}${ptE(t)} <small>${ptNbParis(d.a_venir, "tout", PT_CAT, k)}</small></button>`).join("")}</div>`;
+    `<button type="button" class="om-onglet${k === PT_VARIANTE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PT_VARIANTE}" data-ptcas="${ptE(k)}">${k === "Accord de sources" ? "★ " : ""}${ptE(t)} <small>${ptNbParis((k === "sigma" ? ptSrc("sigma") : d).a_venir, "tout", PT_CAT, k)}</small></button>`).join("")}</div>`;
+}
+function ptVerdictSigma(d) {
+  const P = d.parametres || {}, S = P.scenarios || {}, L = ptFiltre(d.a_venir, PT_ONGLET), n = ptNbParis(d.a_venir, PT_ONGLET);
+  const sc = Object.keys(S).map((k) => `<li><b>Scénario ${ptE(k)}</b> : ${ptE(S[k].texte)}. <small>(${ptE(S[k].controle)} gagnés sur la période de contrôle, ${ptE(S[k].precision)} %)</small></li>`).join("");
+  const intro = `<p><b>Trident + Sigma</b> : quand Sigma ou Trident désigne un favori, on croise leurs paris avec les buts marqués et encaissés des deux équipes à leur lieu pour <b>déduire</b> un pari. ` +
+    `Deux scénarios ont tenu sur une période que la recherche n'avait pas vue :</p><ul class="el-regle">${sc}</ul><p>Cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match. Journal et bilan à part de Trident.</p>`;
+  if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pari${n > 1 ? "s" : ""} sur ${L.length} match${L.length > 1 ? "s" : ""}</b>${intro}</div>`;
+  return `<div class="mp-verdict"><b class="mp-gros">Aucun pari pour l'instant</b>${intro}</div>`;
+}
+function ptChiffresSigma(d) {
+  const B = d.bilan || {}, T = B.tout || {}, PS = B.par_scenario || {};
+  if (!T.paris) return `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de Trident + Sigma</div><div class="om-info">Aucun match terminé avec un pari enregistré avant le coup d'envoi pour l'instant.</div></div>`;
+  const rd = (r) => (r == null ? "—" : (r >= 0 ? "+" : "−") + ptPct(Math.abs(r), 1));
+  const lignes = [["Tous les paris", T], ...Object.keys(PS).map((k) => [`Scénario ${k}`, PS[k]])].filter(([, b]) => b.paris > 0);
+  return ptTable("Résultats réels de Trident + Sigma", `Paris enregistrés avant le coup d'envoi, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}). Rendement = gain moyen pour une mise de 1.`,
+    ["Paris", "Matchs", "Paris joués", "Gagnés", "Réussite", "Cote moyenne", "Rendement"],
+    lignes.map(([t, b], i) => `<tr${i === 0 ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(t)}</td><td>${b.matchs}</td><td>${b.paris}</td><td>${b.gagnes}</td><td>${ptPct(b.reussite, 1)}</td><td>${fr(b.cote_moyenne)}</td><td>${rd(b.rendement)}</td></tr>`));
 }
 function ptRendu() {
-  const d = PT_DONNEES;
+  const sig = PT_VARIANTE === "sigma", d = ptSrc();
+  if (PT_ONGLET !== "tout" && !(d.marches || []).some((o) => o.cle === PT_ONGLET)) PT_ONGLET = "tout";
   document.getElementById("pt-cas").innerHTML = ptBarreCas();
   document.getElementById("pt-onglets").innerHTML = ptBarre(d);
-  document.getElementById("pt-verdict").innerHTML = ptVerdict(d);
+  document.getElementById("pt-verdict").innerHTML = sig ? ptVerdictSigma(d) : ptVerdict(d);
   ptListe("pt-avenir", ptFiltre(d.a_venir, PT_ONGLET), "Aucun match à venir pour cet onglet.");
   ptListe("pt-encours", ptFiltre(d.en_cours, PT_ONGLET), "Aucun match en cours.");
   ptListe("pt-regles", ptFiltre(d.reglees, PT_ONGLET), "Aucun pari réglé ces 7 derniers jours.");
-  document.getElementById("pt-chiffres").innerHTML = ptChiffres(d);
+  document.getElementById("pt-chiffres").innerHTML = sig ? ptChiffresSigma(d) : ptChiffres(d);
 }
 function ptAffiche(d) {
   PT_DONNEES = d;
   const h = decodeURIComponent((location.hash || "").slice(1)), [cas, voulu] = h.includes("/") ? h.split("/") : ["", h];
   if (PT_CAS.some(([k]) => k === cas)) PT_VARIANTE = cas;
-  if (voulu === "tout" || (d.marches || []).some((o) => o.cle === voulu)) PT_ONGLET = voulu;
+  if (voulu === "tout" || (ptSrc().marches || []).some((o) => o.cle === voulu)) PT_ONGLET = voulu;
   const hash = () => { try { history.replaceState(null, "", `#${encodeURIComponent(PT_VARIANTE)}/${PT_ONGLET}`); } catch (e) { /* ignoré */ } };
   document.getElementById("pt-cas").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-ptcas]"); if (!b) return;
@@ -224,4 +252,4 @@ if (typeof document !== "undefined") {
       .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
   }
 }
-if (typeof module !== "undefined") module.exports = { ptCarte, ptVerdict, ptChiffres, ptFiltre, ptNbParis, horaire, PT_CAS };
+if (typeof module !== "undefined") module.exports = { ptCarte, ptVerdict, ptChiffres, ptVerdictSigma, ptChiffresSigma, ptFiltre, ptNbParis, horaire, PT_CAS };
