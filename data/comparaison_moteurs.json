@@ -1,19 +1,19 @@
 {
-  "genere_le": "2026-12-19T01:27:24.024689+00:00",
+  "genere_le": "2026-12-19T02:56:26.494128+00:00",
   "statut": "PRODUCTION_PARALLELE",
   "moteur_actif": "moteur_v2_6_10",
   "moteur_candidat": "moteur_v3",
   "regle_promotion": "Aucune promotion automatique : la V3 doit démontrer un avantage réel sur des données hors échantillon.",
   "v2": {
-    "matchs_avec_selection": 182,
+    "matchs_avec_selection": 181,
     "choix": 318,
     "marches": {
+      "over_under_total_3.5_under": 32,
       "buts_equipe_exterieur_1.5_under": 31,
-      "over_under_total_3.5_under": 31,
-      "over_under_total_3.5_over": 24,
+      "over_under_total_3.5_over": 23,
       "1x2_domicile": 20,
       "handicap_domicile_1.5": 18,
-      "handicap_exterieur_1.5": 18,
+      "handicap_exterieur_1.5": 17,
       "buts_equipe_exterieur_0.5_over": 16,
       "over_under_total_2.5_over": 15,
       "over_under_total_4.5_under": 15,
@@ -35,8 +35,8 @@
       "buts_equipe_domicile_1.5_over": 2,
       "buts_equipe_exterieur_0.5_under": 2,
       "cage_inviolee_domicile": 2,
+      "handicap_domicile_-0.5": 2,
       "over_under_total_5.5_under": 2,
-      "handicap_domicile_-0.5": 1,
       "handicap_domicile_-1.5": 1
     }
   },
@@ -68,12 +68,12 @@
     }
   },
   "comparaison": {
-    "matchs_communs": 350,
-    "matchs_v2_seulement": 343,
+    "matchs_communs": 349,
+    "matchs_v2_seulement": 340,
     "matchs_v3_seulement": 0,
     "accord_marche": 15,
-    "divergence_marche": 179,
-    "taux_accord_sur_matchs_communs": 0.0429,
+    "divergence_marche": 178,
+    "taux_accord_sur_matchs_communs": 0.043,
     "accords": [
       {
         "match_id": "id:27xzlhuw0a8p1kp8ieww8t4wk",
@@ -785,13 +785,6 @@
         "v3": []
       },
       {
-        "match_id": "id:6519eeyea0gpys8c102sgkkr8",
-        "v2": [
-          "over_under_total_3.5_over"
-        ],
-        "v3": []
-      },
-      {
         "match_id": "id:6q6apyl699joqz5rgbed7btp0",
         "v2": [
           "handicap_domicile_1.5",
@@ -968,6 +961,14 @@
           "1x2_exterieur",
           "buts_equipe_domicile_1.5_under",
           "cage_inviolee_exterieur"
+        ],
+        "v3": []
+      },
+      {
+        "match_id": "id:8jxfrsjd1pkbv2iwwaxjonswk",
+        "v2": [
+          "buts_equipe_domicile_0.5_over",
+          "handicap_domicile_0.5"
         ],
         "v3": []
       }
