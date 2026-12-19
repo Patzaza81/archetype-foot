@@ -37,6 +37,7 @@
 - Avant le correctif, la page D les datait du jour D : coup d'envoi 24 h trop tôt, match vu comme « déjà commencé » (Amériques, Japon, Corée, Australie, Nouvelle-Zélande, Océanie). Mesure du 24/10 : 124 matchs communs aux pages du 24 et du 25.
 - Règle : `scraper.corrige_dates_minuit` — un match présent sur deux pages consécutives prend la date de la page la plus tardive ; date et heure du Cameroun recalculées ; date d'origine gardée dans `date_page`. Appliquée dans `scraper.py` (aujourd'hui/demain), `scraper_semaine.py` (J+2/J+3) et `precalcul.py` (fusion des trois fichiers).
 - Limite : un match de la nuit qui suit la DERNIÈRE page lue n'a pas de seconde page comme preuve ; il est corrigé au passage suivant du pipeline.
+- Correctif du 19/12/2026 (accord de Patrick) : `scraper_semaine.py` lit une page de preuve supplémentaire (J+4, `--jours-preuve`, 1 par défaut ; 0 = ancien comportement), applique `corrige_dates_minuit`, puis retire de la sortie tout match daté après J+3 (`retire_pages_de_preuve`). Cause constatée : les matchs du Japon du 19/12 étaient datés 18/12 dans le gel du 15/12 (dernier jour de la fenêtre, une seule page). Effet seulement sur les passages du pipeline suivants ; les gels déjà écrits ne sont pas modifiés. Tests : `tests/test_scraper_semaine_secours.py`.
 - Tests : `tests/test_scraper_date_timezone.py`.
 
 ## Noms d'équipes BetPawa dans une autre langue (correctif du 25/10/2026)

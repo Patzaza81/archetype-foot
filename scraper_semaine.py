@@ -134,6 +134,15 @@ def deduplique_par_match_id(matchs):
     return resultat
 
 
+def retire_pages_de_preuve(matchs, date_limite):
+    """CORRECTIF 19/12/2026 -- la page J+4 n'est lue que comme PREUVE de date : un match de la nuit vu sur J+3 ET J+4
+    est redaté J+4 par scraper.corrige_dates_minuit ; sans cette page, le dernier jour de la fenêtre gardait la date de
+    la veille (matchs du Japon du 19/12 datés 18/12 dans le gel du 15/12). Une fois la correction faite, tout match
+    daté après date_limite (ISO) est retiré : la sortie garde exactement la fenêtre demandée. Renvoie (gardés, nb retirés)."""
+    gardes = [m for m in matchs if not (m.get("date") and m["date"] > date_limite)]
+    return gardes, len(matchs) - len(gardes)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--jours-avant", type=int, default=2,
@@ -143,6 +152,9 @@ def main():
     parser.add_argument("--jours-apres", type=int, default=3,
                          help="Dernier jour à récupérer (3 = fenêtre complète "
                               "limitée à J+3, voir CORRECTIF 03/09/2026)")
+    parser.add_argument("--jours-preuve", type=int, default=1,
+                         help="Jours lus APRÈS --jours-apres comme preuve de date seulement (1 = J+4 pour une fenêtre "
+                              "J+3) ; leurs matchs sont retirés de la sortie après la correction ; 0 = ancien comportement")
     parser.add_argument("--max-matchs", type=int, default=200)
     parser.add_argument("--sortie", default=FICHIER_SORTIE_DEFAUT)
     args = parser.parse_args()
@@ -153,7 +165,7 @@ def main():
     aujourd_hui = aujourdhui_france()
 
     def collecte(page):
-        for delta in range(args.jours_avant, args.jours_apres + 1):
+        for delta in range(args.jours_avant, args.jours_apres + max(args.jours_preuve, 0) + 1):
             date_cible = aujourd_hui + datetime.timedelta(days=delta)
             try:
                 matchs_du_jour, chemin = scrape_jour(page, date_cible, max_matchs=args.max_matchs)
@@ -188,6 +200,10 @@ def main():
     # avant la déduplication, qui ne voit donc plus de conflit de date pour ces matchs.
     from scraper import corrige_dates_minuit
     corrige_dates_minuit(tous_les_matchs)
+    date_limite = (aujourd_hui + datetime.timedelta(days=args.jours_apres)).isoformat()
+    tous_les_matchs, nb_preuve = retire_pages_de_preuve(tous_les_matchs, date_limite)
+    if nb_preuve:
+        print(f"  {nb_preuve} match(s) après {date_limite} retiré(s) (pages de preuve de date)", file=sys.stderr)
     nb_avant_dedup = len(tous_les_matchs)
     tous_les_matchs = deduplique_par_match_id(tous_les_matchs)
     nb_doublons = nb_avant_dedup - len(tous_les_matchs)

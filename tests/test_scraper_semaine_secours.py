@@ -56,3 +56,39 @@ def test_redirection_vers_un_autre_jour_refusee(lecture, finale):   # jamais les
 def test_jour_vraiment_sans_match(lecture):
     lecture["html"] = "<html></html>"
     assert S.scrape_jour(_Page("<html></html>"), JOUR, journal=io.StringIO()) == ([], "http")
+
+
+def _m(mid, date_source, heure="07:00"):
+    return {"match_id": mid, "date_source": date_source, "heure": heure,
+            "date": scraper.convertit_date_cameroun(heure, date_source),
+            "heure_cameroun": scraper.convertit_heure_cameroun(heure, date_source)}
+
+
+def test_page_de_preuve_redate_le_match_de_nuit_du_dernier_jour():
+    """Cas du 15/12/2026 : match du Japon vu sur J+3 (fin de page) et J+4 (tête) : date J+4, donc hors fenêtre J+3."""
+    tous = [_m("japon", "2026-12-18"), _m("japon", "2026-12-19"), _m("soir", "2026-12-18", "20:00")]
+    scraper.corrige_dates_minuit(tous)
+    gardes, nb = S.retire_pages_de_preuve(tous, "2026-12-18")
+    assert nb == 2 and [m["match_id"] for m in gardes] == ["soir"]
+
+
+def test_sans_page_de_preuve_le_match_garde_la_date_de_la_veille():
+    """Contrôle : sans la page J+4, le match reste daté J+3 (ancien défaut)."""
+    tous = [_m("japon", "2026-12-18")]
+    scraper.corrige_dates_minuit(tous)
+    gardes, nb = S.retire_pages_de_preuve(tous, "2026-12-18")
+    assert nb == 0 and gardes[0]["date"] == "2026-12-18"
+
+
+def test_match_vraiment_du_dernier_jour_est_conserve():
+    """Un match de J+3 vu sur J+3 seulement, de jour comme de soir, reste dans la fenêtre."""
+    tous = [_m("normal", "2026-12-18", "15:00"), _m("soir", "2026-12-18", "23:30")]
+    scraper.corrige_dates_minuit(tous)
+    gardes, nb = S.retire_pages_de_preuve(tous, "2026-12-18")
+    assert nb == 0 and {m["match_id"] for m in gardes} == {"normal", "soir"}
+
+
+def test_match_du_jour_suivant_est_retire():
+    tous = [_m("j4", "2026-12-19", "15:00")]
+    gardes, nb = S.retire_pages_de_preuve(tous, "2026-12-18")
+    assert nb == 1 and gardes == []
