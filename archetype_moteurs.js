@@ -1,0 +1,207 @@
+// Page PRONOSTICS DES MOTEURS (Patrick, 20/12/2026) : lecture seule de data/moteurs/pronostics.json (écrit par `python -m moteur_moteurs.suivi`).
+// Sur chaque marché, la source (moteur ou onglet d'ARCHETYPE) au meilleur bilan réel gelé ; ses pronostics passent les règles d'ARCHETYPE du
+// marché et la vérification au même lieu ; un pari par match. Même cartes que Trident et Pat sélection (cartes d'Analyse Verdict) ; aucun calcul ici.
+const PT_CLE_THEME = "archetype_theme_nuit";
+let PT_DONNEES = null;
+let PM_FAMILLE = "tout";      // famille de marchés choisie
+function ptE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function ptPct(x, d = 0) { const n = Number(x); return x != null && Number.isFinite(n) ? (n * 100).toFixed(d).replace(".", ",") + " %" : "—"; }
+const fr = (x, d) => (x != null && Number.isFinite(Number(x)) ? Number(x).toFixed(d == null ? 2 : d).replace(".", ",") : "—");
+function ptJourLong(iso) { if (!iso) return ""; const [a, m, j] = String(iso).split("-"); return `${j}/${m}/${a}`; }
+function ptTable(titre, note, entetes, lignes) {
+  return `<div class="om-bloc"><div class="om-bloc-titre">${titre}</div>${note ? `<div class="om-info">${note}</div>` : ""}<div class="mp-table-zone"><table class="om-table"><tr>${entetes.map((e) => `<th>${e}</th>`).join("")}</tr>${lignes.join("")}</table></div></div>`;
+}
+function jourFr(iso) {
+  const d = new Date(`${iso}T12:00:00`); if (Number.isNaN(d.getTime())) return iso || "";
+  const t = d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").trim(); return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function jourCourt(iso) {
+  const d = new Date(`${iso}T12:00:00`); if (Number.isNaN(d.getTime())) return ptE(iso || "");
+  return ptE(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }).replace(/\./g, ""));
+}
+function horaire(ko) {           // UTC -> heure du Cameroun (UTC+1)
+  const d = ko ? new Date(ko) : null; if (!d || Number.isNaN(d.getTime())) return { heure: "—", date: "" };
+  const c = new Date(d.getTime() + 3600000); return { heure: c.toISOString().slice(11, 16).replace(":", "h"), date: jourFr(c.toISOString().slice(0, 10)) };
+}
+const pmBilan = (b) => (b ? `${ptE(b.gagnes)} sur ${ptE(b.paris)} (${ptPct(b.reussite)})` : "—");
+function pmPourquoi(f) {         // la justification du pari, en mots simples, avec les chiffres réels
+  const p = (f.paris || [])[0]; if (!p) return "";
+  const b = p.bilan_source || {}, v = p.meme_lieu || {}, d = v.dom || {}, x = v.ext || {};
+  const regles = (p.regles || []).map((r) => r.regle === "avance au classement"
+    ? `<li><b>Règle du classement</b> (Pat sélection) : l'équipe soutenue a <b>${fr(r.avance, 1).replace(/^(?!-)/, "+")}</b> point par match d'avance, il en faut ${fr(r.avance_min, 1).replace(/^(?!-)/, "+")}.</li>`
+    : `<li><b>Filtre moins de 3,5 de Robustes</b> : ${ptE(f.domicile)} marque ${fr(r.dom_marque)} but par match à domicile (1,4 au plus), ${ptE(f.exterieur)} est attendu à ${fr(r.ext_attendus)} but (1,3 au plus).</li>`).join("");
+  const autres = (f.autres || []).length ? `<div class="om-info">Autres pronostics qui passent aussi pour ce match : ${(f.autres || []).map((a) => `${ptE(a.libelle)} (cote ${fr(a.cote)}, ${ptE(a.source)})`).join(" ; ")}.</div>` : "";
+  return `<div class="om-bloc"><div class="om-bloc-titre">Pourquoi ce pari</div><ul class="el-regle">` +
+    `<li><b>${ptE(p.source)}</b> est la meilleure source d'ARCHETYPE sur ce marché : ${pmBilan(b)} de ses paris gelés avant le match ont gagné, du ${ptE(ptJourLong(b.du))} au ${ptE(ptJourLong(b.au))}.</li>` +
+    `<li><b>Au même lieu</b> : ce pari aurait gagné <b>${ptE(d.passe)} fois sur ${ptE(d.joues)}</b> dans les matchs de ${ptE(f.domicile)} à domicile et <b>${ptE(x.passe)} fois sur ${ptE(x.joues)}</b> dans ceux de ${ptE(f.exterieur)} à l'extérieur. ` +
+    `${ptE(f.domicile)} marque ${fr(d.marques, 1)} but et en encaisse ${fr(d.encaisses, 1)} par match chez lui ; ${ptE(f.exterieur)} marque ${fr(x.marques, 1)} but et en encaisse ${fr(x.encaisses, 1)} dehors.</li>` +
+    regles + `</ul>${autres}</div>`;
+}
+// ---------- Cartes (format d'Analyse Verdict) ----------
+function tableau(m) {
+  const q = m.equipes; if (!q) return "";
+  const d = q.dom || {}, x = q.ext || {}, c = q.championnat || {};
+  const estime = m.xg_source === "estimé", ap = (q, v) => (v == null ? "—" : (q.xg_est ? "≈ " : "") + fr(v));
+  const xgChamp = c.xg != null ? (c.xg_est ? "≈ " : "") + fr(c.xg) : "—";
+  const signe = (q) => (q.ecart_xg == null ? "—" : (q.xg_est ? "≈ " : "") + (q.ecart_xg >= 0 ? "+" : "−") + fr(Math.abs(q.ecart_xg)));
+  let h = `<div class="om-bloc"><div class="om-bloc-titre">Les deux équipes (saison entière, ${ptE(d.n ?? "—")} et ${ptE(x.n ?? "—")} matchs)</div><table class="om-table"><tr><th></th><th>${ptE(m.domicile)}</th><th>${ptE(m.exterieur)}</th><th>Moyenne du championnat</th></tr>` +
+    `<tr><td>xG créés par match</td><td>${ap(d, d.xg_cree)}</td><td>${ap(x, x.xg_cree)}</td><td>${xgChamp}</td></tr>` +
+    `<tr><td>xG concédés par match</td><td>${ap(d, d.xg_concede)}</td><td>${ap(x, x.xg_concede)}</td><td>—</td></tr>` +
+    `<tr><td>Buts marqués par match</td><td>${fr(d.buts_marques, 1)}</td><td>${fr(x.buts_marques, 1)}</td><td>${fr(c.buts, 1)}</td></tr>` +
+    `<tr><td>Buts encaissés par match</td><td>${fr(d.buts_encaisses, 1)}</td><td>${fr(x.buts_encaisses, 1)}</td><td>${fr(c.buts, 1)}</td></tr>` +
+    `<tr><td>Écart xG (créés − concédés)</td><td><b>${signe(d)}</b></td><td><b>${signe(x)}</b></td><td></td></tr></table>`;
+  if (m.buts_attendus) h += `<div class="om-info">${estime ? "xG estimé avec les buts de la saison (Matchendirect), formule apprise sur Football-Data" : "Buts attendus d'après le xG de la saison"}, avantage du terrain compris : <b>${fr(m.buts_attendus[0], 1)} – ${fr(m.buts_attendus[1], 1)}</b>.</div>`;
+  else h += `<div class="om-info">xG indisponible : trop peu de matchs pour l'estimer.</div>`;
+  if (estime || d.xg_est || x.xg_est) h += `<div class="om-info">≈ = xG estimé (le xG manque) : formule apprise sur les équipes Football-Data, appliquée aux buts de la saison.</div>`;
+  return h + `</div>`;
+}
+const ONGLETS_DM = [["dom", "À domicile"], ["ext", "À l'extérieur"], ["h2h", "H2H"]];
+function derniers(m) {
+  const d = m.derniers_matchs || {}, L = (k) => (Array.isArray(d[k]) ? d[k] : []);
+  if (!["dom", "ext", "dom_ext", "ext_dom", "h2h"].some((k) => L(k).length)) return "";
+  const lignes = (l) => l.map((x) => {
+    const a = Number(x.marques), b = Number(x.encaisses), lettre = a > b ? "V" : a < b ? "D" : "N", cls = a > b ? "om-v" : a < b ? "om-d" : "om-n";
+    const score = x.dom ? `<b>${a}</b> – ${b}` : `${b} – <b>${a}</b>`;
+    return `<li class="om-dm" data-date="${ptE(x.date)}"><span class="om-dm-date">${jourCourt(x.date)}</span><span class="om-dm-adv">${ptE(x.adv || "Adversaire inconnu")}</span><span class="om-dm-score">${score}</span><span class="om-dm-res ${cls}">${lettre}</span></li>`;
+  }).join("");
+  const panneau = (l, vide) => {
+    const moy = (k) => (l.length ? l.reduce((s, x) => s + Number(x[k] || 0), 0) / l.length : NaN);
+    return l.length ? `<div class="om-dm-puces"><span>Marque <b>${fr(moy("marques"), 1)}</b></span><span>Encaisse <b>${fr(moy("encaisses"), 1)}</b></span><span>${l.length} match${l.length > 1 ? "s" : ""}</span></div><ul class="om-dm-liste">${lignes(l)}</ul>` : `<p class="om-vide">${vide}</p>`;
+  };
+  const eq = (nom, defaut, ens) => `<div class="om-dm-eq"><div class="om-dm-tete"><span class="om-dm-nom">${ptE(nom)}</span></div>` +
+    `<div class="om-onglets" role="tablist">${ONGLETS_DM.map(([k, t]) => `<button type="button" class="om-onglet${k === defaut ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === defaut}" data-onglet="${k}">${t}</button>`).join("")}</div>` +
+    ONGLETS_DM.map(([k]) => `<div class="om-dm-panneau" data-panneau="${k}"${k === defaut ? "" : " hidden"}>${panneau(ens[k], k === "h2h" ? "Aucune confrontation trouvée dans les données." : "Matchs indisponibles.")}</div>`).join("") + `</div>`;
+  const li = (liste, dom) => liste.map((x) => ({ date: x.date, adv: x.adversaire, marques: x.marques, encaisses: x.encaisses, dom }));
+  const h2h = L("h2h");
+  const ensDom = { dom: li(L("dom"), true), ext: li(L("dom_ext"), false), h2h: h2h.map((x) => ({ date: x.date, adv: m.exterieur, marques: x.marques, encaisses: x.encaisses, dom: x.domicile })) };
+  const ensExt = { dom: li(L("ext_dom"), true), ext: li(L("ext"), false), h2h: h2h.map((x) => ({ date: x.date, adv: m.domicile, marques: x.encaisses, encaisses: x.marques, dom: !x.domicile })) };
+  return `<div class="om-bloc"><div class="om-bloc-titre">Derniers matchs</div><div class="om-dm-grille">${eq(m.domicile, "dom", ensDom)}${eq(m.exterieur, "ext", ensExt)}</div></div>`;
+}
+function ptMatch(f) {            // le « match » d'Analyse Verdict, reconstruit à partir de la fiche gelée (vf = carte d'Analyse Verdict)
+  const vf = f.vf || {};
+  return { domicile: f.domicile, exterieur: f.exterieur, competition: f.competition, coup_d_envoi_utc: f.coup_d_envoi_utc,
+    statut: f.score ? "termine" : PT_DONNEES && (PT_DONNEES.en_cours || []).includes(f) ? "en_cours_ou_resultat_attendu" : "a_venir",
+    resultat: f.score ? { buts_dom: f.score[0], buts_ext: f.score[1] } : null,
+    equipes: vf.equipes, buts_attendus: vf.buts_attendus, xg_source: vf.xg_source, derniers_matchs: vf.derniers_matchs || {} };
+}
+function pmChips(f, fin) {
+  return `<div class="vf-cat-marches" role="list" aria-label="Pari du match">${(f.paris || []).map((p) => {
+    const g = p.resultat ? p.resultat === "WIN" : null;
+    const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
+    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(p.libelle)}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${ptE(p.source)} ${ptPct((p.bilan_source || {}).reussite)}</span>${badge}</span>`;
+  }).join("")}</div>`;
+}
+function pmCle(f) {              // la phrase clé visible sans déplier : ce que disent les deux équipes à leur lieu
+  const p = (f.paris || [])[0]; if (!p) return "";
+  const d = (p.meme_lieu || {}).dom || {}, x = (p.meme_lieu || {}).ext || {};
+  return `<div class="pt-cle">Gagné ${ptE(d.passe)} fois sur ${ptE(d.joues)} chez ${ptE(f.domicile)} à domicile et ${ptE(x.passe)} fois sur ${ptE(x.joues)} chez ${ptE(f.exterieur)} à l'extérieur.</div>`;
+}
+function pmCarte(f) {
+  const m = ptMatch(f), h = horaire(m.coup_d_envoi_utc), fin = m.statut === "termine" && m.resultat;
+  const section = document.createElement("section"); section.className = "ax-carte ax-replie"; section.setAttribute("aria-expanded", "false");
+  let corps = pmChips(f, fin) + pmCle(f);
+  if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
+  corps += `<span class="pt-voir" aria-hidden="true">Toucher la plaque pour le détail ▾</span><div class="pt-detail">${pmPourquoi(f)}</div>`;
+  section.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${ptE(m.domicile)}</span><div class="ax-horaire"><strong>${fin ? ptE(m.resultat.buts_dom + " - " + m.resultat.buts_ext) : ptE(h.heure)}</strong><span>${ptE(h.date)}</span></div><span class="ax-equipe ax-ext">${ptE(m.exterieur)}</span></div>` +
+    `<div class="ax-match-bas"><p class="ax-competition">${ptE(String(m.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
+    `<div class="om-corps">${corps}</div><details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${tableau(m)}${derniers(m)}</div></details>`;
+  section.addEventListener("click", (ev) => {
+    const bo = ev.target.closest(".om-onglet");
+    if (bo) {
+      const eq = bo.closest(".om-dm-eq");
+      eq.querySelectorAll(".om-onglet").forEach((x) => { x.classList.toggle("om-onglet-actif", x === bo); x.setAttribute("aria-selected", String(x === bo)); });
+      eq.querySelectorAll(".om-dm-panneau").forEach((x) => { x.hidden = x.dataset.panneau !== bo.dataset.onglet; });
+      return;
+    }
+    if (ev.target.closest("button, a, summary")) return;
+    const sel = window.getSelection && window.getSelection(); if (sel && String(sel).length) return;
+    const avant = section.getBoundingClientRect().top, replie = !section.classList.contains("ax-replie");
+    section.classList.toggle("ax-replie", replie); section.setAttribute("aria-expanded", String(!replie));
+    const apres = section.getBoundingClientRect().top; if (Math.abs(apres - avant) > 1) window.scrollBy(0, apres - avant);
+  });
+  return section;
+}
+// ---------- Onglets (famille de marchés), méthode, chiffres ----------
+function pmFiltre(liste, fam = PM_FAMILLE) { return (liste || []).filter((f) => fam === "tout" || (f.paris || []).some((p) => p.famille === fam)); }
+function pmBarre(d) {
+  const onglets = ["tout", ...(d.familles || [])];
+  return `<div class="om-onglets el-onglets" role="tablist">${onglets.map((k) => `<button type="button" class="om-onglet${k === PM_FAMILLE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PM_FAMILLE}" data-pm="${ptE(k)}">${k === "tout" ? "Tout" : ptE(k)} <small>${pmFiltre(d.a_venir, k).length}</small></button>`).join("")}</div>`;
+}
+function pmListe(id, liste, vide) {
+  const el = document.getElementById(id); if (!el) return;
+  el.innerHTML = "";
+  if (liste && liste.length) liste.forEach((f) => el.appendChild(pmCarte(f)));
+  else el.innerHTML = `<p class="om-vide">${ptE(vide)}</p>`;
+}
+function pmMethode(d) {
+  const P = d.parametres || {}, n = pmFiltre(d.a_venir).length;
+  const intro = `<p>Chaque moteur et chaque onglet d'ARCHETYPE a un marché où il réussit le mieux. Pour chaque marché, la page prend <b>la source qui a le meilleur bilan réel</b> ` +
+    `(ses paris gelés avant le match, matchs terminés), seulement si elle gagne plus de ${ptPct(P.reussite_min)} de ses paris, et ne garde que <b>ses</b> pronostics.</p>` +
+    `<details class="mp-det"><summary>Les vérifications de chaque pronostic</summary><ul class="el-regle">` +
+    `<li><b>Règles d'ARCHETYPE</b> : un moins de 3,5 buts doit passer le filtre de l'onglet Robustes ; une double chance X1 ou X2 (et X1 combiné) demande +1,0 point par match d'avance au classement.</li>` +
+    `<li><b>Au même lieu</b> : le pari est rejoué sur les matchs de la saison de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur (${ptE(P.n_min_lieu)} matchs au moins chacune). Il doit avoir gagné dans la majorité des matchs de <b>chaque</b> équipe.</li>` +
+    `<li><b>Un pari par match</b> : celui de la source la plus sûre. Cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
+  return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun pronostic pour l'instant</b>${intro}</div>`;
+}
+function pmChiffres(d) {
+  const B = d.bilan || {}, T = B.tout || {}, PS = B.par_source || {};
+  const rd = (r) => (r == null ? "—" : (r >= 0 ? "+" : "−") + ptPct(Math.abs(r), 1));
+  const spec = ptTable("Ce que chaque moteur fait de mieux", "Pour chaque marché, la source utilisée par la page et son bilan réel (paris gelés avant le match, matchs terminés, cote 1,26 ou plus).",
+    ["Marché", "Meilleure source", "Gagnés", "Réussite", "Période"],
+    (d.specialites || []).map((s) => `<tr><td style="text-align:left">${ptE(s.libelle)}</td><td style="text-align:left">${ptE(s.source)}</td><td>${ptE(s.gagnes)} / ${ptE(s.paris)}</td><td>${ptPct(s.reussite, 1)}</td><td>${ptE(ptJourLong(s.du))} → ${ptE(ptJourLong(s.au))}</td></tr>`));
+  if (!T.paris) return `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de la page</div><div class="om-info">Aucun match terminé avec un pronostic enregistré avant le coup d'envoi pour l'instant.</div></div>` + spec;
+  const lignes = [["Tous les paris", T], ...Object.keys(PS).map((k) => [k, PS[k]])].filter(([, b]) => b.paris > 0);
+  return ptTable("Résultats réels de la page", `Pronostics enregistrés avant le coup d'envoi, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}). Rendement = gain moyen pour une mise de 1.`,
+    ["Paris", "Matchs", "Paris joués", "Gagnés", "Réussite", "Cote moyenne", "Rendement"],
+    lignes.map(([t, b], i) => `<tr${i === 0 ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(t)}</td><td>${b.matchs}</td><td>${b.paris}</td><td>${b.gagnes}</td><td>${ptPct(b.reussite, 1)}</td><td>${fr(b.cote_moyenne)}</td><td>${rd(b.rendement)}</td></tr>`)) + spec;
+}
+function pmRendu() {
+  const d = PT_DONNEES;
+  if (PM_FAMILLE !== "tout" && !(d.familles || []).includes(PM_FAMILLE)) PM_FAMILLE = "tout";
+  document.getElementById("pt-onglets").innerHTML = pmBarre(d);
+  document.getElementById("pt-verdict").innerHTML = pmMethode(d);
+  pmListe("pt-avenir", pmFiltre(d.a_venir), "Aucun pronostic à venir pour cet onglet.");
+  pmListe("pt-encours", pmFiltre(d.en_cours), "Aucun match en cours.");
+  pmListe("pt-regles", pmFiltre(d.reglees), "Aucun pari réglé ces 7 derniers jours.");
+  document.getElementById("pt-chiffres").innerHTML = pmChiffres(d);
+}
+function pmAffiche(d) {
+  PT_DONNEES = d;
+  const h = decodeURIComponent((location.hash || "").slice(1));
+  if ((d.familles || []).includes(h)) PM_FAMILLE = h;
+  document.getElementById("pt-onglets").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-pm]"); if (!b) return;
+    PM_FAMILLE = b.getAttribute("data-pm");
+    try { history.replaceState(null, "", `#${encodeURIComponent(PM_FAMILLE)}`); } catch (e) { /* ignoré */ }
+    pmRendu();
+  });
+  pmRendu();
+  const g = d.genere_le ? new Date(d.genere_le) : null;
+  document.getElementById("maj").textContent = g && !Number.isNaN(g.getTime())
+    ? `Dernière analyse : ${g.toLocaleDateString("fr-FR")} à ${g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : "";
+}
+function ptTheme() {
+  const bouton = document.getElementById("ax-bouton-theme"); if (!bouton) return;
+  const applique = (nuit) => {
+    document.body.classList.toggle("theme-nuit", nuit);
+    bouton.textContent = nuit ? "☀" : "☾";
+    bouton.setAttribute("aria-label", nuit ? "Activer le mode clair" : "Activer le mode nuit");
+  };
+  let nuit = false;
+  try { nuit = localStorage.getItem(PT_CLE_THEME) === "1"; } catch (e) { /* stockage indisponible */ }
+  applique(nuit);
+  bouton.addEventListener("click", () => {
+    const suivant = !document.body.classList.contains("theme-nuit");
+    try { localStorage.setItem(PT_CLE_THEME, suivant ? "1" : "0"); } catch (e) { /* ignoré */ }
+    applique(suivant);
+  });
+}
+if (typeof document !== "undefined") {
+  ptTheme();
+  if (document.getElementById("pt-avenir")) {
+    fetch(`data/moteurs/pronostics.json?_=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((d) => { if (!d) throw new Error("données introuvables : la page n'a pas encore tourné"); pmAffiche(d); })
+      .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
+  }
+}
+if (typeof module !== "undefined") module.exports = { pmCarte, pmMethode, pmChiffres, pmFiltre, pmPourquoi, horaire };

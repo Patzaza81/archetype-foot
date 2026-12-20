@@ -1,0 +1,53 @@
+name: Pronostics des moteurs (journal gelé)
+
+# AJOUT 20/12/2026 (Patrick) : page pronostics_moteurs.html. Sur chaque marché, la source d'ARCHETYPE (moteur ou onglet) au meilleur bilan réel
+# gelé ; ses pronostics passent les règles d'ARCHETYPE et la vérification au même lieu ; un pari par match. LIT les journaux gelés des autres
+# moteurs, n'écrit QUE dans data/moteurs/. Part après le Selector (dernier gel de la nuit), puis toutes les 6 heures pour régler les résultats.
+# Voir docs/PRONOSTICS_MOTEURS.md.
+on:
+  workflow_run:
+    workflows: ["ARCHETYPE Selector (classement quotidien gelé)"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "17 5,11,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pronostics-moteurs
+  cancel-in-progress: false
+
+jobs:
+  moteurs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy pytest
+      - name: Tests de la page
+        run: python -m pytest tests/test_moteur_moteurs.py -q
+      - name: Gel, résultats et page
+        run: python -m moteur_moteurs.suivi pipeline
+      - name: Commit et push (dossier data/moteurs seulement)
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add data/moteurs
+          AUTRES=$(git diff --name-only)
+          if [ -n "$AUTRES" ]; then echo "::warning::fichiers modifiés hors data/moteurs, NON publiés : $AUTRES"; fi
+          if git diff --cached --quiet; then echo "rien à publier"; exit 0; fi
+          git commit -m "Pronostics des moteurs : journal gelé et page"
+          git stash --include-untracked -q || true
+          for i in 1 2 3 4; do
+            git pull --rebase origin main || { git rebase --abort 2>/dev/null; echo "conflit de rebase : rien n'est publié"; exit 1; }
+            git push origin HEAD:main && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
