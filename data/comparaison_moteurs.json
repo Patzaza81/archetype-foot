@@ -1,12 +1,12 @@
 {
-  "genere_le": "2026-12-20T00:40:32.074262+00:00",
+  "genere_le": "2026-12-20T02:26:09.738720+00:00",
   "statut": "PRODUCTION_PARALLELE",
   "moteur_actif": "moteur_v2_6_10",
   "moteur_candidat": "moteur_v3",
   "regle_promotion": "Aucune promotion automatique : la V3 doit démontrer un avantage réel sur des données hors échantillon.",
   "v2": {
     "matchs_avec_selection": 108,
-    "choix": 185,
+    "choix": 186,
     "marches": {
       "over_under_total_3.5_over": 17,
       "over_under_total_3.5_under": 15,
@@ -21,30 +21,30 @@
       "btts_oui": 8,
       "over_under_total_4.5_over": 8,
       "handicap_domicile_0.5": 7,
-      "1x2_exterieur": 6,
       "buts_equipe_domicile_1.5_under": 6,
+      "1x2_exterieur": 5,
+      "cage_inviolee_exterieur": 5,
       "double_chance_X2": 5,
       "handicap_exterieur_0.5": 5,
       "over_under_total_1.5_over": 5,
       "buts_equipe_exterieur_1.5_over": 4,
-      "cage_inviolee_exterieur": 4,
       "buts_equipe_domicile_1.5_over": 3,
+      "over_under_total_2.5_under": 2,
       "over_under_total_5.5_under": 2,
       "1x2_nul": 1,
-      "btts_non": 1,
-      "double_chance_1X": 1,
-      "over_under_total_2.5_under": 1
+      "cage_inviolee_domicile": 1,
+      "double_chance_1X": 1
     }
   },
   "v3": {
-    "matchs_avec_selection": 28,
-    "choix": 30,
+    "matchs_avec_selection": 29,
+    "choix": 31,
     "marches": {
       "over_under_total_2.5_over": 7,
       "over_under_total_3.5_under": 4,
+      "handicap3_domicile_-2_2": 3,
       "buts_equipe_exterieur_1.5_over": 2,
       "buts_equipe_exterieur_1.5_under": 2,
-      "handicap3_domicile_-2_2": 2,
       "handicap_exterieur_1.5": 2,
       "over_under_total_1.5_over": 2,
       "1x2_domicile": 1,
@@ -59,12 +59,12 @@
     }
   },
   "comparaison": {
-    "matchs_communs": 190,
-    "matchs_v2_seulement": 235,
+    "matchs_communs": 191,
+    "matchs_v2_seulement": 234,
     "matchs_v3_seulement": 0,
     "accord_marche": 8,
     "divergence_marche": 107,
-    "taux_accord_sur_matchs_communs": 0.0421,
+    "taux_accord_sur_matchs_communs": 0.0419,
     "accords": [
       {
         "match_id": "id:27xzlhuw0a8p1kp8ieww8t4wk",
@@ -450,10 +450,12 @@
       {
         "match_id": "id:73fbbtmvewtwctjho6cghj2tw",
         "v2": [
-          "1x2_exterieur",
+          "cage_inviolee_exterieur",
           "double_chance_X2"
         ],
-        "v3": []
+        "v3": [
+          "handicap3_domicile_-2_2"
+        ]
       },
       {
         "match_id": "id:79hb8etsupdk2sniomwi5vqqc",
