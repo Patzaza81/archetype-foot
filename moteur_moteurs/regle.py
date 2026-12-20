@@ -175,6 +175,25 @@ def specialistes(B: dict[tuple[str, str], dict[str, Any]], reussite_min: float,
     return {(src, mk): b for mk, (src, b) in meilleur.items()}
 
 
+def exclu(marche: str, P: dict[str, Any]) -> bool:
+    """Marché écarté par Patrick, seul ou dans un combiné (« pas de match nul + moins de 4,5 » est écarté avec « pas de match nul »)."""
+    ex = set(P.get("marches_exclus") or [])
+    return marche in ex or any(m in ex for m in marche.split("&"))
+
+
+def choisir_sources(B: dict[tuple[str, str], dict[str, Any]], P: dict[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:
+    """Les sources de la page : la plus sûre de chaque marché (`specialistes`), sans les marchés écartés par Patrick (`marches_exclus`, 20/12/2026 :
+    plus de 2,5 buts, les deux équipes marquent, pas de match nul), et les marchés pris TELS QUELS chez leur source (`tels_quels`, 20/12/2026 :
+    le plus de 1,5 buts de l'onglet Catégories, comme l'étoile en or de Robustes du 13/12/2026)."""
+    tq = P.get("tels_quels") or {}
+    specs = specialistes({k: b for k, b in B.items() if not exclu(k[1], P) and k[1] not in tq}, P["reussite_min"])
+    vide = {"gagnes": 0, "paris": 0, "reussite": 0.0, "borne": 0.0, "du": None, "au": None}
+    for mk, src in tq.items():
+        if not exclu(mk, P):
+            specs[(src, mk)] = B.get((src, mk)) or dict(vide)
+    return specs
+
+
 def verifier(x: dict[str, Any], c: dict[str, Any], b: dict[str, Any], robustes: dict[str, dict[str, Any]], P: dict[str, Any],
              Pc: dict[str, Any], H: list[dict] | None = None, A: list[dict] | None = None) -> dict[str, Any]:
     """Un pronostic d'une source spécialiste passé aux étapes 3 et 4 : règles d'ARCHETYPE du marché, puis vérification au même lieu.
@@ -208,10 +227,11 @@ def evaluer(x: dict[str, Any], candidats: list[dict[str, Any]], specs: dict[tupl
     dom, ext = x["domicile"], x["exterieur"]
     seuil = P.get("seuil_solide") if seuil is None else seuil
     H, A = matchs_au_lieu(x, "equipe_dom", True), matchs_au_lieu(x, "equipe_ext", False)
+    tq = P.get("tels_quels") or {}
     par_marche: dict[str, tuple[dict, dict]] = {}
     for c in candidats:                                       # étape 2 : sources spécialistes du marché, cote 1,26 ou plus
         b = specs.get((c["source"], c["marche"]))
-        if not b or c["cote"] is None or c["cote"] < cote_min_de(P, c["marche"]) - 1e-9:
+        if not b or exclu(c["marche"], P) or c["cote"] is None or c["cote"] < cote_min_de(P, c["marche"]) - 1e-9:
             continue
         o = par_marche.get(c["marche"])
         if o is None or (b["borne"], b["paris"]) > (o[1]["borne"], o[1]["paris"]):   # même pari chez plusieurs sources : une seule fois,
@@ -220,6 +240,12 @@ def evaluer(x: dict[str, Any], candidats: list[dict[str, Any]], specs: dict[tupl
     for c, b in par_marche.values():
         pari = verifier(x, c, b, robustes, P, Pc, H, A)
         raison = pari.pop("raison")
+        if tq.get(c["marche"]) == c["source"]:                # pris tel quel : la source a déjà sa propre règle au même lieu ; les chiffres
+            pari["tel_quel"] = True                           # au même lieu restent affichés comme justification
+            pari.setdefault("meme_lieu_min", 0.0)
+            pari["constat"] = constat(c["marche"], dom, ext, pari["meme_lieu"], [])
+            solides.append(pari)
+            continue
         if raison is not None:
             ecartes.append({**pari, "raison": raison})
             continue
@@ -231,7 +257,8 @@ def evaluer(x: dict[str, Any], candidats: list[dict[str, Any]], specs: dict[tupl
                 extra.append(f"Filtre de Robustes passé : {dom} marque {r['dom_marque']} but par match à domicile, {ext} est attendu à {r['ext_attendus']} but.".replace(".", ","))
         pari["constat"] = constat(c["marche"], dom, ext, pari["meme_lieu"], extra)
         (solides if seuil is None or pari["meme_lieu_min"] >= seuil - 1e-9 else fragiles).append(pari)
-    cle = lambda p: (-p["meme_lieu_min"], -p["bilan_source"]["borne"], -p["bilan_source"]["paris"])   # étape 6 : le plus fiable d'abord
+    cle = lambda p: (not p.get("tel_quel"), -p["meme_lieu_min"], -p["bilan_source"]["borne"], -p["bilan_source"]["paris"])   # étape 6 : le plus
+                                                                                    # fiable d'abord (un marché pris tel quel passe devant)
     solides.sort(key=cle); fragiles.sort(key=cle)
     return {"pari": solides[0] if solides else None, "autres": solides[1:3], "fragiles": fragiles, "ecartes": ecartes}
 
@@ -242,9 +269,10 @@ def apprendre_seuil(paris: list[dict[str, Any]], sc: dict[str, tuple[int, int]],
     spécialistes, matchs terminés, qui passent les étapes 2 à 4 (un par match et par marché). Pour chaque seuil possible sur la part de
     l'équipe la moins favorable au même lieu, la réussite réelle des paris au-dessus ; seuil retenu = la plus haute borne de Wilson."""
     vus: dict[tuple[str, str], tuple[dict, dict]] = {}
+    tq = P.get("tels_quels") or {}
     for c in paris:
         b = specs.get((c["source"], c["marche"]))
-        if not b or c["match_id"] not in sc or c["match_id"] not in archive or c["cote"] is None or c["cote"] < cote_min_de(P, c["marche"]) - 1e-9:
+        if not b or c["marche"] in tq or c["match_id"] not in sc or c["match_id"] not in archive or c["cote"] is None or c["cote"] < cote_min_de(P, c["marche"]) - 1e-9:
             continue
         k = (c["match_id"], c["marche"]); o = vus.get(k)
         if o is None or (b["borne"], b["paris"]) > (o[1]["borne"], o[1]["paris"]):
@@ -281,7 +309,7 @@ def contexte(maintenant: datetime | None = None, P: dict[str, Any] | None = None
         V = json.load(f)["variantes"]
     Pc = V["classement"] if isinstance(V, dict) else next(v for v in V if v.get("cle") == "classement")
     maintenant = maintenant or datetime.now(timezone.utc)
-    specs = specialistes(B, P["reussite_min"])          # pas de filtre « source active » : les sources lues sont toutes en service
+    specs = choisir_sources(B, P)                       # pas de filtre « source active » : les sources lues sont toutes en service
                                                         # (Top 20 supprimé exclu dans sources.py) ; un jour sans pronostic de la
                                                         # meilleure source = aucun pari sur ce marché ce jour-là
     rob = robustes_moins35()

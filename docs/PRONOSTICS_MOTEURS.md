@@ -34,13 +34,23 @@ suivait pas : remplacée par la version `2026-12-20b`, puis `2026-12-20c` (une s
 Mesure sur les vrais paris gelés (20/12/2026, apprentissage avant une date, test après) : les sources spécialistes font 67,5 à 68,1 %
 contre 63,8 à 64,8 % pour tous les pronostics ; le seuil au même lieu ajoute 1 à 2 points. C'est le choix des spécialistes qui fait l'essentiel.
 
+## Version 2026-12-20d (Patrick, 20/12/2026)
+- Marchés écartés (`marches_exclus`, seuls ou dans un combiné, `regle.exclu`) : plus de 2,5 buts, les deux équipes marquent, pas de match nul
+  (« n'importe quelle équipe gagne »).
+- Plus de 1,5 buts : l'onglet Catégories TEL QUEL (`tels_quels`, `regle.choisir_sources`), sans les étapes 3 à 6 (sa règle vérifie déjà les deux
+  équipes à leur lieu), prioritaire sur son match ; comme l'étoile en or de Robustes du 13/12/2026. Raison (Patrick : « tu as utilisé des
+  chiffres non cohérents à l'onglet Catégories ») : dans l'étude de la version c, le plus de 1,5 venait surtout du verdict TIENT (39/56) et de
+  l'onglet +1,5 (4/5), la meilleure source changeant de jour en jour ; sur les 29 plus de 1,5 de Catégories, l'étude n'en gardait que 10
+  (7/10), et 16 des 19 qu'elle écartait avaient gagné. Maintenant : exactement les 25 sur 29 de l'onglet.
+- Bilan de la page depuis la version 2026-12-20d.
+
 ## Étude sur les matchs déjà joués (Patrick, 20/12/2026)
 `python -m moteur_moteurs.etude` -> `docs/moteurs_etude.json`. RECONSTITUTION jour par jour, jamais comptée comme bilan réel : pour chaque
 jour J, la source la plus sûre de chaque marché et le seuil sont appris sur les seuls matchs joués avant J, puis la procédure choisit parmi
-les pronostics gelés pour J. Au 20/12/2026 (version c) : 702 sur 979 paris gagnés (71,7 %, 979 matchs, du 08/11 au 19/12/2026), chaque
-semaine entre 67,6 % et 74,4 %, cote moyenne 1,32, rendement −5,6 %. Points faibles : l'équipe qui reçoit moins de 2,5 buts (37/59),
-l'équipe qui reçoit marque (35/55), l'équipe qui se déplace marque (12/20), les deux équipes marquent (10/18). Moins de 3,5 buts rare
-(4/4) : le filtre de Robustes n'existe que depuis le 14/12/2026.
+les pronostics gelés pour J (match reporté : son dernier coup d'envoi seulement). Version d, 20/12/2026 : 394 sur 558 paris gagnés
+(70,6 %, 558 matchs, du 08/11 au 19/12/2026), semaines de 61,1 % à 84,7 % (la première, 4/12, sans recul), cote moyenne 1,35,
+rendement −5,5 %. Plus de 1,5 buts 25/29, X1 + moins de 4,5 27/32, X2 + moins de 4,5 11/13, moins de 3,5 7/7 ; points faibles :
+l'équipe qui se déplace marque (33/53), l'équipe qui reçoit marque (60/90), l'équipe qui reçoit moins de 2,5 buts (56/84).
 
 ## Journal et bilan
 - `data/moteurs/journal_AAAA-MM.jsonl` (outils de `pat_selection/suivi.py`) : ligne « pronostic » gelée avant le coup d'envoi (la dernière

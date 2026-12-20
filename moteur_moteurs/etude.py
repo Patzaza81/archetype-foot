@@ -16,6 +16,7 @@ from typing import Any
 
 from . import marches as MK
 from . import regle as R
+from . import sources as SRC
 
 SORTIE = os.path.join(R.RACINE, "docs", "moteurs_etude.json")
 
@@ -35,6 +36,13 @@ def etude() -> dict[str, Any]:
     P, paris, sc, A, rob, Pc = C["P"], C["paris"], C["scores"], C["archive"], C["robustes"], C["Pc"]
     jour = lambda p: str(p["coup_d_envoi_utc"])[:10]
     finis = [p for p in paris if p["match_id"] in sc and p["match_id"] in A]
+    ko = lambda p: SRC._t(p["coup_d_envoi_utc"])          # match reporté : seuls les pronostics gelés pour son dernier coup d'envoi comptent
+    dernier_ko: dict[str, Any] = {}
+    for p in finis:
+        if ko(p) and (p["match_id"] not in dernier_ko or ko(p) > dernier_ko[p["match_id"]]):
+            dernier_ko[p["match_id"]] = ko(p)
+    finis = [p for p in finis if ko(p) and ko(p).date() == dernier_ko[p["match_id"]].date()]
+    jour = lambda p: dernier_ko[p["match_id"]].strftime("%Y-%m-%d")
     jours = sorted({jour(p) for p in finis})
     retenus, sans_historique = [], []
     for J in jours:
@@ -43,7 +51,7 @@ def etude() -> dict[str, Any]:
             sans_historique.append(J); continue
         sc_avant = {p["match_id"]: sc[p["match_id"]] for p in avant}
         B = R.specialites(avant, sc_avant, P)
-        specs = R.specialistes(B, P["reussite_min"])
+        specs = R.choisir_sources(B, P)
         S = R.apprendre_seuil(avant, sc_avant, specs, A, rob, P, Pc)
         if S["seuil"] is None:
             sans_historique.append(J); continue

@@ -33,6 +33,7 @@ function pmPourquoi(f) {         // la justification du pari, en mots simples, a
     : `<li><b>Filtre moins de 3,5 de Robustes</b> : ${ptE(f.domicile)} marque ${fr(r.dom_marque)} but par match à domicile (1,4 au plus), ${ptE(f.exterieur)} est attendu à ${fr(r.ext_attendus)} but (1,3 au plus).</li>`).join("");
   const autres = (f.autres || []).length ? `<div class="om-info">Autres pronostics qui passent aussi pour ce match : ${(f.autres || []).map((a) => `${ptE(a.libelle)} (cote ${fr(a.cote)}, ${ptE(a.source)})`).join(" ; ")}.</div>` : "";
   return `<div class="om-bloc"><div class="om-bloc-titre">Pourquoi ce pari</div><ul class="el-regle">` +
+    (p.tel_quel ? `<li><b>Pris tel quel</b> : sur ce marché, l'onglet Catégories est la référence ; sa propre règle vérifie déjà les deux équipes à leur lieu.</li>` : "") +
     `<li><b>${ptE(p.source)}</b> est la meilleure source d'ARCHETYPE sur ce marché : ${pmBilan(b)} de ses paris gelés avant le match ont gagné, du ${ptE(ptJourLong(b.du))} au ${ptE(ptJourLong(b.au))}.</li>` +
     `<li><b>Au même lieu</b> : ce pari aurait gagné <b>${ptE(d.passe)} fois sur ${ptE(d.joues)}</b> dans les matchs de ${ptE(f.domicile)} à domicile et <b>${ptE(x.passe)} fois sur ${ptE(x.joues)}</b> dans ceux de ${ptE(f.exterieur)} à l'extérieur. ` +
     `${ptE(f.domicile)} marque ${fr(d.marques, 1)} but et en encaisse ${fr(d.encaisses, 1)} par match chez lui ; ${ptE(f.exterieur)} marque ${fr(x.marques, 1)} but et en encaisse ${fr(x.encaisses, 1)} dehors.</li>` +
@@ -175,7 +176,9 @@ function pmMethode(d) {
     `<li><b>4. Absents</b> : blessés et suspendus lus sur FotMob, sur la carte de chaque match.</li>` +
     `<li><b>5. Les plus fiables seulement</b> : c'est l'équipe la moins favorable qui classe le pari. Il doit avoir gagné dans au moins ${ptPct(S.seuil)} de ses matchs. ` +
     (S.paris ? `Ce seuil est appris sur les vrais paris gelés de la procédure : au-dessus, ${sur(S.gagnes, S.paris)} ont gagné (${ptPct(S.reussite, 1)}, ${ptE(S.matchs)} matchs) contre ${ptPct(S.tous_reussite, 1)} pour tous (${sur(S.tous_gagnes, S.tous_paris)}), du ${ptE(ptJourLong(S.du))} au ${ptE(ptJourLong(S.au))}.` : "") + `</li>` +
-    `<li><b>Cote</b> : cote BetPawa ${fr(P.cote_min)} ou plus (1,24 pour le plus de 1,5 buts de l'onglet Catégories), figée avant le match.</li></ul></details>`;
+    `<li><b>Plus de 1,5 buts</b> : celui de l'onglet Catégories, pris tel quel (cote 1,24 ou plus), prioritaire sur son match.</li>` +
+    `<li><b>Marchés écartés</b> : plus de 2,5 buts, les deux équipes marquent, pas de match nul (seuls ou combinés).</li>` +
+    `<li><b>Cote</b> : cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
   return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun pronostic pour l'instant</b>${intro}</div>`;
 }
 function pmChiffres(d) {
