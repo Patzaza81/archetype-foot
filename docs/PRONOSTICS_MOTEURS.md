@@ -41,7 +41,7 @@ contre 63,8 à 64,8 % pour tous les pronostics ; le seuil au même lieu ajoute 1
   équipes à leur lieu), prioritaire sur son match ; comme l'étoile en or de Robustes du 13/12/2026. Raison (Patrick : « tu as utilisé des
   chiffres non cohérents à l'onglet Catégories ») : dans l'étude de la version c, le plus de 1,5 venait surtout du verdict TIENT (39/56) et de
   l'onglet +1,5 (4/5), la meilleure source changeant de jour en jour ; sur les 29 plus de 1,5 de Catégories, l'étude n'en gardait que 10
-  (7/10), et 16 des 19 qu'elle écartait avaient gagné. Maintenant : exactement les 25 sur 29 de l'onglet.
+  (7/10), et 18 des 19 qu’elle écartait avaient gagné. Maintenant : exactement les 25 sur 29 de l'onglet.
 - Bilan de la page depuis la version 2026-12-20d.
 
 ## Étude sur les matchs déjà joués (Patrick, 20/12/2026)
