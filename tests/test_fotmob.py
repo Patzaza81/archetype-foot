@@ -177,7 +177,8 @@ def test_controle_match_pas_termine(tmp_path):
 
 def test_config_reelle_coherente():
     cfg = CF.charger_config()
-    assert cfg["onglets_suivis"] == ["categories"]
+    assert cfg["onglets_suivis"] == ["categories", "moteurs"]           # + page Pronostics des moteurs (Patrick, 20/12/2026)
+    assert cfg["page_moteurs"] == "data/moteurs/pronostics.json"
     assert all(isinstance(v, int) and v > 0 for v in cfg["ligues"].values())
 
 

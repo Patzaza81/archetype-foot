@@ -3,8 +3,8 @@
 Même structure que Trident et Pat sélection (outils de journal de `pat_selection/suivi.py`) : décision gelée AVANT le coup d'envoi dans un
 journal en ajout seul (`data/moteurs/journal.jsonl`, un fichier par mois `journal_AAAA-MM.jsonl`), résultats réels réglés ensuite, page
 `data/moteurs/pronostics.json` lue telle quelle par `pronostics_moteurs.html` (aucun calcul côté page).
-- geler()     : chaque match à venir passe dans `regle.evaluer` (meilleure source de chaque marché, règles d'ARCHETYPE, vérification au même
-                lieu) ; une ligne « pronostic » quand le match a un pari, ou quand un match déjà gelé change. La DERNIÈRE ligne avant le coup
+- geler()     : chaque match à venir passe dans `regle.evaluer` (procédure complète : sources spécialistes, règles d'ARCHETYPE,
+                vérification au même lieu, seuil de fiabilité appris) ; une ligne « pronostic » quand le match a un pari, ou quand un match déjà gelé change. La DERNIÈRE ligne avant le coup
                 d'envoi compte. La fiche porte `vf` : la carte d'Analyse Verdict du match (écrite une fois, puis seulement si elle change).
 - resultats() : une ligne « resultat » par match retenu dont le score est connu, jamais modifiée.
 - page()      : bilan réel (paris gelés avant le coup d'envoi, matchs terminés), au total, par marché et par source ; table des spécialités.
@@ -31,35 +31,8 @@ def fiche(x: dict[str, Any], e: dict[str, Any], P: dict[str, Any]) -> dict[str, 
     p = e["pari"]
     return {"match_id": str(x.get("match_id")), "jour": x["date"], "heure": x.get("heure_cameroun"), "coup_d_envoi_utc": x.get("coup_d_envoi_utc"),
             "competition": x.get("competition"), "domicile": x["domicile"], "exterieur": x["exterieur"], "statut": "retenu" if p else "ecarte",
-            "paris": [p] if p else [], "autres": e.get("autres") or [], "ecartes": e.get("ecartes") or [], "version": P.get("version")}
-
-
-def force(p: dict[str, Any]) -> tuple:
-    """Rang d'un pari dans son marché : accord au même lieu de l'équipe la moins favorable, puis des deux équipes ensemble, puis bilan de la source."""
-    v = p["meme_lieu"]
-    ensemble = (v["dom"]["passe"] + v["ext"]["passe"]) / max(1, v["dom"]["joues"] + v["ext"]["joues"])
-    return (p.get("meme_lieu_min") or 0, ensemble, p["bilan_source"]["borne"])
-
-
-def garder_meilleurs(fiches: list[dict[str, Any]], dernier: dict[str, dict[str, Any]], maintenant: datetime, n: int) -> None:
-    """Les `n` meilleurs pronostics de chaque marché et de chaque jour (méthode du 20/12/2026 : « les 3 meilleurs de chaque marché ») ;
-    les autres passent « ecarte » (raison gardée). Les matchs déjà commencés et retenus de ce jour et de ce marché comptent dans les `n`."""
-    pris: dict[tuple[str, str], int] = {}
-    for mid, f in dernier.items():
-        ko = _ko(f.get("coup_d_envoi_utc"))
-        if f.get("statut") == "retenu" and ko is not None and ko <= maintenant:
-            k = (f["jour"], f["paris"][0]["marche"]); pris[k] = pris.get(k, 0) + 1
-    groupes: dict[tuple[str, str], list[dict[str, Any]]] = {}
-    for f in fiches:
-        if f["statut"] == "retenu":
-            groupes.setdefault((f["jour"], f["paris"][0]["marche"]), []).append(f)
-    for k, L in groupes.items():
-        L.sort(key=lambda f: force(f["paris"][0]), reverse=True)
-        for i, f in enumerate(L):
-            if i >= n - pris.get(k, 0):
-                p = f["paris"][0]
-                f["ecartes"] = [{**p, "raison": f"hors des {n} meilleurs pronostics du marché ce jour-là"}] + f["ecartes"]
-                f["autres"], f["paris"], f["statut"] = [], [], "ecarte"
+            "paris": [p] if p else [], "autres": e.get("autres") or [], "fragiles": e.get("fragiles") or [], "ecartes": e.get("ecartes") or [],
+            "seuil_solide": P.get("seuil_solide"), "version": P.get("version")}
 
 
 def _cle(f: dict[str, Any]) -> str:
@@ -80,7 +53,7 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
     maintenant = maintenant or datetime.now(timezone.utc)
     C = C or R.contexte(maintenant)
     P = C["P"]
-    archive = charger_archive() if archive is None else archive
+    archive = C["archive"] if archive is None else archive
     par_match = candidats_par_match(C)
     lignes = _lire(journal)
     dernier = {l["match_id"]: l["fiche"] for l in lignes if l["type"] == "pronostic"}
@@ -94,13 +67,11 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         cand = par_match.get(mid)
         if not cand and mid not in dernier:
             continue
-        e = R.evaluer(x, cand or [], C["meilleurs"], C["robustes"], P, C["Pc"])
+        e = R.evaluer(x, cand or [], C["specs"], C["robustes"], P, C["Pc"])
         f = fiche(x, e, P)
-        if f["statut"] != "retenu" and mid not in dernier:
-            continue
+        if f["statut"] != "retenu" and not f["fragiles"] and mid not in dernier:     # les fragiles sont gelés aussi : leur bilan réel
+            continue                                                                  # dira si le seuil appris tient
         fiches.append(f)
-    garder_meilleurs(fiches, dernier, maintenant, P["par_marche_jour"])
-    fiches = [f for f in fiches if f["statut"] == "retenu" or f["match_id"] in dernier]
     cartes = {} if cartes is None else cartes
     nouveaux = []
     for f in fiches:
@@ -149,9 +120,15 @@ def _stats(paris: list[dict[str, Any]]) -> dict[str, Any]:
             "du": jours[0], "au": jours[-1]}
 
 
-def bilan(lignes: list[dict[str, Any]]) -> dict[str, Any]:
+def de_la_procedure(f: dict[str, Any], depuis: str | None) -> bool:
+    """Fiche gelée par la procédure complète (version `bilan_depuis_version` ou plus) : les gels de la première version du 20/12/2026
+    (meilleure source seule, 3 par marché) restent dans le journal mais ne comptent ni dans le bilan ni dans la page."""
+    return depuis is None or str(f.get("version") or "") >= depuis
+
+
+def bilan(lignes: list[dict[str, Any]], depuis: str | None = None) -> dict[str, Any]:
     """Bilan réel : seulement les paris gelés avant le coup d'envoi, matchs terminés."""
-    gels = derniers_pronostics(lignes)
+    gels = {k: l for k, l in derniers_pronostics(lignes).items() if de_la_procedure(l["fiche"], depuis)}
     paris = [{"match_id": l["match_id"], "jour": gels[l["match_id"]]["fiche"]["jour"], **p}
              for l in lignes if l["type"] == "resultat" and l["match_id"] in gels for p in l["paris"] if p.get("gagne") is not None]
     marches = sorted({p["marche"] for p in paris}); srcs = sorted({p["source"] for p in paris})
@@ -160,10 +137,13 @@ def bilan(lignes: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def table_specialites(C: dict[str, Any]) -> list[dict[str, Any]]:
-    """La meilleure source de chaque marché (celle qu'utilise la page), avec son bilan réel."""
+    """Les sources spécialistes de chaque marché (celles qu'utilise la page), avec leur bilan réel ; marchés rangés par meilleure borne."""
+    meilleure: dict[str, float] = {}
+    for (src, mk), b in C["specs"].items():
+        meilleure[mk] = max(meilleure.get(mk, 0), b["borne"])
     return sorted([{"marche": mk, "libelle": MK.libelle(mk, "L'équipe qui reçoit", "L'équipe qui se déplace"), "famille": MK.famille(mk),
-                    "source": b["source"], **{k: b["bilan"][k] for k in ("gagnes", "paris", "reussite", "borne", "du", "au")}}
-                   for mk, b in C["meilleurs"].items()], key=lambda r: -r["borne"])
+                    "source": src, **{k: b[k] for k in ("gagnes", "paris", "reussite", "borne", "du", "au")}}
+                   for (src, mk), b in C["specs"].items()], key=lambda r: (-meilleure[r["marche"]], r["marche"], -r["borne"]))
 
 
 def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Path = PAGE, C: dict | None = None) -> dict[str, Any]:
@@ -179,9 +159,9 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
         f = dict(lg["fiche"])
         if "vf" not in f and id(lg) in vf:
             f["vf"] = vf[id(lg)]
-        f.pop("ecartes", None)
+        f.pop("ecartes", None); f.pop("fragiles", None)
         ko = _ko(f.get("coup_d_envoi_utc"))
-        if ko is None or f["statut"] != "retenu":
+        if ko is None or f["statut"] != "retenu" or not de_la_procedure(f, C["P"].get("bilan_depuis_version")):
             continue
         if mid in res:
             if ko < maintenant - timedelta(days=JOURS_REGLES_AFFICHES):
@@ -197,9 +177,9 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     familles = ["Buts du match", "Buts d'une équipe", "Résultat et double chance", "Combinés"]
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
-           "parametres": {k: C["P"][k] for k in ("version", "libelle", "cote_min", "n_min_lieu", "reussite_min", "par_marche_jour", "regle")},
+           "parametres": {k: C["P"][k] for k in ("version", "libelle", "cote_min", "n_min_lieu", "reussite_min", "regle")}, "seuil": C["seuil"],
            "familles": [k for k in familles if any(p["famille"] == k for L in (a_venir, en_cours, reglees) for f in L for p in f["paris"])],
-           "specialites": table_specialites(C), "bilan": bilan(lignes),
+           "specialites": table_specialites(C), "bilan": bilan(lignes, C["P"].get("bilan_depuis_version")),
            "a_venir": sorted(a_venir, key=tri), "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}
     sortie.parent.mkdir(parents=True, exist_ok=True)
     sortie.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
@@ -209,7 +189,7 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
 def pipeline() -> None:
     maintenant = datetime.now(timezone.utc)
     archive = charger_archive()
-    C = R.contexte(maintenant)
+    C = R.contexte(maintenant, archive=archive)
     try:
         from pat_selection.suivi import matchs_verdict
         cartes = matchs_verdict(maintenant)[0]

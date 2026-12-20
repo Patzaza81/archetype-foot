@@ -4,6 +4,7 @@
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
 let PM_FAMILLE = "tout";      // famille de marchés choisie
+let RENS = {};               // absents et compositions lus sur FotMob (data/renseignements/fotmob/page.json), par match
 function ptE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function ptPct(x, d = 0) { const n = Number(x); return x != null && Number.isFinite(n) ? (n * 100).toFixed(d).replace(".", ",") + " %" : "—"; }
 const fr = (x, d) => (x != null && Number.isFinite(Number(x)) ? Number(x).toFixed(d == null ? 2 : d).replace(".", ",") : "—");
@@ -84,6 +85,35 @@ function ptMatch(f) {            // le « match » d'Analyse Verdict, reconstrui
     resultat: f.score ? { buts_dom: f.score[0], buts_ext: f.score[1] } : null,
     equipes: vf.equipes, buts_attendus: vf.buts_attendus, xg_source: vf.xg_source, derniers_matchs: vf.derniers_matchs || {} };
 }
+// ---------- Absents (FotMob), mêmes blocs que la carte d'Analyse Verdict ----------
+const MOIS = { January: "janvier", February: "février", March: "mars", April: "avril", May: "mai", June: "juin", July: "juillet", August: "août", September: "septembre", October: "octobre", November: "novembre", December: "décembre" };
+function retourFr(t) {          // texte de FotMob traduit quand sa forme est connue, sinon laissé tel quel
+  if (!t) return "";
+  const m = String(t).match(/^(Early|Mid|Late)\s+(\w+)\s+(\d{4})$/);
+  if (m && MOIS[m[2]]) return `${{ Early: "début", Mid: "mi-", Late: "fin" }[m[1]]}${m[1] === "Mid" ? "" : " "}${MOIS[m[2]]} ${m[3]}`;
+  const fixes = { "Back in training": "de retour à l'entraînement", "Doubtful": "incertain", "Unknown": "inconnu", "Few weeks": "quelques semaines", "Few days": "quelques jours" };
+  return fixes[t] || t;
+}
+const TYPE_ABSENT = { injury: "Blessé", suspension: "Suspendu", international_duty: "En sélection" };
+const TYPE_COMPO = { predicted: "Composition probable", lastStarting11: "Dernier onze aligné (pas une prévision)", standard: "Composition officielle" };
+function resumeRens(m) {       // une ligne sur la carte repliée
+  const r = RENS[m.match_id]; if (!r || !r.equipes) return `<div class="om-info om-rens-resume">Absents : pas encore lus sur FotMob pour ce match.</div>`;
+  const n = (c) => ((r.equipes[c] || {}).absents || []).length;
+  return `<div class="om-info om-rens-resume">Absents (FotMob) : ${ptE(m.domicile)} <b>${n("domicile")}</b> · ${ptE(m.exterieur)} <b>${n("exterieur")}</b>${r.type_composition === "predicted" ? " · composition probable publiée" : ""}</div>`;
+}
+function blocRens(m) {
+  const r = RENS[m.match_id]; if (!r || !r.equipes) return "";
+  const eq = (c, nom) => {
+    const t = r.equipes[c] || {}, A = t.absents || [], tit = t.titulaires || [];
+    const abs = A.length ? `<ul class="om-rens-liste">${A.map((a) => `<li><span class="om-rens-joueur">${ptE(a.joueur)}</span><span class="om-rens-type">${ptE(TYPE_ABSENT[a.type] || a.type || "Absent")}</span>${a.retour_prevu ? `<span class="om-rens-retour">retour : ${ptE(retourFr(a.retour_prevu))}</span>` : ""}</li>`).join("")}</ul>` : `<p class="om-vide">Aucun absent publié par FotMob (ce n'est pas la preuve d'un effectif complet).</p>`;
+    const compo = tit.length ? `<div class="om-rens-compo"><b>${ptE(TYPE_COMPO[r.type_composition] || "Composition")}</b>${t.formation ? ` (${ptE(t.formation)})` : ""} : ${tit.map(ptE).join(" · ")}</div>` : `<div class="om-rens-compo">Composition non publiée.</div>`;
+    return `<div class="om-dm-eq"><div class="om-dm-tete"><span class="om-dm-nom">${ptE(nom)}</span></div>${abs}${compo}</div>`;
+  };
+  const lu = r.consulte_le ? new Date(r.consulte_le) : null;
+  const quand = lu && !Number.isNaN(lu.getTime()) ? lu.toLocaleString("fr-FR", { timeZone: "Africa/Douala", dateStyle: "medium", timeStyle: "short" }) : "";
+  return `<div class="om-bloc om-rens"><div class="om-bloc-titre">Absents et composition (FotMob)</div><div class="om-dm-grille">${eq("domicile", m.domicile)}${eq("exterieur", m.exterieur)}</div>` +
+    `<p class="om-rens-source">Lu ${quand ? `le ${ptE(quand)} (heure du Cameroun), ` : ""}avant le coup d'envoi · <a href="https://www.fotmob.com${ptE(String(r.lien || "").split("#")[0])}" target="_blank" rel="noopener noreferrer">page FotMob</a> · FotMob ne dit pas qui est titulaire : à juger avant de jouer.</p></div>`;
+}
 function pmChips(f, fin) {
   return `<div class="vf-cat-marches" role="list" aria-label="Pari du match">${(f.paris || []).map((p) => {
     const g = p.resultat ? p.resultat === "WIN" : null;
@@ -99,12 +129,12 @@ function pmCle(f) {              // la phrase clé visible sans déplier : ce qu
 function pmCarte(f) {
   const m = ptMatch(f), h = horaire(m.coup_d_envoi_utc), fin = m.statut === "termine" && m.resultat;
   const section = document.createElement("section"); section.className = "ax-carte ax-replie"; section.setAttribute("aria-expanded", "false");
-  let corps = pmChips(f, fin) + pmCle(f);
+  let corps = pmChips(f, fin) + pmCle(f) + resumeRens(m);
   if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
   corps += `<span class="pt-voir" aria-hidden="true">Toucher la plaque pour le détail ▾</span><div class="pt-detail">${pmPourquoi(f)}</div>`;
   section.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${ptE(m.domicile)}</span><div class="ax-horaire"><strong>${fin ? ptE(m.resultat.buts_dom + " - " + m.resultat.buts_ext) : ptE(h.heure)}</strong><span>${ptE(h.date)}</span></div><span class="ax-equipe ax-ext">${ptE(m.exterieur)}</span></div>` +
     `<div class="ax-match-bas"><p class="ax-competition">${ptE(String(m.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
-    `<div class="om-corps">${corps}</div><details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${tableau(m)}${derniers(m)}</div></details>`;
+    `<div class="om-corps">${corps}</div><details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${blocRens(m)}${tableau(m)}${derniers(m)}</div></details>`;
   section.addEventListener("click", (ev) => {
     const bo = ev.target.closest(".om-onglet");
     if (bo) {
@@ -134,21 +164,25 @@ function pmListe(id, liste, vide) {
   else el.innerHTML = `<p class="om-vide">${ptE(vide)}</p>`;
 }
 function pmMethode(d) {
-  const P = d.parametres || {}, n = pmFiltre(d.a_venir).length;
-  const intro = `<p>Chaque moteur et chaque onglet d'ARCHETYPE a un marché où il réussit le mieux. Pour chaque marché, la page prend <b>la source qui a le meilleur bilan réel</b> ` +
-    `(ses paris gelés avant le match, matchs terminés), seulement si elle gagne plus de ${ptPct(P.reussite_min)} de ses paris, et ne garde que <b>ses</b> pronostics.</p>` +
-    `<details class="mp-det"><summary>Les vérifications de chaque pronostic</summary><ul class="el-regle">` +
-    `<li><b>Règles d'ARCHETYPE</b> : un moins de 3,5 buts doit passer le filtre de l'onglet Robustes ; une double chance X1 ou X2 (et X1 combiné) demande +1,0 point par match d'avance au classement.</li>` +
-    `<li><b>Au même lieu</b> : le pari est rejoué sur les matchs de la saison de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur (${ptE(P.n_min_lieu)} matchs au moins chacune). Il doit avoir gagné dans la majorité des matchs de <b>chaque</b> équipe.</li>` +
-    `<li><b>Un pari par match</b> : celui de la source la plus sûre. Cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li>` +
-    `<li><b>Les ${ptE(P.par_marche_jour)} meilleurs de chaque marché, chaque jour</b> : classés par l'accord au même lieu des deux équipes.</li></ul></details>`;
+  const P = d.parametres || {}, S = d.seuil || {}, n = pmFiltre(d.a_venir).length;
+  const sur = (a, b) => `${ptE(a)} sur ${ptE(b)}`;
+  const intro = `<p>Chaque moteur et chaque onglet d'ARCHETYPE a des marchés où il excelle. La page prend leurs pronostics, les vérifie match par match ` +
+    `comme pour vos tickets, et ne garde que <b>les plus fiables</b> : un pari par match, avec sa justification.</p>` +
+    `<details class="mp-det"><summary>La procédure, étape par étape</summary><ul class="el-regle">` +
+    `<li><b>1. Spécialistes</b> : pour chaque marché, les moteurs et onglets qui gagnent plus de ${ptPct(P.reussite_min)} de leurs paris gelés avant le match (matchs terminés). Un même pari proposé par plusieurs moteurs ne compte qu'une fois.</li>` +
+    `<li><b>2. Règles d'ARCHETYPE</b> : un moins de 3,5 buts doit passer le filtre de l'onglet Robustes ; une double chance X1 ou X2 (et les combinés X1) demande +1,0 point par match d'avance au classement.</li>` +
+    `<li><b>3. Au même lieu</b> : le pari est rejoué sur les matchs de la saison de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur (${ptE(P.n_min_lieu)} matchs au moins chacune) ; il doit avoir gagné dans la majorité des matchs de <b>chaque</b> équipe.</li>` +
+    `<li><b>4. Absents</b> : blessés et suspendus lus sur FotMob, sur la carte de chaque match.</li>` +
+    `<li><b>5. Les plus fiables seulement</b> : c'est l'équipe la moins favorable qui classe le pari. Il doit avoir gagné dans au moins ${ptPct(S.seuil)} de ses matchs. ` +
+    (S.paris ? `Ce seuil est appris sur les vrais paris gelés de la procédure : au-dessus, ${sur(S.gagnes, S.paris)} ont gagné (${ptPct(S.reussite, 1)}, ${ptE(S.matchs)} matchs) contre ${ptPct(S.tous_reussite, 1)} pour tous (${sur(S.tous_gagnes, S.tous_paris)}), du ${ptE(ptJourLong(S.du))} au ${ptE(ptJourLong(S.au))}.` : "") + `</li>` +
+    `<li><b>Cote</b> : cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
   return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun pronostic pour l'instant</b>${intro}</div>`;
 }
 function pmChiffres(d) {
   const B = d.bilan || {}, T = B.tout || {}, PS = B.par_source || {};
   const rd = (r) => (r == null ? "—" : (r >= 0 ? "+" : "−") + ptPct(Math.abs(r), 1));
-  const spec = ptTable("Ce que chaque moteur fait de mieux", "Pour chaque marché, la source utilisée par la page et son bilan réel (paris gelés avant le match, matchs terminés, cote 1,26 ou plus).",
-    ["Marché", "Meilleure source", "Gagnés", "Réussite", "Période"],
+  const spec = ptTable("Ce que chaque moteur fait de mieux", "Pour chaque marché, les moteurs et onglets spécialistes utilisés par la page et leur bilan réel (paris gelés avant le match, matchs terminés, cote 1,26 ou plus).",
+    ["Marché", "Source", "Gagnés", "Réussite", "Période"],
     (d.specialites || []).map((s) => `<tr><td style="text-align:left">${ptE(s.libelle)}</td><td style="text-align:left">${ptE(s.source)}</td><td>${ptE(s.gagnes)} / ${ptE(s.paris)}</td><td>${ptPct(s.reussite, 1)}</td><td>${ptE(ptJourLong(s.du))} → ${ptE(ptJourLong(s.au))}</td></tr>`));
   if (!T.paris) return `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de la page</div><div class="om-info">Aucun match terminé avec un pronostic enregistré avant le coup d'envoi pour l'instant.</div></div>` + spec;
   const lignes = [["Tous les paris", T], ...Object.keys(PS).map((k) => [k, PS[k]])].filter(([, b]) => b.paris > 0);
@@ -200,8 +234,9 @@ function ptTheme() {
 if (typeof document !== "undefined") {
   ptTheme();
   if (document.getElementById("pt-avenir")) {
-    fetch(`data/moteurs/pronostics.json?_=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      .then((d) => { if (!d) throw new Error("données introuvables : la page n'a pas encore tourné"); pmAffiche(d); })
+    const lire = (u) => fetch(`${u}?_=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    Promise.all([lire("data/moteurs/pronostics.json"), lire("data/renseignements/fotmob/page.json")])
+      .then(([d, rens]) => { if (!d) throw new Error("données introuvables : la page n'a pas encore tourné"); RENS = (rens && rens.matchs) || {}; pmAffiche(d); })
       .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
   }
 }

@@ -64,6 +64,8 @@ def _ce(texte: str | None) -> datetime.datetime | None:
 def matchs_verdict(cfg: dict[str, Any], maintenant: datetime.datetime) -> list[dict]:
     """Matchs à venir d'Analyse Verdict qui ont au moins un pari, avec les onglets où ils figurent."""
     page = _lire_json(cfg["page_verdict"]) or {}
+    moteurs = (_lire_json(cfg["page_moteurs"]) if cfg.get("page_moteurs") else None) or {}   # page Pronostics des moteurs (Patrick, 20/12/2026)
+    ids_moteurs = {str(f.get("match_id")) for f in (moteurs.get("a_venir") or [])}
     vus, sel = set(), []
     for m in page.get("matchs") or []:
         mid, ce = m.get("match_id"), _ce(m.get("coup_d_envoi_utc"))
@@ -74,6 +76,8 @@ def matchs_verdict(cfg: dict[str, Any], maintenant: datetime.datetime) -> list[d
             onglets.append("verdict")
         if (m.get("categories") or {}).get("paris"):
             onglets.append("categories")          # Best sélection en fait partie
+        if str(mid) in ids_moteurs:
+            onglets.append("moteurs")             # absents vérifiés pour chaque pronostic de la page des moteurs
         if not onglets or not m.get("domicile") or not m.get("exterieur"):
             continue
         vus.add(mid)
@@ -85,7 +89,7 @@ def matchs_verdict(cfg: dict[str, Any], maintenant: datetime.datetime) -> list[d
 
 def _suivi(cfg: dict[str, Any], m: dict[str, Any]) -> bool:
     """Onglets suivis : `onglets_suivis` de la config ; Catégories seul par défaut (Patrick, 11/12/2026)."""
-    return any(o in m["onglets"] for o in cfg.get("onglets_suivis", ["categories"]))
+    return any(o in m["onglets"] for o in cfg.get("onglets_suivis", ["categories"]))       # + « moteurs » (Patrick, 20/12/2026)
 
 
 def selection_veille(cfg: dict[str, Any], maintenant: datetime.datetime, date_cible: str | None = None) -> list[dict]:
@@ -100,7 +104,7 @@ def selection_avant_match(cfg: dict[str, Any], maintenant: datetime.datetime) ->
     dmin, dmax = cfg["avant_match_fenetre_minutes"]
     debut, fin = _iso(maintenant + datetime.timedelta(minutes=dmin)), _iso(maintenant + datetime.timedelta(minutes=dmax))
     sel = [m for m in matchs_verdict(cfg, maintenant)
-           if "categories" in m["onglets"] and _suivi(cfg, m) and debut <= m["coup_d_envoi_utc"] <= fin]
+           if _suivi(cfg, m) and debut <= m["coup_d_envoi_utc"] <= fin]
     return sorted(sel, key=lambda x: (x["coup_d_envoi_utc"], x["match_id"]))
 
 

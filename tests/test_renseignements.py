@@ -301,6 +301,22 @@ def test_selection_avant_match_categories_dans_la_fenetre(tmp_path):
     assert [m["match_id"] for m in C.selection_avant_match(cfg, MAINTENANT)] == ["dans"]
 
 
+def test_matchs_de_la_page_des_moteurs_suivis(tmp_path):
+    """Patrick, 20/12/2026 : les absents sont vérifiés pour chaque pronostic de la page Pronostics des moteurs."""
+    cfg = page_verdict(tmp_path, [
+        mv("moteur_sans_verdict", "2026-12-10T19:30:00Z", paris=False),     # sur la page des moteurs seulement
+        mv("moteur_et_verdict", "2026-12-10T19:30:00Z"),
+        mv("verdict_seul", "2026-12-10T19:30:00Z"),
+        mv("moteur_trop_tot", "2026-12-10T18:30:00Z")])
+    f = tmp_path / "moteurs.json"
+    f.write_text(json.dumps({"a_venir": [{"match_id": k} for k in ("moteur_sans_verdict", "moteur_et_verdict", "moteur_trop_tot")]}))
+    cfg = {**cfg, "page_moteurs": str(f), "onglets_suivis": ["categories", "moteurs"]}
+    assert [m["match_id"] for m in C.selection_avant_match(cfg, MAINTENANT)] == ["moteur_et_verdict", "moteur_sans_verdict"]
+    assert C.selection_avant_match({**cfg, "onglets_suivis": ["categories"]}, MAINTENANT) == []   # sans « moteurs » : rien de changé
+    sel = {m["match_id"]: m["onglets"] for m in C.matchs_verdict(cfg, MAINTENANT)}
+    assert sel["moteur_sans_verdict"] == ["moteurs"] and sel["moteur_et_verdict"] == ["verdict", "moteurs"] and "verdict_seul" not in [k for k, o in sel.items() if "moteurs" in o]
+
+
 def test_page_verdict_absente_aucun_match():
     assert C.selection_veille(CFG, MAINTENANT) == [] and C.selection_avant_match(CFG, MAINTENANT) == []
 

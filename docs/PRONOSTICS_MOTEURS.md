@@ -2,34 +2,33 @@
 
 Page `pronostics_moteurs.html`, code `moteur_moteurs/`, JS `archetype_moteurs.js`, données `data/moteurs/`, workflow `moteurs.yml`.
 
-## Principe
-Chaque moteur et chaque onglet d'ARCHETYPE a un marché où il réussit le mieux. La page prend, sur chaque marché, la source au meilleur
-bilan RÉEL et ne garde que ses pronostics.
+## Principe : la procédure des tickets du 20/12/2026, en entier
+Patrick, 20/12/2026 : « il faut vraiment que la création de la nouvelle page respecte intégralement la procédure » (celle qui a composé ses
+tickets des 19 et 20/12). La première version du matin (meilleure source seule, 3 pronostics par marché et par jour, absents non lus) ne la
+suivait pas : remplacée par la version `2026-12-20b` ; ses gels restent dans le journal mais ne comptent ni dans la page ni dans le bilan
+(`bilan_depuis_version`).
 
 1. **Sources lues** (journaux gelés, lecture seule, `sources.py`) : Sigma, Sigma Europe, Trident (par palier), Pat sélection (Buts, Buts + points,
    Robustes, Classement), Élites, Analyse Verdict (par verdict TIENT / TIENT AVEC RÉSERVE, et par onglet : Catégories, Règles, Étude, +1,5,
    règle des buts, +2,5, −3,5 ; Top 20 exclu, supprimé le 18/12), Best sélection, Selector, Tickets de la note (et coriaces).
    Pour chaque pronostic : le dernier gel avant le coup d'envoi. Codes de marché ramenés à un code commun (`marches.canon`).
-2. **Spécialités** (`regle.specialites`) : bilan réel de chaque couple (source, marché), matchs terminés, cote 1,26 ou plus.
-3. **Meilleure source d'un marché** (`regle.meilleures`) : la plus haute borne basse de Wilson à 95 % (à égalité : plus de paris), parmi les
-   sources qui proposent encore ce marché sur un match à venir, et seulement si sa réussite réelle DÉPASSE 70 % (`reussite_min`, seuil de
-   Pat sélection et de l'onglet Étude) et si sa borne dépasse 50 % (majorité sûre : 1 sur 1 ne prouve rien).
-4. **Vérifications de chaque pronostic** (`regle.evaluer`) :
-   - cote BetPawa 1,26 ou plus ;
-   - règles d'ARCHETYPE du marché : moins de 3,5 buts = filtre de Robustes (`pat_selection.robuste.filtre_moins35`, décision lue dans le
-     journal de Robustes) ; X1, X2, X1 + plus de 1,5, X1 + moins de 4,5 = avance au classement +1,0 (`pat_selection.classement.decision`) ;
-     les autres règles (−3,5 de Catégories, filtre du championnat) sont déjà appliquées par la source ;
-   - au même lieu : le pari rejoué sur les matchs de la saison, avant le match, de l'équipe qui reçoit à domicile et de celle qui se déplace
-     à l'extérieur (4 matchs minimum chacune, règle de Patrick) ; il doit avoir gagné dans la majorité des matchs de CHAQUE équipe.
-5. **Un pari par match** : le pari retenu de la source à la plus haute borne (puis meilleur accord au même lieu). Deux autres pronostics
-   qui passent sont affichés sous « Autres ».
-6. **Les meilleurs seulement** (Patrick, 20/12/2026 : « c'était censé être les meilleurs ») : par jour et par marché, les 3 meilleurs
-   (`par_marche_jour`, méthode du 20/12 : « les 3 meilleurs de chaque marché »), classés par l'accord au même lieu de l'équipe la moins
-   favorable, puis des deux équipes ensemble, puis le bilan de la source (`suivi.garder_meilleurs`). Les matchs déjà commencés comptent
-   dans les 3 ; les autres pronostics sont gelés « ecarte » avec la raison.
+2. **Spécialistes** (`regle.specialites`, `regle.specialistes`) : bilan réel de chaque couple (source, marché), matchs terminés, cote 1,26 ou
+   plus ; sont spécialistes TOUTES les sources dont la réussite dépasse 70 % (`reussite_min`) et la borne de Wilson 50 %. Un même pari de
+   plusieurs sources compte une fois (source affichée : la mieux classée ; le nombre de sources n'est pas un critère, Patrick 19/12/2026).
+3. **Règles d'ARCHETYPE** : moins de 3,5 buts = filtre de Robustes (`pat_selection.robuste.filtre_moins35`, décision lue dans le journal de
+   Robustes) ; X1, X2, X1 + plus de 1,5, X1 + moins de 4,5 = avance au classement +1,0 (`pat_selection.classement.decision`).
+4. **Au même lieu** : le pari rejoué sur les matchs de la saison, avant le match, de l'équipe qui reçoit à domicile et de celle qui se déplace
+   à l'extérieur (4 matchs minimum chacune) ; il doit avoir gagné dans la majorité des matchs de CHAQUE équipe.
+5. **Absents** : FotMob lit les absents de chaque match de la page (`config/fotmob.json` : `onglets_suivis` = catégories + moteurs,
+   `page_moteurs`) ; affichés sur la carte (même bloc qu'Analyse Verdict). FotMob ne dit pas qui est titulaire : décision de Patrick.
+6. **Les plus fiables seulement** : un pari est classé par la part de l'équipe la MOINS favorable (le classement « solides / fragiles » du
+   20/12). Seuil des solides APPRIS sur les vrais paris gelés de la procédure (`regle.apprendre_seuil` : plus haute borne de Wilson ; recalculé
+   à chaque passage). Au 20/12/2026 : 0,75 ; au-dessus 891 sur 1207 paris (73,8 %, 1037 matchs) contre 1809 sur 2504 pour tous les paris de
+   la procédure (72,2 %, 1878 matchs), du 07/11 au 19/12/2026. Seuls les solides sont proposés, un pari par match (le plus fiable, puis la
+   source la mieux classée) ; deux autres solides sous « Autres ». Les fragiles sont gelés aussi (`fiche.fragiles`), pour juger le seuil en réel.
 
-Chaque carte montre la justification : bilan réel de la source, résultats au même lieu, buts marqués et encaissés des deux équipes, règles
-passées, puis la carte d'Analyse Verdict du match (tableau des deux équipes, derniers matchs).
+Mesure sur les vrais paris gelés (20/12/2026, apprentissage avant une date, test après) : les sources spécialistes font 67,5 à 68,1 %
+contre 63,8 à 64,8 % pour tous les pronostics ; le seuil au même lieu ajoute 1 à 2 points. C'est le choix des spécialistes qui fait l'essentiel.
 
 ## Journal et bilan
 - `data/moteurs/journal_AAAA-MM.jsonl` (outils de `pat_selection/suivi.py`) : ligne « pronostic » gelée avant le coup d'envoi (la dernière

@@ -16,7 +16,7 @@ piste qui fonctionne ».
 
 ## Ce qui est lu
 
-Pour chaque match de l'onglet Catégories (qui couvre Best sélection), sur la page de match FotMob :
+Pour chaque match de l'onglet Catégories (qui couvre Best sélection) et, depuis le 20/12/2026 (Patrick), de la page Pronostics des moteurs (`onglets_suivis` = catégories + moteurs, `page_moteurs` = `data/moteurs/pronostics.json`, `docs/PRONOSTICS_MOTEURS.md`), sur la page de match FotMob :
 
 - **absents** de chaque équipe : joueur, type (`injury` = blessure, `suspension`), retour prévu (texte de FotMob,
   par exemple « Mid December 2026 ») et sa date quand FotMob la donne ;
@@ -49,8 +49,8 @@ complet » : beaucoup de petits championnats n'ont aucune donnée d'absence.
 
 | Passage | Heure (UTC) | Matchs |
 |---|---|---|
-| `veille` | 17 h 47 | Catégories du lendemain (heure de Paris) |
-| `avant_match` | chaque heure à 29 | Catégories, coup d'envoi dans 60 à 150 min |
+| `veille` | 17 h 47 | Catégories et page des moteurs du lendemain (heure de Paris) |
+| `avant_match` | chaque heure à 29 | Catégories et page des moteurs, coup d'envoi dans 60 à 150 min |
 | `controle` | 6 h 13 | matchs trouvés la veille : composition officielle, une fois le match terminé |
 | `bilan` | après chaque passage | `data/renseignements/fotmob/bilan.json` |
 | `page` | après chaque passage | `data/renseignements/fotmob/page.json` (cartes d'Analyse Verdict) |
@@ -89,7 +89,7 @@ sur le site ; s'il manque, la page reste exactement la même. Sur la carte de ch
   la composition avec son type (« Composition probable », « Dernier onze aligné (pas une prévision) »), l'heure de
   lecture et le lien vers la page FotMob, avec la mention « information affichée seulement : elle ne change aucun
   pronostic ».
-Seuls les matchs de l'onglet Catégories sont lus : les autres cartes n'ont pas ce bloc.
+Seuls les matchs de l'onglet Catégories et de la page des moteurs sont lus : les autres cartes n'ont pas ce bloc.
 
 ## Commandes
 

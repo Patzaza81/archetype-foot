@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-20",
+  "version": "2026-12-20b",
   "libelle": "Pronostics des moteurs",
   "cote_min": 1.26,
   "n_min_lieu": 4,
-  "reussite_min": 0.70,
-  "par_marche_jour": 3,
-  "regle": "Patrick, 20/12/2026 : sur chaque marché, la source (moteur ou onglet) au meilleur bilan réel gelé (borne basse de Wilson à 95 %) si sa réussite réelle dépasse 70 % (seuil de Pat sélection et de l'onglet Étude) et sa borne de Wilson 50 % (majorité sûre), ses pronostics seulement, les règles d'ARCHETYPE du marché (filtre moins de 3,5 de Robustes ; avance au classement de +1,0 pour X1, X2 et combinés X1), puis la vérification au même lieu (4 matchs minimum, pari passé dans la majorité des matchs de chaque équipe) ; un pari par match. Puis les 3 meilleurs de chaque marché et de chaque jour, classés par l'accord au même lieu (Patrick, 20/12/2026 : la page montre les meilleurs, pas tous)."
+  "reussite_min": 0.7,
+  "regle": "Patrick, 20/12/2026 : la procédure suivie à la main pour ses tickets des 19 et 20/12. Candidats = pronostics gelés de CHAQUE source spécialiste du marché (réussite réelle > 70 %, borne de Wilson > 50 %) ; règles d'ARCHETYPE (filtre −3,5 de Robustes, avance au classement +1,0 pour X1/X2 et combinés X1) ; même lieu : 4 matchs minimum et majorité pour chaque équipe ; absents FotMob affichés ; seuls les solides : part de l'équipe la moins favorable au même lieu au-dessus du seuil appris sur les vrais paris gelés ; un pari par match, le plus fiable.",
+  "bilan_depuis_version": "2026-12-20b"
 }

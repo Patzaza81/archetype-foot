@@ -52,61 +52,64 @@ def test_meilleures_ignore_une_source_qui_ne_propose_plus_le_marche():
     assert R.meilleures(B, {("B", "total_plus_1.5")}, 0.70)["total_plus_1.5"]["source"] == "B"
 
 
-def _match(scores_dom, scores_ext):
+def _match(scores_dom, scores_ext, mid="x1"):
     m = lambda L, dom: [{"date": f"2026-11-{i + 1:02d}", "domicile": dom, "buts_marques": s[0], "buts_encaisses": s[1], "saison": "2627"} for i, s in enumerate(L)]
-    return {"match_id": "x1", "date": "2026-12-20", "domicile": "Rec", "exterieur": "Dep",
+    return {"match_id": mid, "date": "2026-12-20", "domicile": "Rec", "exterieur": "Dep",
             "equipe_dom": {"matchs": m(scores_dom, True)}, "equipe_ext": {"matchs": m(scores_ext, False)}}
 
 
 P = {"cote_min": 1.26, "n_min_lieu": 4}
-MEILLEURS = {"total_plus_1.5": {"source": "A", "bilan": _b(80, 100)}}
+SPECS = {("A", "total_plus_1.5"): _b(80, 100), ("B", "total_plus_1.5"): _b(75, 100)}
 
 
-def _cand(cote=1.30, source="A"):
-    return [{"source": source, "match_id": "x1", "marche": "total_plus_1.5", "cote": cote}]
+def _cand(cote=1.30, source="A", marche="total_plus_1.5", mid="x1"):
+    return [{"source": source, "match_id": mid, "marche": marche, "cote": cote, "coup_d_envoi_utc": "2026-12-20T15:00:00Z"}]
+
+
+def test_specialistes_toutes_les_sources_qui_excellent():
+    B = {("A", "12"): _b(80, 100), ("B", "12"): _b(75, 100), ("C", "12"): _b(65, 100), ("D", "1"): _b(1, 1)}
+    assert set(R.specialistes(B, 0.70)) == {("A", "12"), ("B", "12")}       # pas seulement la meilleure ; C (65 %) et D (1 sur 1) non
 
 
 def test_evaluer_retient_quand_les_deux_equipes_vont_dans_le_sens_du_pari():
     x = _match([(2, 1), (1, 1), (3, 0), (0, 0)], [(1, 2), (2, 2), (0, 1), (1, 1)])
-    e = R.evaluer(x, _cand(), MEILLEURS, {}, P, {})
-    assert e["pari"]["marche"] == "total_plus_1.5" and e["pari"]["meme_lieu"]["dom"]["passe"] == 3
+    e = R.evaluer(x, _cand(source="B"), SPECS, {}, P, {}, seuil=0.5)       # la 2e source spécialiste compte aussi
+    assert e["pari"]["marche"] == "total_plus_1.5" and e["pari"]["source"] == "B" and e["pari"]["meme_lieu"]["dom"]["passe"] == 3
+
+
+def test_evaluer_meme_pari_de_deux_sources_compte_une_fois():
+    x = _match([(2, 1), (1, 1), (3, 0), (1, 1)], [(1, 2), (2, 2), (0, 1), (1, 1)])
+    e = R.evaluer(x, _cand(source="B") + _cand(source="A"), SPECS, {}, P, {}, seuil=0.5)
+    assert e["pari"]["source"] == "A" and e["autres"] == []
+
+
+def test_evaluer_seuil_solide_ou_fragile():
+    x = _match([(2, 1), (1, 1), (3, 0), (0, 0)], [(1, 2), (2, 2), (0, 1), (1, 1)])   # 3 sur 4 de chaque côté = 0,75
+    assert R.evaluer(x, _cand(), SPECS, {}, P, {}, seuil=0.75)["pari"] is not None
+    e = R.evaluer(x, _cand(), SPECS, {}, P, {}, seuil=0.8)
+    assert e["pari"] is None and e["fragiles"][0]["meme_lieu_min"] == 0.75
 
 
 @pytest.mark.parametrize("x, cand, motif", [
-    (_match([(0, 0), (1, 0), (0, 1), (2, 1)], [(1, 2), (2, 2), (0, 1), (1, 1)]), _cand(), "majorité"),   # 2 sur 4 à domicile : pas la majorité
+    (_match([(0, 0), (1, 0), (0, 1), (2, 1)], [(1, 2), (2, 2), (0, 1), (1, 1)]), _cand(), "majorité"),   # 1 sur 4 à domicile
     (_match([(2, 1), (1, 1), (3, 0)], [(1, 2), (2, 2), (0, 1), (1, 1)]), _cand(), "moins de 4"),        # 3 matchs à domicile
-    (_match([(2, 1), (1, 1), (3, 0), (1, 1)], [(1, 2), (2, 2), (0, 1), (1, 1)]), _cand(1.20), None),    # cote sous 1,26 : pas même candidat
-    (_match([(2, 1), (1, 1), (3, 0), (1, 1)], [(1, 2), (2, 2), (0, 1), (1, 1)]), _cand(source="B"), None),  # pas la meilleure source
+    (_match([(2, 1), (1, 1), (3, 0), (1, 1)], [(1, 2), (2, 2), (0, 1), (1, 1)]), _cand(1.20), None),    # cote sous 1,26
+    (_match([(2, 1), (1, 1), (3, 0), (1, 1)], [(1, 2), (2, 2), (0, 1), (1, 1)]), _cand(source="C"), None),  # source non spécialiste
 ])
 def test_evaluer_ecarte(x, cand, motif):
-    e = R.evaluer(x, cand, MEILLEURS, {}, P, {})
-    assert e["pari"] is None
+    e = R.evaluer(x, cand, SPECS, {}, P, {}, seuil=0.5)
+    assert e["pari"] is None and e["fragiles"] == []
     if motif:
         assert motif in e["ecartes"][0]["raison"]
 
 
-from datetime import datetime, timezone
-
-from moteur_moteurs import suivi as S
-
-
-def _fiche(mid, marche, passe_dom, passe_ext, jour="2026-12-20", ko="2026-12-20T15:00:00Z"):
-    v = {"dom": {"passe": passe_dom, "joues": 8}, "ext": {"passe": passe_ext, "joues": 8}}
-    p = {"marche": marche, "meme_lieu": v, "meme_lieu_min": min(passe_dom, passe_ext) / 8, "bilan_source": {"borne": 0.7}}
-    return {"match_id": mid, "jour": jour, "coup_d_envoi_utc": ko, "statut": "retenu", "paris": [p], "autres": [], "ecartes": []}
-
-
-def test_garder_les_3_meilleurs_du_marche():
-    F = [_fiche("a", "12", 8, 8), _fiche("b", "12", 7, 7), _fiche("c", "12", 6, 8), _fiche("d", "12", 5, 8), _fiche("e", "12", 5, 5),
-         _fiche("f", "total_moins_3.5", 5, 5)]
-    S.garder_meilleurs(F, {}, datetime(2026, 12, 20, 9, tzinfo=timezone.utc), 3)
-    gardes = {f["match_id"] for f in F if f["statut"] == "retenu"}
-    assert gardes == {"a", "b", "c", "f"}                                 # 3 sur « 12 », le seul « moins de 3,5 » reste
-    assert all("hors des 3 meilleurs" in f["ecartes"][0]["raison"] for f in F if f["statut"] == "ecarte")
-
-
-def test_garder_compte_les_matchs_deja_commences():
-    avant = {"z": _fiche("z", "12", 8, 8, ko="2026-12-20T10:00:00Z"), "y": _fiche("y", "12", 8, 8, ko="2026-12-20T10:00:00Z")}
-    F = [_fiche("a", "12", 8, 8), _fiche("b", "12", 7, 7), _fiche("c", "12", 7, 6, jour="2026-12-21")]
-    S.garder_meilleurs(F, avant, datetime(2026, 12, 20, 11, tzinfo=timezone.utc), 3)
-    assert [f["statut"] for f in F] == ["retenu", "ecarte", "retenu"]     # 2 déjà joués + a = 3 ; le 21/12 a son propre quota
+def test_apprendre_seuil_prend_la_plus_haute_borne():
+    fort = _match([(2, 1)] * 8, [(1, 2)] * 8)                                      # 8 sur 8 des deux côtés
+    moyen = _match([(2, 1)] * 5 + [(0, 0)] * 3, [(1, 2)] * 5 + [(0, 0)] * 3)       # 5 sur 8
+    archive, paris, sc = {}, [], {}
+    for i in range(40):
+        mid = f"f{i}"; archive[mid] = {**fort, "match_id": mid}; paris += _cand(mid=mid); sc[mid] = (2, 1)          # les forts gagnent
+    for i in range(40):
+        mid = f"m{i}"; archive[mid] = {**moyen, "match_id": mid}; paris += _cand(mid=mid); sc[mid] = (2, 1) if i % 2 else (0, 0)   # 50 %
+    S = R.apprendre_seuil(paris, sc, SPECS, archive, {}, P, {})
+    assert S["seuil"] == 1.0 and S["paris"] == 40 and S["tous_paris"] == 80

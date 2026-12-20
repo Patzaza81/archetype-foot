@@ -1,12 +1,12 @@
-"""Pronostics des moteurs (Patrick, 20/12/2026) : « ce que chaque moteur fait de mieux », la méthode appliquée à la main le 20/12/2026.
+"""Pronostics des moteurs (Patrick, 20/12/2026) : « ce que chaque moteur fait de mieux », EXACTEMENT la procédure suivie à la main les 19 et
+20/12/2026 pour composer ses tickets (Patrick : « il faut vraiment que la création de la nouvelle page respecte intégralement la procédure »).
 
 1. Spécialités : pour chaque marché (code commun, `marches.canon`), le bilan RÉEL de chaque moteur et onglet sur ce marché : ses paris gelés
-   avant le coup d'envoi, matchs terminés, cote BetPawa de 1,26 ou plus. La meilleure source d'un marché = la plus haute borne basse de
-   l'intervalle de Wilson à 95 % (la réussite qu'on peut garantir avec ce nombre de paris : 9 sur 9 ne vaut pas 228 sur 302 par défaut).
-   Un marché n'est proposé que si la réussite réelle de sa meilleure source DÉPASSE 70 % (`reussite_min`, le seuil de Pat sélection et de
-   l'onglet Étude d'Analyse Verdict) ET si sa borne de Wilson dépasse 50 % (la majorité de paris gagnés est sûre : 1 sur 1 ou 3 sur 4 ne
-   prouvent rien) : les marchés faibles partout ne sont jamais proposés.
-2. Candidats : les pronostics à venir de la MEILLEURE source de leur marché seulement, cote de 1,26 ou plus.
+   avant le coup d'envoi, matchs terminés, cote BetPawa de 1,26 ou plus.
+2. Candidats : les pronostics gelés à venir de CHAQUE source spécialiste de leur marché (« chaque moteur a une spécialité où il excelle ») :
+   réussite réelle au-dessus de 70 % (`reussite_min`, seuil de Pat sélection et de l'onglet Étude) et borne basse de Wilson à 95 % au-dessus
+   de 50 % (majorité sûre : 1 sur 1 ne prouve rien). Un même pari proposé par plusieurs sources compte une fois (le nombre de sources n'est
+   pas un critère, Patrick 19/12/2026) ; la source affichée est celle au meilleur bilan.
 3. Règles d'ARCHETYPE déjà décidées par Patrick, appliquées au marché qu'elles concernent :
    - moins de 3,5 buts : le match doit avoir passé le filtre de l'onglet Robustes de Pat sélection (`pat_selection.robuste.filtre_moins35`,
      Patrick 14/12/2026 : l'équipe qui reçoit marque 1,4 but ou moins à domicile ET celle qui se déplace est attendue à 1,3 but ou moins) ;
@@ -14,8 +14,12 @@
      (`pat_selection.classement.decision`, règle unique de Patrick du 16/12/2026).
 4. Vérification au même lieu : le pari rejoué sur les matchs de la saison de l'équipe qui reçoit à domicile et de celle qui se déplace à
    l'extérieur. 4 matchs minimum de chaque côté (règle de Patrick du 07/11/2026). Le pari doit être passé dans la MAJORITÉ des matchs de
-   CHAQUE équipe (plus de la moitié) : un côté qui dit le contraire du pari le fait écarter.
-5. Un pari par match : celui de la source la plus sûre (borne de Wilson), puis le mieux vérifié au même lieu."""
+   CHAQUE équipe (plus de la moitié).
+5. Absents (blessés, suspendus) : lus sur FotMob pour chaque match de la page (`renseignements`, onglet suivi « moteurs ») et affichés sur la
+   carte ; FotMob ne dit pas qui est titulaire, la décision reste à Patrick.
+6. Fiabilité : classement par la part de l'équipe la MOINS favorable au même lieu (le classement « solides / fragiles » du 20/12/2026). Le
+   seuil des solides est APPRIS sur les vrais paris gelés (`apprendre_seuil` : la plus haute borne de Wilson), jamais posé à la main. Seuls
+   les solides sont proposés ; un pari par match, le plus fiable."""
 from __future__ import annotations
 
 import glob
@@ -150,54 +154,111 @@ def constat(marche: str, dom: str, ext: str, v: dict[str, dict], extra: list[str
     return t + ("" if not extra else " " + " ".join(extra))
 
 
-def evaluer(x: dict[str, Any], candidats: list[dict[str, Any]], meilleurs: dict[str, dict[str, Any]], robustes: dict[str, dict[str, Any]],
-            P: dict[str, Any], Pc: dict[str, Any]) -> dict[str, Any]:
-    """Un match : les pronostics de la meilleure source de chaque marché, passés aux règles et à la vérification au même lieu.
-    -> {"pari": le meilleur pari retenu ou None, "ecartes": [paris écartés avec la raison]}."""
-    dom, ext, mid = x["domicile"], x["exterieur"], str(x.get("match_id"))
+def specialistes(B: dict[tuple[str, str], dict[str, Any]], reussite_min: float) -> dict[tuple[str, str], dict[str, Any]]:
+    """(source, marché) -> bilan, pour CHAQUE moteur ou onglet qui excelle sur ce marché (« chaque moteur a une spécialité où il excelle ») :
+    réussite réelle au-dessus de `reussite_min` et borne de Wilson au-dessus de 50 % (majorité sûre). Pas seulement la meilleure source."""
+    return {k: b for k, b in B.items() if b["reussite"] > reussite_min + 1e-9 and b["borne"] > 0.5 + 1e-9}
+
+
+def verifier(x: dict[str, Any], c: dict[str, Any], b: dict[str, Any], robustes: dict[str, dict[str, Any]], P: dict[str, Any],
+             Pc: dict[str, Any], H: list[dict] | None = None, A: list[dict] | None = None) -> dict[str, Any]:
+    """Un pronostic d'une source spécialiste passé aux étapes 3 et 4 : règles d'ARCHETYPE du marché, puis vérification au même lieu.
+    -> le pari avec `raison` (None s'il passe), `regles`, `meme_lieu`, `meme_lieu_min` (part de l'équipe la moins favorable)."""
+    dom, ext, mid, mk = x["domicile"], x["exterieur"], str(x.get("match_id")), c["marche"]
+    H = matchs_au_lieu(x, "equipe_dom", True) if H is None else H
+    A = matchs_au_lieu(x, "equipe_ext", False) if A is None else A
+    pari = {"marche": mk, "libelle": MK.libelle(mk, dom, ext), "famille": MK.famille(mk), "cote": c["cote"], "source": c["source"],
+            "bilan_source": {k: b[k] for k in ("gagnes", "paris", "reussite", "borne", "du", "au")}}
+    regles = [r for r in (regle_classement(x, mk, Pc), regle_moins35(mid, mk, robustes)) if r]
+    v = MK.au_meme_lieu(mk, H, A)
+    pari.update(regles=regles, meme_lieu=v, raison=None)
+    refus = [r for r in regles if not r["passe"]]
+    if refus:
+        pari["raison"] = f"règle « {refus[0]['regle']} » non remplie" + (f" ({refus[0]['raison']})" if refus[0].get("raison") else "")
+    elif v["dom"]["joues"] < P["n_min_lieu"] or v["ext"]["joues"] < P["n_min_lieu"]:
+        pari["raison"] = f"moins de {P['n_min_lieu']} matchs au même lieu ({v['dom']['joues']} et {v['ext']['joues']})"
+    elif not (v["dom"]["passe"] * 2 > v["dom"]["joues"] and v["ext"]["passe"] * 2 > v["ext"]["joues"]):
+        pari["raison"] = (f"la majorité des matchs ne va pas dans le sens du pari ({v['dom']['passe']}/{v['dom']['joues']} à domicile, "
+                          f"{v['ext']['passe']}/{v['ext']['joues']} à l'extérieur)")
+    if v["dom"]["joues"] and v["ext"]["joues"]:
+        pari["meme_lieu_min"] = round(min(v["dom"]["passe"] / v["dom"]["joues"], v["ext"]["passe"] / v["ext"]["joues"]), 4)
+    return pari
+
+
+def evaluer(x: dict[str, Any], candidats: list[dict[str, Any]], specs: dict[tuple[str, str], dict[str, Any]], robustes: dict[str, dict[str, Any]],
+            P: dict[str, Any], Pc: dict[str, Any], seuil: float | None = None) -> dict[str, Any]:
+    """Un match, la procédure complète (étapes 2 à 6 de l'en-tête).
+    -> {"pari": le pari solide retenu ou None, "autres": autres pronostics solides, "fragiles": pronostics qui passent tout sauf le seuil de
+    fiabilité, "ecartes": pronostics écartés avec la raison}."""
+    dom, ext = x["domicile"], x["exterieur"]
+    seuil = P.get("seuil_solide") if seuil is None else seuil
     H, A = matchs_au_lieu(x, "equipe_dom", True), matchs_au_lieu(x, "equipe_ext", False)
-    retenus, ecartes, vus = [], [], set()
-    for c in candidats:
-        mk = c["marche"]
-        best = meilleurs.get(mk)
-        if not best or best["source"] != c["source"] or mk in vus:
+    par_marche: dict[str, tuple[dict, dict]] = {}
+    for c in candidats:                                       # étape 2 : sources spécialistes du marché, cote 1,26 ou plus
+        b = specs.get((c["source"], c["marche"]))
+        if not b or c["cote"] is None or c["cote"] < P["cote_min"] - 1e-9:
             continue
-        vus.add(mk)
-        if c["cote"] is None or c["cote"] < P["cote_min"] - 1e-9:
-            continue
-        pari = {"marche": mk, "libelle": MK.libelle(mk, dom, ext), "famille": MK.famille(mk), "cote": c["cote"], "source": c["source"],
-                "bilan_source": {k: best["bilan"][k] for k in ("gagnes", "paris", "reussite", "borne", "du", "au")}}
-        regles = [r for r in (regle_classement(x, mk, Pc), regle_moins35(mid, mk, robustes)) if r]
-        v = MK.au_meme_lieu(mk, H, A)
-        pari.update(regles=regles, meme_lieu=v)
-        raison = None
-        refus = [r for r in regles if not r["passe"]]
-        if refus:
-            raison = f"règle « {refus[0]['regle']} » non remplie" + (f" ({refus[0]['raison']})" if refus[0].get("raison") else "")
-        elif v["dom"]["joues"] < P["n_min_lieu"] or v["ext"]["joues"] < P["n_min_lieu"]:
-            raison = f"moins de {P['n_min_lieu']} matchs au même lieu ({v['dom']['joues']} et {v['ext']['joues']})"
-        elif not (v["dom"]["passe"] * 2 > v["dom"]["joues"] and v["ext"]["passe"] * 2 > v["ext"]["joues"]):
-            raison = (f"la majorité des matchs ne va pas dans le sens du pari ({v['dom']['passe']}/{v['dom']['joues']} à domicile, "
-                      f"{v['ext']['passe']}/{v['ext']['joues']} à l'extérieur)")
-        if raison:
+        o = par_marche.get(c["marche"])
+        if o is None or (b["borne"], b["paris"]) > (o[1]["borne"], o[1]["paris"]):   # même pari chez plusieurs sources : une seule fois,
+            par_marche[c["marche"]] = (c, b)                                           # celle au meilleur bilan (le nombre ne compte pas)
+    solides, fragiles, ecartes = [], [], []
+    for c, b in par_marche.values():
+        pari = verifier(x, c, b, robustes, P, Pc, H, A)
+        raison = pari.pop("raison")
+        if raison is not None:
             ecartes.append({**pari, "raison": raison})
             continue
         extra = []
-        for r in regles:
+        for r in pari["regles"]:
             if r["regle"] == "avance au classement":
                 extra.append(f"Avance au classement : {r['avance']:+.1f} point par match pour l'équipe soutenue (il en faut {r['avance_min']:+.1f}).".replace(".", ","))
             else:
                 extra.append(f"Filtre de Robustes passé : {dom} marque {r['dom_marque']} but par match à domicile, {ext} est attendu à {r['ext_attendus']} but.".replace(".", ","))
-        pari["constat"] = constat(mk, dom, ext, v, extra)
-        pari["meme_lieu_min"] = round(min(v["dom"]["passe"] / v["dom"]["joues"], v["ext"]["passe"] / v["ext"]["joues"]), 4)
-        retenus.append(pari)
-    retenus.sort(key=lambda p: (-p["bilan_source"]["borne"], -p["meme_lieu_min"], -p["bilan_source"]["paris"]))
-    return {"pari": retenus[0] if retenus else None, "autres": retenus[1:3], "ecartes": ecartes}
+        pari["constat"] = constat(c["marche"], dom, ext, pari["meme_lieu"], extra)
+        (solides if seuil is None or pari["meme_lieu_min"] >= seuil - 1e-9 else fragiles).append(pari)
+    cle = lambda p: (-p["meme_lieu_min"], -p["bilan_source"]["borne"], -p["bilan_source"]["paris"])   # étape 6 : le plus fiable d'abord
+    solides.sort(key=cle); fragiles.sort(key=cle)
+    return {"pari": solides[0] if solides else None, "autres": solides[1:3], "fragiles": fragiles, "ecartes": ecartes}
 
 
-def contexte(maintenant: datetime | None = None, P: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Tout ce qu'il faut pour évaluer les matchs : pronostics gelés, scores, spécialités, meilleures sources, filtre de Robustes."""
-    P = P or charger()
+def apprendre_seuil(paris: list[dict[str, Any]], sc: dict[str, tuple[int, int]], specs: dict[tuple[str, str], dict[str, Any]],
+                    archive: dict[str, dict[str, Any]], robustes: dict[str, dict[str, Any]], P: dict[str, Any], Pc: dict[str, Any]) -> dict[str, Any]:
+    """Étape 6, seuil de fiabilité APPRIS sur les vrais paris gelés (aucune constante posée à la main) : tous les pronostics gelés des sources
+    spécialistes, matchs terminés, qui passent les étapes 2 à 4 (un par match et par marché). Pour chaque seuil possible sur la part de
+    l'équipe la moins favorable au même lieu, la réussite réelle des paris au-dessus ; seuil retenu = la plus haute borne de Wilson."""
+    vus: dict[tuple[str, str], tuple[dict, dict]] = {}
+    for c in paris:
+        b = specs.get((c["source"], c["marche"]))
+        if not b or c["match_id"] not in sc or c["match_id"] not in archive or c["cote"] is None or c["cote"] < P["cote_min"] - 1e-9:
+            continue
+        k = (c["match_id"], c["marche"]); o = vus.get(k)
+        if o is None or (b["borne"], b["paris"]) > (o[1]["borne"], o[1]["paris"]):
+            vus[k] = (c, b)
+    obs = []
+    for (mid, mk), (c, b) in vus.items():
+        pari = verifier(archive[mid], c, b, robustes, P, Pc)
+        g = MK.gagne(mk, *sc[mid])
+        if pari["raison"] is None and g is not None:
+            obs.append((pari["meme_lieu_min"], bool(g), mid, str(c.get("coup_d_envoi_utc") or "")[:10]))
+    if not obs:
+        return {"seuil": None, "paris": 0}
+    meilleur = None
+    for t in sorted({o[0] for o in obs}):
+        B = [o[1] for o in obs if o[0] >= t - 1e-9]
+        w = wilson(sum(B), len(B))
+        if meilleur is None or w > meilleur["borne"] + 1e-12:
+            meilleur = {"seuil": t, "paris": len(B), "gagnes": sum(B), "borne": round(w, 4), "reussite": round(sum(B) / len(B), 4)}
+    tous = [o[1] for o in obs]
+    au_dessus = [o for o in obs if o[0] >= meilleur["seuil"] - 1e-9]
+    jours = sorted(o[3] for o in obs if o[3])
+    meilleur.update(matchs=len({o[2] for o in au_dessus}), tous_paris=len(tous), tous_gagnes=sum(tous), tous_reussite=round(sum(tous) / len(tous), 4),
+                    tous_matchs=len({o[2] for o in obs}), du=jours[0] if jours else None, au=jours[-1] if jours else None)
+    return meilleur
+
+
+def contexte(maintenant: datetime | None = None, P: dict[str, Any] | None = None, archive: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Tout ce qu'il faut pour évaluer les matchs : pronostics gelés, scores, spécialités, sources spécialistes, filtre de Robustes, seuil appris."""
+    P = dict(P or charger())
     paris = SRC.tous()
     sc = scores()
     B = specialites(paris, sc, P["cote_min"])
@@ -205,6 +266,12 @@ def contexte(maintenant: datetime | None = None, P: dict[str, Any] | None = None
         V = json.load(f)["variantes"]
     Pc = V["classement"] if isinstance(V, dict) else next(v for v in V if v.get("cle") == "classement")
     maintenant = maintenant or datetime.now(timezone.utc)
-    actives = {(p["source"], p["marche"]) for p in paris if p["match_id"] not in sc and (SRC._t(p["coup_d_envoi_utc"]) or maintenant) > maintenant}
-    return {"P": P, "paris": paris, "scores": sc, "specialites": B, "meilleurs": meilleures(B, actives, P["reussite_min"]), "robustes": robustes_moins35(), "Pc": Pc,
-            "maintenant": maintenant}
+    specs = specialistes(B, P["reussite_min"])
+    rob = robustes_moins35()
+    if archive is None:
+        from pat_selection.suivi import charger_archive
+        archive = charger_archive()
+    S = apprendre_seuil(paris, sc, specs, archive, rob, P, Pc)
+    P["seuil_solide"] = S["seuil"]
+    return {"P": P, "paris": paris, "scores": sc, "specialites": B, "specs": specs, "robustes": rob, "Pc": Pc, "seuil": S,
+            "archive": archive, "maintenant": maintenant}
