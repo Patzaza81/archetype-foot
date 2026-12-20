@@ -176,9 +176,10 @@ def specialistes(B: dict[tuple[str, str], dict[str, Any]], reussite_min: float,
 
 
 def exclu(marche: str, P: dict[str, Any]) -> bool:
-    """Marché écarté par Patrick, seul ou dans un combiné (« pas de match nul + moins de 4,5 » est écarté avec « pas de match nul »)."""
-    ex = set(P.get("marches_exclus") or [])
-    return marche in ex or any(m in ex for m in marche.split("&"))
+    """Marché écarté par Patrick, seul ou dans un combiné (« pas de match nul + moins de 4,5 » est écarté avec « pas de match nul ») ;
+    `prefixes_exclus` : familles entières (« hcp_ » : handicaps ±1,5, Patrick 20/12/2026 : introuvables sur sa page BetPawa)."""
+    ex, pre = set(P.get("marches_exclus") or []), tuple(P.get("prefixes_exclus") or [])
+    return marche in ex or any(m in ex or (pre and m.startswith(pre)) for m in marche.split("&"))
 
 
 def choisir_sources(B: dict[tuple[str, str], dict[str, Any]], P: dict[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:

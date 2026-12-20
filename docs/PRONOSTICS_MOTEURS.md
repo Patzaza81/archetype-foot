@@ -42,13 +42,16 @@ contre 63,8 à 64,8 % pour tous les pronostics ; le seuil au même lieu ajoute 1
   chiffres non cohérents à l'onglet Catégories ») : dans l'étude de la version c, le plus de 1,5 venait surtout du verdict TIENT (39/56) et de
   l'onglet +1,5 (4/5), la meilleure source changeant de jour en jour ; sur les 29 plus de 1,5 de Catégories, l'étude n'en gardait que 10
   (7/10), et 18 des 19 qu’elle écartait avaient gagné. Maintenant : exactement les 25 sur 29 de l'onglet.
-- Bilan de la page depuis la version 2026-12-20d.
+- Version 2026-12-20e (Patrick, 20/12/2026 : « les marchés handicap +1,5 buts n'existent pas ») : handicaps écartés (`prefixes_exclus` = « hcp_ »).
+  Ils venaient de Sigma et du Selector (clés BetPawa `handicap_-1.5|exterieur` et `handicap_1.5|domicile`, lues sous le titre « 2-Way
+  Handicap | Full Time » de betpawa.cm, `parse_betpawa_playwright.py`) ; Patrick ne les trouve pas sur sa page BetPawa.
+- Bilan de la page depuis la version 2026-12-20e.
 
 ## Étude sur les matchs déjà joués (Patrick, 20/12/2026)
 `python -m moteur_moteurs.etude` -> `docs/moteurs_etude.json`. RECONSTITUTION jour par jour, jamais comptée comme bilan réel : pour chaque
 jour J, la source la plus sûre de chaque marché et le seuil sont appris sur les seuls matchs joués avant J, puis la procédure choisit parmi
-les pronostics gelés pour J (match reporté : son dernier coup d'envoi seulement). Version d, 20/12/2026 : 394 sur 558 paris gagnés
-(70,6 %, 558 matchs, du 08/11 au 19/12/2026), semaines de 61,1 % à 84,7 % (la première, 4/12, sans recul), cote moyenne 1,35,
+les pronostics gelés pour J (match reporté : son dernier coup d'envoi seulement). Version e, 20/12/2026 : 386 sur 547 paris gagnés
+(70,6 %, 547 matchs, du 08/11 au 19/12/2026), semaines de 61,1 % à 84,7 % (la première, 4/12, sans recul), cote moyenne 1,35,
 rendement −5,5 %. Plus de 1,5 buts 25/29, X1 + moins de 4,5 27/32, X2 + moins de 4,5 11/13, moins de 3,5 7/7 ; points faibles :
 l'équipe qui se déplace marque (33/53), l'équipe qui reçoit marque (60/90), l'équipe qui reçoit moins de 2,5 buts (56/84).
 

@@ -1,11 +1,11 @@
 {
-  "version": "2026-12-20d",
+  "version": "2026-12-20e",
   "libelle": "Pronostics des moteurs",
   "cote_min": 1.26,
   "n_min_lieu": 4,
   "reussite_min": 0.7,
-  "regle": "Patrick, 20/12/2026 : la procédure suivie à la main pour ses tickets des 19 et 20/12. Candidats = pronostics gelés de LA source la plus sûre de chaque marché (plus haute borne de Wilson, réussite réelle > 70 %), comptée à sa propre cote (1,24 pour le plus de 1,5 buts de Catégories) ; règles d'ARCHETYPE (filtre −3,5 de Robustes, avance au classement +1,0 pour X1/X2 et combinés X1) ; même lieu : 4 matchs minimum et majorité pour chaque équipe ; absents FotMob affichés ; seuls les solides : part de l'équipe la moins favorable au même lieu au-dessus du seuil appris sur les vrais paris gelés ; un pari par match, le plus fiable. Marchés écartés (Patrick, 20/12/2026) : plus de 2,5 buts, les deux équipes marquent, pas de match nul. Plus de 1,5 buts : l'onglet Catégories tel quel (sans nouvelle vérification), prioritaire sur son match.",
-  "bilan_depuis_version": "2026-12-20d",
+  "regle": "Patrick, 20/12/2026 : la procédure suivie à la main pour ses tickets des 19 et 20/12. Candidats = pronostics gelés de LA source la plus sûre de chaque marché (plus haute borne de Wilson, réussite réelle > 70 %), comptée à sa propre cote (1,24 pour le plus de 1,5 buts de Catégories) ; règles d'ARCHETYPE (filtre −3,5 de Robustes, avance au classement +1,0 pour X1/X2 et combinés X1) ; même lieu : 4 matchs minimum et majorité pour chaque équipe ; absents FotMob affichés ; seuls les solides : part de l'équipe la moins favorable au même lieu au-dessus du seuil appris sur les vrais paris gelés ; un pari par match, le plus fiable. Marchés écartés (Patrick, 20/12/2026) : plus de 2,5 buts, les deux équipes marquent, pas de match nul, handicaps. Plus de 1,5 buts : l'onglet Catégories tel quel (sans nouvelle vérification), prioritaire sur son match.",
+  "bilan_depuis_version": "2026-12-20e",
   "cote_min_marche": {
     "total_plus_1.5": 1.24
   },
@@ -16,5 +16,8 @@
   ],
   "tels_quels": {
     "total_plus_1.5": "Analyse Verdict – onglet Catégories"
-  }
+  },
+  "prefixes_exclus": [
+    "hcp_"
+  ]
 }

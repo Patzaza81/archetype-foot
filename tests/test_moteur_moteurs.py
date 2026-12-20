@@ -127,9 +127,10 @@ def test_apprendre_seuil_prend_la_plus_haute_borne():
 
 @pytest.mark.parametrize("marche, attendu", [
     ("12", True), ("total_plus_2.5", True), ("btts_oui", True), ("12&total_moins_4.5", True), ("1N&btts_oui", True),   # écartés (Patrick, 20/12)
-    ("total_plus_1.5", False), ("1N&total_moins_4.5", False), ("total_moins_3.5", False)])
+    ("hcp_ext_+1.5", True), ("hcp_dom_+1.5", True),                                                                  # handicaps (20/12)
+    ("total_plus_1.5", False), ("1N&total_moins_4.5", False), ("total_moins_3.5", False), ("N2", False)])
 def test_marches_exclus(marche, attendu):
-    assert R.exclu(marche, {"marches_exclus": ["total_plus_2.5", "btts_oui", "12"]}) is attendu
+    assert R.exclu(marche, {"marches_exclus": ["total_plus_2.5", "btts_oui", "12"], "prefixes_exclus": ["hcp_"]}) is attendu
 
 
 def test_plus15_de_categories_pris_tel_quel_et_prioritaire():

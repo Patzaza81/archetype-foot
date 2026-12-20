@@ -177,7 +177,7 @@ function pmMethode(d) {
     `<li><b>5. Les plus fiables seulement</b> : c'est l'équipe la moins favorable qui classe le pari. Il doit avoir gagné dans au moins ${ptPct(S.seuil)} de ses matchs. ` +
     (S.paris ? `Ce seuil est appris sur les vrais paris gelés de la procédure : au-dessus, ${sur(S.gagnes, S.paris)} ont gagné (${ptPct(S.reussite, 1)}, ${ptE(S.matchs)} matchs) contre ${ptPct(S.tous_reussite, 1)} pour tous (${sur(S.tous_gagnes, S.tous_paris)}), du ${ptE(ptJourLong(S.du))} au ${ptE(ptJourLong(S.au))}.` : "") + `</li>` +
     `<li><b>Plus de 1,5 buts</b> : celui de l'onglet Catégories, pris tel quel (cote 1,24 ou plus), prioritaire sur son match.</li>` +
-    `<li><b>Marchés écartés</b> : plus de 2,5 buts, les deux équipes marquent, pas de match nul (seuls ou combinés).</li>` +
+    `<li><b>Marchés écartés</b> : plus de 2,5 buts, les deux équipes marquent, pas de match nul, handicaps (seuls ou combinés).</li>` +
     `<li><b>Cote</b> : cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
   return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun pronostic pour l'instant</b>${intro}</div>`;
 }
