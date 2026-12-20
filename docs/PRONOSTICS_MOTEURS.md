@@ -23,6 +23,10 @@ bilan RÉEL et ne garde que ses pronostics.
      à l'extérieur (4 matchs minimum chacune, règle de Patrick) ; il doit avoir gagné dans la majorité des matchs de CHAQUE équipe.
 5. **Un pari par match** : le pari retenu de la source à la plus haute borne (puis meilleur accord au même lieu). Deux autres pronostics
    qui passent sont affichés sous « Autres ».
+6. **Les meilleurs seulement** (Patrick, 20/12/2026 : « c'était censé être les meilleurs ») : par jour et par marché, les 3 meilleurs
+   (`par_marche_jour`, méthode du 20/12 : « les 3 meilleurs de chaque marché »), classés par l'accord au même lieu de l'équipe la moins
+   favorable, puis des deux équipes ensemble, puis le bilan de la source (`suivi.garder_meilleurs`). Les matchs déjà commencés comptent
+   dans les 3 ; les autres pronostics sont gelés « ecarte » avec la raison.
 
 Chaque carte montre la justification : bilan réel de la source, résultats au même lieu, buts marqués et encaissés des deux équipes, règles
 passées, puis la carte d'Analyse Verdict du match (tableau des deux équipes, derniers matchs).

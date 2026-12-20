@@ -140,7 +140,8 @@ function pmMethode(d) {
     `<details class="mp-det"><summary>Les vérifications de chaque pronostic</summary><ul class="el-regle">` +
     `<li><b>Règles d'ARCHETYPE</b> : un moins de 3,5 buts doit passer le filtre de l'onglet Robustes ; une double chance X1 ou X2 (et X1 combiné) demande +1,0 point par match d'avance au classement.</li>` +
     `<li><b>Au même lieu</b> : le pari est rejoué sur les matchs de la saison de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur (${ptE(P.n_min_lieu)} matchs au moins chacune). Il doit avoir gagné dans la majorité des matchs de <b>chaque</b> équipe.</li>` +
-    `<li><b>Un pari par match</b> : celui de la source la plus sûre. Cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
+    `<li><b>Un pari par match</b> : celui de la source la plus sûre. Cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li>` +
+    `<li><b>Les ${ptE(P.par_marche_jour)} meilleurs de chaque marché, chaque jour</b> : classés par l'accord au même lieu des deux équipes.</li></ul></details>`;
   return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun pronostic pour l'instant</b>${intro}</div>`;
 }
 function pmChiffres(d) {

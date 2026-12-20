@@ -34,6 +34,34 @@ def fiche(x: dict[str, Any], e: dict[str, Any], P: dict[str, Any]) -> dict[str, 
             "paris": [p] if p else [], "autres": e.get("autres") or [], "ecartes": e.get("ecartes") or [], "version": P.get("version")}
 
 
+def force(p: dict[str, Any]) -> tuple:
+    """Rang d'un pari dans son marché : accord au même lieu de l'équipe la moins favorable, puis des deux équipes ensemble, puis bilan de la source."""
+    v = p["meme_lieu"]
+    ensemble = (v["dom"]["passe"] + v["ext"]["passe"]) / max(1, v["dom"]["joues"] + v["ext"]["joues"])
+    return (p.get("meme_lieu_min") or 0, ensemble, p["bilan_source"]["borne"])
+
+
+def garder_meilleurs(fiches: list[dict[str, Any]], dernier: dict[str, dict[str, Any]], maintenant: datetime, n: int) -> None:
+    """Les `n` meilleurs pronostics de chaque marché et de chaque jour (méthode du 20/12/2026 : « les 3 meilleurs de chaque marché ») ;
+    les autres passent « ecarte » (raison gardée). Les matchs déjà commencés et retenus de ce jour et de ce marché comptent dans les `n`."""
+    pris: dict[tuple[str, str], int] = {}
+    for mid, f in dernier.items():
+        ko = _ko(f.get("coup_d_envoi_utc"))
+        if f.get("statut") == "retenu" and ko is not None and ko <= maintenant:
+            k = (f["jour"], f["paris"][0]["marche"]); pris[k] = pris.get(k, 0) + 1
+    groupes: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for f in fiches:
+        if f["statut"] == "retenu":
+            groupes.setdefault((f["jour"], f["paris"][0]["marche"]), []).append(f)
+    for k, L in groupes.items():
+        L.sort(key=lambda f: force(f["paris"][0]), reverse=True)
+        for i, f in enumerate(L):
+            if i >= n - pris.get(k, 0):
+                p = f["paris"][0]
+                f["ecartes"] = [{**p, "raison": f"hors des {n} meilleurs pronostics du marché ce jour-là"}] + f["ecartes"]
+                f["autres"], f["paris"], f["statut"] = [], [], "ecarte"
+
+
 def _cle(f: dict[str, Any]) -> str:
     return json.dumps([f["statut"], [(p["marche"], p["cote"], p["source"]) for p in f["paris"]], f.get("version")])
 
@@ -71,6 +99,8 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         if f["statut"] != "retenu" and mid not in dernier:
             continue
         fiches.append(f)
+    garder_meilleurs(fiches, dernier, maintenant, P["par_marche_jour"])
+    fiches = [f for f in fiches if f["statut"] == "retenu" or f["match_id"] in dernier]
     cartes = {} if cartes is None else cartes
     nouveaux = []
     for f in fiches:
@@ -167,7 +197,7 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     familles = ["Buts du match", "Buts d'une équipe", "Résultat et double chance", "Combinés"]
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
-           "parametres": {k: C["P"][k] for k in ("version", "libelle", "cote_min", "n_min_lieu", "reussite_min", "regle")},
+           "parametres": {k: C["P"][k] for k in ("version", "libelle", "cote_min", "n_min_lieu", "reussite_min", "par_marche_jour", "regle")},
            "familles": [k for k in familles if any(p["famille"] == k for L in (a_venir, en_cours, reglees) for f in L for p in f["paris"])],
            "specialites": table_specialites(C), "bilan": bilan(lignes),
            "a_venir": sorted(a_venir, key=tri), "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}

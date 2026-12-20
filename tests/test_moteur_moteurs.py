@@ -83,3 +83,30 @@ def test_evaluer_ecarte(x, cand, motif):
     assert e["pari"] is None
     if motif:
         assert motif in e["ecartes"][0]["raison"]
+
+
+from datetime import datetime, timezone
+
+from moteur_moteurs import suivi as S
+
+
+def _fiche(mid, marche, passe_dom, passe_ext, jour="2026-12-20", ko="2026-12-20T15:00:00Z"):
+    v = {"dom": {"passe": passe_dom, "joues": 8}, "ext": {"passe": passe_ext, "joues": 8}}
+    p = {"marche": marche, "meme_lieu": v, "meme_lieu_min": min(passe_dom, passe_ext) / 8, "bilan_source": {"borne": 0.7}}
+    return {"match_id": mid, "jour": jour, "coup_d_envoi_utc": ko, "statut": "retenu", "paris": [p], "autres": [], "ecartes": []}
+
+
+def test_garder_les_3_meilleurs_du_marche():
+    F = [_fiche("a", "12", 8, 8), _fiche("b", "12", 7, 7), _fiche("c", "12", 6, 8), _fiche("d", "12", 5, 8), _fiche("e", "12", 5, 5),
+         _fiche("f", "total_moins_3.5", 5, 5)]
+    S.garder_meilleurs(F, {}, datetime(2026, 12, 20, 9, tzinfo=timezone.utc), 3)
+    gardes = {f["match_id"] for f in F if f["statut"] == "retenu"}
+    assert gardes == {"a", "b", "c", "f"}                                 # 3 sur « 12 », le seul « moins de 3,5 » reste
+    assert all("hors des 3 meilleurs" in f["ecartes"][0]["raison"] for f in F if f["statut"] == "ecarte")
+
+
+def test_garder_compte_les_matchs_deja_commences():
+    avant = {"z": _fiche("z", "12", 8, 8, ko="2026-12-20T10:00:00Z"), "y": _fiche("y", "12", 8, 8, ko="2026-12-20T10:00:00Z")}
+    F = [_fiche("a", "12", 8, 8), _fiche("b", "12", 7, 7), _fiche("c", "12", 7, 6, jour="2026-12-21")]
+    S.garder_meilleurs(F, avant, datetime(2026, 12, 20, 11, tzinfo=timezone.utc), 3)
+    assert [f["statut"] for f in F] == ["retenu", "ecarte", "retenu"]     # 2 déjà joués + a = 3 ; le 21/12 a son propre quota
