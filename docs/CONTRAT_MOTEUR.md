@@ -71,3 +71,7 @@ ne compte pas pour un marché de corners.
 `divisions.<CODE>.competition_matchendirect` et `divisions.<CODE>.equipes.<nom Football-Data>` =
 `{matchendirect, preuves, similarite_nom}` ; listes `ambigues` et `non_resolues`. Un nom Matchendirect n'est relié qu'à
 une seule équipe par division (vérifié).
+
+## Rapport du contrôle (20/12/2026)
+
+`python contrat_moteur.py --verifier --rapport` écrit `data/controles/contrat_moteur.json` : `verifie_le`, `conforme`, `dernier_controle_conforme`, `ecarts` (50 au plus par fichier), `nb_ecarts`. Le contrat lui-même ne change pas (`VERSION_CONTRAT` = 1) : les lignes Football-Data incohérentes sont nettoyées en amont par `assemblage_equipes.statistiques_coherentes` (voir `docs/CLAUDE_DATA.md`).

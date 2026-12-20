@@ -75,7 +75,9 @@ jobs:
       # ne sont pas conformes, on remet la version précédente (conforme) : le moteur ne lit jamais un fichier cassé.
       - name: Vérifier le contrat de transmission au moteur
         run: |
-          if ! python contrat_moteur.py --verifier; then
+          # 20/12/2026 (Patrick) : le contrôle écrit son rapport (data/controles/contrat_moteur.json, repris dans
+          # etat_systeme.json) et une erreur visible dans le résumé de l'exécution : un contrat rompu ne passe plus en silence.
+          if ! python contrat_moteur.py --verifier --rapport; then
             echo "Contrat rompu : on conserve la version précédente de l'assemblage et des correspondances."
             git checkout -- data/assemblage data/correspondances 2>/dev/null || true
           fi

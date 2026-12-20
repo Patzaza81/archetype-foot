@@ -261,8 +261,71 @@ def _equipe_du_cache(cle, divisions):
     return None
 
 
+# CORRECTIF 20/12/2026 (Patrick) : une ligne Football-Data aux statistiques décalées (Atromitos – AEK du 16/12/2026 :
+# cartons rouges = 6,25, xG = 10, 14 tirs cadrés pour 1 tir) faisait refuser TOUT l'assemblage par le contrat (A5) et le
+# workflow remettait chaque nuit, sans le dire, la version du 16/12. Désormais on garde le score de la ligne et on efface
+# seulement ses statistiques incohérentes. Contrôles de structure seulement (aucun seuil choisi à la main) : un compte
+# (tirs, tirs cadrés, corners, fautes, cartons) est un entier positif ou nul, un tir cadré est un tir, et un tir vaut au
+# plus 1 xG ; la mi-temps : entiers positifs ou nuls, au plus le score final.
+STATS_COMPTES = ("home_shots", "away_shots", "home_shots_on_target", "away_shots_on_target", "home_corners", "away_corners",
+                 "home_fouls", "away_fouls", "home_yellow_cards", "away_yellow_cards", "home_red_cards", "away_red_cards")
+STATS_XG = ("home_xg", "away_xg")
+STATS_MI_TEMPS = ("half_time_home_goals", "half_time_away_goals")
+
+
+def _entier(v):
+    """Entier positif ou nul (un flottant entier comme 2.0 devient 2) ; None si absent ; False si invalide."""
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return False
+    if isinstance(v, int):
+        return v if v >= 0 else False
+    if isinstance(v, float) and v.is_integer() and v >= 0:
+        return int(v)
+    return False
+
+
+def statistiques_coherentes(m):
+    """(ligne nettoyée, statistiques gardées ?, mi-temps gardée ?) pour une ligne Football-Data normalisée.
+    Statistiques incohérentes -> tirs, corners, fautes, cartons et xG à None ; mi-temps incohérente -> mi-temps à None.
+    Le score final n'est jamais touché."""
+    m = dict(m)
+    ok = True
+    for c in STATS_COMPTES:
+        v = _entier(m.get(c))
+        if v is False:
+            ok = False
+        else:
+            m[c] = v
+    for cote in ("home", "away"):
+        tirs, cadres, xg = m.get(f"{cote}_shots"), m.get(f"{cote}_shots_on_target"), m.get(f"{cote}_xg")
+        if ok and isinstance(tirs, int) and isinstance(cadres, int) and cadres > tirs:
+            ok = False
+        if xg is not None:
+            if isinstance(xg, bool) or not isinstance(xg, (int, float)) or xg < 0:
+                ok = False
+            elif ok and isinstance(tirs, int) and xg > tirs:
+                ok = False
+    if not ok:
+        for c in STATS_COMPTES + STATS_XG:
+            m[c] = None
+    mt = True
+    ht = [_entier(m.get(c)) for c in STATS_MI_TEMPS]
+    ft = [m.get("full_time_home_goals"), m.get("full_time_away_goals")]
+    if any(v is False for v in ht) or any(isinstance(h, int) and isinstance(f, int) and h > f for h, f in zip(ht, ft)):
+        mt = False
+        for c in STATS_MI_TEMPS:
+            m[c] = None
+    else:
+        for c, v in zip(STATS_MI_TEMPS, ht):
+            m[c] = v
+    return m, ok, mt
+
+
 def _match_fd_vu_equipe(m, nom_fd):
     dom = m["home_team"] == nom_fd
+    m, _, _ = statistiques_coherentes(m)
     g = lambda cle_dom, cle_ext: m.get(cle_dom if dom else cle_ext)
     return {"date": m["date"], "domicile": dom, "adversaire": m["away_team"] if dom else m["home_team"],
             "buts_marques": g("full_time_home_goals", "full_time_away_goals"),
@@ -297,7 +360,12 @@ def assemble(cache, fd, divisions, saison_fd=None):
         lien = _equipe_du_cache(cle, divisions)
         if lien:
             div, nom_fd, nom_med = lien
-            base = [_match_fd_vu_equipe(m, nom_fd) for m in fd_par_equipe.get((div, nom_fd), [])]
+            lignes_fd = fd_par_equipe.get((div, nom_fd), [])
+            base = [_match_fd_vu_equipe(m, nom_fd) for m in lignes_fd]
+            for m in lignes_fd:                      # compté par équipe (un match de deux équipes suivies compte deux fois)
+                _, ok_stats, ok_mt = statistiques_coherentes(m)
+                bilan["statistiques_football_data_effacees"] += 0 if ok_stats else 1
+                bilan["mi_temps_football_data_effacees"] += 0 if ok_mt else 1
             dates_fd = [_date(x["date"]) for x in base]
             ajout, sans_date = [], 0
             for x in med:

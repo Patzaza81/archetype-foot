@@ -109,6 +109,7 @@ function afficheEtatSysteme(etat) {
   if (etat.selection_intelligence && Object.keys(etat.selection_intelligence).length) racine.appendChild(construitBlocIntelligenceSelection(etat.selection_intelligence));
   if (window.__controleSaisons) racine.insertBefore(construitBlocControleSaisons(window.__controleSaisons), racine.firstChild);
   if (window.__controleFootballData) racine.insertBefore(construitBlocControleFootballData(window.__controleFootballData), racine.firstChild);
+  if (window.__controleContrat) racine.insertBefore(construitBlocContratMoteur(window.__controleContrat), racine.firstChild);
 }
 
 fetch(`etat_systeme.json?_=${Date.now()}`)
@@ -187,5 +188,33 @@ fetch(`data/controles/football_data.json?_=${Date.now()}`)
     const ancien = document.getElementById("bloc-controle-football-data");
     if (ancien) ancien.remove();
     racine.insertBefore(construitBlocControleFootballData(rapport), racine.firstChild);
+  })
+  .catch((e) => console.error(e));
+
+
+/* AJOUT 20/12/2026 (Patrick) — contrôle du contrat moteur (contrat_moteur.py --verifier --rapport, workflow journal.yml).
+   Un contrat rompu ne passe plus en silence : la page dit que l'assemblage du jour a été refusé et pourquoi. Bloc indépendant. */
+function construitBlocContratMoteur(rapport) {
+  const div = document.createElement("section");
+  div.className = "bloc-systeme";
+  div.id = "bloc-contrat-moteur";
+  const ok = rapport.conforme === true;
+  const ecarts = Object.entries(rapport.ecarts || {}).flatMap(([nom, L]) => (L || []).map((x) => `<li>${echappeHtmlSysteme(nom)} : ${echappeHtmlSysteme(x)}</li>`)).join("");
+  div.innerHTML = `<h2>Contrôle du contrat moteur</h2>
+    <p style="margin:0 0 9px;font-size:12.5px;color:var(--text-secondary)">Chaque nuit, les historiques des équipes (assemblage) et les correspondances de noms sont vérifiés avant d'être donnés aux moteurs. Contrôle du ${echappeHtmlSysteme(rapport.verifie_le || "—")}.</p>
+    <p style="margin:0 0 6px;font-weight:600;color:${ok ? "var(--green)" : "var(--red)"}">${ok ? "Conforme : les données du jour sont utilisées."
+      : "REFUSÉ : les données du jour ne sont pas utilisées, celles de la veille sont conservées. Dernier contrôle conforme : " + echappeHtmlSysteme(rapport.dernier_controle_conforme || "inconnu") + "."}</p>` +
+    (ecarts ? `<ul style="margin:6px 0 0 18px;font-size:12.5px">${ecarts}</ul>` : "");
+  return div;
+}
+
+fetch(`data/controles/contrat_moteur.json?_=${Date.now()}`)
+  .then((r) => { if (!r.ok) throw new Error(`contrat_moteur.json introuvable (${r.status})`); return r.json(); })
+  .then((rapport) => {
+    window.__controleContrat = rapport;
+    const racine = document.getElementById("contenu-systeme");
+    const ancien = document.getElementById("bloc-contrat-moteur");
+    if (ancien) ancien.remove();
+    racine.insertBefore(construitBlocContratMoteur(rapport), racine.firstChild);
   })
   .catch((e) => console.error(e));

@@ -178,21 +178,50 @@ def equipe(doc, url_equipe, competition):
     return None
 
 
+FICHIER_RAPPORT = os.path.join(RACINE, "data", "controles", "contrat_moteur.json")
+
+
+def ecrire_rapport(ecarts, chemin=FICHIER_RAPPORT, maintenant=None):
+    """Rapport du dernier contrôle (20/12/2026, Patrick) : un contrat rompu ne doit plus passer en silence.
+    ecarts = {"assemblage": [...], "correspondances": [...]}. Le fichier garde aussi la date du dernier contrôle conforme."""
+    maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            ancien = json.load(f)
+    except (OSError, ValueError):
+        ancien = {}
+    conforme = not any(ecarts.values())
+    rapport = {"verifie_le": maintenant, "conforme": conforme,
+               "dernier_controle_conforme": maintenant if conforme else ancien.get("dernier_controle_conforme"),
+               "consequence": None if conforme else "fichiers refusés : l'assemblage et les correspondances de la veille sont conservés",
+               "ecarts": {k: v[:50] for k, v in ecarts.items()}, "nb_ecarts": {k: len(v) for k, v in ecarts.items()}}
+    os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump(rapport, f, ensure_ascii=False, indent=2)
+    return rapport
+
+
 def main():
     if "--verifier" not in sys.argv:
         print(__doc__)
         return 0
-    code = 0
+    code, ecarts = 0, {}
     for nom, chemin, fn in (("assemblage", FICHIER_ASSEMBLAGE, erreurs_assemblage),
                             ("correspondances", FICHIER_CORRESPONDANCES, erreurs_correspondances)):
         try:
             e = fn(_charge(chemin))
         except (OSError, ValueError) as exc:
             e = [f"fichier illisible : {exc}"]
+        ecarts[nom] = e
         print(f"[A5] {nom} : {'CONFORME' if not e else f'{len(e)} écart(s)'}")
         for x in e[:20]:
             print("   -", x)
         code = code or (1 if e else 0)
+    if "--rapport" in sys.argv:
+        ecrire_rapport(ecarts)
+    if code:                                   # annotation visible dans le résumé de l'exécution GitHub Actions
+        print(f"::error title=Contrat moteur rompu::{sum(len(v) for v in ecarts.values())} écart(s) ; "
+              "assemblage et correspondances de la veille conservés (voir data/controles/contrat_moteur.json)")
     return code
 
 

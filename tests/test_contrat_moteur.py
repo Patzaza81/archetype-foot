@@ -90,3 +90,15 @@ def test_fichiers_publies_conformes():
         if os.path.exists(chemin):
             with open(chemin, encoding="utf-8") as f:
                 assert fn(json.load(f)) == [], chemin
+
+
+# --- 20/12/2026 : rapport du contrôle (un contrat rompu ne passe plus en silence) ---------------------------------------
+def test_rapport_contrat_rompu_puis_conforme(tmp_path):
+    chemin = str(tmp_path / "contrat_moteur.json")
+    r = cm.ecrire_rapport({"assemblage": ["écart"], "correspondances": []}, chemin, "2026-12-20T03:00:00Z")
+    assert r["conforme"] is False and r["dernier_controle_conforme"] is None and r["nb_ecarts"]["assemblage"] == 1
+    r = cm.ecrire_rapport({"assemblage": [], "correspondances": []}, chemin, "2026-12-21T03:00:00Z")
+    assert r["conforme"] is True and r["dernier_controle_conforme"] == "2026-12-21T03:00:00Z"
+    r = cm.ecrire_rapport({"assemblage": ["écart"], "correspondances": []}, chemin, "2026-12-22T03:00:00Z")
+    assert r["conforme"] is False and r["dernier_controle_conforme"] == "2026-12-21T03:00:00Z"   # date du dernier conforme gardée
+    assert json.load(open(chemin, encoding="utf-8"))["verifie_le"] == "2026-12-22T03:00:00Z"

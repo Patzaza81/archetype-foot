@@ -306,3 +306,61 @@ def test_une_preuve_championnats_a_egalite_dominant_inconnu_non_relie():
     for ordre in (meds, meds[::-1]):
         div, _, nr = ae.construit_correspondances(fds, ordre)
         assert "Aalesund" not in div.get("NOR", {}).get("equipes", {}) and any(x["football_data"] == "Aalesund" for x in nr)
+
+
+# --- 20/12/2026 : ligne Football-Data aux statistiques décalées (Atromitos – AEK, G1 du 16/12/2026) ---------------------
+ATROMITOS_AEK = {"home_shots": 1, "away_shots": 6, "home_shots_on_target": 14, "away_shots_on_target": 19,
+                 "home_corners": 1, "away_corners": 1, "home_fouls": 1, "away_fouls": 5, "home_yellow_cards": 0,
+                 "away_yellow_cards": 0, "home_red_cards": 6.25, "away_red_cards": 4.33, "home_xg": 10, "away_xg": 11}
+
+
+def test_ligne_decalee_score_garde_statistiques_effacees():
+    fds = [fd("2026-09-20", "Norwich", "Hull", 0, 3, **ATROMITOS_AEK)]
+    eq, b = ae.assemble(cache(), fds, DIVISIONS)
+    m = eq[0]["matchs"][0]
+    assert (m["buts_marques"], m["buts_encaisses"]) == (0, 3)                     # le score reste
+    assert all(m[c] is None for c in ("tirs", "tirs_cadres", "corners", "cartons_jaunes", "cartons_rouges", "xg", "xg_concede"))
+    assert m["buts_marques_mi_temps"] == 0                                         # mi-temps cohérente : gardée
+    assert b["statistiques_football_data_effacees"] == 1
+
+
+def test_ligne_decalee_ne_rompt_plus_le_contrat():
+    import contrat_moteur as cm
+    fds = [fd("2026-09-20", "Norwich", "Hull", 0, 3, **ATROMITOS_AEK)]
+    eq, _ = ae.assemble(cache(), fds, DIVISIONS)
+    assert cm.erreurs_assemblage({"version_contrat": cm.VERSION_CONTRAT, "equipes": eq}) == []
+
+
+def test_ligne_coherente_inchangee():
+    ok = {"home_shots": 12, "away_shots": 7, "home_shots_on_target": 5, "away_shots_on_target": 2, "home_red_cards": 0,
+          "away_red_cards": 1, "home_yellow_cards": 2, "away_yellow_cards": 3, "home_xg": 1.31, "away_xg": 0.72}
+    eq, b = ae.assemble(cache(), [fd("2026-09-20", "Norwich", "Hull", 2, 1, **ok)], DIVISIONS)
+    m = eq[0]["matchs"][0]
+    assert (m["tirs"], m["tirs_cadres"], m["cartons_rouges"], m["xg"], m["corners"]) == (12, 5, 0, 1.31, 5)
+    assert b["statistiques_football_data_effacees"] == 0
+
+
+def test_flottant_entier_devient_entier():
+    eq, b = ae.assemble(cache(), [fd("2026-09-20", "Norwich", "Hull", 2, 1, home_red_cards=1.0, away_red_cards=0.0)], DIVISIONS)
+    assert eq[0]["matchs"][0]["cartons_rouges"] == 1 and type(eq[0]["matchs"][0]["cartons_rouges"]) is int
+    assert b["statistiques_football_data_effacees"] == 0
+
+
+def test_tirs_cadres_superieurs_aux_tirs_effaces():
+    _, ok, _ = ae.statistiques_coherentes(fd("2026-09-20", "Norwich", "Hull", 1, 0, home_shots=3, home_shots_on_target=4))
+    assert ok is False
+
+
+def test_xg_superieur_aux_tirs_efface():
+    _, ok, _ = ae.statistiques_coherentes(fd("2026-09-20", "Norwich", "Hull", 1, 0, home_shots=2, home_xg=2.4))
+    assert ok is False
+
+
+def test_carton_negatif_efface():
+    _, ok, _ = ae.statistiques_coherentes(fd("2026-09-20", "Norwich", "Hull", 1, 0, home_yellow_cards=-1))
+    assert ok is False
+
+
+def test_mi_temps_superieure_au_score_effacee_seule():
+    m, ok, mt = ae.statistiques_coherentes(fd("2026-09-20", "Norwich", "Hull", 1, 0, half_time_home_goals=2))
+    assert ok is True and mt is False and m["half_time_home_goals"] is None and m["home_corners"] == 5

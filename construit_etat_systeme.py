@@ -17,6 +17,7 @@ FICHIER_ETAT = "etat_systeme.json"
 FICHIER_BILAN = "bilan_archetype_model.json"
 FICHIER_COMPARAISON = "data/comparaison_moteurs.json"
 FICHIER_SELECTION = "data/selection_intelligence.json"
+FICHIER_CONTRAT = "data/controles/contrat_moteur.json"   # 20/12/2026 : dernier contrôle du contrat moteur (A5)
 
 
 def _charge_json_ou_vide(chemin: str) -> Any:
@@ -33,6 +34,7 @@ def construit_etat() -> dict[str, Any]:
         "bilan_comportemental": _charge_json_ou_vide(FICHIER_BILAN),
         "comparaison_moteurs": _charge_json_ou_vide(FICHIER_COMPARAISON),
         "selection_intelligence": _charge_json_ou_vide(FICHIER_SELECTION),
+        "contrat_moteur": _charge_json_ou_vide(FICHIER_CONTRAT),
     }
 
 
