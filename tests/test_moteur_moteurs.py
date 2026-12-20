@@ -66,9 +66,19 @@ def _cand(cote=1.30, source="A", marche="total_plus_1.5", mid="x1"):
     return [{"source": source, "match_id": mid, "marche": marche, "cote": cote, "coup_d_envoi_utc": "2026-12-20T15:00:00Z"}]
 
 
-def test_specialistes_toutes_les_sources_qui_excellent():
-    B = {("A", "12"): _b(80, 100), ("B", "12"): _b(75, 100), ("C", "12"): _b(65, 100), ("D", "1"): _b(1, 1)}
-    assert set(R.specialistes(B, 0.70)) == {("A", "12"), ("B", "12")}       # pas seulement la meilleure ; C (65 %) et D (1 sur 1) non
+def test_specialistes_la_source_la_plus_sure_de_chaque_marche():
+    B = {("Categories", "total_plus_1.5"): _b(25, 29), ("TIENT", "total_plus_1.5"): _b(223, 303),     # 20/12/2026 : Catégories plus sûr
+         ("A", "12"): _b(80, 100), ("B", "12"): _b(75, 100),
+         ("C", "btts_oui"): _b(65, 100),                                    # 65 % : jamais
+         ("D", "1"): _b(1, 1),                                              # 1 sur 1 : la majorité n'est pas sûre
+         ("E", "N2"): _b(90, 100), ("F", "N2"): _b(22, 30)}                 # E ne propose plus de X2 : F le remplace
+    actives = {k for k in B if k != ("E", "N2")}
+    assert set(R.specialistes(B, 0.70, actives)) == {("Categories", "total_plus_1.5"), ("A", "12"), ("F", "N2")}
+
+
+@pytest.mark.parametrize("marche, attendu", [("total_plus_1.5", 1.24), ("total_moins_3.5", 1.26), ("1N", 1.26)])
+def test_cote_minimale_du_marche(marche, attendu):
+    assert R.cote_min_de({"cote_min": 1.26, "cote_min_marche": {"total_plus_1.5": 1.24}}, marche) == attendu
 
 
 def test_evaluer_retient_quand_les_deux_equipes_vont_dans_le_sens_du_pari():

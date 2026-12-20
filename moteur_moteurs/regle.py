@@ -3,10 +3,10 @@
 
 1. Spécialités : pour chaque marché (code commun, `marches.canon`), le bilan RÉEL de chaque moteur et onglet sur ce marché : ses paris gelés
    avant le coup d'envoi, matchs terminés, cote BetPawa de 1,26 ou plus.
-2. Candidats : les pronostics gelés à venir de CHAQUE source spécialiste de leur marché (« chaque moteur a une spécialité où il excelle ») :
-   réussite réelle au-dessus de 70 % (`reussite_min`, seuil de Pat sélection et de l'onglet Étude) et borne basse de Wilson à 95 % au-dessus
-   de 50 % (majorité sûre : 1 sur 1 ne prouve rien). Un même pari proposé par plusieurs sources compte une fois (le nombre de sources n'est
-   pas un critère, Patrick 19/12/2026) ; la source affichée est celle au meilleur bilan.
+2. Candidats : les pronostics gelés à venir de LA source la plus sûre de leur marché (« quel est le meilleur moteur ou onglet pour ce
+   marché en terme de réussite », procédure du 20/12/2026) : plus haute borne basse de Wilson à 95 %, réussite réelle au-dessus de 70 %
+   (`reussite_min`, seuil de Pat sélection et de l'onglet Étude), borne au-dessus de 50 % (1 sur 1 ne prouve rien), source qui propose encore
+   ce marché. Chaque source est comptée à sa propre cote : 1,26, et 1,24 pour le plus de 1,5 buts (onglet Catégories, Patrick 24/11/2026).
 3. Règles d'ARCHETYPE déjà décidées par Patrick, appliquées au marché qu'elles concernent :
    - moins de 3,5 buts : le match doit avoir passé le filtre de l'onglet Robustes de Pat sélection (`pat_selection.robuste.filtre_moins35`,
      Patrick 14/12/2026 : l'équipe qui reçoit marque 1,4 but ou moins à domicile ET celle qui se déplace est attendue à 1,3 but ou moins) ;
@@ -65,12 +65,17 @@ def scores(dossier: str | None = None) -> dict[str, tuple[int, int]]:
     return out
 
 
-def specialites(paris: list[dict[str, Any]], sc: dict[str, tuple[int, int]], cote_min: float) -> dict[tuple[str, str], dict[str, Any]]:
-    """(source, marché) -> bilan réel : paris gelés avant le coup d'envoi, matchs terminés, cote >= cote_min."""
+def cote_min_de(P: dict[str, Any], marche: str) -> float:
+    """Cote minimale du marché : 1,26 ; 1,24 pour le plus de 1,5 buts (décision de Patrick du 24/11/2026 pour l'onglet Catégories)."""
+    return (P.get("cote_min_marche") or {}).get(marche, P["cote_min"])
+
+
+def specialites(paris: list[dict[str, Any]], sc: dict[str, tuple[int, int]], P: dict[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:
+    """(source, marché) -> bilan réel : paris gelés avant le coup d'envoi, matchs terminés, cote >= cote minimale du marché."""
     B: dict[tuple[str, str], dict[str, Any]] = {}
     for p in paris:
         s = sc.get(p["match_id"])
-        if s is None or p["cote"] is None or p["cote"] < cote_min - 1e-9:
+        if s is None or p["cote"] is None or p["cote"] < cote_min_de(P, p["marche"]) - 1e-9:
             continue
         g = MK.gagne(p["marche"], *s)
         if g is None:
@@ -154,10 +159,20 @@ def constat(marche: str, dom: str, ext: str, v: dict[str, dict], extra: list[str
     return t + ("" if not extra else " " + " ".join(extra))
 
 
-def specialistes(B: dict[tuple[str, str], dict[str, Any]], reussite_min: float) -> dict[tuple[str, str], dict[str, Any]]:
-    """(source, marché) -> bilan, pour CHAQUE moteur ou onglet qui excelle sur ce marché (« chaque moteur a une spécialité où il excelle ») :
-    réussite réelle au-dessus de `reussite_min` et borne de Wilson au-dessus de 50 % (majorité sûre). Pas seulement la meilleure source."""
-    return {k: b for k, b in B.items() if b["reussite"] > reussite_min + 1e-9 and b["borne"] > 0.5 + 1e-9}
+def specialistes(B: dict[tuple[str, str], dict[str, Any]], reussite_min: float,
+                 actives: set[tuple[str, str]] | None = None) -> dict[tuple[str, str], dict[str, Any]]:
+    """(source, marché) -> bilan, pour LA source la plus sûre de chaque marché (procédure du 20/12/2026 : « quel est le meilleur moteur ou
+    onglet pour ce marché en terme de réussite » ; Patrick, 20/12/2026 : le plus de 1,5 buts est plus stable sur l'onglet Catégories).
+    Plus sûre = plus haute borne de Wilson à 95 % (à égalité : plus de paris), parmi les sources qui dépassent `reussite_min` et 50 % de borne
+    (et, si `actives` est donné, qui proposent encore ce marché sur un match à venir)."""
+    meilleur: dict[str, tuple[str, dict[str, Any]]] = {}
+    for (src, mk), b in B.items():
+        if b["reussite"] <= reussite_min + 1e-9 or b["borne"] <= 0.5 + 1e-9 or (actives is not None and (src, mk) not in actives):
+            continue
+        o = meilleur.get(mk)
+        if o is None or (b["borne"], b["paris"]) > (o[1]["borne"], o[1]["paris"]):
+            meilleur[mk] = (src, b)
+    return {(src, mk): b for mk, (src, b) in meilleur.items()}
 
 
 def verifier(x: dict[str, Any], c: dict[str, Any], b: dict[str, Any], robustes: dict[str, dict[str, Any]], P: dict[str, Any],
@@ -196,7 +211,7 @@ def evaluer(x: dict[str, Any], candidats: list[dict[str, Any]], specs: dict[tupl
     par_marche: dict[str, tuple[dict, dict]] = {}
     for c in candidats:                                       # étape 2 : sources spécialistes du marché, cote 1,26 ou plus
         b = specs.get((c["source"], c["marche"]))
-        if not b or c["cote"] is None or c["cote"] < P["cote_min"] - 1e-9:
+        if not b or c["cote"] is None or c["cote"] < cote_min_de(P, c["marche"]) - 1e-9:
             continue
         o = par_marche.get(c["marche"])
         if o is None or (b["borne"], b["paris"]) > (o[1]["borne"], o[1]["paris"]):   # même pari chez plusieurs sources : une seule fois,
@@ -229,7 +244,7 @@ def apprendre_seuil(paris: list[dict[str, Any]], sc: dict[str, tuple[int, int]],
     vus: dict[tuple[str, str], tuple[dict, dict]] = {}
     for c in paris:
         b = specs.get((c["source"], c["marche"]))
-        if not b or c["match_id"] not in sc or c["match_id"] not in archive or c["cote"] is None or c["cote"] < P["cote_min"] - 1e-9:
+        if not b or c["match_id"] not in sc or c["match_id"] not in archive or c["cote"] is None or c["cote"] < cote_min_de(P, c["marche"]) - 1e-9:
             continue
         k = (c["match_id"], c["marche"]); o = vus.get(k)
         if o is None or (b["borne"], b["paris"]) > (o[1]["borne"], o[1]["paris"]):
@@ -261,12 +276,14 @@ def contexte(maintenant: datetime | None = None, P: dict[str, Any] | None = None
     P = dict(P or charger())
     paris = SRC.tous()
     sc = scores()
-    B = specialites(paris, sc, P["cote_min"])
+    B = specialites(paris, sc, P)
     with open(os.path.join(RACINE, "data", "pat_selection", "parametres.json"), encoding="utf-8") as f:
         V = json.load(f)["variantes"]
     Pc = V["classement"] if isinstance(V, dict) else next(v for v in V if v.get("cle") == "classement")
     maintenant = maintenant or datetime.now(timezone.utc)
-    specs = specialistes(B, P["reussite_min"])
+    specs = specialistes(B, P["reussite_min"])          # pas de filtre « source active » : les sources lues sont toutes en service
+                                                        # (Top 20 supprimé exclu dans sources.py) ; un jour sans pronostic de la
+                                                        # meilleure source = aucun pari sur ce marché ce jour-là
     rob = robustes_moins35()
     if archive is None:
         from pat_selection.suivi import charger_archive

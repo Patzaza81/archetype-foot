@@ -5,16 +5,20 @@ Page `pronostics_moteurs.html`, code `moteur_moteurs/`, JS `archetype_moteurs.js
 ## Principe : la procédure des tickets du 20/12/2026, en entier
 Patrick, 20/12/2026 : « il faut vraiment que la création de la nouvelle page respecte intégralement la procédure » (celle qui a composé ses
 tickets des 19 et 20/12). La première version du matin (meilleure source seule, 3 pronostics par marché et par jour, absents non lus) ne la
-suivait pas : remplacée par la version `2026-12-20b` ; ses gels restent dans le journal mais ne comptent ni dans la page ni dans le bilan
+suivait pas : remplacée par la version `2026-12-20b`, puis `2026-12-20c` (une seule source par marché, voir l'étape 2) ; ses gels restent dans le journal mais ne comptent ni dans la page ni dans le bilan
 (`bilan_depuis_version`).
 
 1. **Sources lues** (journaux gelés, lecture seule, `sources.py`) : Sigma, Sigma Europe, Trident (par palier), Pat sélection (Buts, Buts + points,
    Robustes, Classement), Élites, Analyse Verdict (par verdict TIENT / TIENT AVEC RÉSERVE, et par onglet : Catégories, Règles, Étude, +1,5,
    règle des buts, +2,5, −3,5 ; Top 20 exclu, supprimé le 18/12), Best sélection, Selector, Tickets de la note (et coriaces).
    Pour chaque pronostic : le dernier gel avant le coup d'envoi. Codes de marché ramenés à un code commun (`marches.canon`).
-2. **Spécialistes** (`regle.specialites`, `regle.specialistes`) : bilan réel de chaque couple (source, marché), matchs terminés, cote 1,26 ou
-   plus ; sont spécialistes TOUTES les sources dont la réussite dépasse 70 % (`reussite_min`) et la borne de Wilson 50 %. Un même pari de
-   plusieurs sources compte une fois (source affichée : la mieux classée ; le nombre de sources n'est pas un critère, Patrick 19/12/2026).
+2. **La source la plus sûre de chaque marché** (`regle.specialites`, `regle.specialistes`) : bilan réel de chaque couple (source, marché),
+   matchs terminés, chaque source comptée à sa propre cote (1,26 ; 1,24 pour le plus de 1,5 buts, règle de l'onglet Catégories du 24/11,
+   `cote_min_marche`). Pour chaque marché, UNE source : la plus haute borne de Wilson, si sa réussite dépasse 70 % (`reussite_min`) et sa
+   borne 50 % (procédure du 20/12 : « quel est le meilleur moteur ou onglet pour ce marché en terme de réussite »). Version 2026-12-20c,
+   Patrick 20/12/2026 : « le marché +1,5 buts est plus stable sur l'onglet Catégories » (25 sur 29, chaque semaine 71 % ou plus, contre
+   223 sur 303 pour le verdict TIENT, avec une semaine à 61 %) : la version b prenait toutes les sources au-dessus de 70 % et ne comptait
+   les paris de Catégories qu'à 1,26 ou plus (17 sur 20), d'où le verdict TIENT devant. Bilan de la page depuis la version 2026-12-20c.
 3. **Règles d'ARCHETYPE** : moins de 3,5 buts = filtre de Robustes (`pat_selection.robuste.filtre_moins35`, décision lue dans le journal de
    Robustes) ; X1, X2, X1 + plus de 1,5, X1 + moins de 4,5 = avance au classement +1,0 (`pat_selection.classement.decision`).
 4. **Au même lieu** : le pari rejoué sur les matchs de la saison, avant le match, de l'équipe qui reçoit à domicile et de celle qui se déplace
@@ -23,8 +27,8 @@ suivait pas : remplacée par la version `2026-12-20b` ; ses gels restent dans le
    `page_moteurs`) ; affichés sur la carte (même bloc qu'Analyse Verdict). FotMob ne dit pas qui est titulaire : décision de Patrick.
 6. **Les plus fiables seulement** : un pari est classé par la part de l'équipe la MOINS favorable (le classement « solides / fragiles » du
    20/12). Seuil des solides APPRIS sur les vrais paris gelés de la procédure (`regle.apprendre_seuil` : plus haute borne de Wilson ; recalculé
-   à chaque passage). Au 20/12/2026 : 0,75 ; au-dessus 891 sur 1207 paris (73,8 %, 1037 matchs) contre 1809 sur 2504 pour tous les paris de
-   la procédure (72,2 %, 1878 matchs), du 07/11 au 19/12/2026. Seuls les solides sont proposés, un pari par match (le plus fiable, puis la
+   à chaque passage). Au 20/12/2026 (version c) : 0,727 ; au-dessus 556 sur 735 paris (75,6 %, 692 matchs) contre 1048 sur 1435 pour tous les paris
+   de la procédure (73,0 %, 1278 matchs), du 07/11 au 19/12/2026. Seuls les solides sont proposés, un pari par match (le plus fiable, puis la
    source la mieux classée) ; deux autres solides sous « Autres ». Les fragiles sont gelés aussi (`fiche.fragiles`), pour juger le seuil en réel.
 
 Mesure sur les vrais paris gelés (20/12/2026, apprentissage avant une date, test après) : les sources spécialistes font 67,5 à 68,1 %

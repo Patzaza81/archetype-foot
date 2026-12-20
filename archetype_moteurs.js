@@ -169,19 +169,19 @@ function pmMethode(d) {
   const intro = `<p>Chaque moteur et chaque onglet d'ARCHETYPE a des marchés où il excelle. La page prend leurs pronostics, les vérifie match par match ` +
     `comme pour vos tickets, et ne garde que <b>les plus fiables</b> : un pari par match, avec sa justification.</p>` +
     `<details class="mp-det"><summary>La procédure, étape par étape</summary><ul class="el-regle">` +
-    `<li><b>1. Spécialistes</b> : pour chaque marché, les moteurs et onglets qui gagnent plus de ${ptPct(P.reussite_min)} de leurs paris gelés avant le match (matchs terminés). Un même pari proposé par plusieurs moteurs ne compte qu'une fois.</li>` +
+    `<li><b>1. Le meilleur moteur du marché</b> : pour chaque marché, le moteur ou l'onglet le plus sûr sur ses paris gelés avant le match (matchs terminés), s'il en gagne plus de ${ptPct(P.reussite_min)}. Seuls ses pronostics sont pris.</li>` +
     `<li><b>2. Règles d'ARCHETYPE</b> : un moins de 3,5 buts doit passer le filtre de l'onglet Robustes ; une double chance X1 ou X2 (et les combinés X1) demande +1,0 point par match d'avance au classement.</li>` +
     `<li><b>3. Au même lieu</b> : le pari est rejoué sur les matchs de la saison de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur (${ptE(P.n_min_lieu)} matchs au moins chacune) ; il doit avoir gagné dans la majorité des matchs de <b>chaque</b> équipe.</li>` +
     `<li><b>4. Absents</b> : blessés et suspendus lus sur FotMob, sur la carte de chaque match.</li>` +
     `<li><b>5. Les plus fiables seulement</b> : c'est l'équipe la moins favorable qui classe le pari. Il doit avoir gagné dans au moins ${ptPct(S.seuil)} de ses matchs. ` +
     (S.paris ? `Ce seuil est appris sur les vrais paris gelés de la procédure : au-dessus, ${sur(S.gagnes, S.paris)} ont gagné (${ptPct(S.reussite, 1)}, ${ptE(S.matchs)} matchs) contre ${ptPct(S.tous_reussite, 1)} pour tous (${sur(S.tous_gagnes, S.tous_paris)}), du ${ptE(ptJourLong(S.du))} au ${ptE(ptJourLong(S.au))}.` : "") + `</li>` +
-    `<li><b>Cote</b> : cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
+    `<li><b>Cote</b> : cote BetPawa ${fr(P.cote_min)} ou plus (1,24 pour le plus de 1,5 buts de l'onglet Catégories), figée avant le match.</li></ul></details>`;
   return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun pronostic pour l'instant</b>${intro}</div>`;
 }
 function pmChiffres(d) {
   const B = d.bilan || {}, T = B.tout || {}, PS = B.par_source || {};
   const rd = (r) => (r == null ? "—" : (r >= 0 ? "+" : "−") + ptPct(Math.abs(r), 1));
-  const spec = ptTable("Ce que chaque moteur fait de mieux", "Pour chaque marché, les moteurs et onglets spécialistes utilisés par la page et leur bilan réel (paris gelés avant le match, matchs terminés, cote 1,26 ou plus).",
+  const spec = ptTable("Ce que chaque moteur fait de mieux", "Pour chaque marché, le moteur ou l'onglet le plus sûr, celui qu'utilise la page, et son bilan réel (paris gelés avant le match, matchs terminés).",
     ["Marché", "Source", "Gagnés", "Réussite", "Période"],
     (d.specialites || []).map((s) => `<tr><td style="text-align:left">${ptE(s.libelle)}</td><td style="text-align:left">${ptE(s.source)}</td><td>${ptE(s.gagnes)} / ${ptE(s.paris)}</td><td>${ptPct(s.reussite, 1)}</td><td>${ptE(ptJourLong(s.du))} → ${ptE(ptJourLong(s.au))}</td></tr>`));
   if (!T.paris) return `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de la page</div><div class="om-info">Aucun match terminé avec un pronostic enregistré avant le coup d'envoi pour l'instant.</div></div>` + spec;
