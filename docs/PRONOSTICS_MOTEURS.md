@@ -34,6 +34,14 @@ suivait pas : remplacée par la version `2026-12-20b`, puis `2026-12-20c` (une s
 Mesure sur les vrais paris gelés (20/12/2026, apprentissage avant une date, test après) : les sources spécialistes font 67,5 à 68,1 %
 contre 63,8 à 64,8 % pour tous les pronostics ; le seuil au même lieu ajoute 1 à 2 points. C'est le choix des spécialistes qui fait l'essentiel.
 
+## Étude sur les matchs déjà joués (Patrick, 20/12/2026)
+`python -m moteur_moteurs.etude` -> `docs/moteurs_etude.json`. RECONSTITUTION jour par jour, jamais comptée comme bilan réel : pour chaque
+jour J, la source la plus sûre de chaque marché et le seuil sont appris sur les seuls matchs joués avant J, puis la procédure choisit parmi
+les pronostics gelés pour J. Au 20/12/2026 (version c) : 702 sur 979 paris gagnés (71,7 %, 979 matchs, du 08/11 au 19/12/2026), chaque
+semaine entre 67,6 % et 74,4 %, cote moyenne 1,32, rendement −5,6 %. Points faibles : l'équipe qui reçoit moins de 2,5 buts (37/59),
+l'équipe qui reçoit marque (35/55), l'équipe qui se déplace marque (12/20), les deux équipes marquent (10/18). Moins de 3,5 buts rare
+(4/4) : le filtre de Robustes n'existe que depuis le 14/12/2026.
+
 ## Journal et bilan
 - `data/moteurs/journal_AAAA-MM.jsonl` (outils de `pat_selection/suivi.py`) : ligne « pronostic » gelée avant le coup d'envoi (la dernière
   compte), ligne « resultat » une fois le score connu, jamais modifiée.
