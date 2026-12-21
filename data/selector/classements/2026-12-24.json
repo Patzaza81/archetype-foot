@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-24",
- "gele_le": "2026-12-20T23:59:02Z",
+ "gele_le": "2026-12-21T01:15:43Z",
  "modele_sha256": "43eb697402954b1e2b1fa72c12a93be85460943a547fa22f21aaf094a8bb36c2",
  "moteurs_calibres": [
   "Sigma",
@@ -13,13 +13,13 @@
   "Sigma": {
    "statut": "absent",
    "pronostics": 0,
-   "genere_le": "2026-12-20T23:33:08+00:00",
+   "genere_le": "2026-12-21T00:48:43+00:00",
    "motif": "aucun pronostic pour ce jour sur un match pas encore commencé"
   },
   "Sigma Europe": {
    "statut": "absent",
    "pronostics": 0,
-   "genere_le": "2026-12-20T23:33:10+00:00",
+   "genere_le": "2026-12-21T00:48:45+00:00",
    "motif": "aucun pronostic pour ce jour sur un match pas encore commencé",
    "calibre": false,
    "note": "neutralisé : sans historique de calibration, n'influence ni l'accord, ni les désaccords, ni la cote"
@@ -27,7 +27,7 @@
   "Élites": {
    "statut": "absent",
    "pronostics": 0,
-   "genere_le": "2026-12-20T23:32:32+00:00",
+   "genere_le": "2026-12-21T00:48:10+00:00",
    "motif": "aucun pronostic pour ce jour sur un match pas encore commencé"
   },
   "Omega": {
@@ -40,30 +40,151 @@
   },
   "Verdict": {
    "statut": "présent",
-   "pronostics": 14,
-   "genere_le": "2026-12-20T23:54:40Z"
+   "pronostics": 45,
+   "genere_le": "2026-12-21T01:11:02Z"
   },
   "Catégories": {
-   "statut": "absent",
-   "pronostics": 0,
-   "genere_le": "2026-12-20T23:54:40Z",
-   "motif": "aucun pari de Catégories pour ce jour"
+   "statut": "présent",
+   "pronostics": 1,
+   "genere_le": "2026-12-21T01:11:02Z"
   },
   "Best sélection": {
-   "statut": "absent",
-   "pronostics": 0,
-   "genere_le": "2026-12-20T23:54:40Z",
-   "motif": "aucun pari de Catégories valable pour Best sélection ce jour"
+   "statut": "présent",
+   "pronostics": 1,
+   "genere_le": "2026-12-21T01:11:02Z"
   }
  },
  "deja_commences": [],
  "seuil": 0.7141,
  "reference": "réussite d'ensemble visée : Sigma seul, 74.2 % ; aucun retenu sous 69.7 % (rejeu Football-Data, saisons 2005-2025, validation [2023, 2024, 2025])",
- "retenus": 0,
- "message": "Aucune sélection retenue : aucun pronostic du jour n'atteint le seuil de fiabilité du sélecteur.",
+ "retenus": 1,
+ "message": null,
  "classement": [
   {
    "rang": 1,
+   "match": "ajad9v0p9bpt8cqb3m5tw7dw4",
+   "competition": "Égypte : Première Ligue",
+   "domicile": "C. Cleopatra",
+   "exterieur": "Al Ahly",
+   "coup_d_envoi_utc": "2026-12-24T18:00:00Z",
+   "marche": "12",
+   "sig": "1328903397983747395279166325955489790",
+   "cote": 1.26,
+   "probabilite": 0.7503,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 13134,
+    "reussite": 0.7366,
+    "wilson": 0.729,
+    "retenus": 12091,
+    "reussite_retenus": 0.741,
+    "borne_haute_retenus": 0.7488,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-11-05",
+      "n": 6046,
+      "reussite": 0.7461
+     },
+     {
+      "du": "2018-11-05",
+      "au": "2026-05-24",
+      "n": 6045,
+      "reussite": 0.736
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|12",
+    "cote": 1.26,
+    "prise_le": "2026-12-21T00:41:00Z",
+    "source": "data/archive_test/2026-12-24.json.gz",
+    "cote_des_moteurs": 1.26
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "12",
+     "cote": 1.26,
+     "avis": "TIENT",
+     "gele_le": "2026-12-21T01:11:02Z",
+     "cote_prise_le": "2026-12-21T01:11:02Z",
+     "empreinte": "c8b1e6fedb1f6dc7b92b615623a19162006db80afa63c8dcdf222fb233366164",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "match": "dbnixz1adlvzdunhzmfvcp6ok",
+   "competition": "ÉAU : Ligue du Golfe",
+   "domicile": "Al Nasr Dubai",
+   "exterieur": "Khor Fakkan",
+   "coup_d_envoi_utc": "2026-12-24T12:50:00Z",
+   "marche": "1N&total_plus_1.5",
+   "sig": "2657806478822598680663242626767523840",
+   "cote": 1.34,
+   "probabilite": 0.7124,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 1728,
+    "reussite": 0.7292,
+    "wilson": 0.7077,
+    "retenus": 1500,
+    "reussite_retenus": 0.74,
+    "borne_haute_retenus": 0.7616,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-23",
+      "au": "2019-12-07",
+      "n": 750,
+      "reussite": 0.744
+     },
+     {
+      "du": "2019-12-08",
+      "au": "2026-05-31",
+      "n": 750,
+      "reussite": 0.736
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "dc_total_1.5|1N|plus",
+    "cote": 1.34,
+    "prise_le": "2026-12-21T00:41:00Z",
+    "source": "data/archive_test/2026-12-24.json.gz",
+    "cote_des_moteurs": 1.34
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "1N&total_plus_1.5",
+     "cote": 1.34,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-21T01:11:02Z",
+     "cote_prise_le": "2026-12-21T01:11:02Z",
+     "empreinte": "0b26f45e0f8c3df00f2e7d40608a045c82454265d1fb3dcb4a92ee3c32192c59",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 3,
    "match": "2b1l9km2jaxluq4ltnu32p8no",
    "competition": "Indonésie : Ligue 1",
    "domicile": "Borneo",
@@ -105,7 +226,7 @@
    "cote_betpawa": {
     "marche": "dc_total_4.5|1N|moins",
     "cote": 1.41,
-    "prise_le": "2026-12-20T23:26:00Z",
+    "prise_le": "2026-12-21T00:41:00Z",
     "source": "data/archive_test/2026-12-24.json.gz",
     "cote_des_moteurs": 1.41
    },
@@ -115,9 +236,9 @@
      "marche": "1N&total_moins_4.5",
      "cote": 1.41,
      "avis": "RESERVE",
-     "gele_le": "2026-12-20T23:54:40Z",
-     "cote_prise_le": "2026-12-20T23:54:40Z",
-     "empreinte": "419d89da1f7e8a96d6ab7b770e58c205ec80171398886561a42b1600e5f371d3",
+     "gele_le": "2026-12-21T01:11:02Z",
+     "cote_prise_le": "2026-12-21T01:11:02Z",
+     "empreinte": "b0742d45b4747371d1727b31b65d23faad67a04e26490b3f9bb2b0cca8bebef2",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
