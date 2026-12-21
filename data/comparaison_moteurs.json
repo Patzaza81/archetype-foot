@@ -1,30 +1,28 @@
 {
-  "genere_le": "2026-12-20T23:31:30.154949+00:00",
+  "genere_le": "2026-12-21T00:47:12.263314+00:00",
   "statut": "PRODUCTION_PARALLELE",
   "moteur_actif": "moteur_v2_6_10",
   "moteur_candidat": "moteur_v3",
   "regle_promotion": "Aucune promotion automatique : la V3 doit démontrer un avantage réel sur des données hors échantillon.",
   "v2": {
-    "matchs_avec_selection": 41,
-    "choix": 67,
+    "matchs_avec_selection": 40,
+    "choix": 64,
     "marches": {
       "over_under_total_3.5_under": 11,
       "handicap_domicile_1.5": 7,
       "over_under_total_2.5_over": 6,
+      "over_under_total_3.5_over": 6,
       "buts_equipe_domicile_0.5_over": 5,
-      "over_under_total_3.5_over": 5,
       "over_under_total_4.5_over": 5,
       "btts_oui": 4,
       "buts_equipe_domicile_1.5_under": 4,
       "buts_equipe_exterieur_0.5_over": 3,
       "buts_equipe_exterieur_1.5_under": 3,
-      "handicap_exterieur_1.5": 3,
-      "over_under_total_1.5_over": 3,
       "cage_inviolee_exterieur": 2,
       "handicap_domicile_0.5": 2,
+      "handicap_exterieur_1.5": 2,
+      "over_under_total_1.5_over": 2,
       "btts_non": 1,
-      "buts_equipe_exterieur_1.5_over": 1,
-      "handicap_exterieur_0.5": 1,
       "over_under_total_4.5_under": 1
     }
   },
@@ -46,8 +44,8 @@
   },
   "comparaison": {
     "matchs_communs": 69,
-    "matchs_v2_seulement": 113,
-    "matchs_v3_seulement": 1,
+    "matchs_v2_seulement": 112,
+    "matchs_v3_seulement": 0,
     "accord_marche": 3,
     "divergence_marche": 39,
     "taux_accord_sur_matchs_communs": 0.0435,
@@ -150,6 +148,7 @@
         "match_id": "id:33oubihkfbl7xmqe8paindwr8",
         "v2": [
           "over_under_total_2.5_over",
+          "over_under_total_3.5_over",
           "over_under_total_4.5_over"
         ],
         "v3": []
@@ -224,8 +223,7 @@
       {
         "match_id": "id:8f2ndo7yyakubtya5q1a0yuc4",
         "v2": [
-          "buts_equipe_domicile_1.5_under",
-          "handicap_exterieur_0.5"
+          "buts_equipe_domicile_1.5_under"
         ],
         "v3": []
       },
@@ -334,7 +332,6 @@
       {
         "match_id": "id:da4c84sibvksm5pul4wuqmrdg",
         "v2": [
-          "handicap_exterieur_1.5",
           "over_under_total_3.5_under"
         ],
         "v3": []
@@ -390,8 +387,8 @@
   },
   "calibration_v3": {
     "prete": true,
-    "observations": 412182,
-    "matchs": 6311,
+    "observations": 419914,
+    "matchs": 6428,
     "minimum_observations": 300,
     "minimum_matchs": 50,
     "raison": "OK"
