@@ -4,6 +4,7 @@
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
 let PM_FAMILLE = "tout";      // famille de marchés choisie
+let SCN = null;              // moteur Scénarios (data/scenarios/pronostics.json), onglet « Scénarios »
 let RENS = {};               // absents et compositions lus sur FotMob (data/renseignements/fotmob/page.json), par match
 function ptE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function ptPct(x, d = 0) { const n = Number(x); return x != null && Number.isFinite(n) ? (n * 100).toFixed(d).replace(".", ",") + " %" : "—"; }
@@ -25,8 +26,19 @@ function horaire(ko) {           // UTC -> heure du Cameroun (UTC+1)
   const c = new Date(d.getTime() + 3600000); return { heure: c.toISOString().slice(11, 16).replace(":", "h"), date: jourFr(c.toISOString().slice(0, 10)) };
 }
 const pmBilan = (b) => (b ? `${ptE(b.gagnes)} sur ${ptE(b.paris)} (${ptPct(b.reussite)})` : "—");
+function pmPourquoiScenario(f, p) {   // moteur Scénarios : le profil du match, le scénario et ses résultats
+  const v = p.meme_lieu || {}, d = v.dom || {}, x = v.ext || {}, H = p.historique || [], S = p.saison || [], P = f.profil || {};
+  const autres = (f.autres || []).length ? `<div class="om-info">Autres scénarios remplis : ${(f.autres || []).map((a) => `${ptE(a.libelle)} (cote ${fr(a.cote)})`).join(" ; ")}.</div>` : "";
+  return `<div class="om-bloc"><div class="om-bloc-titre">Pourquoi ce pari</div><ul class="el-regle">` +
+    `<li><b>Scénario ${ptE(p.scenario)}</b> : ${ptE(p.condition)}.</li>` +
+    `<li><b>Sur les saisons passées</b> (Football-Data, 2018-2026, matchs jamais vus pendant la découverte) : ce pari a gagné <b>${ptE(H[0])} fois sur ${ptE(H[1])}</b> (${ptPct(H[1] ? H[0] / H[1] : null)}) dans ce profil de match.</li>` +
+    `<li><b>Cette saison</b>, coté 1,26 ou plus sur BetPawa : <b>${ptE(S[0])} sur ${ptE(S[1])}</b> (${ptPct(S[1] ? S[0] / S[1] : null)}).</li>` +
+    `<li><b>Ce match</b> : ${ptE(f.domicile)} marque ${fr(P.hM, 1)} et encaisse ${fr(P.hE, 1)} but par match chez lui (${fr(P.hP, 1)} point par match) ; ${ptE(f.exterieur)} marque ${fr(P.aM, 1)} et encaisse ${fr(P.aE, 1)} but dehors (${fr(P.aP, 1)} point par match). ` +
+    `Le pari aurait gagné ${ptE(d.passe)} fois sur ${ptE(d.joues)} chez ${ptE(f.domicile)} et ${ptE(x.passe)} fois sur ${ptE(x.joues)} chez ${ptE(f.exterieur)}.</li></ul>${autres}</div>`;
+}
 function pmPourquoi(f) {         // la justification du pari, en mots simples, avec les chiffres réels
   const p = (f.paris || [])[0]; if (!p) return "";
+  if (p.scenario) return pmPourquoiScenario(f, p);
   const b = p.bilan_source || {}, v = p.meme_lieu || {}, d = v.dom || {}, x = v.ext || {};
   const regles = (p.regles || []).map((r) => r.regle === "avance au classement"
     ? `<li><b>Règle du classement</b> (Pat sélection) : l'équipe soutenue a <b>${fr(r.avance, 1).replace(/^(?!-)/, "+")}</b> point par match d'avance, il en faut ${fr(r.avance_min, 1).replace(/^(?!-)/, "+")}.</li>`
@@ -119,7 +131,7 @@ function pmChips(f, fin) {
   return `<div class="vf-cat-marches" role="list" aria-label="Pari du match">${(f.paris || []).map((p) => {
     const g = p.resultat ? p.resultat === "WIN" : null;
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
-    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(p.libelle)}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${ptE(p.source)} ${ptPct((p.bilan_source || {}).reussite)}</span>${badge}</span>`;
+    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(p.libelle)}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${p.scenario ? `Scénario ${ptE(p.scenario)} ${ptPct((p.historique || [])[1] ? p.historique[0] / p.historique[1] : null)}` : `${ptE(p.source)} ${ptPct((p.bilan_source || {}).reussite)}`}</span>${badge}</span>`;
   }).join("")}</div>`;
 }
 function pmCle(f) {              // la phrase clé visible sans déplier : ce que disent les deux équipes à leur lieu
@@ -154,9 +166,11 @@ function pmCarte(f) {
 }
 // ---------- Onglets (famille de marchés), méthode, chiffres ----------
 function pmFiltre(liste, fam = PM_FAMILLE) { return (liste || []).filter((f) => fam === "tout" || (f.paris || []).some((p) => p.famille === fam)); }
+const pmScen = () => PM_FAMILLE === "scenarios" && SCN;
 function pmBarre(d) {
-  const onglets = ["tout", ...(d.familles || [])];
-  return `<div class="om-onglets el-onglets" role="tablist">${onglets.map((k) => `<button type="button" class="om-onglet${k === PM_FAMILLE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PM_FAMILLE}" data-pm="${ptE(k)}">${k === "tout" ? "Tout" : ptE(k)} <small>${pmFiltre(d.a_venir, k).length}</small></button>`).join("")}</div>`;
+  const onglets = ["tout", ...(d.familles || []), ...(SCN ? ["scenarios"] : [])];
+  const nb = (k) => (k === "scenarios" ? (SCN.a_venir || []).length : pmFiltre(d.a_venir, k).length);
+  return `<div class="om-onglets el-onglets" role="tablist">${onglets.map((k) => `<button type="button" class="om-onglet${k === PM_FAMILLE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PM_FAMILLE}" data-pm="${ptE(k)}">${k === "tout" ? "Tout" : k === "scenarios" ? "Scénarios" : ptE(k)} <small>${nb(k)}</small></button>`).join("")}</div>`;
 }
 function pmListe(id, liste, vide) {
   const el = document.getElementById(id); if (!el) return;
@@ -181,6 +195,27 @@ function pmMethode(d) {
     `<li><b>Cote</b> : cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
   return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun pronostic pour l'instant</b>${intro}</div>`;
 }
+function pmMethodeScenarios(D) {
+  const E = D.etude || {}, P = E.parametres || {}, n = (D.a_venir || []).length;
+  const intro = `<p>Le moteur Scénarios repère les <b>profils de match qui amènent un pari</b> : quand les deux équipes, à leur lieu, ont tel niveau d'attaque, de défense ou de points, ce pari gagne presque toujours. ` +
+    `Chaque scénario a été trouvé sur ${ptE(E.matchs_historiques)} matchs de plusieurs saisons, puis vérifié sur des saisons jamais vues et sur la saison en cours avec les vraies cotes BetPawa.</p>` +
+    `<details class="mp-det"><summary>Comment les scénarios ont été choisis</summary><ul class="el-regle">` +
+    `<li><b>Le profil</b> : buts marqués, buts encaissés et points par match de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur, sur leurs 10 derniers matchs de la saison à ce lieu (5 au moins).</li>` +
+    `<li><b>Les essais</b> : ${ptE(E.profils_essayes)} profils (une ou deux conditions) sur chaque marché BetPawa, sans les marchés écartés.</li>` +
+    `<li><b>Gardés</b> si le pari gagne ${ptPct(P.reussite_min)} ou plus sur 2005-${ptE(P.derniere_saison_decouverte)} ET sur ${ptE((P.derniere_saison_decouverte || 0) + 1)}-2026 (${ptE(P.n_min_hist)} matchs au moins chacun), au moins ${fr((P.ecart_min || 0) * 100, 0)} points au-dessus de sa fréquence normale, puis ${ptPct(P.reussite_min)} ou plus cette saison, coté ${fr(P.cote_min)} ou plus (${ptE(P.n_min_saison)} matchs au moins).</li>` +
+    `<li><b>Un pari par match</b> : celui du scénario le plus sûr. Cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
+  return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun match ne remplit un scénario pour l'instant</b>${intro}</div>`;
+}
+function pmChiffresScenarios(D) {
+  const T = (D.bilan || {}).tout || {};
+  const reel = T.paris ? ptTable("Résultats réels du moteur Scénarios", `Pronostics enregistrés avant le coup d'envoi, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}).`,
+    ["Paris", "Gagnés", "Réussite", "Cote moyenne"], [`<tr class="el-fort"><td>${T.paris}</td><td>${T.gagnes}</td><td>${ptPct(T.reussite, 1)}</td><td>${fr(T.cote_moyenne)}</td></tr>`])
+    : `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels du moteur Scénarios</div><div class="om-info">Aucun match terminé avec un pronostic enregistré avant le coup d'envoi pour l'instant.</div></div>`;
+  const pc = (g) => ptPct(g && g[1] ? g[0] / g[1] : null);
+  return reel + ptTable("Les scénarios", "Saisons 2018-2026 : matchs jamais vus pendant la découverte. Saison en cours : cote BetPawa 1,26 ou plus.",
+    ["", "Si…", "Pari", "2018-2026", "Normal", "Cette saison"],
+    (D.scenarios || []).map((s) => `<tr><td>${ptE(s.id)}</td><td style="text-align:left">${ptE(s.condition)}</td><td style="text-align:left">${ptE(s.libelle)}</td><td>${ptE(s.controle[0])}/${ptE(s.controle[1])} (${pc(s.controle)})</td><td>${ptPct(s.frequence_normale)}</td><td>${ptE(s.saison[0])}/${ptE(s.saison[1])} (${pc(s.saison)})</td></tr>`));
+}
 function pmChiffres(d) {
   const B = d.bilan || {}, T = B.tout || {}, PS = B.par_source || {};
   const rd = (r) => (r == null ? "—" : (r >= 0 ? "+" : "−") + ptPct(Math.abs(r), 1));
@@ -195,8 +230,16 @@ function pmChiffres(d) {
 }
 function pmRendu() {
   const d = PT_DONNEES;
-  if (PM_FAMILLE !== "tout" && !(d.familles || []).includes(PM_FAMILLE)) PM_FAMILLE = "tout";
+  if (PM_FAMILLE !== "tout" && !(d.familles || []).includes(PM_FAMILLE) && !pmScen()) PM_FAMILLE = "tout";
   document.getElementById("pt-onglets").innerHTML = pmBarre(d);
+  if (pmScen()) {
+    document.getElementById("pt-verdict").innerHTML = pmMethodeScenarios(SCN);
+    pmListe("pt-avenir", SCN.a_venir, "Aucun match à venir ne remplit un scénario.");
+    pmListe("pt-encours", SCN.en_cours, "Aucun match en cours.");
+    pmListe("pt-regles", SCN.reglees, "Aucun pari réglé ces 7 derniers jours.");
+    document.getElementById("pt-chiffres").innerHTML = pmChiffresScenarios(SCN);
+    return;
+  }
   document.getElementById("pt-verdict").innerHTML = pmMethode(d);
   pmListe("pt-avenir", pmFiltre(d.a_venir), "Aucun pronostic à venir pour cet onglet.");
   pmListe("pt-encours", pmFiltre(d.en_cours), "Aucun match en cours.");
@@ -206,7 +249,7 @@ function pmRendu() {
 function pmAffiche(d) {
   PT_DONNEES = d;
   const h = decodeURIComponent((location.hash || "").slice(1));
-  if ((d.familles || []).includes(h)) PM_FAMILLE = h;
+  if ((d.familles || []).includes(h) || (h === "scenarios" && SCN)) PM_FAMILLE = h;
   document.getElementById("pt-onglets").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-pm]"); if (!b) return;
     PM_FAMILLE = b.getAttribute("data-pm");
@@ -238,9 +281,9 @@ if (typeof document !== "undefined") {
   ptTheme();
   if (document.getElementById("pt-avenir")) {
     const lire = (u) => fetch(`${u}?_=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    Promise.all([lire("data/moteurs/pronostics.json"), lire("data/renseignements/fotmob/page.json")])
-      .then(([d, rens]) => { if (!d) throw new Error("données introuvables : la page n'a pas encore tourné"); RENS = (rens && rens.matchs) || {}; pmAffiche(d); })
+    Promise.all([lire("data/moteurs/pronostics.json"), lire("data/renseignements/fotmob/page.json"), lire("data/scenarios/pronostics.json")])
+      .then(([d, rens, scn]) => { if (!d) throw new Error("données introuvables : la page n'a pas encore tourné"); RENS = (rens && rens.matchs) || {}; SCN = scn || null; pmAffiche(d); })
       .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
   }
 }
-if (typeof module !== "undefined") module.exports = { pmCarte, pmMethode, pmChiffres, pmFiltre, pmPourquoi, horaire };
+if (typeof module !== "undefined") module.exports = { pmCarte, pmMethode, pmChiffres, pmFiltre, pmPourquoi, horaire, pmMethodeScenarios, pmChiffresScenarios };
