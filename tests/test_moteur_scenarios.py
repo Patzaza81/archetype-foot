@@ -50,3 +50,13 @@ def test_evaluer_cote_trop_basse_ou_absente():
     e = R.evaluer(_x({"double_chance": {"1N": 1.20}, "over_under_exterieur_0.5": {"plus": 1.30}}), S)
     assert e["pari"]["scenario"] == "S02"                                  # S01 coté 1,20 : écarté
     assert R.evaluer(_x({}), S)["pari"] is None                            # aucune cote : aucun pari
+
+
+def test_cote_123_pour_plus15_et_equipe_marque():
+    S2 = {**S, "cote_min_marche": {"total_plus_1.5": 1.23, "dom_plus_0.5": 1.23, "ext_plus_0.5": 1.23}}
+    assert R.evaluer(_x({"over_under_exterieur_0.5": {"plus": 1.23}}), S2)["pari"]["scenario"] == "S02"   # 1,23 : admis
+    assert R.evaluer(_x({"over_under_exterieur_0.5": {"plus": 1.24}}), S2)["pari"]["scenario"] == "S02"
+    assert R.evaluer(_x({"over_under_exterieur_0.5": {"plus": 1.23}}), S)["pari"] is None                # sans le réglage : 1,26
+    assert R.evaluer(_x({"over_under_exterieur_0.5": {"plus": 1.22}}), S2)["pari"] is None               # 1,22 : écarté
+    assert R.evaluer(_x({"double_chance": {"1N": 1.25}}), S2)["pari"] is None                           # X1 reste à 1,26
+    assert R.evaluer(_x({"double_chance": {"1N": 1.23}}), S2)["pari"] is None

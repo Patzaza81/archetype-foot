@@ -115,7 +115,8 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
             en_cours.append(f)
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
-           "etude": {k: S[k] for k in ("version", "fait_le", "matchs_historiques", "profils_essayes", "scenarios_historiques", "parametres")},
+           "etude": {k: S[k] for k in ("version", "fait_le", "matchs_historiques", "profils_essayes", "scenarios_historiques", "parametres")}
+                     | {"cote_min_marche": S.get("cote_min_marche") or {}},
            "scenarios": [{"id": s["id"], "condition": R.texte_condition(s["conditions"]), "libelle": RM.MK.libelle(s["marche"], "L'équipe qui reçoit", "L'équipe qui se déplace"),
                           "controle": s["controle"], "frequence_normale": s["frequence_normale"], "saison": s["saison"]} for s in S["scenarios"]],
            "bilan": bilan(lignes),

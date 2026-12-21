@@ -203,7 +203,7 @@ function pmMethodeScenarios(D) {
     `<li><b>Le profil</b> : buts marqués, buts encaissés et points par match de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur, sur leurs 10 derniers matchs de la saison à ce lieu (5 au moins).</li>` +
     `<li><b>Les essais</b> : ${ptE(E.profils_essayes)} profils (une ou deux conditions) sur chaque marché BetPawa, sans les marchés écartés.</li>` +
     `<li><b>Gardés</b> si le pari gagne ${ptPct(P.reussite_min)} ou plus sur 2005-${ptE(P.derniere_saison_decouverte)} ET sur ${ptE((P.derniere_saison_decouverte || 0) + 1)}-2026 (${ptE(P.n_min_hist)} matchs au moins chacun), au moins ${fr((P.ecart_min || 0) * 100, 0)} points au-dessus de sa fréquence normale, puis ${ptPct(P.reussite_min)} ou plus cette saison, coté ${fr(P.cote_min)} ou plus (${ptE(P.n_min_saison)} matchs au moins).</li>` +
-    `<li><b>Un pari par match</b> : celui du scénario le plus sûr. Cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
+    `<li><b>Un pari par match</b> : celui du scénario le plus sûr. Cote BetPawa ${fr(P.cote_min)} ou plus (${fr(1.23)} ou plus pour le plus de 1,5 buts et « l'équipe marque »), figée avant le match.</li></ul></details>`;
   return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun match ne remplit un scénario pour l'instant</b>${intro}</div>`;
 }
 function pmChiffresScenarios(D) {

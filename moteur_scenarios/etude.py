@@ -25,6 +25,8 @@ from . import regle as R
 BASE = f"{RM.RACINE}/data/pat_selection/base_historique.csv.gz"
 SEUILS_BUTS = [0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.4]
 SEUILS_PTS = [0.8, 1.0, 1.2, 1.5, 1.8, 2.0, 2.2, 2.4]
+# Cote minimum du pari d'un match à venir, par marché (Patrick, 21/12/2026) ; la vérification sur la saison reste à 1,26.
+COTE_MIN_MARCHE = {"total_plus_1.5": 1.23, "dom_plus_0.5": 1.23, "ext_plus_0.5": 1.23}
 PARAMS = {"cote_min": 1.26, "reussite_min": 0.80, "ecart_min": 0.08, "n_min_hist": 300, "n_min_saison": 20, "derniere_saison_decouverte": 2017}
 
 
@@ -95,7 +97,7 @@ def etude() -> dict:
     gardes.sort(key=lambda s: -s["borne_controle"])
     for i, s in enumerate(gardes, 1):
         s["id"] = f"S{i:02d}"
-    out = {"version": "2026-12-21", "fait_le": date.today().isoformat(), "parametres": PARAMS, "cote_min": PARAMS["cote_min"],
+    out = {"version": "2026-12-21", "fait_le": date.today().isoformat(), "parametres": PARAMS, "cote_min": PARAMS["cote_min"], "cote_min_marche": COTE_MIN_MARCHE,
            "matchs_historiques": int(len(df)), "profils_essayes": len(profils), "marches_essayes": B,
            "scenarios_historiques": len(hist), "scenarios": gardes}
     with open(R.FICHIER, "w", encoding="utf-8") as f:

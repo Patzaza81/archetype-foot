@@ -5,7 +5,8 @@ Profil d'un match = six mesures au même lieu, sur les 10 derniers matchs de la 
   aM / aE = buts marqués / encaissés par match de l'équipe qui se déplace, à l'extérieur ;
   hP / aP = points par match (3 par victoire, 1 par nul) de chacune à ce lieu.
 Un scénario = une ou deux conditions sur ces mesures + un pari (`scenarios.json`, fait par `etude.py`, FIGÉ : le refaire = décision de
-Patrick). Pour un match à venir : tous les scénarios remplis dont le pari est coté 1,26 ou plus sur BetPawa ; un pari par match, celui du
+Patrick). Pour un match à venir : tous les scénarios remplis dont le pari est coté 1,26 ou plus sur BetPawa
+(1,23 pour le plus de 1,5 buts et « l'équipe marque », Patrick 21/12/2026, `cote_min_marche`) ; un pari par match, celui du
 scénario le plus sûr (plus haute borne de Wilson sur le contrôle 2018-2026)."""
 from __future__ import annotations
 
@@ -84,6 +85,11 @@ def cote(x: dict[str, Any], b: str) -> float | None:
         return None
 
 
+def cote_min(S: dict[str, Any], marche: str) -> float:
+    """Cote BetPawa minimum du pari : 1,23 pour le plus de 1,5 buts et « l'équipe marque » (Patrick, 21/12/2026), 1,26 pour les autres."""
+    return float((S.get("cote_min_marche") or {}).get(marche, S["cote_min"]))
+
+
 def evaluer(x: dict[str, Any], S: dict[str, Any] | None = None) -> dict[str, Any]:
     """-> {"pari": le pari du scénario le plus sûr ou None, "autres": autres scénarios remplis et cotés, "profil": les six mesures}."""
     S = S or charger()
@@ -97,7 +103,7 @@ def evaluer(x: dict[str, Any], S: dict[str, Any] | None = None) -> dict[str, Any
         if not remplit(f, s["conditions"]):
             continue
         c = cote(x, s["marche"])
-        if c is None or c < S["cote_min"] - 1e-9:
+        if c is None or c < cote_min(S, s["marche"]) - 1e-9:
             continue
         v = MK.au_meme_lieu(s["marche"], H[-N_DERNIERS:], A[-N_DERNIERS:])
         cands.append({"marche": s["marche"], "libelle": MK.libelle(s["marche"], dom, ext), "famille": MK.famille(s["marche"]), "cote": c,

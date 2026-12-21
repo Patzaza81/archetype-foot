@@ -22,7 +22,9 @@ l'extérieur (`regle.profil`).
   reçoit moins de 2,5 buts (13), l'équipe qui se déplace marque (11), l'équipe qui reçoit marque (6), plus de 1,5 buts (5), X1 (3).
 
 ## Pronostics
-Pour un match à venir : tous les scénarios remplis dont le pari est coté 1,26 ou plus sur BetPawa ; un pari par match, celui du scénario à
+Pour un match à venir : tous les scénarios remplis dont le pari est coté 1,26 ou plus sur BetPawa (1,23 ou plus pour le plus de 1,5
+buts, l'équipe qui reçoit marque et l'équipe qui se déplace marque : Patrick, 21/12/2026, `cote_min_marche` de `scenarios.json` ; la
+vérification des scénarios sur la saison reste faite à 1,26) ; un pari par match, celui du scénario à
 la plus haute borne de Wilson sur le contrôle ; deux autres affichés (« Autres scénarios remplis »). La carte montre la condition, le
 résultat sur 2018-2026 et sur la saison, le profil du match, et la carte d'Analyse Verdict (absents FotMob compris quand le match est lu).
 
