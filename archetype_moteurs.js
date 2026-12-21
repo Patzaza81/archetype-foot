@@ -4,7 +4,10 @@
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
 let PM_FAMILLE = "tout";      // famille de marchés choisie
-let SCN = null;              // moteur Scénarios (data/scenarios/pronostics.json), onglet « Scénarios »
+let SCN = null;
+// Page du moteur Scénarios (pronostics_scenarios.html, <body data-pm-mode="scenarios">) : elle n'affiche que le moteur Scénarios ;
+// la page Pronostics des moteurs n'affiche que le sien (Patrick, 21/12/2026 : chacun son onglet, rien de mélangé).
+const PM_PAGE_SCN = typeof document !== "undefined" && document.body && document.body.dataset.pmMode === "scenarios";              // moteur Scénarios (data/scenarios/pronostics.json), onglet « Scénarios »
 let RENS = {};               // absents et compositions lus sur FotMob (data/renseignements/fotmob/page.json), par match
 function ptE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function ptPct(x, d = 0) { const n = Number(x); return x != null && Number.isFinite(n) ? (n * 100).toFixed(d).replace(".", ",") + " %" : "—"; }
@@ -168,6 +171,7 @@ function pmCarte(f) {
 function pmFiltre(liste, fam = PM_FAMILLE) { return (liste || []).filter((f) => fam === "tout" || (f.paris || []).some((p) => p.famille === fam)); }
 const pmScen = () => PM_FAMILLE === "scenarios" && SCN;
 function pmBarre(d) {
+  if (PM_PAGE_SCN) return "";
   const onglets = ["tout", ...(d.familles || []), ...(SCN ? ["scenarios"] : [])];
   const nb = (k) => (k === "scenarios" ? (SCN.a_venir || []).length : pmFiltre(d.a_venir, k).length);
   return `<div class="om-onglets el-onglets" role="tablist">${onglets.map((k) => `<button type="button" class="om-onglet${k === PM_FAMILLE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PM_FAMILLE}" data-pm="${ptE(k)}">${k === "tout" ? "Tout" : k === "scenarios" ? "Scénarios" : ptE(k)} <small>${nb(k)}</small></button>`).join("")}</div>`;
@@ -281,8 +285,13 @@ if (typeof document !== "undefined") {
   ptTheme();
   if (document.getElementById("pt-avenir")) {
     const lire = (u) => fetch(`${u}?_=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    Promise.all([lire("data/moteurs/pronostics.json"), lire("data/renseignements/fotmob/page.json"), lire("data/scenarios/pronostics.json")])
-      .then(([d, rens, scn]) => { if (!d) throw new Error("données introuvables : la page n'a pas encore tourné"); RENS = (rens && rens.matchs) || {}; SCN = scn || null; pmAffiche(d); })
+    Promise.all([lire(PM_PAGE_SCN ? "data/scenarios/pronostics.json" : "data/moteurs/pronostics.json"), lire("data/renseignements/fotmob/page.json")])
+      .then(([d, rens]) => {
+        if (!d) throw new Error("données introuvables : la page n'a pas encore tourné");
+        RENS = (rens && rens.matchs) || {};
+        if (PM_PAGE_SCN) { SCN = d; PM_FAMILLE = "scenarios"; }
+        pmAffiche(d);
+      })
       .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
   }
 }

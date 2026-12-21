@@ -1,7 +1,9 @@
 # Moteur Scénarios (Patrick, 21/12/2026)
 
-Code `moteur_scenarios/`, données `data/scenarios/`, affiché dans l'onglet « Scénarios » de la page Pronostics des moteurs
-(`pronostics_moteurs.html`, `archetype_moteurs.js`, `#scenarios`), passage dans le workflow `moteurs.yml`.
+Code `moteur_scenarios/`, données `data/scenarios/`, affiché sur sa PROPRE page `pronostics_scenarios.html`
+(onglet « Moteur Scénarios » de la barre, juste à côté de « Pronostics des moteurs » ; Patrick, 21/12/2026 : chacun son onglet, rien
+de mélangé ; même JS `archetype_moteurs.js`, `<body data-pm-mode="scenarios">` ; la page Pronostics des moteurs ne lit plus rien des
+Scénarios), passage dans le workflow `moteurs.yml`.
 
 Patrick : « il y a forcément des pronostics qui en amènent d'autres […] tu as des échantillons de plusieurs saisons ». Le moteur repère les
 **profils de match qui amènent un pari**.
