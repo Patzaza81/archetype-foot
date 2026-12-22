@@ -1,8 +1,8 @@
 {
  "version": "1.2.0",
- "genere_le": "2026-12-21 19:56 UTC",
+ "genere_le": "2026-12-22 03:02 UTC",
  "saison_football_data": "2627",
- "matchs_football_data_utilises": 6779,
+ "matchs_football_data_utilises": 6982,
  "parametres": {
   "corners": {
    "k": 40,
@@ -19,765 +19,72 @@
  },
  "definition_cartons": "jaunes + rouges (un rouge compte pour un carton)",
  "note": "Cotes BetPawa affichées à titre d'information, quand BetPawa publie un marché équivalent. Aucune espérance de gain, aucun pari retenu : le modèle n'a pas encore été comparé au marché.",
- "matchs_avec_cotes": 5,
+ "matchs_avec_cotes": 2,
  "refus": {
-  "equipes_non_reliees_a_football_data": 129
+  "equipes_non_reliees_a_football_data": 144
  },
  "bilan": {
-  "matchs_regles": 1651,
+  "matchs_regles": 1815,
   "familles": {
    "cartons_domicile": {
-    "lignes_evaluees": 4950,
-    "proba_moyenne_annoncee": 0.5822,
-    "taux_observe": 0.5895,
-    "brier": 0.1847,
-    "logloss": 0.5489,
-    "logloss_moyenne_division_seule": 0.5534
+    "lignes_evaluees": 5442,
+    "proba_moyenne_annoncee": 0.5831,
+    "taux_observe": 0.5888,
+    "brier": 0.1841,
+    "logloss": 0.5476,
+    "logloss_moyenne_division_seule": 0.5524
    },
    "cartons_exterieur": {
-    "lignes_evaluees": 4950,
-    "proba_moyenne_annoncee": 0.6379,
-    "taux_observe": 0.6648,
-    "brier": 0.1767,
-    "logloss": 0.5259,
-    "logloss_moyenne_division_seule": 0.5306
+    "lignes_evaluees": 5442,
+    "proba_moyenne_annoncee": 0.6387,
+    "taux_observe": 0.6626,
+    "brier": 0.1773,
+    "logloss": 0.5276,
+    "logloss_moyenne_division_seule": 0.533
    },
    "cartons_total": {
-    "lignes_evaluees": 8250,
-    "proba_moyenne_annoncee": 0.4321,
-    "taux_observe": 0.4514,
-    "brier": 0.1929,
-    "logloss": 0.5698,
-    "logloss_moyenne_division_seule": 0.5757
+    "lignes_evaluees": 9070,
+    "proba_moyenne_annoncee": 0.4334,
+    "taux_observe": 0.4507,
+    "brier": 0.193,
+    "logloss": 0.57,
+    "logloss_moyenne_division_seule": 0.5762
    },
    "corners_domicile": {
-    "lignes_evaluees": 6604,
-    "proba_moyenne_annoncee": 0.5052,
-    "taux_observe": 0.5161,
-    "brier": 0.2256,
-    "logloss": 0.6427,
-    "logloss_moyenne_division_seule": 0.652
+    "lignes_evaluees": 7260,
+    "proba_moyenne_annoncee": 0.5062,
+    "taux_observe": 0.5216,
+    "brier": 0.2248,
+    "logloss": 0.6408,
+    "logloss_moyenne_division_seule": 0.6501
    },
    "corners_exterieur": {
-    "lignes_evaluees": 6604,
-    "proba_moyenne_annoncee": 0.4019,
-    "taux_observe": 0.4007,
-    "brier": 0.2135,
-    "logloss": 0.6158,
-    "logloss_moyenne_division_seule": 0.6269
+    "lignes_evaluees": 7260,
+    "proba_moyenne_annoncee": 0.402,
+    "taux_observe": 0.4003,
+    "brier": 0.2143,
+    "logloss": 0.6176,
+    "logloss_moyenne_division_seule": 0.6281
    },
    "corners_total": {
-    "lignes_evaluees": 9906,
-    "proba_moyenne_annoncee": 0.4752,
-    "taux_observe": 0.4898,
-    "brier": 0.2157,
-    "logloss": 0.6212,
+    "lignes_evaluees": 10890,
+    "proba_moyenne_annoncee": 0.4762,
+    "taux_observe": 0.491,
+    "brier": 0.2158,
+    "logloss": 0.6215,
     "logloss_moyenne_division_seule": 0.6228
    },
    "rouge_match": {
-    "lignes_evaluees": 1650,
-    "proba_moyenne_annoncee": 0.1579,
-    "taux_observe": 0.1697,
-    "brier": 0.1402,
-    "logloss": 0.4543,
+    "lignes_evaluees": 1814,
+    "proba_moyenne_annoncee": 0.1585,
+    "taux_observe": 0.1709,
+    "brier": 0.1415,
+    "logloss": 0.458,
     "logloss_moyenne_division_seule": null
    }
   }
  },
  "matchs": [
-  {
-   "match_id": "5d9p7pp3ad4zdmz8jxoj8azh0",
-   "date": "2026-12-21",
-   "heure": "21:00",
-   "competition": "Angleterre : Premier League",
-   "division": "E0",
-   "domicile": "Chelsea",
-   "exterieur": "Aston Villa",
-   "nom_fd_domicile": "Chelsea",
-   "nom_fd_exterieur": "Aston Villa",
-   "previsions": {
-    "corners": {
-     "attendu_domicile": 5.455,
-     "attendu_exterieur": 4.454,
-     "attendu_total": 9.909,
-     "total": {
-      "7.5": 0.7459,
-      "8.5": 0.6365,
-      "9.5": 0.5199,
-      "10.5": 0.4062,
-      "11.5": 0.3037,
-      "12.5": 0.2174
-     },
-     "domicile": {
-      "3.5": 0.7214,
-      "4.5": 0.5807,
-      "5.5": 0.4431,
-      "6.5": 0.322
-     },
-     "exterieur": {
-      "3.5": 0.599,
-      "4.5": 0.4404,
-      "5.5": 0.304,
-      "6.5": 0.1985
-     },
-     "matchs_domicile": 15,
-     "matchs_exterieur": 15
-    },
-    "cartons": {
-     "attendu_domicile": 2.219,
-     "attendu_exterieur": 2.934,
-     "attendu_total": 5.153,
-     "total": {
-      "2.5": 0.8777,
-      "3.5": 0.7443,
-      "4.5": 0.5781,
-      "5.5": 0.4097,
-      "6.5": 0.2655
-     },
-     "domicile": {
-      "0.5": 0.8913,
-      "1.5": 0.6501,
-      "2.5": 0.3825
-     },
-     "exterieur": {
-      "0.5": 0.9468,
-      "1.5": 0.7907,
-      "2.5": 0.5618
-     },
-     "matchs_domicile": 15,
-     "matchs_exterieur": 15
-    },
-    "rouge": {
-     "taux_division": 0.1737,
-     "oui": 0.1594
-    },
-    "fiabilite": "bonne"
-   },
-   "base_ligue": {
-    "corners": [
-     5.348,
-     4.407
-    ],
-    "cartons": [
-     1.915,
-     2.398
-    ]
-   },
-   "indices": {
-    "corners": {
-     "7.5": {
-      "plus": 3,
-      "moins": 0
-     },
-     "8.5": {
-      "plus": 2,
-      "moins": 0
-     },
-     "9.5": {
-      "plus": 2,
-      "moins": 0
-     },
-     "10.5": {
-      "plus": 0,
-      "moins": 1
-     },
-     "11.5": {
-      "plus": 0,
-      "moins": 2
-     },
-     "12.5": {
-      "plus": 0,
-      "moins": 2
-     }
-    },
-    "cartons": {
-     "2.5": {
-      "plus": 4,
-      "moins": 0
-     },
-     "3.5": {
-      "plus": 3,
-      "moins": 0
-     },
-     "4.5": {
-      "plus": 1,
-      "moins": 0
-     },
-     "5.5": {
-      "plus": 1,
-      "moins": 0
-     },
-     "6.5": {
-      "plus": 0,
-      "moins": 1
-     }
-    }
-   },
-   "choix": {
-    "corners": {
-     "ligne": "7.5",
-     "cote": "plus",
-     "proba": 0.7459,
-     "indice": 3,
-     "niveau": "Recommandé",
-     "matchs_domicile": 5,
-     "matchs_exterieur": 5
-    },
-    "cartons": {
-     "ligne": "3.5",
-     "cote": "plus",
-     "proba": 0.7443,
-     "indice": 3,
-     "niveau": "Recommandé",
-     "matchs_domicile": 5,
-     "matchs_exterieur": 5
-    }
-   },
-   "cotes": {
-    "corners": {
-     "total": {
-      "8.5": {
-       "plus": 1.34,
-       "seuil_plus": 0.7463,
-       "moins": 3.02,
-       "seuil_moins": 0.3311,
-       "modele_au_dessus": "moins"
-      },
-      "9.5": {
-       "plus": 1.57,
-       "seuil_plus": 0.6369,
-       "moins": 2.26,
-       "seuil_moins": 0.4425,
-       "modele_au_dessus": "moins"
-      },
-      "10.5": {
-       "plus": 1.91,
-       "seuil_plus": 0.5236,
-       "moins": 1.8,
-       "seuil_moins": 0.5556,
-       "modele_au_dessus": "moins"
-      },
-      "11.5": {
-       "plus": 2.39,
-       "seuil_plus": 0.4184,
-       "moins": 1.51,
-       "seuil_moins": 0.6623,
-       "modele_au_dessus": "moins"
-      },
-      "12.5": {
-       "plus": 3.12,
-       "seuil_plus": 0.3205,
-       "moins": 1.32,
-       "seuil_moins": 0.7576,
-       "modele_au_dessus": "moins"
-      }
-     },
-     "domicile": {
-      "6.5": {
-       "plus": 2.33,
-       "seuil_plus": 0.4292,
-       "modele_au_dessus": null
-      }
-     },
-     "exterieur": {
-      "6.5": {
-       "plus": 4.12,
-       "seuil_plus": 0.2427,
-       "modele_au_dessus": null
-      }
-     }
-    },
-    "cartons": {
-     "total": {
-      "3.5": {
-       "plus": 1.13,
-       "seuil_plus": 0.885,
-       "moins": 4.6,
-       "seuil_moins": 0.2174,
-       "modele_au_dessus": "moins"
-      },
-      "4.5": {
-       "plus": 1.35,
-       "seuil_plus": 0.7407,
-       "moins": 2.77,
-       "seuil_moins": 0.361,
-       "modele_au_dessus": "moins"
-      },
-      "5.5": {
-       "plus": 1.76,
-       "seuil_plus": 0.5682,
-       "moins": 1.88,
-       "seuil_moins": 0.5319,
-       "modele_au_dessus": "moins"
-      },
-      "6.5": {
-       "plus": 2.5,
-       "seuil_plus": 0.4,
-       "moins": 1.43,
-       "seuil_moins": 0.6993,
-       "modele_au_dessus": "moins"
-      }
-     }
-    },
-    "rouge": {
-     "oui": 3.68,
-     "seuil_oui": 0.2717,
-     "non": 1.21,
-     "seuil_non": 0.8264,
-     "modele_au_dessus": "non"
-    }
-   },
-   "cotes_prises_le": "2026-12-21T19:46:17Z"
-  },
-  {
-   "match_id": "8f2ndo7yyakubtya5q1a0yuc4",
-   "date": "2026-12-21",
-   "heure": "21:00",
-   "competition": "Espagne : LaLiga",
-   "division": "SP1",
-   "domicile": "Ath. Bilbao",
-   "exterieur": "Real Betis",
-   "nom_fd_domicile": "Ath Bilbao",
-   "nom_fd_exterieur": "Betis",
-   "previsions": {
-    "corners": {
-     "attendu_domicile": 6.049,
-     "attendu_exterieur": 4.418,
-     "attendu_total": 10.466,
-     "total": {
-      "7.5": 0.7917,
-      "8.5": 0.6924,
-      "9.5": 0.582,
-      "10.5": 0.4692,
-      "11.5": 0.3628,
-      "12.5": 0.2692
-     },
-     "domicile": {
-      "3.5": 0.7766,
-      "4.5": 0.6505,
-      "5.5": 0.519,
-      "6.5": 0.396
-     },
-     "exterieur": {
-      "3.5": 0.5938,
-      "4.5": 0.4347,
-      "5.5": 0.2987,
-      "6.5": 0.1941
-     },
-     "matchs_domicile": 16,
-     "matchs_exterieur": 16
-    },
-    "cartons": {
-     "attendu_domicile": 2.375,
-     "attendu_exterieur": 2.173,
-     "attendu_total": 4.548,
-     "total": {
-      "2.5": 0.8216,
-      "3.5": 0.6566,
-      "4.5": 0.4733,
-      "5.5": 0.3079,
-      "6.5": 0.1817
-     },
-     "domicile": {
-      "0.5": 0.907,
-      "1.5": 0.6861,
-      "2.5": 0.4238
-     },
-     "exterieur": {
-      "0.5": 0.8861,
-      "1.5": 0.6388,
-      "2.5": 0.37
-     },
-     "matchs_domicile": 16,
-     "matchs_exterieur": 16
-    },
-    "rouge": {
-     "taux_division": 0.2611,
-     "oui": 0.2298
-    },
-    "fiabilite": "bonne"
-   },
-   "base_ligue": {
-    "corners": [
-     5.545,
-     4.43
-    ],
-    "cartons": [
-     2.355,
-     2.355
-    ]
-   },
-   "indices": {
-    "corners": {
-     "7.5": {
-      "plus": 3,
-      "moins": 0
-     },
-     "8.5": {
-      "plus": 2,
-      "moins": 0
-     },
-     "9.5": {
-      "plus": 1,
-      "moins": 0
-     },
-     "10.5": {
-      "plus": 1,
-      "moins": 0
-     },
-     "11.5": {
-      "plus": 0,
-      "moins": 1
-     },
-     "12.5": {
-      "plus": 0,
-      "moins": 1
-     }
-    },
-    "cartons": {
-     "2.5": {
-      "plus": 3,
-      "moins": 0
-     },
-     "3.5": {
-      "plus": 2,
-      "moins": 0
-     },
-     "4.5": {
-      "plus": 1,
-      "moins": 0
-     },
-     "5.5": {
-      "plus": 0,
-      "moins": 1
-     },
-     "6.5": {
-      "plus": 0,
-      "moins": 1
-     }
-    }
-   },
-   "choix": {
-    "corners": {
-     "ligne": "7.5",
-     "cote": "plus",
-     "proba": 0.7917,
-     "indice": 3,
-     "niveau": "Recommandé",
-     "matchs_domicile": 5,
-     "matchs_exterieur": 5
-    },
-    "cartons": {
-     "ligne": "3.5",
-     "cote": "plus",
-     "proba": 0.6566,
-     "indice": 2,
-     "niveau": "Attention",
-     "matchs_domicile": 5,
-     "matchs_exterieur": 5
-    }
-   },
-   "cotes": {
-    "corners": {
-     "total": {
-      "8.5": {
-       "plus": 1.31,
-       "seuil_plus": 0.7634,
-       "moins": 3.13,
-       "seuil_moins": 0.3195,
-       "modele_au_dessus": null
-      },
-      "9.5": {
-       "plus": 1.53,
-       "seuil_plus": 0.6536,
-       "moins": 2.34,
-       "seuil_moins": 0.4274,
-       "modele_au_dessus": null
-      },
-      "10.5": {
-       "plus": 1.85,
-       "seuil_plus": 0.5405,
-       "moins": 1.85,
-       "seuil_moins": 0.5405,
-       "modele_au_dessus": null
-      },
-      "11.5": {
-       "plus": 2.32,
-       "seuil_plus": 0.431,
-       "moins": 1.54,
-       "seuil_moins": 0.6494,
-       "modele_au_dessus": null
-      },
-      "12.5": {
-       "plus": 2.99,
-       "seuil_plus": 0.3344,
-       "moins": 1.34,
-       "seuil_moins": 0.7463,
-       "modele_au_dessus": null
-      }
-     },
-     "exterieur": {
-      "6.5": {
-       "plus": 4.51,
-       "seuil_plus": 0.2217,
-       "modele_au_dessus": null
-      }
-     }
-    },
-    "cartons": {
-     "total": {
-      "2.5": {
-       "plus": 1.15,
-       "seuil_plus": 0.8696,
-       "moins": 4.31,
-       "seuil_moins": 0.232,
-       "modele_au_dessus": null
-      },
-      "3.5": {
-       "plus": 1.41,
-       "seuil_plus": 0.7092,
-       "moins": 2.55,
-       "seuil_moins": 0.3922,
-       "modele_au_dessus": null
-      },
-      "4.5": {
-       "plus": 1.9,
-       "seuil_plus": 0.5263,
-       "moins": 1.74,
-       "seuil_moins": 0.5747,
-       "modele_au_dessus": null
-      },
-      "5.5": {
-       "plus": 2.77,
-       "seuil_plus": 0.361,
-       "moins": 1.35,
-       "seuil_moins": 0.7407,
-       "modele_au_dessus": null
-      },
-      "6.5": {
-       "plus": 4.25,
-       "seuil_plus": 0.2353,
-       "moins": 1.16,
-       "seuil_moins": 0.8621,
-       "modele_au_dessus": null
-      }
-     }
-    },
-    "rouge": {
-     "oui": 3.39,
-     "seuil_oui": 0.295,
-     "non": 1.24,
-     "seuil_non": 0.8065,
-     "modele_au_dessus": null
-    }
-   },
-   "cotes_prises_le": "2026-12-21T19:46:17Z"
-  },
-  {
-   "match_id": "4grx29h5l5dr8x397zqsx6m1g",
-   "date": "2026-12-21",
-   "heure": "21:45",
-   "competition": "Portugal : Primeira Liga",
-   "division": "P1",
-   "domicile": "Famalicão",
-   "exterieur": "FC Porto",
-   "nom_fd_domicile": "Famalicao",
-   "nom_fd_exterieur": "Porto",
-   "previsions": {
-    "corners": {
-     "attendu_domicile": 5.117,
-     "attendu_exterieur": 4.305,
-     "attendu_total": 9.422,
-     "total": {
-      "7.5": 0.7002,
-      "8.5": 0.5828,
-      "9.5": 0.463,
-      "10.5": 0.3509,
-      "11.5": 0.2539,
-      "12.5": 0.1757
-     },
-     "domicile": {
-      "3.5": 0.6844,
-      "4.5": 0.5364,
-      "5.5": 0.3972,
-      "6.5": 0.2795
-     },
-     "exterieur": {
-      "3.5": 0.5774,
-      "4.5": 0.4174,
-      "5.5": 0.2828,
-      "6.5": 0.1811
-     },
-     "matchs_domicile": 14,
-     "matchs_exterieur": 14
-    },
-    "cartons": {
-     "attendu_domicile": 2.21,
-     "attendu_exterieur": 2.499,
-     "attendu_total": 4.71,
-     "total": {
-      "2.5": 0.8385,
-      "3.5": 0.6819,
-      "4.5": 0.5023,
-      "5.5": 0.335,
-      "6.5": 0.203
-     },
-     "domicile": {
-      "0.5": 0.8903,
-      "1.5": 0.6479,
-      "2.5": 0.3801
-     },
-     "exterieur": {
-      "0.5": 0.9179,
-      "1.5": 0.7125,
-      "2.5": 0.456
-     },
-     "matchs_domicile": 14,
-     "matchs_exterieur": 14
-    },
-    "rouge": {
-     "taux_division": 0.2381,
-     "oui": 0.2119
-    },
-    "fiabilite": "bonne"
-   },
-   "base_ligue": {
-    "corners": [
-     5.271,
-     4.009
-    ],
-    "cartons": [
-     2.259,
-     2.501
-    ]
-   },
-   "indices": {
-    "corners": {
-     "7.5": {
-      "plus": 3,
-      "moins": 0
-     },
-     "8.5": {
-      "plus": 2,
-      "moins": 0
-     },
-     "9.5": {
-      "plus": 1,
-      "moins": 0
-     },
-     "10.5": {
-      "plus": 0,
-      "moins": 0
-     },
-     "11.5": {
-      "plus": 0,
-      "moins": 1
-     },
-     "12.5": {
-      "plus": 0,
-      "moins": 2
-     }
-    },
-    "cartons": {
-     "2.5": {
-      "plus": 4,
-      "moins": 0
-     },
-     "3.5": {
-      "plus": 3,
-      "moins": 0
-     },
-     "4.5": {
-      "plus": 1,
-      "moins": 0
-     },
-     "5.5": {
-      "plus": 0,
-      "moins": 1
-     },
-     "6.5": {
-      "plus": 0,
-      "moins": 3
-     }
-    }
-   },
-   "choix": {
-    "corners": {
-     "ligne": "7.5",
-     "cote": "plus",
-     "proba": 0.7002,
-     "indice": 3,
-     "niveau": "Recommandé",
-     "matchs_domicile": 5,
-     "matchs_exterieur": 5
-    },
-    "cartons": {
-     "ligne": "6.5",
-     "cote": "moins",
-     "proba": 0.797,
-     "indice": 3,
-     "niveau": "Recommandé",
-     "matchs_domicile": 5,
-     "matchs_exterieur": 5
-    }
-   },
-   "cotes": {
-    "corners": {
-     "total": {
-      "7.5": {
-       "plus": 1.31,
-       "seuil_plus": 0.7634,
-       "moins": 3.17,
-       "seuil_moins": 0.3155,
-       "modele_au_dessus": null
-      },
-      "8.5": {
-       "plus": 1.54,
-       "seuil_plus": 0.6494,
-       "moins": 2.32,
-       "seuil_moins": 0.431,
-       "modele_au_dessus": null
-      },
-      "9.5": {
-       "plus": 1.89,
-       "seuil_plus": 0.5291,
-       "moins": 1.82,
-       "seuil_moins": 0.5495,
-       "modele_au_dessus": null
-      },
-      "10.5": {
-       "plus": 2.39,
-       "seuil_plus": 0.4184,
-       "moins": 1.51,
-       "seuil_moins": 0.6623,
-       "modele_au_dessus": null
-      },
-      "11.5": {
-       "plus": 3.14,
-       "seuil_plus": 0.3185,
-       "moins": 1.31,
-       "seuil_moins": 0.7634,
-       "modele_au_dessus": null
-      }
-     },
-     "domicile": {
-      "6.5": {
-       "plus": 7.34,
-       "seuil_plus": 0.1362,
-       "modele_au_dessus": "plus"
-      }
-     },
-     "exterieur": {
-      "6.5": {
-       "plus": 2.4,
-       "seuil_plus": 0.4167,
-       "modele_au_dessus": null
-      }
-     }
-    }
-   },
-   "cotes_prises_le": "2026-12-21T19:46:17Z"
-  },
   {
    "match_id": "4ggonyq5rlzbwhpypxwgxn7dg",
    "date": "2026-12-22",
@@ -790,70 +97,70 @@
    "nom_fd_exterieur": "Academico Viseu",
    "previsions": {
     "corners": {
-     "attendu_domicile": 5.704,
-     "attendu_exterieur": 3.614,
-     "attendu_total": 9.318,
+     "attendu_domicile": 5.728,
+     "attendu_exterieur": 3.655,
+     "attendu_total": 9.383,
      "total": {
-      "7.5": 0.6896,
-      "8.5": 0.5707,
-      "9.5": 0.4505,
-      "10.5": 0.339,
-      "11.5": 0.2435,
-      "12.5": 0.1672
+      "7.5": 0.6962,
+      "8.5": 0.5782,
+      "9.5": 0.4582,
+      "10.5": 0.3464,
+      "11.5": 0.25,
+      "12.5": 0.1724
      },
      "domicile": {
-      "3.5": 0.746,
-      "4.5": 0.6112,
-      "5.5": 0.4757,
-      "6.5": 0.3532
+      "3.5": 0.7482,
+      "4.5": 0.6141,
+      "5.5": 0.4788,
+      "6.5": 0.3562
      },
      "exterieur": {
-      "3.5": 0.4649,
-      "4.5": 0.3059,
-      "5.5": 0.1874,
-      "6.5": 0.108
+      "3.5": 0.472,
+      "4.5": 0.3126,
+      "5.5": 0.1928,
+      "6.5": 0.1119
      },
      "matchs_domicile": 14,
      "matchs_exterieur": 14
     },
     "cartons": {
-     "attendu_domicile": 2.215,
-     "attendu_exterieur": 2.952,
-     "attendu_total": 5.167,
+     "attendu_domicile": 2.184,
+     "attendu_exterieur": 2.956,
+     "attendu_total": 5.14,
      "total": {
-      "2.5": 0.8787,
-      "3.5": 0.7461,
-      "4.5": 0.5803,
-      "5.5": 0.412,
-      "6.5": 0.2674
+      "2.5": 0.8766,
+      "3.5": 0.7426,
+      "4.5": 0.5759,
+      "5.5": 0.4075,
+      "6.5": 0.2636
      },
      "domicile": {
-      "0.5": 0.8908,
-      "1.5": 0.649,
-      "2.5": 0.3812
+      "0.5": 0.8874,
+      "1.5": 0.6415,
+      "2.5": 0.373
      },
      "exterieur": {
-      "0.5": 0.9478,
-      "1.5": 0.7936,
-      "2.5": 0.566
+      "0.5": 0.948,
+      "1.5": 0.7942,
+      "2.5": 0.5669
      },
      "matchs_domicile": 14,
      "matchs_exterieur": 14
     },
     "rouge": {
-     "taux_division": 0.2381,
-     "oui": 0.2119
+     "taux_division": 0.2274,
+     "oui": 0.2034
     },
     "fiabilite": "bonne"
    },
    "base_ligue": {
     "corners": [
-     5.271,
-     4.009
+     5.293,
+     4.054
     ],
     "cartons": [
-     2.259,
-     2.501
+     2.228,
+     2.505
     ]
    },
    "indices": {
@@ -910,7 +217,7 @@
     "corners": {
      "ligne": "11.5",
      "cote": "moins",
-     "proba": 0.7565,
+     "proba": 0.75,
      "indice": 4,
      "niveau": "Sûr",
      "matchs_domicile": 5,
@@ -919,7 +226,7 @@
     "cartons": {
      "ligne": "3.5",
      "cote": "plus",
-     "proba": 0.7461,
+     "proba": 0.7426,
      "indice": 2,
      "niveau": "Attention",
      "matchs_domicile": 5,
@@ -981,7 +288,7 @@
      }
     }
    },
-   "cotes_prises_le": "2026-12-21T19:46:17Z"
+   "cotes_prises_le": "2026-12-22T02:56:29Z"
   },
   {
    "match_id": "18byzq89uf3a5noswyudeblzo",
@@ -995,70 +302,70 @@
    "nom_fd_exterieur": "Leyton Orient",
    "previsions": {
     "corners": {
-     "attendu_domicile": 5.86,
-     "attendu_exterieur": 4.557,
-     "attendu_total": 10.417,
+     "attendu_domicile": 5.813,
+     "attendu_exterieur": 4.549,
+     "attendu_total": 10.362,
      "total": {
-      "7.5": 0.7879,
-      "8.5": 0.6878,
-      "9.5": 0.5767,
-      "10.5": 0.4638,
-      "11.5": 0.3576,
-      "12.5": 0.2645
+      "7.5": 0.7836,
+      "8.5": 0.6824,
+      "9.5": 0.5707,
+      "10.5": 0.4576,
+      "11.5": 0.3517,
+      "12.5": 0.2592
      },
      "domicile": {
-      "3.5": 0.7603,
-      "4.5": 0.6294,
-      "5.5": 0.4956,
-      "6.5": 0.3727
+      "3.5": 0.7561,
+      "4.5": 0.624,
+      "5.5": 0.4897,
+      "6.5": 0.3668
      },
      "exterieur": {
-      "3.5": 0.6135,
-      "4.5": 0.4561,
-      "5.5": 0.3186,
-      "6.5": 0.2107
+      "3.5": 0.6124,
+      "4.5": 0.4548,
+      "5.5": 0.3175,
+      "6.5": 0.2097
      },
-     "matchs_domicile": 17,
-     "matchs_exterieur": 17
+     "matchs_domicile": 18,
+     "matchs_exterieur": 18
     },
     "cartons": {
-     "attendu_domicile": 1.795,
-     "attendu_exterieur": 2.192,
-     "attendu_total": 3.988,
+     "attendu_domicile": 1.843,
+     "attendu_exterieur": 2.194,
+     "attendu_total": 4.037,
      "total": {
-      "2.5": 0.7508,
-      "3.5": 0.5581,
-      "4.5": 0.3688,
-      "5.5": 0.2178,
-      "6.5": 0.1159
+      "2.5": 0.7579,
+      "3.5": 0.5674,
+      "4.5": 0.3781,
+      "5.5": 0.2254,
+      "6.5": 0.1212
      },
      "domicile": {
-      "0.5": 0.8339,
-      "1.5": 0.5358,
-      "2.5": 0.2681
+      "0.5": 0.8416,
+      "1.5": 0.5498,
+      "2.5": 0.2809
      },
      "exterieur": {
-      "0.5": 0.8884,
-      "1.5": 0.6436,
-      "2.5": 0.3753
+      "0.5": 0.8886,
+      "1.5": 0.6441,
+      "2.5": 0.3758
      },
-     "matchs_domicile": 17,
-     "matchs_exterieur": 17
+     "matchs_domicile": 18,
+     "matchs_exterieur": 18
     },
     "rouge": {
-     "taux_division": 0.1235,
-     "oui": 0.1162
+     "taux_division": 0.1337,
+     "oui": 0.1251
     },
     "fiabilite": "bonne"
    },
    "base_ligue": {
     "corners": [
      5.616,
-     5.089
+     5.073
     ],
     "cartons": [
-     1.731,
-     2.158
+     1.756,
+     2.15
     ]
    },
    "indices": {
@@ -1115,7 +422,7 @@
     "corners": {
      "ligne": "7.5",
      "cote": "plus",
-     "proba": 0.7879,
+     "proba": 0.7836,
      "indice": 2,
      "niveau": "Attention",
      "matchs_domicile": 5,
@@ -1124,7 +431,7 @@
     "cartons": {
      "ligne": "5.5",
      "cote": "moins",
-     "proba": 0.7822,
+     "proba": 0.7746,
      "indice": 3,
      "niveau": "Recommandé",
      "matchs_domicile": 5,
@@ -1144,70 +451,70 @@
    "nom_fd_exterieur": "Estoril",
    "previsions": {
     "corners": {
-     "attendu_domicile": 5.56,
-     "attendu_exterieur": 3.712,
-     "attendu_total": 9.272,
+     "attendu_domicile": 5.583,
+     "attendu_exterieur": 3.754,
+     "attendu_total": 9.338,
      "total": {
-      "7.5": 0.6849,
-      "8.5": 0.5654,
-      "9.5": 0.445,
-      "10.5": 0.3339,
-      "11.5": 0.2391,
-      "12.5": 0.1636
+      "7.5": 0.6916,
+      "8.5": 0.573,
+      "9.5": 0.4529,
+      "10.5": 0.3413,
+      "11.5": 0.2455,
+      "12.5": 0.1688
      },
      "domicile": {
-      "3.5": 0.732,
-      "4.5": 0.5938,
-      "5.5": 0.457,
-      "6.5": 0.3352
+      "3.5": 0.7343,
+      "4.5": 0.5967,
+      "5.5": 0.4601,
+      "6.5": 0.3381
      },
      "exterieur": {
-      "3.5": 0.482,
-      "4.5": 0.322,
-      "5.5": 0.2005,
-      "6.5": 0.1175
+      "3.5": 0.4892,
+      "4.5": 0.3289,
+      "5.5": 0.2062,
+      "6.5": 0.1217
      },
      "matchs_domicile": 14,
      "matchs_exterieur": 13
     },
     "cartons": {
-     "attendu_domicile": 2.178,
-     "attendu_exterieur": 2.639,
-     "attendu_total": 4.818,
+     "attendu_domicile": 2.148,
+     "attendu_exterieur": 2.643,
+     "attendu_total": 4.791,
      "total": {
-      "2.5": 0.849,
-      "3.5": 0.6981,
-      "4.5": 0.5213,
-      "5.5": 0.3532,
-      "6.5": 0.2178
+      "2.5": 0.8464,
+      "3.5": 0.6942,
+      "4.5": 0.5167,
+      "5.5": 0.3487,
+      "6.5": 0.2141
      },
      "domicile": {
-      "0.5": 0.8868,
-      "1.5": 0.6401,
-      "2.5": 0.3714
+      "0.5": 0.8833,
+      "1.5": 0.6326,
+      "2.5": 0.3633
      },
      "exterieur": {
-      "0.5": 0.9286,
-      "1.5": 0.7401,
-      "2.5": 0.4914
+      "0.5": 0.9289,
+      "1.5": 0.7408,
+      "2.5": 0.4923
      },
      "matchs_domicile": 14,
      "matchs_exterieur": 13
     },
     "rouge": {
-     "taux_division": 0.2381,
-     "oui": 0.2119
+     "taux_division": 0.2274,
+     "oui": 0.2034
     },
     "fiabilite": "bonne"
    },
    "base_ligue": {
     "corners": [
-     5.271,
-     4.009
+     5.293,
+     4.054
     ],
     "cartons": [
-     2.259,
-     2.501
+     2.228,
+     2.505
     ]
    },
    "indices": {
@@ -1264,7 +571,7 @@
     "corners": {
      "ligne": "11.5",
      "cote": "moins",
-     "proba": 0.7609,
+     "proba": 0.7545,
      "indice": 4,
      "niveau": "Sûr",
      "matchs_domicile": 5,
@@ -1273,7 +580,7 @@
     "cartons": {
      "ligne": "6.5",
      "cote": "moins",
-     "proba": 0.7822,
+     "proba": 0.7859,
      "indice": 2,
      "niveau": "Attention",
      "matchs_domicile": 5,
@@ -1284,58 +591,58 @@
     "corners": {
      "total": {
       "7.5": {
-       "plus": 1.25,
-       "seuil_plus": 0.8,
-       "moins": 3.55,
-       "seuil_moins": 0.2817,
+       "plus": 1.24,
+       "seuil_plus": 0.8065,
+       "moins": 3.67,
+       "seuil_moins": 0.2725,
        "modele_au_dessus": "moins"
       },
       "8.5": {
-       "plus": 1.45,
-       "seuil_plus": 0.6897,
-       "moins": 2.58,
-       "seuil_moins": 0.3876,
+       "plus": 1.43,
+       "seuil_plus": 0.6993,
+       "moins": 2.64,
+       "seuil_moins": 0.3788,
        "modele_au_dessus": "moins"
       },
       "9.5": {
-       "plus": 1.75,
-       "seuil_plus": 0.5714,
-       "moins": 1.97,
-       "seuil_moins": 0.5076,
+       "plus": 1.71,
+       "seuil_plus": 0.5848,
+       "moins": 2.02,
+       "seuil_moins": 0.495,
        "modele_au_dessus": "moins"
       },
       "10.5": {
-       "plus": 2.18,
-       "seuil_plus": 0.4587,
-       "moins": 1.61,
-       "seuil_moins": 0.6211,
+       "plus": 2.13,
+       "seuil_plus": 0.4695,
+       "moins": 1.64,
+       "seuil_moins": 0.6098,
        "modele_au_dessus": "moins"
       },
       "11.5": {
-       "plus": 2.83,
-       "seuil_plus": 0.3534,
-       "moins": 1.38,
-       "seuil_moins": 0.7246,
+       "plus": 2.75,
+       "seuil_plus": 0.3636,
+       "moins": 1.4,
+       "seuil_moins": 0.7143,
        "modele_au_dessus": "moins"
       }
      },
      "domicile": {
       "6.5": {
-       "plus": 1.66,
-       "seuil_plus": 0.6024,
+       "plus": 1.64,
+       "seuil_plus": 0.6098,
        "modele_au_dessus": null
       }
      },
      "exterieur": {
       "6.5": {
-       "plus": 18.25,
-       "seuil_plus": 0.0548,
+       "plus": 17.51,
+       "seuil_plus": 0.0571,
        "modele_au_dessus": "plus"
       }
      }
     }
    },
-   "cotes_prises_le": "2026-12-21T19:46:17Z"
+   "cotes_prises_le": "2026-12-22T02:56:29Z"
   },
   {
    "match_id": "1271iri6nljodwtolam9ehbf8",
@@ -1349,76 +656,76 @@
    "nom_fd_exterieur": "AEK",
    "previsions": {
     "corners": {
-     "attendu_domicile": 5.17,
-     "attendu_exterieur": 4.3,
-     "attendu_total": 9.47,
+     "attendu_domicile": 5.439,
+     "attendu_exterieur": 4.331,
+     "attendu_total": 9.77,
      "total": {
-      "7.5": 0.7049,
-      "8.5": 0.5882,
-      "9.5": 0.4686,
-      "10.5": 0.3563,
-      "11.5": 0.2587,
-      "12.5": 0.1796
+      "7.5": 0.7334,
+      "8.5": 0.6216,
+      "9.5": 0.5039,
+      "10.5": 0.3904,
+      "11.5": 0.2892,
+      "12.5": 0.2051
      },
      "domicile": {
-      "3.5": 0.6905,
-      "4.5": 0.5436,
-      "5.5": 0.4045,
-      "6.5": 0.2862
+      "3.5": 0.7197,
+      "4.5": 0.5787,
+      "5.5": 0.441,
+      "6.5": 0.32
      },
      "exterieur": {
-      "3.5": 0.5766,
-      "4.5": 0.4165,
-      "5.5": 0.2821,
-      "6.5": 0.1805
+      "3.5": 0.5812,
+      "4.5": 0.4214,
+      "5.5": 0.2865,
+      "6.5": 0.1841
      },
-     "matchs_domicile": 13,
-     "matchs_exterieur": 13
+     "matchs_domicile": 14,
+     "matchs_exterieur": 14
     },
     "cartons": {
-     "attendu_domicile": 2.178,
-     "attendu_exterieur": 2.846,
-     "attendu_total": 5.025,
+     "attendu_domicile": 2.101,
+     "attendu_exterieur": 2.71,
+     "attendu_total": 4.811,
      "total": {
-      "2.5": 0.8673,
-      "3.5": 0.7273,
-      "4.5": 0.5568,
-      "5.5": 0.3881,
-      "6.5": 0.2469
+      "2.5": 0.8483,
+      "3.5": 0.6971,
+      "4.5": 0.5202,
+      "5.5": 0.352,
+      "6.5": 0.2168
      },
      "domicile": {
-      "0.5": 0.8868,
-      "1.5": 0.6401,
-      "2.5": 0.3715
+      "0.5": 0.8777,
+      "1.5": 0.6207,
+      "2.5": 0.3507
      },
      "exterieur": {
-      "0.5": 0.9419,
-      "1.5": 0.7767,
-      "2.5": 0.5415
+      "0.5": 0.9334,
+      "1.5": 0.7531,
+      "2.5": 0.5088
      },
-     "matchs_domicile": 13,
-     "matchs_exterieur": 13
+     "matchs_domicile": 14,
+     "matchs_exterieur": 14
     },
     "rouge": {
-     "taux_division": 0.2951,
-     "oui": 0.2555
+     "taux_division": 0.2787,
+     "oui": 0.2432
     },
     "fiabilite": "bonne"
    },
    "base_ligue": {
     "corners": [
-     4.968,
-     4.224
+     5.101,
+     4.227
     ],
     "cartons": [
-     2.356,
-     2.595
+     2.32,
+     2.546
     ]
    },
    "indices": {
     "corners": {
      "7.5": {
-      "plus": 2,
+      "plus": 3,
       "moins": 0
      },
      "8.5": {
@@ -1426,20 +733,20 @@
       "moins": 0
      },
      "9.5": {
-      "plus": 0,
-      "moins": 1
+      "plus": 1,
+      "moins": 0
      },
      "10.5": {
       "plus": 0,
-      "moins": 2
+      "moins": 1
      },
      "11.5": {
       "plus": 0,
-      "moins": 4
+      "moins": 1
      },
      "12.5": {
       "plus": 0,
-      "moins": 4
+      "moins": 2
      }
     },
     "cartons": {
@@ -1453,7 +760,7 @@
      },
      "4.5": {
       "plus": 0,
-      "moins": 0
+      "moins": 1
      },
      "5.5": {
       "plus": 0,
@@ -1467,18 +774,18 @@
    },
    "choix": {
     "corners": {
-     "ligne": "11.5",
-     "cote": "moins",
-     "proba": 0.7413,
-     "indice": 4,
-     "niveau": "Sûr",
+     "ligne": "7.5",
+     "cote": "plus",
+     "proba": 0.7334,
+     "indice": 3,
+     "niveau": "Recommandé",
      "matchs_domicile": 5,
      "matchs_exterieur": 5
     },
     "cartons": {
      "ligne": "6.5",
      "cote": "moins",
-     "proba": 0.7531,
+     "proba": 0.7832,
      "indice": 2,
      "niveau": "Attention",
      "matchs_domicile": 5,
@@ -1498,85 +805,85 @@
    "nom_fd_exterieur": "Inverness C",
    "previsions": {
     "corners": {
-     "attendu_domicile": 4.53,
-     "attendu_exterieur": 4.862,
-     "attendu_total": 9.392,
+     "attendu_domicile": 4.498,
+     "attendu_exterieur": 4.807,
+     "attendu_total": 9.305,
      "total": {
-      "7.5": 0.6971,
-      "8.5": 0.5793,
-      "9.5": 0.4593,
-      "10.5": 0.3474,
-      "11.5": 0.2509,
-      "12.5": 0.1732
+      "7.5": 0.6883,
+      "8.5": 0.5692,
+      "9.5": 0.4489,
+      "10.5": 0.3376,
+      "11.5": 0.2423,
+      "12.5": 0.1662
      },
      "domicile": {
-      "3.5": 0.6097,
-      "4.5": 0.4519,
-      "5.5": 0.3147,
-      "6.5": 0.2074
+      "3.5": 0.6052,
+      "4.5": 0.4471,
+      "5.5": 0.3102,
+      "6.5": 0.2036
      },
      "exterieur": {
-      "3.5": 0.6536,
-      "4.5": 0.5008,
-      "5.5": 0.3617,
-      "6.5": 0.2477
+      "3.5": 0.6467,
+      "4.5": 0.4929,
+      "5.5": 0.3539,
+      "6.5": 0.241
      },
-     "matchs_domicile": 18,
-     "matchs_exterieur": 18
+     "matchs_domicile": 19,
+     "matchs_exterieur": 19
     },
     "cartons": {
-     "attendu_domicile": 1.743,
-     "attendu_exterieur": 2.161,
-     "attendu_total": 3.904,
+     "attendu_domicile": 1.726,
+     "attendu_exterieur": 2.194,
+     "attendu_total": 3.92,
      "total": {
-      "2.5": 0.7384,
-      "3.5": 0.542,
-      "4.5": 0.3529,
-      "5.5": 0.2051,
-      "6.5": 0.1073
+      "2.5": 0.7408,
+      "3.5": 0.545,
+      "4.5": 0.3559,
+      "5.5": 0.2074,
+      "6.5": 0.1088
      },
      "domicile": {
-      "0.5": 0.825,
-      "1.5": 0.52,
-      "2.5": 0.2542
+      "0.5": 0.822,
+      "1.5": 0.5147,
+      "2.5": 0.2496
      },
      "exterieur": {
-      "0.5": 0.8848,
-      "1.5": 0.6358,
-      "2.5": 0.3668
+      "0.5": 0.8885,
+      "1.5": 0.6439,
+      "2.5": 0.3756
      },
-     "matchs_domicile": 18,
-     "matchs_exterieur": 18
+     "matchs_domicile": 19,
+     "matchs_exterieur": 19
     },
     "rouge": {
-     "taux_division": 0.1424,
-     "oui": 0.1327
+     "taux_division": 0.1453,
+     "oui": 0.1352
     },
     "fiabilite": "bonne"
    },
    "base_ligue": {
     "corners": [
-     5.075,
-     4.47
+     5.031,
+     4.432
     ],
     "cartons": [
-     1.813,
-     2.18
+     1.795,
+     2.182
     ]
    },
    "indices": {
     "corners": {
      "7.5": {
-      "plus": 2,
-      "moins": 0
-     },
-     "8.5": {
       "plus": 1,
       "moins": 0
      },
+     "8.5": {
+      "plus": 0,
+      "moins": 1
+     },
      "9.5": {
       "plus": 0,
-      "moins": 0
+      "moins": 2
      },
      "10.5": {
       "plus": 0,
@@ -1593,7 +900,7 @@
     },
     "cartons": {
      "2.5": {
-      "plus": 2,
+      "plus": 3,
       "moins": 0
      },
      "3.5": {
@@ -1602,11 +909,11 @@
      },
      "4.5": {
       "plus": 0,
-      "moins": 3
+      "moins": 1
      },
      "5.5": {
       "plus": 0,
-      "moins": 4
+      "moins": 3
      },
      "6.5": {
       "plus": 0,
@@ -1618,7 +925,7 @@
     "corners": {
      "ligne": "11.5",
      "cote": "moins",
-     "proba": 0.7491,
+     "proba": 0.7577,
      "indice": 2,
      "niveau": "Attention",
      "matchs_domicile": 5,
@@ -1627,9 +934,9 @@
     "cartons": {
      "ligne": "5.5",
      "cote": "moins",
-     "proba": 0.7949,
-     "indice": 4,
-     "niveau": "Sûr",
+     "proba": 0.7926,
+     "indice": 3,
+     "niveau": "Recommandé",
      "matchs_domicile": 5,
      "matchs_exterieur": 5
     }
@@ -1647,70 +954,70 @@
    "nom_fd_exterieur": "Morton",
    "previsions": {
     "corners": {
-     "attendu_domicile": 4.93,
-     "attendu_exterieur": 4.235,
-     "attendu_total": 9.164,
+     "attendu_domicile": 4.901,
+     "attendu_exterieur": 4.241,
+     "attendu_total": 9.141,
      "total": {
-      "7.5": 0.6737,
-      "8.5": 0.5527,
-      "9.5": 0.4321,
-      "10.5": 0.3218,
-      "11.5": 0.2286,
-      "12.5": 0.1552
+      "7.5": 0.6713,
+      "8.5": 0.55,
+      "9.5": 0.4293,
+      "10.5": 0.3193,
+      "11.5": 0.2264,
+      "12.5": 0.1534
      },
      "domicile": {
-      "3.5": 0.6621,
-      "4.5": 0.5105,
-      "5.5": 0.3712,
-      "6.5": 0.2562
+      "3.5": 0.6585,
+      "4.5": 0.5063,
+      "5.5": 0.3671,
+      "6.5": 0.2525
      },
      "exterieur": {
-      "3.5": 0.5667,
-      "4.5": 0.4062,
-      "5.5": 0.2728,
-      "6.5": 0.173
+      "3.5": 0.5677,
+      "4.5": 0.4072,
+      "5.5": 0.2737,
+      "6.5": 0.1738
      },
-     "matchs_domicile": 17,
-     "matchs_exterieur": 17
+     "matchs_domicile": 18,
+     "matchs_exterieur": 18
     },
     "cartons": {
-     "attendu_domicile": 1.859,
-     "attendu_exterieur": 2.542,
-     "attendu_total": 4.401,
+     "attendu_domicile": 1.85,
+     "attendu_exterieur": 2.523,
+     "attendu_total": 4.372,
      "total": {
-      "2.5": 0.805,
-      "3.5": 0.6323,
-      "4.5": 0.4463,
-      "5.5": 0.2836,
-      "6.5": 0.1632
+      "2.5": 0.8016,
+      "3.5": 0.6274,
+      "4.5": 0.441,
+      "5.5": 0.2789,
+      "6.5": 0.1597
      },
      "domicile": {
-      "0.5": 0.8441,
-      "1.5": 0.5544,
-      "2.5": 0.2851
+      "0.5": 0.8427,
+      "1.5": 0.5518,
+      "2.5": 0.2827
      },
      "exterieur": {
-      "0.5": 0.9213,
-      "1.5": 0.7213,
-      "2.5": 0.467
+      "0.5": 0.9198,
+      "1.5": 0.7173,
+      "2.5": 0.462
      },
-     "matchs_domicile": 17,
-     "matchs_exterieur": 17
+     "matchs_domicile": 18,
+     "matchs_exterieur": 18
     },
     "rouge": {
-     "taux_division": 0.1424,
-     "oui": 0.1327
+     "taux_division": 0.1453,
+     "oui": 0.1352
     },
     "fiabilite": "bonne"
    },
    "base_ligue": {
     "corners": [
-     5.075,
-     4.47
+     5.031,
+     4.432
     ],
     "cartons": [
-     1.813,
-     2.18
+     1.795,
+     2.182
     ]
    },
    "indices": {
@@ -1767,7 +1074,7 @@
     "corners": {
      "ligne": "11.5",
      "cote": "moins",
-     "proba": 0.7714,
+     "proba": 0.7736,
      "indice": 3,
      "niveau": "Recommandé",
      "matchs_domicile": 5,
@@ -1776,7 +1083,7 @@
     "cartons": {
      "ligne": "5.5",
      "cote": "moins",
-     "proba": 0.7164,
+     "proba": 0.7211,
      "indice": 1,
      "niveau": "Risqué",
      "matchs_domicile": 5,
