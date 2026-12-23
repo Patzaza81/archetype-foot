@@ -100,6 +100,18 @@ jobs:
         run: python verifie_resultats_archetype_model.py
         continue-on-error: true
 
+      # AJOUT 23/12/2026 (Patrick : « ARCHETYPE les a ignorés ») : les équipes sont assemblées AVANT l'archive du soir et les moteurs. Jusque-là, seul journal.yml
+      # le faisait, APRÈS le pipeline : les matchs à J+3 (54 matchs anglais du 26/12) étaient sans données d'équipes jusqu'au run suivant dans Verdict, Élites et Pat sélection.
+      # Même garde que journal.yml : contrat rompu = version précédente conservée.
+      - name: Assembler les données d'équipes avant l'archive et les moteurs
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
+        continue-on-error: true
+        run: |
+          if ! python assemblage_equipes.py || ! python contrat_moteur.py --verifier --rapport; then
+            echo "Assemblage non conforme : on conserve la version précédente."
+            git checkout -- data/assemblage data/correspondances
+          fi
+
       - name: Enregistrer les scores réels dans l'historique
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
         run: python enregistre_scores_historique.py --jours 10
