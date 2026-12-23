@@ -28,6 +28,7 @@ permissions:
 
 concurrency:
   group: pipeline-archetype-foot
+  queue: max   # 23/12/2026 : toutes les tâches attendent leur tour ; sans cela GitHub n en garde qu une et annule les autres
   cancel-in-progress: false
 
 jobs:
