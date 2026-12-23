@@ -1,0 +1,20 @@
+/* Classement et écart de points des deux équipes (af-classement.js, Patrick 23/12/2026). Classes afc- : aucun conflit avec les pages. */
+.afc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:8px 12px;padding:8px 10px;border-radius:12px;background:#EEF5F3;color:#174743;font:600 12px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.afc sup{font-size:.62em;line-height:0}
+.afc-eq,.afc-ecart{display:flex;flex-direction:column;min-width:0}
+.afc-ext{text-align:right}
+.afc-eq b{font-size:17px;font-weight:800;line-height:1.15}
+.afc-nom{font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.afc-j{font-size:11px;font-weight:500;opacity:.8}
+.afc-eq small{font-size:11px;font-weight:600}
+.afc-tete b{color:#087F78}
+.afc-ecart{align-items:center;padding:6px 12px;border-radius:14px;background:#087F78;color:#fff;white-space:nowrap}
+.afc-ecart b{font-size:14px;font-weight:800}
+.afc-ecart span{font-size:11px}
+.afc-ecart .afc-au{font-size:10px;opacity:.85}
+.sx-carte .afc,article.match .afc,.ms-carte .afc{margin-left:0;margin-right:0}
+.afc-court{display:block;margin:3px 0;padding:0;background:none;color:inherit;font-size:12px}
+.afc-court .afc-e{font-weight:800;color:#087F78}
+.theme-nuit .afc:not(.afc-court){background:#20262B;color:#CFE9E5}
+.theme-nuit .afc-tete b,.theme-nuit .afc-court .afc-e{color:#4FC4B9}
+.theme-nuit .afc-ecart{background:#0B6F69}
