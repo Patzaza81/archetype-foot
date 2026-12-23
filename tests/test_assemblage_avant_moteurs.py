@@ -13,4 +13,4 @@ def test_ordre_pre_calcul_assemblage_archive_moteurs():
 
 def test_contrat_rompu_garde_la_version_precedente():
     bloc = W[W.index("python assemblage_equipes.py"):W.index("run: python enregistre_scores_historique.py")]
-    assert "contrat_moteur.py --verifier" in bloc and "git checkout -- data/assemblage data/correspondances" in bloc
+    assert "contrat_moteur.py --verifier" in bloc and "on conserve la version précédente" in bloc and "git checkout -- " in bloc
