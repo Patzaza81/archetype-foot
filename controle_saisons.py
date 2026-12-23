@@ -99,7 +99,7 @@ def controle_equipe(cle_cache, entree, connus):
         enregistres[(True, m.get("buts_marques"), m.get("buts_encaisses"))] += 1
     for m in res.get("matchs_exterieur_bruts") or []:
         enregistres[(False, m.get("buts_marques"), m.get("buts_encaisses"))] += 1
-    comp = partie_competition(competition)
+    comp = partie_competition(res.get("competition_lue") or competition)      # match de coupe : la saison lue est celle du championnat
     equipe = slug_equipe(url)
     candidats = [k for k in connus.get(equipe, []) if k["date"] and horodatage and k["date"] < horodatage and k["competition"] == comp]
     ligne = {"equipe": equipe, "competition": competition, "url": url, "enregistre_le": horodatage,

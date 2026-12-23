@@ -98,6 +98,7 @@ import branchement_moteur
 import pont_moteur
 import stats_saison_en_cours
 import run_pipeline
+from competitions_reintegrees import est_reintegree
 from run_pipeline import construit_signaux, charge_json_ou_vide
 from cache_equipes import recupere_gf_ga_avec_cache, purge_entrees_expirees as purge_equipes_expirees
 from cache_classement import recupere_classement_avec_cache, purge_entrees_expirees as purge_classement_expirees
@@ -301,6 +302,7 @@ COMPETITIONS_EXCLUES = [
 
 
 def est_competition_exclue(nom_competition):
+    if est_reintegree(nom_competition): return False      # coupes et 2es divisions remises le 23/12/2026 (competitions_reintegrees.py)
     c = (nom_competition or "").replace("\n", " ")
     return any(pays in c and sous_chaine in c for pays, sous_chaine in COMPETITIONS_EXCLUES)
 
@@ -315,6 +317,7 @@ COMPETITIONS_CHINE_AUTORISEES = ("Super Ligue",)
 
 
 def est_chine_non_autorisee(nom_competition):
+    if est_reintegree(nom_competition): return False      # coupes et 2es divisions remises le 23/12/2026 (competitions_reintegrees.py)
     c = (nom_competition or "").replace("\n", " ")
     if "Chine" not in c:
         return False
@@ -342,6 +345,7 @@ OCEANIE_PAYS_TOUJOURS_EXCLUS = (
 
 
 def est_oceanie_non_autorisee(nom_competition):
+    if est_reintegree(nom_competition): return False      # coupes et 2es divisions remises le 23/12/2026 (competitions_reintegrees.py)
     c = (nom_competition or "").replace("\n", " ")
     if any(pays in c for pays in OCEANIE_PAYS_TOUJOURS_EXCLUS):
         return True
@@ -449,6 +453,7 @@ NIVEAUX_EUROPE_HOMMES = {
 # où un préfixe autorisé est aussi le début d'un palier inférieur non
 # désiré (Angleterre "Ligue Nationale" vs "Ligue Nationale N/S Nord").
 def est_europe_hommes_non_autorisee(nom_competition):
+    if est_reintegree(nom_competition): return False      # coupes et 2es divisions remises le 23/12/2026 (competitions_reintegrees.py)
     c = (nom_competition or "").replace("\n", " ")
     # CORRECTIF 03/09/2026 -- vérifie l'appartenance à la liste blanche
     # Femmes ENTIÈRE, pas seulement la présence d'un mot-clé "femme"/
@@ -688,6 +693,7 @@ TOP_FLIGHT_UNIQUE_PAR_PAYS = {
 
 
 def est_hors_top_flight_unique(nom_competition):
+    if est_reintegree(nom_competition): return False      # coupes et 2es divisions remises le 23/12/2026 (competitions_reintegrees.py)
     c = (nom_competition or "").replace("\n", " ")
     if any(pays in c and comp in c for pays, comp in COMPETITIONS_FEMMES_AUTORISEES):
         return False
