@@ -115,6 +115,20 @@
    "etude": "etudes/ecart_classement_2026_12/bilan_verdict.json",
    "regle": "Patrick, 16/12/2026 (remplace les avances par marché du 15/12) : pronostics de la matrice Buts pour la double chance X1 / X2 et les combinés X1 + plus de 1,5 / X1 + moins de 4,5, validés seulement si l'équipe choisie a au moins +1,0 point par match d'avance au classement (toute la saison avant le match ; X2 : en faveur de l'équipe qui se déplace ; 6 matchs joués minimum) ; victoire domicile jamais validée. Mesuré sur les vrais pronostics gelés d'Analyse Verdict (12/11-14/12/2026, tous marchés sauf victoire domicile) : avance +1,0 ou plus 330 paris 73,9 %, rendement +3,8 % ; moins de +1,0 : 938 paris 65,8 %, -6,7 % ; +0,9 est le plus petit palier au-dessus des 70 % de Patrick, +1,0 garde une marge ; victoire domicile à +1,0 ou plus : 64,2 %, rendement -7,0 % (etudes/ecart_classement_2026_12/bilan_verdict.json, regle_unique)",
    "etude_football_data": "etudes/ecart_classement_2026_12/seuils.json"
+  },
+  "btts": {
+   "libelle": "Les deux marquent",
+   "titre": "Les deux équipes marquent, avec l'écart de points au classement",
+   "type": "deux_marquent",
+   "mesures": [],
+   "version": "2026-12-23 deux marquent : cote 1,26-1,40, domicile marque 75 %, écart < 10",
+   "n_min": 4,
+   "cote_min": 1.26,
+   "cote_max": 1.4,
+   "part_min": 0.75,
+   "ecart_max": 10,
+   "etude": "etudes/deux_marquent_2026_12/etude.json",
+   "regle": "Patrick, 23/12/2026 : les deux équipes marquent, seulement si la cote BetPawa est entre 1,26 et 1,40, si l'équipe qui reçoit a marqué dans au moins 75 % de ses matchs à domicile de la saison et s'il y a moins de 10 points d'écart au classement ; 4 matchs minimum au même lieu pour chaque équipe. Seuils trouvés sur les matchs du 28/09 au 14/11/2026, vérifiés sur ceux du 15/11 au 22/12 ; à confirmer par les paris gelés de l'onglet"
   }
  }
 }

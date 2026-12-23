@@ -6,7 +6,8 @@ Deux cas de la matrice (Patrick, 12/12/2026 : deux onglets, le travail passé n'
 « buts » (`data/pat_selection/buts/`) et « points » (`data/pat_selection/points/`) ; et un troisième onglet « robustes »
 (`data/pat_selection/robustes/`, `robuste.py`) : les pronostics des deux onglets qui passent toutes les épreuves ; un quatrième onglet
 « classement » (`data/pat_selection/classement/`, `classement.py`, Patrick 15/12/2026) : victoire, double chance et combinés de la matrice
-« Buts », validés seulement si l'avance au classement atteint le minimum de leur marché (+1,0 depuis le 16/12/2026 ; règle reprise par Robustes). L'ancien `data/pat_selection/journal.jsonl`
+« Buts », validés seulement si l'avance au classement atteint le minimum de leur marché (+1,0 depuis le 16/12/2026 ; règle reprise par Robustes) ;
+un cinquième onglet « btts » (`data/pat_selection/btts/`, `deux_marquent.py`, Patrick 23/12/2026) : les deux équipes marquent, règle à trois conditions. L'ancien `data/pat_selection/journal.jsonl`
 (les deux règles mêlées) est conservé tel quel et n'est plus écrit : ses lignes ont été recopiées, chacune dans le journal de sa règle.
 - geler()     : pour chaque match à venir de l'archive (tous les matchs ; marque « categories » pour ceux de l'onglet Catégories), étude de la matrice
                 (`matrice.evaluer`) avec les cotes BetPawa du dernier run ; AJOUT d'une ligne « pronostic » au journal
@@ -28,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from . import classement as CL
+from . import deux_marquent as DM
 from . import matrice as M
 from . import robuste as R
 
@@ -119,7 +121,8 @@ def fiche(x: dict[str, Any], e: dict[str, Any]) -> dict[str, Any]:
             "paris": paris, "profil": e["profil"], "conditions": e["conditions"], "matchs_historiques": e["matchs"], "n_dom": e["n_dom"], "n_ext": e["n_ext"],
             "attendus": e.get("attendus"),
             "marches": [{k: r[k] for k in ("marche", "reussis", "taux", "retenu", "cote", "admis", "onglets", "pire", "echecs", "filtre_plus15", "retenu_matrice", "classement") if k in r} for r in e["marches"]],
-            "exemples": e["exemples"], **({"classement": e["classement"]} if e.get("classement") else {})}
+            "exemples": e["exemples"], **({"classement": e["classement"]} if e.get("classement") else {}),
+            **({"meme_lieu": e["meme_lieu"]} if e.get("meme_lieu") else {})}
 
 
 def _cle(f: dict[str, Any]) -> str:
@@ -229,7 +232,7 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         ko = _ko(x.get("coup_d_envoi_utc"))
         if ko is None or ko <= maintenant or (x.get("score") or {}).get("buts_dom") is not None or x.get("absent_de_la_collecte"):
             continue
-        e = {"robustes": R.evaluer, "classement": CL.evaluer}.get(P.get("type"), M.evaluer)(x, hist, P)
+        e = {"robustes": R.evaluer, "classement": CL.evaluer, "deux_marquent": DM.evaluer}.get(P.get("type"), M.evaluer)(x, hist, P)
         mid = str(x.get("match_id"))
         etoile_gelee = any(p.get("etoile") for p in (dernier.get(mid) or {}).get("paris") or [])
         if e is None and (mid in etoiles or etoile_gelee):     # sans profil : l'étoile entre, ou sort (nouvelle ligne « écarté »)
@@ -368,12 +371,17 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
            "variante": P.get("variante"),
-           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas", "etoile_categories", "marches_x1", "x1_points_ext_max", "plus15_filtre", "moins35_categories", "moins35_filtre", "j_min", "pourcentage", "avance_min", "etude") if k in P} | {"fenetre": M.FENETRE}
+           "parametres": {k: P[k] for k in ("n_min", "seuil", "cote_min", "medianes", "base", "mesures", "libelle", "titre", "type", "coupure", "pas", "etoile_categories", "marches_x1", "x1_points_ext_max", "plus15_filtre", "moins35_categories", "moins35_filtre", "j_min", "pourcentage", "avance_min", "etude", "cote_max", "part_min", "ecart_max") if k in P} | {"fenetre": M.FENETRE}
            | ({"avance_classement": {k: R.cas(P, P["avance_classement"])[k] for k in ("j_min", "avance_min")}} if P.get("avance_classement") else {}),
-           "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES if P.get("type") != "classement" or k in P["avance_min"]] + ([{"cle": R.MOINS35, "libelle": MOINS35_LIBELLE}] if P.get("moins35_categories") or P.get("moins35_filtre") else []),
+           "marches": [{"cle": k, "libelle": lib} for k, lib, _, _ in M.MARCHES if (k in P["avance_min"] if P.get("type") == "classement" else k == DM.MARCHE if P.get("type") == "deux_marquent" else True)] + ([{"cle": R.MOINS35, "libelle": MOINS35_LIBELLE}] if P.get("moins35_categories") or P.get("moins35_filtre") else []),
            "mesures": dict(M.MESURES),
            "bilan": bilan(lignes),
            "a_venir": sorted(a_venir, key=tri), "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}
+    if P.get("type") == "deux_marquent":                       # chiffres de l'étude, montrés à part du bilan réel
+        try:
+            out["etude"] = json.loads((ROOT / P["etude"]).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
     try:                                                       # filtre du championnat sur le moins de 3,5 (Patrick, 14/12/2026, mode mesure) : décision affichée, rien n'est retiré
         import filtre_championnat as FC
         FC.annoter_pat(out)

@@ -2,9 +2,10 @@
 // `python -m pat_selection.suivi`). Deux cas, deux onglets (Patrick, 12/12/2026) : « Buts » (matrice d'origine) et « Buts + points » ; « Robustes » ; « Classement » (Patrick, 15/12/2026 ; règle +1,0 depuis le 16/12/2026, reprise par Robustes). Cartes construites comme celles d'Analyse Verdict (archetype_verif.js) ; aucun calcul ici.
 const PT_CLE_THEME = "archetype_theme_nuit";
 let PT_DONNEES = null;
-const PT_CAS = [["buts", "Buts"], ["points", "Buts + points"], ["robustes", "Robustes"], ["classement", "Classement"]];
+const PT_CAS = [["buts", "Buts"], ["points", "Buts + points"], ["robustes", "Robustes"], ["classement", "Classement"], ["btts", "Les deux marquent"]];
 const ptRobuste = () => !!(PT_DONNEES && PT_DONNEES.variante === "robustes");
 const ptClassementCas = () => !!(PT_DONNEES && PT_DONNEES.variante === "classement");
+const ptDeux = () => !!(PT_DONNEES && PT_DONNEES.variante === "btts");   // onglet « Les deux marquent » (Patrick, 23/12/2026)
 const ptAvance = (v) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + fr(Math.abs(v), 1));
 let PT_VARIANTE = "buts";
 const PT_TOUTES = {};        // cas -> données
@@ -110,7 +111,19 @@ function ptClassement(f) {       // onglet Classement (Patrick, 15/12/2026) : la
   return tete + ptTable("Le classement pour ce match", `Validé si la matrice dépasse ${ptPct(P.seuil)}, si l'avance atteint le minimum du marché, et si la cote BetPawa atteint ${fr(P.cote_min)}.`,
     ["Marché", "Matrice", "Avance", "Minimum", "Cote", "Décision"], lignes);
 }
+function ptDeuxPhrase(f) {       // la phrase clé, visible sans déplier
+  const C = f.classement || {}, d = C.dom || {}, x = C.ext || {}, k = (f.conditions || []).find((c) => c.cle === "domicile_marque") || {}, v = k.valeur || [], n = Math.abs(C.ecart_points || 0);
+  return `<div class="pt-cle">${ptE(f.domicile)} a marqué dans <b>${ptE(v[0])} de ses ${ptE(v[1])} matchs</b> à domicile · <b>${ptE(n)} point${n > 1 ? "s" : ""} d'écart</b> au classement (${ptE(d.points)} contre ${ptE(x.points)})</div>`;
+}
+function ptDeuxEtude(f) {
+  const P = (PT_DONNEES && PT_DONNEES.parametres) || {}, L = f.meme_lieu || {}, sur = (v) => (v ? `${ptE(v[0])} sur ${ptE(v[1])}` : "—");
+  const nom = { cote: `Cote entre ${fr(P.cote_min)} et ${fr(P.cote_max)}`, domicile_marque: `${ptE(f.domicile)} marque dans ${ptPct(P.part_min)} de ses matchs à domicile, ou plus`, ecart: `Moins de ${ptE(P.ecart_max)} points d'écart au classement` };
+  const val = (c) => (c.valeur == null ? "—" : c.cle === "cote" ? fr(c.valeur) : c.cle === "domicile_marque" ? sur(c.valeur) : `${ptE(c.valeur)} pt${c.valeur > 1 ? "s" : ""}`);
+  return ptTable("Pourquoi ce pari", "Les trois conditions doivent être remplies.", ["Condition", "Ce match", ""], (f.conditions || []).map((c) => `<tr><td style="text-align:left">${nom[c.cle] || ptE(c.cle)}</td><td>${val(c)}</td><td>${c.passe ? `<span class="el-ok">Oui</span>` : `<span class="el-non">Non</span>`}</td></tr>`)) +
+    `<div class="om-info">Pour information : les deux équipes ont marqué dans ${sur(L.dom)} matchs de ${ptE(f.domicile)} à domicile et ${sur(L.ext)} de ${ptE(f.exterieur)} à l'extérieur ; ${ptE(f.exterieur)} a marqué dans ${sur(L.ext_marque)} de ces matchs.</div>`;
+}
 function ptEtude(f) {            // les 10 marchés de la matrice pour ce match
+  if (ptDeux()) return ptDeuxEtude(f);
   if (ptRobuste()) return ptEpreuves(f);
   if (ptClassementCas()) return ptClassement(f);
   const P = (PT_DONNEES && PT_DONNEES.parametres) || {};
@@ -174,7 +187,7 @@ function ptChips(f, fin) {
     const g = p.resultat ? p.resultat === "WIN" : null;
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
     const star = p.etoile ? `<span class="pt-etoile" title="Plus de 1,5 buts de l'onglet Catégories d'Analyse Verdict" aria-label="Étoile : onglet Catégories">★</span> ` : "";
-    const taux = p.etoile && !p.epreuves ? "Catégories" : p.filtre_moins35 ? "Catégories" : ptPct(p.taux);   // plaque allégée (Patrick, 15/12/2026) : un seul chiffre ; le détail (pire épreuve, filtre) est dans le dépliage
+    const taux = p.etoile && !p.epreuves ? "Catégories" : p.filtre_moins35 ? "Catégories" : ptDeux() ? "3 conditions sur 3" : ptPct(p.taux);   // plaque allégée (Patrick, 15/12/2026) : un seul chiffre ; le détail (pire épreuve, filtre) est dans le dépliage
     return `<span class="vf-cat-chip${p.etoile ? " pt-chip-etoile" : ""}" role="listitem"><span class="vf-cat-nom">${star}${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${taux}${p.filtre_championnat && p.filtre_championnat.garde != null ? (p.filtre_championnat.garde ? " ✅" : " ⚠️") : ""}</span>${badge}</span>`;
   }).join("")}</div>`;
 }
@@ -182,10 +195,10 @@ function ptCarte(f) {
   const m = ptMatch(f), h = horaire(m.coup_d_envoi_utc), fin = m.statut === "termine" && m.resultat;
   const section = document.createElement("section"); section.className = "ax-carte ax-replie"; section.setAttribute("aria-expanded", "false");
   // Plaque allégée (Patrick, 15/12/2026) : repliée = les paris (marché, cote, réussite, ✅/⚠️) et les buts attendus ; tout le reste est dans le dépliage.
-  let corps = ptChips(f, fin) + ptCle(f);
+  let corps = ptChips(f, fin) + (ptDeux() ? ptDeuxPhrase(f) : ptCle(f));
   if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
   corps += `<span class="pt-voir" aria-hidden="true">Toucher la plaque pour le détail ▾</span>` +
-    `<div class="pt-detail">${f.categories ? `<span class="om-acc">Match de l'onglet Catégories</span>` : ""}${ptProfil(f, false)}${ptEtude(f)}</div>`;
+    `<div class="pt-detail">${f.categories ? `<span class="om-acc">Match de l'onglet Catégories</span>` : ""}${ptDeux() ? "" : ptProfil(f, false)}${ptEtude(f)}</div>`;
   section.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${ptE(m.domicile)}</span><div class="ax-horaire"><strong>${fin ? ptE(m.resultat.buts_dom + " - " + m.resultat.buts_ext) : ptE(h.heure)}</strong><span>${ptE(h.date)}</span></div><span class="ax-equipe ax-ext">${ptE(m.exterieur)}</span></div>` +
     `<div class="ax-match-bas"><p class="ax-competition">${ptE(String(m.competition || "").replace(/\s+/g, " ").trim())}</p><div class="ax-actions-tete"></div></div></div>` +
     `<div class="om-corps">${corps}</div><details class="ax-details" open><summary class="ax-summary-cache" tabindex="-1">Détails</summary><div class="ax-details-corps">${tableau(m)}${derniers(m)}</div></details>`;
@@ -259,6 +272,14 @@ function ptVerdict(d) {
       `330 paris ont réussi à <b>73,9 %</b> (rendement +3,8 %) ; en dessous, 938 paris à 65,8 % (−6,7 %). La victoire domicile reste refusée : ` +
       `64,2 % seulement, même avec +1,0 d'avance.</p>`;
   }
+  if (ptDeux()) {
+    const E = d.etude || {}, g = E.regle || {}, t = ((g.periodes || {}).test) || {}, q = E.ecart_trop_grand || {};
+    intro2 = `<p><b>Les deux équipes marquent</b> : proposé seulement si trois conditions sont réunies : 1) cote BetPawa entre <b>${fr(P.cote_min)}</b> et <b>${fr(P.cote_max)}</b> ; ` +
+      `2) l'équipe qui reçoit a marqué dans au moins <b>${ptPct(P.part_min)}</b> de ses matchs à domicile ; 3) moins de <b>${ptE(P.ecart_max)} points d'écart</b> au classement ` +
+      `(${ptE(P.n_min)} matchs au moins à son lieu pour chaque équipe).</p>` +
+      (g.paris ? `<details class="mp-det"><summary>Ce que l'étude a montré</summary><p>Sur les matchs passés du 28/09 au 22/12/2026 : <b>${ptE(g.gagnes)} sur ${ptE(g.paris)}</b> (${ptPct(g.reussite)}), dont ${ptE(t.gagnes)} sur ${ptE(t.paris)} sur la dernière période, jamais utilisée pour trouver la règle. ` +
+        `Avec 10 points d'écart ou plus, le même pari tombe à ${ptPct(q.reussite)}. Cette étude ne compte pas comme un résultat réel : le bilan de l'onglet, plus bas, part du 23/12/2026.</p></details>` : "");
+  }
   const quoi = PT_CAT ? " (matchs de l'onglet Catégories)" : "";
   if (n) return `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pari${n > 1 ? "s" : ""} admis sur ${L.length} match${L.length > 1 ? "s" : ""}${quoi}</b>${intro2}</div>`;
   return `<div class="mp-verdict"><b class="mp-gros">Aucun pari admis pour l'instant</b>${intro2}</div>`;
@@ -280,7 +301,7 @@ function ptChiffres(d) {
 function ptBarreCas() {
   return `<div class="om-onglets pt-cas" role="tablist" aria-label="Cas de la matrice">${PT_CAS.map(([k, t]) => {
     const d = PT_TOUTES[k];
-    return `<button type="button" class="om-onglet${k === PT_VARIANTE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PT_VARIANTE}" data-ptcas="${k}"${d ? "" : " disabled"}>${t} <small>${d ? ptNbParis(d.a_venir, "tout") : "—"}</small></button>`;
+    return `<button type="button" class="om-onglet${k === "btts" ? " adm-onglet" : ""}${k === PT_VARIANTE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PT_VARIANTE}" data-ptcas="${k}"${d ? "" : " disabled"}>${k === "btts" ? "★ " : ""}${t} <small>${d ? ptNbParis(d.a_venir, "tout") : "—"}</small></button>`;
   }).join("")}</div>`;
 }
 function ptRendu() {
@@ -302,7 +323,9 @@ function ptAffiche(toutes) {
   const hash = () => { try { history.replaceState(null, "", `#${PT_VARIANTE}/${PT_ONGLET}`); } catch (e) { /* ignoré */ } };
   document.getElementById("pt-cas").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-ptcas]"); if (!b || !PT_TOUTES[b.dataset.ptcas]) return;
-    PT_VARIANTE = b.dataset.ptcas; PT_DONNEES = PT_TOUTES[PT_VARIANTE]; hash(); ptRendu();
+    PT_VARIANTE = b.dataset.ptcas; PT_DONNEES = PT_TOUTES[PT_VARIANTE];
+    if (PT_ONGLET !== "tout" && !(PT_DONNEES.marches || []).some((o) => o.cle === PT_ONGLET)) PT_ONGLET = "tout";
+    hash(); ptRendu();
   });
   document.getElementById("pt-onglets").addEventListener("click", (ev) => {
     if (ev.target.closest("[data-ptcat]")) { PT_CAT = !PT_CAT; ptRendu(); return; }
@@ -311,6 +334,11 @@ function ptAffiche(toutes) {
     hash(); ptRendu();
   });
   ptRendu();
+  window.addEventListener("hashchange", () => {          // lien de l'encart « À la une » touché depuis cette page
+    const [c, o] = (location.hash || "").slice(1).split("/"); if (!PT_TOUTES[c]) return;
+    PT_VARIANTE = c; PT_DONNEES = PT_TOUTES[c]; PT_ONGLET = (PT_DONNEES.marches || []).some((x) => x.cle === o) ? o : "tout"; ptRendu();
+    document.getElementById("pt-cas").scrollIntoView({ block: "start" });
+  });
   const g = d.genere_le ? new Date(d.genere_le) : null;
   document.getElementById("maj").textContent = g && !Number.isNaN(g.getTime())
     ? `Dernière analyse de Pat sélection : ${g.toLocaleDateString("fr-FR")} à ${g.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : "";
