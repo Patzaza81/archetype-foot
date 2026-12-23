@@ -277,3 +277,13 @@ Deux changements, sans rien perdre ni réécrire :
 ## Filtre du championnat sur le moins de 3,5 (14/12/2026, mode test)
 
 Le moins de 3,5 de l'onglet Robustes porte aussi la décision du filtre du championnat (moyenne de buts par match du championnat, saison en cours, matchs déjà joués ; 3,0 ou plus = écarté), affichée seulement : rien n'est retiré du journal ni de la page. Voir `docs/FILTRE_CHAMPIONNAT_MOINS_3_5.md`.
+
+## Onglet « Les deux marquent » (Patrick, 23/12/2026)
+
+Demande de Patrick : étudier « les deux équipes marquent » avec tous les paramètres d'un match, classement et écart de points compris, trouver une méthode au-dessus de 70 %, puis la mettre en avant.
+
+- **Règle** (`pat_selection/deux_marquent.py`, variante `btts` de `parametres.json`) : cote BetPawa entre 1,26 et 1,40 ; l'équipe qui reçoit a marqué dans au moins 75 % de ses matchs à domicile de la saison ; moins de 10 points d'écart au classement ; 4 matchs minimum au même lieu pour chaque équipe.
+- **Écart de points** : tableau Matchendirect relevé avant le match (`data/classements_matchs.json`, écrit juste avant dans le pipeline), sinon points recalculés sur les matchs de la saison.
+- **Étude** (`python -m etudes.deux_marquent_2026_12.etude`, même code que la production) : 55/70 du 28/09 au 14/11 (recherche), 21/28 du 15/11 au 04/12 (validation), 20/25 du 05/12 au 22/12 (test) ; total 96/123 = 78,0 %, rendement +6,2 %. La cote seule : 68,4 %. La même règle avec 10 points d'écart ou plus : 53,2 % (33/62).
+- **Limites** : 123 matchs seulement, règle choisie parmi beaucoup d'autres : une part de hasard est possible. Seul compte le bilan des paris gelés de l'onglet, à partir du 23/12/2026 (`data/pat_selection/btts/`).
+- **Mise en avant** : onglet doré, et encart « À la une » (`af-deux-marquent.js`) en tête de Pat sélection, Pronostics des moteurs et Scénarios. Le marché reste écarté des paris classés de Pronostics des moteurs (`marches_exclus`, Patrick 20/12/2026) : l'encart est à part.

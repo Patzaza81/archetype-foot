@@ -1,0 +1,16 @@
+/* Encart « À la une » et onglet doré « Les deux marquent » (af-deux-marquent.js, Patrick 23/12/2026). Classes adm- */
+.adm{display:block;margin:10px 0 14px;text-align:left;padding:14px 16px;border:2px solid #C49A3A;border-radius:18px;background:linear-gradient(135deg,#FFF8E6,#fff);color:#17141B;text-decoration:none;box-shadow:0 6px 18px rgba(196,154,58,.18);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.adm-t{display:block;font-size:15px;font-weight:800;color:#7A5A10}
+.adm ul{list-style:none;margin:8px 0 0;padding:0}
+.adm li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(196,154,58,.35)}
+.adm-m{min-width:0}.adm-m b{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.adm-m small{display:block;margin-top:2px;font-size:12px;color:#5B6763}
+.adm-c{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:12px;background:#7A5A10;color:#fff;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.adm-c small{font-size:11px;font-weight:600}
+.adm-v{margin:8px 0 0;font-size:13px}
+.adm-b{display:block;margin-top:8px;font-size:12px;font-weight:700;color:#7A5A10}
+.om-onglet.adm-onglet{border-color:#C49A3A;color:#7A5A10}
+.om-onglet.adm-onglet.om-onglet-actif{background:#7A5A10;border-color:#7A5A10;color:#fff}
+.theme-nuit .adm{background:linear-gradient(135deg,#2A2415,#1B1D22);color:#F4F2F7}
+.theme-nuit .adm-t,.theme-nuit .adm-b,.theme-nuit .om-onglet.adm-onglet:not(.om-onglet-actif){color:#E3BE63}
+.theme-nuit .adm-m small{color:#A9B3B8}
