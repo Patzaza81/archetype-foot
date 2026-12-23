@@ -16,7 +16,7 @@ DEUXIEMES_DIVISIONS = {
     "Estonie": ("Esiliiga A",), "Etats-Unis": ("USL",), "Ghana": ("Division Une",), "Grèce": ("Super Ligue 2",),
     "Guatemala": ("1ère Division",), "Géorgie": ("Erovnuli Ligue 2", "Erovnuli Liga 2"), "Hong Kong": ("HKFA 1ère Division",),
     "Indonésie": ("Divisi Utama",), "Iran": ("Division 1",), "Iraq": ("Premier League",), "Irlande": ("Division 1",),
-    "Irlande du Nord": ("Championnat",), "Islande": ("1 Deild Karla",), "Japon": ("J2 Ligue",), "Jordanie": ("1. Division",),
+    "Irlande du Nord": ("Championnat",), "Islande": ("1 Deild Karla",), "Israël": ("Leumit Ligue",), "Japon": ("J2 Ligue",), "Jordanie": ("1. Division",),
     "Koweït": ("Division 1",), "Lituanie": ("1 Ligue", "1 Lyga"), "Luxembourg": ("Promotion D'Honneur",), "Mexique": ("Ascenso MX",),
     "Monténégro": ("Druga Liga",), "Oman": ("Ligue de Première Division",), "Ouganda": ("Big Ligue",), "Ouzbékistan": ("1ère Division",),
     "Panama": ("Liga Prom",), "Paraguay": ("Division Intermedia",), "Pays de Galles": ("Feeder Ligues",), "Pérou": ("2. Ligue",),

@@ -48,13 +48,21 @@ def entree(match, cache):
             "dom": dom, "ext": ext, "n": len(c["resultat"]), "au": c["horodatage"][:10]}
 
 
+def coupe(match):
+    """Match de coupe : pas de classement commun, mais la division des deux équipes (Patrick, 23/12/2026 ; ecart_division.py). None sinon."""
+    q = match.get("ecart_division")
+    if not q or not q.get("dom") or not q.get("ext"): return None
+    return {"d": _net(match["domicile"]), "e": _net(match["exterieur"]), "c": _net(match["competition"]), "ko": match["coup_d_envoi_utc"],
+            "div": [q["dom"], q["ext"]], "ch": q["championnats"]}
+
+
 def construire(matchs, cache, ancien=None, aujourdhui=None):
     jour = aujourdhui or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     limite = (datetime.date.fromisoformat(jour) - datetime.timedelta(days=JOURS_GARDES)).isoformat()
     out = {k: v for k, v in ((ancien or {}).get("matchs") or {}).items() if v["ko"][:10] >= limite}
     for x in matchs:
         if not x.get("match_id") or str(x.get("coup_d_envoi_utc") or "")[:10] < limite: continue
-        e = entree(x, cache)
+        e = entree(x, cache) or coupe(x)
         if e: out[str(x["match_id"])] = e
     return {"genere_le": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "matchs": dict(sorted(out.items()))}
 

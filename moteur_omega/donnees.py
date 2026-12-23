@@ -52,12 +52,14 @@ def pari_sur_derniers(test, derniers: dict[str, list[dict]] | None) -> dict[str,
             "ext": {"ok": sum(bool(test(x["encaisses"], x["marques"])) for x in ext), "n": len(ext)}}
 
 
-def derniers_matchs(m: dict, par_equipe: int = 10) -> dict[str, list[dict]]:
+def derniers_matchs(m: dict, par_equipe: int = 10, calcul: bool = False) -> dict[str, list[dict]]:
     """Affichage : les matchs du même lieu de chaque équipe (ceux du modèle), du plus récent au plus ancien, `par_equipe` au plus.
     Date, adversaire, buts marqués et encaissés par l'équipe. Aucune information postérieure au jour du match."""
+    v = (lambda x, c: x[c]) if calcul else (lambda x, c: x.get(c + "_reels", x[c]))      # vrais scores à l'écran, scores ramenés au niveau de l'adversaire en calcul (ecart_division.py)
+
     def liste(matchs, domicile):
         ms = matchs_lieu(matchs, domicile, m["jour"])[-par_equipe:][::-1]
-        return [{"date": str(x["date"])[:10], "adversaire": x.get("adversaire"), "marques": x["buts_marques"], "encaisses": x["buts_encaisses"]} for x in ms]
+        return [{"date": str(x["date"])[:10], "adversaire": x.get("adversaire"), "marques": v(x, "buts_marques"), "encaisses": v(x, "buts_encaisses")} for x in ms]
     return {"dom": liste(m.get("dom_matchs"), True), "ext": liste(m.get("ext_matchs"), False)}
 
 

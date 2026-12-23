@@ -28,7 +28,7 @@ def tableaux(chemin: str | None = None) -> dict[str, dict[str, Any]]:
     """match_id -> classement affiché sur les cartes (rang, points, matchs joués), relevé avant le coup d'envoi."""
     try:
         with open(chemin or CLASSEMENTS, encoding="utf-8") as f:
-            return json.load(f).get("matchs") or {}
+            return {k: v for k, v in (json.load(f).get("matchs") or {}).items() if "dom" in v}      # sans les coupes (division seulement)
     except (OSError, ValueError):
         return {}
 

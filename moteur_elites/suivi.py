@@ -150,7 +150,7 @@ def _arrondi(r: dict[str, Any]) -> dict[str, Any]:
 
 
 def derniers_matchs(lst: list[dict] | None, domicile: bool, jour: str, fenetre: int) -> list[dict[str, Any]]:
-    return [{"date": str(x["date"])[:10], "adversaire": x.get("adversaire"), "marques": x["buts_marques"], "encaisses": x["buts_encaisses"]}
+    return [{"date": str(x["date"])[:10], "adversaire": x.get("adversaire"), "marques": x.get("buts_marques_reels", x["buts_marques"]), "encaisses": x.get("buts_encaisses_reels", x["buts_encaisses"])}
             for x in regle.serie(lst, domicile, jour, fenetre)[::-1]]
 
 

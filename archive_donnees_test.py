@@ -47,6 +47,7 @@ Utilisation :
 """
 from __future__ import annotations
 
+import ecart_division
 import argparse
 import historique_mensuel
 import copy
@@ -327,7 +328,7 @@ def construit_enregistrement(s, stats_equipes, details, maintenant, commit=None,
     fd_ok = bloc_fd.get("statut") == "OK" and all(
         (bloc_fd.get(cote) or {}).get("statut") == "OK" and (bloc_fd.get(cote) or {}).get("nb_football_data", 0) > 0
         for cote in ("equipe_dom", "equipe_ext"))
-    return {
+    e = {
         "schema_version": SCHEMA_VERSION,
         "match_id": s.get("match_id"),
         "date": date_match,
@@ -352,6 +353,9 @@ def construit_enregistrement(s, stats_equipes, details, maintenant, commit=None,
         "donnees_football_data": bool(fd_ok),
         "score": None,
     }
+    # match de coupe entre deux divisions (Patrick, 23/12/2026) : scores passés ramenés au niveau de l'adversaire pour tous les moteurs
+    lue = lambda nom: (stats_equipes.get((nom, s.get("competition"))) or {}).get("competition_lue")
+    return ecart_division.applique(e, lue(s.get("domicile")), lue(s.get("exterieur")))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
