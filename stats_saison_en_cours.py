@@ -26,6 +26,7 @@ from typing import Any, Dict, List
 
 from archetype_model.data import loader as _loader
 from archetype_model.data.validation import N_MAX_FENETRE
+from competitions_reintegrees import historique_a_lire_en_championnat
 
 FICHIER_CACHE_SAISON = "cache_equipes_saison.json"      # distinct de cache_equipes.json (données à repli, ancien format)
 SOURCE = "saison_en_cours_seule"
@@ -68,7 +69,12 @@ def stats_saison_en_cours(url_equipe: str, nom_equipe: str, nom_competition: str
                           max_matchs: int = N_MAX_FENETRE) -> Dict[str, Any]:
     """Statistiques d'une équipe : ses `max_matchs` matchs les plus récents À DOMICILE et ses `max_matchs` plus récents
     À L'EXTÉRIEUR, dans la compétition du match, saison en cours seulement. Peut lever (réseau) : l'appelant décide."""
-    historique = _loader.recupere_historique_saison_courante(url_equipe, nom_competition, nom_equipe)
+    lue = None
+    if historique_a_lire_en_championnat(nom_competition):      # coupe : 1 ou 2 matchs par saison, on lit le championnat de l'équipe
+        lue, historique = _loader.recupere_historique_championnat(url_equipe, nom_equipe)
+        nom_competition = lue or nom_competition
+    else:
+        historique = _loader.recupere_historique_saison_courante(url_equipe, nom_competition, nom_equipe)
     # AJOUT 24/09/2026 -- une saison qui contredit un résultat réel connu n'est jamais donnée au moteur (NO DATA ->
     # NO GO) : c'était le cas de 23 % des équipes avant la correction de la lecture des pages (ex. The New Saints).
     if historique:
@@ -85,6 +91,7 @@ def stats_saison_en_cours(url_equipe: str, nom_equipe: str, nom_competition: str
         "matchs_domicile_bruts": domicile, "matchs_exterieur_bruts": exterieur,
         "nb_matchs_saison_courante": len(historique), "source": SOURCE,
     }
+    if lue: resultat["competition_lue"] = lue
     if domicile:
         resultat["gf_domicile"] = _moyenne(domicile, "buts_marques")
         resultat["ga_domicile"] = _moyenne(domicile, "buts_encaisses")

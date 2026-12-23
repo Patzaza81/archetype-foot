@@ -78,6 +78,20 @@ def recupere_historique_saison_courante(url_equipe, nom_competition, nom_equipe)
     return historique if historique else []
 
 
+def recupere_historique_championnat(url_equipe, nom_equipe):
+    """Match de COUPE (Patrick, 23/12/2026) : (titre du championnat, historique) de l'équipe, saison en cours, lu sur la même page.
+    Le championnat est la section jouée le plus souvent, hors coupes et amicaux (competitions_reintegrees). Aucun : (None, [])."""
+    from competitions_reintegrees import choisit_championnat
+    soup = BeautifulSoup(fetch_html(url_equipe), "html.parser")
+    sections = {}
+    for h in soup.find_all(["h2", "h3", "h4"]):
+        titre = " ".join(h.get_text(" ", strip=True).split())
+        if ":" in titre and titre not in sections:
+            sections[titre] = _extrait_historique_competition(soup, titre, nom_equipe) or []
+    titre = choisit_championnat([(t, len(m)) for t, m in sections.items()])
+    return (titre, sections[titre]) if titre else (None, [])
+
+
 def separe_domicile_exterieur(historique):
     """
     Sépare une liste chronologique en deux sous-listes qui PRÉSERVENT

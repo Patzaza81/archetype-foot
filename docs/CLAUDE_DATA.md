@@ -82,3 +82,8 @@
 
 - Constat (Patrick : aucun pari anglais proposé pour le 26/12) : `assemblage_equipes.py` ne tournait que dans `journal.yml`, après le pipeline. Les équipes des matchs entrant à J+3 n'étaient donc pas encore assemblées quand l'archive de test et les moteurs passaient : 53 des 58 matchs anglais à venir le 23/12 étaient « équipe absente de l'assemblage », sans aucun pari dans Verdict, Élites et Pat sélection jusqu'au run suivant.
 - Correctif : `pipeline.yml` assemble les équipes (avec le contrôle du contrat) juste avant `enregistre_scores_historique.py`, qui écrit l'archive. `journal.yml` garde son passage. Test : `tests/test_assemblage_avant_moteurs.py`.
+
+## Coupes et deuxièmes divisions (Patrick, 23/12/2026)
+- `competitions_reintegrees.py` remet dans l'analyse les coupes de clubs et les deuxièmes divisions que le tri du 03/09/2026 (`precalcul.py`) retirait. Restent hors champ : jeunes, réserves, femmes hors liste, sélections nationales, amicaux, divisions 3 et plus.
+- Match de coupe : l'historique de chaque équipe est lu dans son **championnat** de la saison (section la plus jouée de sa page, hors coupes et amicaux), jamais dans la coupe (1 ou 2 matchs) ni dans une autre saison. Le titre lu est gardé dans `competition_lue` et le contrôle de saison compare à ce championnat.
+- Les phases de ligue européennes gardent leur lecture d'origine.
