@@ -1,0 +1,2807 @@
+{
+ "jour": "2026-12-26",
+ "gele_le": "2026-12-23T02:29:26Z",
+ "modele_sha256": "43eb697402954b1e2b1fa72c12a93be85460943a547fa22f21aaf094a8bb36c2",
+ "moteurs_calibres": [
+  "Sigma",
+  "Élites",
+  "Verdict",
+  "Catégories",
+  "Best sélection"
+ ],
+ "sources": {
+  "Sigma": {
+   "statut": "présent",
+   "pronostics": 42,
+   "genere_le": "2026-12-23T02:07:06+00:00"
+  },
+  "Sigma Europe": {
+   "statut": "absent",
+   "pronostics": 0,
+   "genere_le": "2026-12-23T02:07:08+00:00",
+   "motif": "aucun pronostic pour ce jour sur un match pas encore commencé",
+   "calibre": false,
+   "note": "neutralisé : sans historique de calibration, n'influence ni l'accord, ni les désaccords, ni la cote"
+  },
+  "Élites": {
+   "statut": "présent",
+   "pronostics": 1,
+   "genere_le": "2026-12-23T02:06:33+00:00"
+  },
+  "Omega": {
+   "statut": "absent",
+   "pronostics": 0,
+   "genere_le": "2026-12-07T03:57:37+00:00",
+   "motif": "aucun pronostic pour ce jour sur un match pas encore commencé",
+   "calibre": false,
+   "note": "neutralisé : sans historique de calibration, n'influence ni l'accord, ni les désaccords, ni la cote"
+  },
+  "Verdict": {
+   "statut": "présent",
+   "pronostics": 63,
+   "genere_le": "2026-12-23T02:25:24Z"
+  },
+  "Catégories": {
+   "statut": "présent",
+   "pronostics": 7,
+   "genere_le": "2026-12-23T02:25:24Z"
+  },
+  "Best sélection": {
+   "statut": "présent",
+   "pronostics": 3,
+   "genere_le": "2026-12-23T02:25:24Z"
+  }
+ },
+ "deja_commences": [],
+ "seuil": 0.7141,
+ "reference": "réussite d'ensemble visée : Sigma seul, 74.2 % ; aucun retenu sous 69.7 % (rejeu Football-Data, saisons 2005-2025, validation [2023, 2024, 2025])",
+ "retenus": 33,
+ "message": null,
+ "classement": [
+  {
+   "rang": 1,
+   "match": "2t51vvt8rb9bjqsfvtb80knx0",
+   "competition": "Angleterre : Championnat",
+   "domicile": "Charlton",
+   "exterieur": "Southampton",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "ext_moins_2.5",
+   "sig": "9090958446990142755570737100109831",
+   "cote": 1.26,
+   "probabilite": 0.7597,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 1388,
+    "reussite": 0.7378,
+    "wilson": 0.714,
+    "retenus": 1095,
+    "reussite_retenus": 0.7498,
+    "borne_haute_retenus": 0.7745,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-26",
+      "au": "2020-02-22",
+      "n": 548,
+      "reussite": 0.7646
+     },
+     {
+      "du": "2020-02-29",
+      "au": "2026-05-24",
+      "n": 547,
+      "reussite": 0.7349
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_exterieur_2.5|moins",
+    "cote": 1.26,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.26
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "over_under_exterieur_2.5|moins",
+     "cote": 1.26,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "37c9faaa2ba3d6b3465c3e4e645fa694d78270f544709de171fd40b7f7c80c69",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "match": "2cze4tqx3zz4637qjju63af4k",
+   "competition": "Indonésie : Ligue 1",
+   "domicile": "Persijap",
+   "exterieur": "PSM Makassar",
+   "coup_d_envoi_utc": "2026-12-26T12:00:00Z",
+   "marche": "N2",
+   "sig": "1330202106333317415672819288398362623",
+   "cote": 1.26,
+   "probabilite": 0.7594,
+   "moteurs": "Sigma+Verdict",
+   "accord": 2,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2112,
+    "reussite": 0.7614,
+    "wilson": 0.7427,
+    "retenus": 2047,
+    "reussite_retenus": 0.7616,
+    "borne_haute_retenus": 0.7796,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-24",
+      "au": "2019-11-02",
+      "n": 1024,
+      "reussite": 0.748
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-24",
+      "n": 1023,
+      "reussite": 0.7752
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|N2",
+    "cote": 1.26,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.26
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "double_chance|N2",
+     "cote": 1.26,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "4fcb15178eb69c7030be2b8ac6215c6c857775a9758c2dbda648081ac7f90abc",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Verdict",
+     "marche": "N2",
+     "cote": 1.26,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-23T02:25:24Z",
+     "cote_prise_le": "2026-12-23T02:25:24Z",
+     "empreinte": "6bf96e3de22a16bf617874e90b3d13a67193ed7bab76aa05d2c44ee807a1eff1",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 3,
+   "match": "2ts0ofhot4b43p48qwb16ufx0",
+   "competition": "Angleterre : Championnat",
+   "domicile": "Portsmouth",
+   "exterieur": "Watford",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "handicap_-1.5|exterieur",
+   "sig": "1994978403126359590937043185700962303",
+   "cote": 1.26,
+   "probabilite": 0.7594,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2062,
+    "reussite": 0.7435,
+    "wilson": 0.7242,
+    "retenus": 2060,
+    "reussite_retenus": 0.7432,
+    "borne_haute_retenus": 0.7616,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2018-02-17",
+      "n": 1030,
+      "reussite": 0.7417
+     },
+     {
+      "du": "2018-02-17",
+      "au": "2026-05-16",
+      "n": 1030,
+      "reussite": 0.7447
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "handicap_-1.5|exterieur",
+    "cote": 1.26,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.26
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_-1.5|exterieur",
+     "cote": 1.26,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "fd95a9dcd868d767fdbc0b9c0ec6e890e949af3379d760dd82585d52e8ece959",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 4,
+   "match": "2s823n5eo8q0i8wy03e56ii38",
+   "competition": "Angleterre : League Two",
+   "domicile": "Tranmere",
+   "exterieur": "Accrington",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1N",
+   "sig": "2657806478822598680663242626767525889",
+   "cote": 1.27,
+   "probabilite": 0.7568,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 6256,
+    "reussite": 0.7513,
+    "wilson": 0.7404,
+    "retenus": 6213,
+    "reussite_retenus": 0.7516,
+    "borne_haute_retenus": 0.7622,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-20",
+      "au": "2019-02-02",
+      "n": 3106,
+      "reussite": 0.7492
+     },
+     {
+      "du": "2019-02-02",
+      "au": "2026-05-31",
+      "n": 3107,
+      "reussite": 0.7541
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|1N",
+    "cote": 1.27,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_0.5|domicile",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "279b3c359909be73b80f6c49b73fa352b5970c183afc72393c321555493899ae",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 5,
+   "match": "5t8vhelxw2uhhke7xpcd7jq50",
+   "competition": "Belgique : Pro Ligue",
+   "domicile": "Standard",
+   "exterieur": "Union SG",
+   "coup_d_envoi_utc": "2026-12-26T19:45:00Z",
+   "marche": "dom_moins_1.5",
+   "sig": "4194303",
+   "cote": 1.26,
+   "probabilite": 0.7558,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 3039,
+    "reussite": 0.7233,
+    "wilson": 0.7071,
+    "retenus": 2465,
+    "reussite_retenus": 0.7367,
+    "borne_haute_retenus": 0.7537,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-21",
+      "au": "2019-11-23",
+      "n": 1232,
+      "reussite": 0.7224
+     },
+     {
+      "du": "2019-11-23",
+      "au": "2026-05-24",
+      "n": 1233,
+      "reussite": 0.751
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_domicile_1.5|moins",
+    "cote": 1.26,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.26
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "over_under_domicile_1.5|moins",
+     "cote": 1.26,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "08f6f529c69c377375864eac510663d8a5386c454afc014e316a6a6d5434bbe4",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 6,
+   "match": "2u3k9zgs8g5zrxwzc6ojqv95g",
+   "competition": "Angleterre : Championnat",
+   "domicile": "Preston",
+   "exterieur": "Derby County",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "cage_ext_non",
+   "sig": "2658455991569831745807614120560687104",
+   "cote": 1.27,
+   "probabilite": 0.752,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 10706,
+    "reussite": 0.7325,
+    "wilson": 0.724,
+    "retenus": 9350,
+    "reussite_retenus": 0.7328,
+    "borne_haute_retenus": 0.7417,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-11-03",
+      "n": 4675,
+      "reussite": 0.7363
+     },
+     {
+      "du": "2018-11-03",
+      "au": "2026-05-24",
+      "n": 4675,
+      "reussite": 0.7294
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "cages_inviolees_exterieur|non",
+    "cote": 1.27,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "cages_inviolees_exterieur|non",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "69b5de27ee03625d1cd323ecd21c5c7373f8158b736b1c021d87a6f91e778750",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 7,
+   "match": "2m9e2zcte10pgiffbcbue5pg4",
+   "competition": "Angleterre : League One",
+   "domicile": "Leicester",
+   "exterieur": "Wimbledon",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1",
+   "sig": "1328253885236514330134794832162326528",
+   "cote": 1.28,
+   "probabilite": 0.7505,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 843,
+    "reussite": 0.7533,
+    "wilson": 0.7231,
+    "retenus": 800,
+    "reussite_retenus": 0.755,
+    "borne_haute_retenus": 0.7835,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2019-02-18",
+      "n": 400,
+      "reussite": 0.7825
+     },
+     {
+      "du": "2019-02-22",
+      "au": "2026-05-24",
+      "n": 400,
+      "reussite": 0.7275
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "1x2|1",
+    "cote": 1.28,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.28
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "1x2|1",
+     "cote": 1.28,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "eb73a07c7131cd5f37e7a291657f052093476d6f30cdbe68c4c741b823836a09",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 8,
+   "match": "5gtu6qmzu4mcv4iiv79gp6az8",
+   "competition": "Angleterre : Premier League",
+   "domicile": "Fulham",
+   "exterieur": "Brighton",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "N2",
+   "sig": "1330202106333317415672819288398362623",
+   "cote": 1.27,
+   "probabilite": 0.7501,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2112,
+    "reussite": 0.7614,
+    "wilson": 0.7427,
+    "retenus": 2047,
+    "reussite_retenus": 0.7616,
+    "borne_haute_retenus": 0.7796,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-24",
+      "au": "2019-11-02",
+      "n": 1024,
+      "reussite": 0.748
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-24",
+      "n": 1023,
+      "reussite": 0.7752
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|N2",
+    "cote": 1.27,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "double_chance|N2",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "3600729185cbe2473f93b4545e1d60a6bffae51122146ce920bdec9ec05fbbef",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 9,
+   "match": "2tgfu7kc682ld108nzv1vmej8",
+   "competition": "Angleterre : Championnat",
+   "domicile": "Lincoln",
+   "exterieur": "West Bromwich",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "N2",
+   "sig": "1330202106333317415672819288398362623",
+   "cote": 1.27,
+   "probabilite": 0.7501,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2112,
+    "reussite": 0.7614,
+    "wilson": 0.7427,
+    "retenus": 2047,
+    "reussite_retenus": 0.7616,
+    "borne_haute_retenus": 0.7796,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-24",
+      "au": "2019-11-02",
+      "n": 1024,
+      "reussite": 0.748
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-24",
+      "n": 1023,
+      "reussite": 0.7752
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|N2",
+    "cote": 1.27,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "double_chance|N2",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "da226118a377ea6dc0127a75743a8b3ab3516ed9367e309e29e508f106d05718",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 10,
+   "match": "5i74bt2qby9nu2j4gxiauo1zo",
+   "competition": "Angleterre : Premier League",
+   "domicile": "Newcastle",
+   "exterieur": "Man City",
+   "coup_d_envoi_utc": "2026-12-26T20:00:00Z",
+   "marche": "N2",
+   "sig": "1330202106333317415672819288398362623",
+   "cote": 1.27,
+   "probabilite": 0.7501,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2112,
+    "reussite": 0.7614,
+    "wilson": 0.7427,
+    "retenus": 2047,
+    "reussite_retenus": 0.7616,
+    "borne_haute_retenus": 0.7796,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-24",
+      "au": "2019-11-02",
+      "n": 1024,
+      "reussite": 0.748
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-24",
+      "n": 1023,
+      "reussite": 0.7752
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|N2",
+    "cote": 1.27,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "double_chance|N2",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "f1e74a0ecdade0d96591a1dae48540e08fc2aaf7789dd2d0ab383935b6452bbf",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 11,
+   "match": "2qk644nq4hwu0n5g48yntm0pg",
+   "competition": "Angleterre : League Two",
+   "domicile": "Fleetwood",
+   "exterieur": "Crewe",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "handicap_3issues_-2|2",
+   "sig": "1994978403126359590937043185700962303",
+   "cote": 1.28,
+   "probabilite": 0.748,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 523,
+    "reussite": 0.782,
+    "wilson": 0.7447,
+    "retenus": 521,
+    "reussite_retenus": 0.7831,
+    "borne_haute_retenus": 0.8164,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-06",
+      "au": "2018-03-30",
+      "n": 260,
+      "reussite": 0.7846
+     },
+     {
+      "du": "2018-04-14",
+      "au": "2026-04-25",
+      "n": 261,
+      "reussite": 0.7816
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "handicap_-1.5|exterieur",
+    "cote": 1.28,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_3issues_-2|2",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "b7b169d0507e2051e98aff449e11498c7a40bd23ada788cc5883dcee36657dde",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 12,
+   "match": "2p8j9vqfnj04j590phzkdtzis",
+   "competition": "Angleterre : League Two",
+   "domicile": "Cheltenham",
+   "exterieur": "Port Vale",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "handicap_1.5|domicile",
+   "sig": "2658455674424935635912524095417235459",
+   "cote": 1.28,
+   "probabilite": 0.7472,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 413,
+    "reussite": 0.7433,
+    "wilson": 0.6991,
+    "retenus": 412,
+    "reussite_retenus": 0.7451,
+    "borne_haute_retenus": 0.7848,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-15",
+      "au": "2019-02-15",
+      "n": 206,
+      "reussite": 0.733
+     },
+     {
+      "du": "2019-02-16",
+      "au": "2026-05-17",
+      "n": 206,
+      "reussite": 0.7573
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "handicap_1.5|domicile",
+    "cote": 1.28,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.28
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_1.5|domicile",
+     "cote": 1.28,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "b55b7bfef69dd6ed93e654c5f54fb8d3b0293773b47f6d52a8549f17cc5749a2",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 13,
+   "match": "dbxoaao1809cy229bjdl9e6ms",
+   "competition": "Irlande du Nord : IFA Premiership",
+   "domicile": "Bangor",
+   "exterieur": "Limavady Utd",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "handicap_-1.5|exterieur",
+   "sig": "1994978403126359590937043185700962303",
+   "cote": 1.28,
+   "probabilite": 0.746,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2062,
+    "reussite": 0.7435,
+    "wilson": 0.7242,
+    "retenus": 2060,
+    "reussite_retenus": 0.7432,
+    "borne_haute_retenus": 0.7616,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2018-02-17",
+      "n": 1030,
+      "reussite": 0.7417
+     },
+     {
+      "du": "2018-02-17",
+      "au": "2026-05-16",
+      "n": 1030,
+      "reussite": 0.7447
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "handicap_-1.5|exterieur",
+    "cote": 1.28,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.28
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_-1.5|exterieur",
+     "cote": 1.28,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "5aa2039bde77c885edfc5662fca6d13369458b869447edec43e69e4ef8e4fd5e",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 14,
+   "match": "5h67xupg12axj9m0v6e9t4ro4",
+   "competition": "Angleterre : Premier League",
+   "domicile": "Hull City",
+   "exterieur": "Liverpool",
+   "coup_d_envoi_utc": "2026-12-26T17:30:00Z",
+   "marche": "dom_moins_1.5",
+   "sig": "4194303",
+   "cote": 1.28,
+   "probabilite": 0.7423,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 3039,
+    "reussite": 0.7233,
+    "wilson": 0.7071,
+    "retenus": 2465,
+    "reussite_retenus": 0.7367,
+    "borne_haute_retenus": 0.7537,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-21",
+      "au": "2019-11-23",
+      "n": 1232,
+      "reussite": 0.7224
+     },
+     {
+      "du": "2019-11-23",
+      "au": "2026-05-24",
+      "n": 1233,
+      "reussite": 0.751
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_domicile_1.5|moins",
+    "cote": 1.28,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.28
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "over_under_domicile_1.5|moins",
+     "cote": 1.28,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "715386f4feb31b56450477a626d6a28b4f7a28b34d8b6bf19cdf6f63ea3498eb",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 15,
+   "match": "ddcqr2v35bi1q74c6jomfz40k",
+   "competition": "Irlande du Nord : IFA Premiership",
+   "domicile": "Glentoran",
+   "exterieur": "Linfield",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "handicap_1.5|domicile",
+   "sig": "2658455674424935635912524095417235459",
+   "cote": 1.29,
+   "probabilite": 0.7408,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 413,
+    "reussite": 0.7433,
+    "wilson": 0.6991,
+    "retenus": 412,
+    "reussite_retenus": 0.7451,
+    "borne_haute_retenus": 0.7848,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-15",
+      "au": "2019-02-15",
+      "n": 206,
+      "reussite": 0.733
+     },
+     {
+      "du": "2019-02-16",
+      "au": "2026-05-17",
+      "n": 206,
+      "reussite": 0.7573
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "handicap_1.5|domicile",
+    "cote": 1.29,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.29
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_1.5|domicile",
+     "cote": 1.29,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "3de3706407bbb4e0311dfda9184a76dd1da38e2575322680739b137049ff040a",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 16,
+   "match": "1tfrzlwoaodsm60rcp64pma6s",
+   "competition": "Pays de Galles : Cymru Premier",
+   "domicile": "Haverfordwest",
+   "exterieur": "Ammanford",
+   "coup_d_envoi_utc": "2026-12-26T14:30:00Z",
+   "marche": "1",
+   "sig": "1328253885236514330134794832162326528",
+   "cote": 1.3,
+   "probabilite": 0.7378,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 843,
+    "reussite": 0.7533,
+    "wilson": 0.7231,
+    "retenus": 800,
+    "reussite_retenus": 0.755,
+    "borne_haute_retenus": 0.7835,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2019-02-18",
+      "n": 400,
+      "reussite": 0.7825
+     },
+     {
+      "du": "2019-02-22",
+      "au": "2026-05-24",
+      "n": 400,
+      "reussite": 0.7275
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "1x2|1",
+    "cote": 1.3,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.3
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "1x2|1",
+     "cote": 1.3,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "9a98b74197ef3494bd867a0e659ee44b0f428c59843e7457024ef7b7d7ba6961",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 17,
+   "match": "7eexx5x9a83ie9pw1v8s1fe38",
+   "competition": "Jordanie : Division 1",
+   "domicile": "Al Faysali",
+   "exterieur": "Al-Baqaa",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1",
+   "sig": "1328253885236514330134794832162326528",
+   "cote": 1.3,
+   "probabilite": 0.7378,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 843,
+    "reussite": 0.7533,
+    "wilson": 0.7231,
+    "retenus": 800,
+    "reussite_retenus": 0.755,
+    "borne_haute_retenus": 0.7835,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2019-02-18",
+      "n": 400,
+      "reussite": 0.7825
+     },
+     {
+      "du": "2019-02-22",
+      "au": "2026-05-24",
+      "n": 400,
+      "reussite": 0.7275
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "1x2|1",
+    "cote": 1.3,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.3
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "1x2|1",
+     "cote": 1.3,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "73438ac76435fdee8043563008e484beabf490413e6e09e6ac86975c6aae735a",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 18,
+   "match": "2nvhdexussf4f0w2fo1ywxfro",
+   "competition": "Angleterre : League One",
+   "domicile": "Oxford Utd",
+   "exterieur": "Plymouth",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1N",
+   "sig": "2657806478822598680663242626767525889",
+   "cote": 1.3,
+   "probabilite": 0.7375,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 6256,
+    "reussite": 0.7513,
+    "wilson": 0.7404,
+    "retenus": 6213,
+    "reussite_retenus": 0.7516,
+    "borne_haute_retenus": 0.7622,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-20",
+      "au": "2019-02-02",
+      "n": 3106,
+      "reussite": 0.7492
+     },
+     {
+      "du": "2019-02-02",
+      "au": "2026-05-31",
+      "n": 3107,
+      "reussite": 0.7541
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|1N",
+    "cote": 1.3,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.29
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_0.5|domicile",
+     "cote": 1.29,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "ad593b496a70c937989f91c4178624ecd5d36690ea49cd84120b30d70f1f9466",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 19,
+   "match": "2ddcyc4ajbzctvsndhug6kjkk",
+   "competition": "Indonésie : Ligue 1",
+   "domicile": "PSS Sleman",
+   "exterieur": "Persija",
+   "coup_d_envoi_utc": "2026-12-26T12:00:00Z",
+   "marche": "N2&total_plus_1.5",
+   "sig": "1330202106333317415672819288398362620",
+   "cote": 1.29,
+   "probabilite": 0.7366,
+   "moteurs": "Verdict+Catégories+Best sélection",
+   "accord": 3,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 651,
+    "reussite": 0.7051,
+    "wilson": 0.6689,
+    "retenus": 452,
+    "reussite_retenus": 0.7013,
+    "borne_haute_retenus": 0.7417,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-23",
+      "au": "2019-01-12",
+      "n": 226,
+      "reussite": 0.6416
+     },
+     {
+      "du": "2019-01-18",
+      "au": "2026-05-03",
+      "n": 226,
+      "reussite": 0.7611
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "dc_total_1.5|N2|plus",
+    "cote": 1.29,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.29
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "N2&total_plus_1.5",
+     "cote": 1.29,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-23T02:25:24Z",
+     "cote_prise_le": "2026-12-23T02:25:24Z",
+     "empreinte": "d0dbb1cc157a912852b412d51cd794cf156e176fe301db6baf0cdcf9018f537b",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Catégories",
+     "marche": "N2&total_plus_1.5",
+     "cote": 1.29,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:25:24Z",
+     "cote_prise_le": "2026-12-23T02:25:24Z",
+     "empreinte": "e3379063682c9ddff43a2a40b6a0dcc3ef99f419ac0d67c121d7a572f12ecd71",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Best sélection",
+     "marche": "N2&total_plus_1.5",
+     "cote": 1.29,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:25:24Z",
+     "cote_prise_le": "2026-12-23T02:25:24Z",
+     "empreinte": "e3379063682c9ddff43a2a40b6a0dcc3ef99f419ac0d67c121d7a572f12ecd71",
+     "source": "data/verif_pronostics/page_verif.json (Best sélection recalculée)",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 20,
+   "match": "2c7pxfa6orrixou0n04hpcil0",
+   "competition": "Indonésie : Ligue 1",
+   "domicile": "Java Utd",
+   "exterieur": "Dewa United",
+   "coup_d_envoi_utc": "2026-12-26T08:30:00Z",
+   "marche": "12",
+   "sig": "1328903397983747395279166325955489790",
+   "cote": 1.28,
+   "probabilite": 0.7366,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 13134,
+    "reussite": 0.7366,
+    "wilson": 0.729,
+    "retenus": 12091,
+    "reussite_retenus": 0.741,
+    "borne_haute_retenus": 0.7488,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-11-05",
+      "n": 6046,
+      "reussite": 0.7461
+     },
+     {
+      "du": "2018-11-05",
+      "au": "2026-05-24",
+      "n": 6045,
+      "reussite": 0.736
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|12",
+    "cote": 1.28,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.28
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "12",
+     "cote": 1.28,
+     "avis": "TIENT",
+     "gele_le": "2026-12-23T02:25:24Z",
+     "cote_prise_le": "2026-12-23T02:25:24Z",
+     "empreinte": "67c3f1c6c4fbc2ea485d1b80b3b798b6cb882a55be075267b0d84fcac0452d28",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 21,
+   "match": "1u35xfcs7gwzqco82sw0lsw0k",
+   "competition": "Pays de Galles : Cymru Premier",
+   "domicile": "Llandudno",
+   "exterieur": "Colwyn Bay",
+   "coup_d_envoi_utc": "2026-12-26T14:30:00Z",
+   "marche": "dom_moins_1.5",
+   "sig": "4194303",
+   "cote": 1.29,
+   "probabilite": 0.7357,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 3039,
+    "reussite": 0.7233,
+    "wilson": 0.7071,
+    "retenus": 2465,
+    "reussite_retenus": 0.7367,
+    "borne_haute_retenus": 0.7537,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-21",
+      "au": "2019-11-23",
+      "n": 1232,
+      "reussite": 0.7224
+     },
+     {
+      "du": "2019-11-23",
+      "au": "2026-05-24",
+      "n": 1233,
+      "reussite": 0.751
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_domicile_1.5|moins",
+    "cote": 1.29,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.29
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "over_under_domicile_1.5|moins",
+     "cote": 1.29,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "c26e4bf734820e51e24bd21ea20e8ba307a33dff636cfb0022db604cedb5bac1",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 22,
+   "match": "2pevxt30q803rd1w7lmnnp7o4",
+   "competition": "Écosse : Premier Ligue",
+   "domicile": "Celtic Glasgow",
+   "exterieur": "Motherwell FC",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "total_plus_2.5",
+   "sig": "2658455991569831745807614120556488696",
+   "cote": 1.3,
+   "probabilite": 0.7341,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 646,
+    "reussite": 0.7059,
+    "wilson": 0.6696,
+    "retenus": 497,
+    "reussite_retenus": 0.7103,
+    "borne_haute_retenus": 0.7484,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-15",
+      "au": "2019-10-27",
+      "n": 248,
+      "reussite": 0.6653
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-18",
+      "n": 249,
+      "reussite": 0.755
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_2.5|plus",
+    "cote": 1.3,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.3
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "over_under_2.5|plus",
+     "cote": 1.3,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "dd8816158bac00182c821fa48ecbd0e315256e99092e12cbd9aa262ac72df2b1",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 23,
+   "match": "2pwcg0me5cz25dwwlvuujz384",
+   "competition": "Angleterre : League Two",
+   "domicile": "Crawley",
+   "exterieur": "Gillingham",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "cage_ext_non",
+   "sig": "2658455991569831745807614120560687104",
+   "cote": 1.3,
+   "probabilite": 0.7324,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 10706,
+    "reussite": 0.7325,
+    "wilson": 0.724,
+    "retenus": 9350,
+    "reussite_retenus": 0.7328,
+    "borne_haute_retenus": 0.7417,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-11-03",
+      "n": 4675,
+      "reussite": 0.7363
+     },
+     {
+      "du": "2018-11-03",
+      "au": "2026-05-24",
+      "n": 4675,
+      "reussite": 0.7294
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "cages_inviolees_exterieur|non",
+    "cote": 1.3,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.3
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "cages_inviolees_exterieur|non",
+     "cote": 1.3,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "34e894c18165837605f8532cfb82816d8ce67bf5c6de22477852a61ec56f3a4e",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 24,
+   "match": "3fgyji29rfohqzb7mfdsil05w",
+   "competition": "Écosse : Première Division",
+   "domicile": "Livingston FC",
+   "exterieur": "Stenhousemuir",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1",
+   "sig": "1328253885236514330134794832162326528",
+   "cote": 1.31,
+   "probabilite": 0.7316,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 843,
+    "reussite": 0.7533,
+    "wilson": 0.7231,
+    "retenus": 800,
+    "reussite_retenus": 0.755,
+    "borne_haute_retenus": 0.7835,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2019-02-18",
+      "n": 400,
+      "reussite": 0.7825
+     },
+     {
+      "du": "2019-02-22",
+      "au": "2026-05-24",
+      "n": 400,
+      "reussite": 0.7275
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "1x2|1",
+    "cote": 1.31,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.31
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "1x2|1",
+     "cote": 1.31,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "c2f2c30e7caf2abbbea748b896786976f2b3ec92f70f70ab14ec1a7c7bc6af70",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 25,
+   "match": "1s3zoqo130st5twyv0vnzpes4",
+   "competition": "Pays de Galles : Cymru Premier",
+   "domicile": "Barry Town",
+   "exterieur": "Penybont",
+   "coup_d_envoi_utc": "2026-12-26T12:00:00Z",
+   "marche": "N2",
+   "sig": "1330202106333317415672819288398362623",
+   "cote": 1.3,
+   "probabilite": 0.7304,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2112,
+    "reussite": 0.7614,
+    "wilson": 0.7427,
+    "retenus": 2047,
+    "reussite_retenus": 0.7616,
+    "borne_haute_retenus": 0.7796,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-24",
+      "au": "2019-11-02",
+      "n": 1024,
+      "reussite": 0.748
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-24",
+      "n": 1023,
+      "reussite": 0.7752
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|N2",
+    "cote": 1.3,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_3issues_-1|2",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "ff59f9d4db4161bef30bb29046d30d8e013e5e3ec0486d47665eafaaf9b0d70b",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 26,
+   "match": "eoy2du33bl001jvvipu0hxnh0",
+   "competition": "Italie : Série B",
+   "domicile": "Avellino",
+   "exterieur": "Juve Stabia",
+   "coup_d_envoi_utc": "2026-12-26T16:15:00Z",
+   "marche": "handicap_3issues_-2|2",
+   "sig": "1994978403126359590937043185700962303",
+   "cote": 1.31,
+   "probabilite": 0.7289,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 523,
+    "reussite": 0.782,
+    "wilson": 0.7447,
+    "retenus": 521,
+    "reussite_retenus": 0.7831,
+    "borne_haute_retenus": 0.8164,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-06",
+      "au": "2018-03-30",
+      "n": 260,
+      "reussite": 0.7846
+     },
+     {
+      "du": "2018-04-14",
+      "au": "2026-04-25",
+      "n": 261,
+      "reussite": 0.7816
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "handicap_-1.5|exterieur",
+    "cote": 1.31,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_3issues_-2|2",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "dff2ae0bab0155d933e0b3bd2de0f8846edf64c611d4a13603830ad47d1a7ac9",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 27,
+   "match": "5gh2922vm05hyo8y0y5o4s6xg",
+   "competition": "Angleterre : Premier League",
+   "domicile": "Everton",
+   "exterieur": "Sunderland",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "handicap_-1.5|exterieur",
+   "sig": "1994978403126359590937043185700962303",
+   "cote": 1.31,
+   "probabilite": 0.7268,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2062,
+    "reussite": 0.7435,
+    "wilson": 0.7242,
+    "retenus": 2060,
+    "reussite_retenus": 0.7432,
+    "borne_haute_retenus": 0.7616,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2018-02-17",
+      "n": 1030,
+      "reussite": 0.7417
+     },
+     {
+      "du": "2018-02-17",
+      "au": "2026-05-16",
+      "n": 1030,
+      "reussite": 0.7447
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "handicap_-1.5|exterieur",
+    "cote": 1.31,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.31
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_-1.5|exterieur",
+     "cote": 1.31,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "236ecb9f141b5727741ff60b02db6644381a3aa699bdb3827d99198262f22170",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 28,
+   "match": "9ftqoqruwu2tirmst6diwxfro",
+   "competition": "Angleterre : Ligue Nationale",
+   "domicile": "Hartlepool",
+   "exterieur": "Boston Utd",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "handicap_-1.5|exterieur",
+   "sig": "1994978403126359590937043185700962303",
+   "cote": 1.31,
+   "probabilite": 0.7268,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2062,
+    "reussite": 0.7435,
+    "wilson": 0.7242,
+    "retenus": 2060,
+    "reussite_retenus": 0.7432,
+    "borne_haute_retenus": 0.7616,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2018-02-17",
+      "n": 1030,
+      "reussite": 0.7417
+     },
+     {
+      "du": "2018-02-17",
+      "au": "2026-05-16",
+      "n": 1030,
+      "reussite": 0.7447
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "handicap_3issues_-2|2",
+    "cote": 1.31,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_-1.5|exterieur",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "6b6989d7896216b3c19d8b329b03d11d03957988554932ad7b3d23f6e665e52e",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 29,
+   "match": "2lxl9cibhwejti1n50dbax6ok",
+   "competition": "Angleterre : League One",
+   "domicile": "Huddersfield",
+   "exterieur": "Blackpool",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1",
+   "sig": "1328253885236514330134794832162326528",
+   "cote": 1.32,
+   "probabilite": 0.7255,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 843,
+    "reussite": 0.7533,
+    "wilson": 0.7231,
+    "retenus": 800,
+    "reussite_retenus": 0.755,
+    "borne_haute_retenus": 0.7835,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2019-02-18",
+      "n": 400,
+      "reussite": 0.7825
+     },
+     {
+      "du": "2019-02-22",
+      "au": "2026-05-24",
+      "n": 400,
+      "reussite": 0.7275
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "1x2|1",
+    "cote": 1.32,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.32
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "1x2|1",
+     "cote": 1.32,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "7b2c48d5d6179a287e2c63cf6fe8abd441e61b016fb534bc68dfaab57a343589",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 30,
+   "match": "2mwnuo5nzqzl14l2dctvs7pqs",
+   "competition": "Angleterre : League One",
+   "domicile": "Mansfield",
+   "exterieur": "Barnsley",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1N",
+   "sig": "2657806478822598680663242626767525889",
+   "cote": 1.32,
+   "probabilite": 0.7252,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 6256,
+    "reussite": 0.7513,
+    "wilson": 0.7404,
+    "retenus": 6213,
+    "reussite_retenus": 0.7516,
+    "borne_haute_retenus": 0.7622,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-20",
+      "au": "2019-02-02",
+      "n": 3106,
+      "reussite": 0.7492
+     },
+     {
+      "du": "2019-02-02",
+      "au": "2026-05-31",
+      "n": 3107,
+      "reussite": 0.7541
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|1N",
+    "cote": 1.32,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_3issues_1|1",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "206794032b1fb58b01f666f6169ab526bd7a4b6505c9fc653bab2927c1090e2e",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 31,
+   "match": "3f5z3mtixvbe2002tt96dfdas",
+   "competition": "Écosse : Première Division",
+   "domicile": "Dunfermline",
+   "exterieur": "Raith Rovers FC",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "handicap_-1.5|exterieur",
+   "sig": "1994978403126359590937043185700962303",
+   "cote": 1.32,
+   "probabilite": 0.7207,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2062,
+    "reussite": 0.7435,
+    "wilson": 0.7242,
+    "retenus": 2060,
+    "reussite_retenus": 0.7432,
+    "borne_haute_retenus": 0.7616,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2018-02-17",
+      "n": 1030,
+      "reussite": 0.7417
+     },
+     {
+      "du": "2018-02-17",
+      "au": "2026-05-16",
+      "n": 1030,
+      "reussite": 0.7447
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "handicap_-1.5|exterieur",
+    "cote": 1.32,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.32
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_-1.5|exterieur",
+     "cote": 1.32,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "f6ee3fced019d3a840fc1bc7173a0c063abce5738d68c40d9db902c8b7ba10d9",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 32,
+   "match": "2l9y2u7mvb02g25w4uda3wjkk",
+   "competition": "Angleterre : League One",
+   "domicile": "Burton Albion",
+   "exterieur": "S. Wednesday",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "N2",
+   "sig": "1330202106333317415672819288398362623",
+   "cote": 1.32,
+   "probabilite": 0.7179,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2112,
+    "reussite": 0.7614,
+    "wilson": 0.7427,
+    "retenus": 2047,
+    "reussite_retenus": 0.7616,
+    "borne_haute_retenus": 0.7796,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-24",
+      "au": "2019-11-02",
+      "n": 1024,
+      "reussite": 0.748
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-24",
+      "n": 1023,
+      "reussite": 0.7752
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|N2",
+    "cote": 1.32,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.31
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_-0.5|exterieur",
+     "cote": 1.31,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "196fc1e99b3e7c92d80358b1d7bdc776b019177f2e7375539511096c13e9c0f3",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 33,
+   "match": "2oijto4369u8gkmd785ijqntg",
+   "competition": "Angleterre : League One",
+   "domicile": "Stevenage",
+   "exterieur": "Reading",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "N2",
+   "sig": "1330202106333317415672819288398362623",
+   "cote": 1.32,
+   "probabilite": 0.7179,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2112,
+    "reussite": 0.7614,
+    "wilson": 0.7427,
+    "retenus": 2047,
+    "reussite_retenus": 0.7616,
+    "borne_haute_retenus": 0.7796,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-24",
+      "au": "2019-11-02",
+      "n": 1024,
+      "reussite": 0.748
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-24",
+      "n": 1023,
+      "reussite": 0.7752
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|N2",
+    "cote": 1.32,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_3issues_-1|2",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "d66c8b716dfe1ba0cfbc9fa0fc04840088b2a28236cabf4844f99c669d101603",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 34,
+   "match": "2s6huzqwy2ywb2xsoowlz1u6s",
+   "competition": "Angleterre : Championnat",
+   "domicile": "Blackburn",
+   "exterieur": "Birmingham",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "N2",
+   "sig": "1330202106333317415672819288398362623",
+   "cote": 1.33,
+   "probabilite": 0.7119,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 2112,
+    "reussite": 0.7614,
+    "wilson": 0.7427,
+    "retenus": 2047,
+    "reussite_retenus": 0.7616,
+    "borne_haute_retenus": 0.7796,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-24",
+      "au": "2019-11-02",
+      "n": 1024,
+      "reussite": 0.748
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-24",
+      "n": 1023,
+      "reussite": 0.7752
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|N2",
+    "cote": 1.33,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.33
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "double_chance|N2",
+     "cote": 1.33,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "9747bd06b2ab98866da77ec94d8f6ce66ff558d8335d6da7c7cee753b6d93468",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 35,
+   "match": "dcagtqpvhn0zpm4dcf9ve5c0k",
+   "competition": "Irlande du Nord : IFA Premiership",
+   "domicile": "Coleraine",
+   "exterieur": "Ballymena Utd",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1",
+   "sig": "1328253885236514330134794832162326528",
+   "cote": 1.35,
+   "probabilite": 0.7078,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 843,
+    "reussite": 0.7533,
+    "wilson": 0.7231,
+    "retenus": 800,
+    "reussite_retenus": 0.755,
+    "borne_haute_retenus": 0.7835,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-01",
+      "au": "2019-02-18",
+      "n": 400,
+      "reussite": 0.7825
+     },
+     {
+      "du": "2019-02-22",
+      "au": "2026-05-24",
+      "n": 400,
+      "reussite": 0.7275
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "handicap_-0.5|domicile",
+    "cote": 1.35,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.34
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "1x2|1",
+     "cote": 1.34,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "89047125acaf9446d36d324bf1f8de788f30ea8c167ef1235beb6b9c0588ec13",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 36,
+   "match": "5ffrow0svll0h4kpb0z4e347o",
+   "competition": "Angleterre : Premier League",
+   "domicile": "Aston Villa",
+   "exterieur": "Leeds United",
+   "coup_d_envoi_utc": "2026-12-26T12:30:00Z",
+   "marche": "1N",
+   "sig": "2657806478822598680663242626767525889",
+   "cote": 1.35,
+   "probabilite": 0.7076,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 6256,
+    "reussite": 0.7513,
+    "wilson": 0.7404,
+    "retenus": 6213,
+    "reussite_retenus": 0.7516,
+    "borne_haute_retenus": 0.7622,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-20",
+      "au": "2019-02-02",
+      "n": 3106,
+      "reussite": 0.7492
+     },
+     {
+      "du": "2019-02-02",
+      "au": "2026-05-31",
+      "n": 3107,
+      "reussite": 0.7541
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|1N",
+    "cote": 1.35,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.33
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_3issues_1|1",
+     "cote": 1.33,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "c94bd85a5bd52b55ab5701030b38e2a9d710ef0975eca720537452cff5ece7cc",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 37,
+   "match": "2lm4vjf9zqz5aprdy5yz2hv6c",
+   "competition": "Angleterre : League One",
+   "domicile": "Doncaster",
+   "exterieur": "Wigan Ath",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1N",
+   "sig": "2657806478822598680663242626767525889",
+   "cote": 1.35,
+   "probabilite": 0.7076,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 6256,
+    "reussite": 0.7513,
+    "wilson": 0.7404,
+    "retenus": 6213,
+    "reussite_retenus": 0.7516,
+    "borne_haute_retenus": 0.7622,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-20",
+      "au": "2019-02-02",
+      "n": 3106,
+      "reussite": 0.7492
+     },
+     {
+      "du": "2019-02-02",
+      "au": "2026-05-31",
+      "n": 3107,
+      "reussite": 0.7541
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|1N",
+    "cote": 1.35,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.3
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_3issues_1|1",
+     "cote": 1.3,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "8e09cd209d04721ccba8f4473aa75a65aa653541a50816675bae50ff604f260b",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 38,
+   "match": "2stlixvo5hvekddqcweok44yc",
+   "competition": "Angleterre : Championnat",
+   "domicile": "Cardiff",
+   "exterieur": "Millwall",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1N",
+   "sig": "2657806478822598680663242626767525889",
+   "cote": 1.36,
+   "probabilite": 0.7019,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 6256,
+    "reussite": 0.7513,
+    "wilson": 0.7404,
+    "retenus": 6213,
+    "reussite_retenus": 0.7516,
+    "borne_haute_retenus": 0.7622,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-20",
+      "au": "2019-02-02",
+      "n": 3106,
+      "reussite": 0.7492
+     },
+     {
+      "du": "2019-02-02",
+      "au": "2026-05-31",
+      "n": 3107,
+      "reussite": 0.7541
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|1N",
+    "cote": 1.36,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.34
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_3issues_1|1",
+     "cote": 1.34,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "4631db4de80fc33c3f308736b5c51f1d028ae321c8563da07f5fb5cbb0624271",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 39,
+   "match": "5ijft6cqa328msiqynqry2exg",
+   "competition": "Angleterre : Premier League",
+   "domicile": "Tottenham",
+   "exterieur": "Bournemouth",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1N",
+   "sig": "2657806478822598680663242626767525889",
+   "cote": 1.37,
+   "probabilite": 0.6963,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 6256,
+    "reussite": 0.7513,
+    "wilson": 0.7404,
+    "retenus": 6213,
+    "reussite_retenus": 0.7516,
+    "borne_haute_retenus": 0.7622,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-20",
+      "au": "2019-02-02",
+      "n": 3106,
+      "reussite": 0.7492
+     },
+     {
+      "du": "2019-02-02",
+      "au": "2026-05-31",
+      "n": 3107,
+      "reussite": 0.7541
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|1N",
+    "cote": 1.37,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.34
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_3issues_1|1",
+     "cote": 1.34,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "a6cf3ddc6069f72af62e749a10d9bff48a47360260c154dfbf4b963fcf178018",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 40,
+   "match": "5qm2co7zrjnvqpalss40cqnmc",
+   "competition": "Belgique : Pro Ligue",
+   "domicile": "Club Bruges",
+   "exterieur": "Charleroi",
+   "coup_d_envoi_utc": "2026-12-26T12:30:00Z",
+   "marche": "total_plus_2.5",
+   "sig": "2658455991569831745807614120556488696",
+   "cote": 1.39,
+   "probabilite": 0.6816,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 646,
+    "reussite": 0.7059,
+    "wilson": 0.6696,
+    "retenus": 497,
+    "reussite_retenus": 0.7103,
+    "borne_haute_retenus": 0.7484,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-15",
+      "au": "2019-10-27",
+      "n": 248,
+      "reussite": 0.6653
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-18",
+      "n": 249,
+      "reussite": 0.755
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_2.5|plus",
+    "cote": 1.39,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.39
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "over_under_2.5|plus",
+     "cote": 1.39,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "db9633f75308c7f362c407037aa583362f3cfa6aebf7ff87fa3ce3adc85ec9b2",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 41,
+   "match": "2ml3hy3i6avhmracrscsy2e50",
+   "competition": "Angleterre : League One",
+   "domicile": "Luton",
+   "exterieur": "Bromley",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "total_plus_2.5",
+   "sig": "2658455991569831745807614120556488696",
+   "cote": 1.39,
+   "probabilite": 0.6816,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 646,
+    "reussite": 0.7059,
+    "wilson": 0.6696,
+    "retenus": 497,
+    "reussite_retenus": 0.7103,
+    "borne_haute_retenus": 0.7484,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-15",
+      "au": "2019-10-27",
+      "n": 248,
+      "reussite": 0.6653
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-18",
+      "n": 249,
+      "reussite": 0.755
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_2.5|plus",
+    "cote": 1.39,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.39
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "over_under_2.5|plus",
+     "cote": 1.39,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "1abb3570bf527b96f312c240d420b3c69e7dcddffffa868ebebf921a1d29f95d",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 42,
+   "match": "9fi692gespnqglaihpikzlvkk",
+   "competition": "Angleterre : Ligue Nationale",
+   "domicile": "Harrogate",
+   "exterieur": "Halifax",
+   "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+   "marche": "1N",
+   "sig": "2657806478822598680663242626767525889",
+   "cote": 1.4,
+   "probabilite": 0.6801,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 6256,
+    "reussite": 0.7513,
+    "wilson": 0.7404,
+    "retenus": 6213,
+    "reussite_retenus": 0.7516,
+    "borne_haute_retenus": 0.7622,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-20",
+      "au": "2019-02-02",
+      "n": 3106,
+      "reussite": 0.7492
+     },
+     {
+      "du": "2019-02-02",
+      "au": "2026-05-31",
+      "n": 3107,
+      "reussite": 0.7541
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|1N",
+    "cote": 1.4,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.32
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "handicap_0.5|domicile",
+     "cote": 1.32,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "7e8c2ca68aa892ef9ca740f63d15d0c9e8da1c0bfa46ecf27fb1eb3500f9c9dc",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 43,
+   "match": "1sfoxb6lk5zs2huhfcql6qkus",
+   "competition": "Pays de Galles : Cymru Premier",
+   "domicile": "Caernarfon",
+   "exterieur": "Broughton",
+   "coup_d_envoi_utc": "2026-12-26T14:30:00Z",
+   "marche": "total_plus_2.5",
+   "sig": "2658455991569831745807614120556488696",
+   "cote": 1.4,
+   "probabilite": 0.6762,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 646,
+    "reussite": 0.7059,
+    "wilson": 0.6696,
+    "retenus": 497,
+    "reussite_retenus": 0.7103,
+    "borne_haute_retenus": 0.7484,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-15",
+      "au": "2019-10-27",
+      "n": 248,
+      "reussite": 0.6653
+     },
+     {
+      "du": "2019-11-02",
+      "au": "2026-05-18",
+      "n": 249,
+      "reussite": 0.755
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_2.5|plus",
+    "cote": 1.4,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.4
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "over_under_2.5|plus",
+     "cote": 1.4,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "be172c76c914923e619b1e2cebdd78e67455f4768e0260a852639b7e1ff94a87",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 44,
+   "match": "2clhqov8alq8wiz778i9ceiok",
+   "competition": "Indonésie : Ligue 1",
+   "domicile": "Bali United",
+   "exterieur": "Persebaya",
+   "coup_d_envoi_utc": "2026-12-26T08:30:00Z",
+   "marche": "1N&total_plus_1.5",
+   "sig": "2657806478822598680663242626767523840",
+   "cote": 1.41,
+   "probabilite": 0.6729,
+   "moteurs": "Verdict+Catégories",
+   "accord": 2,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 1728,
+    "reussite": 0.7292,
+    "wilson": 0.7077,
+    "retenus": 1500,
+    "reussite_retenus": 0.74,
+    "borne_haute_retenus": 0.7616,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-23",
+      "au": "2019-12-07",
+      "n": 750,
+      "reussite": 0.744
+     },
+     {
+      "du": "2019-12-08",
+      "au": "2026-05-31",
+      "n": 750,
+      "reussite": 0.736
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "dc_total_1.5|1N|plus",
+    "cote": 1.41,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-26.json.gz",
+    "cote_des_moteurs": 1.41
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "1N&total_plus_1.5",
+     "cote": 1.41,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-23T02:25:24Z",
+     "cote_prise_le": "2026-12-23T02:25:24Z",
+     "empreinte": "c79eab36d68901e646e624519b6d7de3c93df422d73c208d65d64707e056723e",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Catégories",
+     "marche": "1N&total_plus_1.5",
+     "cote": 1.41,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:25:24Z",
+     "cote_prise_le": "2026-12-23T02:25:24Z",
+     "empreinte": "13f0620389a32ccc7672b2e7b9d636bdc7a4a008c3147430bfb4de235ee7267b",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  }
+ ]
+}

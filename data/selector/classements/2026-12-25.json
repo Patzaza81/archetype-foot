@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-25",
- "gele_le": "2026-12-22T03:30:55Z",
+ "gele_le": "2026-12-23T02:29:29Z",
  "modele_sha256": "43eb697402954b1e2b1fa72c12a93be85460943a547fa22f21aaf094a8bb36c2",
  "moteurs_calibres": [
   "Sigma",
@@ -11,15 +11,14 @@
  ],
  "sources": {
   "Sigma": {
-   "statut": "absent",
-   "pronostics": 0,
-   "genere_le": "2026-12-22T03:00:38+00:00",
-   "motif": "aucun pronostic pour ce jour sur un match pas encore commencé"
+   "statut": "présent",
+   "pronostics": 1,
+   "genere_le": "2026-12-23T02:07:06+00:00"
   },
   "Sigma Europe": {
    "statut": "absent",
    "pronostics": 0,
-   "genere_le": "2026-12-22T03:00:40+00:00",
+   "genere_le": "2026-12-23T02:07:08+00:00",
    "motif": "aucun pronostic pour ce jour sur un match pas encore commencé",
    "calibre": false,
    "note": "neutralisé : sans historique de calibration, n'influence ni l'accord, ni les désaccords, ni la cote"
@@ -27,7 +26,7 @@
   "Élites": {
    "statut": "absent",
    "pronostics": 0,
-   "genere_le": "2026-12-22T03:00:18+00:00",
+   "genere_le": "2026-12-23T02:06:33+00:00",
    "motif": "aucun pronostic pour ce jour sur un match pas encore commencé"
   },
   "Omega": {
@@ -39,28 +38,159 @@
    "note": "neutralisé : sans historique de calibration, n'influence ni l'accord, ni les désaccords, ni la cote"
   },
   "Verdict": {
-   "statut": "absent",
-   "pronostics": 0,
-   "genere_le": "2026-12-22T03:26:14Z",
-   "motif": "aucun pari jugé pour ce jour"
+   "statut": "présent",
+   "pronostics": 18,
+   "genere_le": "2026-12-23T02:25:24Z"
   },
   "Catégories": {
-   "statut": "absent",
-   "pronostics": 0,
-   "genere_le": "2026-12-22T03:26:14Z",
-   "motif": "aucun pari de Catégories pour ce jour"
+   "statut": "présent",
+   "pronostics": 2,
+   "genere_le": "2026-12-23T02:25:24Z"
   },
   "Best sélection": {
-   "statut": "absent",
-   "pronostics": 0,
-   "genere_le": "2026-12-22T03:26:14Z",
-   "motif": "aucun pari de Catégories valable pour Best sélection ce jour"
+   "statut": "présent",
+   "pronostics": 1,
+   "genere_le": "2026-12-23T02:25:24Z"
   }
  },
  "deja_commences": [],
- "seuil": 0.714091,
+ "seuil": 0.7141,
  "reference": "réussite d'ensemble visée : Sigma seul, 74.2 % ; aucun retenu sous 69.7 % (rejeu Football-Data, saisons 2005-2025, validation [2023, 2024, 2025])",
- "retenus": 0,
- "message": "Aucune sélection retenue : aucun pronostic du jour n'atteint le seuil de fiabilité du sélecteur.",
- "classement": []
+ "retenus": 2,
+ "message": null,
+ "classement": [
+  {
+   "rang": 1,
+   "match": "8y2rzs7a5cbpgwi0nw45hj578",
+   "competition": "Maroc : Botola Pro",
+   "domicile": "Kawkab",
+   "exterieur": "FUS Rabat",
+   "coup_d_envoi_utc": "2026-12-25T20:00:00Z",
+   "marche": "ext_moins_1.5",
+   "sig": "3896125048710061180958887328618499",
+   "cote": 1.26,
+   "probabilite": 0.7549,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 7808,
+    "reussite": 0.7287,
+    "wilson": 0.7188,
+    "retenus": 7088,
+    "reussite_retenus": 0.73,
+    "borne_haute_retenus": 0.7402,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-10-27",
+      "n": 3544,
+      "reussite": 0.7288
+     },
+     {
+      "du": "2018-10-27",
+      "au": "2026-05-31",
+      "n": 3544,
+      "reussite": 0.7311
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_exterieur_1.5|moins",
+    "cote": 1.26,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.26
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "over_under_exterieur_1.5|moins",
+     "cote": 1.26,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:07:06+00:00",
+     "cote_prise_le": "2026-12-23T02:01:00Z",
+     "empreinte": "6368b9b3d5b7637888e015bb4e5224f8874895c95014aca705306204c05d569a",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "match": "88qnq7lhymvhqcjifldut7dp0",
+   "competition": "Bahreïn : Premiere Ligue",
+   "domicile": "Al Ittifaq",
+   "exterieur": "A'Ali",
+   "coup_d_envoi_utc": "2026-12-25T15:00:00Z",
+   "marche": "12",
+   "sig": "1328903397983747395279166325955489790",
+   "cote": 1.27,
+   "probabilite": 0.7426,
+   "moteurs": "Verdict+Catégories",
+   "accord": 2,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 13134,
+    "reussite": 0.7366,
+    "wilson": 0.729,
+    "retenus": 12091,
+    "reussite_retenus": 0.741,
+    "borne_haute_retenus": 0.7488,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-11-05",
+      "n": 6046,
+      "reussite": 0.7461
+     },
+     {
+      "du": "2018-11-05",
+      "au": "2026-05-24",
+      "n": 6045,
+      "reussite": 0.736
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|12",
+    "cote": 1.27,
+    "prise_le": "2026-12-23T02:01:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "12",
+     "cote": 1.27,
+     "avis": "TIENT",
+     "gele_le": "2026-12-23T02:25:24Z",
+     "cote_prise_le": "2026-12-23T02:25:24Z",
+     "empreinte": "900ca9062a83ec10bfd7cdf08a41d739ef6b27a8bac1caeab1b1c40fa4afcea9",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Catégories",
+     "marche": "12",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-23T02:25:24Z",
+     "cote_prise_le": "2026-12-23T02:25:24Z",
+     "empreinte": "9763cefc12952e4f844ec28b5128eefe46d20738cb65e0ef42be91882270d78a",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  }
+ ]
 }
