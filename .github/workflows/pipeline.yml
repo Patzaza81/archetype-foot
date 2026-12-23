@@ -177,6 +177,12 @@ jobs:
         continue-on-error: true
         run: python accueil_tickets.py
 
+      # AJOUT 23/12/2026 (Patrick) : rang et points des deux équipes de chaque match, affichés sur toutes les pages (af-classement.js). Affichage seulement, aucun moteur ne le lit.
+      - name: Classement et écart de points de chaque match (affichage de toutes les pages)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
+        continue-on-error: true
+        run: python classements_matchs.py
+
       # AJOUT 11/11/2026 : mesure des sources de calendrier de secours (ESPN, openfootball) face à Matchendirect. Lecture seule : rien n'alimente le système.
       - name: Sources de calendrier de secours (mesure seulement)
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
