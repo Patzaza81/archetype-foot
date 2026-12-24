@@ -1,0 +1,25 @@
+name: Analyse contextuelle CI
+on:
+  pull_request:
+    paths:
+      - "renseignements/analyse_contextuelle.py"
+      - "tests/test_analyse_contextuelle.py"
+      - ".github/workflows/analyse-contextuelle-ci.yml"
+  push:
+    branches: ["analyse-contextuelle-v1"]
+    paths:
+      - "renseignements/analyse_contextuelle.py"
+      - "tests/test_analyse_contextuelle.py"
+      - ".github/workflows/analyse-contextuelle-ci.yml"
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest tests/test_analyse_contextuelle.py -q
