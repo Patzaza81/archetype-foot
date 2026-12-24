@@ -440,3 +440,29 @@ fetch(`${VF_URL}?t=${Date.now()}`, { cache: "no-store" }).then((r) => { if (!r.o
 // Renseignements FotMob : chargés à part ; s'ils manquent, la page reste exactement la même.
 const lireRens = (i) => (i >= RENS_URLS.length ? Promise.resolve(null) : fetch(`${RENS_URLS[i]}?t=${Date.now()}`, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => lireRens(i + 1)));
 lireRens(0).then((d) => { if (!d || !d.matchs) return; RENS = d.matchs; if (DONNEES) rendu(DONNEES); });
+
+
+// Rapport contextuel indépendant : affichage en lecture seule, sans effet sur les moteurs.
+(function afficherAnalyseContextuelle() {
+  const cible = document.getElementById("vf-onglets");
+  if (!cible) return;
+  cible.insertAdjacentHTML("beforebegin", '<section id="vf-analyse-contextuelle" class="om-bloc" style="margin:12px 0"><div class="om-bloc-titre">Analyse contextuelle indépendante</div><p class="om-info">Chargement des faits vérifiés et de l’examen des marchés…</p></section>');
+  fetch("data/renseignements/analyse_contextuelle.json?t=" + Date.now(), { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => {
+      const el = document.getElementById("vf-analyse-contextuelle");
+      if (!el) return;
+      const matchs = d.matchs || [];
+      const lignes = matchs.map((m) => {
+        const faits = (m.faits_verifies || []).map((f) => "<li>" + e(f.equipe || "") + " · " + e(f.categorie || "") + (f.joueur ? " · " + e(f.joueur) : "") + " : " + e(f.detail || "") + " <a href=\"" + e(f.source_url || "#") + "\" target=\"_blank\" rel=\"noopener noreferrer\">source</a></li>").join("");
+        const marches = (m.marches || []).map((p) => "<tr><td>" + e(p.libelle || p.marche) + "</td><td>" + e(p.cote == null ? "—" : p.cote) + "</td><td>" + e(p.taux_observe == null ? "—" : Math.round(Number(p.taux_observe) * 100) + " %") + "</td><td>" + e(p.verdict_statistique || "—") + "</td></tr>").join("");
+        const alternatives = (m.alternatives_disponibles || []).slice(0, 3).map((p) => e(p.libelle) + " (" + e(p.cote) + ")").join(" · ");
+        return "<details class=\"om-dm-eq\"><summary><b>" + e(m.domicile || "") + " – " + e(m.exterieur || "") + "</b> · " + e(m.competition || "") + "</summary><p class=\"om-info\">" + (faits ? "Faits vérifiés :" : "Aucun fait externe vérifié.") + "</p>" + (faits ? "<ul class=\"om-rens-liste\">" + faits + "</ul>" : "") + "<table class=\"om-table\"><tr><th>Marché</th><th>Cote</th><th>Réussite observée</th><th>Verdict moteur</th></tr>" + (marches || "<tr><td colspan=\"4\">Aucun marché trouvé.</td></tr>") + "</table><p class=\"om-info\"><b>Alternatives disponibles ≥ 1,23 :</b> " + (alternatives || "Aucune") + "</p></details>";
+      }).join("");
+      el.innerHTML = "<div class=\"om-bloc-titre\">Analyse contextuelle indépendante · " + matchs.length + " matchs · " + e(d.cote_min_alternative) + " cote minimale pour les alternatives</div>" + (lignes || "<p class=\"om-vide\">Aucun rapport disponible.</p>") + "<p class=\"om-rens-source\">Les verdicts sont repris des résultats statistiques existants. Les faits non vérifiés sont exclus. Les moteurs ne sont pas modifiés. Le rapport ne quantifie pas encore l’effet tactique des absences.</p>";
+    })
+    .catch(() => {
+      const el = document.getElementById("vf-analyse-contextuelle");
+      if (el) el.innerHTML = '<div class="om-bloc-titre">Analyse contextuelle indépendante</div><p class="om-vide">Rapport indisponible : aucune information n’est inventée.</p>';
+    });
+})();
