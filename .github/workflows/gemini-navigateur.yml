@@ -8,13 +8,13 @@ on:
       - ".github/workflows/gemini-navigateur.yml"
       - "tests/test_gemini_navigateur.py"
   schedule:
-    - cron: "27 7,13,19 * * *"
+    - cron: "0 */4 * * *"
   workflow_dispatch:
     inputs:
       max:
         description: "Nombre de matchs à analyser dans Gemini"
         required: false
-        default: "2"
+        default: "10"
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   gemini:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
         with:
