@@ -64,7 +64,11 @@ def valider_rapport(rapport: dict) -> dict:
         reponse,
         flags=re.IGNORECASE,
     )
+    generation_terminee = bool(
+        (rapport.get("validation") or {}).get("controles", {}).get("generation_terminee", False)
+    )
     controles = {
+        "generation_terminee": generation_terminee,
         "reponse_suffisante": len(reponse) >= 500,
         "au_moins_une_source": len(sources) >= 1,
         "un_verdict_par_marche": len(verdicts) >= len(marches) and len(marches) > 0,
