@@ -135,8 +135,9 @@ def juger(x: dict, lu: dict, liens: list[dict]) -> dict:
             manques.append("choix")
     if len(detail) < 200:
         manques.append("analyse")
-    urls = list(dict.fromkeys(u.rstrip(".,;:") for u in URL.findall(detail)))
-    urls += [s["url"] for s in liens if s["url"] not in urls and len(s["titre"]) > 12 and s["titre"] in detail]
+    urls = [u.rstrip(".,;:") for u in URL.findall(detail)]
+    urls += [s["url"] for s in liens if len(s["titre"]) > 12 and s["titre"] in detail]
+    urls = list(dict.fromkeys(u for u in urls if not re.match(r"https?://([\w-]+\.)*google\.[a-z.]+/", u)))   # les pages de Google ne sont pas une source
     if not urls:
         manques.append("sources")
     return {**{k: v for k, v in x.items() if k != "remplacements"}, "statut": "INCOMPLET" if manques else "COMPLET", "manques": manques,
@@ -174,19 +175,6 @@ def interroger(listes: list[list[dict]]) -> list[dict]:
             try:
                 page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
                 page.wait_for_timeout(6000)
-                DIAG = DOSSIER / "essai"; DIAG.mkdir(parents=True, exist_ok=True)
-                vieux = G.time.sleep; T = {"t0": G.time.monotonic(), "n": 0}
-                def espion(x):
-                    vieux(x)
-                    e = G.time.monotonic() - T["t0"]
-                    if e > 45 * (T["n"] + 1):
-                        T["n"] += 1
-                        try:
-                            info = page.evaluate("""() => ({url: location.href, mr: [...document.querySelectorAll('model-response')].map(x => [x.innerText.length, x.textContent.length]), tags: [...new Set([...document.querySelectorAll('main *')].map(x => x.tagName).filter(x => x.includes('-')))], boutons: [...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => b.getAttribute('aria-label') || b.innerText).slice(0, 60), texte: (document.querySelector('main') || document.body).innerText.slice(-6000)})""")
-                            (DIAG / f"l{k}-{T['n']:02d}.json").write_text(json.dumps(info, ensure_ascii=False, indent=1))
-                            if T["n"] in (1, 3, 6): page.screenshot(path=str(DIAG / f"l{k}-{T['n']:02d}.png"))
-                        except Exception as x2: print("diag", x2)
-                G.time.sleep = espion
                 etat, reponse, liens, _ = G.envoyer_prompt(page, construire_prompt(liste), len(liste))
                 page.screenshot(path=str(G.CAPTURES / f"liste-{k:02d}.png"), full_page=True)
             except Exception as exc:  # une liste en échec n'arrête pas les autres

@@ -65,3 +65,9 @@ def test_resultat_du_pronostic_final():
     P.resultats([f], {"matchs": [{"match_id": "0", "statut": "termine", "resultat": {"buts_dom": 1, "buts_ext": 1}}]},
                 {"12": lambda h, a: h != a, "total_moins_3.5": lambda h, a: h + a < 4})
     assert f["score"] == [1, 1] and f["pari"]["resultat"] == "LOSS" and f["pronostic"]["resultat"] == "WIN"
+
+
+def test_une_page_de_google_n_est_pas_une_source():
+    L = liste()
+    r = P.decouper(reponse("M1 | RETENU | A | ok", "", detail="Absents : non trouvé. " * 15 + "https://support.google.com/knowledgepanel/answer/1"), 2)
+    assert P.juger(L[0], r[1], [])["manques"] == ["sources"]
