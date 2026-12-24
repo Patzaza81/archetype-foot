@@ -452,7 +452,7 @@ lireRens(0).then((d) => { if (!d || !d.matchs) return; RENS = d.matchs; if (DONN
     .then((d) => {
       const el = document.getElementById("vf-analyse-contextuelle");
       if (!el) return;
-      const matchs = d.matchs || [];
+      const matchs = (d.matchs || []).filter((m) => m.statut_match === "a_venir");
       const lignes = matchs.map((m) => {
         const faits = (m.faits_verifies || []).map((f) => "<li>" + e(f.equipe || "") + " · " + e(f.categorie || "") + (f.joueur ? " · " + e(f.joueur) : "") + " : " + e(f.detail || "") + " <a href=\"" + e(f.source_url || "#") + "\" target=\"_blank\" rel=\"noopener noreferrer\">source</a></li>").join("");
         const marches = (m.marches || []).map((p) => "<tr><td>" + e(p.libelle || p.marche) + "</td><td>" + e(p.cote == null ? "—" : p.cote) + "</td><td>" + e(p.taux_observe == null ? "—" : Math.round(Number(p.taux_observe) * 100) + " %") + "</td><td>" + e(p.verdict_statistique || "—") + "</td></tr>").join("");
