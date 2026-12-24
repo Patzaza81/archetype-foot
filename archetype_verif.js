@@ -468,43 +468,37 @@ lireRens(0).then((d) => { if (!d || !d.matchs) return; RENS = d.matchs; if (DONN
 })();
 
 
-// Preuves du scraping web multi-sources : lecture seule, distincte des verdicts statistiques.
-(function afficherScrapingHumain() {
+// Rapport Gemini : recherche web assistée par IA exécutée dans Chromium invité, sans compte Google.
+(function afficherGeminiNavigateur() {
   const cible = document.getElementById("vf-analyse-contextuelle") || document.getElementById("vf-onglets");
   if (!cible) return;
-  cible.insertAdjacentHTML("afterend", '<section id="vf-scraping-humain" class="om-bloc" style="margin:12px 0"><div class="om-bloc-titre">Recherche web multi-sources</div><p class="om-info">Chargement des recherches indépendantes…</p></section>');
+  cible.insertAdjacentHTML("afterend", '<section id="vf-gemini-navigateur" class="om-bloc" style="margin:12px 0"><div class="om-bloc-titre">Gemini · recherche web dans le navigateur</div><p class="om-info">Chargement du rapport Gemini…</p></section>');
   const urls = [
-    "https://raw.githubusercontent.com/Patzaza81/archetype-foot/main/data/renseignements/scraping_humain.json",
-    "data/renseignements/scraping_humain.json"
+    "https://raw.githubusercontent.com/Patzaza81/archetype-foot/main/data/renseignements/gemini_navigateur.json",
+    "data/renseignements/gemini_navigateur.json"
   ];
   const lire = (i) => i >= urls.length ? Promise.reject(new Error("indisponible")) :
     fetch(urls[i] + "?t=" + Date.now(), {cache:"no-store"}).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => lire(i + 1));
   lire(0).then((d) => {
-    const el = document.getElementById("vf-scraping-humain");
+    const el = document.getElementById("vf-gemini-navigateur");
     if (!el) return;
     const matchs = (d.matchs || []).filter((m) => m.coup_d_envoi_utc && new Date(m.coup_d_envoi_utc) > new Date());
     const lignes = matchs.map((m) => {
-      const preuves = (m.preuves || []).map((p) => {
-        const statut = p.preuve_pre_match ? "Preuve pré-match" : "Date non validée";
-        const niveau = p.niveau_source === "officielle" ? "Source officielle" : p.niveau_source === "presse_reconnue" ? "Presse reconnue" : "À recouper";
-        return "<li><b>" + e(p.theme || "") + "</b> · " + e(niveau) + " · " + e(statut) +
-          "<p>" + e(p.extrait || "") + "</p><a href=\"" + e(p.url || "#") + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + e(p.domaine || "Ouvrir la source") + "</a>" +
-          (p.date_publication ? " · publié le " + e(p.date_publication) : " · date de publication inconnue") + "</li>";
-      }).join("");
-      const marches = (m.marches_categories || []).map((p) => e(p.libelle || p.marche) + (p.cote == null ? "" : " (" + e(p.cote) + ")")).join(" · ");
-      const c = m.couverture || {};
-      return "<details class=\"om-dm-eq\"><summary><b>" + e(m.domicile || "") + " – " + e(m.exterieur || "") + "</b> · " +
-        e(m.competition || "") + " · " + e(c.preuves_pre_match || 0) + " preuve(s) pré-match</summary>" +
-        "<p class=\"om-info\">Axes documentés : " + e((m.themes_documentes || []).join(", ") || "aucun") +
-        " · sources fiables distinctes : " + e(c.sources_fiables_distinctes || 0) + "</p>" +
-        (preuves ? "<ul class=\"om-rens-liste\">" + preuves + "</ul>" : "<p class=\"om-vide\">Aucune preuve pré-match exploitable. Les recherches et les échecs sont conservés dans le rapport.</p>") +
-        "<p class=\"om-info\"><b>Marchés de Catégories examinés :</b> " + (marches || "aucun") + "</p></details>";
+      const sources = (m.sources || []).map((s) => '<li><a href="' + e(s.url || "#") + '" target="_blank" rel="noopener noreferrer">' + e(s.titre || s.domaine || "Source") + '</a> · ' + e(s.domaine || "") + '</li>').join("");
+      const reponse = m.reponse ? '<div class="om-info" style="white-space:pre-wrap;line-height:1.5">' + e(m.reponse) + '</div>' : "";
+      const statut = m.statut === "OK" ? "Réponse Gemini reçue" : "Recherche non exécutée : " + e(m.statut || "état inconnu");
+      return '<details class="om-dm-eq"><summary><b>' + e(m.domicile || "") + ' – ' + e(m.exterieur || "") + '</b> · ' + e(m.competition || "") + ' · ' + e(statut) + '</summary>' +
+        '<p class="om-info">Sources externes détectées : ' + e((m.sources || []).length) + '</p>' + reponse +
+        (sources ? '<p><b>Liens trouvés dans la réponse :</b></p><ul class="om-rens-liste">' + sources + '</ul>' : "") +
+        (m.capture ? '<p class="om-info">Capture du navigateur conservée dans l’artefact de session GitHub Actions.</p>' : "") +
+        '</details>';
     }).join("");
-    el.innerHTML = "<div class=\"om-bloc-titre\">Recherche web multi-sources · " + matchs.length + " matchs couverts</div>" +
-      (lignes || "<p class=\"om-vide\">Aucune recherche disponible pour les matchs à venir.</p>") +
-      "<p class=\"om-rens-source\">Les preuves sont issues de pages ouvertes et datées. Les éléments sans date pré-match certaine sont signalés et exclus de la couverture fiable. Ce rapport n'altère aucun moteur ni pronostic.</p>";
+    const workflow = '<p class="om-info"><a href="https://github.com/Patzaza81/archetype-foot/actions/workflows/gemini-navigateur.yml" target="_blank" rel="noopener noreferrer">Voir la session Chromium, sa vidéo et ses captures</a></p>';
+    el.innerHTML = '<div class="om-bloc-titre">Gemini · navigateur invité sans compte Google · ' + matchs.length + ' match(s)</div>' +
+      (lignes || '<p class="om-vide">Aucun rapport Gemini disponible pour les matchs à venir.</p>') + workflow +
+      '<p class="om-rens-source">Recherche effectuée dans l’interface web Gemini, sans compte Google, sans identifiant et sans API Gemini. Les moteurs ARCHETYPE restent inchangés. Une réponse Gemini n’est pas une preuve : vérifier les liens et dates des sources avant toute décision.</p>';
   }).catch(() => {
-    const el = document.getElementById("vf-scraping-humain");
-    if (el) el.innerHTML = '<div class="om-bloc-titre">Recherche web multi-sources</div><p class="om-vide">Aucun rapport de scraping publié pour le moment.</p>';
+    const el = document.getElementById("vf-gemini-navigateur");
+    if (el) el.innerHTML = '<div class="om-bloc-titre">Gemini · recherche web dans le navigateur</div><p class="om-vide">Aucun rapport Gemini publié. La session de navigateur n’a pas encore abouti.</p><p><a href="https://github.com/Patzaza81/archetype-foot/actions/workflows/gemini-navigateur.yml" target="_blank" rel="noopener noreferrer">Consulter le workflow Gemini</a></p>';
   });
 })();
