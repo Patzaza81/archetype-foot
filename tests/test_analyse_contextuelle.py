@@ -41,7 +41,7 @@ def test_construire_ne_modifie_pas_verdict_et_alternative_cote_min(tmp_path):
 
 def test_aucun_fait_n_est_invente(tmp_path):
     r = A.construire({"matchs": [{"match_id": "x", "date": "2026-12-24",
-                                  "coup_d_envoi_utc": "2026-12-24T20:00:00Z"}]}, {}, tmp_path,
+                                  "coup_d_envoi_utc": "2026-12-24T20:00:00Z", "statut": "a_venir"}]}, {}, tmp_path,
                       dt.datetime(2026, 12, 24, 10, tzinfo=dt.timezone.utc))
     assert r["matchs"][0]["faits_verifies"] == []
     assert r["matchs"][0]["couverture_contextuelle"] == "AUCUN_FAIT_VERIFIE"
