@@ -39,14 +39,14 @@ jobs:
         run: python -m pytest tests/test_scraping_humain.py tests/test_analyse_contextuelle.py -q
       - name: Recherche et lecture des pages
         env:
-          MAX_MATCHS: \${{ github.event.inputs.max }}
-          REJOUER: \${{ github.event.inputs.rejouer }}
+          MAX_MATCHS: ${{ github.event.inputs.max }}
+          REJOUER: ${{ github.event.inputs.rejouer }}
         run: |
-          MAX="\${MAX_MATCHS:-8}"
-          if [ "\${REJOUER}" = "true" ]; then
-            python -m renseignements.scraping_humain --max "\${MAX}" --rejouer
+          MAX="${MAX_MATCHS:-8}"
+          if [ "${REJOUER}" = "true" ]; then
+            python -m renseignements.scraping_humain --max "${MAX}" --rejouer
           else
-            python -m renseignements.scraping_humain --max "\${MAX}"
+            python -m renseignements.scraping_humain --max "${MAX}"
           fi
       - name: Publier les preuves
         run: |
