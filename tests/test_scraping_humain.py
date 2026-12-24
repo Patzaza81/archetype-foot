@@ -47,3 +47,13 @@ def test_selection_incrementale_et_matchs_a_venir_uniquement():
 def test_requete_recherche_inclut_match_et_competition():
     q = S._requete({"domicile": "A", "exterieur": "B", "competition": "Ligue 1"}, "absences")
     assert '"A"' in q and '"B"' in q and "Ligue 1" in q and "injury" in q
+
+
+def test_preuve_doit_etre_publiee_avant_le_coup_d_envoi():
+    consulte = "2026-12-24T12:00:00Z"
+    kickoff = "2026-12-24T18:00:00Z"
+    assert S._avant_coup_d_envoi("2026-12-23T22:00:00Z", kickoff, consulte)
+    assert S._avant_coup_d_envoi("2026-12-23", kickoff, consulte)
+    assert not S._avant_coup_d_envoi("2026-12-24", kickoff, consulte)
+    assert not S._avant_coup_d_envoi("2026-12-25T08:00:00Z", kickoff, consulte)
+    assert not S._avant_coup_d_envoi(None, kickoff, consulte)
