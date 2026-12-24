@@ -305,7 +305,7 @@ def envoyer_prompt(page, prompt: str, nombre_marches: int) -> tuple[str, str, li
         statut = "NO_RESPONSE"
     elif etat == "TIMEOUT_INCOMPLET":
         statut = "INCOMPLET"
-    return statut, reponse[-40000:], sources, {
+    return statut, reponse[-120000:], sources, {
         "complete": complet,
         "controles": validation,
         **rapport_test,

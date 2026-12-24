@@ -1,0 +1,61 @@
+// Page GEMINI PRONOSTICS (Patrick, 24/12/2026) : lecture seule de data/gemini_pronostics/pronostics.json
+// (écrit par `python -m renseignements.gemini_pronostics`). Aucun calcul de pari ici ; aucun moteur ne lit ces données.
+const GP_URLS = ["https://raw.githubusercontent.com/Patzaza81/archetype-foot/main/data/gemini_pronostics/pronostics.json", "data/gemini_pronostics/pronostics.json"];
+let GP = null, GP_FILTRE = "tout";
+const gpE = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const gpCote = (x) => (Number.isFinite(Number(x)) && x != null ? Number(x).toFixed(2).replace(".", ",") : "—");
+function gpHoraire(ko) {          // UTC -> heure du Cameroun (UTC+1)
+  const d = new Date(ko); if (Number.isNaN(d.getTime())) return { heure: "—", date: "" };
+  const c = new Date(d.getTime() + 3600000);
+  return { heure: c.toISOString().slice(11, 16).replace(":", "h"), date: c.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(/\./g, "") };
+}
+const gpEtat = (f) => (f.statut !== "COMPLET" ? "incomplet" : f.verdict === "RETENU" ? "retenu" : f.pronostic ? "remplace" : "ecarte");
+const GP_ONGLETS = [["tout", "Tout"], ["retenu", "Retenus"], ["remplace", "Remplacés"], ["ecarte", "Écartés"], ["incomplet", "Incomplets"]];
+const GP_BADGE = { retenu: ["RETENU", "mp-tag-ok"], remplace: ["REMPLACÉ", "gp-tag-rem"], ecarte: ["ÉCARTÉ", "mp-tag-non"], incomplet: ["INCOMPLET : à ne pas jouer", "mp-tag-non"] };
+const gpRes = (p) => (p && p.resultat ? ` <span class="om-badge om-${p.resultat === "WIN" ? "WIN" : "LOSS"}">${p.resultat === "WIN" ? "GAGNÉ" : "PERDU"}</span>` : "");
+function gpCarte(f) {
+  const h = gpHoraire(f.coup_d_envoi_utc), etat = gpEtat(f), [mot, cls] = GP_BADGE[etat], p = f.pronostic;
+  const lien = (u) => { let d = u; try { d = new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } return `<li><a href="${gpE(u)}" target="_blank" rel="noopener noreferrer">${gpE(d)}</a></li>`; };
+  const sources = (f.sources || []).filter((u) => /^https?:\/\//.test(u)).map(lien).join("");
+  const s = document.createElement("section"); s.className = "ax-carte"; s.dataset.etat = etat;
+  s.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${gpE(f.domicile)}</span><div class="ax-horaire"><strong>${f.score ? gpE(f.score.join(" - ")) : gpE(h.heure)}</strong><span>${gpE(h.date)}</span></div><span class="ax-equipe ax-ext">${gpE(f.exterieur)}</span></div>` +
+    `<div class="ax-match-bas"><p class="ax-competition">${gpE(f.competition)}</p></div></div><div class="om-corps"><span class="mp-tag ${cls}">${mot}</span>` +
+    (p && etat !== "incomplet" ? `<div class="mp-pari-fort"><span class="mp-pari-nom">${gpE(p.libelle)}</span><span class="mp-pari-droite"><span class="mp-cote">${gpCote(p.cote)}</span>${gpRes(p)}</span></div>` : "") +
+    (etat !== "retenu" ? `<div class="om-info">Pari proposé par ARCHETYPE : ${gpE(f.pari.libelle)} (cote ${gpCote(f.pari.cote)})${gpRes(f.pari)}</div>` : "") +
+    (f.raison && etat !== "incomplet" ? `<p class="gp-raison">${gpE(f.raison)}</p>` : "") +
+    (f.analyse ? `<details class="mp-det"><summary>L'analyse de Gemini</summary><div class="gp-analyse">${gpE(f.analyse)}</div></details>` : "") +
+    (sources ? `<details class="mp-det"><summary>Sources (${(f.sources || []).length})</summary><ul class="el-regle">${sources}</ul></details>` : "") + `</div>`;
+  return s;
+}
+function gpListe(id, liste, vide) {
+  const el = document.getElementById(id); el.innerHTML = "";
+  if (liste.length) liste.forEach((f) => el.appendChild(gpCarte(f))); else el.innerHTML = `<p class="om-vide">${gpE(vide)}</p>`;
+}
+function gpRendu() {
+  const now = Date.now(), M = GP.matchs || [], ko = (f) => new Date(f.coup_d_envoi_utc).getTime();
+  const avenir = M.filter((f) => ko(f) > now), passes = M.filter((f) => ko(f) <= now && f.statut === "COMPLET").reverse();
+  const nb = (k) => avenir.filter((f) => k === "tout" || gpEtat(f) === k).length;
+  document.getElementById("gp-onglets").innerHTML = `<div class="om-onglets el-onglets" role="tablist">${GP_ONGLETS.map(([k, t]) => `<button type="button" class="om-onglet${k === GP_FILTRE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === GP_FILTRE}" data-gp="${k}">${t} <small>${nb(k)}</small></button>`).join("")}</div>`;
+  gpListe("gp-avenir", avenir.filter((f) => GP_FILTRE === "tout" || gpEtat(f) === GP_FILTRE), "Aucun match à venir dans cet onglet.");
+  gpListe("gp-passes", passes, "Aucun match joué pour l'instant.");
+  const J = passes.map((f) => f.pronostic).filter((p) => p && p.resultat), g = J.filter((p) => p.resultat === "WIN").length;
+  document.getElementById("gp-bilan").innerHTML = J.length ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${g} gagnés sur ${J.length}</b><p>Pronostics donnés avant le coup d'envoi, 7 derniers jours.</p></div>` : "";
+}
+function gpTheme() {
+  const b = document.getElementById("ax-bouton-theme"); if (!b) return;
+  const applique = (n) => { document.body.classList.toggle("theme-nuit", n); b.textContent = n ? "☀" : "☾"; b.setAttribute("aria-label", n ? "Activer le mode clair" : "Activer le mode nuit"); };
+  let nuit = false; try { nuit = localStorage.getItem("archetype_theme_nuit") === "1"; } catch (e) { /* stockage indisponible */ }
+  applique(nuit);
+  b.addEventListener("click", () => { const n = !document.body.classList.contains("theme-nuit"); try { localStorage.setItem("archetype_theme_nuit", n ? "1" : "0"); } catch (e) { /* ignoré */ } applique(n); });
+}
+gpTheme();
+(function gpLire(i) {
+  if (i >= GP_URLS.length) { document.getElementById("maj").textContent = "Aucune analyse publiée pour l'instant."; return; }
+  fetch(`${GP_URLS[i]}?t=${Date.now()}`, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+    GP = d;
+    document.getElementById("gp-onglets").addEventListener("click", (ev) => { const b = ev.target.closest("[data-gp]"); if (b) { GP_FILTRE = b.dataset.gp; gpRendu(); } });
+    gpRendu();
+    const h = gpHoraire(d.genere_le);
+    document.getElementById("maj").textContent = `Dernière analyse : ${h.date} à ${h.heure}${d.restants ? ` · ${d.restants} matchs encore à analyser` : ""}`;
+  }).catch(() => { if (!GP) gpLire(i + 1); });
+})(0);
