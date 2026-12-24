@@ -83,8 +83,10 @@ def test_ok_exige_une_source_et_un_verdict_par_marche():
     assert rapport_complet(bon)
     sans_source = {**bon, "sources": []}
     sans_verdict = {**bon, "reponse": "Recherche complète. " * 40}
+    generation_active = {**bon, "validation": {"controles": {"generation_terminee": False}}}
     assert not valider_rapport(sans_source)["complete"]
     assert not valider_rapport(sans_verdict)["complete"]
+    assert not valider_rapport(generation_active)["complete"]
 
 
 def test_prompt_transmet_uniquement_les_marches_categories_et_demande_preuves():
