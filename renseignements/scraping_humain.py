@@ -236,6 +236,11 @@ def main(argv: list[str] | None = None) -> int:
     selection = construire(page, ancien, a.max)
     scraper = Scraper()
     faits = list(ancien.get("matchs", [])) if not a.rejouer else []
+    SORTIE.parent.mkdir(parents=True, exist_ok=True)
+    REGISTRE.mkdir(parents=True, exist_ok=True)
+    if not SORTIE.exists():
+        SORTIE.write_text(json.dumps({"genere_le": scraper.maintenant().isoformat(),
+                                      "moteurs_modifies": False, "matchs": []}, ensure_ascii=False), encoding="utf-8")
     for i, m in enumerate(selection, 1):
         print(f"[scraping-humain] {i}/{len(selection)} {m.get('domicile')} - {m.get('exterieur')}")
         rapport = scraper.match(m)
