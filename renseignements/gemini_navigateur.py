@@ -10,7 +10,7 @@ import json
 import re
 import time
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
@@ -171,10 +171,17 @@ def extraire_sources(page) -> list[dict]:
             domaine = (urlparse(href).hostname or "").lower()
             if not href or not domaine:
                 continue
-            if any(domaine == h or domaine.endswith("." + h) for h in (
-                "gemini.google.com", "accounts.google.com", "support.google.com",
-                "google.com", "googleusercontent.com",
-            )):
+            # Gemini peut encapsuler une URL externe dans une redirection Google.
+            if domaine == "google.com" or domaine.endswith(".google.com"):
+                cible = parse_qs(urlparse(href).query).get("q", []) or parse_qs(urlparse(href).query).get("url", [])
+                if cible and cible[0].startswith("http"):
+                    href = cible[0]
+                    domaine = (urlparse(href).hostname or "").lower()
+                elif domaine == "vertexaisearch.cloud.google.com":
+                    pass
+                else:
+                    continue
+            if domaine in ("gemini.google.com", "accounts.google.com", "support.google.com", "googleusercontent.com"):
                 continue
             if href in vues:
                 continue
