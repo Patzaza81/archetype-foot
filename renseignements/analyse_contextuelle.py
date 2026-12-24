@@ -113,9 +113,15 @@ def construire(page_verdict: dict, page_fotmob: dict | None = None, dossier_fait
         coup = match.get("coup_d_envoi_utc") or ""
         faits = faits_verifies(mid, match.get("date") or maintenant.date().isoformat(), coup, dossier_faits)
         fm = fotmob.get(mid) or {}
-        marches = _marches([match.get("paris") or {}, (match.get("categories") or {}).get("paris") or {}])
+        categories = match.get("categories") or []
+        if isinstance(categories, dict):
+            categories = categories.get("paris") or []
+        marches_categories = _marches(categories)
+        cles_categories = {(str(p.get("marche")), str(p.get("libelle")), str(p.get("cote"))) for p in marches_categories}
+        marches = _marches([match.get("paris") or {}, categories])
         detail_marches = []
         for p in marches:
+            cle = (str(p.get("marche")), str(p.get("libelle")), str(p.get("cote")))
             cote = p.get("cote")
             try:
                 cote_num = float(cote)
@@ -127,9 +133,10 @@ def construire(page_verdict: dict, page_fotmob: dict | None = None, dossier_fait
                 "statut": _statut_marche(p),
                 "xg": p.get("lecture_xg"),
                 "cote_admissible_alternative": cote_num is not None and cote_num >= COTE_MIN_ALTERNATIVE,
+                "source_categories": cle in cles_categories,
             })
-        alternatives = [p for p in detail_marches if p["statut"] == "RETENU_STATISTIQUEMENT"
-                        and p["cote_admissible_alternative"]]
+        alternatives = [p for p in detail_marches if p["source_categories"]
+                        and p["statut"] == "RETENU_STATISTIQUEMENT" and p["cote_admissible_alternative"]]
         alternatives.sort(key=lambda p: (float(p.get("taux_observe") or 0), float(p.get("cote") or 0)), reverse=True)
         rapports.append({
             "match_id": mid, "date": match.get("date"), "coup_d_envoi_utc": coup,
