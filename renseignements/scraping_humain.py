@@ -100,7 +100,7 @@ def extraire_page(html: str, url: str) -> dict:
                       ("meta[name='date']", "content"), ("time[datetime]", "datetime")):
         el = soup.select_one(sel)
         if el and el.get(attr):
-            date_pub = el.get(attr)[:10]
+            date_pub = el.get(attr)
             break
     for el in soup.select("script,style,nav,footer,header,aside,noscript,form"):
         el.decompose()
@@ -108,6 +108,23 @@ def extraire_page(html: str, url: str) -> dict:
     texte = " ".join(corps.stripped_strings)
     texte = re.sub(r"\s+", " ", texte).strip()
     return {"titre_page": titre, "date_publication": date_pub, "texte": texte[:50000], "url_finale": url}
+
+
+def _avant_coup_d_envoi(date_pub: str | None, coup: str | None, consulte: str) -> bool:
+    """Anti-fuite : date absente ou seulement égale au jour du match = pas de preuve pré-match."""
+    if not date_pub or not coup:
+        return False
+    try:
+        publication = dt.datetime.fromisoformat(date_pub.replace("Z", "+00:00"))
+        kickoff = dt.datetime.fromisoformat(coup.replace("Z", "+00:00"))
+        lecture = dt.datetime.fromisoformat(consulte.replace("Z", "+00:00"))
+        if publication.tzinfo is None:
+            return publication.date() < kickoff.date() and publication.date() <= lecture.date()
+        if kickoff.tzinfo is None:
+            kickoff = kickoff.replace(tzinfo=dt.timezone.utc)
+        return publication <= kickoff and publication <= lecture
+    except (TypeError, ValueError):
+        return False
 
 
 def _extrait(texte: str, mots: tuple[str, ...], max_chars: int = 360) -> str | None:
@@ -185,24 +202,29 @@ class Scraper:
                 extrait = _extrait(page["texte"], MOTS_THEME[theme])
                 if not equipe_presente or not extrait:
                     continue
+                avant_match = _avant_coup_d_envoi(page["date_publication"], m.get("coup_d_envoi_utc"), consulte)
                 preuves.append({
                     "theme": theme, "titre": page["titre_page"] or r["titre"], "url": page["url_finale"],
                     "domaine": _domaine(page["url_finale"]), "niveau_source": niveau_source(page["url_finale"]),
                     "date_publication": page["date_publication"], "consulte_le": consulte,
                     "extrait": extrait, "extrait_recherche": r["extrait_recherche"],
                     "equipe_identifiee": True, "motif_theme": True,
+                    "preuve_pre_match": avant_match,
+                    "limite_temporelle": None if avant_match else "date absente, non précise ou postérieure au coup d'envoi",
                 })
             if len(urls_vues) >= MAX_PAGES_MATCH:
                 break
             self.pause(PAUSE)
-        domaines_fiables = {p["domaine"] for p in preuves if p["niveau_source"] in ("officielle", "presse_reconnue")}
-        themes_couverts = sorted({p["theme"] for p in preuves})
+        preuves_pre_match = [p for p in preuves if p["preuve_pre_match"]]
+        domaines_fiables = {p["domaine"] for p in preuves_pre_match if p["niveau_source"] in ("officielle", "presse_reconnue")}
+        themes_couverts = sorted({p["theme"] for p in preuves_pre_match})
         return {
             "match_id": m["match_id"], "date": m.get("date"), "coup_d_envoi_utc": m.get("coup_d_envoi_utc"),
             "competition": m.get("competition"), "domicile": m["domicile"], "exterieur": m["exterieur"],
             "consulte_le": consulte, "themes_recherches": list(THEMES), "themes_documentes": themes_couverts,
             "preuves": preuves, "erreurs_collecte": erreurs,
-            "couverture": {"pages_lues": len(urls_vues), "preuves": len(preuves),
+            "couverture": {"pages_lues": len(urls_vues), "preuves_brutes": len(preuves),
+                           "preuves_pre_match": len(preuves_pre_match),
                            "sources_fiables_distinctes": len(domaines_fiables), "themes_documentes": len(themes_couverts)},
             "marches_categories": _marches_categories(m),
             "moteurs_modifies": False,
