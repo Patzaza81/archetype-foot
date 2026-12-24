@@ -21,7 +21,7 @@ def test_faits_verifies_seulement_avant_coup_denvoi(tmp_path):
     assert faits[0]["categorie"] == "blessure"
 
 
-def test_construire_ne_modifie_pas_verdict_et_alternative_cote_min():
+def test_construire_ne_modifie_pas_verdict_et_alternative_cote_min(tmp_path):
     page = {"matchs": [{
         "match_id": "m1", "date": "2026-12-24", "coup_d_envoi_utc": "2026-12-24T20:00:00Z",
         "domicile": "A", "exterieur": "B", "statut": "a_venir",
