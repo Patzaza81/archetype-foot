@@ -41,7 +41,7 @@ def candidats(m: dict[str, Any], a: dict[str, Any]) -> list[dict[str, Any]]:
     """Marchés du match à cote > COTE_MIN, avec leur test, leurs fréquences dans les derniers matchs (≥ 4 par équipe) et leur vecteur."""
     if a.get("statut") != "analyse":
         return []
-    dm = D.derniers_matchs(m)
+    dm = D.derniers_matchs(m, calcul=True)
     out = []
     for l in a["marches"]:
         c = l.get("cote")

@@ -464,16 +464,17 @@ def groupe(marche):
     if marche.startswith(("total_", "btts_")): return "buts"
     return "victoire" if marche in VICTOIRE else "equipes"
 
-def derniers_matchs(x):
+def derniers_matchs(x, calcul=False):
     """Historique des deux equipes (saison en cours, avant le match), du plus recent au plus ancien : A a domicile, A a l'exterieur, B a l'exterieur, B a domicile, face-a-face."""
     a = x.get("assemblage") or {}; saison = a.get("saison_football_data")
     def liste(eq, dom, nb=NB_DERNIERS, tous=False):
         M = [m for m in (a.get(eq) or {}).get("matchs") or [] if m.get("date") and m["date"] < x["date"] and m.get("buts_marques") is not None and m.get("buts_encaisses") is not None and (tous or (m.get("domicile") is dom and de_la_saison(m, saison)))]
         M.sort(key=lambda m: m["date"], reverse=True); return M if tous else M[:nb]
-    f = lambda L: [{"date": m["date"], "adversaire": m.get("adversaire"), "marques": m["buts_marques"], "encaisses": m["buts_encaisses"]} for m in L]
+    v = (lambda m, c: m[c]) if calcul else (lambda m, c: m.get(c + "_reels", m[c]))       # vrais scores a l'ecran ; coupe entre deux divisions : scores ramenes au niveau de l'adversaire pour le calcul (ecart_division.py)
+    f = lambda L: [{"date": m["date"], "adversaire": m.get("adversaire"), "marques": v(m, "buts_marques"), "encaisses": v(m, "buts_encaisses")} for m in L]
     h2h = [m for m in liste("equipe_dom", None, tous=True) if m.get("adversaire") == x["exterieur"]][:NB_DERNIERS]
     return {"dom": f(liste("equipe_dom", True)), "dom_ext": f(liste("equipe_dom", False)), "ext": f(liste("equipe_ext", False)), "ext_dom": f(liste("equipe_ext", True)),
-            "h2h": [{"date": m["date"], "domicile": m.get("domicile"), "marques": m["buts_marques"], "encaisses": m["buts_encaisses"]} for m in h2h]}
+            "h2h": [{"date": m["date"], "domicile": m.get("domicile"), "marques": v(m, "buts_marques"), "encaisses": v(m, "buts_encaisses")} for m in h2h]}
 
 def fiche_match(x, maintenant, cfg, totaux=None):
     """Un match pour la page : tableau des equipes, xG (reel ou estime), paris qui passent les filtres classes par reussite observee decroissante dans chaque famille, historique."""

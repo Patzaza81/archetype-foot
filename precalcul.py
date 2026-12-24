@@ -96,6 +96,7 @@ import sys
 
 import branchement_moteur
 import pont_moteur
+import ecart_division
 import stats_saison_en_cours
 import run_pipeline
 from competitions_reintegrees import est_reintegree
@@ -1014,7 +1015,7 @@ def applique_moteur_pipeline(signaux):
         return branchement_moteur.archive_bloc(s, bloc, non_selectionnes, archetype_archive)
 
     resume = branchement_moteur.applique_moteur(
-        signaux, STATS_EQUIPES_VUES, h2h_fetcher=_h2h_pour_signal, archiver=archiver
+        signaux, ecart_division.stats_corrigees(signaux, STATS_EQUIPES_VUES), h2h_fetcher=_h2h_pour_signal, archiver=archiver
     )
     print(f"moteur_v2_6_10 -- statuts : {resume['statuts']}")
     print(f"moteur_v2_6_10 -- raisons des refus : {resume['raisons']}")

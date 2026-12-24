@@ -144,7 +144,7 @@ def lignes_saison_en_cours(dossier=None):
 def listes_carte(x):
     """Les deux listes de la carte d'Analyse Verdict : (équipe qui reçoit à domicile, équipe qui se déplace à l'extérieur), [(marqués, encaissés)]."""
     import verif_pronostic as VP
-    d = VP.derniers_matchs(x)
+    d = VP.derniers_matchs(x, calcul=True)
     return [(m["marques"], m["encaisses"]) for m in d["dom"]], [(m["marques"], m["encaisses"]) for m in d["ext"]]
 
 

@@ -87,3 +87,9 @@
 - `competitions_reintegrees.py` remet dans l'analyse les coupes de clubs et les deuxièmes divisions que le tri du 03/09/2026 (`precalcul.py`) retirait. Restent hors champ : jeunes, réserves, femmes hors liste, sélections nationales, amicaux, divisions 3 et plus.
 - Match de coupe : l'historique de chaque équipe est lu dans son **championnat** de la saison (section la plus jouée de sa page, hors coupes et amicaux), jamais dans la coupe (1 ou 2 matchs) ni dans une autre saison. Le titre lu est gardé dans `competition_lue` et le contrôle de saison compare à ce championnat.
 - Les phases de ligue européennes gardent leur lecture d'origine.
+
+## Écart de division en coupe (Patrick, 23/12/2026)
+- `ecart_division.py` : pour un match de coupe nationale, les scores passés des deux équipes sont ramenés au niveau de l'adversaire avant que les moteurs les lisent (archive commune, et moteur V2.6.10 dans `precalcul.py`). Facteur mesuré : 1,221 par division (`data/ecart_division/parametres.json`, étude `etudes/ecart_division_2026_12`), jamais réglé à la main.
+- Vrais scores gardés dans `buts_marques_reels` / `buts_encaisses_reels`, seuls affichés. Un moteur qui calcule lit `buts_marques` / `buts_encaisses` ; une page qui affiche lit les réels.
+- Division inconnue : match non évalué. Nouvelle division : l'ajouter à `NIVEAUX`.
+- Coupes continentales : non corrigées (écart entre pays non mesuré).

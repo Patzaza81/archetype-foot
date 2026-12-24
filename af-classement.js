@@ -22,7 +22,19 @@
     L = L.filter(function (m) { return c.indexOf(net(m.c)) !== -1; });
     return L.length === 1 ? L[0] : null;
   }
+  function rangDiv(r) { return r === 1 ? "1<sup>re</sup>" : r + "<sup>e</sup>"; }
+  // match de coupe : la division de chaque équipe à la place du classement ; les moteurs ont ramené les scores au niveau de l'adversaire (ecart_division.py)
+  function bandeCoupe(m, court) {
+    var e = Math.abs(m.div[0] - m.div[1]), b = document.createElement(court ? "span" : "div"), txt = e ? "écart " + e + " division" + (e > 1 ? "s" : "") : "même division";
+    b.className = "afc" + (court ? " afc-court" : "");
+    b.title = m.d + " : " + m.ch[0] + ", " + m.e + " : " + m.ch[1] + ", " + txt + (e ? ", buts ajustés au niveau de l'adversaire" : "");
+    if (court) { b.innerHTML = "<b>" + rangDiv(m.div[0]) + "</b> div. · <b>" + rangDiv(m.div[1]) + '</b> div. · <span class="afc-e">' + txt + "</span>"; return b; }
+    var eq = function (nom, d, ch, cote, tete) { return '<span class="afc-eq afc-' + cote + (tete ? " afc-tete" : "") + '"><span class="afc-nom">' + esc(nom) + "</span><b>" + rangDiv(d) + '<small> division</small></b><span class="afc-j">' + esc(ch) + "</span></span>"; };
+    b.innerHTML = eq(m.d, m.div[0], m.ch[0], "dom", m.div[0] < m.div[1]) + '<span class="afc-ecart"><b>' + (m.div[0] < m.div[1] ? "◀ " : "") + (e ? e + " division" + (e > 1 ? "s" : "") : "Même") + (m.div[0] > m.div[1] ? " ▶" : "") + "</b><span>" + (e ? "d'écart" : "division") + "</span>" + (e ? '<span class="afc-au">buts ajustés</span>' : "") + "</span>" + eq(m.e, m.div[1], m.ch[1], "ext", m.div[0] > m.div[1]);
+    return b;
+  }
   function bande(m, court) {
+    if (m.div) return bandeCoupe(m, court);
     var ecart = m.dom[1] - m.ext[1], b = document.createElement(court ? "span" : "div");
     var phrase = m.d + " " + m.dom[0] + "e avec " + pts(m.dom[1]) + ", " + m.e + " " + m.ext[0] + "e avec " + pts(m.ext[1]) + ", écart " + pts(Math.abs(ecart)) + " (classement du " + m.au.split("-").reverse().join("/") + ")";
     b.className = "afc" + (court ? " afc-court" : ""); b.title = phrase;
