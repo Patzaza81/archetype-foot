@@ -1,7 +1,6 @@
-"""Pilotage de l'interface Gemini dans Chromium invité, sans compte Google ni API.
+"""Recherche Gemini via Chromium invité, avec validation et historique incrémental.
 
-Le navigateur est lancé en mode visible sous Xvfb et enregistré en vidéo pour audit.
-Aucun identifiant, cookie ou profil Google n'est utilisé ou conservé.
+Aucun compte Google, cookie d'authentification ou API Gemini n'est utilisé.
 """
 from __future__ import annotations
 
@@ -9,6 +8,7 @@ import argparse
 import datetime as dt
 import json
 import re
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -19,6 +19,9 @@ SORTIE = Path("data/renseignements/gemini_navigateur.json")
 CAPTURES = Path("artifacts/gemini/captures")
 VIDEOS = Path("artifacts/gemini/videos")
 GEMINI_URL = "https://gemini.google.com/app"
+MAX_PAR_EXECUTION = 20
+ATTENTE_MAX_SECONDES = 180
+STABILITE_SECONDES = 12
 
 
 def charger(path: Path) -> dict:
@@ -28,92 +31,222 @@ def charger(path: Path) -> dict:
         return {}
 
 
-def matchs_a_venir(page: dict, maximum: int) -> list[dict]:
+def date_utc(valeur: str | None) -> dt.datetime | None:
+    if not valeur:
+        return None
+    try:
+        date = dt.datetime.fromisoformat(str(valeur).replace("Z", "+00:00"))
+        return date.replace(tzinfo=dt.timezone.utc) if date.tzinfo is None else date.astimezone(dt.timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def extraire_marches_categories(match: dict) -> list[dict]:
+    """Reprend exclusivement m.categories.paris, source exacte de l'onglet Catégories."""
+    categories = match.get("categories")
+    if not isinstance(categories, dict):
+        return []
+    paris = categories.get("paris")
+    if not isinstance(paris, list):
+        return []
+    return [
+        p for p in paris
+        if isinstance(p, dict) and (p.get("libelle") or p.get("marche"))
+    ]
+
+
+def valider_rapport(rapport: dict) -> dict:
+    reponse = str(rapport.get("reponse") or "").strip()
+    sources = rapport.get("sources") if isinstance(rapport.get("sources"), list) else []
+    marches = rapport.get("marches_categories") if isinstance(rapport.get("marches_categories"), list) else []
+    verdicts = re.findall(
+        r"\b(?:CONFORT[ÉE]|À\s+SURVEILLER|CONTREDIT|INFORMATIONS\s+INSUFFISANTES)\b",
+        reponse,
+        flags=re.IGNORECASE,
+    )
+    controles = {
+        "reponse_suffisante": len(reponse) >= 500,
+        "au_moins_une_source": len(sources) >= 1,
+        "un_verdict_par_marche": len(verdicts) >= len(marches) and len(marches) > 0,
+        "marches_categories": len(marches) > 0,
+    }
+    return {
+        "complete": all(controles.values()),
+        "controles": controles,
+        "nombre_verdicts_detectes": len(verdicts),
+        "nombre_marches": len(marches),
+        "nombre_sources": len(sources),
+    }
+
+
+def rapport_complet(rapport: dict) -> bool:
+    validation = valider_rapport(rapport)
+    return rapport.get("statut") == "OK" and validation["complete"]
+
+
+def matchs_a_venir(page: dict, maximum: int, rapports_existants: list[dict] | None = None) -> list[dict]:
     maintenant = dt.datetime.now(dt.timezone.utc)
+    deja_complets = {
+        r.get("match_id") for r in (rapports_existants or [])
+        if r.get("match_id") and rapport_complet(r)
+    }
     resultat = []
-    for m in page.get("matchs", []):
-        if m.get("statut") != "a_venir" or not m.get("match_id"):
+    for match in page.get("matchs", []):
+        if match.get("statut") != "a_venir" or not match.get("match_id"):
             continue
-        try:
-            ko = dt.datetime.fromisoformat(str(m.get("coup_d_envoi_utc", "")).replace("Z", "+00:00"))
-            if ko.tzinfo is None:
-                ko = ko.replace(tzinfo=dt.timezone.utc)
-            if ko <= maintenant:
-                continue
-        except ValueError:
+        coup_envoi = date_utc(match.get("coup_d_envoi_utc"))
+        if coup_envoi is None or coup_envoi <= maintenant:
             continue
-        resultat.append(m)
-    resultat.sort(key=lambda x: x.get("coup_d_envoi_utc") or "")
-    return resultat[:maximum]
-
-
-def construire_prompt(m: dict) -> str:
-    categories = m.get("categories") or []
-    if isinstance(categories, dict):
-        categories = categories.get("paris") or []
-    if isinstance(categories, dict):
-        categories = [p for v in categories.values() for p in (v if isinstance(v, list) else [])]
-    selections = []
-    for p in categories:
-        if not isinstance(p, dict):
+        if not extraire_marches_categories(match):
             continue
-        label = p.get("libelle") or p.get("marche")
-        if label:
-            selections.append(f"- {label} | cote {p.get('cote', 'non fournie')} | taux observé {p.get('taux', 'non fourni')} | verdict {p.get('verdict', 'non fourni')}")
-    bloc = "\n".join(selections[:12]) or "Aucun marché Catégories transmis."
-    return f"""Tu es un analyste football qui effectue une recherche documentaire AVANT match.
-Match : {m.get('domicile')} – {m.get('exterieur')}
-Compétition : {m.get('competition', 'non précisée')}
-Coup d'envoi UTC : {m.get('coup_d_envoi_utc', 'non précisé')}
+        if match["match_id"] in deja_complets:
+            continue
+        resultat.append(match)
+    resultat.sort(key=lambda x: date_utc(x.get("coup_d_envoi_utc")) or maintenant)
+    return resultat[:max(1, min(int(maximum), MAX_PAR_EXECUTION))]
 
-Effectue une recherche Google Search assistée par Gemini sur le web. Ouvre et recoupe les pages pertinentes. N'invente aucun fait. Pour chaque affirmation factuelle, donne un lien source direct et sa date de publication. Si tu ne trouves pas une information, écris « non trouvé ».
 
-Examine séparément :
-1. Blessés, suspendus, joueurs incertains et retours, en distinguant confirmé / probable.
-2. Classement actuel, points, différence de buts, matchs en retard et enjeu concret.
-3. Forme récente et performances domicile/extérieur, avec résultats datés.
-4. Style de jeu, système, rythme, pressing et éventuelles absences tactiques.
-5. Confrontations directes récentes, sans surpondérer les anciens matchs.
-6. Buts en première et seconde période, cartons et discipline si données fiables.
-7. Actualités de dernière minute et éventuels changements d'entraîneur.
+def construire_prompt(match: dict) -> str:
+    marches = extraire_marches_categories(match)
+    lignes = []
+    for pari in marches:
+        categorie = pari.get("categorie") or {}
+        taux_categorie = categorie.get("taux_vu")
+        seuil = categorie.get("seuil")
+        lignes.append(
+            f"- {pari.get('libelle') or pari.get('marche')} | code {pari.get('marche')} "
+            f"| cote {pari.get('cote', 'non fournie')} "
+            f"| taux observé {pari.get('taux', 'non fourni')} "
+            f"| taux de catégorie {taux_categorie if taux_categorie is not None else 'non fourni'} "
+            f"| seuil catégorie {seuil if seuil is not None else 'non fourni'} "
+            f"| verdict statistique {pari.get('verdict', 'non fourni')}"
+        )
+    bloc = "\n".join(lignes)
+    return f"""Tu es un analyste football chargé d'une recherche documentaire AVANT match.
+Effectue une recherche Google Search assistée par Gemini. Consulte les résultats web, ouvre les pages pertinentes et recoupe les informations. Ne te contente pas de connaissances générales.
 
-Marchés ARCHETYPE Foot issus uniquement de l'onglet Catégories :
+MATCH : {match.get('domicile')} – {match.get('exterieur')}
+COMPÉTITION : {match.get('competition', 'non précisée')}
+COUP D'ENVOI UTC : {match.get('coup_d_envoi_utc')}
+
+MARCHÉS EXACTS DE L'ONGLET CATÉGORIES ARCHETYPE FOOT :
 {bloc}
 
-Termine par un tableau textuel : marché | éléments favorables | éléments défavorables | niveau de confirmation | sources.
-Puis donne un verdict indépendant pour chaque marché : CONFORTÉ / À SURVEILLER / CONTREDIT / INFORMATIONS INSUFFISANTES.
-Ne modifie ni ne recalibre aucun moteur ARCHETYPE. Ne transforme jamais une absence d'information en confirmation d'un pronostic.
-Réponds en français, de façon concise et sourcée."""
+Recherche :
+1. Blessés, suspendus, incertains et retours : nom du joueur, équipe, statut confirmé/probable et source.
+2. Classement actuel, points, différence de buts, matchs en retard et enjeu concret.
+3. Forme récente et performances domicile/extérieur, avec résultats datés.
+4. Style de jeu, système, pressing, rythme et conséquences tactiques des absences.
+5. Confrontations directes récentes, sans surpondérer les anciens matchs.
+6. Buts par mi-temps et discipline/cartons, uniquement si les données sont fiables.
+7. Actualités récentes, changement d'entraîneur et contexte du match.
+
+RÈGLES DE PREUVE :
+- Chaque fait affirmé doit avoir au moins une source web cliquable et sa date de publication.
+- Privilégie les clubs, ligues, fédérations et médias sportifs reconnus.
+- Distingue fait confirmé, information probable et information non trouvée.
+- N'invente ni absence, ni classement, ni statistique, ni citation.
+- Si une donnée n'est pas disponible, écris « non trouvé ».
+
+FORMAT OBLIGATOIRE — traite CHAQUE marché séparément, sans en omettre :
+MARCHÉ : [reprendre le libellé exact]
+ÉLÉMENTS FAVORABLES : ...
+ÉLÉMENTS DÉFAVORABLES : ...
+CONFIRMATION : confirmée / probable / inconnue
+VERDICT : CONFORTÉ / À SURVEILLER / CONTREDIT / INFORMATIONS INSUFFISANTES
+SOURCES : URL directe + titre + date de publication.
+
+Termine par une synthèse courte. Le verdict statistique ARCHETYPE est une donnée d'entrée, pas une conclusion à recopier. Ne modifie ni ne recalibre aucun moteur ARCHETYPE. Réponds en français."""
 
 
 def extraire_sources(page) -> list[dict]:
-    sources, vus = [], set()
-    for a in page.locator("a[href^='http']").all():
+    sources: list[dict] = []
+    vues: set[str] = set()
+    liens = page.locator("main a[href^='http'], model-response a[href^='http']")
+    for index in range(min(liens.count(), 120)):
+        lien = liens.nth(index)
         try:
-            href = a.get_attribute("href") or ""
-            titre = " ".join((a.inner_text(timeout=500) or "").split())
-            domaine = urlparse(href).hostname or ""
-            if not domaine or "google.com" in domaine or "gemini.google.com" in domaine:
+            href = (lien.get_attribute("href") or "").strip()
+            titre = " ".join((lien.inner_text(timeout=700) or "").split())
+            domaine = (urlparse(href).hostname or "").lower()
+            if not href or not domaine:
                 continue
-            if href in vus:
+            if any(domaine == h or domaine.endswith("." + h) for h in (
+                "gemini.google.com", "accounts.google.com", "support.google.com",
+                "google.com", "googleusercontent.com",
+            )):
                 continue
-            vus.add(href)
-            sources.append({"titre": titre[:240], "url": href, "domaine": domaine.removeprefix("www.")})
+            if href in vues:
+                continue
+            vues.add(href)
+            sources.append({
+                "titre": titre[:240] or domaine,
+                "url": href,
+                "domaine": domaine.removeprefix("www."),
+            })
         except Exception:
             continue
-    return sources[:30]
+    return sources[:40]
 
 
-def envoyer_prompt(page, prompt: str) -> tuple[str, str]:
-    # Les sélecteurs couvrent les variantes de l'interface Gemini, sans contourner une page de connexion.
+def attendre_fin_generation(page, avant: int) -> tuple[str, str]:
+    debut = time.monotonic()
+    dernier_texte = ""
+    stable_depuis: float | None = None
+    texte_final = ""
+    while time.monotonic() - debut < ATTENTE_MAX_SECONDES:
+        reponses = page.locator("model-response")
+        if reponses.count() > avant:
+            try:
+                texte = reponses.nth(reponses.count() - 1).inner_text(timeout=3000).strip()
+            except Exception:
+                texte = ""
+        else:
+            texte = ""
+        boutons = page.locator("button")
+        generation_active = False
+        for i in range(min(boutons.count(), 80)):
+            try:
+                bouton = boutons.nth(i)
+                if not bouton.is_visible():
+                    continue
+                aria = (bouton.get_attribute("aria-label") or "").lower()
+                titre = (bouton.get_attribute("title") or "").lower()
+                if any(mot in aria + " " + titre for mot in ("stop", "arrêter", "interrompre", "cancel response")):
+                    generation_active = True
+                    break
+            except Exception:
+                continue
+        if texte and len(texte) > 150:
+            if texte == dernier_texte:
+                if stable_depuis is None:
+                    stable_depuis = time.monotonic()
+            else:
+                dernier_texte = texte
+                stable_depuis = time.monotonic()
+            if stable_depuis is not None and time.monotonic() - stable_depuis >= STABILITE_SECONDES and not generation_active:
+                texte_final = texte
+                page.wait_for_timeout(2500)  # laisse les cartes de sources se rendre après le texte
+                try:
+                    texte_final = page.locator("model-response").nth(page.locator("model-response").count() - 1).inner_text(timeout=3000).strip()
+                except Exception:
+                    pass
+                return "TERMINE", texte_final
+        time.sleep(1.5)
+    if dernier_texte:
+        return "TIMEOUT_INCOMPLET", dernier_texte
+    return "NO_RESPONSE", ""
+
+
+def envoyer_prompt(page, prompt: str, nombre_marches: int) -> tuple[str, str, list[dict], dict]:
     if "accounts.google.com" in page.url:
-        return "AUTH_REQUIRED", "Gemini redirige vers une authentification Google. Aucune connexion n'a été tentée."
-    corps = (page.locator("body").inner_text(timeout=5000) or "").lower()
+        return "AUTH_REQUIRED", "Gemini redirige vers une authentification Google. Aucune connexion n'a été tentée.", [], {}
+    corps = (page.locator("body").inner_text(timeout=7000) or "").lower()
     if any(x in corps for x in ("verify you are human", "unusual traffic", "captcha")):
-        return "BOT_CHECK", "Google affiche une vérification anti-robot. Aucune tentative de contournement."
+        return "BOT_CHECK", "Google affiche une vérification anti-robot. Aucune tentative de contournement.", [], {}
     champs = page.locator("div[contenteditable='true'], textarea, [role='textbox']")
     champ = None
-    for i in range(min(champs.count(), 8)):
+    for i in range(min(champs.count(), 12)):
         candidat = champs.nth(i)
         try:
             if candidat.is_visible():
@@ -122,104 +255,161 @@ def envoyer_prompt(page, prompt: str) -> tuple[str, str]:
             pass
     if champ is None:
         if "sign in" in corps or "se connecter" in corps:
-            return "SIGN_IN_REQUIRED", "L'interface affichée exige une connexion pour envoyer un message."
-        return "INPUT_NOT_FOUND", "Zone de saisie Gemini introuvable dans l'interface invitée."
+            return "SIGN_IN_REQUIRED", "L'interface affichée exige une connexion.", [], {}
+        return "INPUT_NOT_FOUND", "Zone de saisie Gemini introuvable dans l'interface invitée.", [], {}
     avant = page.locator("model-response").count()
     champ.click()
     champ.fill(prompt)
     bouton = page.get_by_role("button", name=re.compile(r"(send|envoyer)", re.I))
     try:
         if bouton.count() and bouton.last.is_visible():
-            bouton.last.click(timeout=3000)
+            bouton.last.click(timeout=5000)
         else:
             champ.press("Enter")
     except Exception:
         champ.press("Enter")
-    try:
-        page.wait_for_function(
-            "(n) => document.querySelectorAll('model-response').length > n && (document.querySelectorAll('model-response')[document.querySelectorAll('model-response').length-1].innerText || '').trim().length > 150",
-            arg=avant, timeout=120000
-        )
-    except PlaywrightTimeout:
-        page.wait_for_timeout(12000)
-    reponses = page.locator("model-response").all_inner_texts()
-    if reponses:
-        texte = reponses[-1].strip()
-    else:
-        texte = (page.locator("main").inner_text(timeout=5000) or "").strip()
-    if not texte or len(texte) < 80:
-        return "NO_RESPONSE", texte or "Gemini n'a pas rendu de réponse exploitable."
-    return "OK", texte[-24000:]
+    etat, reponse = attendre_fin_generation(page, avant)
+    sources = extraire_sources(page)
+    rapport_test = {
+        "longueur_reponse": len(reponse),
+        "sources_detectees": len(sources),
+        "verdicts_detectes": len(re.findall(
+            r"\b(?:CONFORT[ÉE]|À\s+SURVEILLER|CONTREDIT|INFORMATIONS\s+INSUFFISANTES)\b",
+            reponse, flags=re.IGNORECASE
+        )),
+        "marches_attendus": nombre_marches,
+    }
+    validation = {
+        "reponse_suffisante": len(reponse) >= 500,
+        "au_moins_une_source": len(sources) >= 1,
+        "un_verdict_par_marche": rapport_test["verdicts_detectes"] >= nombre_marches,
+        "generation_terminee": etat == "TERMINE",
+    }
+    complet = all(validation.values())
+    statut = "OK" if complet else "INCOMPLET"
+    if etat == "NO_RESPONSE":
+        statut = "NO_RESPONSE"
+    elif etat == "TIMEOUT_INCOMPLET":
+        statut = "INCOMPLET"
+    return statut, reponse[-40000:], sources, {
+        "complete": complet,
+        "controles": validation,
+        **rapport_test,
+        "etat_generation": etat,
+    }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max", type=int, default=2)
+    ap.add_argument("--max", type=int, default=10)
     args = ap.parse_args()
     page_data = charger(PAGE)
     if not page_data:
         raise SystemExit("page_verif.json absent ou illisible")
-    matchs = matchs_a_venir(page_data, max(1, min(args.max, 5)))
+
+    maintenant = dt.datetime.now(dt.timezone.utc)
+    ancien = charger(SORTIE)
+    historiques = ancien.get("matchs", []) if isinstance(ancien.get("matchs"), list) else []
+    # Conserve les analyses uniquement jusqu'au coup d'envoi ; purge les matchs déjà commencés.
+    historiques = [
+        r for r in historiques
+        if (date_utc(r.get("coup_d_envoi_utc")) or (maintenant + dt.timedelta(days=1))) > maintenant
+    ]
+    selection = matchs_a_venir(page_data, args.max, historiques)
+    print(f"[gemini] matchs à venir avec Catégories : {sum(1 for m in page_data.get('matchs', []) if m.get('statut') == 'a_venir' and date_utc(m.get('coup_d_envoi_utc')) and date_utc(m.get('coup_d_envoi_utc')) > maintenant and extraire_marches_categories(m))}")
+    print(f"[gemini] déjà complets conservés : {sum(1 for r in historiques if rapport_complet(r))}")
+    print(f"[gemini] nouveaux / à reprendre : {len(selection)}")
+
     CAPTURES.mkdir(parents=True, exist_ok=True)
     VIDEOS.mkdir(parents=True, exist_ok=True)
-    rapports = []
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False, args=["--no-sandbox", "--disable-dev-shm-usage"])
-        context = browser.new_context(
-            viewport={"width": 1440, "height": 1100},
-            locale="fr-FR",
-            timezone_id="Africa/Douala",
-            record_video_dir=str(VIDEOS),
-            record_video_size={"width": 1440, "height": 1100},
-        )
-        page = context.new_page()
-        page.goto(GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
-        page.wait_for_timeout(7000)
-        accueil = page.screenshot(path=str(CAPTURES / "00-gemini-invite.png"), full_page=True)
-        print(f"[gemini] URL initiale : {page.url}")
-        for index, match in enumerate(matchs, 1):
-            print(f"[gemini] {index}/{len(matchs)} {match.get('domicile')} - {match.get('exterieur')}")
-            rapport = {
-                "match_id": match["match_id"], "date": match.get("date"),
-                "coup_d_envoi_utc": match.get("coup_d_envoi_utc"),
-                "competition": match.get("competition"), "domicile": match.get("domicile"),
-                "exterieur": match.get("exterieur"), "statut": "PENDING",
-                "methode": "Gemini web UI via Chromium invité sans compte",
-                "moteurs_modifies": False,
-            }
-            if index > 1:
+    par_id = {r.get("match_id"): r for r in historiques if r.get("match_id")}
+    rapports_session = []
+    if selection:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=False, args=["--no-sandbox", "--disable-dev-shm-usage"])
+            context = browser.new_context(
+                viewport={"width": 1440, "height": 1100},
+                locale="fr-FR",
+                timezone_id="Africa/Douala",
+                record_video_dir=str(VIDEOS),
+                record_video_size={"width": 1440, "height": 1100},
+            )
+            page = context.new_page()
+            page.goto(GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(7000)
+            page.screenshot(path=str(CAPTURES / "00-gemini-invite.png"), full_page=True)
+            for index, match in enumerate(selection, 1):
+                print(f"[gemini] {index}/{len(selection)} {match.get('domicile')} - {match.get('exterieur')}")
+                marches = extraire_marches_categories(match)
+                rapport = {
+                    "match_id": match["match_id"],
+                    "date": match.get("date"),
+                    "coup_d_envoi_utc": match.get("coup_d_envoi_utc"),
+                    "competition": match.get("competition"),
+                    "domicile": match.get("domicile"),
+                    "exterieur": match.get("exterieur"),
+                    "marches_categories": [
+                        {"marche": x.get("marche"), "libelle": x.get("libelle"), "cote": x.get("cote")}
+                        for x in marches
+                    ],
+                    "statut": "PENDING",
+                    "methode": "Gemini web UI via Chromium invité sans compte",
+                    "moteurs_modifies": False,
+                }
                 try:
-                    page.goto(GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
-                    page.wait_for_timeout(5000)
+                    if index > 1:
+                        page.goto(GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
+                        page.wait_for_timeout(5000)
+                    statut, reponse, sources, validation = envoyer_prompt(
+                        page, construire_prompt(match), len(marches)
+                    )
+                    rapport.update({
+                        "statut": statut,
+                        "reponse": reponse,
+                        "sources": sources,
+                        "sources_citees": len(sources),
+                        "validation": validation,
+                        "url_gemini": page.url,
+                    })
+                    capture = CAPTURES / f"{index:02d}-{match['match_id']}.png"
+                    page.screenshot(path=str(capture), full_page=True)
+                    rapport["capture"] = str(capture)
                 except Exception as exc:
-                    rapport.update({"statut": "NAVIGATION_ERROR", "erreur": str(exc)})
-                    rapports.append(rapport)
-                    continue
-            prompt = construire_prompt(match)
-            try:
-                statut, reponse = envoyer_prompt(page, prompt)
-                rapport["statut"] = statut
-                rapport["reponse"] = reponse
-                rapport["sources"] = extraire_sources(page) if statut == "OK" else []
-                rapport["sources_citees"] = len(rapport["sources"])
-                rapport["url_gemini"] = page.url
-                capture = CAPTURES / f"{index:02d}-{match['match_id']}.png"
-                page.screenshot(path=str(capture), full_page=True)
-                rapport["capture"] = str(capture)
-            except Exception as exc:
-                rapport.update({"statut": "ERREUR", "erreur": str(exc)})
-            rapports.append(rapport)
-        context.close()
-        browser.close()
-    SORTIE.parent.mkdir(parents=True, exist_ok=True)
-    SORTIE.write_text(json.dumps({
+                    rapport.update({
+                        "statut": "INCOMPLET",
+                        "erreur": str(exc),
+                        "reponse": "",
+                        "sources": [],
+                        "validation": {"complete": False, "controles": {"erreur_execution": False}},
+                    })
+                par_id[match["match_id"]] = rapport
+                rapports_session.append(rapport)
+            context.close()
+            browser.close()
+
+    rapports = list(par_id.values())
+    rapports.sort(key=lambda r: r.get("coup_d_envoi_utc") or "")
+    resultat = {
         "genere_le": dt.datetime.now(dt.timezone.utc).isoformat(),
         "methode": "Interface web Gemini dans Chromium visible sous Xvfb; session invitée sans compte ni API",
-        "compte_google_utilise": False, "api_gemini_utilisee": False,
-        "matchs_demandes": len(matchs), "matchs": rapports,
+        "compte_google_utilise": False,
+        "api_gemini_utilisee": False,
+        "matchs_a_venir_avec_categories": sum(
+            1 for m in page_data.get("matchs", [])
+            if m.get("statut") == "a_venir"
+            and date_utc(m.get("coup_d_envoi_utc"))
+            and date_utc(m.get("coup_d_envoi_utc")) > maintenant
+            and extraire_marches_categories(m)
+        ),
+        "matchs_demandes_cette_session": len(selection),
+        "matchs_complets_conserves": sum(1 for r in rapports if rapport_complet(r)),
+        "matchs_incomplets": sum(1 for r in rapports if r.get("statut") != "OK"),
+        "matchs": rapports,
         "moteurs_modifies": False,
-    }, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("[gemini] statuts : " + ", ".join(x["statut"] for x in rapports))
+    }
+    SORTIE.parent.mkdir(parents=True, exist_ok=True)
+    SORTIE.write_text(json.dumps(resultat, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("[gemini] statuts session : " + ", ".join(x.get("statut", "?") for x in rapports_session))
     return 0
 
 
