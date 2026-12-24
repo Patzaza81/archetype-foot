@@ -37,11 +37,11 @@ THEMES = {
 MOTS_THEME = {
     "absences": ("injur", "injured", "injury", "suspend", "unavailable", "doubtful", "bless", "forfait", "absent", "lesion"),
     "classement_enjeux": ("standings", "table", "points", "ranking", "classement", "relegation", "promotion", "qualification", "title"),
-    "forme_style": ("form", "last matches", "results", "tactic", "formation", "pressing", "home record", "away record"),
+    "forme_style": ("form", "forme", "last matches", "results", "résultats", "tactic", "tactique", "formation", "pressing", "home record", "away record"),
     "confrontations": ("head to head", "h2h", "previous meetings", "confrontation"),
-    "buts_mitemps_cartons": ("half time", "first half", "second half", "cards", "bookings", "yellow cards", "goals"),
+    "buts_mitemps_cartons": ("half time", "first half", "second half", "mi-temps", "mi temps", "cards", "bookings", "yellow cards", "cartons", "buts", "goals"),
 }
-OFFICIELS = (".gov", ".org", "uefa.com", "fifa.com", "premierleague.com", "laliga.com", "bundesliga.com",
+OFFICIELS = (".gov", "uefa.com", "fifa.com", "premierleague.com", "laliga.com", "bundesliga.com",
              "legaseriea.it", "ligue1.com", "thefa.com", "fifa.com")
 PRESSE_RECONNUE = ("reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "espn.com", "skysports.com",
                    "theguardian.com", "lequipe.fr", "francefootball.fr", "marca.com", "as.com", "kicker.de",
