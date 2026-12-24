@@ -104,7 +104,8 @@ def matchs_a_venir(page: dict, maximum: int, rapports_existants: list[dict] | No
         if match["match_id"] in deja_complets:
             continue
         resultat.append(match)
-    # Traite d'abord les matchs jamais tentés pour éviter qu'un rapport incomplet bloque la file.\n    resultat.sort(key=lambda x: (x.get("match_id") in deja_tentes, date_utc(x.get("coup_d_envoi_utc")) or maintenant))
+    # Traite d'abord les matchs jamais tentés pour éviter qu'un rapport incomplet bloque la file.
+    resultat.sort(key=lambda x: (x.get("match_id") in deja_tentes, date_utc(x.get("coup_d_envoi_utc")) or maintenant))
     return resultat[:max(1, min(int(maximum), MAX_PAR_EXECUTION))]
 
 
