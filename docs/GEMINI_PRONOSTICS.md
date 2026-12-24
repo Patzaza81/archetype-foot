@@ -1,0 +1,12 @@
+# Page « Gemini pronostics » (Patrick, 24/12/2026)
+
+Demande : « fournir une liste pareille [un coupon] à l'IA de Google pour qu'il s'exécute, une page doit être dédiée à Gemini ».
+
+- Code `renseignements/gemini_pronostics.py` (lecture de la page Gemini : `gemini_navigateur.py`), page `pronostics_gemini.html`, JS `archetype_gemini.js`, workflow `gemini-navigateur.yml` toutes les 4 heures.
+- **La liste** : tous les matchs à venir de l'onglet Catégories, un pari par match (le mieux noté, jamais « NE TIENT PAS »), 10 matchs au plus par liste, un seul jour par liste. Avec chaque pari : cote BetPawa, vrai classement, 5 derniers scores au lieu du match, autres marchés BetPawa du match (cote 1,23 ou plus).
+- **La réponse** : RETENU, ou NON RETENU avec un remplacement choisi par son code dans les marchés du match. La cote affichée vient d'ARCHETYPE, jamais de Gemini.
+- **COMPLET** seulement si : un verdict sans contradiction, un choix valable, une analyse, une source propre au match (hors pages de Google) et le classement égal au vrai. Sinon INCOMPLET : jamais présenté comme un pronostic, redemandé 2 fois au plus.
+- **Pourquoi le contrôle du classement** : au premier essai, Gemini donnait Aston Villa 3e (33 points) et Leeds 17e (16) ; le vrai était 7e (25) et 5e (27), et il avait changé le pari sur cette base.
+- **Limite connue** : interrogé deux fois sur le même match, Gemini peut donner deux avis différents. Le premier avis complet est gardé (`data/gemini_pronostics/journal.jsonl`, en ajout seulement, avant le coup d'envoi) et le résultat réel est affiché sur la page.
+- Navigateur invité : ni compte Google, ni API ; si Google demande une connexion ou un contrôle, la session s'arrête.
+- Aucun moteur, règle ni ticket ne lit ces données. L'ancien bloc Gemini d'Analyse Verdict est retiré (remplacé par cette page).
