@@ -1,9 +1,9 @@
 {
  "moteur": "moteur_v3",
  "statut": "PRODUCTION PARALLÈLE — CANDIDAT",
- "genere_le": "2026-12-24T02:08:53Z",
+ "genere_le": "2026-12-24T04:03:05Z",
  "empreinte_code_v3": "9a071e895e08",
- "commit": "c9f0e54",
+ "commit": "5852d88",
  "calibration": {
   "prete": true,
   "observations": 424216,
@@ -18,36 +18,36 @@
    "NON_EVALUE": 25,
    "EVALUE": 198
   },
-  "selections": 47,
-  "matchs_avec_selection": 42,
+  "selections": 43,
+  "matchs_avec_selection": 38,
   "matchs_en_apercu_non_calibre": 0,
   "raisons_de_rejet": {
-   "VALUE_NON_ELIGIBLE": 15243,
-   "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT": 14860,
-   "JUSTIFICATION_INSUFFISANTE": 14860,
-   "COTE_HORS_FENETRE": 13422,
-   "PROBABILITE_INF_60": 12230,
-   "SURDISPERSION_1_20_1_50_ET_P_INF_67": 4193,
-   "EDV_INSUFFISANTE": 2746,
-   "SURDISPERSION_SUP_1_50": 2432,
+   "VALUE_NON_ELIGIBLE": 15291,
+   "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT": 14889,
+   "JUSTIFICATION_INSUFFISANTE": 14889,
+   "COTE_HORS_FENETRE": 13443,
+   "PROBABILITE_INF_60": 12256,
+   "SURDISPERSION_1_20_1_50_ET_P_INF_67": 3891,
+   "SURDISPERSION_SUP_1_50": 2824,
+   "EDV_INSUFFISANTE": 2788,
    "N_3_4_CONTROLE_STRICT_NON_SATISFAIT": 1391,
    "N_LIEU_INF_3": 149,
-   "PROBABILITE_DEGENEREE": 76
+   "PROBABILITE_DEGENEREE": 82
   },
   "couverture": {
-   "marches_cotes_calcules": 15562,
-   "issues_betpawa": 23515,
+   "marches_cotes_calcules": 15587,
+   "issues_betpawa": 23570,
    "groupes_betpawa_non_lus": {
-    "1x2_btts": 189,
-    "dc_btts": 157,
+    "1x2_btts": 190,
+    "dc_btts": 158,
     "dc_total_2.5": 145,
     "dc_total_3.5": 141,
     "dc_total_1.5": 132,
     "dc_total_4.5": 131,
-    "1x2_total_1.5": 123,
-    "1x2_total_3.5": 119,
-    "1x2_total_2.5": 109,
-    "1x2_total_4.5": 30
+    "1x2_total_1.5": 121,
+    "1x2_total_3.5": 120,
+    "1x2_total_2.5": 110,
+    "1x2_total_4.5": 33
    }
   }
  },
@@ -130,23 +130,6 @@
      ]
     },
     {
-     "marche": "score_2_3",
-     "libelle": "Score exact 2-3",
-     "cote": 37.5,
-     "probabilite_brute": 0.038574865075275695,
-     "probabilite": 0.04999895284948,
-     "calibree": true,
-     "edv": 87.5,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
      "marche": "score_3_3",
      "libelle": "Score exact 3-3",
      "cote": 50.0,
@@ -179,6 +162,23 @@
       "SURDISPERSION_1_20_1_50_ET_P_INF_67",
       "VALUE_NON_ELIGIBLE"
      ]
+    },
+    {
+     "marche": "away_over_2_5",
+     "libelle": "Extérieur marque plus de 2,5 buts",
+     "cote": 7.66,
+     "probabilite_brute": 0.22713371493418028,
+     "probabilite": 0.23669898201951575,
+     "calibree": true,
+     "edv": 81.3,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
     }
    ]
   },
@@ -190,13 +190,13 @@
    "domicile": "Gaziantep FK",
    "exterieur": "Balıkesirspor",
    "statut": "EVALUE",
-   "lambda_dom": 1.156,
-   "lambda_ext": 2.479,
+   "lambda_dom": 2.626,
+   "lambda_ext": 1.053,
    "n_dom": 8,
    "n_ext": 9,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 82,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 84,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -212,295 +212,24 @@
      "handicap_3issues_-3"
     ]
    },
-   "selections": [
-    {
-     "marche": "away_over_0_5",
-     "libelle": "Extérieur marque plus de 0,5 but",
-     "cote": 1.65,
-     "probabilite": 0.8697,
-     "edge": 0.2636422071331177,
-     "edv": 43.5,
-     "justification": "✓ Balıkesirspor marque plus de 0,5 but dans 100% de ses matchs à ce lieu ; ✓ Gaziantep FK encaisse plus de 0,5 but dans 88% de ses matchs à son lieu ; ✓ Balıkesirspor marque plus de 0,5 but dans 94% de ses matchs de la saison ; ✓ buts attendus de Balıkesirspor (moyennes simples) : 2,06 ; ✓ Balıkesirspor marque plus de 0,5 but dans 5 de ses 6 derniers ; ✓ Gaziantep FK encaisse plus de 0,5 but dans 6 de ses 6 derniers",
-     "raisons_saison": [
-      "✓ Balıkesirspor marque plus de 0,5 but dans 100% de ses matchs à ce lieu",
-      "✓ Gaziantep FK encaisse plus de 0,5 but dans 88% de ses matchs à son lieu",
-      "✓ Balıkesirspor marque plus de 0,5 but dans 94% de ses matchs de la saison",
-      "✓ buts attendus de Balıkesirspor (moyennes simples) : 2,06"
-     ],
-     "raisons_recent": [
-      "✓ Balıkesirspor marque plus de 0,5 but dans 5 de ses 6 derniers",
-      "✓ Gaziantep FK encaisse plus de 0,5 but dans 6 de ses 6 derniers"
-     ],
-     "indice_performance": {
-      "version": 4,
-      "indice": 2,
-      "sur": 2,
-      "niveau": "SUR",
-      "libelle": "Sûr",
-      "phrase": "Tient en moyenne et dans le pire match.",
-      "moyenne_domicile": {
-       "marque": 0.625,
-       "encaisse": 2.0
-      },
-      "moyenne_exterieur": {
-       "marque": 2.111,
-       "encaisse": 2.0
-      },
-      "pire_domicile": null,
-      "pire_exterieur": {
-       "marque": 1.0,
-       "encaisse": 2.0
-      },
-      "scenarios": [
-       {
-        "domicile": null,
-        "exterieur": "moyen",
-        "buts_domicile": null,
-        "buts_exterieur": 2.111,
-        "marge": 1.611,
-        "valide": true
-       },
-       {
-        "domicile": null,
-        "exterieur": "pire",
-        "buts_domicile": null,
-        "buts_exterieur": 1.0,
-        "marge": 0.5,
-        "valide": true
-       }
-      ]
-     },
-     "explication": {
-      "alertes": [
-       "Écart inhabituel avec le marché : +26,4 points.",
-       "Résultats irréguliers : dispersion 1,45."
-      ],
-      "blocs": [
-       {
-        "titre": "Données",
-        "historiques": [
-         {
-          "equipe": "Gaziantep FK",
-          "domicile": true,
-          "matchs": [
-           {
-            "dom": 1,
-            "ext": 1,
-            "res": "N"
-           },
-           {
-            "dom": 1,
-            "ext": 2,
-            "res": "D"
-           },
-           {
-            "dom": 0,
-            "ext": 0,
-            "res": "N"
-           },
-           {
-            "dom": 0,
-            "ext": 3,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 3,
-            "res": "D"
-           },
-           {
-            "dom": 0,
-            "ext": 2,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 2,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 3,
-            "res": "D"
-           }
-          ]
-         },
-         {
-          "equipe": "Balıkesirspor",
-          "domicile": false,
-          "matchs": [
-           {
-            "dom": 0,
-            "ext": 3,
-            "res": "V"
-           },
-           {
-            "dom": 7,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 3,
-            "ext": 2,
-            "res": "D"
-           },
-           {
-            "dom": 2,
-            "ext": 2,
-            "res": "N"
-           },
-           {
-            "dom": 1,
-            "ext": 1,
-            "res": "N"
-           },
-           {
-            "dom": 1,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 1,
-            "ext": 5,
-            "res": "V"
-           },
-           {
-            "dom": 1,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 2,
-            "ext": 1,
-            "res": "D"
-           }
-          ]
-         }
-        ],
-        "lignes": [
-         "Gaziantep FK à domicile (8) : 1-1, 1-2, 0-0, 0-3, 1-3, 0-2, 1-2, 1-3 → marque 0,62, encaisse 2,00 par match.",
-         "Balıkesirspor à l'extérieur (9) : 0-3, 7-1, 3-2, 2-2, 1-1, 1-2, 1-5, 1-2, 2-1 → marque 2,11, encaisse 2,00 par match.",
-         "Classement : Gaziantep FK non disponible dans les données V3 ; Balıkesirspor non disponible dans les données V3."
-        ]
-       },
-       {
-        "titre": "Buts attendus",
-        "lignes": [
-         "Gaziantep FK — buts marqués attendus : 1,16 ; buts encaissés attendus : 2,48.",
-         "Balıkesirspor — buts marqués attendus : 2,48 ; buts encaissés attendus : 1,16."
-        ]
-       },
-       {
-        "titre": "Probabilité",
-        "lignes": [
-         "Extérieur marque plus de 0,5 but : 87,0 %.",
-         "Probabilité que l'extérieur marque au moins 1 but, avec ses seuls buts attendus.",
-         "Scores les plus probables : 1-2 (9,4 %), 0-2 (8,1 %)."
-        ]
-       },
-       {
-        "titre": "Face à la cote",
-        "lignes": [
-         "Cote 1,65 → 60,6 % selon le bookmaker ; écart +26,4 points.",
-         "Marge = 1,65 × 0,264 = +43,5 % (seuil 5 % à cette probabilité)."
-        ]
-       },
-       {
-        "titre": "Contrôles",
-        "lignes": [
-         "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-         "Dispersion des buts : 1,45 (acceptée car probabilité ≥ 67 %).",
-         "Double contrôle « Buts extérieur - plus de 0.5 » passé : Balıkesirspor marque plus de 0,5 but dans 100% de ses matchs à ce lieu ; Gaziantep FK encaisse plus de 0,5 but dans 88% de ses matchs à son lieu ; Balıkesirspor marque plus de 0,5 but dans 94% de ses matchs de la saison ; buts attendus de Balıkesirspor (moyennes simples) : 2,06 ; Balıkesirspor marque plus de 0,5 but dans 5 de ses 6 derniers ; Gaziantep FK encaisse plus de 0,5 but dans 6 de ses 6 derniers.",
-         "8 matchs au même lieu : échantillon suffisant.",
-         "Calibration : prête."
-        ]
-       },
-       {
-        "titre": "Pourquoi ce marché",
-        "lignes": [
-         "Probabilité estimée : 87,0 %, contre 60,6 % selon la cote (écart de +26,4 points).",
-         "Marge estimée : +43,5 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
-        ]
-       },
-       {
-        "titre": "Indice de performance",
-        "lignes": [
-         "Indice : Sûr. Tient en moyenne et dans le pire match.",
-         "Ce marché ne dépend que d'une équipe : 2 scénarios (moyen et pire de cette équipe), l'autre équipe n'entre pas.",
-         "Balıkesirspor à l'extérieur : moyenne simple 2,11 marqué(s) et 2,00 encaissé(s) ; pire score 2-1.",
-         "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-         "Balıkesirspor moyen : 2,11 → marge +1,61 but : validé.",
-         "Balıkesirspor pire : 1,00 → marge +0,50 but : validé.",
-         "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
-        ]
-       }
-      ]
-     }
-    }
-   ],
+   "selections": [],
    "apercu_non_calibre": [],
-   "alternatives_indice": [
-    {
-     "marche": "encaisse_domicile",
-     "marche_moteur": "clean_home_no",
-     "libelle": null,
-     "cote": 1.65,
-     "probabilite": 0.8697028131937237,
-     "indice_performance": {
-      "version": 4,
-      "indice": 2,
-      "sur": 2,
-      "niveau": "SUR",
-      "libelle": "Sûr",
-      "phrase": "Tient en moyenne et dans le pire match.",
-      "moyenne_domicile": {
-       "marque": 0.625,
-       "encaisse": 2.0
-      },
-      "moyenne_exterieur": {
-       "marque": 2.111,
-       "encaisse": 2.0
-      },
-      "pire_domicile": null,
-      "pire_exterieur": {
-       "marque": 1.0,
-       "encaisse": 2.0
-      },
-      "scenarios": [
-       {
-        "domicile": null,
-        "exterieur": "moyen",
-        "buts_domicile": null,
-        "buts_exterieur": 2.111,
-        "marge": 1.611,
-        "valide": true
-       },
-       {
-        "domicile": null,
-        "exterieur": "pire",
-        "buts_domicile": null,
-        "buts_exterieur": 1.0,
-        "marge": 0.5,
-        "valide": true
-       }
-      ]
-     }
-    }
-   ],
+   "alternatives_indice": [],
    "candidats": [
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 13.39,
-     "probabilite_brute": 0.6630586072463517,
-     "probabilite": 0.6494856386883661,
+     "cote": 12.41,
+     "probabilite_brute": 0.12920827134989502,
+     "probabilite": 0.14317736995478347,
      "calibree": true,
-     "edv": 769.7,
+     "edv": 77.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
@@ -508,16 +237,16 @@
      "marche": "score_0_2",
      "libelle": "Score exact 0-2",
      "cote": 80.8,
-     "probabilite_brute": 0.08110052394014962,
-     "probabilite": 0.09375685409206995,
+     "probabilite_brute": 0.014002695860480849,
+     "probabilite": 0.020680548285808904,
      "calibree": true,
-     "edv": 657.6,
+     "edv": 67.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
@@ -525,50 +254,50 @@
      "marche": "score_1_3",
      "libelle": "Score exact 1-3",
      "cote": 80.8,
-     "probabilite_brute": 0.0774530399279168,
-     "probabilite": 0.09102746471774721,
+     "probabilite_brute": 0.012904779758430199,
+     "probabilite": 0.019338295763617164,
      "calibree": true,
-     "edv": 635.5,
+     "edv": 56.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
-     "marche": "score_0_3",
-     "libelle": "Score exact 0-3",
-     "cote": 80.8,
-     "probabilite_brute": 0.06702666916838954,
-     "probabilite": 0.07837724698804242,
+     "marche": "score_2_3",
+     "libelle": "Score exact 2-3",
+     "cote": 64.0,
+     "probabilite_brute": 0.016941659580298103,
+     "probabilite": 0.023577505104190394,
      "calibree": true,
-     "edv": 533.3,
+     "edv": 50.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
-     "marche": "score_1_4",
-     "libelle": "Score exact 1-4",
-     "cote": 80.8,
-     "probabilite_brute": 0.048009116012299416,
-     "probabilite": 0.06710358406866967,
+     "marche": "handicap_1_2",
+     "libelle": "Handicap 3 choix Domicile −1 (2) : Extérieur ne perd pas",
+     "cote": 4.95,
+     "probabilite_brute": 0.2902608733459306,
+     "probabilite": 0.29825421897994786,
      "calibree": true,
-     "edv": 442.2,
+     "edv": 47.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     }
@@ -587,8 +316,8 @@
    "n_dom": 7,
    "n_ext": 6,
    "couverture": {
-    "issues_betpawa": 141,
-    "marches_cotes_calcules": 87,
+    "issues_betpawa": 139,
+    "marches_cotes_calcules": 85,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_2.5",
@@ -607,29 +336,13 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "clean_away",
-     "libelle": "Extérieur n'encaisse pas",
-     "cote": 2.9,
-     "probabilite_brute": 0.3574760655508476,
-     "probabilite": 0.3772278117150625,
-     "calibree": true,
-     "edv": 9.4,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
      "marche": "home_under_0_5",
      "libelle": "Domicile marque moins de 0,5 but",
-     "cote": 2.9,
+     "cote": 2.96,
      "probabilite_brute": 0.35747606555084754,
      "probabilite": 0.3772278117150624,
      "calibree": true,
-     "edv": 9.4,
+     "edv": 11.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -639,13 +352,29 @@
      ]
     },
     {
-     "marche": "btts_no",
-     "libelle": "Les deux équipes ne marquent pas toutes les deux",
-     "cote": 2.16,
-     "probabilite_brute": 0.4725768517403366,
-     "probabilite": 0.4710752209183541,
+     "marche": "clean_away",
+     "libelle": "Extérieur n'encaisse pas",
+     "cote": 2.95,
+     "probabilite_brute": 0.3574760655508476,
+     "probabilite": 0.3772278117150625,
      "calibree": true,
-     "edv": 1.8,
+     "edv": 11.3,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_-2_2",
+     "libelle": "Handicap 3 choix Domicile +2 (2) : Extérieur gagne par 3 buts ou plus",
+     "cote": 7.2,
+     "probabilite_brute": 0.13041549654685752,
+     "probabilite": 0.14510471508835662,
+     "calibree": true,
+     "edv": 4.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -657,11 +386,11 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 1.89,
+     "cote": 1.94,
      "probabilite_brute": 0.5356958373124654,
      "probabilite": 0.5370865759480442,
      "calibree": true,
-     "edv": 1.5,
+     "edv": 4.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -671,13 +400,13 @@
      ]
     },
     {
-     "marche": "under_2_5",
-     "libelle": "Moins de 2,5 buts",
-     "cote": 2.11,
-     "probabilite_brute": 0.4818719072131733,
-     "probabilite": 0.4799940927892626,
+     "marche": "handicap_-1_2",
+     "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
+     "cote": 3.45,
+     "probabilite_brute": 0.29483595748618113,
+     "probabilite": 0.2995430066342021,
      "calibree": true,
-     "edv": 1.3,
+     "edv": 3.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -805,8 +534,8 @@
    "domicile": "Keciorengucu",
    "exterieur": "Kocaelispor",
    "statut": "EVALUE",
-   "lambda_dom": 1.288,
-   "lambda_ext": 1.035,
+   "lambda_dom": 0.946,
+   "lambda_ext": 1.323,
    "n_dom": 9,
    "n_ext": 9,
    "couverture": {
@@ -814,9 +543,9 @@
     "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
-     "1x2_total_1.5",
      "1x2_total_2.5",
      "1x2_total_3.5",
+     "1x2_total_4.5",
      "dc_btts",
      "dc_total_1.5",
      "dc_total_2.5",
@@ -825,452 +554,92 @@
     ],
     "groupes_ignores_par_choix": []
    },
-   "selections": [
-    {
-     "marche": "away_under_2_5",
-     "libelle": "Extérieur marque moins de 2,5 buts",
-     "cote": 1.29,
-     "probabilite": 0.8659,
-     "edge": 0.09065902429995398,
-     "edv": 11.7,
-     "justification": "✓ Kocaelispor marque moins de 2,5 buts dans 100% de ses matchs à ce lieu ; ✓ Keciorengucu encaisse moins de 2,5 buts dans 89% de ses matchs à son lieu ; ✓ Kocaelispor marque moins de 2,5 buts dans 100% de ses matchs de la saison ; ✓ buts attendus de Kocaelispor (moyennes simples) : 1,11 ; ✓ Kocaelispor marque moins de 2,5 buts dans 6 de ses 6 derniers ; ✓ Keciorengucu encaisse moins de 2,5 buts dans 6 de ses 6 derniers",
-     "raisons_saison": [
-      "✓ Kocaelispor marque moins de 2,5 buts dans 100% de ses matchs à ce lieu",
-      "✓ Keciorengucu encaisse moins de 2,5 buts dans 89% de ses matchs à son lieu",
-      "✓ Kocaelispor marque moins de 2,5 buts dans 100% de ses matchs de la saison",
-      "✓ buts attendus de Kocaelispor (moyennes simples) : 1,11"
-     ],
-     "raisons_recent": [
-      "✓ Kocaelispor marque moins de 2,5 buts dans 6 de ses 6 derniers",
-      "✓ Keciorengucu encaisse moins de 2,5 buts dans 6 de ses 6 derniers"
-     ],
-     "indice_performance": {
-      "version": 4,
-      "indice": 2,
-      "sur": 2,
-      "niveau": "SUR",
-      "libelle": "Sûr",
-      "phrase": "Tient en moyenne et dans le pire match.",
-      "moyenne_domicile": {
-       "marque": 1.667,
-       "encaisse": 1.0
-      },
-      "moyenne_exterieur": {
-       "marque": 1.222,
-       "encaisse": 1.0
-      },
-      "pire_domicile": null,
-      "pire_exterieur": {
-       "marque": 2.0,
-       "encaisse": 2.0
-      },
-      "scenarios": [
-       {
-        "domicile": null,
-        "exterieur": "moyen",
-        "buts_domicile": null,
-        "buts_exterieur": 1.222,
-        "marge": 1.278,
-        "valide": true
-       },
-       {
-        "domicile": null,
-        "exterieur": "pire",
-        "buts_domicile": null,
-        "buts_exterieur": 2.0,
-        "marge": 0.5,
-        "valide": true
-       }
-      ]
-     },
-     "explication": {
-      "alertes": [
-       "Résultats irréguliers : dispersion 1,23."
-      ],
-      "blocs": [
-       {
-        "titre": "Données",
-        "historiques": [
-         {
-          "equipe": "Keciorengucu",
-          "domicile": true,
-          "matchs": [
-           {
-            "dom": 4,
-            "ext": 1,
-            "res": "V"
-           },
-           {
-            "dom": 2,
-            "ext": 2,
-            "res": "N"
-           },
-           {
-            "dom": 3,
-            "ext": 0,
-            "res": "V"
-           },
-           {
-            "dom": 1,
-            "ext": 1,
-            "res": "N"
-           },
-           {
-            "dom": 0,
-            "ext": 0,
-            "res": "N"
-           },
-           {
-            "dom": 2,
-            "ext": 4,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 0,
-            "res": "V"
-           },
-           {
-            "dom": 1,
-            "ext": 1,
-            "res": "N"
-           },
-           {
-            "dom": 1,
-            "ext": 0,
-            "res": "V"
-           }
-          ]
-         },
-         {
-          "equipe": "Kocaelispor",
-          "domicile": false,
-          "matchs": [
-           {
-            "dom": 2,
-            "ext": 0,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 1,
-            "ext": 0,
-            "res": "D"
-           },
-           {
-            "dom": 2,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 0,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 0,
-            "ext": 1,
-            "res": "V"
-           },
-           {
-            "dom": 2,
-            "ext": 2,
-            "res": "N"
-           },
-           {
-            "dom": 0,
-            "ext": 1,
-            "res": "V"
-           }
-          ]
-         }
-        ],
-        "lignes": [
-         "Keciorengucu à domicile (9) : 4-1, 2-2, 3-0, 1-1, 0-0, 2-4, 1-0, 1-1, 1-0 → marque 1,67, encaisse 1,00 par match.",
-         "Kocaelispor à l'extérieur (9) : 2-0, 1-2, 1-0, 2-1, 1-2, 0-2, 0-1, 2-2, 0-1 → marque 1,22, encaisse 1,00 par match.",
-         "Classement : Keciorengucu non disponible dans les données V3 ; Kocaelispor non disponible dans les données V3."
-        ]
-       },
-       {
-        "titre": "Buts attendus",
-        "lignes": [
-         "Keciorengucu — buts marqués attendus : 1,29 ; buts encaissés attendus : 1,04.",
-         "Kocaelispor — buts marqués attendus : 1,04 ; buts encaissés attendus : 1,29."
-        ]
-       },
-       {
-        "titre": "Probabilité",
-        "lignes": [
-         "Extérieur marque moins de 2,5 buts : 86,6 %.",
-         "Probabilité que l'extérieur marque au plus 2 buts, avec ses seuls buts attendus.",
-         "Scores les plus probables : 1-1 (13,1 %), 1-0 (12,6 %)."
-        ]
-       },
-       {
-        "titre": "Face à la cote",
-        "lignes": [
-         "Cote 1,29 → 77,5 % selon le bookmaker ; écart +9,1 points.",
-         "Marge = 1,29 × 0,091 = +11,7 % (seuil 5 % à cette probabilité)."
-        ]
-       },
-       {
-        "titre": "Contrôles",
-        "lignes": [
-         "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-         "Dispersion des buts : 1,23 (acceptée car probabilité ≥ 67 %).",
-         "Double contrôle « Buts extérieur - moins de 2.5 » passé : Kocaelispor marque moins de 2,5 buts dans 100% de ses matchs à ce lieu ; Keciorengucu encaisse moins de 2,5 buts dans 89% de ses matchs à son lieu ; Kocaelispor marque moins de 2,5 buts dans 100% de ses matchs de la saison ; buts attendus de Kocaelispor (moyennes simples) : 1,11 ; Kocaelispor marque moins de 2,5 buts dans 6 de ses 6 derniers ; Keciorengucu encaisse moins de 2,5 buts dans 6 de ses 6 derniers.",
-         "9 matchs au même lieu : échantillon suffisant.",
-         "Calibration : prête."
-        ]
-       },
-       {
-        "titre": "Pourquoi ce marché",
-        "lignes": [
-         "Probabilité estimée : 86,6 %, contre 77,5 % selon la cote (écart de +9,1 points).",
-         "Marge estimée : +11,7 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
-        ]
-       },
-       {
-        "titre": "Indice de performance",
-        "lignes": [
-         "Indice : Sûr. Tient en moyenne et dans le pire match.",
-         "Ce marché ne dépend que d'une équipe : 2 scénarios (moyen et pire de cette équipe), l'autre équipe n'entre pas.",
-         "Kocaelispor à l'extérieur : moyenne simple 1,22 marqué(s) et 1,00 encaissé(s) ; pire score 2-2.",
-         "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-         "Kocaelispor moyen : 1,22 → marge +1,28 but : validé.",
-         "Kocaelispor pire : 2,00 → marge +0,50 but : validé.",
-         "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
-        ]
-       }
-      ]
-     }
-    }
-   ],
+   "selections": [],
    "apercu_non_calibre": [],
-   "alternatives_indice": [
-    {
-     "marche": "handicap3_domicile_2_1",
-     "marche_moteur": "handicap_-2_1",
-     "libelle": "Handicap 3 choix Keciorengucu +2 (1) : Keciorengucu ne perd pas par 2 buts ou plus",
-     "cote": 1.31,
-     "probabilite": 0.8415011000132773,
-     "indice_performance": {
-      "version": 4,
-      "indice": 3,
-      "sur": 4,
-      "niveau": "RECOMMANDE",
-      "libelle": "Recommandé",
-      "phrase": "Validé dans 3 scénarios sur 4.",
-      "moyenne_domicile": {
-       "marque": 1.667,
-       "encaisse": 1.0
-      },
-      "moyenne_exterieur": {
-       "marque": 1.222,
-       "encaisse": 1.0
-      },
-      "pire_domicile": {
-       "marque": 2.0,
-       "encaisse": 4.0
-      },
-      "pire_exterieur": {
-       "marque": 2.0,
-       "encaisse": 0.0
-      },
-      "scenarios": [
-       {
-        "domicile": "moyen",
-        "exterieur": "moyen",
-        "buts_domicile": 1.333,
-        "buts_exterieur": 1.111,
-        "marge": 1.722,
-        "valide": true
-       },
-       {
-        "domicile": "pire",
-        "exterieur": "moyen",
-        "buts_domicile": 1.5,
-        "buts_exterieur": 2.611,
-        "marge": 0.389,
-        "valide": true
-       },
-       {
-        "domicile": "moyen",
-        "exterieur": "pire",
-        "buts_domicile": 0.833,
-        "buts_exterieur": 1.5,
-        "marge": 0.833,
-        "valide": true
-       },
-       {
-        "domicile": "pire",
-        "exterieur": "pire",
-        "buts_domicile": 1.0,
-        "buts_exterieur": 3.0,
-        "marge": -0.5,
-        "valide": false
-       }
-      ]
-     }
-    },
-    {
-     "marche": "handicap_domicile_1.5",
-     "marche_moteur": "handicap_-1.5_1",
-     "libelle": "Handicap Keciorengucu +1,5 : Keciorengucu ne perd pas par 2 buts ou plus",
-     "cote": 1.3,
-     "probabilite": 0.8415011000132773,
-     "indice_performance": {
-      "version": 4,
-      "indice": 3,
-      "sur": 4,
-      "niveau": "RECOMMANDE",
-      "libelle": "Recommandé",
-      "phrase": "Validé dans 3 scénarios sur 4.",
-      "moyenne_domicile": {
-       "marque": 1.667,
-       "encaisse": 1.0
-      },
-      "moyenne_exterieur": {
-       "marque": 1.222,
-       "encaisse": 1.0
-      },
-      "pire_domicile": {
-       "marque": 2.0,
-       "encaisse": 4.0
-      },
-      "pire_exterieur": {
-       "marque": 2.0,
-       "encaisse": 0.0
-      },
-      "scenarios": [
-       {
-        "domicile": "moyen",
-        "exterieur": "moyen",
-        "buts_domicile": 1.333,
-        "buts_exterieur": 1.111,
-        "marge": 1.722,
-        "valide": true
-       },
-       {
-        "domicile": "pire",
-        "exterieur": "moyen",
-        "buts_domicile": 1.5,
-        "buts_exterieur": 2.611,
-        "marge": 0.389,
-        "valide": true
-       },
-       {
-        "domicile": "moyen",
-        "exterieur": "pire",
-        "buts_domicile": 0.833,
-        "buts_exterieur": 1.5,
-        "marge": 0.833,
-        "valide": true
-       },
-       {
-        "domicile": "pire",
-        "exterieur": "pire",
-        "buts_domicile": 1.0,
-        "buts_exterieur": 3.0,
-        "marge": -0.5,
-        "valide": false
-       }
-      ]
-     }
-    }
-   ],
+   "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "score_3_0",
-     "libelle": "Score exact 3-0",
-     "cote": 40.0,
-     "probabilite_brute": 0.034868811123552765,
-     "probabilite": 0.044457373207719475,
+     "marche": "exact_goals_0",
+     "libelle": "Exactement 0 buts",
+     "cote": 14.78,
+     "probabilite_brute": 0.10348462420268952,
+     "probabilite": 0.11710105668655299,
      "calibree": true,
-     "edv": 77.8,
+     "edv": 73.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "under_1_5",
+     "libelle": "Moins de 1,5 buts",
+     "cote": 4.4,
+     "probabilite_brute": 0.3382221333737431,
+     "probabilite": 0.3493955916185139,
+     "calibree": true,
+     "edv": 53.7,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_0_0",
+     "libelle": "Score exact 0-0",
+     "cote": 11.2,
+     "probabilite_brute": 0.10348462420268952,
+     "probabilite": 0.11710105668655299,
+     "calibree": true,
+     "edv": 31.2,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
      "marche": "away_under_0_5",
      "libelle": "Extérieur marque moins de 0,5 but",
-     "cote": 4.7,
-     "probabilite_brute": 0.35518784764309363,
-     "probabilite": 0.3745909107792055,
+     "cote": 4.82,
+     "probabilite_brute": 0.26643136436147674,
+     "probabilite": 0.2719856856242873,
      "calibree": true,
-     "edv": 76.1,
+     "edv": 31.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
-     "marche": "clean_home",
-     "libelle": "Domicile n'encaisse pas",
-     "cote": 4.66,
-     "probabilite_brute": 0.3551878476430936,
-     "probabilite": 0.3745909107792054,
+     "marche": "under_2_5",
+     "libelle": "Moins de 2,5 buts",
+     "cote": 2.2,
+     "probabilite_brute": 0.6044534630827143,
+     "probabilite": 0.594500408455121,
      "calibree": true,
-     "edv": 74.6,
+     "edv": 30.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "exact_goals_0",
-     "libelle": "Exactement 0 buts",
-     "cote": 14.78,
-     "probabilite_brute": 0.09801032542724147,
-     "probabilite": 0.10960446862857351,
-     "calibree": true,
-     "edv": 62.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "handicap_1_1",
-     "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
-     "cote": 7.91,
-     "probabilite_brute": 0.1911449442862288,
-     "probabilite": 0.1990622862898874,
-     "calibree": true,
-     "edv": 57.5,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     }
@@ -1293,9 +662,9 @@
     "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
-     "1x2_total_1.5",
      "1x2_total_2.5",
      "1x2_total_3.5",
+     "1x2_total_4.5",
      "dc_btts",
      "dc_total_1.5",
      "dc_total_2.5",
@@ -1311,11 +680,11 @@
     {
      "marche": "score_4_2",
      "libelle": "Score exact 4-2",
-     "cote": 84.17,
+     "cote": 83.33,
      "probabilite_brute": 0.014539346607007448,
      "probabilite": 0.021348721676995086,
      "calibree": true,
-     "edv": 79.7,
+     "edv": 77.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -1345,11 +714,11 @@
     {
      "marche": "handicap_1_1",
      "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
-     "cote": 8.2,
+     "cote": 7.8,
      "probabilite_brute": 0.16375064481675763,
      "probabilite": 0.1762145429870285,
      "calibree": true,
-     "edv": 44.5,
+     "edv": 37.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -1379,11 +748,11 @@
     {
      "marche": "home_over_2_5",
      "libelle": "Domicile marque plus de 2,5 buts",
-     "cote": 5.91,
+     "cote": 5.87,
      "probabilite_brute": 0.21358324251110644,
      "probabilite": 0.22374751554774241,
      "calibree": true,
-     "edv": 32.2,
+     "edv": 31.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -1984,8 +1353,8 @@
    "n_dom": 7,
    "n_ext": 9,
    "couverture": {
-    "issues_betpawa": 139,
-    "marches_cotes_calcules": 85,
+    "issues_betpawa": 141,
+    "marches_cotes_calcules": 87,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -2103,8 +1472,8 @@
    "n_dom": 6,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 104,
-    "marches_cotes_calcules": 74,
+    "issues_betpawa": 106,
+    "marches_cotes_calcules": 76,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -2183,13 +1552,13 @@
      ]
     },
     {
-     "marche": "home_over_1_5",
-     "libelle": "Domicile marque plus de 1,5 but",
-     "cote": 2.87,
-     "probabilite_brute": 0.4110620693694531,
-     "probabilite": 0.4181247177681074,
+     "marche": "handicap_1.5_1",
+     "libelle": "Handicap Domicile −1,5 : Domicile gagne par 2 buts ou plus",
+     "cote": 6.14,
+     "probabilite_brute": 0.19119045391093276,
+     "probabilite": 0.19910823383973708,
      "calibree": true,
-     "edv": 20.0,
+     "edv": 22.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2213,8 +1582,8 @@
    "n_dom": 9,
    "n_ext": 7,
    "couverture": {
-    "issues_betpawa": 104,
-    "marches_cotes_calcules": 74,
+    "issues_betpawa": 106,
+    "marches_cotes_calcules": 76,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_1.5",
@@ -2329,97 +1698,109 @@
    "domicile": "Trabzonspor",
    "exterieur": "Sebat Spor",
    "statut": "EVALUE",
-   "lambda_dom": 2.435,
-   "lambda_ext": 0.7,
+   "lambda_dom": 4.536,
+   "lambda_ext": 0.474,
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
-    "issues_betpawa": 5,
-    "marches_cotes_calcules": 5,
-    "groupes_non_lus": [],
-    "groupes_ignores_par_choix": []
+    "issues_betpawa": 135,
+    "marches_cotes_calcules": 75,
+    "groupes_non_lus": [
+     "1x2_btts",
+     "1x2_total_2.5",
+     "1x2_total_3.5",
+     "1x2_total_4.5",
+     "dc_btts",
+     "dc_total_1.5",
+     "dc_total_2.5",
+     "dc_total_3.5",
+     "dc_total_4.5"
+    ],
+    "groupes_ignores_par_choix": [
+     "handicap_3issues_-3",
+     "handicap_3issues_-4"
+    ]
    },
    "selections": [],
    "apercu_non_calibre": [],
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "1x2_2",
-     "libelle": "Victoire extérieur",
-     "cote": 14.31,
-     "probabilite_brute": 0.08758267195130996,
-     "probabilite": 0.10238678542584341,
+     "marche": "handicap_3.5_1",
+     "libelle": "Handicap Domicile −3,5 : Domicile gagne par 4 buts ou plus",
+     "cote": 2.36,
+     "probabilite_brute": 0.5760897265308333,
+     "probabilite": 0.5785638810932076,
      "calibree": true,
-     "edv": 46.5,
+     "edv": 36.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
-     "marche": "1x2_X",
-     "libelle": "Match nul",
-     "cote": 8.59,
-     "probabilite_brute": 0.15593800385234352,
-     "probabilite": 0.1692715863292264,
+     "marche": "handicap_2_1",
+     "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
+     "cote": 1.66,
+     "probabilite_brute": 0.7493293460975877,
+     "probabilite": 0.7280347302294016,
      "calibree": true,
-     "edv": 45.4,
+     "edv": 20.9,
      "raisons": [
-      "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
-     "marche": "under_4_5",
-     "libelle": "Moins de 4,5 buts",
-     "cote": 1.74,
-     "probabilite_brute": 0.7920247911980596,
-     "probabilite": 0.7647035204049841,
+     "marche": "away_under_0_5",
+     "libelle": "Extérieur marque moins de 0,5 but",
+     "cote": 1.97,
+     "probabilite_brute": 0.622461142627149,
+     "probabilite": 0.607175671726398,
      "calibree": true,
-     "edv": 33.1,
-     "raisons": [
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE"
-     ]
-    },
-    {
-     "marche": "1x2_1",
-     "libelle": "Victoire domicile",
-     "cote": 1.11,
-     "probabilite_brute": 0.7564793241963464,
-     "probabilite": 0.7321795094116414,
-     "calibree": true,
-     "edv": -18.7,
+     "edv": 19.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "EDV_INSUFFISANTE",
       "JUSTIFICATION_INSUFFISANTE",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
-     "marche": "over_4_5",
-     "libelle": "Plus de 4,5 buts",
-     "cote": 1.98,
-     "probabilite_brute": 0.20797520880194045,
-     "probabilite": 0.2106181067316627,
+     "marche": "handicap_2.5_1",
+     "libelle": "Handicap Domicile −2,5 : Domicile gagne par 3 buts ou plus",
+     "cote": 1.64,
+     "probabilite_brute": 0.7493293460975877,
+     "probabilite": 0.7280347302294016,
      "calibree": true,
-     "edv": -58.3,
+     "edv": 19.4,
+     "raisons": [
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "clean_home",
+     "libelle": "Domicile n'encaisse pas",
+     "cote": 1.96,
+     "probabilite_brute": 0.622461142627149,
+     "probabilite": 0.607175671726398,
+     "calibree": true,
+     "edv": 19.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     }
@@ -2784,8 +2165,8 @@
    "domicile": "H Azor",
    "exterieur": "M Kiryat Gat",
    "statut": "EVALUE",
-   "lambda_dom": 1.492,
-   "lambda_ext": 1.19,
+   "lambda_dom": 1.107,
+   "lambda_ext": 1.589,
    "n_dom": 8,
    "n_ext": 9,
    "couverture": {
@@ -2805,13 +2186,13 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "score_3_0",
-     "libelle": "Score exact 3-0",
-     "cote": 57.14,
-     "probabilite_brute": 0.03787683713285812,
-     "probabilite": 0.04995202727904179,
+     "marche": "1x2_1",
+     "libelle": "Victoire domicile",
+     "cote": 4.75,
+     "probabilite_brute": 0.26513714806008,
+     "probabilite": 0.27095862815385857,
      "calibree": true,
-     "edv": 185.4,
+     "edv": 28.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2822,13 +2203,13 @@
      ]
     },
     {
-     "marche": "1x2_1",
-     "libelle": "Victoire domicile",
-     "cote": 4.75,
-     "probabilite_brute": 0.4416488403823045,
-     "probabilite": 0.44893312760869897,
+     "marche": "score_3_0",
+     "libelle": "Score exact 3-0",
+     "cote": 57.14,
+     "probabilite_brute": 0.015264994560390023,
+     "probabilite": 0.022177060025183437,
      "calibree": true,
-     "edv": 113.2,
+     "edv": 26.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2842,10 +2223,10 @@
      "marche": "score_3_1",
      "libelle": "Score exact 3-1",
      "cote": 32.14,
-     "probabilite_brute": 0.04506372417857991,
-     "probabilite": 0.0571673242978359,
+     "probabilite_brute": 0.024250031244653775,
+     "probabilite": 0.03525744412359868,
      "calibree": true,
-     "edv": 83.7,
+     "edv": 13.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2859,10 +2240,10 @@
      "marche": "handicap_0.5_1",
      "libelle": "Handicap Domicile −0,5 : Domicile gagne",
      "cote": 4.05,
-     "probabilite_brute": 0.4416488403823045,
-     "probabilite": 0.44893312760869897,
+     "probabilite_brute": 0.26513714806008,
+     "probabilite": 0.27095862815385857,
      "calibree": true,
-     "edv": 81.8,
+     "edv": 9.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2873,13 +2254,13 @@
      ]
     },
     {
-     "marche": "score_4_1",
-     "libelle": "Score exact 4-1",
-     "cote": 72.14,
-     "probabilite_brute": 0.01680581622500316,
-     "probabilite": 0.0234879638930496,
+     "marche": "handicap_-0.5_1",
+     "libelle": "Handicap Domicile +0,5 : Domicile ne perd pas",
+     "cote": 2.03,
+     "probabilite_brute": 0.5149345947829247,
+     "probabilite": 0.5169607229780927,
      "calibree": true,
-     "edv": 69.4,
+     "edv": 4.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -2899,8 +2280,8 @@
    "domicile": "Ironi Nesher",
    "exterieur": "Bnei Raina",
    "statut": "EVALUE",
-   "lambda_dom": 2.324,
-   "lambda_ext": 1.132,
+   "lambda_dom": 1.817,
+   "lambda_ext": 1.433,
    "n_dom": 7,
    "n_ext": 8,
    "couverture": {
@@ -2920,36 +2301,19 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "score_4_0",
-     "libelle": "Score exact 4-0",
-     "cote": 72.14,
-     "probabilite_brute": 0.03834962596779393,
-     "probabilite": 0.04998381094331652,
-     "calibree": true,
-     "edv": 260.6,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
      "marche": "score_4_1",
      "libelle": "Score exact 4-1",
      "cote": 64.29,
-     "probabilite_brute": 0.04341986832358082,
-     "probabilite": 0.053883502416396806,
+     "probabilite_brute": 0.025229693519759143,
+     "probabilite": 0.03629697796711446,
      "calibree": true,
-     "edv": 246.4,
+     "edv": 133.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
@@ -2957,16 +2321,16 @@
      "marche": "score_3_0",
      "libelle": "Score exact 3-0",
      "cote": 42.86,
-     "probabilite_brute": 0.06600254343694108,
-     "probabilite": 0.07778928508718046,
+     "probabilite_brute": 0.03876245763508396,
+     "probabilite": 0.05001156393185082,
      "calibree": true,
-     "edv": 233.4,
+     "edv": 114.3,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
@@ -2974,32 +2338,50 @@
      "marche": "1x2_1",
      "libelle": "Victoire domicile",
      "cote": 3.99,
-     "probabilite_brute": 0.6398656707053411,
-     "probabilite": 0.6177273285706353,
+     "probabilite_brute": 0.46702642639340247,
+     "probabilite": 0.46594649505169855,
      "calibree": true,
-     "edv": 146.5,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "home_over_2_5",
-     "libelle": "Domicile marque plus de 2,5 buts",
-     "cote": 5.55,
-     "probabilite_brute": 0.4103491976675281,
-     "probabilite": 0.4179594044595109,
-     "calibree": true,
-     "edv": 132.0,
+     "edv": 85.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_4_0",
+     "libelle": "Score exact 4-0",
+     "cote": 72.14,
+     "probabilite_brute": 0.017606247592501095,
+     "probabilite": 0.024015568603086644,
+     "calibree": true,
+     "edv": 73.2,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_0.5_1",
+     "libelle": "Handicap Domicile −0,5 : Domicile gagne",
+     "cote": 3.47,
+     "probabilite_brute": 0.46702642639340247,
+     "probabilite": 0.46594649505169855,
+     "calibree": true,
+     "edv": 61.7,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     }
@@ -3013,108 +2395,50 @@
    "domicile": "Besiktas",
    "exterieur": "Eskisehirspor",
    "statut": "EVALUE",
-   "lambda_dom": 1.903,
-   "lambda_ext": 1.419,
+   "lambda_dom": 4.864,
+   "lambda_ext": 0.677,
    "n_dom": 9,
    "n_ext": 9,
    "couverture": {
-    "issues_betpawa": 85,
-    "marches_cotes_calcules": 55,
-    "groupes_non_lus": [
-     "dc_total_1.5",
-     "dc_total_2.5",
-     "dc_total_3.5",
-     "dc_total_4.5"
-    ],
-    "groupes_ignores_par_choix": [
-     "handicap_3issues_-3",
-     "handicap_3issues_-4"
-    ]
+    "issues_betpawa": 2,
+    "marches_cotes_calcules": 2,
+    "groupes_non_lus": [],
+    "groupes_ignores_par_choix": []
    },
    "selections": [],
    "apercu_non_calibre": [],
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "score_1_2",
-     "libelle": "Score exact 1-2",
-     "cote": 80.8,
-     "probabilite_brute": 0.06913018364447078,
-     "probabilite": 0.08364064981969108,
+     "marche": "over_4_5",
+     "libelle": "Plus de 4,5 buts",
+     "cote": 1.65,
+     "probabilite_brute": 0.6483691292900358,
+     "probabilite": 0.6286957044510262,
      "calibree": true,
-     "edv": 575.8,
+     "edv": 3.7,
+     "raisons": [
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "EDV_INSUFFISANTE",
+      "JUSTIFICATION_INSUFFISANTE",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "under_4_5",
+     "libelle": "Moins de 4,5 buts",
+     "cote": 2.11,
+     "probabilite_brute": 0.35163087070996424,
+     "probabilite": 0.3704919148872465,
+     "calibree": true,
+     "edv": -21.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_0_1",
-     "libelle": "Score exact 0-1",
-     "cote": 80.8,
-     "probabilite_brute": 0.05119949206786319,
-     "probabilite": 0.06858008660455261,
-     "calibree": true,
-     "edv": 454.1,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_0_2",
-     "libelle": "Score exact 0-2",
-     "cote": 80.8,
-     "probabilite_brute": 0.03632773953953844,
-     "probabilite": 0.04726691376096321,
-     "calibree": true,
-     "edv": 281.9,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "handicap_2_2",
-     "libelle": "Handicap 3 choix Domicile −2 (2) : Extérieur ne perd pas par 2 buts ou plus",
-     "cote": 5.14,
-     "probabilite_brute": 0.7244624074187189,
-     "probabilite": 0.7076487673772179,
-     "calibree": true,
-     "edv": 263.7,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_1_3",
-     "libelle": "Score exact 1-3",
-     "cote": 80.8,
-     "probabilite_brute": 0.03270010703007357,
-     "probabilite": 0.042241312568024166,
-     "calibree": true,
-     "edv": 241.3,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     }
@@ -4143,13 +3467,13 @@
    "domicile": "Kafr Qasim",
    "exterieur": "M. Petah Tikva",
    "statut": "EVALUE",
-   "lambda_dom": 1.601,
-   "lambda_ext": 1.164,
+   "lambda_dom": 1.244,
+   "lambda_ext": 1.509,
    "n_dom": 8,
    "n_ext": 7,
    "couverture": {
-    "issues_betpawa": 102,
-    "marches_cotes_calcules": 72,
+    "issues_betpawa": 104,
+    "marches_cotes_calcules": 74,
     "groupes_non_lus": [
      "1x2_btts",
      "1x2_total_2.5",
@@ -4159,252 +3483,18 @@
     ],
     "groupes_ignores_par_choix": []
    },
-   "selections": [
-    {
-     "marche": "handicap_-1.5_1",
-     "libelle": "Handicap Domicile +1,5 : Domicile ne perd pas par 2 buts ou plus",
-     "cote": 1.46,
-     "probabilite": 0.8432,
-     "edge": 0.15827687034817595,
-     "edv": 23.1,
-     "justification": "✓ Kafr Qasim perd par 2 buts ou plus dans 12% de ses matchs à ce lieu ; ✓ M. Petah Tikva gagne par 2 buts ou plus dans 0% de ses matchs à son lieu ; ✓ écart de buts attendu en faveur de M. Petah Tikva (moyennes simples) : -0,34 ; ✓ Kafr Qasim : 1 défaite par 2 buts ou plus sur ses 6 derniers ; ✓ M. Petah Tikva : 1 victoire par 2 buts ou plus sur ses 6 derniers",
-     "raisons_saison": [
-      "✓ Kafr Qasim perd par 2 buts ou plus dans 12% de ses matchs à ce lieu",
-      "✓ M. Petah Tikva gagne par 2 buts ou plus dans 0% de ses matchs à son lieu",
-      "✓ écart de buts attendu en faveur de M. Petah Tikva (moyennes simples) : -0,34"
-     ],
-     "raisons_recent": [
-      "✓ Kafr Qasim : 1 défaite par 2 buts ou plus sur ses 6 derniers",
-      "✓ M. Petah Tikva : 1 victoire par 2 buts ou plus sur ses 6 derniers"
-     ],
-     "indice_performance": {
-      "version": 4,
-      "indice": 3,
-      "sur": 4,
-      "niveau": "RECOMMANDE",
-      "libelle": "Recommandé",
-      "phrase": "Validé dans 3 scénarios sur 4.",
-      "moyenne_domicile": {
-       "marque": 1.375,
-       "encaisse": 1.125
-      },
-      "moyenne_exterieur": {
-       "marque": 1.286,
-       "encaisse": 1.714
-      },
-      "pire_domicile": {
-       "marque": 1.0,
-       "encaisse": 3.0
-      },
-      "pire_exterieur": {
-       "marque": 2.0,
-       "encaisse": 1.0
-      },
-      "scenarios": [
-       {
-        "domicile": "moyen",
-        "exterieur": "moyen",
-        "buts_domicile": 1.545,
-        "buts_exterieur": 1.205,
-        "marge": 1.839,
-        "valide": true
-       },
-       {
-        "domicile": "pire",
-        "exterieur": "moyen",
-        "buts_domicile": 1.357,
-        "buts_exterieur": 2.143,
-        "marge": 0.714,
-        "valide": true
-       },
-       {
-        "domicile": "moyen",
-        "exterieur": "pire",
-        "buts_domicile": 1.188,
-        "buts_exterieur": 1.562,
-        "marge": 1.125,
-        "valide": true
-       },
-       {
-        "domicile": "pire",
-        "exterieur": "pire",
-        "buts_domicile": 1.0,
-        "buts_exterieur": 2.5,
-        "marge": 0.0,
-        "valide": false
-       }
-      ]
-     },
-     "explication": {
-      "alertes": [
-       "Écart inhabituel avec le marché : +15,8 points."
-      ],
-      "blocs": [
-       {
-        "titre": "Données",
-        "historiques": [
-         {
-          "equipe": "Kafr Qasim",
-          "domicile": true,
-          "matchs": [
-           {
-            "dom": 4,
-            "ext": 0,
-            "res": "V"
-           },
-           {
-            "dom": 0,
-            "ext": 0,
-            "res": "N"
-           },
-           {
-            "dom": 4,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 0,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 0,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 3,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 1,
-            "res": "N"
-           },
-           {
-            "dom": 1,
-            "ext": 1,
-            "res": "N"
-           }
-          ]
-         },
-         {
-          "equipe": "M. Petah Tikva",
-          "domicile": false,
-          "matchs": [
-           {
-            "dom": 1,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 3,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 2,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 2,
-            "ext": 2,
-            "res": "N"
-           },
-           {
-            "dom": 3,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 0,
-            "ext": 0,
-            "res": "N"
-           }
-          ]
-         }
-        ],
-        "lignes": [
-         "Kafr Qasim à domicile (8) : 4-0, 0-0, 4-2, 0-1, 0-1, 1-3, 1-1, 1-1 → marque 1,38, encaisse 1,12 par match.",
-         "M. Petah Tikva à l'extérieur (7) : 1-2, 3-1, 2-1, 1-2, 2-2, 3-1, 0-0 → marque 1,29, encaisse 1,71 par match.",
-         "Classement : Kafr Qasim non disponible dans les données V3 ; M. Petah Tikva non disponible dans les données V3."
-        ]
-       },
-       {
-        "titre": "Buts attendus",
-        "lignes": [
-         "Kafr Qasim — buts marqués attendus : 1,60 ; buts encaissés attendus : 1,16.",
-         "M. Petah Tikva — buts marqués attendus : 1,16 ; buts encaissés attendus : 1,60."
-        ]
-       },
-       {
-        "titre": "Probabilité",
-        "lignes": [
-         "Handicap Domicile +1,5 : Domicile ne perd pas par 2 buts ou plus : 84,3 %.",
-         "Somme des scores où buts domicile + 1,5 > buts extérieur.",
-         "Scores les plus probables : 1-1 (11,7 %), 1-0 (10,1 %)."
-        ]
-       },
-       {
-        "titre": "Face à la cote",
-        "lignes": [
-         "Cote 1,46 → 68,5 % selon le bookmaker ; écart +15,8 points.",
-         "Marge = 1,46 × 0,158 = +23,1 % (seuil 5 % à cette probabilité)."
-        ]
-       },
-       {
-        "titre": "Contrôles",
-        "lignes": [
-         "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-         "Dispersion des buts : 1,14 (accepté).",
-         "Double contrôle « Handicap domicile +1.5 » passé : Kafr Qasim perd par 2 buts ou plus dans 12% de ses matchs à ce lieu ; M. Petah Tikva gagne par 2 buts ou plus dans 0% de ses matchs à son lieu ; écart de buts attendu en faveur de M. Petah Tikva (moyennes simples) : -0,34 ; Kafr Qasim : 1 défaite par 2 buts ou plus sur ses 6 derniers ; M. Petah Tikva : 1 victoire par 2 buts ou plus sur ses 6 derniers.",
-         "7 matchs au même lieu : échantillon suffisant.",
-         "Calibration : prête."
-        ]
-       },
-       {
-        "titre": "Pourquoi ce marché",
-        "lignes": [
-         "Probabilité estimée : 84,3 %, contre 68,5 % selon la cote (écart de +15,8 points).",
-         "Marge estimée : +23,1 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « résultat »."
-        ]
-       },
-       {
-        "titre": "Indice de performance",
-        "lignes": [
-         "Indice 3/4 : Recommandé. Le marché est validé dans 3 scénarios sur 4.",
-         "Kafr Qasim à domicile : moyenne simple 1,38 marqué(s) et 1,12 encaissé(s) ; pire score 1-3.",
-         "M. Petah Tikva à l'extérieur : moyenne simple 1,29 marqué(s) et 1,71 encaissé(s) ; pire score 1-2.",
-         "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-         "Kafr Qasim moyen : 1,54 / M. Petah Tikva moyen : 1,21 (total 2,75) → marge +1,84 but : validé.",
-         "Kafr Qasim pire : 1,36 / M. Petah Tikva moyen : 2,14 (total 3,50) → marge +0,71 but : validé.",
-         "Kafr Qasim moyen : 1,19 / M. Petah Tikva pire : 1,56 (total 2,75) → marge +1,12 but : validé.",
-         "Kafr Qasim pire : 1,00 / M. Petah Tikva pire : 2,50 (total 3,50) → marge +0,00 but : non validé.",
-         "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
-        ]
-       }
-      ]
-     }
-    }
-   ],
+   "selections": [],
    "apercu_non_calibre": [],
    "alternatives_indice": [],
    "candidats": [
     {
      "marche": "score_3_0",
      "libelle": "Score exact 3-0",
-     "cote": 71.43,
-     "probabilite_brute": 0.04310106642459353,
-     "probabilite": 0.053589603264296515,
+     "cote": 64.29,
+     "probabilite_brute": 0.020456559755197567,
+     "probabilite": 0.031337931622586794,
      "calibree": true,
-     "edv": 282.8,
+     "edv": 101.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4416,43 +3506,11 @@
     {
      "marche": "1x2_1",
      "libelle": "Victoire domicile",
-     "cote": 5.31,
-     "probabilite_brute": 0.47516585636922815,
-     "probabilite": 0.47346752316171664,
+     "cote": 5.29,
+     "probabilite_brute": 0.3133210821127772,
+     "probabilite": 0.322753635844296,
      "calibree": true,
-     "edv": 151.4,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_3_1",
-     "libelle": "Score exact 3-1",
-     "cote": 32.14,
-     "probabilite_brute": 0.050153968203163375,
-     "probabilite": 0.0681658064022886,
-     "calibree": true,
-     "edv": 119.1,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_4_1",
-     "libelle": "Score exact 4-1",
-     "cote": 72.14,
-     "probabilite_brute": 0.020078474139246214,
-     "probabilite": 0.028924318541227387,
-     "calibree": true,
-     "edv": 108.7,
+     "edv": 70.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4465,10 +3523,42 @@
      "marche": "score_2_0",
      "libelle": "Score exact 2-0",
      "cote": 21.43,
-     "probabilite_brute": 0.0807465310856031,
-     "probabilite": 0.09336117386760837,
+     "probabilite_brute": 0.0493149208384227,
+     "probabilite": 0.06775750219732933,
      "calibree": true,
-     "edv": 100.1,
+     "edv": 45.2,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_0.5_1",
+     "libelle": "Handicap Domicile −0,5 : Domicile gagne",
+     "cote": 4.26,
+     "probabilite_brute": 0.3133210821127772,
+     "probabilite": 0.322753635844296,
+     "calibree": true,
+     "edv": 37.5,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_3_1",
+     "libelle": "Score exact 3-1",
+     "cote": 32.14,
+     "probabilite_brute": 0.030875400178215127,
+     "probabilite": 0.041083407113670985,
+     "calibree": true,
+     "edv": 32.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4487,8 +3577,8 @@
    "domicile": "Kiryat Yam SC",
    "exterieur": "Ironi K. Shmona",
    "statut": "EVALUE",
-   "lambda_dom": 2.171,
-   "lambda_ext": 0.727,
+   "lambda_dom": 1.613,
+   "lambda_ext": 0.919,
    "n_dom": 8,
    "n_ext": 8,
    "couverture": {
@@ -4503,281 +3593,41 @@
     ],
     "groupes_ignores_par_choix": []
    },
-   "selections": [
-    {
-     "marche": "handicap_-1.5_1",
-     "libelle": "Handicap Domicile +1,5 : Domicile ne perd pas par 2 buts ou plus",
-     "cote": 1.3,
-     "probabilite": 0.9052,
-     "edge": 0.1359504509973487,
-     "edv": 17.7,
-     "justification": "✓ Kiryat Yam SC perd par 2 buts ou plus dans 0% de ses matchs à ce lieu ; ✓ Ironi K. Shmona gagne par 2 buts ou plus dans 12% de ses matchs à son lieu ; ✓ écart de buts attendu en faveur de Ironi K. Shmona (moyennes simples) : -1,19 ; ✓ Kiryat Yam SC : 1 défaite par 2 buts ou plus sur ses 6 derniers ; ✓ Ironi K. Shmona : 2 victoires par 2 buts ou plus sur ses 6 derniers",
-     "raisons_saison": [
-      "✓ Kiryat Yam SC perd par 2 buts ou plus dans 0% de ses matchs à ce lieu",
-      "✓ Ironi K. Shmona gagne par 2 buts ou plus dans 12% de ses matchs à son lieu",
-      "✓ écart de buts attendu en faveur de Ironi K. Shmona (moyennes simples) : -1,19"
-     ],
-     "raisons_recent": [
-      "✓ Kiryat Yam SC : 1 défaite par 2 buts ou plus sur ses 6 derniers",
-      "✓ Ironi K. Shmona : 2 victoires par 2 buts ou plus sur ses 6 derniers"
-     ],
-     "indice_performance": {
-      "version": 4,
-      "indice": 3,
-      "sur": 4,
-      "niveau": "RECOMMANDE",
-      "libelle": "Recommandé",
-      "phrase": "Validé dans 3 scénarios sur 4.",
-      "moyenne_domicile": {
-       "marque": 2.75,
-       "encaisse": 0.875
-      },
-      "moyenne_exterieur": {
-       "marque": 0.75,
-       "encaisse": 1.25
-      },
-      "pire_domicile": {
-       "marque": 0.0,
-       "encaisse": 1.0
-      },
-      "pire_exterieur": {
-       "marque": 2.0,
-       "encaisse": 0.0
-      },
-      "scenarios": [
-       {
-        "domicile": "moyen",
-        "exterieur": "moyen",
-        "buts_domicile": 2.0,
-        "buts_exterieur": 0.812,
-        "marge": 2.688,
-        "valide": true
-       },
-       {
-        "domicile": "pire",
-        "exterieur": "moyen",
-        "buts_domicile": 0.625,
-        "buts_exterieur": 0.875,
-        "marge": 1.25,
-        "valide": true
-       },
-       {
-        "domicile": "moyen",
-        "exterieur": "pire",
-        "buts_domicile": 1.375,
-        "buts_exterieur": 1.438,
-        "marge": 1.438,
-        "valide": true
-       },
-       {
-        "domicile": "pire",
-        "exterieur": "pire",
-        "buts_domicile": 0.0,
-        "buts_exterieur": 1.5,
-        "marge": 0.0,
-        "valide": false
-       }
-      ]
-     },
-     "explication": {
-      "alertes": [
-       "Écart inhabituel avec le marché : +13,6 points.",
-       "Résultats irréguliers : dispersion 1,50."
-      ],
-      "blocs": [
-       {
-        "titre": "Données",
-        "historiques": [
-         {
-          "equipe": "Kiryat Yam SC",
-          "domicile": true,
-          "matchs": [
-           {
-            "dom": 0,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 5,
-            "ext": 0,
-            "res": "V"
-           },
-           {
-            "dom": 3,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 2,
-            "ext": 0,
-            "res": "V"
-           },
-           {
-            "dom": 2,
-            "ext": 1,
-            "res": "V"
-           },
-           {
-            "dom": 4,
-            "ext": 0,
-            "res": "V"
-           },
-           {
-            "dom": 2,
-            "ext": 0,
-            "res": "V"
-           },
-           {
-            "dom": 4,
-            "ext": 3,
-            "res": "V"
-           }
-          ]
-         },
-         {
-          "equipe": "Ironi K. Shmona",
-          "domicile": false,
-          "matchs": [
-           {
-            "dom": 2,
-            "ext": 1,
-            "res": "D"
-           },
-           {
-            "dom": 4,
-            "ext": 2,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 0,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 0,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 1,
-            "res": "N"
-           },
-           {
-            "dom": 1,
-            "ext": 0,
-            "res": "D"
-           },
-           {
-            "dom": 0,
-            "ext": 0,
-            "res": "N"
-           },
-           {
-            "dom": 0,
-            "ext": 2,
-            "res": "V"
-           }
-          ]
-         }
-        ],
-        "lignes": [
-         "Kiryat Yam SC à domicile (8) : 0-1, 5-0, 3-2, 2-0, 2-1, 4-0, 2-0, 4-3 → marque 2,75, encaisse 0,88 par match.",
-         "Ironi K. Shmona à l'extérieur (8) : 2-1, 4-2, 1-0, 1-0, 1-1, 1-0, 0-0, 0-2 → marque 0,75, encaisse 1,25 par match.",
-         "Classement : Kiryat Yam SC non disponible dans les données V3 ; Ironi K. Shmona non disponible dans les données V3."
-        ]
-       },
-       {
-        "titre": "Buts attendus",
-        "lignes": [
-         "Kiryat Yam SC — buts marqués attendus : 2,17 ; buts encaissés attendus : 0,73.",
-         "Ironi K. Shmona — buts marqués attendus : 0,73 ; buts encaissés attendus : 2,17."
-        ]
-       },
-       {
-        "titre": "Probabilité",
-        "lignes": [
-         "Handicap Domicile +1,5 : Domicile ne perd pas par 2 buts ou plus : 90,5 %.",
-         "Somme des scores où buts domicile + 1,5 > buts extérieur.",
-         "Scores les plus probables : 2-0 (13,0 %), 1-0 (12,0 %)."
-        ]
-       },
-       {
-        "titre": "Face à la cote",
-        "lignes": [
-         "Cote 1,30 → 76,9 % selon le bookmaker ; écart +13,6 points.",
-         "Marge = 1,30 × 0,136 = +17,7 % (seuil 5 % à cette probabilité)."
-        ]
-       },
-       {
-        "titre": "Contrôles",
-        "lignes": [
-         "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-         "Dispersion des buts : 1,50 (acceptée car probabilité ≥ 67 %).",
-         "Double contrôle « Handicap domicile +1.5 » passé : Kiryat Yam SC perd par 2 buts ou plus dans 0% de ses matchs à ce lieu ; Ironi K. Shmona gagne par 2 buts ou plus dans 12% de ses matchs à son lieu ; écart de buts attendu en faveur de Ironi K. Shmona (moyennes simples) : -1,19 ; Kiryat Yam SC : 1 défaite par 2 buts ou plus sur ses 6 derniers ; Ironi K. Shmona : 2 victoires par 2 buts ou plus sur ses 6 derniers.",
-         "8 matchs au même lieu : échantillon suffisant.",
-         "Calibration : prête."
-        ]
-       },
-       {
-        "titre": "Pourquoi ce marché",
-        "lignes": [
-         "Probabilité estimée : 90,5 %, contre 76,9 % selon la cote (écart de +13,6 points).",
-         "Marge estimée : +17,7 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « résultat »."
-        ]
-       },
-       {
-        "titre": "Indice de performance",
-        "lignes": [
-         "Indice 3/4 : Recommandé. Le marché est validé dans 3 scénarios sur 4.",
-         "Kiryat Yam SC à domicile : moyenne simple 2,75 marqué(s) et 0,88 encaissé(s) ; pire score 0-1.",
-         "Ironi K. Shmona à l'extérieur : moyenne simple 0,75 marqué(s) et 1,25 encaissé(s) ; pire score 0-2.",
-         "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-         "Kiryat Yam SC moyen : 2,00 / Ironi K. Shmona moyen : 0,81 (total 2,81) → marge +2,69 but : validé.",
-         "Kiryat Yam SC pire : 0,62 / Ironi K. Shmona moyen : 0,88 (total 1,50) → marge +1,25 but : validé.",
-         "Kiryat Yam SC moyen : 1,38 / Ironi K. Shmona pire : 1,44 (total 2,81) → marge +1,44 but : validé.",
-         "Kiryat Yam SC pire : 0,00 / Ironi K. Shmona pire : 1,50 (total 1,50) → marge +0,00 but : non validé.",
-         "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
-        ]
-       }
-      ]
-     }
-    }
-   ],
+   "selections": [],
    "apercu_non_calibre": [],
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "score_4_0",
-     "libelle": "Score exact 4-0",
-     "cote": 72.14,
-     "probabilite_brute": 0.05100562190251372,
-     "probabilite": 0.06850326715162028,
+     "marche": "score_3_0",
+     "libelle": "Score exact 3-0",
+     "cote": 42.86,
+     "probabilite_brute": 0.055630569329418546,
+     "probabilite": 0.071075317022504,
      "calibree": true,
-     "edv": 394.2,
+     "edv": 204.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
-     "marche": "score_3_0",
-     "libelle": "Score exact 3-0",
-     "cote": 42.86,
-     "probabilite_brute": 0.09399462411459537,
-     "probabilite": 0.10670976344641904,
+     "marche": "score_4_0",
+     "libelle": "Score exact 4-0",
+     "cote": 72.14,
+     "probabilite_brute": 0.02243251198422386,
+     "probabilite": 0.033328848085483954,
      "calibree": true,
-     "edv": 357.4,
+     "edv": 140.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
@@ -4785,16 +3635,16 @@
      "marche": "score_4_1",
      "libelle": "Score exact 4-1",
      "cote": 72.14,
-     "probabilite_brute": 0.03708927321059331,
-     "probabilite": 0.048733442007343086,
+     "probabilite_brute": 0.02060467767439821,
+     "probabilite": 0.031479901686456,
      "calibree": true,
-     "edv": 251.6,
+     "edv": 127.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
@@ -4802,29 +3652,33 @@
      "marche": "1x2_1",
      "libelle": "Victoire domicile",
      "cote": 3.96,
-     "probabilite_brute": 0.7054317460674614,
-     "probabilite": 0.6928366621701108,
+     "probabilite_brute": 0.5367524279039355,
+     "probabilite": 0.5380656120051377,
      "calibree": true,
-     "edv": 174.4,
+     "edv": 113.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     },
     {
-     "marche": "handicap_0.5_1",
-     "libelle": "Handicap Domicile −0,5 : Domicile gagne",
-     "cote": 3.43,
-     "probabilite_brute": 0.7054317460674614,
-     "probabilite": 0.6928366621701108,
+     "marche": "away_under_0_5",
+     "libelle": "Extérieur marque moins de 0,5 but",
+     "cote": 4.8,
+     "probabilite_brute": 0.39910987722129143,
+     "probabilite": 0.40831008297065297,
      "calibree": true,
-     "edv": 137.6,
+     "edv": 96.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
       "VALUE_NON_ELIGIBLE"
      ]
     }
@@ -4838,8 +3692,8 @@
    "domicile": "M. Netanya",
    "exterieur": "H. Kfar Saba",
    "statut": "EVALUE",
-   "lambda_dom": 2.156,
-   "lambda_ext": 0.996,
+   "lambda_dom": 2.914,
+   "lambda_ext": 0.81,
    "n_dom": 8,
    "n_ext": 9,
    "couverture": {
@@ -4859,13 +3713,64 @@
    "alternatives_indice": [],
    "candidats": [
     {
+     "marche": "over_4_5",
+     "libelle": "Plus de 4,5 buts",
+     "cote": 2.93,
+     "probabilite_brute": 0.31745230590642304,
+     "probabilite": 0.3241614126628443,
+     "calibree": true,
+     "edv": -5.0,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "over_3_5",
+     "libelle": "Plus de 3,5 buts",
+     "cote": 1.85,
+     "probabilite_brute": 0.510883702487919,
+     "probabilite": 0.5128037508751555,
+     "calibree": true,
+     "edv": -5.1,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_2.5_1",
+     "libelle": "Handicap Domicile −2,5 : Domicile gagne par 3 buts ou plus",
+     "cote": 2.33,
+     "probabilite_brute": 0.39627104376779027,
+     "probabilite": 0.40544496902992666,
+     "calibree": true,
+     "edv": -5.5,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_SUP_1_50",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 10.4,
-     "probabilite_brute": 0.16410829962235104,
-     "probabilite": 0.17672163067876173,
+     "cote": 10.41,
+     "probabilite_brute": 0.07452835396890577,
+     "probabilite": 0.09016290258393245,
      "calibree": true,
-     "edv": 83.8,
+     "edv": -6.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -4876,66 +3781,14 @@
      ]
     },
     {
-     "marche": "score_0_2",
-     "libelle": "Score exact 0-2",
-     "cote": 50.0,
-     "probabilite_brute": 0.02122221400426901,
-     "probabilite": 0.032071806249161554,
+     "marche": "handicap_1.5_1",
+     "libelle": "Handicap Domicile −1,5 : Domicile gagne par 2 buts ou plus",
+     "cote": 1.55,
+     "probabilite_brute": 0.6073066313512333,
+     "probabilite": 0.5972608605763308,
      "calibree": true,
-     "edv": 60.4,
+     "edv": -7.4,
      "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_SUP_1_50",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_1_3",
-     "libelle": "Score exact 1-3",
-     "cote": 64.29,
-     "probabilite_brute": 0.015187733323658687,
-     "probabilite": 0.022088865129966415,
-     "calibree": true,
-     "edv": 42.0,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_SUP_1_50",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "handicap_0.5_2",
-     "libelle": "Handicap Extérieur +0,5 : Extérieur ne perd pas",
-     "cote": 3.37,
-     "probabilite_brute": 0.3615383356890625,
-     "probabilite": 0.3819090983586397,
-     "calibree": true,
-     "edv": 28.7,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_SUP_1_50",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "exact_goals_0",
-     "libelle": "Exactement 0 buts",
-     "cote": 23.93,
-     "probabilite_brute": 0.042785052605723094,
-     "probabilite": 0.05329827440548788,
-     "calibree": true,
-     "edv": 27.5,
-     "raisons": [
-      "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
@@ -13208,7 +12061,7 @@
         "lignes": [
          "Carmarthen à domicile (9) : 4-3, 3-1, 2-4, 2-3, 2-2, 1-2, 1-3, 0-4, 1-5 → marque 1,78, encaisse 3,00 par match.",
          "Pontardawe à l'extérieur (8) : 3-2, 1-0, 1-0, 4-0, 1-1, 3-3, 1-2, 5-3 → marque 1,38, encaisse 2,38 par match.",
-         "Classement : Carmarthen non disponible dans les données V3 ; Pontardawe non disponible dans les données V3."
+         "Classement : Carmarthen 9 ; Pontardawe 13."
         ]
        },
        {
@@ -13533,7 +12386,7 @@
         "lignes": [
          "Llantwit à domicile (7) : 0-3, 0-1, 2-0, 1-1, 2-3, 1-4, 1-3 → marque 1,00, encaisse 2,14 par match.",
          "Pontypridd à l'extérieur (8) : 2-3, 1-4, 4-4, 1-2, 1-1, 4-4, 1-3, 1-0 → marque 2,62, encaisse 1,88 par match.",
-         "Classement : Llantwit non disponible dans les données V3 ; Pontypridd non disponible dans les données V3."
+         "Classement : Llantwit 15 ; Pontypridd 3."
         ]
        },
        {
@@ -14188,27 +13041,11 @@
     {
      "marche": "1x2_1",
      "libelle": "Victoire domicile",
-     "cote": 9.64,
+     "cote": 9.58,
      "probabilite_brute": 0.1533547191870608,
      "probabilite": 0.16892559625333356,
      "calibree": true,
-     "edv": 62.8,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "handicap_-1_1",
-     "libelle": "Handicap 3 choix Domicile +1 (1) : Domicile ne perd pas",
-     "cote": 3.87,
-     "probabilite_brute": 0.367446682604806,
-     "probabilite": 0.38609961939853804,
-     "calibree": true,
-     "edv": 49.4,
+     "edv": 61.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -14225,6 +13062,22 @@
      "probabilite": 0.018999532961174664,
      "calibree": true,
      "edv": 47.6,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "handicap_-1_1",
+     "libelle": "Handicap 3 choix Domicile +1 (1) : Domicile ne perd pas",
+     "cote": 3.77,
+     "probabilite_brute": 0.367446682604806,
+     "probabilite": 0.38609961939853804,
+     "calibree": true,
+     "edv": 45.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -14433,7 +13286,7 @@
         "lignes": [
          "Treowen Stars à domicile (7) : 2-3, 3-0, 1-1, 1-2, 1-3, 1-0, 1-2 → marque 1,43, encaisse 1,57 par match.",
          "Aberystwyth à l'extérieur (8) : 2-5, 2-3, 1-3, 0-4, 1-7, 1-3, 4-2, 1-4 → marque 3,88, encaisse 1,50 par match.",
-         "Classement : Treowen Stars non disponible dans les données V3 ; Aberystwyth non disponible dans les données V3."
+         "Classement : Treowen Stars 6 ; Aberystwyth 1."
         ]
        },
        {
@@ -14665,7 +13518,7 @@
         "lignes": [
          "Treowen Stars à domicile (7) : 2-3, 3-0, 1-1, 1-2, 1-3, 1-0, 1-2 → marque 1,43, encaisse 1,57 par match.",
          "Aberystwyth à l'extérieur (8) : 2-5, 2-3, 1-3, 0-4, 1-7, 1-3, 4-2, 1-4 → marque 3,88, encaisse 1,50 par match.",
-         "Classement : Treowen Stars non disponible dans les données V3 ; Aberystwyth non disponible dans les données V3."
+         "Classement : Treowen Stars 6 ; Aberystwyth 1."
         ]
        },
        {
@@ -15117,7 +13970,7 @@
         "lignes": [
          "Ynyshir Albions à domicile (7) : 1-0, 1-1, 6-2, 4-2, 2-3, 2-1, 4-2 → marque 2,86, encaisse 1,57 par match.",
          "Newport City à l'extérieur (6) : 1-4, 0-4, 0-0, 3-2, 2-3, 2-0 → marque 2,17, encaisse 1,33 par match.",
-         "Classement : Ynyshir Albions non disponible dans les données V3 ; Newport City non disponible dans les données V3."
+         "Classement : Ynyshir Albions 5 ; Newport City 10."
         ]
        },
        {
@@ -15450,11 +14303,11 @@
     {
      "marche": "1x2_1",
      "libelle": "Victoire domicile",
-     "cote": 6.07,
+     "cote": 6.05,
      "probabilite_brute": 0.341672013714507,
      "probabilite": 0.35557720480011107,
      "calibree": true,
-     "edv": 115.8,
+     "edv": 115.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -18767,11 +17620,11 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 11.71,
+     "cote": 11.89,
      "probabilite_brute": 0.0877528187174632,
      "probabilite": 0.10240540626755217,
      "calibree": true,
-     "edv": 19.9,
+     "edv": 21.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -27551,8 +26404,8 @@
    "domicile": "Maccabi Haifa",
    "exterieur": "H Ra'anana",
    "statut": "EVALUE",
-   "lambda_dom": 1.478,
-   "lambda_ext": 2.705,
+   "lambda_dom": 1.944,
+   "lambda_ext": 2.04,
    "n_dom": 7,
    "n_ext": 9,
    "couverture": {
@@ -27567,67 +26420,82 @@
    },
    "selections": [
     {
-     "marche": "home_under_2_5",
-     "libelle": "Domicile marque moins de 2,5 buts",
-     "cote": 1.61,
-     "probabilite": 0.7828,
-     "edge": 0.16171540982284915,
-     "edv": 26.0,
-     "justification": "✓ Maccabi Haifa marque moins de 2,5 buts dans 86% de ses matchs à ce lieu ; ✓ H Ra'anana encaisse moins de 2,5 buts dans 89% de ses matchs à son lieu ; ✓ Maccabi Haifa marque moins de 2,5 buts dans 80% de ses matchs de la saison ; ✓ buts attendus de Maccabi Haifa (moyennes simples) : 1,45 ; ✓ Maccabi Haifa marque moins de 2,5 buts dans 6 de ses 6 derniers ; ✓ H Ra'anana encaisse moins de 2,5 buts dans 5 de ses 6 derniers",
+     "marche": "over_2_5",
+     "libelle": "Plus de 2,5 buts",
+     "cote": 1.46,
+     "probabilite": 0.7366,
+     "edge": 0.051623104299695854,
+     "edv": 7.5,
+     "justification": "✓ Maccabi Haifa à domicile : 86% de matchs à +2,5 ; ✓ H Ra'anana à l'extérieur : 78% de matchs à +2,5 ; ✓ saison complète +2,5 : 80% / 71% ; ✓ total attendu (moyennes simples) : 3,58 buts ; ✓ au-dessus de la ligne sur les 6 derniers : 3 (Maccabi Haifa) / 4 (H Ra'anana)",
      "raisons_saison": [
-      "✓ Maccabi Haifa marque moins de 2,5 buts dans 86% de ses matchs à ce lieu",
-      "✓ H Ra'anana encaisse moins de 2,5 buts dans 89% de ses matchs à son lieu",
-      "✓ Maccabi Haifa marque moins de 2,5 buts dans 80% de ses matchs de la saison",
-      "✓ buts attendus de Maccabi Haifa (moyennes simples) : 1,45"
+      "✓ Maccabi Haifa à domicile : 86% de matchs à +2,5",
+      "✓ H Ra'anana à l'extérieur : 78% de matchs à +2,5",
+      "✓ saison complète +2,5 : 80% / 71%",
+      "✓ total attendu (moyennes simples) : 3,58 buts"
      ],
      "raisons_recent": [
-      "✓ Maccabi Haifa marque moins de 2,5 buts dans 6 de ses 6 derniers",
-      "✓ H Ra'anana encaisse moins de 2,5 buts dans 5 de ses 6 derniers"
+      "✓ au-dessus de la ligne sur les 6 derniers : 3 (Maccabi Haifa) / 4 (H Ra'anana)"
      ],
      "indice_performance": {
       "version": 4,
       "indice": 1,
-      "sur": 2,
-      "niveau": "ATTENTION",
-      "libelle": "Attention",
-      "phrase": "Tient en moyenne, mais pas dans le pire match.",
+      "sur": 4,
+      "niveau": "RISQUE",
+      "libelle": "Risqué",
+      "phrase": "Validé dans 1 scénario sur 4.",
       "moyenne_domicile": {
-       "marque": 1.571,
-       "encaisse": 2.286
+       "marque": 1.857,
+       "encaisse": 1.857
       },
       "moyenne_exterieur": {
-       "marque": 2.111,
-       "encaisse": 1.333
+       "marque": 1.778,
+       "encaisse": 1.667
       },
       "pire_domicile": {
-       "marque": 3.0,
-       "encaisse": 2.0
+       "marque": 0.0,
+       "encaisse": 0.0
       },
-      "pire_exterieur": null,
+      "pire_exterieur": {
+       "marque": 1.0,
+       "encaisse": 0.0
+      },
       "scenarios": [
        {
         "domicile": "moyen",
-        "exterieur": null,
-        "buts_domicile": 1.571,
-        "buts_exterieur": null,
-        "marge": 0.929,
+        "exterieur": "moyen",
+        "buts_domicile": 1.762,
+        "buts_exterieur": 1.817,
+        "marge": 1.079,
         "valide": true
        },
        {
         "domicile": "pire",
-        "exterieur": null,
-        "buts_domicile": 3.0,
-        "buts_exterieur": null,
-        "marge": -0.5,
+        "exterieur": "moyen",
+        "buts_domicile": 0.833,
+        "buts_exterieur": 0.889,
+        "marge": -0.778,
+        "valide": false
+       },
+       {
+        "domicile": "moyen",
+        "exterieur": "pire",
+        "buts_domicile": 0.929,
+        "buts_exterieur": 1.429,
+        "marge": -0.143,
+        "valide": false
+       },
+       {
+        "domicile": "pire",
+        "exterieur": "pire",
+        "buts_domicile": 0.0,
+        "buts_exterieur": 0.5,
+        "marge": -2.0,
         "valide": false
        }
       ]
      },
      "explication": {
-      "alertes": [
-       "Écart inhabituel avec le marché : +16,2 points.",
-       "Buts attendus extrêmes : 4,18 buts au total."
-      ],
+      "alertes": [],
       "blocs": [
        {
         "titre": "Données",
@@ -27642,7 +26510,7 @@
             "res": "V"
            },
            {
-            "dom": 2,
+            "dom": 3,
             "ext": 1,
             "res": "V"
            },
@@ -27653,23 +26521,23 @@
            },
            {
             "dom": 2,
-            "ext": 5,
-            "res": "D"
-           },
-           {
-            "dom": 0,
             "ext": 4,
             "res": "D"
            },
            {
-            "dom": 2,
+            "dom": 0,
+            "ext": 3,
+            "res": "D"
+           },
+           {
+            "dom": 3,
             "ext": 2,
-            "res": "N"
+            "res": "V"
            },
            {
             "dom": 0,
-            "ext": 1,
-            "res": "D"
+            "ext": 0,
+            "res": "N"
            }
           ]
          },
@@ -27683,22 +26551,22 @@
             "res": "V"
            },
            {
+            "dom": 4,
+            "ext": 1,
+            "res": "D"
+           },
+           {
+            "dom": 1,
+            "ext": 2,
+            "res": "V"
+           },
+           {
+            "dom": 1,
+            "ext": 2,
+            "res": "V"
+           },
+           {
             "dom": 3,
-            "ext": 2,
-            "res": "D"
-           },
-           {
-            "dom": 1,
-            "ext": 3,
-            "res": "V"
-           },
-           {
-            "dom": 1,
-            "ext": 2,
-            "res": "V"
-           },
-           {
-            "dom": 2,
             "ext": 1,
             "res": "D"
            },
@@ -27708,9 +26576,9 @@
             "res": "V"
            },
            {
-            "dom": 1,
+            "dom": 2,
             "ext": 2,
-            "res": "V"
+            "res": "N"
            },
            {
             "dom": 2,
@@ -27719,46 +26587,46 @@
            },
            {
             "dom": 0,
-            "ext": 2,
+            "ext": 1,
             "res": "V"
            }
           ]
          }
         ],
         "lignes": [
-         "Maccabi Haifa à domicile (7) : 2-1, 2-1, 3-2, 2-5, 0-4, 2-2, 0-1 → marque 1,57, encaisse 2,29 par match.",
-         "H Ra'anana à l'extérieur (9) : 2-3, 3-2, 1-3, 1-2, 2-1, 0-1, 1-2, 2-3, 0-2 → marque 2,11, encaisse 1,33 par match.",
+         "Maccabi Haifa à domicile (7) : 2-1, 3-1, 3-2, 2-4, 0-3, 3-2, 0-0 → marque 1,86, encaisse 1,86 par match.",
+         "H Ra'anana à l'extérieur (9) : 2-3, 4-1, 1-2, 1-2, 3-1, 0-1, 2-2, 2-3, 0-1 → marque 1,78, encaisse 1,67 par match.",
          "Classement : Maccabi Haifa non disponible dans les données V3 ; H Ra'anana non disponible dans les données V3."
         ]
        },
        {
         "titre": "Buts attendus",
         "lignes": [
-         "Maccabi Haifa — buts marqués attendus : 1,48 ; buts encaissés attendus : 2,70.",
-         "H Ra'anana — buts marqués attendus : 2,70 ; buts encaissés attendus : 1,48."
+         "Maccabi Haifa — buts marqués attendus : 1,94 ; buts encaissés attendus : 2,04.",
+         "H Ra'anana — buts marqués attendus : 2,04 ; buts encaissés attendus : 1,94."
         ]
        },
        {
         "titre": "Probabilité",
         "lignes": [
-         "Domicile marque moins de 2,5 buts : 78,3 %.",
-         "Probabilité que le domicile marque au plus 2 buts, avec ses seuls buts attendus.",
-         "Scores les plus probables : 1-2 (8,2 %), 1-3 (7,4 %)."
+         "Plus de 2,5 buts : 73,7 %.",
+         "Somme des scores avec au moins 3 buts.",
+         "Scores les plus probables : 1-2 (7,5 %), 1-1 (7,4 %)."
         ]
        },
        {
         "titre": "Face à la cote",
         "lignes": [
-         "Cote 1,61 → 62,1 % selon le bookmaker ; écart +16,2 points.",
-         "Marge = 1,61 × 0,162 = +26,0 % (seuil 5 % à cette probabilité)."
+         "Cote 1,46 → 68,5 % selon le bookmaker ; écart +5,2 points.",
+         "Marge = 1,46 × 0,052 = +7,5 % (seuil 5 % à cette probabilité)."
         ]
        },
        {
         "titre": "Contrôles",
         "lignes": [
          "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-         "Dispersion des buts : 1,02 (accepté).",
-         "Double contrôle « Buts domicile - moins de 2.5 » passé : Maccabi Haifa marque moins de 2,5 buts dans 86% de ses matchs à ce lieu ; H Ra'anana encaisse moins de 2,5 buts dans 89% de ses matchs à son lieu ; Maccabi Haifa marque moins de 2,5 buts dans 80% de ses matchs de la saison ; buts attendus de Maccabi Haifa (moyennes simples) : 1,45 ; Maccabi Haifa marque moins de 2,5 buts dans 6 de ses 6 derniers ; H Ra'anana encaisse moins de 2,5 buts dans 5 de ses 6 derniers.",
+         "Dispersion des buts : 1,16 (accepté).",
+         "Double contrôle « Plus de 2.5 buts » passé : Maccabi Haifa à domicile : 86% de matchs à +2,5 ; H Ra'anana à l'extérieur : 78% de matchs à +2,5 ; saison complète +2,5 : 80% / 71% ; total attendu (moyennes simples) : 3,58 buts ; au-dessus de la ligne sur les 6 derniers : 3 (Maccabi Haifa) / 4 (H Ra'anana).",
          "7 matchs au même lieu : échantillon suffisant.",
          "Calibration : prête."
         ]
@@ -27766,19 +26634,21 @@
        {
         "titre": "Pourquoi ce marché",
         "lignes": [
-         "Probabilité estimée : 78,3 %, contre 62,1 % selon la cote (écart de +16,2 points).",
-         "Marge estimée : +26,0 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts du domicile »."
+         "Probabilité estimée : 73,7 %, contre 68,5 % selon la cote (écart de +5,2 points).",
+         "Marge estimée : +7,5 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
         ]
        },
        {
         "titre": "Indice de performance",
         "lignes": [
-         "Indice : Attention. Tient en moyenne, mais pas dans le pire match.",
-         "Ce marché ne dépend que d'une équipe : 2 scénarios (moyen et pire de cette équipe), l'autre équipe n'entre pas.",
-         "Maccabi Haifa à domicile : moyenne simple 1,57 marqué(s) et 2,29 encaissé(s) ; pire score 3-2.",
+         "Indice 1/4 : Risqué. Le marché est validé dans 1 scénario sur 4.",
+         "Maccabi Haifa à domicile : moyenne simple 1,86 marqué(s) et 1,86 encaissé(s) ; pire score 0-0.",
+         "H Ra'anana à l'extérieur : moyenne simple 1,78 marqué(s) et 1,67 encaissé(s) ; pire score 0-1.",
          "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-         "Maccabi Haifa moyen : 1,57 → marge +0,93 but : validé.",
-         "Maccabi Haifa pire : 3,00 → marge −0,50 but : non validé.",
+         "Maccabi Haifa moyen : 1,76 / H Ra'anana moyen : 1,82 (total 3,58) → marge +1,08 but : validé.",
+         "Maccabi Haifa pire : 0,83 / H Ra'anana moyen : 0,89 (total 1,72) → marge −0,78 but : non validé.",
+         "Maccabi Haifa moyen : 0,93 / H Ra'anana pire : 1,43 (total 2,36) → marge −0,14 but : non validé.",
+         "Maccabi Haifa pire : 0,00 / H Ra'anana pire : 0,50 (total 0,50) → marge −2,00 but : non validé.",
          "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
         ]
        }
@@ -27792,11 +26662,11 @@
     {
      "marche": "score_1_3",
      "libelle": "Score exact 1-3",
-     "cote": 57.14,
-     "probabilite_brute": 0.07436016247344522,
-     "probabilite": 0.09014161688343386,
+     "cote": 64.29,
+     "probabilite_brute": 0.05117566210823207,
+     "probabilite": 0.0685706441797269,
      "calibree": true,
-     "edv": 415.1,
+     "edv": 340.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -27808,42 +26678,11 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 8.35,
-     "probabilite_brute": 0.6351460088284662,
-     "probabilite": 0.6125179577643142,
+     "cote": 8.74,
+     "probabilite_brute": 0.4147869912792904,
+     "probabilite": 0.4189885185944213,
      "calibree": true,
-     "edv": 411.5,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_0_3",
-     "libelle": "Score exact 0-3",
-     "cote": 72.14,
-     "probabilite_brute": 0.05030568182470775,
-     "probabilite": 0.06822592167267284,
-     "calibree": true,
-     "edv": 392.2,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_1_4",
-     "libelle": "Score exact 1-4",
-     "cote": 72.14,
-     "probabilite_brute": 0.05028218393827267,
-     "probabilite": 0.06821661082911032,
-     "calibree": true,
-     "edv": 392.1,
+     "edv": 266.2,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -27856,10 +26695,42 @@
      "marche": "score_2_3",
      "libelle": "Score exact 2-3",
      "cote": 50.0,
-     "probabilite_brute": 0.05495834230360613,
-     "probabilite": 0.07082458797420965,
+     "probabilite_brute": 0.04975212776209787,
+     "probabilite": 0.06797644573900355,
      "calibree": true,
-     "edv": 254.1,
+     "edv": 239.9,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_0_3",
+     "libelle": "Score exact 0-3",
+     "cote": 72.14,
+     "probabilite_brute": 0.026319963688177225,
+     "probabilite": 0.037307337828619426,
+     "calibree": true,
+     "edv": 169.1,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_1_4",
+     "libelle": "Score exact 1-4",
+     "cote": 72.14,
+     "probabilite_brute": 0.02609547877717878,
+     "probabilite": 0.0371039413311243,
+     "calibree": true,
+     "edv": 167.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -28888,10 +27759,10 @@
     {
      "marche": "away_under_2_5",
      "libelle": "Extérieur marque moins de 2,5 buts",
-     "cote": 1.46,
+     "cote": 1.45,
      "probabilite": 0.8625,
-     "edge": 0.1775544215124435,
-     "edv": 25.9,
+     "edge": 0.17283075594796538,
+     "edv": 25.1,
      "justification": "✓ Liverpool marque moins de 2,5 buts dans 86% de ses matchs à ce lieu ; ✓ Hull City encaisse moins de 2,5 buts dans 100% de ses matchs à son lieu ; ✓ Liverpool marque moins de 2,5 buts dans 88% de ses matchs de la saison ; ✓ buts attendus de Liverpool (moyennes simples) : 1,16 ; ✓ Liverpool marque moins de 2,5 buts dans 5 de ses 6 derniers ; ✓ Hull City encaisse moins de 2,5 buts dans 6 de ses 6 derniers",
      "raisons_saison": [
       "✓ Liverpool marque moins de 2,5 buts dans 86% de ses matchs à ce lieu",
@@ -28944,7 +27815,7 @@
      },
      "explication": {
       "alertes": [
-       "Écart inhabituel avec le marché : +17,8 points."
+       "Écart inhabituel avec le marché : +17,3 points."
       ],
       "blocs": [
        {
@@ -29062,8 +27933,8 @@
        {
         "titre": "Face à la cote",
         "lignes": [
-         "Cote 1,46 → 68,5 % selon le bookmaker ; écart +17,8 points.",
-         "Marge = 1,46 × 0,178 = +25,9 % (seuil 5 % à cette probabilité)."
+         "Cote 1,45 → 69,0 % selon le bookmaker ; écart +17,3 points.",
+         "Marge = 1,45 × 0,173 = +25,1 % (seuil 5 % à cette probabilité)."
         ]
        },
        {
@@ -29079,8 +27950,8 @@
        {
         "titre": "Pourquoi ce marché",
         "lignes": [
-         "Probabilité estimée : 86,2 %, contre 68,5 % selon la cote (écart de +17,8 points).",
-         "Marge estimée : +25,9 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
+         "Probabilité estimée : 86,2 %, contre 69,0 % selon la cote (écart de +17,3 points).",
+         "Marge estimée : +25,1 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
         ]
        },
        {
@@ -29121,11 +27992,11 @@
     {
      "marche": "score_2_0",
      "libelle": "Score exact 2-0",
-     "cote": 32.77,
+     "cote": 32.12,
      "probabilite_brute": 0.08101782067576316,
      "probabilite": 0.09356482904227678,
      "calibree": true,
-     "edv": 206.6,
+     "edv": 200.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -29137,11 +28008,11 @@
     {
      "marche": "handicap_2_1",
      "libelle": "Handicap 3 choix Domicile −2 (1) : Domicile gagne par 3 buts ou plus",
-     "cote": 36.48,
+     "cote": 35.36,
      "probabilite_brute": 0.06914135661398449,
      "probabilite": 0.08366997338897615,
      "calibree": true,
-     "edv": 205.2,
+     "edv": 195.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -29153,11 +28024,11 @@
     {
      "marche": "handicap_1_1",
      "libelle": "Handicap 3 choix Domicile −1 (1) : Domicile gagne par 2 buts ou plus",
-     "cote": 13.61,
+     "cote": 13.28,
      "probabilite_brute": 0.1942093028482259,
      "probabilite": 0.20215613223347867,
      "calibree": true,
-     "edv": 175.1,
+     "edv": 168.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -29169,11 +28040,11 @@
     {
      "marche": "away_under_0_5",
      "libelle": "Extérieur marque moins de 0,5 but",
-     "cote": 6.55,
+     "cote": 6.51,
      "probabilite_brute": 0.35023243355377254,
      "probabilite": 0.3688803811983424,
      "calibree": true,
-     "edv": 141.6,
+     "edv": 140.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -29314,8 +28185,8 @@
    "domicile": "Beitar",
    "exterieur": "FC Ashdod",
    "statut": "EVALUE",
-   "lambda_dom": 1.277,
-   "lambda_ext": 1.784,
+   "lambda_dom": 1.608,
+   "lambda_ext": 1.362,
    "n_dom": 8,
    "n_ext": 9,
    "couverture": {
@@ -29336,27 +28207,10 @@
      "marche": "score_0_3",
      "libelle": "Score exact 0-3",
      "cote": 64.29,
-     "probabilite_brute": 0.04432804143504624,
-     "probabilite": 0.054720734905500036,
+     "probabilite_brute": 0.021602739779482925,
+     "probabilite": 0.03244836476877756,
      "calibree": true,
-     "edv": 251.8,
-     "raisons": [
-      "COTE_HORS_FENETRE",
-      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
-      "JUSTIFICATION_INSUFFISANTE",
-      "PROBABILITE_INF_60",
-      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
-      "VALUE_NON_ELIGIBLE"
-     ]
-    },
-    {
-     "marche": "score_1_4",
-     "libelle": "Score exact 1-4",
-     "cote": 72.14,
-     "probabilite_brute": 0.02525224890150876,
-     "probabilite": 0.036320911809702844,
-     "calibree": true,
-     "edv": 162.0,
+     "edv": 108.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -29370,10 +28224,10 @@
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
      "cote": 5.11,
-     "probabilite_brute": 0.49338032538249776,
-     "probabilite": 0.4924615933446946,
+     "probabilite_brute": 0.32457389449240187,
+     "probabilite": 0.32948880313068846,
      "calibree": true,
-     "edv": 151.6,
+     "edv": 68.4,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -29387,10 +28241,27 @@
      "marche": "score_1_3",
      "libelle": "Score exact 1-3",
      "cote": 32.14,
-     "probabilite_brute": 0.05661191844430216,
-     "probabilite": 0.07144134326091936,
+     "probabilite_brute": 0.03472850702631405,
+     "probabilite": 0.04418718171192075,
      "calibree": true,
-     "edv": 129.6,
+     "edv": 42.0,
+     "raisons": [
+      "COTE_HORS_FENETRE",
+      "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
+      "JUSTIFICATION_INSUFFISANTE",
+      "PROBABILITE_INF_60",
+      "SURDISPERSION_1_20_1_50_ET_P_INF_67",
+      "VALUE_NON_ELIGIBLE"
+     ]
+    },
+    {
+     "marche": "score_1_4",
+     "libelle": "Score exact 1-4",
+     "cote": 72.14,
+     "probabilite_brute": 0.011821874020495983,
+     "probabilite": 0.01909719802382139,
+     "calibree": true,
+     "edv": 37.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -29404,10 +28275,10 @@
      "marche": "handicap_-0.5_2",
      "libelle": "Handicap Extérieur −0,5 : Extérieur gagne",
      "cote": 4.16,
-     "probabilite_brute": 0.49338032538249776,
-     "probabilite": 0.4924615933446946,
+     "probabilite_brute": 0.32457389449240187,
+     "probabilite": 0.32948880313068846,
      "calibree": true,
-     "edv": 104.9,
+     "edv": 37.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -29576,7 +28447,7 @@
         "lignes": [
          "Moghreb à domicile (5) : 0-0, 0-0, 0-3, 0-1, 1-0 → marque 0,20, encaisse 0,80 par match.",
          "AS Far Rabat à l'extérieur (4) : 2-2, 0-0, 1-0, 0-1 → marque 0,75, encaisse 0,75 par match.",
-         "Classement : Moghreb 15 ; AS Far Rabat 7."
+         "Classement : Moghreb 15 ; AS Far Rabat 3."
         ]
        },
        {
@@ -34226,11 +33097,11 @@
     {
      "marche": "score_1_4",
      "libelle": "Score exact 1-4",
-     "cote": 75.5,
+     "cote": 74.42,
      "probabilite_brute": 0.017864828720005967,
      "probabilite": 0.02418601247415172,
      "calibree": true,
-     "edv": 82.6,
+     "edv": 80.0,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -34258,13 +33129,13 @@
      ]
     },
     {
-     "marche": "exact_goals_6_plus",
-     "libelle": "6 buts ou plus",
-     "cote": 9.22,
-     "probabilite_brute": 0.17457172570279778,
-     "probabilite": 0.1801656847375148,
+     "marche": "handicap_-2_2",
+     "libelle": "Handicap 3 choix Domicile +2 (2) : Extérieur gagne par 3 buts ou plus",
+     "cote": 18.69,
+     "probabilite_brute": 0.07047702274528138,
+     "probabilite": 0.08717544239565043,
      "calibree": true,
-     "edv": 66.1,
+     "edv": 62.9,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -34275,13 +33146,13 @@
      ]
     },
     {
-     "marche": "score_4_2",
-     "libelle": "Score exact 4-2",
-     "cote": 47.25,
-     "probabilite_brute": 0.024008625058016923,
-     "probabilite": 0.035001284518987895,
+     "marche": "exact_goals_6_plus",
+     "libelle": "6 buts ou plus",
+     "cote": 9.03,
+     "probabilite_brute": 0.17457172570279778,
+     "probabilite": 0.1801656847375148,
      "calibree": true,
-     "edv": 65.4,
+     "edv": 62.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -34952,11 +33823,11 @@
     {
      "marche": "1x2_2",
      "libelle": "Victoire extérieur",
-     "cote": 4.83,
+     "cote": 4.82,
      "probabilite_brute": 0.2739516904576545,
      "probabilite": 0.2791718950744765,
      "calibree": true,
-     "edv": 34.8,
+     "edv": 34.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -34968,11 +33839,11 @@
     {
      "marche": "clean_away",
      "libelle": "Extérieur n'encaisse pas",
-     "cote": 3.85,
+     "cote": 3.8,
      "probabilite_brute": 0.32961472115358253,
      "probabilite": 0.33584093380543284,
      "calibree": true,
-     "edv": 29.3,
+     "edv": 27.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -34982,13 +33853,13 @@
      ]
     },
     {
-     "marche": "exact_goals_0",
-     "libelle": "Exactement 0 buts",
-     "cote": 7.83,
-     "probabilite_brute": 0.14242051944126274,
-     "probabilite": 0.1614509461610028,
+     "marche": "under_1_5",
+     "libelle": "Moins de 1,5 buts",
+     "cote": 2.94,
+     "probabilite_brute": 0.41999400918357555,
+     "probabilite": 0.42019601407411833,
      "calibree": true,
-     "edv": 26.4,
+     "edv": 23.5,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -35300,13 +34171,13 @@
    "alternatives_indice": [],
    "candidats": [
     {
-     "marche": "score_0_3",
-     "libelle": "Score exact 0-3",
-     "cote": 37.5,
-     "probabilite_brute": 0.021127021713362035,
-     "probabilite": 0.03198056505638182,
+     "marche": "1x2_2",
+     "libelle": "Victoire extérieur",
+     "cote": 3.32,
+     "probabilite_brute": 0.32295376659226394,
+     "probabilite": 0.32731291513214233,
      "calibree": true,
-     "edv": 19.9,
+     "edv": 8.7,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -35316,13 +34187,13 @@
      ]
     },
     {
-     "marche": "1x2_2",
-     "libelle": "Victoire extérieur",
-     "cote": 3.33,
-     "probabilite_brute": 0.32295376659226394,
-     "probabilite": 0.32731291513214233,
+     "marche": "score_0_3",
+     "libelle": "Score exact 0-3",
+     "cote": 33.33,
+     "probabilite_brute": 0.021127021713362035,
+     "probabilite": 0.03198056505638182,
      "calibree": true,
-     "edv": 9.0,
+     "edv": 6.6,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -35334,11 +34205,11 @@
     {
      "marche": "handicap_-1_2",
      "libelle": "Handicap 3 choix Domicile +1 (2) : Extérieur gagne par 2 buts ou plus",
-     "cote": 7.6,
+     "cote": 7.4,
      "probabilite_brute": 0.12848600920869993,
      "probabilite": 0.1420242723997465,
      "calibree": true,
-     "edv": 7.9,
+     "edv": 5.1,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -35350,11 +34221,11 @@
     {
      "marche": "handicap_-0.5_2",
      "libelle": "Handicap Extérieur −0,5 : Extérieur gagne",
-     "cote": 3.05,
+     "cote": 3.0,
      "probabilite_brute": 0.32295376659226394,
      "probabilite": 0.32731291513214233,
      "calibree": true,
-     "edv": -0.2,
+     "edv": -1.8,
      "raisons": [
       "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
@@ -35364,14 +34235,15 @@
      ]
     },
     {
-     "marche": "handicap_0.5_2",
-     "libelle": "Handicap Extérieur +0,5 : Extérieur ne perd pas",
-     "cote": 1.62,
-     "probabilite_brute": 0.5999731547994184,
-     "probabilite": 0.5901656916279504,
+     "marche": "handicap_-1_X",
+     "libelle": "Handicap 3 choix Domicile +1 (X) : Extérieur gagne par exactement 1 but",
+     "cote": 4.7,
+     "probabilite_brute": 0.19446775738356398,
+     "probabilite": 0.2024170737974572,
      "calibree": true,
-     "edv": -4.4,
+     "edv": -4.9,
      "raisons": [
+      "COTE_HORS_FENETRE",
       "DOUBLE_CONTROLE_ECHOUE_OU_ABSENT",
       "JUSTIFICATION_INSUFFISANTE",
       "PROBABILITE_INF_60",
@@ -35427,299 +34299,7 @@
     "moteur": "moteur_v3",
     "statut_global": "PRODUCTION PARALLÈLE — CANDIDAT",
     "apercu_non_calibre": false,
-    "selection": {
-     "P1": {
-      "marche": "buts_equipe_exterieur_0.5_over",
-      "marche_moteur": "away_over_0_5",
-      "libelle": null,
-      "probabilite": 0.8697,
-      "cote": 1.65,
-      "edge": 0.2636422071331177,
-      "edv": 0.435,
-      "niveau": "V3_ECHANTILLON_SOLIDE",
-      "robustesse": null,
-      "points_de_vigilance": [
-       "Moteur V3 en production parallèle : candidat, non promu comme moteur principal."
-      ],
-      "rang": "P1",
-      "apercu_non_calibre": false,
-      "indice_performance": {
-       "version": 4,
-       "indice": 2,
-       "sur": 2,
-       "niveau": "SUR",
-       "libelle": "Sûr",
-       "phrase": "Tient en moyenne et dans le pire match.",
-       "moyenne_domicile": {
-        "marque": 0.625,
-        "encaisse": 2.0
-       },
-       "moyenne_exterieur": {
-        "marque": 2.111,
-        "encaisse": 2.0
-       },
-       "pire_domicile": null,
-       "pire_exterieur": {
-        "marque": 1.0,
-        "encaisse": 2.0
-       },
-       "scenarios": [
-        {
-         "domicile": null,
-         "exterieur": "moyen",
-         "buts_domicile": null,
-         "buts_exterieur": 2.111,
-         "marge": 1.611,
-         "valide": true
-        },
-        {
-         "domicile": null,
-         "exterieur": "pire",
-         "buts_domicile": null,
-         "buts_exterieur": 1.0,
-         "marge": 0.5,
-         "valide": true
-        }
-       ]
-      },
-      "alternatives_indice": [
-       {
-        "marche": "encaisse_domicile",
-        "marche_moteur": "clean_home_no",
-        "libelle": null,
-        "cote": 1.65,
-        "probabilite": 0.8697028131937237,
-        "indice_performance": {
-         "version": 4,
-         "indice": 2,
-         "sur": 2,
-         "niveau": "SUR",
-         "libelle": "Sûr",
-         "phrase": "Tient en moyenne et dans le pire match.",
-         "moyenne_domicile": {
-          "marque": 0.625,
-          "encaisse": 2.0
-         },
-         "moyenne_exterieur": {
-          "marque": 2.111,
-          "encaisse": 2.0
-         },
-         "pire_domicile": null,
-         "pire_exterieur": {
-          "marque": 1.0,
-          "encaisse": 2.0
-         },
-         "scenarios": [
-          {
-           "domicile": null,
-           "exterieur": "moyen",
-           "buts_domicile": null,
-           "buts_exterieur": 2.111,
-           "marge": 1.611,
-           "valide": true
-          },
-          {
-           "domicile": null,
-           "exterieur": "pire",
-           "buts_domicile": null,
-           "buts_exterieur": 1.0,
-           "marge": 0.5,
-           "valide": true
-          }
-         ]
-        }
-       }
-      ],
-      "justification": {
-       "resume": "Probabilité calibrée 87 % contre 61 % selon la cote 1,65 · marge +43,5 % · 8 matchs au même lieu.",
-       "preuves": [
-        {
-         "type": "v3_controle_saison",
-         "texte": "Balıkesirspor marque plus de 0,5 but dans 100% de ses matchs à ce lieu ; Gaziantep FK encaisse plus de 0,5 but dans 88% de ses matchs à son lieu ; Balıkesirspor marque plus de 0,5 but dans 94% de ses matchs de la saison ; buts attendus de Balıkesirspor (moyennes simples) : 2,06"
-        },
-        {
-         "type": "v3_forme_recente",
-         "texte": "Balıkesirspor marque plus de 0,5 but dans 5 de ses 6 derniers ; Gaziantep FK encaisse plus de 0,5 but dans 6 de ses 6 derniers"
-        },
-        {
-         "type": "ev_percentage",
-         "valeur": 43.5,
-         "texte": "Le prix proposé laisse 43,5 % de marge par rapport à l'estimation calibrée."
-        }
-       ],
-       "explication": {
-        "alertes": [
-         "Écart inhabituel avec le marché : +26,4 points.",
-         "Résultats irréguliers : dispersion 1,45."
-        ],
-        "blocs": [
-         {
-          "titre": "Données",
-          "historiques": [
-           {
-            "equipe": "Gaziantep FK",
-            "domicile": true,
-            "matchs": [
-             {
-              "dom": 1,
-              "ext": 1,
-              "res": "N"
-             },
-             {
-              "dom": 1,
-              "ext": 2,
-              "res": "D"
-             },
-             {
-              "dom": 0,
-              "ext": 0,
-              "res": "N"
-             },
-             {
-              "dom": 0,
-              "ext": 3,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 3,
-              "res": "D"
-             },
-             {
-              "dom": 0,
-              "ext": 2,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 2,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 3,
-              "res": "D"
-             }
-            ]
-           },
-           {
-            "equipe": "Balıkesirspor",
-            "domicile": false,
-            "matchs": [
-             {
-              "dom": 0,
-              "ext": 3,
-              "res": "V"
-             },
-             {
-              "dom": 7,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 3,
-              "ext": 2,
-              "res": "D"
-             },
-             {
-              "dom": 2,
-              "ext": 2,
-              "res": "N"
-             },
-             {
-              "dom": 1,
-              "ext": 1,
-              "res": "N"
-             },
-             {
-              "dom": 1,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 1,
-              "ext": 5,
-              "res": "V"
-             },
-             {
-              "dom": 1,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 2,
-              "ext": 1,
-              "res": "D"
-             }
-            ]
-           }
-          ],
-          "lignes": [
-           "Gaziantep FK à domicile (8) : 1-1, 1-2, 0-0, 0-3, 1-3, 0-2, 1-2, 1-3 → marque 0,62, encaisse 2,00 par match.",
-           "Balıkesirspor à l'extérieur (9) : 0-3, 7-1, 3-2, 2-2, 1-1, 1-2, 1-5, 1-2, 2-1 → marque 2,11, encaisse 2,00 par match.",
-           "Classement : Gaziantep FK non disponible dans les données V3 ; Balıkesirspor non disponible dans les données V3."
-          ]
-         },
-         {
-          "titre": "Buts attendus",
-          "lignes": [
-           "Gaziantep FK — buts marqués attendus : 1,16 ; buts encaissés attendus : 2,48.",
-           "Balıkesirspor — buts marqués attendus : 2,48 ; buts encaissés attendus : 1,16."
-          ]
-         },
-         {
-          "titre": "Probabilité",
-          "lignes": [
-           "Extérieur marque plus de 0,5 but : 87,0 %.",
-           "Probabilité que l'extérieur marque au moins 1 but, avec ses seuls buts attendus.",
-           "Scores les plus probables : 1-2 (9,4 %), 0-2 (8,1 %)."
-          ]
-         },
-         {
-          "titre": "Face à la cote",
-          "lignes": [
-           "Cote 1,65 → 60,6 % selon le bookmaker ; écart +26,4 points.",
-           "Marge = 1,65 × 0,264 = +43,5 % (seuil 5 % à cette probabilité)."
-          ]
-         },
-         {
-          "titre": "Contrôles",
-          "lignes": [
-           "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-           "Dispersion des buts : 1,45 (acceptée car probabilité ≥ 67 %).",
-           "Double contrôle « Buts extérieur - plus de 0.5 » passé : Balıkesirspor marque plus de 0,5 but dans 100% de ses matchs à ce lieu ; Gaziantep FK encaisse plus de 0,5 but dans 88% de ses matchs à son lieu ; Balıkesirspor marque plus de 0,5 but dans 94% de ses matchs de la saison ; buts attendus de Balıkesirspor (moyennes simples) : 2,06 ; Balıkesirspor marque plus de 0,5 but dans 5 de ses 6 derniers ; Gaziantep FK encaisse plus de 0,5 but dans 6 de ses 6 derniers.",
-           "8 matchs au même lieu : échantillon suffisant.",
-           "Calibration : prête."
-          ]
-         },
-         {
-          "titre": "Pourquoi ce marché",
-          "lignes": [
-           "Probabilité estimée : 87,0 %, contre 60,6 % selon la cote (écart de +26,4 points).",
-           "Marge estimée : +43,5 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
-          ]
-         },
-         {
-          "titre": "Indice de performance",
-          "lignes": [
-           "Indice : Sûr. Tient en moyenne et dans le pire match.",
-           "Ce marché ne dépend que d'une équipe : 2 scénarios (moyen et pire de cette équipe), l'autre équipe n'entre pas.",
-           "Balıkesirspor à l'extérieur : moyenne simple 2,11 marqué(s) et 2,00 encaissé(s) ; pire score 2-1.",
-           "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-           "Balıkesirspor moyen : 2,11 → marge +1,61 but : validé.",
-           "Balıkesirspor pire : 1,00 → marge +0,50 but : validé.",
-           "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
-          ]
-         }
-        ]
-       },
-       "donnees_suffisantes": true,
-       "bibliotheque": {
-        "ev_percentage": 43.5
-       }
-      }
-     }
-    }
+    "selection": {}
    }
   },
   {
@@ -35767,387 +34347,7 @@
     "moteur": "moteur_v3",
     "statut_global": "PRODUCTION PARALLÈLE — CANDIDAT",
     "apercu_non_calibre": false,
-    "selection": {
-     "P1": {
-      "marche": "buts_equipe_exterieur_2.5_under",
-      "marche_moteur": "away_under_2_5",
-      "libelle": null,
-      "probabilite": 0.8659,
-      "cote": 1.29,
-      "edge": 0.09065902429995398,
-      "edv": 0.11699999999999999,
-      "niveau": "V3_ECHANTILLON_SOLIDE",
-      "robustesse": null,
-      "points_de_vigilance": [
-       "Moteur V3 en production parallèle : candidat, non promu comme moteur principal."
-      ],
-      "rang": "P1",
-      "apercu_non_calibre": false,
-      "indice_performance": {
-       "version": 4,
-       "indice": 2,
-       "sur": 2,
-       "niveau": "SUR",
-       "libelle": "Sûr",
-       "phrase": "Tient en moyenne et dans le pire match.",
-       "moyenne_domicile": {
-        "marque": 1.667,
-        "encaisse": 1.0
-       },
-       "moyenne_exterieur": {
-        "marque": 1.222,
-        "encaisse": 1.0
-       },
-       "pire_domicile": null,
-       "pire_exterieur": {
-        "marque": 2.0,
-        "encaisse": 2.0
-       },
-       "scenarios": [
-        {
-         "domicile": null,
-         "exterieur": "moyen",
-         "buts_domicile": null,
-         "buts_exterieur": 1.222,
-         "marge": 1.278,
-         "valide": true
-        },
-        {
-         "domicile": null,
-         "exterieur": "pire",
-         "buts_domicile": null,
-         "buts_exterieur": 2.0,
-         "marge": 0.5,
-         "valide": true
-        }
-       ]
-      },
-      "alternatives_indice": [
-       {
-        "marche": "handicap3_domicile_2_1",
-        "marche_moteur": "handicap_-2_1",
-        "libelle": "Handicap 3 choix Keciorengucu +2 (1) : Keciorengucu ne perd pas par 2 buts ou plus",
-        "cote": 1.31,
-        "probabilite": 0.8415011000132773,
-        "indice_performance": {
-         "version": 4,
-         "indice": 3,
-         "sur": 4,
-         "niveau": "RECOMMANDE",
-         "libelle": "Recommandé",
-         "phrase": "Validé dans 3 scénarios sur 4.",
-         "moyenne_domicile": {
-          "marque": 1.667,
-          "encaisse": 1.0
-         },
-         "moyenne_exterieur": {
-          "marque": 1.222,
-          "encaisse": 1.0
-         },
-         "pire_domicile": {
-          "marque": 2.0,
-          "encaisse": 4.0
-         },
-         "pire_exterieur": {
-          "marque": 2.0,
-          "encaisse": 0.0
-         },
-         "scenarios": [
-          {
-           "domicile": "moyen",
-           "exterieur": "moyen",
-           "buts_domicile": 1.333,
-           "buts_exterieur": 1.111,
-           "marge": 1.722,
-           "valide": true
-          },
-          {
-           "domicile": "pire",
-           "exterieur": "moyen",
-           "buts_domicile": 1.5,
-           "buts_exterieur": 2.611,
-           "marge": 0.389,
-           "valide": true
-          },
-          {
-           "domicile": "moyen",
-           "exterieur": "pire",
-           "buts_domicile": 0.833,
-           "buts_exterieur": 1.5,
-           "marge": 0.833,
-           "valide": true
-          },
-          {
-           "domicile": "pire",
-           "exterieur": "pire",
-           "buts_domicile": 1.0,
-           "buts_exterieur": 3.0,
-           "marge": -0.5,
-           "valide": false
-          }
-         ]
-        }
-       },
-       {
-        "marche": "handicap_domicile_1.5",
-        "marche_moteur": "handicap_-1.5_1",
-        "libelle": "Handicap Keciorengucu +1,5 : Keciorengucu ne perd pas par 2 buts ou plus",
-        "cote": 1.3,
-        "probabilite": 0.8415011000132773,
-        "indice_performance": {
-         "version": 4,
-         "indice": 3,
-         "sur": 4,
-         "niveau": "RECOMMANDE",
-         "libelle": "Recommandé",
-         "phrase": "Validé dans 3 scénarios sur 4.",
-         "moyenne_domicile": {
-          "marque": 1.667,
-          "encaisse": 1.0
-         },
-         "moyenne_exterieur": {
-          "marque": 1.222,
-          "encaisse": 1.0
-         },
-         "pire_domicile": {
-          "marque": 2.0,
-          "encaisse": 4.0
-         },
-         "pire_exterieur": {
-          "marque": 2.0,
-          "encaisse": 0.0
-         },
-         "scenarios": [
-          {
-           "domicile": "moyen",
-           "exterieur": "moyen",
-           "buts_domicile": 1.333,
-           "buts_exterieur": 1.111,
-           "marge": 1.722,
-           "valide": true
-          },
-          {
-           "domicile": "pire",
-           "exterieur": "moyen",
-           "buts_domicile": 1.5,
-           "buts_exterieur": 2.611,
-           "marge": 0.389,
-           "valide": true
-          },
-          {
-           "domicile": "moyen",
-           "exterieur": "pire",
-           "buts_domicile": 0.833,
-           "buts_exterieur": 1.5,
-           "marge": 0.833,
-           "valide": true
-          },
-          {
-           "domicile": "pire",
-           "exterieur": "pire",
-           "buts_domicile": 1.0,
-           "buts_exterieur": 3.0,
-           "marge": -0.5,
-           "valide": false
-          }
-         ]
-        }
-       }
-      ],
-      "justification": {
-       "resume": "Probabilité calibrée 87 % contre 78 % selon la cote 1,29 · marge +11,7 % · 9 matchs au même lieu.",
-       "preuves": [
-        {
-         "type": "v3_controle_saison",
-         "texte": "Kocaelispor marque moins de 2,5 buts dans 100% de ses matchs à ce lieu ; Keciorengucu encaisse moins de 2,5 buts dans 89% de ses matchs à son lieu ; Kocaelispor marque moins de 2,5 buts dans 100% de ses matchs de la saison ; buts attendus de Kocaelispor (moyennes simples) : 1,11"
-        },
-        {
-         "type": "v3_forme_recente",
-         "texte": "Kocaelispor marque moins de 2,5 buts dans 6 de ses 6 derniers ; Keciorengucu encaisse moins de 2,5 buts dans 6 de ses 6 derniers"
-        },
-        {
-         "type": "ev_percentage",
-         "valeur": 11.7,
-         "texte": "Le prix proposé laisse 11,7 % de marge par rapport à l'estimation calibrée."
-        }
-       ],
-       "explication": {
-        "alertes": [
-         "Résultats irréguliers : dispersion 1,23."
-        ],
-        "blocs": [
-         {
-          "titre": "Données",
-          "historiques": [
-           {
-            "equipe": "Keciorengucu",
-            "domicile": true,
-            "matchs": [
-             {
-              "dom": 4,
-              "ext": 1,
-              "res": "V"
-             },
-             {
-              "dom": 2,
-              "ext": 2,
-              "res": "N"
-             },
-             {
-              "dom": 3,
-              "ext": 0,
-              "res": "V"
-             },
-             {
-              "dom": 1,
-              "ext": 1,
-              "res": "N"
-             },
-             {
-              "dom": 0,
-              "ext": 0,
-              "res": "N"
-             },
-             {
-              "dom": 2,
-              "ext": 4,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 0,
-              "res": "V"
-             },
-             {
-              "dom": 1,
-              "ext": 1,
-              "res": "N"
-             },
-             {
-              "dom": 1,
-              "ext": 0,
-              "res": "V"
-             }
-            ]
-           },
-           {
-            "equipe": "Kocaelispor",
-            "domicile": false,
-            "matchs": [
-             {
-              "dom": 2,
-              "ext": 0,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 1,
-              "ext": 0,
-              "res": "D"
-             },
-             {
-              "dom": 2,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 0,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 0,
-              "ext": 1,
-              "res": "V"
-             },
-             {
-              "dom": 2,
-              "ext": 2,
-              "res": "N"
-             },
-             {
-              "dom": 0,
-              "ext": 1,
-              "res": "V"
-             }
-            ]
-           }
-          ],
-          "lignes": [
-           "Keciorengucu à domicile (9) : 4-1, 2-2, 3-0, 1-1, 0-0, 2-4, 1-0, 1-1, 1-0 → marque 1,67, encaisse 1,00 par match.",
-           "Kocaelispor à l'extérieur (9) : 2-0, 1-2, 1-0, 2-1, 1-2, 0-2, 0-1, 2-2, 0-1 → marque 1,22, encaisse 1,00 par match.",
-           "Classement : Keciorengucu non disponible dans les données V3 ; Kocaelispor non disponible dans les données V3."
-          ]
-         },
-         {
-          "titre": "Buts attendus",
-          "lignes": [
-           "Keciorengucu — buts marqués attendus : 1,29 ; buts encaissés attendus : 1,04.",
-           "Kocaelispor — buts marqués attendus : 1,04 ; buts encaissés attendus : 1,29."
-          ]
-         },
-         {
-          "titre": "Probabilité",
-          "lignes": [
-           "Extérieur marque moins de 2,5 buts : 86,6 %.",
-           "Probabilité que l'extérieur marque au plus 2 buts, avec ses seuls buts attendus.",
-           "Scores les plus probables : 1-1 (13,1 %), 1-0 (12,6 %)."
-          ]
-         },
-         {
-          "titre": "Face à la cote",
-          "lignes": [
-           "Cote 1,29 → 77,5 % selon le bookmaker ; écart +9,1 points.",
-           "Marge = 1,29 × 0,091 = +11,7 % (seuil 5 % à cette probabilité)."
-          ]
-         },
-         {
-          "titre": "Contrôles",
-          "lignes": [
-           "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-           "Dispersion des buts : 1,23 (acceptée car probabilité ≥ 67 %).",
-           "Double contrôle « Buts extérieur - moins de 2.5 » passé : Kocaelispor marque moins de 2,5 buts dans 100% de ses matchs à ce lieu ; Keciorengucu encaisse moins de 2,5 buts dans 89% de ses matchs à son lieu ; Kocaelispor marque moins de 2,5 buts dans 100% de ses matchs de la saison ; buts attendus de Kocaelispor (moyennes simples) : 1,11 ; Kocaelispor marque moins de 2,5 buts dans 6 de ses 6 derniers ; Keciorengucu encaisse moins de 2,5 buts dans 6 de ses 6 derniers.",
-           "9 matchs au même lieu : échantillon suffisant.",
-           "Calibration : prête."
-          ]
-         },
-         {
-          "titre": "Pourquoi ce marché",
-          "lignes": [
-           "Probabilité estimée : 86,6 %, contre 77,5 % selon la cote (écart de +9,1 points).",
-           "Marge estimée : +11,7 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
-          ]
-         },
-         {
-          "titre": "Indice de performance",
-          "lignes": [
-           "Indice : Sûr. Tient en moyenne et dans le pire match.",
-           "Ce marché ne dépend que d'une équipe : 2 scénarios (moyen et pire de cette équipe), l'autre équipe n'entre pas.",
-           "Kocaelispor à l'extérieur : moyenne simple 1,22 marqué(s) et 1,00 encaissé(s) ; pire score 2-2.",
-           "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-           "Kocaelispor moyen : 1,22 → marge +1,28 but : validé.",
-           "Kocaelispor pire : 2,00 → marge +0,50 but : validé.",
-           "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
-          ]
-         }
-        ]
-       },
-       "donnees_suffisantes": true,
-       "bibliotheque": {
-        "ev_percentage": 11.7
-       }
-      }
-     }
-    }
+    "selection": {}
    }
   },
   {
@@ -36798,262 +34998,7 @@
     "moteur": "moteur_v3",
     "statut_global": "PRODUCTION PARALLÈLE — CANDIDAT",
     "apercu_non_calibre": false,
-    "selection": {
-     "P1": {
-      "marche": "handicap_domicile_1.5",
-      "marche_moteur": "handicap_-1.5_1",
-      "libelle": "Handicap Kafr Qasim +1,5 : Kafr Qasim ne perd pas par 2 buts ou plus",
-      "probabilite": 0.8432,
-      "cote": 1.46,
-      "edge": 0.15827687034817595,
-      "edv": 0.231,
-      "niveau": "V3_ECHANTILLON_UTILISABLE",
-      "robustesse": null,
-      "points_de_vigilance": [
-       "Moteur V3 en production parallèle : candidat, non promu comme moteur principal."
-      ],
-      "rang": "P1",
-      "apercu_non_calibre": false,
-      "indice_performance": {
-       "version": 4,
-       "indice": 3,
-       "sur": 4,
-       "niveau": "RECOMMANDE",
-       "libelle": "Recommandé",
-       "phrase": "Validé dans 3 scénarios sur 4.",
-       "moyenne_domicile": {
-        "marque": 1.375,
-        "encaisse": 1.125
-       },
-       "moyenne_exterieur": {
-        "marque": 1.286,
-        "encaisse": 1.714
-       },
-       "pire_domicile": {
-        "marque": 1.0,
-        "encaisse": 3.0
-       },
-       "pire_exterieur": {
-        "marque": 2.0,
-        "encaisse": 1.0
-       },
-       "scenarios": [
-        {
-         "domicile": "moyen",
-         "exterieur": "moyen",
-         "buts_domicile": 1.545,
-         "buts_exterieur": 1.205,
-         "marge": 1.839,
-         "valide": true
-        },
-        {
-         "domicile": "pire",
-         "exterieur": "moyen",
-         "buts_domicile": 1.357,
-         "buts_exterieur": 2.143,
-         "marge": 0.714,
-         "valide": true
-        },
-        {
-         "domicile": "moyen",
-         "exterieur": "pire",
-         "buts_domicile": 1.188,
-         "buts_exterieur": 1.562,
-         "marge": 1.125,
-         "valide": true
-        },
-        {
-         "domicile": "pire",
-         "exterieur": "pire",
-         "buts_domicile": 1.0,
-         "buts_exterieur": 2.5,
-         "marge": 0.0,
-         "valide": false
-        }
-       ]
-      },
-      "alternatives_indice": [],
-      "justification": {
-       "resume": "Probabilité calibrée 84 % contre 68 % selon la cote 1,46 · marge +23,1 % · 7 matchs au même lieu.",
-       "preuves": [
-        {
-         "type": "v3_controle_saison",
-         "texte": "Kafr Qasim perd par 2 buts ou plus dans 12% de ses matchs à ce lieu ; M. Petah Tikva gagne par 2 buts ou plus dans 0% de ses matchs à son lieu ; écart de buts attendu en faveur de M. Petah Tikva (moyennes simples) : -0,34"
-        },
-        {
-         "type": "v3_forme_recente",
-         "texte": "Kafr Qasim : 1 défaite par 2 buts ou plus sur ses 6 derniers ; M. Petah Tikva : 1 victoire par 2 buts ou plus sur ses 6 derniers"
-        },
-        {
-         "type": "ev_percentage",
-         "valeur": 23.1,
-         "texte": "Le prix proposé laisse 23,1 % de marge par rapport à l'estimation calibrée."
-        }
-       ],
-       "explication": {
-        "alertes": [
-         "Écart inhabituel avec le marché : +15,8 points."
-        ],
-        "blocs": [
-         {
-          "titre": "Données",
-          "historiques": [
-           {
-            "equipe": "Kafr Qasim",
-            "domicile": true,
-            "matchs": [
-             {
-              "dom": 4,
-              "ext": 0,
-              "res": "V"
-             },
-             {
-              "dom": 0,
-              "ext": 0,
-              "res": "N"
-             },
-             {
-              "dom": 4,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 0,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 0,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 3,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 1,
-              "res": "N"
-             },
-             {
-              "dom": 1,
-              "ext": 1,
-              "res": "N"
-             }
-            ]
-           },
-           {
-            "equipe": "M. Petah Tikva",
-            "domicile": false,
-            "matchs": [
-             {
-              "dom": 1,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 3,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 2,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 2,
-              "ext": 2,
-              "res": "N"
-             },
-             {
-              "dom": 3,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 0,
-              "ext": 0,
-              "res": "N"
-             }
-            ]
-           }
-          ],
-          "lignes": [
-           "Kafr Qasim à domicile (8) : 4-0, 0-0, 4-2, 0-1, 0-1, 1-3, 1-1, 1-1 → marque 1,38, encaisse 1,12 par match.",
-           "M. Petah Tikva à l'extérieur (7) : 1-2, 3-1, 2-1, 1-2, 2-2, 3-1, 0-0 → marque 1,29, encaisse 1,71 par match.",
-           "Classement : Kafr Qasim non disponible dans les données V3 ; M. Petah Tikva non disponible dans les données V3."
-          ]
-         },
-         {
-          "titre": "Buts attendus",
-          "lignes": [
-           "Kafr Qasim — buts marqués attendus : 1,60 ; buts encaissés attendus : 1,16.",
-           "M. Petah Tikva — buts marqués attendus : 1,16 ; buts encaissés attendus : 1,60."
-          ]
-         },
-         {
-          "titre": "Probabilité",
-          "lignes": [
-           "Handicap Domicile +1,5 : Domicile ne perd pas par 2 buts ou plus : 84,3 %.",
-           "Somme des scores où buts domicile + 1,5 > buts extérieur.",
-           "Scores les plus probables : 1-1 (11,7 %), 1-0 (10,1 %)."
-          ]
-         },
-         {
-          "titre": "Face à la cote",
-          "lignes": [
-           "Cote 1,46 → 68,5 % selon le bookmaker ; écart +15,8 points.",
-           "Marge = 1,46 × 0,158 = +23,1 % (seuil 5 % à cette probabilité)."
-          ]
-         },
-         {
-          "titre": "Contrôles",
-          "lignes": [
-           "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-           "Dispersion des buts : 1,14 (accepté).",
-           "Double contrôle « Handicap domicile +1.5 » passé : Kafr Qasim perd par 2 buts ou plus dans 12% de ses matchs à ce lieu ; M. Petah Tikva gagne par 2 buts ou plus dans 0% de ses matchs à son lieu ; écart de buts attendu en faveur de M. Petah Tikva (moyennes simples) : -0,34 ; Kafr Qasim : 1 défaite par 2 buts ou plus sur ses 6 derniers ; M. Petah Tikva : 1 victoire par 2 buts ou plus sur ses 6 derniers.",
-           "7 matchs au même lieu : échantillon suffisant.",
-           "Calibration : prête."
-          ]
-         },
-         {
-          "titre": "Pourquoi ce marché",
-          "lignes": [
-           "Probabilité estimée : 84,3 %, contre 68,5 % selon la cote (écart de +15,8 points).",
-           "Marge estimée : +23,1 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « résultat »."
-          ]
-         },
-         {
-          "titre": "Indice de performance",
-          "lignes": [
-           "Indice 3/4 : Recommandé. Le marché est validé dans 3 scénarios sur 4.",
-           "Kafr Qasim à domicile : moyenne simple 1,38 marqué(s) et 1,12 encaissé(s) ; pire score 1-3.",
-           "M. Petah Tikva à l'extérieur : moyenne simple 1,29 marqué(s) et 1,71 encaissé(s) ; pire score 1-2.",
-           "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-           "Kafr Qasim moyen : 1,54 / M. Petah Tikva moyen : 1,21 (total 2,75) → marge +1,84 but : validé.",
-           "Kafr Qasim pire : 1,36 / M. Petah Tikva moyen : 2,14 (total 3,50) → marge +0,71 but : validé.",
-           "Kafr Qasim moyen : 1,19 / M. Petah Tikva pire : 1,56 (total 2,75) → marge +1,12 but : validé.",
-           "Kafr Qasim pire : 1,00 / M. Petah Tikva pire : 2,50 (total 3,50) → marge +0,00 but : non validé.",
-           "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
-          ]
-         }
-        ]
-       },
-       "donnees_suffisantes": true,
-       "bibliotheque": {
-        "ev_percentage": 23.1
-       }
-      }
-     }
-    }
+    "selection": {}
    }
   },
   {
@@ -37069,268 +35014,7 @@
     "moteur": "moteur_v3",
     "statut_global": "PRODUCTION PARALLÈLE — CANDIDAT",
     "apercu_non_calibre": false,
-    "selection": {
-     "P1": {
-      "marche": "handicap_domicile_1.5",
-      "marche_moteur": "handicap_-1.5_1",
-      "libelle": "Handicap Kiryat Yam SC +1,5 : Kiryat Yam SC ne perd pas par 2 buts ou plus",
-      "probabilite": 0.9052,
-      "cote": 1.3,
-      "edge": 0.1359504509973487,
-      "edv": 0.177,
-      "niveau": "V3_ECHANTILLON_SOLIDE",
-      "robustesse": null,
-      "points_de_vigilance": [
-       "Moteur V3 en production parallèle : candidat, non promu comme moteur principal."
-      ],
-      "rang": "P1",
-      "apercu_non_calibre": false,
-      "indice_performance": {
-       "version": 4,
-       "indice": 3,
-       "sur": 4,
-       "niveau": "RECOMMANDE",
-       "libelle": "Recommandé",
-       "phrase": "Validé dans 3 scénarios sur 4.",
-       "moyenne_domicile": {
-        "marque": 2.75,
-        "encaisse": 0.875
-       },
-       "moyenne_exterieur": {
-        "marque": 0.75,
-        "encaisse": 1.25
-       },
-       "pire_domicile": {
-        "marque": 0.0,
-        "encaisse": 1.0
-       },
-       "pire_exterieur": {
-        "marque": 2.0,
-        "encaisse": 0.0
-       },
-       "scenarios": [
-        {
-         "domicile": "moyen",
-         "exterieur": "moyen",
-         "buts_domicile": 2.0,
-         "buts_exterieur": 0.812,
-         "marge": 2.688,
-         "valide": true
-        },
-        {
-         "domicile": "pire",
-         "exterieur": "moyen",
-         "buts_domicile": 0.625,
-         "buts_exterieur": 0.875,
-         "marge": 1.25,
-         "valide": true
-        },
-        {
-         "domicile": "moyen",
-         "exterieur": "pire",
-         "buts_domicile": 1.375,
-         "buts_exterieur": 1.438,
-         "marge": 1.438,
-         "valide": true
-        },
-        {
-         "domicile": "pire",
-         "exterieur": "pire",
-         "buts_domicile": 0.0,
-         "buts_exterieur": 1.5,
-         "marge": 0.0,
-         "valide": false
-        }
-       ]
-      },
-      "alternatives_indice": [],
-      "justification": {
-       "resume": "Probabilité calibrée 91 % contre 77 % selon la cote 1,30 · marge +17,7 % · 8 matchs au même lieu.",
-       "preuves": [
-        {
-         "type": "v3_controle_saison",
-         "texte": "Kiryat Yam SC perd par 2 buts ou plus dans 0% de ses matchs à ce lieu ; Ironi K. Shmona gagne par 2 buts ou plus dans 12% de ses matchs à son lieu ; écart de buts attendu en faveur de Ironi K. Shmona (moyennes simples) : -1,19"
-        },
-        {
-         "type": "v3_forme_recente",
-         "texte": "Kiryat Yam SC : 1 défaite par 2 buts ou plus sur ses 6 derniers ; Ironi K. Shmona : 2 victoires par 2 buts ou plus sur ses 6 derniers"
-        },
-        {
-         "type": "ev_percentage",
-         "valeur": 17.7,
-         "texte": "Le prix proposé laisse 17,7 % de marge par rapport à l'estimation calibrée."
-        }
-       ],
-       "explication": {
-        "alertes": [
-         "Écart inhabituel avec le marché : +13,6 points.",
-         "Résultats irréguliers : dispersion 1,50."
-        ],
-        "blocs": [
-         {
-          "titre": "Données",
-          "historiques": [
-           {
-            "equipe": "Kiryat Yam SC",
-            "domicile": true,
-            "matchs": [
-             {
-              "dom": 0,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 5,
-              "ext": 0,
-              "res": "V"
-             },
-             {
-              "dom": 3,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 2,
-              "ext": 0,
-              "res": "V"
-             },
-             {
-              "dom": 2,
-              "ext": 1,
-              "res": "V"
-             },
-             {
-              "dom": 4,
-              "ext": 0,
-              "res": "V"
-             },
-             {
-              "dom": 2,
-              "ext": 0,
-              "res": "V"
-             },
-             {
-              "dom": 4,
-              "ext": 3,
-              "res": "V"
-             }
-            ]
-           },
-           {
-            "equipe": "Ironi K. Shmona",
-            "domicile": false,
-            "matchs": [
-             {
-              "dom": 2,
-              "ext": 1,
-              "res": "D"
-             },
-             {
-              "dom": 4,
-              "ext": 2,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 0,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 0,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 1,
-              "res": "N"
-             },
-             {
-              "dom": 1,
-              "ext": 0,
-              "res": "D"
-             },
-             {
-              "dom": 0,
-              "ext": 0,
-              "res": "N"
-             },
-             {
-              "dom": 0,
-              "ext": 2,
-              "res": "V"
-             }
-            ]
-           }
-          ],
-          "lignes": [
-           "Kiryat Yam SC à domicile (8) : 0-1, 5-0, 3-2, 2-0, 2-1, 4-0, 2-0, 4-3 → marque 2,75, encaisse 0,88 par match.",
-           "Ironi K. Shmona à l'extérieur (8) : 2-1, 4-2, 1-0, 1-0, 1-1, 1-0, 0-0, 0-2 → marque 0,75, encaisse 1,25 par match.",
-           "Classement : Kiryat Yam SC non disponible dans les données V3 ; Ironi K. Shmona non disponible dans les données V3."
-          ]
-         },
-         {
-          "titre": "Buts attendus",
-          "lignes": [
-           "Kiryat Yam SC — buts marqués attendus : 2,17 ; buts encaissés attendus : 0,73.",
-           "Ironi K. Shmona — buts marqués attendus : 0,73 ; buts encaissés attendus : 2,17."
-          ]
-         },
-         {
-          "titre": "Probabilité",
-          "lignes": [
-           "Handicap Domicile +1,5 : Domicile ne perd pas par 2 buts ou plus : 90,5 %.",
-           "Somme des scores où buts domicile + 1,5 > buts extérieur.",
-           "Scores les plus probables : 2-0 (13,0 %), 1-0 (12,0 %)."
-          ]
-         },
-         {
-          "titre": "Face à la cote",
-          "lignes": [
-           "Cote 1,30 → 76,9 % selon le bookmaker ; écart +13,6 points.",
-           "Marge = 1,30 × 0,136 = +17,7 % (seuil 5 % à cette probabilité)."
-          ]
-         },
-         {
-          "titre": "Contrôles",
-          "lignes": [
-           "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-           "Dispersion des buts : 1,50 (acceptée car probabilité ≥ 67 %).",
-           "Double contrôle « Handicap domicile +1.5 » passé : Kiryat Yam SC perd par 2 buts ou plus dans 0% de ses matchs à ce lieu ; Ironi K. Shmona gagne par 2 buts ou plus dans 12% de ses matchs à son lieu ; écart de buts attendu en faveur de Ironi K. Shmona (moyennes simples) : -1,19 ; Kiryat Yam SC : 1 défaite par 2 buts ou plus sur ses 6 derniers ; Ironi K. Shmona : 2 victoires par 2 buts ou plus sur ses 6 derniers.",
-           "8 matchs au même lieu : échantillon suffisant.",
-           "Calibration : prête."
-          ]
-         },
-         {
-          "titre": "Pourquoi ce marché",
-          "lignes": [
-           "Probabilité estimée : 90,5 %, contre 76,9 % selon la cote (écart de +13,6 points).",
-           "Marge estimée : +17,7 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « résultat »."
-          ]
-         },
-         {
-          "titre": "Indice de performance",
-          "lignes": [
-           "Indice 3/4 : Recommandé. Le marché est validé dans 3 scénarios sur 4.",
-           "Kiryat Yam SC à domicile : moyenne simple 2,75 marqué(s) et 0,88 encaissé(s) ; pire score 0-1.",
-           "Ironi K. Shmona à l'extérieur : moyenne simple 0,75 marqué(s) et 1,25 encaissé(s) ; pire score 0-2.",
-           "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-           "Kiryat Yam SC moyen : 2,00 / Ironi K. Shmona moyen : 0,81 (total 2,81) → marge +2,69 but : validé.",
-           "Kiryat Yam SC pire : 0,62 / Ironi K. Shmona moyen : 0,88 (total 1,50) → marge +1,25 but : validé.",
-           "Kiryat Yam SC moyen : 1,38 / Ironi K. Shmona pire : 1,44 (total 2,81) → marge +1,44 but : validé.",
-           "Kiryat Yam SC pire : 0,00 / Ironi K. Shmona pire : 1,50 (total 1,50) → marge +0,00 but : non validé.",
-           "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
-          ]
-         }
-        ]
-       },
-       "donnees_suffisantes": true,
-       "bibliotheque": {
-        "ev_percentage": 17.7
-       }
-      }
-     }
-    }
+    "selection": {}
    }
   },
   {
@@ -41459,7 +39143,7 @@
           "lignes": [
            "Carmarthen à domicile (9) : 4-3, 3-1, 2-4, 2-3, 2-2, 1-2, 1-3, 0-4, 1-5 → marque 1,78, encaisse 3,00 par match.",
            "Pontardawe à l'extérieur (8) : 3-2, 1-0, 1-0, 4-0, 1-1, 3-3, 1-2, 5-3 → marque 1,38, encaisse 2,38 par match.",
-           "Classement : Carmarthen non disponible dans les données V3 ; Pontardawe non disponible dans les données V3."
+           "Classement : Carmarthen 9 ; Pontardawe 13."
           ]
          },
          {
@@ -41842,7 +39526,7 @@
           "lignes": [
            "Llantwit à domicile (7) : 0-3, 0-1, 2-0, 1-1, 2-3, 1-4, 1-3 → marque 1,00, encaisse 2,14 par match.",
            "Pontypridd à l'extérieur (8) : 2-3, 1-4, 4-4, 1-2, 1-1, 4-4, 1-3, 1-0 → marque 2,62, encaisse 1,88 par match.",
-           "Classement : Llantwit non disponible dans les données V3 ; Pontypridd non disponible dans les données V3."
+           "Classement : Llantwit 15 ; Pontypridd 3."
           ]
          },
          {
@@ -42374,7 +40058,7 @@
           "lignes": [
            "Treowen Stars à domicile (7) : 2-3, 3-0, 1-1, 1-2, 1-3, 1-0, 1-2 → marque 1,43, encaisse 1,57 par match.",
            "Aberystwyth à l'extérieur (8) : 2-5, 2-3, 1-3, 0-4, 1-7, 1-3, 4-2, 1-4 → marque 3,88, encaisse 1,50 par match.",
-           "Classement : Treowen Stars non disponible dans les données V3 ; Aberystwyth non disponible dans les données V3."
+           "Classement : Treowen Stars 6 ; Aberystwyth 1."
           ]
          },
          {
@@ -42627,7 +40311,7 @@
           "lignes": [
            "Treowen Stars à domicile (7) : 2-3, 3-0, 1-1, 1-2, 1-3, 1-0, 1-2 → marque 1,43, encaisse 1,57 par match.",
            "Aberystwyth à l'extérieur (8) : 2-5, 2-3, 1-3, 0-4, 1-7, 1-3, 4-2, 1-4 → marque 3,88, encaisse 1,50 par match.",
-           "Classement : Treowen Stars non disponible dans les données V3 ; Aberystwyth non disponible dans les données V3."
+           "Classement : Treowen Stars 6 ; Aberystwyth 1."
           ]
          },
          {
@@ -42904,7 +40588,7 @@
           "lignes": [
            "Ynyshir Albions à domicile (7) : 1-0, 1-1, 6-2, 4-2, 2-3, 2-1, 4-2 → marque 2,86, encaisse 1,57 par match.",
            "Newport City à l'extérieur (6) : 1-4, 0-4, 0-0, 3-2, 2-3, 2-0 → marque 2,17, encaisse 1,33 par match.",
-           "Classement : Ynyshir Albions non disponible dans les données V3 ; Newport City non disponible dans les données V3."
+           "Classement : Ynyshir Albions 5 ; Newport City 10."
           ]
          },
          {
@@ -48616,13 +46300,13 @@
     "apercu_non_calibre": false,
     "selection": {
      "P1": {
-      "marche": "buts_equipe_domicile_2.5_under",
-      "marche_moteur": "home_under_2_5",
+      "marche": "over_under_total_2.5_over",
+      "marche_moteur": "over_2_5",
       "libelle": null,
-      "probabilite": 0.7828,
-      "cote": 1.61,
-      "edge": 0.16171540982284915,
-      "edv": 0.26,
+      "probabilite": 0.7366,
+      "cote": 1.46,
+      "edge": 0.051623104299695854,
+      "edv": 0.075,
       "niveau": "V3_ECHANTILLON_UTILISABLE",
       "robustesse": null,
       "points_de_vigilance": [
@@ -48633,65 +46317,81 @@
       "indice_performance": {
        "version": 4,
        "indice": 1,
-       "sur": 2,
-       "niveau": "ATTENTION",
-       "libelle": "Attention",
-       "phrase": "Tient en moyenne, mais pas dans le pire match.",
+       "sur": 4,
+       "niveau": "RISQUE",
+       "libelle": "Risqué",
+       "phrase": "Validé dans 1 scénario sur 4.",
        "moyenne_domicile": {
-        "marque": 1.571,
-        "encaisse": 2.286
+        "marque": 1.857,
+        "encaisse": 1.857
        },
        "moyenne_exterieur": {
-        "marque": 2.111,
-        "encaisse": 1.333
+        "marque": 1.778,
+        "encaisse": 1.667
        },
        "pire_domicile": {
-        "marque": 3.0,
-        "encaisse": 2.0
+        "marque": 0.0,
+        "encaisse": 0.0
        },
-       "pire_exterieur": null,
+       "pire_exterieur": {
+        "marque": 1.0,
+        "encaisse": 0.0
+       },
        "scenarios": [
         {
          "domicile": "moyen",
-         "exterieur": null,
-         "buts_domicile": 1.571,
-         "buts_exterieur": null,
-         "marge": 0.929,
+         "exterieur": "moyen",
+         "buts_domicile": 1.762,
+         "buts_exterieur": 1.817,
+         "marge": 1.079,
          "valide": true
         },
         {
          "domicile": "pire",
-         "exterieur": null,
-         "buts_domicile": 3.0,
-         "buts_exterieur": null,
-         "marge": -0.5,
+         "exterieur": "moyen",
+         "buts_domicile": 0.833,
+         "buts_exterieur": 0.889,
+         "marge": -0.778,
+         "valide": false
+        },
+        {
+         "domicile": "moyen",
+         "exterieur": "pire",
+         "buts_domicile": 0.929,
+         "buts_exterieur": 1.429,
+         "marge": -0.143,
+         "valide": false
+        },
+        {
+         "domicile": "pire",
+         "exterieur": "pire",
+         "buts_domicile": 0.0,
+         "buts_exterieur": 0.5,
+         "marge": -2.0,
          "valide": false
         }
        ]
       },
       "alternatives_indice": [],
       "justification": {
-       "resume": "Probabilité calibrée 78 % contre 62 % selon la cote 1,61 · marge +26,0 % · 7 matchs au même lieu.",
+       "resume": "Probabilité calibrée 74 % contre 68 % selon la cote 1,46 · marge +7,5 % · 7 matchs au même lieu.",
        "preuves": [
         {
          "type": "v3_controle_saison",
-         "texte": "Maccabi Haifa marque moins de 2,5 buts dans 86% de ses matchs à ce lieu ; H Ra'anana encaisse moins de 2,5 buts dans 89% de ses matchs à son lieu ; Maccabi Haifa marque moins de 2,5 buts dans 80% de ses matchs de la saison ; buts attendus de Maccabi Haifa (moyennes simples) : 1,45"
+         "texte": "Maccabi Haifa à domicile : 86% de matchs à +2,5 ; H Ra'anana à l'extérieur : 78% de matchs à +2,5 ; saison complète +2,5 : 80% / 71% ; total attendu (moyennes simples) : 3,58 buts"
         },
         {
          "type": "v3_forme_recente",
-         "texte": "Maccabi Haifa marque moins de 2,5 buts dans 6 de ses 6 derniers ; H Ra'anana encaisse moins de 2,5 buts dans 5 de ses 6 derniers"
+         "texte": "au-dessus de la ligne sur les 6 derniers : 3 (Maccabi Haifa) / 4 (H Ra'anana)"
         },
         {
          "type": "ev_percentage",
-         "valeur": 26.0,
-         "texte": "Le prix proposé laisse 26,0 % de marge par rapport à l'estimation calibrée."
+         "valeur": 7.5,
+         "texte": "Le prix proposé laisse 7,5 % de marge par rapport à l'estimation calibrée."
         }
        ],
        "explication": {
-        "alertes": [
-         "Écart inhabituel avec le marché : +16,2 points.",
-         "Buts attendus extrêmes : 4,18 buts au total."
-        ],
+        "alertes": [],
         "blocs": [
          {
           "titre": "Données",
@@ -48706,7 +46406,7 @@
               "res": "V"
              },
              {
-              "dom": 2,
+              "dom": 3,
               "ext": 1,
               "res": "V"
              },
@@ -48717,23 +46417,23 @@
              },
              {
               "dom": 2,
-              "ext": 5,
-              "res": "D"
-             },
-             {
-              "dom": 0,
               "ext": 4,
               "res": "D"
              },
              {
-              "dom": 2,
+              "dom": 0,
+              "ext": 3,
+              "res": "D"
+             },
+             {
+              "dom": 3,
               "ext": 2,
-              "res": "N"
+              "res": "V"
              },
              {
               "dom": 0,
-              "ext": 1,
-              "res": "D"
+              "ext": 0,
+              "res": "N"
              }
             ]
            },
@@ -48747,22 +46447,22 @@
               "res": "V"
              },
              {
+              "dom": 4,
+              "ext": 1,
+              "res": "D"
+             },
+             {
+              "dom": 1,
+              "ext": 2,
+              "res": "V"
+             },
+             {
+              "dom": 1,
+              "ext": 2,
+              "res": "V"
+             },
+             {
               "dom": 3,
-              "ext": 2,
-              "res": "D"
-             },
-             {
-              "dom": 1,
-              "ext": 3,
-              "res": "V"
-             },
-             {
-              "dom": 1,
-              "ext": 2,
-              "res": "V"
-             },
-             {
-              "dom": 2,
               "ext": 1,
               "res": "D"
              },
@@ -48772,9 +46472,9 @@
               "res": "V"
              },
              {
-              "dom": 1,
+              "dom": 2,
               "ext": 2,
-              "res": "V"
+              "res": "N"
              },
              {
               "dom": 2,
@@ -48783,46 +46483,46 @@
              },
              {
               "dom": 0,
-              "ext": 2,
+              "ext": 1,
               "res": "V"
              }
             ]
            }
           ],
           "lignes": [
-           "Maccabi Haifa à domicile (7) : 2-1, 2-1, 3-2, 2-5, 0-4, 2-2, 0-1 → marque 1,57, encaisse 2,29 par match.",
-           "H Ra'anana à l'extérieur (9) : 2-3, 3-2, 1-3, 1-2, 2-1, 0-1, 1-2, 2-3, 0-2 → marque 2,11, encaisse 1,33 par match.",
+           "Maccabi Haifa à domicile (7) : 2-1, 3-1, 3-2, 2-4, 0-3, 3-2, 0-0 → marque 1,86, encaisse 1,86 par match.",
+           "H Ra'anana à l'extérieur (9) : 2-3, 4-1, 1-2, 1-2, 3-1, 0-1, 2-2, 2-3, 0-1 → marque 1,78, encaisse 1,67 par match.",
            "Classement : Maccabi Haifa non disponible dans les données V3 ; H Ra'anana non disponible dans les données V3."
           ]
          },
          {
           "titre": "Buts attendus",
           "lignes": [
-           "Maccabi Haifa — buts marqués attendus : 1,48 ; buts encaissés attendus : 2,70.",
-           "H Ra'anana — buts marqués attendus : 2,70 ; buts encaissés attendus : 1,48."
+           "Maccabi Haifa — buts marqués attendus : 1,94 ; buts encaissés attendus : 2,04.",
+           "H Ra'anana — buts marqués attendus : 2,04 ; buts encaissés attendus : 1,94."
           ]
          },
          {
           "titre": "Probabilité",
           "lignes": [
-           "Domicile marque moins de 2,5 buts : 78,3 %.",
-           "Probabilité que le domicile marque au plus 2 buts, avec ses seuls buts attendus.",
-           "Scores les plus probables : 1-2 (8,2 %), 1-3 (7,4 %)."
+           "Plus de 2,5 buts : 73,7 %.",
+           "Somme des scores avec au moins 3 buts.",
+           "Scores les plus probables : 1-2 (7,5 %), 1-1 (7,4 %)."
           ]
          },
          {
           "titre": "Face à la cote",
           "lignes": [
-           "Cote 1,61 → 62,1 % selon le bookmaker ; écart +16,2 points.",
-           "Marge = 1,61 × 0,162 = +26,0 % (seuil 5 % à cette probabilité)."
+           "Cote 1,46 → 68,5 % selon le bookmaker ; écart +5,2 points.",
+           "Marge = 1,46 × 0,052 = +7,5 % (seuil 5 % à cette probabilité)."
           ]
          },
          {
           "titre": "Contrôles",
           "lignes": [
            "Cote dans la fenêtre 1,26 – 1,74 : oui.",
-           "Dispersion des buts : 1,02 (accepté).",
-           "Double contrôle « Buts domicile - moins de 2.5 » passé : Maccabi Haifa marque moins de 2,5 buts dans 86% de ses matchs à ce lieu ; H Ra'anana encaisse moins de 2,5 buts dans 89% de ses matchs à son lieu ; Maccabi Haifa marque moins de 2,5 buts dans 80% de ses matchs de la saison ; buts attendus de Maccabi Haifa (moyennes simples) : 1,45 ; Maccabi Haifa marque moins de 2,5 buts dans 6 de ses 6 derniers ; H Ra'anana encaisse moins de 2,5 buts dans 5 de ses 6 derniers.",
+           "Dispersion des buts : 1,16 (accepté).",
+           "Double contrôle « Plus de 2.5 buts » passé : Maccabi Haifa à domicile : 86% de matchs à +2,5 ; H Ra'anana à l'extérieur : 78% de matchs à +2,5 ; saison complète +2,5 : 80% / 71% ; total attendu (moyennes simples) : 3,58 buts ; au-dessus de la ligne sur les 6 derniers : 3 (Maccabi Haifa) / 4 (H Ra'anana).",
            "7 matchs au même lieu : échantillon suffisant.",
            "Calibration : prête."
           ]
@@ -48830,19 +46530,21 @@
          {
           "titre": "Pourquoi ce marché",
           "lignes": [
-           "Probabilité estimée : 78,3 %, contre 62,1 % selon la cote (écart de +16,2 points).",
-           "Marge estimée : +26,0 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts du domicile »."
+           "Probabilité estimée : 73,7 %, contre 68,5 % selon la cote (écart de +5,2 points).",
+           "Marge estimée : +7,5 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « total de buts »."
           ]
          },
          {
           "titre": "Indice de performance",
           "lignes": [
-           "Indice : Attention. Tient en moyenne, mais pas dans le pire match.",
-           "Ce marché ne dépend que d'une équipe : 2 scénarios (moyen et pire de cette équipe), l'autre équipe n'entre pas.",
-           "Maccabi Haifa à domicile : moyenne simple 1,57 marqué(s) et 2,29 encaissé(s) ; pire score 3-2.",
+           "Indice 1/4 : Risqué. Le marché est validé dans 1 scénario sur 4.",
+           "Maccabi Haifa à domicile : moyenne simple 1,86 marqué(s) et 1,86 encaissé(s) ; pire score 0-0.",
+           "H Ra'anana à l'extérieur : moyenne simple 1,78 marqué(s) et 1,67 encaissé(s) ; pire score 0-1.",
            "Pire score = le score réel qui met le plus le marché en difficulté (peu importe domicile ou extérieur) ; moyen = moyenne de tous les scores. Buts d'un scénario = moyenne de ce que l'équipe marque et de ce que l'adversaire encaisse.",
-           "Maccabi Haifa moyen : 1,57 → marge +0,93 but : validé.",
-           "Maccabi Haifa pire : 3,00 → marge −0,50 but : non validé.",
+           "Maccabi Haifa moyen : 1,76 / H Ra'anana moyen : 1,82 (total 3,58) → marge +1,08 but : validé.",
+           "Maccabi Haifa pire : 0,83 / H Ra'anana moyen : 0,89 (total 1,72) → marge −0,78 but : non validé.",
+           "Maccabi Haifa moyen : 0,93 / H Ra'anana pire : 1,43 (total 2,36) → marge −0,14 but : non validé.",
+           "Maccabi Haifa pire : 0,00 / H Ra'anana pire : 0,50 (total 0,50) → marge −2,00 but : non validé.",
            "Échelle (4 scénarios) : 4/4 Sûr · 3/4 Recommandé · 2/4 Attention · 1/4 Risqué. Marché d'une seule équipe : Sûr si tout tient, Attention si seulement la moyenne tient. Information seulement : elle ne change ni la probabilité ni la sélection."
           ]
          }
@@ -48850,7 +46552,7 @@
        },
        "donnees_suffisantes": true,
        "bibliotheque": {
-        "ev_percentage": 26.0
+        "ev_percentage": 7.5
        }
       }
      }
@@ -49433,9 +47135,9 @@
       "marche_moteur": "away_under_2_5",
       "libelle": null,
       "probabilite": 0.8625,
-      "cote": 1.46,
-      "edge": 0.1775544215124435,
-      "edv": 0.259,
+      "cote": 1.45,
+      "edge": 0.17283075594796538,
+      "edv": 0.251,
       "niveau": "V3_ECHANTILLON_UTILISABLE",
       "robustesse": null,
       "points_de_vigilance": [
@@ -49484,7 +47186,7 @@
       },
       "alternatives_indice": [],
       "justification": {
-       "resume": "Probabilité calibrée 86 % contre 68 % selon la cote 1,46 · marge +25,9 % · 7 matchs au même lieu.",
+       "resume": "Probabilité calibrée 86 % contre 69 % selon la cote 1,45 · marge +25,1 % · 7 matchs au même lieu.",
        "preuves": [
         {
          "type": "v3_controle_saison",
@@ -49496,13 +47198,13 @@
         },
         {
          "type": "ev_percentage",
-         "valeur": 25.9,
-         "texte": "Le prix proposé laisse 25,9 % de marge par rapport à l'estimation calibrée."
+         "valeur": 25.1,
+         "texte": "Le prix proposé laisse 25,1 % de marge par rapport à l'estimation calibrée."
         }
        ],
        "explication": {
         "alertes": [
-         "Écart inhabituel avec le marché : +17,8 points."
+         "Écart inhabituel avec le marché : +17,3 points."
         ],
         "blocs": [
          {
@@ -49620,8 +47322,8 @@
          {
           "titre": "Face à la cote",
           "lignes": [
-           "Cote 1,46 → 68,5 % selon le bookmaker ; écart +17,8 points.",
-           "Marge = 1,46 × 0,178 = +25,9 % (seuil 5 % à cette probabilité)."
+           "Cote 1,45 → 69,0 % selon le bookmaker ; écart +17,3 points.",
+           "Marge = 1,45 × 0,173 = +25,1 % (seuil 5 % à cette probabilité)."
           ]
          },
          {
@@ -49637,8 +47339,8 @@
          {
           "titre": "Pourquoi ce marché",
           "lignes": [
-           "Probabilité estimée : 86,2 %, contre 68,5 % selon la cote (écart de +17,8 points).",
-           "Marge estimée : +25,9 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
+           "Probabilité estimée : 86,2 %, contre 69,0 % selon la cote (écart de +17,3 points).",
+           "Marge estimée : +25,1 %. Le marché a passé les contrôles requis et est le meilleur choix admissible de la famille « buts de l'extérieur »."
           ]
          },
          {
@@ -49657,7 +47359,7 @@
        },
        "donnees_suffisantes": true,
        "bibliotheque": {
-        "ev_percentage": 25.9
+        "ev_percentage": 25.1
        }
       }
      }
@@ -49986,7 +47688,7 @@
           "lignes": [
            "Moghreb à domicile (5) : 0-0, 0-0, 0-3, 0-1, 1-0 → marque 0,20, encaisse 0,80 par match.",
            "AS Far Rabat à l'extérieur (4) : 2-2, 0-0, 1-0, 0-1 → marque 0,75, encaisse 0,75 par match.",
-           "Classement : Moghreb 15 ; AS Far Rabat 7."
+           "Classement : Moghreb 15 ; AS Far Rabat 3."
           ]
          },
          {
