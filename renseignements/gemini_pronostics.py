@@ -4,7 +4,7 @@ La liste vient de l'onglet Catégories : un pari par match, avec sa cote BetPawa
 chaque match (absents, classement, style de jeu, confrontations…) et répond RETENU ou NON RETENU ; s'il écarte le pari,
 il choisit un remplacement parmi les marchés BetPawa du même match. La cote affichée est toujours celle d'ARCHETYPE,
 jamais celle de Gemini. Aucun moteur ne lit ces données. Navigateur invité : ni compte Google, ni API.
-Lancer : python -m renseignements.gemini_pronostics --listes 3
+Lancer : python -m renseignements.gemini_pronostics --listes 8
 """
 from __future__ import annotations
 
@@ -18,11 +18,13 @@ from renseignements import gemini_navigateur as G
 
 DOSSIER = Path("data/gemini_pronostics")
 SORTIE = DOSSIER / "pronostics.json"
+CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs joués de chaque équipe (page commune d'ARCHETYPE)
 JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne par match, écrite avant le coup d'envoi
 TAILLE_LISTE = 10                        # matchs par liste
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
 ATTENTE_LISTE = 480                      # secondes laissées à Gemini pour écrire l'analyse d'une liste
+REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
 RANG = {"TIENT": 0, "TIENT AVEC RÉSERVE": 1}
 URL = re.compile(r"https?://[^\s)\]>\"']+")
 LIGNE = re.compile(r"M(\d{1,2})\s*\|\s*(NON\s+RETENU|RETENU)\s*\|\s*([A-Z]\d{0,2}|AUCUN)\s*\|\s*([^\n]+)", re.I)
@@ -50,7 +52,12 @@ def remplacements(m: dict, pari: dict) -> list[dict]:
     return sorted(R, key=lambda p: p["cote"])
 
 
-def selection(page: dict, anciens: list[dict], maintenant: dt.datetime) -> list[dict]:
+def scores_recents(m: dict, cote: str) -> list[str]:
+    """5 derniers scores de l'équipe au lieu du match (« 2-1 » = buts de l'équipe d'abord)."""
+    return [f"{x['marques']}-{x['encaisses']}" for x in ((m.get("derniers_matchs") or {}).get(cote) or [])[:5]]
+
+
+def selection(page: dict, anciens: list[dict], maintenant: dt.datetime, classements: dict | None = None) -> list[dict]:
     """Matchs à donner à Gemini : à venir, avec un pari Catégories, pas encore analysés ; le plus proche d'abord."""
     deja = {r["match_id"]: r for r in anciens}
     S = []
@@ -66,6 +73,8 @@ def selection(page: dict, anciens: list[dict], maintenant: dt.datetime) -> list[
             S.append({"match_id": m["match_id"], "date": m.get("date"), "coup_d_envoi_utc": m["coup_d_envoi_utc"],
                       "competition": " ".join(str(m.get("competition") or "").split()), "domicile": m["domicile"], "exterieur": m["exterieur"],
                       "pari": {k: pari.get(k) for k in ("marche", "libelle", "cote")}, "remplacements": remplacements(m, pari),
+                      "classement": {k: c[k] for k in ("dom", "ext") if (c := (classements or {}).get(m["match_id"]) or {}).get(k)},
+                      "recents": {k: scores_recents(m, k) for k in ("dom", "ext")},
                       "essais": (r or {}).get("essais", 0)})
     return sorted(S, key=lambda x: (x["coup_d_envoi_utc"], x["match_id"]))
 
@@ -73,15 +82,18 @@ def selection(page: dict, anciens: list[dict], maintenant: dt.datetime) -> list[
 def construire_prompt(liste: list[dict]) -> str:
     L = []
     for i, x in enumerate(liste, 1):
+        cl = " ; ".join(f"{x[e]} {c[0]}e avec {c[1]} points en {c[2]} matchs" for k, e in (("dom", "domicile"), ("ext", "exterieur")) if (c := x["classement"].get(k)))
+        rec = " ; ".join(f"{x[e]} {lieu} : {', '.join(x['recents'][k])}" for k, e, lieu in (("dom", "domicile", "à domicile"), ("ext", "exterieur", "à l'extérieur")) if x["recents"].get(k))
         choix = " ; ".join(f"R{j} = {p['libelle']} ({p['cote']})" for j, p in enumerate(x["remplacements"], 1)) or "aucun"
         L.append(f"M{i}. {x['domicile']} – {x['exterieur']} | {x['competition']} | coup d'envoi {x['coup_d_envoi_utc']} (UTC)\n"
+                 + (f"   Classement vérifié : {cl}\n" if cl else "") + (f"   Derniers scores vérifiés (buts de l'équipe d'abord) : {rec}\n" if rec else "") +
                  f"   Pari proposé : {x['pari']['libelle']} | cote BetPawa {x['pari']['cote']}\n   Remplacements possibles : {choix}")
     n = len(liste)
     return f"""Voici une liste de {n} matchs de football à venir, chacun avec un pari proposé et sa cote BetPawa.
 
 {chr(10).join(L)}
 
-Donne-moi toutes tes informations possibles sur chacun des matchs de cette liste : blessures, impact des absents, cartons et suspensions, classement, écart de points au classement, style de jeu, conséquences pour les équipes, forme à domicile et à l'extérieur, historique des confrontations, enjeu, nouvelles récentes. Fais une recherche Google pour chaque match. Chaque information doit provenir d'une source fiable et vérifiable. Écris « non trouvé » quand tu ne trouves pas : n'invente rien.
+Donne-moi toutes tes informations possibles sur chacun des matchs de cette liste : blessures, impact des absents, cartons et suspensions, classement, écart de points au classement, style de jeu, conséquences pour les équipes, forme à domicile et à l'extérieur, historique des confrontations, enjeu, nouvelles récentes. Fais une recherche Google pour chaque match. Chaque information doit provenir d'une source fiable et vérifiable. Écris « non trouvé » quand tu ne trouves pas : n'invente rien. Le classement et les scores donnés dans la liste sont vérifiés : reprends-les tels quels ; si une page dit autre chose (autre saison, autre équipe), ne l'utilise pas.
 
 Chaque pari proposé doit être examiné et un verdict doit être donné : RETENU ou NON RETENU. S'il n'est pas retenu, trouve le meilleur pronostic adapté et robuste, uniquement parmi les remplacements possibles de ce match.
 
@@ -114,7 +126,7 @@ def decouper(reponse: str, n: int) -> dict[int, dict]:
     D = {}
     for k, (i, _, fin) in enumerate(bornes):
         suite = bornes[k + 1][1] if k + 1 < len(bornes) else len(reponse)
-        D.setdefault(i, reponse[fin:suite].strip(" :–-—\n"))
+        D.setdefault(i, re.sub(r"\s*(content_copy|more_horiz)\b", "", reponse[fin:suite]).strip(" :–-—\n"))
     return {i: {**({} if i in conflits else V.get(i, {})), "detail": D.get(i, "")} for i in range(1, n + 1)}
 
 
@@ -133,6 +145,9 @@ def juger(x: dict, lu: dict, liens: list[dict]) -> dict:
         final = x["remplacements"][j - 1] if 1 <= j <= len(x["remplacements"]) else None
         if final is None:
             manques.append("choix")
+    m = re.search(r"Classement\s*:\s*([^\n]+)", detail, re.I)     # un classement différent du vrai = raisonnement faussé, match à refaire
+    if x.get("classement") and not all(re.search(rf"\b{c[1]}\b", m.group(1) if m else "") for c in x["classement"].values()):
+        manques.append("classement faux")
     if len(detail) < 200:
         manques.append("analyse")
     urls = [u.rstrip(".,;:") for u in URL.findall(detail)]
@@ -140,7 +155,7 @@ def juger(x: dict, lu: dict, liens: list[dict]) -> dict:
     urls = list(dict.fromkeys(u for u in urls if not re.match(r"https?://([\w-]+\.)*google\.[a-z.]+/", u)))   # les pages de Google ne sont pas une source
     if not urls:
         manques.append("sources")
-    return {**{k: v for k, v in x.items() if k != "remplacements"}, "statut": "INCOMPLET" if manques else "COMPLET", "manques": manques,
+    return {**{k: v for k, v in x.items() if k not in ("remplacements", "recents")}, "statut": "INCOMPLET" if manques else "COMPLET", "manques": manques,
             "verdict": verdict, "raison": lu.get("raison"), "pronostic": final, "analyse": detail, "sources": urls[:12],
             "essais": x["essais"] + 1, "analyse_le": utc().isoformat(timespec="seconds")}
 
@@ -173,19 +188,23 @@ def interroger(listes: list[list[dict]]) -> list[dict]:
         for k, liste in enumerate(listes, 1):
             etat, reponse, liens = "ERREUR", "", []
             try:
-                page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
-                page.wait_for_timeout(6000)
-                etat, reponse, liens, _ = G.envoyer_prompt(page, construire_prompt(liste), len(liste))
+                for _ in range(2):       # Gemini s'arrête parfois après quelques mots : la question est reposée une fois
+                    page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
+                    page.wait_for_timeout(6000)
+                    etat, reponse, liens, _v = G.envoyer_prompt(page, construire_prompt(liste), len(liste))
+                    if len(reponse) > 1000 or etat in REFUS:
+                        break
+                    print(f"[gemini] liste {k} : réponse trop courte : {reponse!r}", flush=True)
                 page.screenshot(path=str(G.CAPTURES / f"liste-{k:02d}.png"), full_page=True)
             except Exception as exc:  # une liste en échec n'arrête pas les autres
                 etat = f"ERREUR {type(exc).__name__}"
             (G.CAPTURES / f"liste-{k:02d}.txt").write_text(reponse, encoding="utf-8")
             lu = decouper(reponse, len(liste))
             fiches = [juger(x, lu[i], liens) for i, x in enumerate(liste, 1)]
-            print(f"[gemini] liste {k} : {etat}, {len(reponse)} caractères, {len(liens)} liens, "
+            print(f"[gemini] liste {k} : {len(reponse)} caractères, {len(liens)} liens, "
                   f"{sum(f['statut'] == 'COMPLET' for f in fiches)}/{len(liste)} complets ; manques : {[(i, f['manques']) for i, f in enumerate(fiches, 1) if f['manques']]}", flush=True)
             F += fiches
-            if etat in ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED"):   # refus de Google : on s'arrête, sans contourner
+            if etat in REFUS:   # refus de Google : on s'arrête, sans contourner
                 break
         ctx.close()
         nav.close()
@@ -194,14 +213,14 @@ def interroger(listes: list[list[dict]]) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--listes", type=int, default=3)
+    ap.add_argument("--listes", type=int, default=8)
     n = ap.parse_args().listes
     page = G.charger(G.PAGE)
     if not page:
         raise SystemExit("page_verif.json absent ou illisible")
     from verif_pronostic import CATALOGUE
     maintenant, ancien = utc(), G.charger(SORTIE).get("matchs", [])
-    a_faire = selection(page, ancien, maintenant)
+    a_faire = selection(page, ancien, maintenant, G.charger(CLASSEMENTS).get("matchs"))
     # une liste ne mélange pas deux jours
     listes, jour = [], None
     for x in a_faire:

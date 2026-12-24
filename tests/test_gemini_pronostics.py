@@ -71,3 +71,13 @@ def test_une_page_de_google_n_est_pas_une_source():
     L = liste()
     r = P.decouper(reponse("M1 | RETENU | A | ok", "", detail="Absents : non trouvé. " * 15 + "https://support.google.com/knowledgepanel/answer/1"), 2)
     assert P.juger(L[0], r[1], [])["manques"] == ["sources"]
+
+
+def test_classement_invente_par_gemini_refuse():
+    """Aston Villa - Leeds, 24/12/2026 : Gemini donnait 33 et 16 points, le vrai classement était 25 et 27."""
+    page = {"matchs": [match("v", [NUL])]}
+    x = P.selection(page, [], MAINTENANT, {"v": {"dom": [7, 25, 16], "ext": [5, 27, 16]}})[0]
+    assert "Av 7e avec 25 points en 16 matchs ; Bv 5e avec 27 points" in P.construire_prompt([x])
+    base = "Classement : {} points contre {} points.\nForme : " + "solide " * 40 + "https://exemple.com/a"
+    juge = lambda a, b: P.juger(x, P.decouper("M1 | RETENU | A | ok\nMATCH M1\n" + base.format(a, b), 1)[1], [])
+    assert juge(33, 16)["manques"] == ["classement faux"] and juge(25, 27)["statut"] == "COMPLET"
