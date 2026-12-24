@@ -468,7 +468,7 @@ lireRens(0).then((d) => { if (!d || !d.matchs) return; RENS = d.matchs; if (DONN
 })();
 
 
-// Rapport Gemini : recherche web assistée par IA exécutée dans Chromium invité, sans compte Google.
+// Rapport Gemini : seuls les rapports validés sont présentés comme complets.
 (function afficherGeminiNavigateur() {
   const cible = document.getElementById("vf-analyse-contextuelle") || document.getElementById("vf-onglets");
   if (!cible) return;
@@ -484,19 +484,27 @@ lireRens(0).then((d) => { if (!d || !d.matchs) return; RENS = d.matchs; if (DONN
     if (!el) return;
     const matchs = (d.matchs || []).filter((m) => m.coup_d_envoi_utc && new Date(m.coup_d_envoi_utc) > new Date());
     const lignes = matchs.map((m) => {
+      const v = m.validation || {};
+      const complet = m.statut === "OK" && v.complete === true;
       const sources = (m.sources || []).map((s) => '<li><a href="' + e(s.url || "#") + '" target="_blank" rel="noopener noreferrer">' + e(s.titre || s.domaine || "Source") + '</a> · ' + e(s.domaine || "") + '</li>').join("");
+      const marches = (m.marches_categories || []).map((p) => '<li>' + e(p.libelle || p.marche || "Marché") + (p.cote != null ? ' · cote ' + e(p.cote) : '') + '</li>').join("");
+      const controles = v.controles || {};
+      const bilan = '<p class="om-info">Contrôles : réponse ' + (controles.reponse_suffisante ? 'OK' : 'incomplète') +
+        ' · sources ' + (controles.au_moins_une_source ? 'OK' : 'absentes') +
+        ' · verdicts ' + (controles.un_verdict_par_marche ? 'OK' : 'incomplets') +
+        (v.nombre_verdicts_detectes != null ? ' (' + e(v.nombre_verdicts_detectes) + '/' + e(v.nombre_marches || (m.marches_categories || []).length) + ')' : '') + '</p>';
       const reponse = m.reponse ? '<div class="om-info" style="white-space:pre-wrap;line-height:1.5">' + e(m.reponse) + '</div>' : "";
-      const statut = m.statut === "OK" ? "Réponse Gemini reçue" : "Recherche non exécutée : " + e(m.statut || "état inconnu");
+      const statut = complet ? "Analyse complète — contrôles passés" : "INCOMPLET — NE PAS UTILISER POUR UN TICKET";
       return '<details class="om-dm-eq"><summary><b>' + e(m.domicile || "") + ' – ' + e(m.exterieur || "") + '</b> · ' + e(m.competition || "") + ' · ' + e(statut) + '</summary>' +
-        '<p class="om-info">Sources externes détectées : ' + e((m.sources || []).length) + '</p>' + reponse +
-        (sources ? '<p><b>Liens trouvés dans la réponse :</b></p><ul class="om-rens-liste">' + sources + '</ul>' : "") +
-        (m.capture ? '<p class="om-info">Capture du navigateur conservée dans l’artefact de session GitHub Actions.</p>' : "") +
+        (marches ? '<p><b>Marchés Catégories analysés :</b></p><ul class="om-rens-liste">' + marches + '</ul>' : '<p class="om-info">Aucun marché Catégories associé à cet ancien rapport.</p>') +
+        bilan + '<p class="om-info">Sources externes détectées : ' + e((m.sources || []).length) + '</p>' + reponse +
+        (sources ? '<p><b>Sources cliquables :</b></p><ul class="om-rens-liste">' + sources + '</ul>' : "") +
         '</details>';
     }).join("");
-    const workflow = '<p class="om-info"><a href="https://github.com/Patzaza81/archetype-foot/actions/workflows/gemini-navigateur.yml" target="_blank" rel="noopener noreferrer">Voir la session Chromium, sa vidéo et ses captures</a></p>';
-    el.innerHTML = '<div class="om-bloc-titre">Gemini · navigateur invité sans compte Google · ' + matchs.length + ' match(s)</div>' +
-      (lignes || '<p class="om-vide">Aucun rapport Gemini disponible pour les matchs à venir.</p>') + workflow +
-      '<p class="om-rens-source">Recherche effectuée dans l’interface web Gemini, sans compte Google, sans identifiant et sans API Gemini. Les moteurs ARCHETYPE restent inchangés. Une réponse Gemini n’est pas une preuve : vérifier les liens et dates des sources avant toute décision.</p>';
+    const workflow = '<p class="om-info"><a href="https://github.com/Patzaza81/archetype-foot/actions/workflows/gemini-navigateur.yml" target="_blank" rel="noopener noreferrer">Voir les sessions Gemini, vidéos et captures</a></p>';
+    el.innerHTML = '<div class="om-bloc-titre">Gemini · navigateur invité sans compte Google · ' + matchs.length + ' match(s) conservé(s)</div>' +
+      (lignes || '<p class="om-vide">Aucune analyse Gemini conservée pour les matchs à venir.</p>') + workflow +
+      '<p class="om-rens-source">Une analyse est déclarée complète uniquement si la réponse est terminée, contient au moins une source externe et un verdict détecté par marché Catégories. Tout rapport incomplet est signalé et ne doit pas servir à un ticket. Les rapports sont conservés jusqu’au coup d’envoi. Aucun compte Google ni API Gemini ; moteurs ARCHETYPE inchangés.</p>';
   }).catch(() => {
     const el = document.getElementById("vf-gemini-navigateur");
     if (el) el.innerHTML = '<div class="om-bloc-titre">Gemini · recherche web dans le navigateur</div><p class="om-vide">Aucun rapport Gemini publié. La session de navigateur n’a pas encore abouti.</p><p><a href="https://github.com/Patzaza81/archetype-foot/actions/workflows/gemini-navigateur.yml" target="_blank" rel="noopener noreferrer">Consulter le workflow Gemini</a></p>';
