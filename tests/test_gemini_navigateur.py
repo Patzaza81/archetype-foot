@@ -51,6 +51,7 @@ def rapport_ok(match_id="m1"):
         "reponse": reponse_valide(),
         "sources": [{"url": "https://example.com/article"}],
         "marches_categories": [{"libelle": "Moins de 3,5 buts"}],
+        "validation": {"controles": {"generation_terminee": True}},
     }
 
 
