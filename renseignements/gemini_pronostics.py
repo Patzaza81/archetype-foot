@@ -145,7 +145,7 @@ def juger(x: dict, lu: dict, liens: list[dict]) -> dict:
         final = x["remplacements"][j - 1] if 1 <= j <= len(x["remplacements"]) else None
         if final is None:
             manques.append("choix")
-    m = re.search(r"Classement\s*:\s*([^\n]+)", detail, re.I)     # un classement différent du vrai = raisonnement faussé, match à refaire
+    m = re.search(r"Classement\s*:(.*?)(?:\n\s*Forme|\Z)", detail, re.I | re.S)     # un classement différent du vrai = raisonnement faussé, match à refaire
     if x.get("classement") and not all(re.search(rf"\b{c[1]}\b", m.group(1) if m else "") for c in x["classement"].values()):
         manques.append("classement faux")
     if len(detail) < 200:
@@ -188,13 +188,13 @@ def interroger(listes: list[list[dict]]) -> list[dict]:
         for k, liste in enumerate(listes, 1):
             etat, reponse, liens = "ERREUR", "", []
             try:
-                for _ in range(2):       # Gemini s'arrête parfois après quelques mots : la question est reposée une fois
+                for _ in range(2):       # Gemini s'arrête parfois après quelques mots, ou répond sans chercher : question reposée une fois
                     page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
                     page.wait_for_timeout(6000)
                     etat, reponse, liens, _v = G.envoyer_prompt(page, construire_prompt(liste), len(liste))
-                    if len(reponse) > 1000 or etat in REFUS:
+                    if (len(reponse) > 1000 and URL.search(reponse + " ".join(x["url"] for x in liens))) or etat in REFUS:
                         break
-                    print(f"[gemini] liste {k} : réponse trop courte : {reponse!r}", flush=True)
+                    print(f"[gemini] liste {k} : réponse courte ou sans source ({len(reponse)} caractères) : {reponse[:250]!r}", flush=True)
                 page.screenshot(path=str(G.CAPTURES / f"liste-{k:02d}.png"), full_page=True)
             except Exception as exc:  # une liste en échec n'arrête pas les autres
                 etat = f"ERREUR {type(exc).__name__}"

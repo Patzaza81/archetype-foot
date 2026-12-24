@@ -78,6 +78,6 @@ def test_classement_invente_par_gemini_refuse():
     page = {"matchs": [match("v", [NUL])]}
     x = P.selection(page, [], MAINTENANT, {"v": {"dom": [7, 25, 16], "ext": [5, 27, 16]}})[0]
     assert "Av 7e avec 25 points en 16 matchs ; Bv 5e avec 27 points" in P.construire_prompt([x])
-    base = "Classement : {} points contre {} points.\nForme : " + "solide " * 40 + "https://exemple.com/a"
+    base = "Classement : {} points\n contre {} points.\nForme : " + "solide " * 40 + "https://exemple.com/a"
     juge = lambda a, b: P.juger(x, P.decouper("M1 | RETENU | A | ok\nMATCH M1\n" + base.format(a, b), 1)[1], [])
     assert juge(33, 16)["manques"] == ["classement faux"] and juge(25, 27)["statut"] == "COMPLET"
