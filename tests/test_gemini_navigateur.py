@@ -38,7 +38,7 @@ def match(match_id="m1", categories=True, kickoff=None):
 
 def reponse_valide():
     return (
-        "Recherche documentaire complète. " * 12
+        "Recherche documentaire complète avec faits datés et recoupement de sources. " * 12
         + "\nMARCHÉ : Moins de 3,5 buts\nVERDICT : CONFORTÉ\n"
         + "Source : https://example.com/article"
     )
