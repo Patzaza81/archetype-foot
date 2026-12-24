@@ -9,6 +9,9 @@ on:
       - ".github/workflows/scraping_humain.yml"
       - "tests/test_analyse_contextuelle.py"
       - ".github/workflows/analyse-contextuelle-ci.yml"
+      - "renseignements/gemini_navigateur.py"
+      - "tests/test_gemini_navigateur.py"
+      - ".github/workflows/gemini-navigateur.yml"
   push:
     branches: ["analyse-contextuelle-v1"]
     paths:
@@ -26,5 +29,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pytest
-      - run: pip install requests beautifulsoup4
-      - run: python -m pytest tests/test_analyse_contextuelle.py tests/test_scraping_humain.py -q
+      - run: pip install requests beautifulsoup4 playwright
+      - run: python -m pytest tests/test_analyse_contextuelle.py tests/test_scraping_humain.py tests/test_gemini_navigateur.py -q

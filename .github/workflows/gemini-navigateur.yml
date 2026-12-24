@@ -1,0 +1,71 @@
+name: Gemini navigateur invité (sans compte)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "renseignements/gemini_navigateur.py"
+      - ".github/workflows/gemini-navigateur.yml"
+      - "tests/test_gemini_navigateur.py"
+  schedule:
+    - cron: "27 7,13,19 * * *"
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Nombre de matchs à analyser dans Gemini"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gemini-navigateur-invite
+  cancel-in-progress: false
+
+jobs:
+  gemini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Installer Playwright
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright pytest
+          playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+      - name: Tests
+        run: python -m pytest tests/test_gemini_navigateur.py -q
+      - name: Ouvrir Gemini dans Chromium invité et analyser
+        env:
+          MAX_MATCHS: ${{ github.event.inputs.max }}
+        run: |
+          MAX="${MAX_MATCHS:-2}"
+          xvfb-run -a python -m renseignements.gemini_navigateur --max "$MAX"
+      - name: Publier la vidéo et les captures du navigateur
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: gemini-navigateur-session-${{ github.run_number }}
+          path: artifacts/gemini/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Publier le rapport Gemini
+        if: success()
+        run: |
+          set -e
+          git config user.name "archetype-foot-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/renseignements/gemini_navigateur.json
+          if git diff --cached --quiet; then echo "Aucun rapport nouveau."; exit 0; fi
+          git commit -m "Publie les recherches Gemini en navigateur invité"
+          git fetch origin main
+          git rebase -X theirs origin/main
+          git push origin HEAD:main
