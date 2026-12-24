@@ -47,7 +47,7 @@ jobs:
         run: pip install requests beautifulsoup4 pytest
 
       - name: Tests du collecteur
-        run: python -m pytest tests/test_fotmob.py -q
+        run: python -m pytest tests/test_fotmob.py tests/test_analyse_contextuelle.py -q
 
       - name: Choisir le passage
         id: passage
@@ -66,7 +66,7 @@ jobs:
         run: |
           python -m renseignements.collecte_fotmob --passage "$PASSAGE" ${DATE:+--date "$DATE"} ${MAX:+--max "$MAX"}
           if [ "$PASSAGE" != "bilan" ]; then python -m renseignements.collecte_fotmob --passage bilan > /dev/null; fi
-          python -m renseignements.collecte_fotmob --passage page
+          python -m renseignements.collecte_fotmob --passage page\n          python -m renseignements.analyse_contextuelle
 
       - name: Publier data/renseignements/fotmob
         run: |
