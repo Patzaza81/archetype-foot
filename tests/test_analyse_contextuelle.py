@@ -35,9 +35,9 @@ def test_construire_ne_modifie_pas_verdict_et_alternative_cote_min(tmp_path):
     }]}
     r = A.construire(page, {}, tmp_path, dt.datetime(2026, 12, 24, 10, tzinfo=dt.timezone.utc))
     m = r["matchs"][0]
-    assert len(m["marches"]) == 3
+    assert len(m["marches"]) == 4
     assert m["marches"][0]["statut"] == "RETENU_STATISTIQUEMENT"
-    assert [x["marche"] for x in m["alternatives_disponibles"]] == ["total_plus_1.5"]
+    assert [x["marche"] for x in m["alternatives_disponibles"]] == ["dom_plus_0.5"]
     assert r["moteurs_modifies"] is False
 
 
