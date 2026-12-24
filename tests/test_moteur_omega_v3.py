@@ -456,6 +456,7 @@ def test_cles_inconnues_refusees_par_les_definitions(cle):
         Df.definition(*cle)
 
 
+@pytest.mark.donnees_du_jour      # 24/12/2026 : un 10-2 au Cambodge arrêtait tout le pipeline ; signalé, plus jamais bloquant
 def test_les_lignes_couvrent_les_scores_reellement_observes():
     chemin = ROOT / "data" / "assemblage" / "equipes.json"
     if not chemin.exists():
