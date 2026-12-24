@@ -29,13 +29,15 @@ def test_construire_ne_modifie_pas_verdict_et_alternative_cote_min(tmp_path):
             {"marche": "total_plus_1.5", "libelle": "Plus de 1,5", "cote": 1.4, "taux": .8, "verdict": "TIENT"},
             {"marche": "total_moins_3.5", "libelle": "Moins de 3,5", "cote": 1.2, "taux": .9, "verdict": "TIENT"},
             {"marche": "1", "libelle": "Victoire domicile", "cote": 2.0, "taux": .5, "verdict": "NE TIENT PAS"},
-        ]}, "categories": {"paris": []}
+        ]}, "categories": [
+            {"marche": "dom_plus_0.5", "libelle": "Domicile marque", "cote": 1.3, "taux": .85, "verdict": "TIENT"}
+        ]
     }]}
     r = A.construire(page, {}, tmp_path, dt.datetime(2026, 12, 24, 10, tzinfo=dt.timezone.utc))
     m = r["matchs"][0]
-    assert len(m["marches"]) == 3
+    assert len(m["marches"]) == 4
     assert m["marches"][0]["statut"] == "RETENU_STATISTIQUEMENT"
-    assert [x["marche"] for x in m["alternatives_disponibles"]] == ["total_plus_1.5"]
+    assert [x["marche"] for x in m["alternatives_disponibles"]] == ["dom_plus_0.5"]
     assert r["moteurs_modifies"] is False
 
 
@@ -56,3 +58,20 @@ def test_rapport_ne_charge_pas_les_matchs_termines(tmp_path):
     ]}
     r = A.construire(page, {}, tmp_path, dt.datetime(2026, 12, 24, 10, tzinfo=dt.timezone.utc))
     assert [m["match_id"] for m in r["matchs"]] == ["futur"]
+
+
+def test_categories_est_la_source_des_alternatives(tmp_path):
+    page = {"matchs": [{
+        "match_id": "mcat", "date": "2026-12-25", "coup_d_envoi_utc": "2026-12-25T20:00:00Z",
+        "statut": "a_venir",
+        "paris": {"buts": [
+            {"marche": "total_plus_1.5", "libelle": "Plus de 1,5", "cote": 1.5, "taux": .8, "verdict": "TIENT"}
+        ]},
+        "categories": [
+            {"marche": "dom_plus_0.5", "libelle": "Domicile marque", "cote": 1.25, "taux": .87, "verdict": "TIENT"}
+        ]
+    }]}
+    r = A.construire(page, {}, tmp_path, dt.datetime(2026, 12, 24, 10, tzinfo=dt.timezone.utc))
+    m = r["matchs"][0]
+    assert len(m["marches"]) == 2
+    assert [x["marche"] for x in m["alternatives_disponibles"]] == ["dom_plus_0.5"]
