@@ -56,3 +56,31 @@ def test_rapport_ne_charge_pas_les_matchs_termines(tmp_path):
     ]}
     r = A.construire(page, {}, tmp_path, dt.datetime(2026, 12, 24, 10, tzinfo=dt.timezone.utc))
     assert [m["match_id"] for m in r["matchs"]] == ["futur"]
+
+
+def test_rapport_ne_charge_pas_les_matchs_termines(tmp_path):
+    page = {"matchs": [
+        {"match_id": "futur", "date": "2026-12-25", "coup_d_envoi_utc": "2026-12-25T20:00:00Z",
+         "statut": "a_venir"},
+        {"match_id": "passe", "date": "2026-12-23", "coup_d_envoi_utc": "2026-12-23T20:00:00Z",
+         "statut": "termine"},
+    ]}
+    r = A.construire(page, {}, tmp_path, dt.datetime(2026, 12, 24, 10, tzinfo=dt.timezone.utc))
+    assert [m["match_id"] for m in r["matchs"]] == ["futur"]
+
+
+def test_categories_est_la_source_des_alternatives(tmp_path):
+    page = {"matchs": [{
+        "match_id": "mcat", "date": "2026-12-25", "coup_d_envoi_utc": "2026-12-25T20:00:00Z",
+        "statut": "a_venir",
+        "paris": {"buts": [
+            {"marche": "total_plus_1.5", "libelle": "Plus de 1,5", "cote": 1.5, "taux": .8, "verdict": "TIENT"}
+        ]},
+        "categories": [
+            {"marche": "dom_plus_0.5", "libelle": "Domicile marque", "cote": 1.25, "taux": .87, "verdict": "TIENT"}
+        ]
+    }]}
+    r = A.construire(page, {}, tmp_path, dt.datetime(2026, 12, 24, 10, tzinfo=dt.timezone.utc))
+    m = r["matchs"][0]
+    assert len(m["marches"]) == 2
+    assert [x["marche"] for x in m["alternatives_disponibles"]] == ["dom_plus_0.5"]
