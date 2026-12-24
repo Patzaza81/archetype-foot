@@ -105,6 +105,8 @@ def construire(page_verdict: dict, page_fotmob: dict | None = None, dossier_fait
     maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
     rapports = []
     for match in page_verdict.get("matchs") or []:
+        if match.get("statut") != "a_venir":
+            continue
         mid = str(match.get("match_id") or "")
         if not mid:
             continue
