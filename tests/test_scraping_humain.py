@@ -19,7 +19,7 @@ def test_extraire_page_et_date():
     <body><nav>Navigation</nav><article><p>Arsenal injury update and team news.</p></article></body></html>"""
     p = S.extraire_page(html, "https://www.bbc.com/a")
     assert p["titre_page"] == "Match report"
-    assert p["date_publication"] == "2026-12-23"
+    assert p["date_publication"] == "2026-12-23T10:00:00Z"
     assert "injury update" in p["texte"]
     assert "Navigation" not in p["texte"]
 
