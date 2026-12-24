@@ -466,3 +466,45 @@ lireRens(0).then((d) => { if (!d || !d.matchs) return; RENS = d.matchs; if (DONN
       if (el) el.innerHTML = '<div class="om-bloc-titre">Analyse contextuelle indépendante</div><p class="om-vide">Rapport indisponible : aucune information n’est inventée.</p>';
     });
 })();
+
+
+// Preuves du scraping web multi-sources : lecture seule, distincte des verdicts statistiques.
+(function afficherScrapingHumain() {
+  const cible = document.getElementById("vf-analyse-contextuelle") || document.getElementById("vf-onglets");
+  if (!cible) return;
+  cible.insertAdjacentHTML("afterend", '<section id="vf-scraping-humain" class="om-bloc" style="margin:12px 0"><div class="om-bloc-titre">Recherche web multi-sources</div><p class="om-info">Chargement des recherches indépendantes…</p></section>');
+  const urls = [
+    "https://raw.githubusercontent.com/Patzaza81/archetype-foot/main/data/renseignements/scraping_humain.json",
+    "data/renseignements/scraping_humain.json"
+  ];
+  const lire = (i) => i >= urls.length ? Promise.reject(new Error("indisponible")) :
+    fetch(urls[i] + "?t=" + Date.now(), {cache:"no-store"}).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => lire(i + 1));
+  lire(0).then((d) => {
+    const el = document.getElementById("vf-scraping-humain");
+    if (!el) return;
+    const matchs = (d.matchs || []).filter((m) => m.coup_d_envoi_utc && new Date(m.coup_d_envoi_utc) > new Date());
+    const lignes = matchs.map((m) => {
+      const preuves = (m.preuves || []).map((p) => {
+        const statut = p.preuve_pre_match ? "Preuve pré-match" : "Date non validée";
+        const niveau = p.niveau_source === "officielle" ? "Source officielle" : p.niveau_source === "presse_reconnue" ? "Presse reconnue" : "À recouper";
+        return "<li><b>" + e(p.theme || "") + "</b> · " + e(niveau) + " · " + e(statut) +
+          "<p>" + e(p.extrait || "") + "</p><a href=\"" + e(p.url || "#") + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + e(p.domaine || "Ouvrir la source") + "</a>" +
+          (p.date_publication ? " · publié le " + e(p.date_publication) : " · date de publication inconnue") + "</li>";
+      }).join("");
+      const marches = (m.marches_categories || []).map((p) => e(p.libelle || p.marche) + (p.cote == null ? "" : " (" + e(p.cote) + ")")).join(" · ");
+      const c = m.couverture || {};
+      return "<details class=\"om-dm-eq\"><summary><b>" + e(m.domicile || "") + " – " + e(m.exterieur || "") + "</b> · " +
+        e(m.competition || "") + " · " + e(c.preuves_pre_match || 0) + " preuve(s) pré-match</summary>" +
+        "<p class=\"om-info\">Axes documentés : " + e((m.themes_documentes || []).join(", ") || "aucun") +
+        " · sources fiables distinctes : " + e(c.sources_fiables_distinctes || 0) + "</p>" +
+        (preuves ? "<ul class=\"om-rens-liste\">" + preuves + "</ul>" : "<p class=\"om-vide\">Aucune preuve pré-match exploitable. Les recherches et les échecs sont conservés dans le rapport.</p>") +
+        "<p class=\"om-info\"><b>Marchés de Catégories examinés :</b> " + (marches || "aucun") + "</p></details>";
+    }).join("");
+    el.innerHTML = "<div class=\"om-bloc-titre\">Recherche web multi-sources · " + matchs.length + " matchs couverts</div>" +
+      (lignes || "<p class=\"om-vide\">Aucune recherche disponible pour les matchs à venir.</p>") +
+      "<p class=\"om-rens-source\">Les preuves sont issues de pages ouvertes et datées. Les éléments sans date pré-match certaine sont signalés et exclus de la couverture fiable. Ce rapport n'altère aucun moteur ni pronostic.</p>";
+  }).catch(() => {
+    const el = document.getElementById("vf-scraping-humain");
+    if (el) el.innerHTML = '<div class="om-bloc-titre">Recherche web multi-sources</div><p class="om-vide">Aucun rapport de scraping publié pour le moment.</p>';
+  });
+})();

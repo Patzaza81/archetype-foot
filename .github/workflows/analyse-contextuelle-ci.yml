@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - "renseignements/analyse_contextuelle.py"
+      - "archetype_verif.js"
+      - "renseignements/scraping_humain.py"
+      - "tests/test_scraping_humain.py"
+      - ".github/workflows/scraping_humain.yml"
       - "tests/test_analyse_contextuelle.py"
       - ".github/workflows/analyse-contextuelle-ci.yml"
   push:
@@ -22,4 +26,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pytest
-      - run: python -m pytest tests/test_analyse_contextuelle.py -q
+      - run: pip install requests beautifulsoup4
+      - run: python -m pytest tests/test_analyse_contextuelle.py tests/test_scraping_humain.py -q

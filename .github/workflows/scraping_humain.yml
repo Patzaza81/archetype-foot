@@ -1,0 +1,70 @@
+name: Scraping humain multi-sources (lecture seule)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "renseignements/scraping_humain.py"
+      - ".github/workflows/scraping_humain.yml"
+  schedule:
+    - cron: "17 2,8,14,20 * * *"
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Nombre de nouveaux matchs à rechercher"
+        required: false
+        default: "8"
+      rejouer:
+        description: "Relancer les recherches de tous les matchs à venir"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scraping-humain
+  cancel-in-progress: false
+
+jobs:
+  recherche:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Installer les dépendances
+        run: pip install requests beautifulsoup4 pytest
+      - name: Tests ciblés
+        run: python -m pytest tests/test_scraping_humain.py tests/test_analyse_contextuelle.py -q
+      - name: Recherche et lecture des pages
+        env:
+          MAX_MATCHS: ${{ github.event.inputs.max }}
+          REJOUER: ${{ github.event.inputs.rejouer }}
+        run: |
+          MAX="${MAX_MATCHS:-8}"
+          if [ "${REJOUER}" = "true" ]; then
+            python -m renseignements.scraping_humain --max "${MAX}" --rejouer
+          else
+            python -m renseignements.scraping_humain --max "${MAX}"
+          fi
+      - name: Publier les preuves
+        run: |
+          set -e
+          git config user.name "archetype-foot-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/renseignements/scraping_humain.json data/renseignements/scraping_humain/
+          if git diff --cached --quiet; then echo "Aucune nouvelle preuve."; exit 0; fi
+          git commit -m "Scraping web multi-sources des matchs"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; exit 1; }
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 10))
+          done
+          echo "::error::Publication impossible"; exit 1
