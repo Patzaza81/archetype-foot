@@ -1,6 +1,11 @@
 name: Scraping humain multi-sources (lecture seule)
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "renseignements/scraping_humain.py"
+      - ".github/workflows/scraping_humain.yml"
   schedule:
     - cron: "17 2,8,14,20 * * *"
   workflow_dispatch:
