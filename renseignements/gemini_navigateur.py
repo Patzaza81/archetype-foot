@@ -86,10 +86,12 @@ def rapport_complet(rapport: dict) -> bool:
 
 def matchs_a_venir(page: dict, maximum: int, rapports_existants: list[dict] | None = None) -> list[dict]:
     maintenant = dt.datetime.now(dt.timezone.utc)
+    rapports_existants = rapports_existants or []
     deja_complets = {
-        r.get("match_id") for r in (rapports_existants or [])
+        r.get("match_id") for r in rapports_existants
         if r.get("match_id") and rapport_complet(r)
     }
+    deja_tentes = {r.get("match_id") for r in rapports_existants if r.get("match_id")}
     resultat = []
     for match in page.get("matchs", []):
         if match.get("statut") != "a_venir" or not match.get("match_id"):
@@ -102,7 +104,7 @@ def matchs_a_venir(page: dict, maximum: int, rapports_existants: list[dict] | No
         if match["match_id"] in deja_complets:
             continue
         resultat.append(match)
-    resultat.sort(key=lambda x: date_utc(x.get("coup_d_envoi_utc")) or maintenant)
+    # Traite d'abord les matchs jamais tentés pour éviter qu'un rapport incomplet bloque la file.\n    resultat.sort(key=lambda x: (x.get("match_id") in deja_tentes, date_utc(x.get("coup_d_envoi_utc")) or maintenant))
     return resultat[:max(1, min(int(maximum), MAX_PAR_EXECUTION))]
 
 
