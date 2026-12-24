@@ -47,7 +47,7 @@ jobs:
         run: pip install requests beautifulsoup4 pytest
 
       - name: Tests du collecteur
-        run: python -m pytest tests/test_fotmob.py -q
+        run: python -m pytest tests/test_fotmob.py tests/test_analyse_contextuelle.py -q
 
       - name: Choisir le passage
         id: passage
@@ -67,6 +67,7 @@ jobs:
           python -m renseignements.collecte_fotmob --passage "$PASSAGE" ${DATE:+--date "$DATE"} ${MAX:+--max "$MAX"}
           if [ "$PASSAGE" != "bilan" ]; then python -m renseignements.collecte_fotmob --passage bilan > /dev/null; fi
           python -m renseignements.collecte_fotmob --passage page
+          python -m renseignements.analyse_contextuelle
 
       - name: Publier data/renseignements/fotmob
         run: |
@@ -74,7 +75,7 @@ jobs:
           [ -d data/renseignements/fotmob ] || { echo "Rien à publier."; exit 0; }
           git config user.name "archetype-foot-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/renseignements/fotmob
+          git add data/renseignements/fotmob data/renseignements/analyse_contextuelle.json
           if git diff --cached --quiet; then echo "Aucune modification."; exit 0; fi
           git commit -m "Renseignements FotMob (${{ steps.passage.outputs.passage }})"
           collecte=$(git rev-parse HEAD)   # le commit qui porte les nouvelles lignes : jamais perdu
