@@ -74,7 +74,7 @@ def test_ne_rejoue_pas_les_matchs_deja_complets_et_ajoute_les_incomplets():
     data = {"matchs": [match("complet"), match("incomplet"), match("nouveau")]}
     incomplet = {"match_id": "incomplet", "statut": "INCOMPLET", "reponse": "partielle"}
     choisis = matchs_a_venir(data, 10, [rapport_ok("complet"), incomplet])
-    assert [m["match_id"] for m in choisis] == ["incomplet", "nouveau"]
+    assert [m["match_id"] for m in choisis] == ["nouveau", "incomplet"]
 
 
 def test_ok_exige_une_source_et_un_verdict_par_marche():
