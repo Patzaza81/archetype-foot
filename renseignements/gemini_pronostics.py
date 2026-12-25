@@ -540,14 +540,15 @@ def preuves(x: dict) -> str | None:
 
 
 def version_gemini(page) -> str:
-    """Nom du modèle affiché par la page invitée ; « non affichée » si Google ne l'indique pas."""
+    """Modèle affiché par la page invitée (« non affiché » si Google ne l'indique pas) et version du service Gemini donnée par la page elle-même."""
     try:
         T = page.evaluate("""() => [...document.querySelectorAll('button,[role=button],[data-test-id],mat-select,.logo-pill-label-container,[class*=mode],[class*=model]')]
             .map(e => ((e.innerText || '') + ' ' + (e.getAttribute('aria-label') || '')).replace(/\\s+/g, ' ').trim()).filter(t => t && t.length < 70)""")
+        service = page.evaluate("""() => (window.WIZ_global_data || {}).cfb2h || (document.documentElement.innerHTML.match(/boq_assistant[\\w.-]+/) || [''])[0]""")
     except Exception:
-        return "non affichée"
+        return "modèle non affiché"
     V = list(dict.fromkeys(t for t in T if re.search(r"\b(flash|pro|rapide|fast|thinking|raisonnement|ultra|nano)\b|gemini\s*\d|\b\d\.\d\b", t, re.I)))
-    return " / ".join(V[:3]) or "non affichée"
+    return "modèle " + (" / ".join(V[:3]) or "non affiché") + (f" ; service {service}" if service else "")
 
 
 def ouvrir_sources(ctx, urls: list[str]) -> tuple[dict[str, str], dict[str, int]]:
@@ -626,7 +627,7 @@ def interroger(listes: list[list[dict]], catalogue: dict | None = None, bilans: 
             for i, x in enumerate(liste, 1):
                 pages, etats = ouvrir_sources(ctx, externes(URL.findall(lu[i]["detail"] + "\n" + enq[i]["detail"])))
                 fiches.append({**juger(x, lu[i], [], enq[i]["detail"], catalogue, pages, bilans), "sources_etat": etats, "comprehension": note, "version_archetype": version["commit"], "version_gemini": modele})
-            print(f"[gemini] liste {k} : modèle {modele} ; code compris {note[0]}/{note[1]}, {sum(len(f['sources']) for f in fiches)} sources dont {sum(200 <= e < 300 for f in fiches for e in f['sources_etat'].values())} ouvertes et {sum(e in (404, 410) for f in fiches for e in f['sources_etat'].values())} introuvables, "
+            print(f"[gemini] liste {k} : {modele} ; code compris {note[0]}/{note[1]}, {sum(len(f['sources']) for f in fiches)} sources dont {sum(200 <= e < 300 for f in fiches for e in f['sources_etat'].values())} ouvertes et {sum(e in (404, 410) for f in fiches for e in f['sources_etat'].values())} introuvables, "
                   f"{sum(j['verifie'] for f in fiches for j in f['absences']['joueurs'])}/{sum(len(f['absences']['joueurs']) for f in fiches)} absents vérifiés ; "
                   f"{sum(f['statut'] == 'COMPLET' for f in fiches)}/{len(liste)} complets ; manques : {[(i, f['manques']) for i, f in enumerate(fiches, 1) if f['manques']]}", flush=True)
             F += fiches
