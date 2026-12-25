@@ -22,8 +22,8 @@ with G.sync_playwright() as p:
                 try:
                     pg.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000); pg.wait_for_timeout(5000)
                     if mode in "EF":
-                        for j, t in enumerate(C.messages()):
-                            etat, rep = G.poser(pg, (C.rappel(r["notes"][-1]["corrige"]) if r["notes"] else "") + t); print(f"[gemini] message {j+1} : {etat}, {len(rep)} caractères, model-response {pg.locator('model-response').count()}, copies {pg.evaluate(G.COMPTER)}", flush=True); r["notes"].append({"etat": etat, "longueur": len(t), "reponse": rep[:1500], "corrige": C.corriger(j, rep)})
+                        for j, t in enumerate([C.message()]):
+                            etat, rep = G.poser(pg, (C.rappel(r["notes"][-1]["corrige"]) if r["notes"] else "") + t); print(f"[gemini] message {j+1} : {etat}, {len(rep)} caractères, model-response {pg.locator('model-response').count()}, copies {pg.evaluate(G.COMPTER)}", flush=True); r["notes"].append({"etat": etat, "longueur": len(t), "reponse": rep[:1500], "corrige": C.corriger(rep)})
                     enq = ""
                     if mode == "F":
                         etat, enq = G.poser(pg, (C.rappel(r["notes"][-1]["corrige"]) if r["notes"] else "") + P.construire_prompt_recherche(L)); r["enquete"] = enq; print(f"[gemini] enquête : {etat}, {len(enq)} caractères", flush=True); r["notes_ok"] = True
@@ -46,7 +46,7 @@ with G.sync_playwright() as p:
                     # une adresse citée par Google (lien de la page) ou seulement écrite par Gemini ? et répond-elle ?
                     U = sorted({u for f in F for u in f["sources"]}); r["adresses"] = {}
                     for u in U:
-                        try: st = ctx.request.get(u, timeout=12000, max_redirects=5).status
+                        try: st = ctx.request.get(u, timeout=5000, max_redirects=5).status
                         except Exception as e: st = type(e).__name__
                         r["adresses"][u] = {"http": st, "lien_google": any(l["url"].split("#")[0].rstrip("/") == u.rstrip("/") for l in liens)}
                     print(f"[gemini] {mode} t{tour} l{k} : code {[sum(c['juste'] for c in n['corrige']) for n in r['notes']]}, question {r['question']}, {r['etat']}, réponse {len(rep)}, citations {len(cit)}, liens {len(liens)}, complets {sum(f['statut']=='COMPLET' for f in F)}/{len(F)}, parties {sum(bool(f['parties']) for f in F)}", flush=True)

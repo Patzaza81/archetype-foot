@@ -343,6 +343,10 @@ def poser(page, texte: str, attente: int = 240) -> tuple[str, str]:
     champ = next((champs.nth(i) for i in reversed(range(min(champs.count(), 12))) if champs.nth(i).is_visible()), None)
     if champ is None:
         return "INPUT_NOT_FOUND", ""
+    plus_tard = page.get_by_role("button", name=re.compile(r"^(Pas maintenant|Not now)$", re.I))    # invitation facultative à se connecter : on décline, on reste invité
+    if plus_tard.count() and plus_tard.first.is_visible():
+        plus_tard.first.click(timeout=4000)
+        page.wait_for_timeout(500)
     mr, copies = page.locator("model-response").count(), page.evaluate(COMPTER)
     champ.click()
     champ.fill(texte)
