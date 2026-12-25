@@ -63,3 +63,14 @@ Limites : dans les petits championnats, absents et style de jeu restent souvent 
 Listes de 3 matchs (à 5, le dernier message était coupé) ; environ 3 minutes par liste. Aucune règle des moteurs n'est modifiée ; le contrôle Solide / Fragile reste fondé sur les seuls matchs passés.
 
 Mesure du 25/12/2026 (32 premiers matchs à venir, méthode 9) : 29 complets, 3 à redemander pour contradiction ; 147 absents examinés dans 23 matchs, 136 avec des chiffres de saison, 82 avec un remplaçant chiffré ; conclusion favorable 14, défavorable 3, neutre 4, indéterminée 11 ; 8 paris remplacés parce que les absents pesaient contre eux. Paris solides sur ces 32 matchs : 17, contre 21 avec la méthode 5. Limite : d'un essai à l'autre, Gemini peut choisir un autre pari sur le même match.
+
+## Méthode 10 : Gemini audite les pronostics d'ARCHETYPE (demande de Patrick, 25/12/2026)
+
+ARCHETYPE produit le pronostic à partir de ses règles ; Gemini examine les preuves, cherche ce qui manque et le conteste s'il le faut. Les deux décisions sont gardées. Code : `renseignements/gemini_audit.py`.
+
+1. **Dossier du match** (`dossier`), donné avant la recherche Google : classement, bilans et scores des deux équipes à domicile et à l'extérieur, buts, xG, buts attendus, championnat, confrontations présentes dans ARCHETYPE, nombre de matchs, pronostic initial avec cote, fréquences réelles et justification du moteur. Un chiffre absent est écrit « inconnu ».
+2. **Décision unique** : CONFIRMER, AMÉLIORER ou REFUSER, avec une confiance. AMÉLIORER : seulement un marché du même match passé au moins aussi souvent que le pari initial (les autres ne sont pas proposés). REFUSER : aucun remplacement. La cote seule ne suffit pas à refuser.
+3. **Six points d'audit** sur le pronostic initial : statistiques, domicile et extérieur, confrontations, absences, actualité, cote ; chacun SOUTIENT, CONTREDIT, NEUTRE ou INTROUVABLE, avec sa preuve. Les estimations et les informations manquantes sont à part.
+4. **Contrôles de Python** : décision et code cohérents, audit complet, décision contraire à l'audit redemandée (`contradictions`), fractions citées introuvables dans le dossier affichées « à vérifier » (`chiffres_faux`).
+5. **Reproductibilité** : dossier complet, son empreinte et la version du code sont gardés avec chaque audit. Les données d'entrée sont donc rejouables à l'identique ; la réponse de Gemini, elle, peut varier.
+6. **Évaluation** : `data/gemini_pronostics/bilan.jsonl` garde, une fois par match terminé, le résultat du pronostic initial et du pronostic final, par décision. Pour les refusés, on regarde si le pronostic initial aurait gagné.
