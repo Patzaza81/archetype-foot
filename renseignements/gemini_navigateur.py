@@ -328,6 +328,7 @@ def envoyer_prompt(page, prompt: str, nombre_marches: int) -> tuple[str, str, li
 
 
 COMPTER = r"""() => [...document.querySelectorAll('button')].filter((b) => /^(Copier la réponse|Copy response)/i.test((b.getAttribute('aria-label') || b.innerText || '').trim())).length"""
+OCCUPE = r"""() => [...document.querySelectorAll('button')].some((b) => b.offsetParent && /stop|arrêter|interrompre/i.test((b.getAttribute('aria-label') || '') + ' ' + (b.title || '')))"""
 CITATIONS = r"""() => [...document.querySelectorAll('button')].map((b) => (b.getAttribute('aria-label') || '').trim()).filter((t) => /^(Voir les détails de la source|View source details)/i.test(t))"""
 
 
@@ -355,13 +356,15 @@ def poser(page, texte: str, attente: int = 240) -> tuple[str, str]:
     while time.monotonic() < fin:
         time.sleep(3)
         try:
-            pret = page.evaluate(COMPTER) > copies
+            # deux versions de la page : nouveau bloc <model-response>, ou nouveau bouton « Copier la réponse »
+            pret = page.locator("model-response").count() > mr or page.evaluate(COMPTER) > copies
+            occupe = page.evaluate(OCCUPE)
             t = str(page.evaluate(LIRE_REPONSE, mr)).strip() if pret else ""
         except Exception:
             continue
         stable = stable + 1 if t and t == dernier else 0
         dernier = t
-        if stable >= 3:
+        if stable >= 4 and not occupe:
             return "TERMINE", t
     return ("TIMEOUT", dernier) if dernier else ("NO_RESPONSE", "")
 

@@ -23,7 +23,7 @@ with G.sync_playwright() as p:
                     pg.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000); pg.wait_for_timeout(5000)
                     if mode == "E":
                         for j, t in enumerate(C.messages()):
-                            etat, rep = G.poser(pg, t); r["notes"].append({"etat": etat, "longueur": len(t), "reponse": rep[:1500], "corrige": C.corriger(j, rep)})
+                            etat, rep = G.poser(pg, t); print(f"[gemini] message {j+1} : {etat}, {len(rep)} caractères, model-response {pg.locator('model-response').count()}, copies {pg.evaluate(G.COMPTER)}", flush=True); r["notes"].append({"etat": etat, "longueur": len(t), "reponse": rep[:1500], "corrige": C.corriger(j, rep)})
                     q = P.construire_prompt_code(L) if mode == "E" else P.construire_prompt(L) if mode == "C" else O.construire_prompt([OS[x["match_id"]] for x in L])
                     avant = {l["url"] for l in G.extraire_sources(pg)}
                     r["question"] = len(q); r["etat"], rep = G.poser(pg, q)
