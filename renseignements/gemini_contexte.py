@@ -45,7 +45,7 @@ def fichiers() -> list[list[str]]:
     P = json.loads((RACINE / "data/pat_selection/parametres.json").read_text(encoding="utf-8"))
     R = {k: v for k, v in P["variantes"]["robustes"].items() if k not in ("moins35_filtre",)}
     regles = {k: {c: r.get(c) for c in ("trait", "sens", "seuil")} for k, r in VR.charger().items() if r.get("actif")}
-    return [[extrait("verif_pronostic.py", [V._attendus, V._ligne, V._lecture, V._ajuster, V.constat]),
+    return [[extrait("verif_pronostic.py", [V._attendus, V._ligne, V._lecture, V._ajuster, V.constat], f"NMIN = {V.NMIN}"),
              extrait("verif_regles.py", [VR.traits, VR.appliquer], f"# règles actives (config/verif_regles.json) : {json.dumps(regles, ensure_ascii=False)}")],
             [extrait("verif_categories.py", [VC.cote_min, VC.caracteristiques, VC.mesures, VC.dans, VC.evaluer],
                      f"NMIN = {VC.NMIN}\nNCHAMP_MIN = {VC.NCHAMP_MIN}\nCOTE_MIN_MARCHE = {VC.COTE_MIN_MARCHE}\nBANDE_COTE = {VC.BANDE_COTE}"),
@@ -94,10 +94,16 @@ def corriger(k: int, reponse: str) -> list[dict]:
     norme = lambda s: re.sub(r"\s+", " ", s.replace(",", ".").replace("−", "-").replace("*", "").replace("`", "")).strip(" .|\"'«»").upper()
     lu = {}
     for i, r in re.findall(r"Q(\d+)\s*\|\s*([^\n]+)", reponse):
-        lu.setdefault(int(i), norme(r.split("|")[0]))
+        lu.setdefault(int(i), norme(re.split(r"\s*[|(]", r.strip())[0]))
     out = []
     for i, (q, bonne) in enumerate(questions()[k], 1):
         r, b = lu.get(i, ""), norme(bonne)
         juste = r == b or (re.fullmatch(r"-?\d+\.\d+", b) is not None and re.fullmatch(r"-?\d+(\.\d+)?", r) is not None and abs(float(r) - float(b)) < 0.006)
         out.append({"question": q, "attendu": bonne, "reponse": lu.get(i), "juste": juste})
     return out
+
+
+def rappel(corrige: list[dict]) -> str:
+    """Corrections envoyées au message suivant : Gemini analyse les matchs avec les bonnes réponses sous les yeux."""
+    F = [f"- {c['question']} La bonne réponse, calculée par le code, est : {c['attendu']} (tu as répondu : {c['reponse'] or 'rien'})." for c in corrige if not c["juste"]]
+    return ("Correction de tes réponses précédentes :\n" + "\n".join(F) + "\n\n") if F else ""

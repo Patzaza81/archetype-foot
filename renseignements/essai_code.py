@@ -10,7 +10,7 @@ S = [x for x in P.selection(page, [], P.utc(), CL, V.CATALOGUE) if x["date"] == 
 for x in S: x["archetype"] = P.donnees_archetype(M[x["match_id"]], x["pari"], ROB)
 OS = {x["match_id"]: x for x in O.selection(page, [], P.utc(), CL)}
 LISTES = [S[:10], S[10:]]
-D = Path("data/gemini_pronostics/essai_code"); D.mkdir(parents=True, exist_ok=True)
+D = Path("data/gemini_pronostics/essai_code"); D.mkdir(parents=True, exist_ok=True); import datetime as _d; print("[gemini] départ", _d.datetime.now(), flush=True)
 out = []
 with G.sync_playwright() as p:
     nav = p.chromium.launch(headless=False, args=["--no-sandbox", "--disable-dev-shm-usage"]); ctx = nav.new_context(viewport={"width": 1440, "height": 1100}, locale="fr-FR", timezone_id="Africa/Douala")
@@ -23,11 +23,15 @@ with G.sync_playwright() as p:
                     pg.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000); pg.wait_for_timeout(5000)
                     if mode == "E":
                         for j, t in enumerate(C.messages()):
-                            etat, rep = G.poser(pg, t); print(f"[gemini] message {j+1} : {etat}, {len(rep)} caractères, model-response {pg.locator('model-response').count()}, copies {pg.evaluate(G.COMPTER)}", flush=True); r["notes"].append({"etat": etat, "longueur": len(t), "reponse": rep[:1500], "corrige": C.corriger(j, rep)})
+                            etat, rep = G.poser(pg, (C.rappel(r["notes"][-1]["corrige"]) if r["notes"] else "") + t); print(f"[gemini] message {j+1} : {etat}, {len(rep)} caractères, model-response {pg.locator('model-response').count()}, copies {pg.evaluate(G.COMPTER)}", flush=True); r["notes"].append({"etat": etat, "longueur": len(t), "reponse": rep[:1500], "corrige": C.corriger(j, rep)})
                     q = P.construire_prompt_code(L) if mode == "E" else P.construire_prompt(L) if mode == "C" else O.construire_prompt([OS[x["match_id"]] for x in L])
                     avant = {l["url"] for l in G.extraire_sources(pg)}
-                    r["question"] = len(q); r["etat"], rep = G.poser(pg, q)
-                    cit = pg.evaluate(G.CITATIONS); liens = [l for l in G.extraire_sources(pg) if l["url"] not in avant]
+                    r["question"] = len(q); q = (C.rappel(r["notes"][-1]["corrige"]) if r["notes"] else "") + q; r["etat"], rep = G.poser(pg, q)
+                    cit = pg.evaluate("""() => { const R = document.querySelectorAll('model-response'); const z = R.length ? R[R.length - 1] : document.querySelector('main'); return [...z.querySelectorAll('*')].filter(e => /source|citation/i.test(e.tagName + ' ' + e.className) && e.innerText && e.innerText.length < 120).map(e => e.tagName.toLowerCase() + ' : ' + e.innerText.replace(/\\s+/g, ' ').trim()); }""")
+                    try:
+                        z = pg.locator("text=/^MATCH M2/").last; z.scroll_into_view_if_needed(timeout=4000); pg.wait_for_timeout(600)
+                    except Exception: pass
+                    liens = [l for l in G.extraire_sources(pg) if l["url"] not in avant]
                     pg.screenshot(path=str(D / f"{mode}-{tour}-{k}.png"))
                     lu = P.decouper(rep, len(L)); F = [P.juger(x, lu[i], liens) for i, x in enumerate(L, 1)]; P.controler(F, page, V.CATALOGUE, P.utc())
                     for f in F: f["parties"] = P.parties(f["analyse"])
