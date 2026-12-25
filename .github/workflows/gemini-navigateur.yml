@@ -11,6 +11,8 @@ on:
       - "tests/test_gemini_navigateur.py"
       - "tests/test_gemini_pronostics.py"
       - "tests/test_gemini_contexte.py"
+      - "tests/test_gemini_audit.py"
+      - "renseignements/gemini_audit.py"
   schedule:
     - cron: "0 */4 * * *"
   workflow_dispatch:
@@ -46,7 +48,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y xvfb
       - name: Tests
-        run: python -m pytest tests/test_gemini_navigateur.py tests/test_gemini_pronostics.py tests/test_gemini_contexte.py -q
+        run: python -m pytest tests/test_gemini_navigateur.py tests/test_gemini_pronostics.py tests/test_gemini_contexte.py tests/test_gemini_audit.py -q
       - name: Ouvrir Gemini dans Chromium invité et analyser
         env:
           LISTES: ${{ github.event.inputs.listes || '18' }}

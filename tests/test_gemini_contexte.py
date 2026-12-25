@@ -10,7 +10,7 @@ import inspect  # noqa: E402
 
 LISTE = [{"match_id": "1", "date": "2026-12-26", "coup_d_envoi_utc": "2026-12-26T15:00:00Z", "competition": "Ligue", "domicile": "A", "exterieur": "B", "classement": {}, "recents": {},
           "pari": {"marche": "12", "libelle": "Pas de match nul", "cote": 1.3}, "remplacements": [], "essais": 0}]
-DETAIL = "CODE : verif_pronostic.py, constat.\nDONNÉES : passé 7 fois sur 8.\nGOOGLE :\nAbsents : " + "Untel, blessé. " * 15 + "\nConfrontations : 12/03/2026, A 1-0 B.\nStyle de jeu : A défend en bloc bas, B garde la possession.\nImpact des absences :\nABSENT | A | Jean Dupont | avant-centre | 9 buts en 14 titularisations | TITULAIRE | CONFIRMÉE | Luc Martin, 1 but en 8 matchs | A marque moins | NEUTRE | le pari ne dépend pas de A seul\nBilan des absences : NEUTRE. A perd son buteur, sans effet net.\nEffet sur le pari : A joue bas et B manque de buteurs, donc peu de buts attendus.\nSources : https://exemple.com/a"
+DETAIL = "CODE : verif_pronostic.py, constat.\nDONNÉES : passé 7 fois sur 8.\nGOOGLE :\nAbsents : " + "Untel, blessé. " * 15 + "\nConfrontations : 12/03/2026, A 1-0 B.\nStyle de jeu : A défend en bloc bas, B garde la possession.\nAudit du pronostic initial :\nAUDIT | STATISTIQUES | SOUTIENT | 7/10\nAUDIT | DOMICILE ET EXTÉRIEUR | SOUTIENT | oui\nAUDIT | CONFRONTATIONS | NEUTRE | peu\nAUDIT | ABSENCES | NEUTRE | rien\nAUDIT | ACTUALITÉ | NEUTRE | rien\nAUDIT | COTE | SOUTIENT | 77 %\nImpact des absences :\nABSENT | A | Jean Dupont | avant-centre | 9 buts en 14 titularisations | TITULAIRE | CONFIRMÉE | Luc Martin, 1 but en 8 matchs | A marque moins | NEUTRE | le pari ne dépend pas de A seul\nBilan des absences : NEUTRE. A perd son buteur, sans effet net.\nEffet sur le pari : A joue bas et B manque de buteurs, donc peu de buts attendus.\nSources : https://exemple.com/a"
 
 
 def test_le_vrai_code_est_transmis_avec_sa_version():
@@ -33,7 +33,7 @@ def test_correction_des_reponses_sur_le_code():
 
 
 def juge(detail, enquete):
-    return P.juger(LISTE[0], P.decouper("M1 | RETENU | A | absents connus\nMATCH M1\n" + detail, 1)[1], [], enquete)
+    return P.juger(LISTE[0], P.decouper("M1 | CONFIRMER | A | MOYENNE | absents connus\nMATCH M1\n" + detail, 1)[1], [], enquete)
 
 
 def test_sans_recherche_google_le_match_reste_incomplet():
@@ -47,11 +47,13 @@ def test_origines_melangees_refusees():
     assert "origines" in juge(DETAIL.replace("CODE :", "Règle :"), "https://club.com/news")["manques"]
 
 
-def test_l_enquete_ne_parle_ni_de_pari_ni_de_cote():
-    q = P.construire_prompt_recherche(LISTE)
-    assert "recherche Google pour CHACUN" in q and "Pas de match nul" not in q and "1.3" not in q
-    v = P.construire_prompt_code([{**LISTE[0], "archetype": {"verdict": "TIENT", "xg": "le xG confirme", "categories": [], "robustes": []}}])
-    assert "OBLIGATOIRE" in v and "verdict TIENT ; le xG confirme" in v and v.index("CODE :") < v.index("DONNÉES :") < v.index("GOOGLE :")
+def test_le_dossier_precede_la_recherche_qui_reste_obligatoire():
+    x = {**LISTE[0], "dossier": "Dossier ARCHETYPE\nPRONOSTIC INITIAL : Pas de match nul"}
+    q = P.construire_prompt_recherche([x])
+    assert q.index("PRONOSTIC INITIAL") < q.index("Pour chaque match, une partie") and "recherche Google pour CHACUN" in q
+    assert "ne remplace jamais la recherche" in q and "Cherche autant ce qui contredit" in q
+    v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}])
+    assert "OBLIGATOIRE" in v and v.index("CODE :") < v.index("DONNÉES :") < v.index("GOOGLE :")
 
 
 STYLE = "la manière de jouer de chaque équipe (système, pressing ou bloc bas, possession ou contre-attaque)"
@@ -121,9 +123,9 @@ def test_sans_chiffre_l_impact_reste_indetermine():
 
 def test_contradiction_redemandee_puis_marquee_indeterminee():
     x = {**LISTE[0], "pari": {"marche": "1", "libelle": "A gagne", "cote": 1.5}}
-    d = DETAIL.replace("NEUTRE", "FAVORABLE")
-    lu = P.decouper("MATCH M1\n" + d + "\nVERDICTS\nM1 | RETENU | A | absents connus", 1)[1]
-    assert "VERDICTS" not in lu["detail"] and lu["verdict"] == "RETENU"
+    d = DETAIL.replace("NEUTRE | le pari", "FAVORABLE | le pari").replace("absences : NEUTRE", "absences : FAVORABLE")
+    lu = P.decouper("MATCH M1\n" + d + "\nDÉCISIONS\nM1 | CONFIRMER | A | ÉLEVÉE | absents connus", 1)[1]
+    assert "DÉCISIONS" not in lu["detail"] and lu["verdict"] == "RETENU"
     assert P.juger(x, lu, [], ENQUETE, verif_pronostic.CATALOGUE)["manques"] == ["absences contredites par le pari"]
     f = P.juger({**x, "essais": P.ESSAIS_MAX - 1}, lu, [], ENQUETE, verif_pronostic.CATALOGUE)
     assert f["statut"] == "COMPLET" and f["absences"]["bilan"] == "INDÉTERMINÉ"
@@ -132,8 +134,8 @@ def test_contradiction_redemandee_puis_marquee_indeterminee():
 
 def test_consigne_ne_pas_compter_deux_fois():
     v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}])
-    assert "jamais deux fois" in v and "remplaçant probable" in v and v.index("Bilan des absences") < v.index("VERDICTS")
-    assert "Commence par le tableau" not in v
+    assert "jamais deux fois" in v and "remplaçant probable" in v and v.index("Bilan des absences") < v.index("« DÉCISIONS »")
+    assert "REFUSER" in v
 
 
 def test_recherche_separee_sur_les_joueurs_absents(monkeypatch):
@@ -159,8 +161,7 @@ def test_aucun_absent_ne_donne_pas_de_faux_nom():
 
 def test_les_absents_sont_juges_sur_le_pari_final():
     v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}])
-    assert v.index("Pari proposé face aux absences") < v.index("\nPari final :") < v.index("\nImpact des absences")
-    bon = DETAIL.replace("Impact des absences :", "Pari proposé face aux absences : DÉFAVORABLE, A perd son buteur.\nPari final : A, pas de match nul\nImpact des absences :")
-    f = juge(bon, ENQUETE)
-    assert f["statut"] == "COMPLET" and (f["absences"]["pari_propose"], f["absences"]["code_final"]) == ("DÉFAVORABLE", "A")
+    assert v.index("\nAudit du pronostic initial") < v.index("\nPari final :") < v.index("\nImpact des absences")
+    bon = DETAIL.replace("Impact des absences :", "Pari final : A, pas de match nul\nImpact des absences :")
+    assert juge(bon, ENQUETE)["statut"] == "COMPLET"
     assert juge(bon.replace("Pari final : A", "Pari final : R2"), ENQUETE)["manques"] == ["pari final différent du verdict"]

@@ -14,6 +14,8 @@ on:
       - "renseignements/gemini_pronostics.py"
       - "tests/test_gemini_pronostics.py"
       - "tests/test_gemini_contexte.py"
+      - "tests/test_gemini_audit.py"
+      - "renseignements/gemini_audit.py"
       - ".github/workflows/gemini-navigateur.yml"
   push:
     branches: ["analyse-contextuelle-v1"]
@@ -33,4 +35,4 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest
       - run: pip install requests beautifulsoup4 playwright numpy
-      - run: python -m pytest tests/test_analyse_contextuelle.py tests/test_scraping_humain.py tests/test_gemini_navigateur.py tests/test_gemini_pronostics.py tests/test_gemini_contexte.py -q
+      - run: python -m pytest tests/test_analyse_contextuelle.py tests/test_scraping_humain.py tests/test_gemini_navigateur.py tests/test_gemini_pronostics.py tests/test_gemini_contexte.py tests/test_gemini_audit.py -q

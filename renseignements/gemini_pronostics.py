@@ -2,8 +2,8 @@
 
 Gemini lit d'abord le vrai code d'ARCHETYPE (`gemini_contexte`), puis enquête sur Google, puis rend ses verdicts.
 La liste vient de l'onglet Catégories : un pari par match, avec sa cote BetPawa. Gemini cherche les informations sur
-chaque match (absents, classement, style de jeu, confrontations…) et répond RETENU ou NON RETENU ; s'il écarte le pari,
-il choisit un remplacement parmi les marchés BetPawa du même match. La cote affichée est toujours celle d'ARCHETYPE,
+chaque match (absents, classement, style de jeu, confrontations…) puis audite le pronostic initial (`gemini_audit`) : CONFIRMER,
+AMÉLIORER (un autre marché BetPawa du même match, au moins aussi souvent passé) ou REFUSER (aucun remplacement). La cote affichée est toujours celle d'ARCHETYPE,
 jamais celle de Gemini. Aucun moteur ne lit ces données. Navigateur invité : ni compte Google, ni API.
 Lancer : python -m renseignements.gemini_pronostics --listes 18
 """
@@ -15,6 +15,7 @@ import json
 import re
 from pathlib import Path
 
+from renseignements import gemini_audit as A
 from renseignements import gemini_contexte as C
 from renseignements import gemini_navigateur as G
 
@@ -22,15 +23,16 @@ DOSSIER = Path("data/gemini_pronostics")
 SORTIE = DOSSIER / "pronostics.json"
 ROBUSTES = Path("data/pat_selection/robustes/pronostics.json")
 CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs joués de chaque équipe (page commune d'ARCHETYPE)
+BILAN = DOSSIER / "bilan.jsonl"          # en ajout seulement : résultat du pronostic initial et du pronostic final de chaque match terminé
 JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne par match, écrite avant le coup d'envoi
 TAILLE_LISTE = 3                         # matchs par liste : l'examen de chaque absent demande de la place (essais du 25/12/2026 : à 5, le dernier message était coupé)
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
-METHODE = 9                              # 9 = méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
+METHODE = 10                             # 10 = contre-expertise : dossier complet d'ARCHETYPE, puis CONFIRMER, AMÉLIORER ou REFUSER ; garde la méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
 REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
 RANG = {"TIENT": 0, "TIENT AVEC RÉSERVE": 1}
 URL = re.compile(r"https?://[^\s)\]>\"']+")
-LIGNE = re.compile(r"M(\d{1,2})\s*\|\s*(NON\s+RETENU|RETENU)\s*\|\s*([A-Z]\d{0,2}|AUCUN)\s*\|\s*([^\n]+)", re.I)
+LIGNE = re.compile(r"M(\d{1,2})\s*\|\s*(NON\s+RETENU|RETENU|CONFIRMER|AMÉLIORER|REFUSER)\s*\|\s*(AUCUN|[A-Z]\d{0,2})\s*\|\s*(?:(?:CONFIANCE\s+)?(ÉLEVÉE|MOYENNE|FAIBLE)\s*\|\s*)?([^\n]+)", re.I)
 
 
 def utc() -> dt.datetime:
@@ -81,10 +83,13 @@ def selection(page: dict, anciens: list[dict], maintenant: dt.datetime, classeme
             continue
         pari = pari_du_match(m)
         if pari:
+            origine = passages(m, pari["marche"], catalogue)
             R = [{**p, "passages": passages(m, p["marche"], catalogue)} for p in remplacements(m, pari)]
+            if origine:                  # améliorer = un marché mieux soutenu par les données : ceux qui passent moins souvent ne sont pas proposés
+                R = [p for p in R if p["passages"] and p["passages"]["taux"] >= origine["taux"]]
             S.append({"match_id": m["match_id"], "date": m.get("date"), "coup_d_envoi_utc": m["coup_d_envoi_utc"],
                       "competition": " ".join(str(m.get("competition") or "").split()), "domicile": m["domicile"], "exterieur": m["exterieur"],
-                      "pari": {**{k: pari.get(k) for k in ("marche", "libelle", "cote")}, "passages": passages(m, pari["marche"], catalogue)}, "remplacements": R,
+                      "pari": {**{k: pari.get(k) for k in ("marche", "libelle", "cote")}, "passages": origine}, "remplacements": R,
                       "classement": {k: c[k] for k in ("dom", "ext") if (c := (classements or {}).get(m["match_id"]) or {}).get(k)},
                       "recents": {k: scores_recents(m, k) for k in ("dom", "ext")},
                       "essais": r.get("essais", 0) if r and r.get("methode") == METHODE else 0})
@@ -149,52 +154,76 @@ CONSIGNE_ABSENTS = """Importance réelle des absents : connaître les noms ne su
 - Vérifie que chaque joueur, absent ou remplaçant, appartient bien à l'équipe indiquée.
 - Un buteur absent fragilise la victoire de son équipe et les paris « plus de buts », mais peut renforcer un pari « moins de buts ». Un gardien ou un défenseur titulaire absent agit dans l'autre sens.
 - Ne compte jamais deux fois le même effet : si le joueur manque depuis plusieurs matchs, la forme et les scores récents contiennent déjà son absence, et la baisse de buts de son équipe est la même conséquence que son absence.
-- Si les absences contredisent le pari que tu gardes, choisis un autre remplacement ou explique dans le bilan pourquoi tu le gardes quand même.
+- Si les absences contredisent le pari que tu gardes, améliore-le, refuse-le, ou explique dans le bilan pourquoi tu le confirmes quand même.
 
 """
 
 
 def construire_prompt_code(liste: list[dict], manquants: dict[int, list[str]] | None = None, dossiers: dict[int, str] | None = None) -> str:
-    """Liste envoyée APRÈS le code (gemini_contexte) dans la même conversation : règles du code, données d'ARCHETYPE et recherche Google séparées."""
-    base = construire_prompt(liste)
-    blocs = []
+    """Dernier message : l'audit de chaque pronostic initial, après le code, le dossier d'ARCHETYPE et l'enquête Google."""
+    def nom(p: dict) -> str:
+        c = p.get("passages")
+        return f"{p['libelle']} ({p['cote']})" + (f" [passé {c['dom'][0]}/{c['dom'][1]} dom, {c['ext'][0]}/{c['ext'][1]} ext]" if c else "")
+
+    n, blocs = len(liste), []
     for i, x in enumerate(liste, 1):
-        d = x.get("archetype") or {}
-        blocs.append(f"M{i} : verdict {d.get('verdict')} ; {d.get('xg')} ; Catégories : {' et '.join(d.get('categories') or ['aucun intervalle'])} ; Robustes : {' et '.join(d.get('robustes') or ['aucun pari retenu'])}")
-    n = len(liste)
-    debut = base[:base.index("Réponds en français, dans cet ordre exact")]
-    debut = debut.replace("Donne-moi toutes tes informations", "Calculs d'ARCHETYPE pour chaque pari proposé :\n" + "\n".join(blocs) + "\n\nUtilise ton enquête du message précédent et complète-la : la recherche Google reste OBLIGATOIRE pour les " + str(n) + " matchs, le code et les données ci-dessus ne la remplacent jamais.\n\nDonne-moi toutes tes informations", 1)
-    fiches = "".join(f"Fiches des absents de M{i}, trouvées sur Google dans une recherche séparée (utilise ces chiffres) :\n{t}\n\n" for i, t in sorted((dossiers or {}).items()))
+        rob = (x.get("archetype") or {}).get("robustes") or []
+        blocs.append(f"M{i}. {x['domicile']} – {x['exterieur']}\n   Pronostic initial d'ARCHETYPE (A) : {nom(x['pari'])}\n   Autres marchés disponibles : "
+                     + (" ; ".join(f"R{j} = {nom(p)}" for j, p in enumerate(x["remplacements"], 1)) or "aucun, donc CONFIRMER ou REFUSER")
+                     + (f"\n   Paris Robustes d'ARCHETYPE : {' ; '.join(rob)}" if rob else ""))
+    debut = ""
     if manquants:
-        debut = ("Ton enquête est incomplète. Avant les verdicts, refais une recherche Google pour chercher précisément :\n"
+        debut = ("Ton enquête est incomplète. Avant l'audit, refais une recherche Google pour chercher précisément :\n"
                  + "\n".join(f"M{i} ({liste[i - 1]['domicile']} – {liste[i - 1]['exterieur']}) : {' ; '.join(L)}" for i, L in sorted(manquants.items()))
-                 + "\nCe que tu ne trouves toujours pas : écris « non trouvé », n'invente aucun nom, aucune date, aucun score.\n\n") + debut
-    return "Tu connais maintenant le code d'ARCHETYPE. " + debut + CONSIGNE_ABSENTS + fiches + f"""Réponds en français, dans cet ordre exact : l'analyse d'abord, les verdicts à la fin.
+                 + "\nCe que tu ne trouves toujours pas : écris « non trouvé », n'invente aucun nom, aucune date, aucun score.\n\n")
+    fiches = "".join(f"Fiches des absents de M{i}, trouvées sur Google dans une recherche séparée (utilise ces chiffres) :\n{t}\n\n" for i, t in sorted((dossiers or {}).items()))
+    return debut + f"""Tu es l'auditeur indépendant des pronostics d'ARCHETYPE, pas un deuxième moteur. Tu ne cherches pas ton propre pari : tu vérifies si le pronostic initial tient. La recherche Google reste OBLIGATOIRE pour les {n} matchs : le code et les dossiers ne la remplacent jamais.
+
+{chr(10).join(blocs)}
+(passé = nombre de fois où le pari serait passé dans les vrais matchs de l'équipe à domicile, puis de l'équipe à l'extérieur)
+
+Une seule décision par pronostic :
+CONFIRMER : le pronostic initial est suffisamment soutenu.
+AMÉLIORER : un des autres marchés disponibles ci-dessus est mieux soutenu par les données ET par ton enquête. Une cote plus haute n'est pas une raison.
+REFUSER : les éléments le contredisent ou ne permettent pas de le soutenir. Ne le remplace pas artificiellement : le code est alors AUCUN.
+
+Règles : reprends les chiffres du dossier ARCHETYPE tels quels, ne les remplace jamais par une estimation. N'invente aucune statistique, absence ou source. Sépare ce qui est vérifié, ce qui est ton estimation et ce qui est introuvable. L'accord de plusieurs calculs d'ARCHETYPE (Catégories, Robustes) n'est pas une preuve : ils utilisent les mêmes matchs. Aucun marché hors de la liste. Peu de matchs = preuve faible, dis-le.
+
+""" + CONSIGNE_ABSENTS + fiches + f"""Réponds en français, dans cet ordre exact : l'audit d'abord, les décisions à la fin.
 
 1) Pour chaque match, une partie courte qui commence par « MATCH M1 », puis « MATCH M2 », etc., avec ces rubriques, sans mélanger les origines :
-CODE : la règle du code qui explique pourquoi ce pari a été retenu (nom du fichier et de la fonction).
-DONNÉES : ce que disent les chiffres d'ARCHETYPE donnés dans cette liste, et s'ils confirment vraiment le pari.
-GOOGLE : seulement ce que tu viens de trouver sur Internet, avec les dates.
+CODE : la règle du code qui a produit ce pronostic (nom du fichier et de la fonction).
+DONNÉES : les statistiques déterminantes du dossier ARCHETYPE pour ce marché, recopiées exactement, avec le nombre de matchs.
+GOOGLE : seulement ce que tu as trouvé sur Internet, avec les dates.
 Absents : le nom de chaque absent, équipe par équipe. Reprends TOUS les noms de ton enquête. N'écris jamais un nombre d'absents sans donner les noms ; si une source donne seulement un nombre, écris « noms non trouvés ».
-Pari proposé face aux absences : FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ, puis une phrase : ce que les absents changent pour le pari proposé.
-Pari final : A (le pari proposé est gardé) ou le code du remplacement (R3), puis son nom. C'est le même choix que dans les verdicts.
-Impact des absences : mesuré par rapport au PARI FINAL ci-dessus, jamais par rapport au pari proposé que tu as abandonné. Une ligne par absent qui compte, exactement sous cette forme, sans tableau :
-ABSENT | équipe | joueur | poste | statistiques de la saison | TITULAIRE ou ROTATION ou REMPLAÇANT ou INCONNU | CONFIRMÉE ou INCERTAINE | remplaçant probable et son niveau | impact sur le match | FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ | pourquoi, pour le pari final
+Audit du pronostic initial : six lignes, exactement sous cette forme, sans tableau (avis sur le PRONOSTIC INITIAL) :
+AUDIT | STATISTIQUES | SOUTIENT ou CONTREDIT ou NEUTRE ou INTROUVABLE | la preuve chiffrée
+AUDIT | DOMICILE ET EXTÉRIEUR | … | …
+AUDIT | CONFRONTATIONS | … | …
+AUDIT | ABSENCES | … | …
+AUDIT | ACTUALITÉ | … | forme, compositions probables, enjeu, nouvelles
+AUDIT | COTE | … | compare la probabilité contenue dans la cote aux fréquences du dossier
+Pari final : A (confirmé), ou le code du marché amélioré (R3), ou AUCUN (refusé), puis son nom. C'est le même choix que dans les décisions.
+Impact des absences : mesuré par rapport au PARI FINAL ci-dessus (au pronostic initial si tu refuses). Une ligne par absent qui compte, exactement sous cette forme, sans tableau :
+ABSENT | équipe | joueur | poste | statistiques de la saison | TITULAIRE ou ROTATION ou REMPLAÇANT ou INCONNU | CONFIRMÉE ou INCERTAINE | remplaçant probable et son niveau | impact sur le match | FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ | pourquoi
 (écris « ABSENT | aucun » si aucun absent important n'est connu)
-Bilan des absences : FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ, puis une phrase qui nomme le pari final et explique l'effet total des absents sur lui.
+Bilan des absences : FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ, puis une phrase qui nomme le pari et explique l'effet total des absents sur lui.
 Classement : …
 Forme : …
 Style de jeu : une phrase par équipe sur sa MANIÈRE de jouer (système, pressing haut ou bloc bas, possession ou contre-attaque, jeu direct ou construit, solidité ou fragilité défensive). Le classement, les absents et les résultats ne sont pas un style de jeu.
 Confrontations : les 5 dernières, avec la date et le score de chacune.
-Effet sur le pari : ce que les styles de jeu et les absents changent concrètement pour le pari (plus ou moins de buts, équipe avantagée).
+Effet sur le pari : ce que les styles de jeu et les absents changent concrètement (plus ou moins de buts, équipe avantagée).
 Pour : …
 Contre : …
+Estimations : ce qui est ton raisonnement et non un fait vérifié.
+Informations manquantes : ce que tu n'as pas trouvé et qui pourrait changer la décision.
 Sources : les adresses complètes (https://…) des pages lues pour ce match.
 
-2) Termine par « VERDICTS », une ligne par match, les {n} lignes, sans en oublier, chaque ligne exactement sous cette forme :
-M1 | RETENU | A | raison principale en une phrase
-M2 | NON RETENU | R3 | raison principale en une phrase
-(la raison est une information de football trouvée dans ta recherche, jamais un simple rappel des passages ; A = le pari proposé est gardé ; R3 = le code du remplacement choisi ; AUCUN si aucun remplacement n'est bon. Le pari final est celui dont tu as mesuré l'impact des absences.)"""
+2) Termine par « DÉCISIONS », une ligne par match, les {n} lignes, sans en oublier, chaque ligne exactement sous cette forme :
+M1 | CONFIRMER | A | MOYENNE | raison précise en une phrase
+M2 | AMÉLIORER | R3 | ÉLEVÉE | raison précise en une phrase
+M3 | REFUSER | AUCUN | FAIBLE | raison précise en une phrase
+(quatrième case : ta confiance, ÉLEVÉE, MOYENNE ou FAIBLE)"""
 
 
 def construire_prompt_joueurs(x: dict, absents: str) -> str:
@@ -211,9 +240,10 @@ Termine par « Sources : » et les adresses complètes (https://…) des pages l
 
 
 def construire_prompt_recherche(liste: list[dict]) -> str:
-    """Message réservé à la recherche Google, sans pari ni calcul : l'enquête externe ne dépend pas du code (demande de Patrick, 25/12/2026)."""
-    L = "\n".join(f"M{i}. {x['domicile']} – {x['exterieur']} | {x['competition']} | {x['coup_d_envoi_utc']} (UTC)" for i, x in enumerate(liste, 1))
-    return f"""Maintenant, uniquement une enquête sur Internet. Fais une recherche Google pour CHACUN des {len(liste)} matchs ci-dessous, sans donner de pronostic et sans parler du code.
+    """Le dossier d'ARCHETYPE (chiffres et pronostic initial), puis la recherche Google, sans décision (demande de Patrick, 25/12/2026)."""
+    L = "\n\n".join(f"M{i}. {x['domicile']} – {x['exterieur']} | {x['competition']} | {x['coup_d_envoi_utc']} (UTC)" + (f"\n{x['dossier']}" if x.get("dossier") else "") for i, x in enumerate(liste, 1))
+    return f"""Voici les dossiers d'ARCHETYPE. Leurs chiffres sont vérifiés : garde-les pour l'audit du prochain message, ne les recopie pas ici.
+Maintenant, uniquement une enquête sur Internet. Fais une recherche Google pour CHACUN des {len(liste)} matchs ci-dessous, sans donner de décision ni de pronostic. Cherche autant ce qui contredit le pronostic initial que ce qui le soutient. Le dossier ne remplace jamais la recherche.
 
 {L}
 
@@ -234,7 +264,7 @@ def parties(detail: str) -> dict:
     return {"code": m.group(1).strip(), "donnees": m.group(2).strip(), "google": m.group(3).strip()} if m else {}
 
 
-RUBRIQUES = "Absents|Pari proposé face aux absences|Pari final|Importance des absents|Impact des absences|Bilan des absences|Compositions|Classement|Forme|Style de jeu|Confrontations|Actualités|Effet sur le pari|Pour|Contre|Sources"
+RUBRIQUES = "Absents|Audit du pronostic initial|Estimations|Informations manquantes|Pari proposé face aux absences|Pari final|Importance des absents|Impact des absences|Bilan des absences|Compositions|Classement|Forme|Style de jeu|Confrontations|Actualités|Effet sur le pari|Pour|Contre|Sources"
 NOMBRES = {"deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "plusieurs": 2}
 COMPTE = re.compile(r"(?<!effectif de )(?<!groupe de )(?<!liste de )\b(" + "|".join(NOMBRES) + r"|\d{1,2})\s+(?:autres\s+|principaux\s+)?(?:joueurs?|absents|blessés|forfaits|indisponibles|défenseurs|cadres|titulaires|éléments)\b", re.I)
 SCORE = re.compile(r"(?<![\d/.-])\d{1,2}\s?[-–]\s?\d{1,2}(?![\d/.-]|\s+(?:janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc))", re.I)
@@ -337,16 +367,17 @@ def lacunes(x: dict, enquete: str) -> list[str]:
 def decouper(reponse: str, n: int) -> dict[int, dict]:
     """Lit la réponse : le verdict de chaque match et sa partie détaillée. Un match absent ou contradictoire reste sans verdict."""
     V, conflits = {}, set()
-    for num, verdict, code, raison in LIGNE.findall(reponse):
-        i, v = int(num), {"verdict": " ".join(verdict.upper().split()), "code": code.upper(), "raison": raison.strip(" |")}
-        if i in V and (V[i]["verdict"], V[i]["code"]) != (v["verdict"], v["code"]):
+    for num, mot, code, confiance, raison in LIGNE.findall(reponse):
+        mot = " ".join(mot.upper().split())
+        i, v = int(num), {"verdict": A.DECISIONS.get(mot, mot), "code": code.upper(), "raison": raison.strip(" |"), **({"decision": mot, "confiance": confiance.upper() or None} if mot in A.DECISIONS else {})}
+        if i in V and (V[i]["verdict"], V[i].get("decision"), V[i]["code"]) != (v["verdict"], v.get("decision"), v["code"]):
             conflits.add(i)
         V.setdefault(i, v)
     bornes = [(int(m.group(1)), m.start(), m.end()) for m in re.finditer(r"MATCH\s+M(\d{1,2})\b", reponse, re.I)]
     D = {}
     for k, (i, _, fin) in enumerate(bornes):
         suite = bornes[k + 1][1] if k + 1 < len(bornes) else len(reponse)
-        corps = re.split(r"\n\W*(?:2\)\s*)?VERDICTS\b|\n\s*M\d{1,2}\s*\|", reponse[fin:suite])[0]      # les verdicts finaux ne font pas partie du dernier match
+        corps = re.split(r"\n\W*(?:2\)\s*)?(?:VERDICTS|DÉCISIONS)\b|\n\s*M\d{1,2}\s*\|", reponse[fin:suite])[0]      # les verdicts finaux ne font pas partie du dernier match
         D.setdefault(i, re.sub(r"\s*(content_copy|more_horiz)\b", "", corps).strip(" :–-—\n"))
     return {i: {**({} if i in conflits else V.get(i, {})), "detail": D.get(i, "")} for i in range(1, n + 1)}
 
@@ -388,13 +419,24 @@ def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None, cata
         c = rubrique(detail, "Confrontations")
         if not (SCORE.search(c) or VIDE.search(c)):
             manques.append("confrontations")
-        imp = absences(x, detail, final, catalogue)
+        imp = absences(x, detail, final or (x["pari"] if code == "AUCUN" else None), catalogue)
         if not imp["bilan"] or not (imp["joueurs"] or imp["aucun"]) or (imp["aucun"] and not imp["joueurs"] and imp["bilan"] == "DÉFAVORABLE"):
             manques.append("impact des absences")
         elif imp["code_final"] and imp["code_final"] != (code or "A"):
             manques.append("pari final différent du verdict")       # les absents auraient été jugés sur un autre pari
         elif imp["contradictions"] and x["essais"] + 1 < ESSAIS_MAX:
             manques.append("absences contredites par le pari")
+        decision, points = lu.get("decision"), A.lire_audit(detail)
+        if not decision or not A.code_attendu(decision, code):
+            manques.append("décision")
+        if len(points) < len(A.POINTS):
+            manques.append("audit incomplet")
+        if not lu.get("confiance"):
+            manques.append("confiance")
+        faux = A.chiffres_faux(origines.get("donnees", ""), x.get("dossier") or "", " ".join(f"{p['passages'][k][0]}/{p['passages'][k][1]}" for p in [x["pari"], *x["remplacements"]] if p.get("passages") for k in ("dom", "ext")))
+        contre = A.contradictions(decision, code, points, imp["bilan"])
+        if x["essais"] + 1 < ESSAIS_MAX:
+            manques += ["décision contradictoire"] * bool(contre)
         s = rubrique(detail, "Style de jeu")
         if len(s) < 40 and not VIDE.search(s):      # la liste de mots TACTIQUE sert à redemander, jamais à refuser : elle rejetait de vraies descriptions
             manques.append("style de jeu")
@@ -406,7 +448,8 @@ def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None, cata
     if not urls:
         manques.append("sources")
     if enquete is not None:
-        x = {**x, "absences": absences(x, detail, final, catalogue)}
+        x = {**x, "absences": imp, "decision": decision, "confiance": lu.get("confiance"), "audit": points, "erreurs": faux if x.get("dossier") else [], "contradictions": contre,
+             "empreinte": A.empreinte(x.get("dossier") or ""), "estimations": rubrique(detail, "Estimations") or None, "inconnues": rubrique(detail, "Informations manquantes") or None}
     return {**{k: v for k, v in x.items() if k not in ("remplacements", "recents", "archetype")}, "statut": "INCOMPLET" if manques else "COMPLET", "manques": manques,
             "verdict": verdict, "raison": lu.get("raison"), "pronostic": final, "analyse": detail, **({"origines": {**origines, "enquete": enquete}} if enquete else {}), "sources": urls,
             "essais": x["essais"] + 1, "methode": METHODE, "analyse_le": utc().isoformat(timespec="seconds")}
@@ -550,6 +593,7 @@ def main() -> int:
     par_id = {m.get("match_id"): m for m in page["matchs"]}
     robustes = {m["match_id"]: m for m in G.charger(ROBUSTES).get("a_venir") or []}
     for x in a_faire:
+        x["dossier"] = A.dossier(par_id[x["match_id"]], x["pari"], x["classement"], x["pari"]["passages"], page.get("genere_le"))
         x["archetype"] = donnees_archetype(par_id[x["match_id"]], x["pari"], robustes)
     # une liste ne mélange pas deux jours
     listes, jour = [], None
@@ -571,8 +615,9 @@ def main() -> int:
     F = sorted((f for f in fiches.values() if f["coup_d_envoi_utc"] >= limite[:19]), key=lambda f: (f["coup_d_envoi_utc"], f["match_id"]))
     resultats(F, page, CATALOGUE)
     controler(F, page, CATALOGUE, utc())
+    bilan = A.bilan(BILAN, F, METHODE)
     SORTIE.write_text(json.dumps({"genere_le": utc().isoformat(timespec="seconds"), "restants": len(a_faire) - sum(f["statut"] == "COMPLET" for f in nouveaux),
-                                  "cote_min": COTE_MIN, "archetype": C.provenance(), "matchs": F}, ensure_ascii=False, indent=1), encoding="utf-8")
+                                  "cote_min": COTE_MIN, "archetype": C.provenance(), "bilan": bilan, "matchs": F}, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
 
