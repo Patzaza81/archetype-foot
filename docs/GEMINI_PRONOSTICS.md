@@ -61,3 +61,5 @@ Limites : dans les petits championnats, absents et style de jeu restent souvent 
 4. **Contrôles de Python** (`absences`, `sens`) : sans statistique, l'impact devient INDÉTERMINÉ ; un impact illogique est repéré par la seule logique du pari (moins de buts pour une équipe peut-il aider ce pari ?), sans aucun seuil ; le match est alors redemandé, et au dernier essai l'impact est marqué INDÉTERMINÉ.
 
 Listes de 3 matchs (à 5, le dernier message était coupé) ; environ 3 minutes par liste. Aucune règle des moteurs n'est modifiée ; le contrôle Solide / Fragile reste fondé sur les seuls matchs passés.
+
+Mesure du 25/12/2026 (32 premiers matchs à venir, méthode 9) : 29 complets, 3 à redemander pour contradiction ; 147 absents examinés dans 23 matchs, 136 avec des chiffres de saison, 82 avec un remplaçant chiffré ; conclusion favorable 14, défavorable 3, neutre 4, indéterminée 11 ; 8 paris remplacés parce que les absents pesaient contre eux. Paris solides sur ces 32 matchs : 17, contre 21 avec la méthode 5. Limite : d'un essai à l'autre, Gemini peut choisir un autre pari sur le même match.
