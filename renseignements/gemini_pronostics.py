@@ -32,6 +32,7 @@ TAILLE_LISTE = 3                         # matchs par liste : l'examen de chaque
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
 METHODE = 11                             # 11 = décision stable : Gemini rapporte les preuves, `gemini_audit.decider` applique une règle unique, preuves gardées et réutilisées ; 10 = contre-expertise : dossier complet d'ARCHETYPE, puis CONFIRMER, AMÉLIORER ou REFUSER ; garde la méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
+LOURDS = ("analyse", "origines", "dossier", "estimations", "inconnues", "ancien")      # textes gardés dans AUDITS, pas dans le journal court
 REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
 RANG = {"TIENT": 0, "TIENT AVEC RÉSERVE": 1}
 URL = re.compile(r"https?://[^\s)\]>\"']+")
@@ -664,7 +665,7 @@ def main() -> int:
     if not page:
         raise SystemExit("page_verif.json absent ou illisible")
     from verif_pronostic import CATALOGUE
-    bilans = page.get("matrice_categories") or {}        # vrais résultats des pronostics gelés, par marché
+    bilans = A.bilans_marches(Path("."), CATALOGUE)        # vrais résultats des pronostics gelés, par marché
     maintenant, ancien = utc(), G.charger(SORTIE).get("matchs", [])
     a_faire = selection(page, ancien, maintenant, G.charger(CLASSEMENTS).get("matchs"), CATALOGUE)
     par_id = {m.get("match_id"): m for m in page["matchs"]}
@@ -695,7 +696,7 @@ def main() -> int:
             fiches[f["match_id"]] = f
             A.archiver(AUDITS, f, f["date"])
             if f["statut"] == "COMPLET" and G.date_utc(f["coup_d_envoi_utc"]) > utc():
-                j.write(json.dumps({k: v for k, v in f.items() if k not in ("analyse", "origines", "dossier", "estimations", "inconnues", "ancien")}, ensure_ascii=False) + "\n")
+                j.write(json.dumps({k: v for k, v in f.items() if k not in LOURDS}, ensure_ascii=False) + "\n")
     limite = (maintenant - dt.timedelta(days=7)).isoformat()
     F = sorted((f for f in fiches.values() if f["coup_d_envoi_utc"] >= limite[:19]), key=lambda f: (f["coup_d_envoi_utc"], f["match_id"]))
     resultats(F, page, CATALOGUE)

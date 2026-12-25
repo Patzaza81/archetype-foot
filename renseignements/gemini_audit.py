@@ -51,6 +51,37 @@ def confrontations(m: dict) -> list[str]:
     return sorted(R, reverse=True)
 
 
+def bilans_marches(racine: Path, catalogue: dict) -> dict:
+    """Vrais résultats, marché par marché, des pronostics Catégories gelés avant le coup d'envoi (dernier gel de chaque match)."""
+    choix, scores = {}, {}
+    for l in (racine / "data/verif_pronostics/journal_selections.jsonl").open(encoding="utf-8"):
+        r = json.loads(l)
+        if r.get("selection") == "categories" and r["gele_le"] < r["coup_d_envoi_utc"]:
+            choix[r["match_id"]] = r["paris"]
+    for g in sorted((racine / "data/archive_test").glob("*.json.gz")):
+        with gzip.open(g, "rt", encoding="utf-8") as j:
+            for i, m in json.load(j).items():
+                b = m.get("score") or {}
+                if i in choix and isinstance(b, dict) and None not in (b.get("buts_dom"), b.get("buts_ext")):
+                    scores[i] = (b["buts_dom"], b["buts_ext"])
+    R = {}
+    for i, s in scores.items():
+        for p in choix[i]:
+            if p["marche"] in catalogue:
+                t = R.setdefault(p["marche"], [0, 0])
+                t[0] += bool(catalogue[p["marche"]](*s))
+                t[1] += 1
+    return {k: {"reussis": g, "paris": n, "taux": round(g / n, 4)} for k, (g, n) in R.items()}
+
+
+def nettement_meilleur(autre: dict, initial: dict) -> bool:
+    """Le bilan réel de l'autre marché dépasse celui du marché initial au-delà de sa propre marge d'erreur : 8 sur 9 ne prouve rien."""
+    if not autre.get("paris") or not initial.get("paris"):
+        return False
+    t = autre["taux"]
+    return t - 2 * (max(t * (1 - t), 1 / autre["paris"]) / autre["paris"]) ** 0.5 > initial["taux"]      # deux écarts types : certitude usuelle de 95 %
+
+
 def dossier(m: dict, pari: dict, classement: dict, passages: dict | None, genere_le: str | None, bilan_marche: dict | None = None) -> str:
     """Tout ce qu'ARCHETYPE sait du match et de son pronostic initial. Un chiffre absent est écrit « inconnu », jamais estimé."""
     d, E, b = m.get("derniers_matchs") or {}, m.get("equipes") or {}, m.get("buts_attendus") or [None, None]
@@ -100,7 +131,7 @@ def lire_audit(detail: str) -> list[dict]:
 
 def chiffres_faux(texte: str, dossier_: str, autres: str = "") -> list[str]:
     """Fractions « 7/10 » attribuées à ARCHETYPE mais introuvables dans ses données : à vérifier, affichées sur la carte."""
-    paires = re.findall(r"\b(\d{1,2})/(\d{1,2})\b", dossier_ + " " + autres)
+    paires = re.findall(r"\b(\d{1,2})/(\d{1,2})\b", dossier_ + " " + autres) + re.findall(r"(\d+) (?:gagnés|fois) sur (\d+)", dossier_)
     for N, v, n, d in re.findall(r"(\d+) matchs : (\d+) victoires, (\d+) nuls, (\d+) défaites", dossier_):
         v, n, d = int(v), int(n), int(d)
         paires += [(x, N) for x in (v, n, d, v + n, n + d, v + d)]
@@ -180,7 +211,7 @@ def meilleur_marche(x: dict, bilans: dict, H: list[tuple], catalogue: dict) -> d
     bi = (bilans or {}).get(ini["marche"]) or {}
     for q in x["remplacements"]:
         c, bq = q.get("comparaison"), (bilans or {}).get(q["marche"]) or {}
-        if q.get("verdict") != "TIENT" or not c or c["autre_seul"] <= c["initial_seul"] or not bi.get("paris") or not bq.get("paris") or bq["taux"] <= bi["taux"]:
+        if q.get("verdict") != "TIENT" or not c or c["autre_seul"] <= c["initial_seul"] or not nettement_meilleur(bq, bi):
             continue
         if point_confrontations(H, q["marche"], catalogue)["avis"] == "CONTREDIT":
             continue
@@ -211,7 +242,7 @@ def decider(x: dict, points: list[dict], mieux: dict | None) -> tuple[str, dict 
 
 def promesses(texte: str) -> list[str]:
     """Phrases qui présentent une fréquence passée comme une chance future ou une certitude."""
-    return [p.strip()[:160] for p in re.split(r"(?<=[.;\n])", texte or "") if re.search(r"\d\s?%\s+de\s+(?:chances?|probabilité\s+(?:de\s+réussite|de\s+gagner))|garanti(?!r)|à coup sûr|sans risque|certitude de gagner", p, re.I) and not re.search(r"pas (?:une |de )?(?:probabilité |certitude )?garanti|non garanti", p, re.I)]
+    return [p.strip()[:160] for p in re.split(r"(?<=[.;\n])", texte or "") if re.search(r"\d\s?%\s+de\s+(?:chances?|probabilité\s+(?:de\s+réussite|de\s+gagner))|garanti(?!r)|à coup sûr|sans risque|certitude de gagner", p, re.I) and not re.search(r"(?:pas|sans|aucune?|ni)\s+(?:une |de )?(?:probabilité |certitude )?garanti|non garanti", p, re.I)]
 
 
 def archiver(dossier_: Path, fiche: dict, jour: str) -> None:

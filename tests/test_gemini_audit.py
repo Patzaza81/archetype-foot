@@ -29,7 +29,7 @@ def lu(ligne, detail=DETAIL):
 PASSE = {"dom": [6, 10], "ext": [7, 10], "taux": 0.65}
 INITIAL = {"marche": "12", "libelle": "Pas de match nul", "cote": 1.25, "passages": PASSE}
 MIEUX = {"marche": "total_moins_3.5", "libelle": "Moins de 3,5 buts", "cote": 1.4, "verdict": "TIENT", "passages": PASSE, "comparaison": {"matchs": 20, "initial": 13, "autre": 17, "autre_seul": 6, "initial_seul": 2}}
-BILANS = {"12": {"paris": 40, "reussis": 24, "taux": 0.6}, "total_moins_3.5": {"paris": 100, "reussis": 76, "taux": 0.76}}
+BILANS = {"12": {"paris": 40, "reussis": 24, "taux": 0.6}, "total_moins_3.5": {"paris": 352, "reussis": 263, "taux": 0.7472}}
 
 
 def pts(c, a, t, cote="CONTREDIT"):
@@ -102,7 +102,7 @@ def test_seuls_les_absents_verifies_comptent():
 
 def test_une_frequence_n_est_pas_une_garantie():
     assert len(A.promesses("Le pari a 80 % de chances de passer. C'est un pari sans risque ; victoire garantie.")) == 3
-    assert A.promesses("Passé 8 fois sur 10, soit 80 % (fréquence passée, pas une probabilité garantie). La cote contient 70 %. Rien n'est non garanti.") == []
+    assert A.promesses("Estimation plausible, sans garantie ; aucune garantie. Passé 8 fois sur 10, soit 80 % (fréquence passée, pas une probabilité garantie). La cote contient 70 %. Rien n'est non garanti.") == []
 
 
 def test_preuves_reutilisees_seulement_sur_les_memes_donnees():
@@ -158,3 +158,29 @@ def test_mots_voisins_et_case_oubliee_acceptes():
     assert [(p["point"], p["avis"]) for p in a] == [("ABSENCES", "INTROUVABLE"), ("COTE", "CONTREDIT")]
     court = P.absences(LISTE[0], "ABSENT | A | Jean Dupont | ailier | 3 buts | TITULAIRE | CONFIRMÉE | Luc Martin | NEUTRE | peu\nBilan des absences : NEUTRE, rien.", None, None)
     assert court["joueurs"][0]["impact_pari"] == "NEUTRE" and court["joueurs"][0]["impact_match"] is None and court["joueurs"][0]["pourquoi"] == "peu"
+
+
+@pytest.mark.parametrize("autre,initial,attendu", [((263, 352), (30, 49), True), ((202, 278), (30, 49), True), ((95, 100), (263, 352), True), ((26, 30), (263, 352), False), ((8, 9), (263, 352), False), ((13, 18), (263, 352), False), ((78, 106), (263, 352), False), ((2, 2), (30, 49), False), ((0, 0), (30, 49), False)])
+def test_petit_echantillon_ne_prouve_rien(autre, initial, attendu):
+    f = lambda t: {"reussis": t[0], "paris": t[1], "taux": t[0] / t[1] if t[1] else 0}
+    assert A.nettement_meilleur(f(autre), f(initial)) is attendu
+
+
+def test_bilan_des_marches_sur_pronostics_geles(tmp_path):
+    import gzip
+    (tmp_path / "data/verif_pronostics").mkdir(parents=True), (tmp_path / "data/archive_test").mkdir()
+    l = lambda i, gel, marche, sel="categories": json.dumps({"match_id": i, "selection": sel, "gele_le": gel, "coup_d_envoi_utc": "2026-12-25T15:00:00Z", "paris": [{"marche": marche}]})
+    (tmp_path / "data/verif_pronostics/journal_selections.jsonl").write_text("\n".join([l("a", "2026-12-24", "1"), l("a", "2026-12-25T01", "12"), l("a", "2026-12-25T16", "2"), l("b", "2026-12-24", "12"), l("b", "2026-12-24", "1", "regles"), l("c", "2026-12-24", "12")]))
+    with gzip.open(tmp_path / "data/archive_test/2026-12-25.json.gz", "wt") as j:
+        json.dump({"a": {"score": {"buts_dom": 1, "buts_ext": 0}}, "b": {"score": {"buts_dom": 1, "buts_ext": 1}}, "c": {"score": None}}, j)
+    assert A.bilans_marches(tmp_path, CATALOGUE) == {"12": {"reussis": 1, "paris": 2, "taux": 0.5}}
+
+
+def test_relecture_reproduit_la_decision_sans_gemini():
+    from renseignements import gemini_relecture as L
+    x = {**LISTE[0], "remplacements": [MIEUX]}
+    f = P.juger(x, lu("M1 | REFUSER | AUCUN | FAIBLE | x"), [], ENQUETE, CATALOGUE, {}, BILANS)
+    assert L.relire(f, x, BILANS, CATALOGUE)["decision"] == f["decision"] == "CONFIRMER"
+    f["audit"] = pts(K, K, K)
+    assert (L.relire(f, x, BILANS, CATALOGUE)["decision"], L.relire(f, x, {}, CATALOGUE)["decision"]) == ("AMÉLIORER", "REFUSER")
+    assert L.relire({**f, "methode": 10}, x, BILANS, CATALOGUE)["decision"] == "CONFIRMER"
