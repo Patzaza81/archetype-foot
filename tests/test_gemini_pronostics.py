@@ -81,3 +81,31 @@ def test_classement_invente_par_gemini_refuse():
     base = "Classement : {} points\n contre {} points.\nForme : " + "solide " * 40 + "https://exemple.com/a"
     juge = lambda a, b: P.juger(x, P.decouper("M1 | RETENU | A | ok\nMATCH M1\n" + base.format(a, b), 1)[1], [])
     assert juge(33, 16)["manques"] == ["classement faux"] and juge(25, 27)["statut"] == "COMPLET"
+
+
+def _controle(final, verdict, dom, ext, ko="2026-12-25T14:00:00Z", publie=True):
+    cat = {"12": lambda h, a: h != a, "total_moins_3.5": lambda h, a: h + a < 4}
+    f = {"match_id": "z", "statut": "COMPLET", "coup_d_envoi_utc": ko, "pari": dict(NUL), "pronostic": dict(final)}
+    page = {"matchs": [{"match_id": "z", "paris": {"buts": [{**final, "verdict": verdict}] if publie else []}, "derniers_matchs": {
+        "dom": [{"marques": a, "encaisses": b} for a, b in dom], "ext": [{"marques": a, "encaisses": b} for a, b in ext]}}]}
+    P.controler([f], page, cat, MAINTENANT)
+    return f.get("controle")
+
+
+def test_controle_trois_cas_solides():
+    assert _controle(NUL, "TIENT", [(1, 0), (0, 2)], [(3, 1), (0, 1)])["etat"] == "SOLIDE"
+    c = _controle(MOINS, "TIENT", [(1, 1), (0, 0)], [(1, 0), (0, 1)])
+    assert c["etat"] == "SOLIDE" and c["moins_bon"] is False and c["origine"]["dom"] == [0, 2]
+    assert _controle(MOINS, "TIENT", [(1, 0), (0, 1)], [(1, 0), (0, 1)])["moins_bon"] is False      # à égalité : pas moins bon
+
+
+def test_controle_trois_cas_fragiles():
+    assert _controle(NUL, "TIENT AVEC RÉSERVE", [(1, 1), (0, 2)], [(3, 1), (0, 1)])["etat"] == "FRAGILE"
+    assert _controle(NUL, "TIENT", [(1, 0)], [(0, 1)], publie=False)["etat"] == "FRAGILE"
+    c = _controle(MOINS, "TIENT", [(3, 1), (1, 0)], [(4, 0), (0, 1)])
+    assert c["moins_bon"] is True and c["dom"] == [1, 2] and c["ext"] == [1, 2]
+
+
+def test_controle_fige_au_coup_d_envoi_et_non_verifiable_sans_match():
+    assert _controle(NUL, "TIENT", [(1, 0)], [(0, 1)], ko="2026-12-25T05:00:00Z") is None
+    assert _controle(NUL, "TIENT", [], [])["etat"] == "NON VÉRIFIABLE"

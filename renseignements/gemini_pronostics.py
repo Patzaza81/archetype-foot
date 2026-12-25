@@ -174,6 +174,36 @@ def resultats(fiches: list[dict], page: dict, catalogue: dict) -> None:
                 p["resultat"] = "WIN" if catalogue[p["marche"]](h, a) else "LOSS"
 
 
+def controler(fiches: list[dict], page: dict, catalogue: dict, maintenant: dt.datetime) -> None:
+    """Contrôle du pari final sur les vrais matchs (Patrick, 25/12/2026) : Gemini raisonne, Python compte.
+    Passages à domicile et à l'extérieur, verdict déjà calculé par ARCHETYPE (aucun nouveau seuil), et comparaison avec
+    le pari d'origine quand Gemini l'a remplacé. Refait à chaque session jusqu'au coup d'envoi, puis figé."""
+    M = {m.get("match_id"): m for m in page.get("matchs", [])}
+
+    def passages(m: dict, marche: str) -> dict | None:
+        g, d = catalogue.get(marche), m.get("derniers_matchs") or {}
+        dom = [bool(g(x["marques"], x["encaisses"])) for x in d.get("dom") or []] if g else []
+        ext = [bool(g(x["encaisses"], x["marques"])) for x in d.get("ext") or []] if g else []
+        return {"dom": [sum(dom), len(dom)], "ext": [sum(ext), len(ext)], "taux": round(sum(dom + ext) / len(dom + ext), 4)} if dom and ext else None
+
+    for f in fiches:
+        m, p = M.get(f["match_id"]), f.get("pronostic")
+        if not m or not p or f["statut"] != "COMPLET" or G.date_utc(f["coup_d_envoi_utc"]) <= maintenant:
+            continue
+        c = passages(m, p["marche"])
+        if not c:
+            f["controle"] = {"etat": "NON VÉRIFIABLE"}
+            continue
+        publies = [q for l in (m.get("paris") or {}).values() for q in l or []] + G.extraire_marches_categories(m)
+        verdict = next((q.get("verdict") for q in publies if q.get("marche") == p["marche"]), None)
+        c["etat"] = "SOLIDE" if verdict == "TIENT" else "FRAGILE"      # réserve, ou marché qu'ARCHETYPE ne publie plus
+        avant = passages(m, f["pari"]["marche"]) if p["marche"] != f["pari"]["marche"] else None
+        if avant:
+            c["origine"] = {"dom": avant["dom"], "ext": avant["ext"], "taux": avant["taux"]}
+            c["moins_bon"] = c["taux"] < avant["taux"]
+        f["controle"] = c
+
+
 def interroger(listes: list[list[dict]]) -> list[dict]:
     """Une conversation Gemini neuve par liste ; capture et vidéo gardées dans la session GitHub Actions."""
     G.CAPTURES.mkdir(parents=True, exist_ok=True)
@@ -240,6 +270,7 @@ def main() -> int:
     limite = (maintenant - dt.timedelta(days=7)).isoformat()
     F = sorted((f for f in fiches.values() if f["coup_d_envoi_utc"] >= limite[:19]), key=lambda f: (f["coup_d_envoi_utc"], f["match_id"]))
     resultats(F, page, CATALOGUE)
+    controler(F, page, CATALOGUE, utc())
     SORTIE.write_text(json.dumps({"genere_le": utc().isoformat(timespec="seconds"), "restants": len(a_faire) - sum(f["statut"] == "COMPLET" for f in nouveaux),
                                   "cote_min": COTE_MIN, "matchs": F}, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0

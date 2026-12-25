@@ -10,7 +10,17 @@ function gpHoraire(ko) {          // UTC -> heure du Cameroun (UTC+1)
   return { heure: c.toISOString().slice(11, 16).replace(":", "h"), date: c.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(/\./g, "") };
 }
 const gpEtat = (f) => (f.statut !== "COMPLET" ? "incomplet" : f.verdict === "RETENU" ? "retenu" : f.pronostic ? "remplace" : "ecarte");
-const GP_ONGLETS = [["tout", "Tout"], ["retenu", "Retenus"], ["remplace", "Remplacés"], ["ecarte", "Écartés"], ["incomplet", "Incomplets"]];
+const GP_ONGLETS = [["tout", "Tout"], ["retenu", "Retenus"], ["remplace", "Remplacés"], ["ecarte", "Écartés"], ["incomplet", "Incomplets"], ["solide", "Solides"], ["fragile", "Fragiles"]];
+// Contrôle d'ARCHETYPE sur les vrais matchs : SOLIDE = pari qui tient pour les deux équipes, sans remplacement moins bon
+const gpSolide = (f) => { const c = f.controle; return !c || c.etat === "NON VÉRIFIABLE" ? null : c.etat === "SOLIDE" && !c.moins_bon; };
+const gpDans = (f, k) => (k === "tout" ? true : k === "solide" ? gpSolide(f) === true : k === "fragile" ? gpSolide(f) === false : gpEtat(f) === k);
+function gpControle(f) {
+  const c = f.controle; if (!c || !c.dom) return "";
+  const fois = (x) => `${x.dom[0]} fois sur ${x.dom[1]} pour ${gpE(f.domicile)} à domicile, ${x.ext[0]} fois sur ${x.ext[1]} pour ${gpE(f.exterieur)} à l'extérieur`;
+  const ok = gpSolide(f);
+  return `<div class="gp-controle ${ok ? "gp-ok" : "gp-non"}"><b>${ok ? "Solide" : "Fragile"} sur les vrais matchs</b><span>Ce pari est passé ${fois(c)}.</span>` +
+    (c.moins_bon ? `<span>Le pari d'ARCHETYPE passait plus souvent : ${fois(c.origine)}.</span>` : "") + `</div>`;
+}
 const GP_BADGE = { retenu: ["RETENU", "mp-tag-ok"], remplace: ["REMPLACÉ", "gp-tag-rem"], ecarte: ["ÉCARTÉ", "mp-tag-non"], incomplet: ["INCOMPLET : à ne pas jouer", "mp-tag-non"] };
 const gpRes = (p) => (p && p.resultat ? ` <span class="om-badge om-${p.resultat === "WIN" ? "WIN" : "LOSS"}">${p.resultat === "WIN" ? "GAGNÉ" : "PERDU"}</span>` : "");
 function gpCarte(f) {
@@ -21,6 +31,7 @@ function gpCarte(f) {
   s.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${gpE(f.domicile)}</span><div class="ax-horaire"><strong>${f.score ? gpE(f.score.join(" - ")) : gpE(h.heure)}</strong><span>${gpE(h.date)}</span></div><span class="ax-equipe ax-ext">${gpE(f.exterieur)}</span></div>` +
     `<div class="ax-match-bas"><p class="ax-competition">${gpE(f.competition)}</p></div></div><div class="om-corps"><span class="mp-tag ${cls}">${mot}</span>` +
     (p && etat !== "incomplet" ? `<div class="mp-pari-fort"><span class="mp-pari-nom">${gpE(p.libelle)}</span><span class="mp-pari-droite"><span class="mp-cote">${gpCote(p.cote)}</span>${gpRes(p)}</span></div>` : "") +
+    (etat !== "incomplet" ? gpControle(f) : "") +
     (etat !== "retenu" ? `<div class="om-info">Pari proposé par ARCHETYPE : ${gpE(f.pari.libelle)} (cote ${gpCote(f.pari.cote)})${gpRes(f.pari)}</div>` : "") +
     (f.raison && etat !== "incomplet" ? `<p class="gp-raison">${gpE(f.raison)}</p>` : "") +
     (f.analyse ? `<details class="mp-det"><summary>L'analyse de Gemini</summary><div class="gp-analyse">${gpE(f.analyse)}</div></details>` : "") +
@@ -34,9 +45,9 @@ function gpListe(id, liste, vide) {
 function gpRendu() {
   const now = Date.now(), M = GP.matchs || [], ko = (f) => new Date(f.coup_d_envoi_utc).getTime();
   const avenir = M.filter((f) => ko(f) > now), passes = M.filter((f) => ko(f) <= now && f.statut === "COMPLET").reverse();
-  const nb = (k) => avenir.filter((f) => k === "tout" || gpEtat(f) === k).length;
+  const nb = (k) => avenir.filter((f) => gpDans(f, k)).length;
   document.getElementById("gp-onglets").innerHTML = `<div class="om-onglets el-onglets" role="tablist">${GP_ONGLETS.map(([k, t]) => `<button type="button" class="om-onglet${k === GP_FILTRE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === GP_FILTRE}" data-gp="${k}">${t} <small>${nb(k)}</small></button>`).join("")}</div>`;
-  gpListe("gp-avenir", avenir.filter((f) => GP_FILTRE === "tout" || gpEtat(f) === GP_FILTRE), "Aucun match à venir dans cet onglet.");
+  gpListe("gp-avenir", avenir.filter((f) => gpDans(f, GP_FILTRE)), "Aucun match à venir dans cet onglet.");
   gpListe("gp-passes", passes, "Aucun match joué pour l'instant.");
   const J = passes.map((f) => f.pronostic).filter((p) => p && p.resultat), g = J.filter((p) => p.resultat === "WIN").length;
   document.getElementById("gp-bilan").innerHTML = J.length ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${g} gagnés sur ${J.length}</b><p>Pronostics donnés avant le coup d'envoi, 7 derniers jours.</p></div>` : "";

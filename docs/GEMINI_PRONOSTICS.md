@@ -10,3 +10,4 @@ Demande : « fournir une liste pareille [un coupon] à l'IA de Google pour qu'il
 - **Limite connue** : interrogé deux fois sur le même match, Gemini peut donner deux avis différents. Le premier avis complet est gardé (`data/gemini_pronostics/journal.jsonl`, en ajout seulement, avant le coup d'envoi) et le résultat réel est affiché sur la page.
 - Navigateur invité : ni compte Google, ni API ; si Google demande une connexion ou un contrôle, la session s'arrête.
 - Aucun moteur, règle ni ticket ne lit ces données. L'ancien bloc Gemini d'Analyse Verdict est retiré (remplacé par cette page).
+- **Contrôle sur les vrais matchs** (Patrick, 25/12/2026 : « ajoute ce contrôle ») : Gemini raisonne, Python compte. Pour chaque pari final, passages réels des deux équipes à leur lieu ; SOLIDE = verdict « TIENT » d'ARCHETYPE et remplacement pas moins bon que le pari d'origine, sinon FRAGILE (aucun nouveau seuil). Refait à chaque session, figé au coup d'envoi.
