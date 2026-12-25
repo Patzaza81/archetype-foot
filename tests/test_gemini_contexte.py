@@ -83,15 +83,12 @@ def test_ce_qui_manque_dans_l_enquete_est_redemande():
     assert "incomplète" not in P.construire_prompt_code([{**x, "archetype": {}}], {})
 
 
-def test_verdict_refuse_si_les_trois_exigences_manquent():
+def test_preuve_indispensable_bloque_le_reste_est_une_reserve():
     assert juge(DETAIL, ENQUETE)["statut"] == "COMPLET"
-    assert juge(DETAIL.replace("Effet sur le pari", "Avis"), ENQUETE)["manques"] == ["effet sur le pari"]
-    assert juge(DETAIL.replace("12/03/2026, A 1-0 B", "A domine"), ENQUETE)["manques"] == ["confrontations"]
-    assert juge(DETAIL.replace("12/03/2026, A 1-0 B", "non trouvé"), ENQUETE)["statut"] == "COMPLET"
-    assert juge(DETAIL.replace("Untel, blessé. " * 15, "non trouvé"), ENQUETE + " " * 200)["manques"][-1:] == ["noms des absents"]
-    assert juge(DETAIL.replace("Untel, blessé. " * 15, "six joueurs absents. " * 9), ENQUETE)["manques"] == ["noms des absents"]
-    assert juge(DETAIL.replace("A défend en bloc bas, B garde la possession", "rien"), ENQUETE)["manques"] == ["style de jeu"]
-    assert juge(DETAIL.replace("A défend en bloc bas, B garde la possession", "A garde le ballon au sol et B mise sur la vitesse de ses ailiers"), ENQUETE)["statut"] == "COMPLET"
+    assert juge(DETAIL.replace("AUDIT | ACTUALITÉ", "Avis"), ENQUETE)["manques"] == ["audit incomplet"]
+    f = juge(DETAIL.replace("Untel, blessé. " * 15, "six joueurs absents. " * 9), ENQUETE)
+    assert f["statut"] == "COMPLET" and f["reserves"] == ["noms des absents"]
+    assert juge(DETAIL.replace("A défend en bloc bas, B garde la possession", "rien"), ENQUETE)["reserves"] == ["style de jeu"]
 
 
 @pytest.mark.parametrize("style,manque", [
@@ -121,15 +118,13 @@ def test_sans_chiffre_l_impact_reste_indetermine():
     assert P.absences(LISTE[0], "ABSENT | aucun\nBilan des absences : NEUTRE, rien.", None, None) == {"joueurs": [], "bilan": "NEUTRE", "mesure": False, "explication": "rien.", "contradictions": [], "pari_propose": None, "code_final": None, "aucun": True}
 
 
-def test_contradiction_redemandee_puis_marquee_indeterminee():
+def test_contradiction_marquee_indeterminee():
     x = {**LISTE[0], "pari": {"marche": "1", "libelle": "A gagne", "cote": 1.5}}
     d = DETAIL.replace("NEUTRE | le pari", "FAVORABLE | le pari").replace("absences : NEUTRE", "absences : FAVORABLE")
     lu = P.decouper("MATCH M1\n" + d + "\nDÉCISIONS\nM1 | CONFIRMER | A | ÉLEVÉE | absents connus", 1)[1]
     assert "DÉCISIONS" not in lu["detail"] and lu["verdict"] == "RETENU"
-    assert P.juger(x, lu, [], ENQUETE, verif_pronostic.CATALOGUE)["manques"] == ["absences contredites par le pari"]
-    f = P.juger({**x, "essais": P.ESSAIS_MAX - 1}, lu, [], ENQUETE, verif_pronostic.CATALOGUE)
-    assert f["statut"] == "COMPLET" and f["absences"]["bilan"] == "INDÉTERMINÉ"
-    assert juge(DETAIL.replace("Bilan des absences", "Avis"), ENQUETE)["manques"] == ["impact des absences"]
+    f = P.juger(x, lu, [], ENQUETE, verif_pronostic.CATALOGUE)
+    assert f["statut"] == "COMPLET" and f["absences"]["bilan"] == "INDÉTERMINÉ" and f["absences"]["contradictions"] == ["Jean Dupont"]
 
 
 def test_consigne_ne_pas_compter_deux_fois():
@@ -159,9 +154,6 @@ def test_aucun_absent_ne_donne_pas_de_faux_nom():
     assert P.noms("Pour Lee Man : Jean Dupont (genou) selon WhoScored ; Paul Durand", ("Lee Man", "Kowloon City")) == ["Jean Dupont", "Paul Durand"]
 
 
-def test_les_absents_sont_juges_sur_le_pari_final():
+def test_les_absents_sont_juges_sur_le_pronostic_initial():
     v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}])
-    assert v.index("\nAudit du pronostic initial") < v.index("\nPari final :") < v.index("\nImpact des absences")
-    bon = DETAIL.replace("Impact des absences :", "Pari final : A, pas de match nul\nImpact des absences :")
-    assert juge(bon, ENQUETE)["statut"] == "COMPLET"
-    assert juge(bon.replace("Pari final : A", "Pari final : R2"), ENQUETE)["manques"] == ["pari final différent du verdict"]
+    assert "mesuré par rapport au PRONOSTIC INITIAL (A)" in v and "Pari final" not in v

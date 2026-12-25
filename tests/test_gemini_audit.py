@@ -6,6 +6,7 @@ pytest.importorskip("playwright")
 from renseignements import gemini_audit as A  # noqa: E402
 from renseignements import gemini_pronostics as P  # noqa: E402
 from tests.test_gemini_contexte import DETAIL, ENQUETE, LISTE  # noqa: E402
+from verif_pronostic import CATALOGUE  # noqa: E402
 
 MATCH = {"match_id": "1", "domicile": "Burton Albion", "exterieur": "Barnet", "buts_attendus": [1.3, 1.4], "equipes": {"dom": {"n": 20, "buts_marques": 1.4}},
          "derniers_matchs": {"dom": [{"date": "2026-12-12", "adversaire": "Barnet FC", "marques": 2, "encaisses": 1}, {"date": "2026-12-01", "adversaire": "Wigan", "marques": 0, "encaisses": 0}],
@@ -25,30 +26,91 @@ def lu(ligne, detail=DETAIL):
     return P.decouper("MATCH M1\n" + detail + "\nDÉCISIONS\n" + ligne, 1)[1]
 
 
-R1 = {"marche": "total_moins_3.5", "libelle": "Moins de 3,5 buts", "cote": 1.4}
+PASSE = {"dom": [6, 10], "ext": [7, 10], "taux": 0.65}
+INITIAL = {"marche": "12", "libelle": "Pas de match nul", "cote": 1.25, "passages": PASSE}
+MIEUX = {"marche": "total_moins_3.5", "libelle": "Moins de 3,5 buts", "cote": 1.4, "verdict": "TIENT", "passages": PASSE, "comparaison": {"matchs": 20, "initial": 13, "autre": 17, "autre_seul": 6, "initial_seul": 2}}
+BILANS = {"12": {"paris": 40, "reussis": 24, "taux": 0.6}, "total_moins_3.5": {"paris": 100, "reussis": 76, "taux": 0.76}}
 
 
-@pytest.mark.parametrize("ligne,decision,final", [("M1 | CONFIRMER | A | ÉLEVÉE | ok", "CONFIRMER", "12"), ("M1 | AMÉLIORER | R1 | MOYENNE | ok", "AMÉLIORER", "total_moins_3.5"), ("M1 | REFUSER | AUCUN | FAIBLE | ok", "REFUSER", None)])
-def test_trois_decisions_et_pronostic_initial_conserve(ligne, decision, final):
-    d = DETAIL.replace("STATISTIQUES | SOUTIENT", "STATISTIQUES | CONTREDIT")
-    f = P.juger({**LISTE[0], "remplacements": [R1]}, lu(ligne, d), [], ENQUETE)
-    assert (f["statut"], f["decision"], (f["pronostic"] or {}).get("marche"), f["pari"]["marche"]) == ("COMPLET", decision, final, "12") and f["confiance"]
+def pts(c, a, t, cote="CONTREDIT"):
+    return [{"point": "STATISTIQUES", "avis": "SOUTIENT"}, {"point": "CONFRONTATIONS", "avis": c}, {"point": "ABSENCES", "avis": a}, {"point": "ACTUALITÉ", "avis": t}, {"point": "COTE", "avis": cote}]
 
 
-@pytest.mark.parametrize("ligne", ["M1 | CONFIRMER | R1 | ÉLEVÉE | x", "M1 | REFUSER | R1 | FAIBLE | x", "M1 | AMÉLIORER | AUCUN | FAIBLE | x"])
-def test_decision_et_code_incoherents_refuses(ligne):
-    f = P.juger({**LISTE[0], "remplacements": [R1]}, lu(ligne), [], ENQUETE)
-    assert f["statut"] == "INCOMPLET" and "décision" in f["manques"]
+S, K, N, I = "SOUTIENT", "CONTREDIT", "NEUTRE", "INTROUVABLE"
 
 
-def points(*avis):
-    return [{"point": p, "avis": a} for p, a in zip(A.POINTS, avis)]
+@pytest.mark.parametrize("points,mieux,decision", [
+    (pts(I, I, I), None, "CONFIRMER"), (pts(N, K, I), MIEUX, "CONFIRMER"), (pts(K, K, S), MIEUX, "CONFIRMER"), (pts(S, S, S), MIEUX, "CONFIRMER"),
+    (pts(K, K, N), None, "REFUSER"), (pts(I, K, K), None, "REFUSER"), (pts(K, K, K), None, "REFUSER"),
+    (pts(K, N, K), MIEUX, "AMÉLIORER"), (pts(K, K, K), MIEUX, "AMÉLIORER"), (pts(K, K, I), MIEUX, "AMÉLIORER")])
+def test_regle_unique_de_decision(points, mieux, decision):
+    x = {"pari": INITIAL}
+    d = A.decider(x, points, mieux)
+    assert d[0] == decision and d[1] == {"CONFIRMER": INITIAL, "AMÉLIORER": MIEUX, "REFUSER": None}[decision]
+    assert d == A.decider(x, points, mieux)                                                       # mêmes preuves, même décision
+    for cote in (S, K, N, I):                                                                     # la cote ne change jamais rien
+        assert A.decider(x, [*points[:4], {"point": "COTE", "avis": cote}], mieux) == d
 
 
-def test_decision_contraire_a_son_propre_audit():
-    s, c, n, i = "SOUTIENT", "CONTREDIT", "NEUTRE", "INTROUVABLE"
-    assert A.contradictions("CONFIRMER", "A", points(c, c, s, n, n, n), None) and A.contradictions("REFUSER", "AUCUN", points(s, s, n, n, n, n), None) and A.contradictions("AMÉLIORER", "R1", points(s, s, s, s, s, s), None)
-    assert not A.contradictions("CONFIRMER", "A", points(s, s, c, n, n, i), None) and not A.contradictions("REFUSER", "AUCUN", points(s, i, i, n, n, n), None) and not A.contradictions("AMÉLIORER", "R1", points(s, c, n, n, n, n), None)
+def test_trop_peu_de_matchs_refuse():
+    x = {"pari": {**INITIAL, "passages": {"dom": [3, 3], "ext": [7, 10], "taux": 0.77}}}
+    assert A.decider(x, pts(S, S, S), None)[0] == "REFUSER"
+
+
+def test_l_avis_brut_de_gemini_ne_change_pas_la_decision():
+    x, D = {**LISTE[0], "remplacements": [MIEUX]}, []
+    for ligne in ("M1 | CONFIRMER | A | ÉLEVÉE | ok", "M1 | AMÉLIORER | R1 | MOYENNE | fréquence plus haute", "M1 | REFUSER | AUCUN | ÉLEVÉE | cote sans marge"):
+        f = P.juger(x, lu(ligne), [], ENQUETE, CATALOGUE, {}, BILANS)
+        assert f["statut"] == "COMPLET" and f["pari"]["marche"] == "12" and f["avis_gemini"]["decision"] == ligne.split(" | ")[1]
+        D.append((f["decision"], f["pronostic"]["marche"]))
+    assert len(set(D)) == 1
+
+
+@pytest.mark.parametrize("change,garde", [({}, True), ({"verdict": "TIENT AVEC RÉSERVE"}, False), ({"comparaison": {"matchs": 20, "initial": 13, "autre": 13, "autre_seul": 3, "initial_seul": 3}}, False),
+                                          ({"marche": "1N"}, False), ({"comparaison": None}, False)])
+def test_ameliorer_exige_des_statistiques_comparables(change, garde):
+    q = {**MIEUX, **change}
+    assert bool(A.meilleur_marche({"pari": INITIAL, "remplacements": [q]}, BILANS, [], CATALOGUE)) is garde
+    assert not A.meilleur_marche({"pari": INITIAL, "remplacements": [q]}, {**BILANS, "12": {"paris": 40, "reussis": 32, "taux": 0.8}}, [], CATALOGUE)
+    H = [("2026-01-01", 3, 2), ("2025-01-01", 2, 2), ("2024-01-01", 4, 1), ("2023-01-01", 3, 1)]
+    assert not A.meilleur_marche({"pari": INITIAL, "remplacements": [q]}, BILANS, H, CATALOGUE)
+
+
+def test_comparaison_sur_les_memes_matchs():
+    m = {"derniers_matchs": {"dom": [{"marques": 1, "encaisses": 1}, {"marques": 4, "encaisses": 1}], "ext": [{"marques": 0, "encaisses": 2}]}}
+    assert A.comparer(m, "12", "total_moins_3.5", CATALOGUE) == {"matchs": 3, "initial": 2, "autre": 2, "autre_seul": 1, "initial_seul": 1}
+
+
+def test_confrontations_lues_et_orientees():
+    x = {"domicile": "Bradford", "exterieur": "Stockport"}
+    t = ("2026-02-17 — League One — Bradford City 1–0 Stockport County\n19/08/2025 | Stockport County 1–2 Bradford City\n10/12/2024 | Domicile : Stockport | Score : 2-3.\n"
+         "2027-01-01 Bradford 5-0 Stockport\nBradford mène 4 victoires à 2\n2023-08-15 Autre 3-3 Equipe")
+    H = A.scores_confrontations(t, x, "2026-12-26T15:00:00Z")
+    assert H == [("2026-02-17", 1, 0), ("2025-08-19", 2, 1), ("2024-12-10", 3, 2)]
+    assert A.point_confrontations(H, "1", CATALOGUE)["avis"] == "NEUTRE"                           # moins de 4 : rien à conclure
+    Q = H + [("2023-01-01", 0, 1)]
+    assert (A.point_confrontations(Q, "1", CATALOGUE)["avis"], A.point_confrontations(Q, "2", CATALOGUE)["avis"], A.point_confrontations([], "1", CATALOGUE)["avis"]) == ("SOUTIENT", "CONTREDIT", "INTROUVABLE")
+
+
+def test_seuls_les_absents_verifies_comptent():
+    j = lambda **k: {"joueur": "Jean Dupont", "statut": "TITULAIRE", "confirmation": "CONFIRMÉE", "stats": "9 buts", "impact_pari": "DÉFAVORABLE", "verifie": True, **k}
+    assert A.point_absences([j()])["avis"] == "CONTREDIT" and A.point_absences([j(impact_pari="FAVORABLE")])["avis"] == "SOUTIENT" and A.point_absences([j(), j(impact_pari="FAVORABLE")])["avis"] == "NEUTRE"
+    for k in ({"verifie": False}, {"confirmation": "INCERTAINE"}, {"statut": "REMPLAÇANT"}, {"stats": "non trouvé"}):
+        assert A.point_absences([j(**k)])["avis"] == "NEUTRE"
+    assert A.noms_verifies(["Jean Dupont", "Ánton Müller", "Luc Martin"], {"u": "Injured: DUPONT, Muller; Martinez back"}) == {"Jean Dupont", "Ánton Müller"}
+
+
+def test_une_frequence_n_est_pas_une_garantie():
+    assert len(A.promesses("Le pari a 80 % de chances de passer. C'est un pari sans risque ; victoire garantie.")) == 3
+    assert A.promesses("Passé 8 fois sur 10, soit 80 % (fréquence passée, pas une probabilité garantie). La cote contient 70 %. Rien n'est non garanti.") == []
+
+
+def test_preuves_reutilisees_seulement_sur_les_memes_donnees():
+    d, e = "Dossier ARCHETYPE, données du 25\nPRONOSTIC", "Absents : x. https://club.com/news"
+    x = {**LISTE[0], "dossier": d, "ancien": {"dossier": d, "origines": {"enquete": e}, "pari": LISTE[0]["pari"]}}
+    assert P.preuves(x) == e and "Absents : x." in P.construire_prompt_preuves([x], {1: e})
+    for faux in ({"dossier": "Dossier ARCHETYPE, données du 26"}, {"pari": {**LISTE[0]["pari"], "cote": 1.5}}, {"ancien": None}, {"ancien": {**x["ancien"], "origines": {"enquete": "sans source"}}}):
+        assert P.preuves({**x, **faux}) is None
 
 
 def test_chiffres_absents_du_dossier_reperes():
@@ -69,17 +131,26 @@ def test_ameliorer_ne_propose_que_des_marches_mieux_soutenus():
 
 
 def test_bilan_compare_initial_et_final_une_seule_fois(tmp_path):
-    f = lambda i, d, a, b: {"match_id": i, "coup_d_envoi_utc": "x", "decision": d, "methode": 10, "statut": "COMPLET", "score": [1, 0], "pari": {"marche": "12", "cote": 1.3, "resultat": a}, "pronostic": {"marche": "1", "cote": 1.5, "resultat": b} if b else None}
-    F, c = [f("1", "CONFIRMER", "WIN", "WIN"), f("2", "AMÉLIORER", "LOSS", "WIN"), f("3", "REFUSER", "LOSS", None), {**f("4", "CONFIRMER", "WIN", "WIN"), "statut": "INCOMPLET"}], tmp_path / "b.jsonl"
+    f = lambda i, d, a, b, t="2026-12-25T14:00:00": {"match_id": i, "coup_d_envoi_utc": "2026-12-25T15:00:00Z", "analyse_le": t, "decision": d, "methode": 11, "statut": "COMPLET", "score": [1, 0], "pari": {"marche": "12", "cote": 1.3, "resultat": a},
+                                "pronostic": {"marche": "1", "cote": 1.5, "resultat": b} if b else None, "avis_gemini": {"decision": "REFUSER", "pronostic": None}}
+    F, c = [f("1", "CONFIRMER", "WIN", "WIN"), f("2", "AMÉLIORER", "LOSS", "WIN"), f("3", "REFUSER", "LOSS", None), f("6", "REFUSER", "WIN", None), {**f("4", "CONFIRMER", "WIN", "WIN"), "statut": "INCOMPLET"},
+            f("5", "CONFIRMER", "WIN", "WIN", "2026-12-25T15:30:00")], tmp_path / "b.jsonl"          # 5 : analysé après le coup d'envoi, jamais compté
     for _ in (1, 2):
-        b = A.bilan(c, F, 10)
-        assert b["total"] == {"matchs": 3, "initiaux_gagnes": 1, "finaux": 2, "finaux_gagnes": 2} and b["REFUSER"]["finaux"] == 0
-    assert len([json.loads(l) for l in c.read_text().splitlines()]) == 3
+        b = A.bilan(c, F, 11)
+        assert b["total"] == {"matchs": 4, "initiaux_gagnes": 2, "finaux": 2, "finaux_gagnes": 2} and b["refus"] == {"justifies": 1, "a_tort": 1} and b["gemini_seul"]["finaux"] == 0
+    assert len(c.read_text().splitlines()) == 4
+
+
+def test_archive_complete_en_ajout_seulement(tmp_path):
+    import gzip
+    for k in (1, 2):
+        A.archiver(tmp_path, {"n": k, "statut": "INCOMPLET"}, "2026-12-25")
+    assert [json.loads(l)["n"] for l in gzip.open(tmp_path / "2026-12-25.jsonl.gz", "rt")] == [1, 2]
 
 
 def test_la_cote_seule_ne_suffit_pas_a_refuser():
     v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}])
-    assert "ne suffit jamais, seule, à refuser" in v and "pas un deuxième moteur" in v and "n'est pas une preuve" in v
+    assert "ne suffit jamais, seule, à refuser" in v and "ne l'appelle jamais chance" in v and "pas un deuxième moteur" in v and "n'est pas une preuve" in v
 
 
 def test_mots_voisins_et_case_oubliee_acceptes():

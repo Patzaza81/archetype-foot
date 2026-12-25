@@ -21,6 +21,10 @@ on:
         description: "Nombre de listes (3 matchs chacune) données à Gemini"
         required: false
         default: "18"
+      rejeu:
+        description: "Nombre de listes redonnées avec les mêmes preuves (mesure de stabilité, rien n'est republié)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -52,7 +56,8 @@ jobs:
       - name: Ouvrir Gemini dans Chromium invité et analyser
         env:
           LISTES: ${{ github.event.inputs.listes || '18' }}
-        run: xvfb-run -a python -m renseignements.gemini_pronostics --listes "$LISTES"
+          REJEU: ${{ github.event.inputs.rejeu || '0' }}
+        run: xvfb-run -a python -m renseignements.gemini_pronostics --listes "$LISTES" --rejeu "$REJEU"
       - name: Publier la vidéo et les captures du navigateur
         if: always()
         uses: actions/upload-artifact@v6

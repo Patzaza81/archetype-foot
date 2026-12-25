@@ -33,12 +33,14 @@ function gpAnalyse(f) {
 const GP_AVIS = { SOUTIENT: "✓ soutient", CONTREDIT: "✗ contredit", NEUTRE: "neutre", INTROUVABLE: "introuvable" };
 function gpAudit(f) {
   const A = f.audit || []; if (!A.length) return "";
-  const nb = (k) => A.filter((a) => a.avis === k).length, p = f.pari, prob = 100 / p.cote, c = p.passages;
+  const nb = (k) => A.filter((a) => a.avis === k).length, p = f.pari, c = p.passages, q = f.pronostic, k = q && q.comparaison, g = f.avis_gemini || {};
   const ligne = (t, x) => (x ? `<div class="gp-absent"><strong>${t}</strong><span>${gpE(x)}</span></div>` : "");
   return `<div class="gp-controle gp-neutre"><b>Audit du pronostic d'ARCHETYPE${f.confiance ? ` : confiance ${gpE(f.confiance.toLowerCase())}` : ""}</b><span>${nb("SOUTIENT")} points le soutiennent, ${nb("CONTREDIT")} le contredisent.</span></div>` +
-    `<details class="mp-det"><summary>Détail de l'audit</summary>` + ligne("Pronostic initial", `${p.libelle}, cote ${gpCote(p.cote)} (${prob.toFixed(0)} % selon la cote${c ? `, ${(100 * c.taux).toFixed(0)} % dans les vrais matchs` : ""})`) +
+    `<details class="mp-det"><summary>Détail de l'audit</summary>` + ligne("Pronostic initial", `${p.libelle}, cote ${gpCote(p.cote)} ${c ? ` ; passé ${c.dom[0] + c.ext[0]} fois sur ${c.dom[1] + c.ext[1]} matchs déjà joués (c'est le passé, pas une garantie)` : ""}`) +
     A.map((a) => ligne(`${gpE(a.point.charAt(0) + a.point.slice(1).toLowerCase())} : ${GP_AVIS[a.avis]}`, a.preuve)).join("") +
-    ligne("Informations manquantes", f.inconnues) + ligne("Estimations de Gemini", f.estimations) + ligne("Chiffres à vérifier", (f.erreurs || []).join(", ")) + `</details>`;
+    (k ? ligne("Pourquoi c'est mieux", `Sur les mêmes ${k.matchs} matchs : ${p.libelle} est passé ${k.initial} fois, ${q.libelle} ${k.autre} fois.`) : "") +
+    ligne("Avis de Gemini seul", g.decision && g.decision !== f.decision ? `${g.decision.toLowerCase()}${g.pronostic && g.decision !== "CONFIRMER" ? ` (${g.pronostic.libelle})` : ""} : ${g.raison || ""}` : "") +
+    ligne("Informations manquantes", f.inconnues) + ligne("Estimations de Gemini", f.estimations) + ligne("À vérifier", (f.erreurs || []).concat(f.reserves || []).join(", ")) + ligne("Version", f.version_gemini ? `Gemini : ${f.version_gemini} ; code ARCHETYPE ${String(f.version_archetype || "").slice(0, 7)}` : "") + `</details>`;
 }
 // Importance réelle des absents : une fiche par joueur, puis la conclusion pour le pari
 const GP_IMPACT = { "FAVORABLE": ["favorables", "gp-ok"], "DÉFAVORABLE": ["défavorables", "gp-non"], "NEUTRE": ["sans effet notable", "gp-neutre"], "INDÉTERMINÉ": ["effet indéterminé", "gp-neutre"] };
@@ -79,7 +81,7 @@ function gpRendu() {
   gpListe("gp-passes", passes, "Aucun match joué pour l'instant.");
   const J = passes.map((f) => f.pronostic).filter((p) => p && p.resultat), g = J.filter((p) => p.resultat === "WIN").length;
   const B = GP.bilan && GP.bilan.total && GP.bilan.total.matchs ? GP.bilan : null, l = (t, b) => `<p>${t} : ARCHETYPE ${b.initiaux_gagnes} sur ${b.matchs}${b.finaux ? `, après audit ${b.finaux_gagnes} sur ${b.finaux}` : ""}</p>`;
-  document.getElementById("gp-bilan").innerHTML = B ? `<div class="mp-verdict mp-ok"><b class="mp-gros">Pronostics gagnés, avant et après l'audit</b>${l("Tous", B.total)}${B.CONFIRMER.matchs ? l("Confirmés", B.CONFIRMER) : ""}${B["AMÉLIORER"].matchs ? l("Améliorés", B["AMÉLIORER"]) : ""}${B.REFUSER.matchs ? l("Refusés", B.REFUSER) : ""}</div>` : J.length ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${g} gagnés sur ${J.length}</b><p>Pronostics donnés avant le coup d'envoi, 7 derniers jours.</p></div>` : "";
+  document.getElementById("gp-bilan").innerHTML = B ? `<div class="mp-verdict mp-ok"><b class="mp-gros">Pronostics gagnés, avant et après l'audit</b>${l("Tous", B.total)}${B.CONFIRMER.matchs ? l("Confirmés", B.CONFIRMER) : ""}${B["AMÉLIORER"].matchs ? l("Améliorés", B["AMÉLIORER"]) : ""}${B.REFUSER.matchs ? `<p>Refusés : ${B.refus.justifies} à raison (le pari d'ARCHETYPE a perdu), ${B.refus.a_tort} à tort.</p>` : ""}</div>` : J.length ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${g} gagnés sur ${J.length}</b><p>Pronostics donnés avant le coup d'envoi, 7 derniers jours.</p></div>` : "";
 }
 function gpTheme() {
   const b = document.getElementById("ax-bouton-theme"); if (!b) return;

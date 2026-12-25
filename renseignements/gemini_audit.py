@@ -1,11 +1,13 @@
 """Contre-expertise des pronostics d'ARCHETYPE par Gemini (demande de Patrick, 25/12/2026).
 
-ARCHETYPE produit le pronostic ; Gemini l'audite et décide CONFIRMER, AMÉLIORER ou REFUSER ; les deux décisions sont gardées.
+ARCHETYPE produit le pronostic ; Gemini cherche et rapporte les preuves ; `decider` applique toujours la même règle aux mêmes
+preuves (CONFIRMER, AMÉLIORER, REFUSER) : une décision ne dépend plus de l'humeur d'une réponse. L'avis brut de Gemini est gardé à part.
 Ce module écrit le dossier du match (chiffres d'ARCHETYPE seulement, aucun calcul de pari nouveau), lit l'audit de Gemini,
 repère ses erreurs de chiffres et ses contradictions, et mesure les pronostics initiaux et finaux sur les matchs terminés.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import re
@@ -14,6 +16,8 @@ from pathlib import Path
 DECISIONS = {"CONFIRMER": "RETENU", "AMÉLIORER": "NON RETENU", "REFUSER": "NON RETENU"}
 POINTS = ("STATISTIQUES", "DOMICILE ET EXTÉRIEUR", "CONFRONTATIONS", "ABSENCES", "ACTUALITÉ", "COTE")
 AVIS = ("SOUTIENT", "CONTREDIT", "NEUTRE", "INTROUVABLE")
+EXTERNES = ("CONFRONTATIONS", "ABSENCES", "ACTUALITÉ")      # ce que la recherche apporte ; les statistiques sont déjà dans le pronostic initial
+MATCHS_MIN = 4                                             # règle d'ARCHETYPE : moins de 4 matchs = rien à conclure
 MEME_SENS = {"FAVORABLE": "SOUTIENT", "DÉFAVORABLE": "CONTREDIT", "INDÉTERMINÉ": "INTROUVABLE", "INDÉTERMINÉE": "INTROUVABLE"}     # mots que Gemini reprend du bilan des absences
 AUDIT = re.compile(r"^\W*AUDIT\s*\|\s*([^|\n]+?)\s*\|\s*(SOUTIENT|CONTREDIT|NEUTRE|INTROUVABLE|FAVORABLE|DÉFAVORABLE|INDÉTERMINÉE?)\b[^|\n]*\|\s*([^\n]+)", re.M | re.I)
 
@@ -47,7 +51,7 @@ def confrontations(m: dict) -> list[str]:
     return sorted(R, reverse=True)
 
 
-def dossier(m: dict, pari: dict, classement: dict, passages: dict | None, genere_le: str | None) -> str:
+def dossier(m: dict, pari: dict, classement: dict, passages: dict | None, genere_le: str | None, bilan_marche: dict | None = None) -> str:
     """Tout ce qu'ARCHETYPE sait du match et de son pronostic initial. Un chiffre absent est écrit « inconnu », jamais estimé."""
     d, E, b = m.get("derniers_matchs") or {}, m.get("equipes") or {}, m.get("buts_attendus") or [None, None]
     q = next((p for p in ((m.get("categories") or {}).get("paris") or []) if p.get("marche") == pari["marche"]), {})
@@ -69,9 +73,11 @@ def dossier(m: dict, pari: dict, classement: dict, passages: dict | None, genere
     L.append("Confrontations présentes dans ARCHETYPE : " + (" ; ".join(H) or "aucune"))
     L.append(f"PRONOSTIC INITIAL : {pari['libelle']} ({pari['marche']}), cote {pari['cote']}, probabilité contenue dans la cote {100 / pari['cote']:.1f} %")
     if passages:
-        L.append(f"Le pari serait passé {passages['dom'][0]}/{passages['dom'][1]} chez {m['domicile']} à domicile, {passages['ext'][0]}/{passages['ext'][1]} chez {m['exterieur']} à l'extérieur, soit {100 * passages['taux']:.1f} %")
+        L.append(f"Le pari serait passé {passages['dom'][0]}/{passages['dom'][1]} chez {m['domicile']} à domicile, {passages['ext'][0]}/{passages['ext'][1]} chez {m['exterieur']} à l'extérieur, soit {100 * passages['taux']:.1f} % (fréquence passée, pas une probabilité garantie)")
     if cat.get("vus"):
         L.append(f"Matchs semblables de la saison (onglet Catégories) : passé {cat['vus'][0]} fois sur {cat['vus'][1]}, soit {100 * cat['taux_vu']:.1f} %")
+    if bilan_marche:
+        L.append(f"Bilan réel de ce marché dans l'onglet Catégories (pronostics gelés avant match) : {bilan_marche['reussis']} gagnés sur {bilan_marche['paris']}")
     f = lambda v: "sans borne" if v is None else f"{v:.2f}"
     L.append(f"Justification du moteur : verdict {q.get('verdict') or 'inconnu'} ; {q.get('lecture_xg') or 'xG non lu'}"
              + "".join(f" ; {c['libelle']} {c['valeur']:.2f}, intervalle {f(c.get('bas'))} à {f(c.get('haut'))}" for c in cat.get("conditions") or []))
@@ -105,36 +111,135 @@ def chiffres_faux(texte: str, dossier_: str, autres: str = "") -> list[str]:
     return sorted({x for x in re.findall(r"(?<![\d/])\d{1,2}/\d{1,2}(?![\d/])", texte or "") if x not in vrais})
 
 
-def contradictions(decision: str | None, code: str, audit: list[dict], bilan: str | None) -> list[str]:
-    """Une décision qui va contre l'audit que Gemini vient lui-même d'écrire."""
-    pour, contre = (sum(a["avis"] == v for a in audit) for v in ("SOUTIENT", "CONTREDIT"))
-    vides = sum(a["avis"] == "INTROUVABLE" for a in audit)
-    R = []
-    if decision == "CONFIRMER" and contre > pour:
-        R.append("confirmé alors que l'audit le contredit")
-    if decision == "REFUSER" and pour and not contre and not vides:
-        R.append("refusé alors que rien ne le contredit")
-    if decision == "AMÉLIORER" and not contre and pour == len(audit):
-        R.append("amélioré alors que tout soutient le pari initial")
+def scores_confrontations(texte: str, x: dict, avant: str) -> list[tuple[str, int, int]]:
+    """Confrontations trouvées sur Google : date, buts de l'équipe qui reçoit aujourd'hui, buts de l'autre. Une ligne ambiguë est ignorée."""
+    mots = lambda t: [w[:4].lower() for w in re.findall(r"\w{4,}", t or "")]
+    communs = set(mots(x["domicile"])) & set(mots(x["exterieur"]))
+    D, E = [w for w in mots(x["domicile"]) if w not in communs], [w for w in mots(x["exterieur"]) if w not in communs]
+    R = {}
+    for l in (texte or "").splitlines():
+        for bout in re.split(r"\s;\s|;(?=\s*\d{2}/)", l):
+            d = re.search(r"(\d{4})-(\d{2})-(\d{2})|(\d{2})/(\d{2})/(\d{4})", bout)
+            if not d:
+                continue
+            jour = "-".join(d.groups()[:3]) if d.group(1) else f"{d.group(6)}-{d.group(5)}-{d.group(4)}"
+            reste = (bout[:d.start()] + " " + bout[d.end():]).lower()
+            sc = re.findall(r"(?<![\d/.-])(\d{1,2})\s?[-–:]\s?(\d{1,2})(?![\d/-])", reste)
+            pd, pe = (min([reste.find(w) for w in W if w in reste] or [-1]) for W in (D, E))
+            if len(sc) != 1 or jour >= avant[:10] or pd == pe or (pd < 0 and pe < 0):
+                continue
+            a, b = map(int, sc[0])
+            recoit = pe < 0 or 0 <= pd < pe          # l'équipe citée en premier est celle qui recevait
+            R.setdefault(jour, (jour, a, b) if recoit else (jour, b, a))
+    return sorted(R.values(), reverse=True)[:5]
+
+
+def point_confrontations(H: list[tuple], marche: str, catalogue: dict) -> dict:
+    g = catalogue.get(marche)
+    n, k = len(H), sum(bool(g(a, b)) for _, a, b in H) if g else 0
+    avis = "INTROUVABLE" if not n or not g else "NEUTRE" if n < MATCHS_MIN or 2 * k == n else "SOUTIENT" if 2 * k > n else "CONTREDIT"
+    return {"point": "CONFRONTATIONS", "avis": avis, "preuve": f"Pari passé {k} fois sur {n} confrontations trouvées" + (f", moins de {MATCHS_MIN} : rien à conclure" if 0 < n < MATCHS_MIN else "") if n else "Aucune confrontation datée avec son score"}
+
+
+def point_absences(joueurs: list[dict]) -> dict:
+    """Seuls comptent les titulaires, absents confirmés, avec des statistiques, dont le nom a été retrouvé dans une source ouverte par Python."""
+    U = [j for j in joueurs if "TITULAIRE" in (j.get("statut") or "").upper() and "CONFIRM" in (j.get("confirmation") or "").upper() and j.get("verifie") and re.search(r"\d", j.get("stats") or "")]
+    pour, contre = [j["joueur"] for j in U if j["impact_pari"] == "FAVORABLE"], [j["joueur"] for j in U if j["impact_pari"] == "DÉFAVORABLE"]
+    avis = "INTROUVABLE" if not joueurs else "SOUTIENT" if len(pour) > len(contre) else "CONTREDIT" if len(contre) > len(pour) else "NEUTRE"
+    t = "Aucun absent important trouvé" if not joueurs else f"{len(U)} titulaires absents confirmés et vérifiés" + (f" ; favorables au pari : {', '.join(pour)}" if pour else "") + (f" ; défavorables : {', '.join(contre)}" if contre else "")
+    return {"point": "ABSENCES", "avis": avis, "preuve": t}
+
+
+def noms_verifies(noms: list[str], pages: dict[str, str]) -> set[str]:
+    """Un nom est vérifié si son dernier mot figure en toutes lettres dans une page source réellement ouverte."""
+    import unicodedata
+    plat = lambda t: "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+    T = [plat(t) for t in pages.values()]
+    R = set()
+    for n in noms:
+        w = re.findall(r"[\w'’-]{3,}", plat(re.sub(r"\(.*?\)", "", n)))
+        if w and any(re.search(rf"(?<!\w){re.escape(w[-1])}(?!\w)", t) for t in T):
+            R.add(n)
     return R
 
 
-def code_attendu(decision: str, code: str) -> bool:
-    return {"CONFIRMER": code == "A", "AMÉLIORER": bool(re.fullmatch(r"R\d{1,2}", code)), "REFUSER": code == "AUCUN"}[decision]
+def comparer(m: dict, initial: str, autre: str, catalogue: dict) -> dict | None:
+    """Les deux marchés sur les MÊMES matchs réels des deux équipes : combien de fois l'un passe quand l'autre rate."""
+    d = m.get("derniers_matchs") or {}
+    S = [(x["marques"], x["encaisses"]) for x in d.get("dom") or []] + [(x["encaisses"], x["marques"]) for x in d.get("ext") or []]
+    a, b = catalogue.get(initial), catalogue.get(autre)
+    if not S or not a or not b:
+        return None
+    return {"matchs": len(S), "initial": sum(bool(a(*s)) for s in S), "autre": sum(bool(b(*s)) for s in S),
+            "autre_seul": sum(bool(b(*s)) and not a(*s) for s in S), "initial_seul": sum(bool(a(*s)) and not b(*s) for s in S)}
+
+
+def meilleur_marche(x: dict, bilans: dict, H: list[tuple], catalogue: dict) -> dict | None:
+    """Un remplacement n'existe que s'il est meilleur partout sur le même match : verdict TIENT, mêmes matchs réels, bilan réel du marché, confrontations."""
+    ini, R = x["pari"], []
+    bi = (bilans or {}).get(ini["marche"]) or {}
+    for q in x["remplacements"]:
+        c, bq = q.get("comparaison"), (bilans or {}).get(q["marche"]) or {}
+        if q.get("verdict") != "TIENT" or not c or c["autre_seul"] <= c["initial_seul"] or not bi.get("paris") or not bq.get("paris") or bq["taux"] <= bi["taux"]:
+            continue
+        if point_confrontations(H, q["marche"], catalogue)["avis"] == "CONTREDIT":
+            continue
+        R.append((bq["taux"], c["autre_seul"] - c["initial_seul"], q["marche"], q))
+    return max(R, key=lambda t: t[:3])[3] if R else None
+
+
+def decider(x: dict, points: list[dict], mieux: dict | None) -> tuple[str, dict | None, str, str]:
+    """Règle unique : mêmes preuves, même décision. La cote n'y entre pas.
+    Le pronostic initial est gardé, sauf si la majorité des trois points de la recherche le contredit et qu'aucun ne le soutient.
+    Fondement : 883 pronostics gelés (25/11 au 24/12/2026), 73,6 % réussis quelle que soit leur fréquence passée ; remplacer sur la seule
+    fréquence fait tomber la réussite de 73,1 % à 63,9 % (108 matchs)."""
+    avis = {p["point"]: p["avis"] for p in points}
+    contre, pour = ([k for k in EXTERNES if avis.get(k) == v] for v in ("CONTREDIT", "SOUTIENT"))
+    c = (x["pari"].get("passages") or {})
+    if c and min(c["dom"][1], c["ext"][1]) < MATCHS_MIN:
+        return "REFUSER", None, "FAIBLE", f"Moins de {MATCHS_MIN} matchs au même lieu : statistiques trop peu fiables."
+    nom = lambda L: " et ".join(k.lower() for k in L)
+    if 2 * len(contre) > len(EXTERNES) and not pour:
+        conf = "ÉLEVÉE" if len(contre) == len(EXTERNES) else "MOYENNE"
+        if mieux:
+            return "AMÉLIORER", mieux, conf, f"La recherche contredit le pronostic initial ({nom(contre)}) et {mieux['libelle']} est mieux soutenu sur les mêmes matchs."
+        return "REFUSER", None, conf, f"La recherche contredit le pronostic initial ({nom(contre)}) et aucun autre marché du match n'est mieux soutenu."
+    conf = "ÉLEVÉE" if len(pour) > len(EXTERNES) / 2 and not contre else "FAIBLE" if len(contre) > len(pour) or not (pour or contre) else "MOYENNE"
+    fin = f"la recherche le soutient ({nom(pour)})" if pour and not contre else f"la recherche est partagée ({nom(pour)} pour, {nom(contre)} contre)" if pour else f"seul un point le contredit ({nom(contre)})" if contre else "la recherche n'apporte rien contre lui"
+    return "CONFIRMER", x["pari"], conf, f"Le pronostic d'ARCHETYPE tient et {fin}."
+
+
+def promesses(texte: str) -> list[str]:
+    """Phrases qui présentent une fréquence passée comme une chance future ou une certitude."""
+    return [p.strip()[:160] for p in re.split(r"(?<=[.;\n])", texte or "") if re.search(r"\d\s?%\s+de\s+(?:chances?|probabilité\s+(?:de\s+réussite|de\s+gagner))|garanti(?!r)|à coup sûr|sans risque|certitude de gagner", p, re.I) and not re.search(r"pas (?:une |de )?(?:probabilité |certitude )?garanti|non garanti", p, re.I)]
+
+
+def archiver(dossier_: Path, fiche: dict, jour: str) -> None:
+    """Archive complète, en ajout seulement : données, enquête, réponse, sources, version de Gemini et du code, analyses incomplètes comprises."""
+    dossier_.mkdir(parents=True, exist_ok=True)
+    with gzip.open(dossier_ / f"{jour}.jsonl.gz", "at", encoding="utf-8") as j:
+        j.write(json.dumps(fiche, ensure_ascii=False) + "\n")
 
 
 def bilan(chemin: Path, fiches: list[dict], methode: int) -> dict:
-    """Pronostics initiaux et finaux sur les matchs terminés, décision par décision. Une ligne par match, écrite une seule fois."""
+    """Après les vrais résultats : pronostic initial contre pronostic final, et avis brut de Gemini. Une ligne par match, écrite une seule fois,
+    seulement si l'audit était terminé avant le coup d'envoi."""
     lignes = [json.loads(l) for l in chemin.read_text(encoding="utf-8").splitlines() if l.strip()] if chemin.exists() else []
     vus = {l["match_id"] for l in lignes}
-    neufs = [{"match_id": f["match_id"], "coup_d_envoi_utc": f["coup_d_envoi_utc"], "decision": f["decision"], "confiance": f.get("confiance"), "methode": f["methode"], "score": f["score"],
-              "initial": {k: f["pari"].get(k) for k in ("marche", "cote", "resultat")}, "final": {k: f["pronostic"].get(k) for k in ("marche", "cote", "resultat")} if f.get("pronostic") else None}
-             for f in fiches if f.get("score") and f.get("decision") and f["statut"] == "COMPLET" and f["match_id"] not in vus and f["pari"].get("resultat")]
+    court = lambda p: {k: p.get(k) for k in ("marche", "libelle", "cote", "resultat")} if p else None
+    neufs = [{"match_id": f["match_id"], "match": f"{f.get('domicile')} – {f.get('exterieur')}", "coup_d_envoi_utc": f["coup_d_envoi_utc"], "analyse_le": f["analyse_le"], "decision": f["decision"], "confiance": f.get("confiance"),
+              "methode": f["methode"], "score": f["score"], "initial": court(f["pari"]), "final": court(f.get("pronostic")), "gemini": {"decision": (f.get("avis_gemini") or {}).get("decision"), "pronostic": court((f.get("avis_gemini") or {}).get("pronostic"))}}
+             for f in fiches if f.get("score") and f.get("decision") and f["statut"] == "COMPLET" and f["match_id"] not in vus and f["pari"].get("resultat") and f["analyse_le"][:19] < f["coup_d_envoi_utc"][:19]]
     if neufs:
         with chemin.open("a", encoding="utf-8") as j:
             j.writelines(json.dumps(l, ensure_ascii=False) + "\n" for l in neufs)
     T = lignes + neufs
-    def compte(L: list[dict]) -> dict:
-        fin = [l for l in L if l["final"]]
-        return {"matchs": len(L), "initiaux_gagnes": sum(l["initial"]["resultat"] == "WIN" for l in L), "finaux": len(fin), "finaux_gagnes": sum(l["final"]["resultat"] == "WIN" for l in fin)}
-    return {"methode": methode, "total": compte(T), **{d: compte([l for l in T if l["decision"] == d]) for d in DECISIONS}}
+    gagne = lambda p: bool(p) and p["resultat"] == "WIN"
+    def compte(L: list[dict], cle: str = "final") -> dict:
+        fin = [l for l in L if (l["final"] if cle == "final" else l["gemini"]["pronostic"])]
+        val = lambda l: l["final"] if cle == "final" else l["gemini"]["pronostic"]
+        return {"matchs": len(L), "initiaux_gagnes": sum(gagne(l["initial"]) for l in L), "finaux": len(fin), "finaux_gagnes": sum(gagne(val(l)) for l in fin)}
+    R = [l for l in T if l["decision"] == "REFUSER"]
+    return {"methode": methode, "total": compte(T), **{d: compte([l for l in T if l["decision"] == d]) for d in DECISIONS},
+            "refus": {"justifies": sum(not gagne(l["initial"]) for l in R), "a_tort": sum(gagne(l["initial"]) for l in R)},
+            "gemini_seul": compte([l for l in T if l["gemini"]["decision"]], "gemini")}

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import html
 import json
 import re
 from pathlib import Path
@@ -23,11 +24,13 @@ DOSSIER = Path("data/gemini_pronostics")
 SORTIE = DOSSIER / "pronostics.json"
 ROBUSTES = Path("data/pat_selection/robustes/pronostics.json")
 CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs joués de chaque équipe (page commune d'ARCHETYPE)
+AUDITS = DOSSIER / "audits"               # archive complète compressée, un fichier par jour de match
+STABILITE = DOSSIER / "stabilite.json"    # mêmes preuves données deux fois : la décision change-t-elle ?
 BILAN = DOSSIER / "bilan.jsonl"          # en ajout seulement : résultat du pronostic initial et du pronostic final de chaque match terminé
-JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne par match, écrite avant le coup d'envoi
+JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne courte par match, écrite avant le coup d'envoi (texte complet dans AUDITS)
 TAILLE_LISTE = 3                         # matchs par liste : l'examen de chaque absent demande de la place (essais du 25/12/2026 : à 5, le dernier message était coupé)
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
-METHODE = 10                             # 10 = contre-expertise : dossier complet d'ARCHETYPE, puis CONFIRMER, AMÉLIORER ou REFUSER ; garde la méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
+METHODE = 11                             # 11 = décision stable : Gemini rapporte les preuves, `gemini_audit.decider` applique une règle unique, preuves gardées et réutilisées ; 10 = contre-expertise : dossier complet d'ARCHETYPE, puis CONFIRMER, AMÉLIORER ou REFUSER ; garde la méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
 REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
 RANG = {"TIENT": 0, "TIENT AVEC RÉSERVE": 1}
@@ -61,7 +64,7 @@ def remplacements(m: dict, pari: dict) -> list[dict]:
             if p.get("marche") in vus or (p.get("cote") or 0) < COTE_MIN or p.get("verdict") not in RANG:
                 continue
             vus.add(p["marche"])
-            R.append({"marche": p["marche"], "libelle": p["libelle"], "cote": p["cote"]})
+            R.append({"marche": p["marche"], "libelle": p["libelle"], "cote": p["cote"], "verdict": p["verdict"]})
     return sorted(R, key=lambda p: p["cote"])
 
 
@@ -84,7 +87,7 @@ def selection(page: dict, anciens: list[dict], maintenant: dt.datetime, classeme
         pari = pari_du_match(m)
         if pari:
             origine = passages(m, pari["marche"], catalogue)
-            R = [{**p, "passages": passages(m, p["marche"], catalogue)} for p in remplacements(m, pari)]
+            R = [{**p, "passages": passages(m, p["marche"], catalogue), "comparaison": A.comparer(m, pari["marche"], p["marche"], catalogue or {})} for p in remplacements(m, pari)]
             if origine:                  # améliorer = un marché mieux soutenu par les données : ceux qui passent moins souvent ne sont pas proposés
                 R = [p for p in R if p["passages"] and p["passages"]["taux"] >= origine["taux"]]
             S.append({"match_id": m["match_id"], "date": m.get("date"), "coup_d_envoi_utc": m["coup_d_envoi_utc"],
@@ -92,6 +95,7 @@ def selection(page: dict, anciens: list[dict], maintenant: dt.datetime, classeme
                       "pari": {**{k: pari.get(k) for k in ("marche", "libelle", "cote")}, "passages": origine}, "remplacements": R,
                       "classement": {k: c[k] for k in ("dom", "ext") if (c := (classements or {}).get(m["match_id"]) or {}).get(k)},
                       "recents": {k: scores_recents(m, k) for k in ("dom", "ext")},
+                      "verdict_archetype": pari.get("verdict"), "ancien": {k: r.get(k) for k in ("origines", "dossier", "pari", "sources_etat")} if r else None,
                       "essais": r.get("essais", 0) if r and r.get("methode") == METHODE else 0})
     return sorted(S, key=lambda x: (x["coup_d_envoi_utc"], x["match_id"]))
 
@@ -184,10 +188,10 @@ def construire_prompt_code(liste: list[dict], manquants: dict[int, list[str]] | 
 
 Une seule décision par pronostic :
 CONFIRMER : le pronostic initial est suffisamment soutenu.
-AMÉLIORER : un des autres marchés disponibles ci-dessus est mieux soutenu par les données ET par ton enquête. Une cote plus haute n'est pas une raison.
-REFUSER : les éléments le contredisent ou ne permettent pas de le soutenir. Ne le remplace pas artificiellement : le code est alors AUCUN.
+AMÉLIORER : ton enquête contredit le pronostic initial ET un des autres marchés ci-dessus est mieux soutenu sur ce même match, chiffres comparés côte à côte. Une cote plus haute ou une fréquence plus haute ne suffisent pas.
+REFUSER : plusieurs informations vérifiées et sourcées de ton enquête le contredisent. Ne le remplace pas artificiellement : le code est alors AUCUN.
 
-Règles : reprends les chiffres du dossier ARCHETYPE tels quels, ne les remplace jamais par une estimation. N'invente aucune statistique, absence ou source. Sépare ce qui est vérifié, ce qui est ton estimation et ce qui est introuvable. L'accord de plusieurs calculs d'ARCHETYPE (Catégories, Robustes) n'est pas une preuve : ils utilisent les mêmes matchs. Aucun marché hors de la liste. Peu de matchs = preuve faible, dis-le. Le but est le taux de réussite, pas de battre BetPawa : une cote sans marge ne suffit jamais, seule, à refuser un pronostic.
+Règles : reprends les chiffres du dossier ARCHETYPE tels quels, ne les remplace jamais par une estimation. N'invente aucune statistique, absence ou source. Sépare ce qui est vérifié, ce qui est ton estimation et ce qui est introuvable. L'accord de plusieurs calculs d'ARCHETYPE (Catégories, Robustes) n'est pas une preuve : ils utilisent les mêmes matchs. Aucun marché hors de la liste. Peu de matchs = preuve faible, dis-le. Une fréquence passée décrit des matchs déjà joués : ne l'appelle jamais chance, probabilité de réussite ou garantie. Le but est le taux de réussite, pas de battre BetPawa : une cote sans marge ne suffit jamais, seule, à refuser un pronostic.
 
 """ + CONSIGNE_ABSENTS + fiches + f"""Réponds en français, dans cet ordre exact : l'audit d'abord, les décisions à la fin.
 
@@ -203,16 +207,15 @@ AUDIT | CONFRONTATIONS | … | …
 AUDIT | ABSENCES | … | …
 AUDIT | ACTUALITÉ | … | forme, compositions probables, enjeu, nouvelles
 AUDIT | COTE | … | compare la probabilité contenue dans la cote aux fréquences du dossier
-Pari final : A (confirmé), ou le code du marché amélioré (R3), ou AUCUN (refusé), puis son nom. C'est le même choix que dans les décisions.
-Impact des absences : mesuré par rapport au PARI FINAL ci-dessus (au pronostic initial si tu refuses). Une ligne par absent qui compte, exactement sous cette forme, sans tableau :
+Impact des absences : mesuré par rapport au PRONOSTIC INITIAL (A), même si tu proposes de l'améliorer ou de le refuser. Une ligne par absent qui compte, exactement sous cette forme, sans tableau :
 ABSENT | équipe | joueur | poste | statistiques de la saison | TITULAIRE ou ROTATION ou REMPLAÇANT ou INCONNU | CONFIRMÉE ou INCERTAINE | remplaçant probable et son niveau | impact sur le match | FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ | pourquoi
 (écris « ABSENT | aucun » si aucun absent important n'est connu)
-Bilan des absences : FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ, puis une phrase qui nomme le pari et explique l'effet total des absents sur lui.
+Bilan des absences : FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ, puis une phrase qui explique l'effet total des absents sur le pronostic initial.
 Classement : …
 Forme : …
 Style de jeu : une phrase par équipe sur sa MANIÈRE de jouer (système, pressing haut ou bloc bas, possession ou contre-attaque, jeu direct ou construit, solidité ou fragilité défensive). Le classement, les absents et les résultats ne sont pas un style de jeu.
 Confrontations : les 5 dernières, avec la date et le score de chacune.
-Effet sur le pari : ce que les styles de jeu et les absents changent concrètement (plus ou moins de buts, équipe avantagée).
+Effet sur le pari : ce que les styles de jeu et les absents changent concrètement pour le pronostic initial (plus ou moins de buts, équipe avantagée).
 Pour : …
 Contre : …
 Estimations : ce qui est ton raisonnement et non un fait vérifié.
@@ -223,7 +226,7 @@ Sources : les adresses complètes (https://…) des pages lues pour ce match.
 M1 | CONFIRMER | A | MOYENNE | raison précise en une phrase
 M2 | AMÉLIORER | R3 | ÉLEVÉE | raison précise en une phrase
 M3 | REFUSER | AUCUN | FAIBLE | raison précise en une phrase
-(quatrième case : ta confiance, ÉLEVÉE, MOYENNE ou FAIBLE)"""
+(quatrième case : ta confiance, ÉLEVÉE, MOYENNE ou FAIBLE. ACTUALITÉ CONTREDIT seulement pour un fait daté et sourcé, jamais pour une information manquante.)"""
 
 
 def construire_prompt_joueurs(x: dict, absents: str) -> str:
@@ -237,6 +240,16 @@ Réponds avec une ligne par joueur, sans tableau, exactement sous cette forme :
 JOUEUR | équipe | nom | poste | matchs joués et titularisations | minutes | buts et passes décisives (joueur offensif), ou tacles, interceptions, duels (défenseur, milieu défensif), ou arrêts, buts encaissés et matchs sans but encaissé (gardien) | TITULAIRE ou ROTATION ou REMPLAÇANT | absence CONFIRMÉE ou INCERTAINE, motif, depuis quand il manque | remplaçant probable dans la même équipe, avec ses matchs et ses buts
 Commence par les joueurs qui jouent le plus. Saison précédente seulement si la saison en cours ne suffit pas, en l'écrivant. Écris « non trouvé » pour un chiffre introuvable : n'invente aucun chiffre.
 Termine par « Sources : » et les adresses complètes (https://…) des pages lues."""
+
+
+def construire_prompt_preuves(liste: list[dict], deja: dict[int, str]) -> str:
+    """Les dossiers et l'enquête Google déjà faite, redonnés mot pour mot : mêmes données, même décision."""
+    place = max(2000, (C.LIMITE - 2500 - sum(len(x.get("dossier") or "") for x in liste)) // len(liste))
+    court = {i: re.sub(r"\n{2,}", "\n", re.sub(r"\n\W*Sources?\s*:[^\n]*", "", re.sub(r"\(?\[?https?://\S+", "", e))) for i, e in deja.items()}      # les adresses sont gardées dans la fiche
+    B = "\n\n".join(f"MATCH M{i}. {x['domicile']} – {x['exterieur']} | {x['competition']} | {x['coup_d_envoi_utc']} (UTC)\n{x.get('dossier') or ''}\nEnquête Google déjà faite :\n{court[i][:place]}" for i, x in enumerate(liste, 1))
+    return f"""Voici les dossiers d'ARCHETYPE et l'enquête Google déjà faite pour ces {len(liste)} matchs. Lis-les : l'audit du prochain message doit s'appuyer uniquement sur ces preuves. Ne donne aucun avis maintenant, réponds seulement « Lu ».
+
+{B}"""
 
 
 def construire_prompt_recherche(liste: list[dict]) -> str:
@@ -389,71 +402,69 @@ def externes(urls: list[str]) -> list[str]:
     return list(dict.fromkeys(u.rstrip(".,;:") for u in urls if not re.match(r"https?://([\w-]+\.)*google\.[a-z.]+/", u)))
 
 
-def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None, catalogue: dict | None = None) -> dict:
-    """Résultat d'un match. COMPLET = verdict lisible, choix valable, partie détaillée et au moins une source propre au match."""
-    detail, manques, final = lu.get("detail") or "", [], None
+def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None, catalogue: dict | None = None, pages: dict[str, str] | None = None, bilans: dict | None = None) -> dict:
+    """Résultat d'un match. Gemini apporte les preuves et son avis ; la décision vient de la règle unique `gemini_audit.decider`.
+    INCOMPLET = une preuve indispensable manque (enquête, analyse, classement, point ACTUALITÉ) ; le reste est une réserve affichée."""
+    detail, manques, reserves, avis = lu.get("detail") or "", [], [], None
+    catalogue = catalogue or {}
     verdict, code = lu.get("verdict"), lu.get("code") or ""
     if not verdict:
         manques.append("verdict")
     elif verdict == "RETENU":
-        final = x["pari"] if code in ("A", "") else None
-        if final is None:
+        avis = x["pari"] if code in ("A", "") else None
+        if avis is None:
             manques.append("choix")
     elif code != "AUCUN":
         j = int(code[1:]) if re.fullmatch(r"R\d{1,2}", code) else 0
-        final = x["remplacements"][j - 1] if 1 <= j <= len(x["remplacements"]) else None
-        if final is None:
+        avis = x["remplacements"][j - 1] if 1 <= j <= len(x["remplacements"]) else None
+        if avis is None:
             manques.append("choix")
     m = re.search(r"Classement\s*:(.*?)(?:\n\s*Forme|\Z)", detail, re.I | re.S)     # un classement différent du vrai = raisonnement faussé, match à refaire
     if x.get("classement") and not all(re.search(rf"\b{c[1]}\b", m.group(1) if m else "") for c in x["classement"].values()):
         manques.append("classement non conforme")
     if len(detail) < 200:
         manques.append("analyse")
-    origines = parties(detail)
-    if enquete is not None:         # méthode 3 : le code et les données ne remplacent jamais la recherche Google, et inversement
+    origines, plus, final = parties(detail), {}, avis
+    if enquete is not None:
         if not all(origines.get(k) for k in ("code", "donnees", "google")):
-            manques.append("origines")
+            manques.append("origines")          # le code et les données ne remplacent jamais la recherche Google, et inversement
         if not externes(URL.findall(enquete)):
             manques.append("recherche Google")
+        manques = [k for k in manques if k != "choix"]
         equipes, a = (x["domicile"], x["exterieur"]), rubrique(detail, "Absents")
         if absents_sans_nom(a, equipes) or (not noms(a, equipes) and len(noms(rubrique(enquete, "Absents"), equipes)) > 1):
-            manques.append("noms des absents")          # un nombre sans noms, ou des noms de l'enquête oubliés au moment du verdict
-        c = rubrique(detail, "Confrontations")
-        if not (SCORE.search(c) or VIDE.search(c)):
-            manques.append("confrontations")
-        imp = absences(x, detail, final or (x["pari"] if code == "AUCUN" else None), catalogue)
-        if not imp["bilan"] or not (imp["joueurs"] or imp["aucun"]) or (imp["aucun"] and not imp["joueurs"] and imp["bilan"] == "DÉFAVORABLE"):
-            manques.append("impact des absences")
-        elif imp["code_final"] and imp["code_final"] != (code or "A"):
-            manques.append("pari final différent du verdict")       # les absents auraient été jugés sur un autre pari
-        elif imp["contradictions"] and x["essais"] + 1 < ESSAIS_MAX:
-            manques.append("absences contredites par le pari")
-        decision, points = lu.get("decision"), A.lire_audit(detail)
-        if not decision or not A.code_attendu(decision, code):
-            manques.append("décision")
-        if len(points) < len(A.POINTS):
+            reserves.append("noms des absents")
+        points = {p["point"]: p for p in A.lire_audit(detail)}
+        if "ACTUALITÉ" not in points:
             manques.append("audit incomplet")
-        if not lu.get("confiance"):
-            manques.append("confiance")
-        faux = A.chiffres_faux(origines.get("donnees", ""), x.get("dossier") or "", " ".join(f"{p['passages'][k][0]}/{p['passages'][k][1]}" for p in [x["pari"], *x["remplacements"]] if p.get("passages") for k in ("dom", "ext")))
-        contre = A.contradictions(decision, code, points, imp["bilan"])
-        if x["essais"] + 1 < ESSAIS_MAX:
-            manques += ["décision contradictoire"] * bool(contre)
-        s = rubrique(detail, "Style de jeu")
-        if len(s) < 40 and not VIDE.search(s):      # la liste de mots TACTIQUE sert à redemander, jamais à refuser : elle rejetait de vraies descriptions
-            manques.append("style de jeu")
-        if len(rubrique(detail, "Effet sur le pari")) < 40:
-            manques.append("effet sur le pari")
+        imp = absences(x, detail, x["pari"], catalogue)
+        vus = A.noms_verifies([k["joueur"] for k in imp["joueurs"]], pages or {})
+        for k in imp["joueurs"]:
+            k["verifie"] = k["joueur"] in vus
+        if not imp["joueurs"] and not imp["aucun"]:
+            reserves.append("impact des absences")
+        H = next((h for t in (enquete, detail) if (h := A.scores_confrontations(rubrique(t, "Confrontations"), x, x["coup_d_envoi_utc"]))), [])
+        points["CONFRONTATIONS"] = A.point_confrontations(H, x["pari"]["marche"], catalogue)
+        points["ABSENCES"] = A.point_absences(imp["joueurs"])
+        L = [points[k] for k in A.POINTS if k in points]
+        decision, final, confiance, raison = A.decider(x, L, A.meilleur_marche(x, bilans, H, catalogue))
+        if len(rubrique(detail, "Style de jeu")) < 40 and not VIDE.search(rubrique(detail, "Style de jeu")):
+            reserves.append("style de jeu")
+        faux = A.chiffres_faux(origines.get("donnees", ""), x.get("dossier") or "", " ".join(f"{p['passages'][k][0]}/{p['passages'][k][1]}" for p in [x["pari"], *x["remplacements"]] if p.get("passages") for k in ("dom", "ext"))) if x.get("dossier") else []
+        plus = {"absences": imp, "audit": L, "decision": decision, "confiance": confiance, "raison": raison, "reserves": reserves, "erreurs": faux, "promesses": A.promesses(detail),
+                "confrontations": [list(h) for h in H], "empreinte": A.empreinte(x.get("dossier") or ""), "empreinte_preuves": A.empreinte((x.get("dossier") or "") + enquete),
+                "avis_gemini": {"decision": lu.get("decision"), "confiance": lu.get("confiance"), "raison": lu.get("raison"), "pronostic": {k: avis.get(k) for k in ("marche", "libelle", "cote")} if avis else None},
+                "estimations": rubrique(detail, "Estimations") or None, "inconnues": rubrique(detail, "Informations manquantes") or None}
+        verdict = A.DECISIONS[decision]
     urls = [u.rstrip(".,;:") for u in URL.findall(detail + "\n" + (enquete or ""))]
-    urls += [s["url"] for s in liens if len(s["titre"]) > 12 and s["titre"] in detail]
+    urls += [k["url"] for k in liens if len(k["titre"]) > 12 and k["titre"] in detail]
     urls = externes(urls)
     if not urls:
         manques.append("sources")
-    if enquete is not None:
-        x = {**x, "absences": imp, "decision": decision, "confiance": lu.get("confiance"), "audit": points, "erreurs": faux if x.get("dossier") else [], "contradictions": contre,
-             "empreinte": A.empreinte(x.get("dossier") or ""), "estimations": rubrique(detail, "Estimations") or None, "inconnues": rubrique(detail, "Informations manquantes") or None}
-    return {**{k: v for k, v in x.items() if k not in ("remplacements", "recents", "archetype")}, "statut": "INCOMPLET" if manques else "COMPLET", "manques": manques,
-            "verdict": verdict, "raison": lu.get("raison"), "pronostic": final, "analyse": detail, **({"origines": {**origines, "enquete": enquete}} if enquete else {}), "sources": urls,
+    if final is not None and final is not x["pari"]:
+        final = {k: v for k, v in final.items() if k != "verdict"}
+    return {**{k: v for k, v in x.items() if k not in ("remplacements", "recents", "archetype", "ancien")}, "statut": "INCOMPLET" if manques else "COMPLET", "manques": manques,
+            "verdict": verdict, "raison": lu.get("raison"), "pronostic": final, "analyse": detail, **({"origines": {**origines, "enquete": enquete}} if enquete else {}), "sources": urls, **plus,
             "essais": x["essais"] + 1, "methode": METHODE, "analyse_le": utc().isoformat(timespec="seconds")}
 
 
@@ -520,24 +531,65 @@ def dossiers_joueurs(page, liste: list[dict], lu_enq: dict[int, dict]) -> dict[i
     return D
 
 
+def preuves(x: dict) -> str | None:
+    """Enquête déjà faite sur les mêmes données d'ARCHETYPE et le même pronostic : réutilisée telle quelle, jamais refaite au hasard."""
+    a = x.get("ancien") or {}
+    e, d, p = (a.get("origines") or {}).get("enquete"), a.get("dossier") or "", a.get("pari") or {}
+    meme = d.splitlines()[:1] == (x.get("dossier") or "").splitlines()[:1] and (p.get("marche"), p.get("cote")) == (x["pari"]["marche"], x["pari"]["cote"])
+    return e if e and d and meme and externes(URL.findall(e)) else None
+
+
+def version_gemini(page) -> str:
+    """Nom du modèle affiché par la page invitée ; « non affichée » si Google ne l'indique pas."""
+    try:
+        T = page.evaluate("""() => [...document.querySelectorAll('button,[role=button],[data-test-id],mat-select,.logo-pill-label-container,[class*=mode],[class*=model]')]
+            .map(e => ((e.innerText || '') + ' ' + (e.getAttribute('aria-label') || '')).replace(/\\s+/g, ' ').trim()).filter(t => t && t.length < 70)""")
+    except Exception:
+        return "non affichée"
+    V = list(dict.fromkeys(t for t in T if re.search(r"\b(flash|pro|rapide|fast|thinking|raisonnement|ultra|nano)\b|gemini\s*\d|\b\d\.\d\b", t, re.I)))
+    return " / ".join(V[:3]) or "non affichée"
+
+
+def ouvrir_sources(ctx, urls: list[str]) -> tuple[dict[str, str], dict[str, int]]:
+    """Ouvre chaque source citée : texte des pages lisibles et code de réponse (404 = adresse fausse ou disparue)."""
+    pages, etats = {}, {}
+    for u in urls:
+        try:
+            rep = ctx.request.get(u, timeout=12000, max_redirects=5)
+            etats[u] = rep.status
+            if rep.ok and "html" in (rep.headers.get("content-type") or ""):
+                t = re.sub(r"<(script|style)\b.*?</\1>", " ", rep.text(), flags=re.S | re.I)
+                pages[u] = html.unescape(re.sub(r"<[^>]+>", " ", t))
+        except Exception:
+            etats[u] = 0
+    return pages, etats
+
+
 def conversation(page, joueurs, liste: list[dict]) -> tuple[str, dict[int, dict], dict[int, dict], list[dict], list[dict]]:
-    """Une conversation neuve par liste, en trois messages : le vrai code, l'enquête Google, les verdicts."""
+    """Une conversation neuve par liste, en trois messages : le vrai code, l'enquête Google (ou celle déjà faite), l'audit."""
     page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
     page.wait_for_timeout(6000)
+    n, deja = len(liste), {i: e for i, x in enumerate(liste, 1) if (e := preuves(x))}
     etat, rep = G.poser(page, C.message())
-    corrige = C.corriger(rep)
-    enq = verdicts = ""
-    if etat not in REFUS:
-        etat, enq = G.poser(page, C.rappel(corrige) + construire_prompt_recherche(liste), 600)
-    n = len(liste)
-    lu_enq = decouper(enq, n)
-    manquants = {i: L for i, x in enumerate(liste, 1) if (L := lacunes(x, lu_enq[i]["detail"]))}
-    print(f"[gemini] à compléter après l'enquête : {manquants}", flush=True)
-    dossiers = dossiers_joueurs(joueurs, liste, lu_enq) if etat not in REFUS else {}
-    chiffres = sum(bool(re.search(r"\d", "|".join(l.split("|")[4:7]))) for t in dossiers.values() for l in t.splitlines() if l.count("|") >= 6)
-    print(f"[gemini] fiches des absents : {len(dossiers)} matchs, {chiffres} joueurs chiffrés", flush=True)
-    for i, t in dossiers.items():
-        lu_enq[i]["detail"] += "\n\nFiches des absents\n" + t
+    corrige, enq, verdicts, dossiers = C.corriger(rep), "", "", {}
+    if len(deja) == n:                   # mêmes données : mêmes preuves, aucune nouvelle recherche
+        lu_enq = {i: {"detail": e} for i, e in deja.items()}
+        manquants = {}
+        if etat not in REFUS:
+            q = C.rappel(corrige) + construire_prompt_preuves(liste, deja)
+            etat, enq = G.poser(page, q, 300)
+            print(f"[gemini] preuves déjà réunies redonnées : {len(q)} caractères ({etat})", flush=True)
+    else:
+        if etat not in REFUS:
+            etat, enq = G.poser(page, C.rappel(corrige) + construire_prompt_recherche(liste), 600)
+        lu_enq = decouper(enq, n)
+        manquants = {i: L for i, x in enumerate(liste, 1) if (L := lacunes(x, lu_enq[i]["detail"]))}
+        print(f"[gemini] à compléter après l'enquête : {manquants}", flush=True)
+        dossiers = dossiers_joueurs(joueurs, liste, lu_enq) if etat not in REFUS else {}
+        chiffres = sum(bool(re.search(r"\d", "|".join(l.split("|")[4:7]))) for t in dossiers.values() for l in t.splitlines() if l.count("|") >= 6)
+        print(f"[gemini] fiches des absents : {len(dossiers)} matchs, {chiffres} joueurs chiffrés", flush=True)
+        for i, t in dossiers.items():
+            lu_enq[i]["detail"] += "\n\nFiches des absents\n" + t
     if etat not in REFUS:
         fiches = {i: re.split(r"\n\W*Sources?\s*:", t)[0].splitlines() for i, t in dossiers.items()}
         while len(q := construire_prompt_code(liste, manquants, {i: "\n".join(L) for i, L in fiches.items()})) > C.LIMITE and any(fiches.values()):
@@ -547,7 +599,7 @@ def conversation(page, joueurs, liste: list[dict]) -> tuple[str, dict[int, dict]
     return etat, decouper(verdicts, n), lu_enq, corrige, [{"code": rep, "enquete": enq, "verdicts": verdicts}]
 
 
-def interroger(listes: list[list[dict]], catalogue: dict | None = None) -> list[dict]:
+def interroger(listes: list[list[dict]], catalogue: dict | None = None, bilans: dict | None = None) -> list[dict]:
     """Capture, vidéo et texte complet de chaque conversation gardés dans la session GitHub Actions."""
     G.CAPTURES.mkdir(parents=True, exist_ok=True)
     G.VIDEOS.mkdir(parents=True, exist_ok=True)
@@ -570,9 +622,12 @@ def interroger(listes: list[list[dict]], catalogue: dict | None = None) -> list[
                     break
                 print(f"[gemini] liste {k}, essai {essai} : enquête sans source ou aucun verdict ({etat})", flush=True)
             (G.CAPTURES / f"liste-{k:02d}.json").write_text(json.dumps(textes, ensure_ascii=False, indent=1), encoding="utf-8")
-            note = [sum(c["juste"] for c in corrige), len(corrige)]
-            fiches = [{**juger(x, lu[i], [], enq[i]["detail"], catalogue), "comprehension": note, "version_archetype": version["commit"]} for i, x in enumerate(liste, 1)]
-            print(f"[gemini] liste {k} : code compris {note[0]}/{note[1]}, {sum(len(f['sources']) for f in fiches)} sources, "
+            note, modele, fiches = [sum(c["juste"] for c in corrige), len(corrige)], version_gemini(page), []
+            for i, x in enumerate(liste, 1):
+                pages, etats = ouvrir_sources(ctx, externes(URL.findall(lu[i]["detail"] + "\n" + enq[i]["detail"])))
+                fiches.append({**juger(x, lu[i], [], enq[i]["detail"], catalogue, pages, bilans), "sources_etat": etats, "comprehension": note, "version_archetype": version["commit"], "version_gemini": modele})
+            print(f"[gemini] liste {k} : modèle {modele} ; code compris {note[0]}/{note[1]}, {sum(len(f['sources']) for f in fiches)} sources dont {sum(200 <= e < 300 for f in fiches for e in f['sources_etat'].values())} ouvertes et {sum(e in (404, 410) for f in fiches for e in f['sources_etat'].values())} introuvables, "
+                  f"{sum(j['verifie'] for f in fiches for j in f['absences']['joueurs'])}/{sum(len(f['absences']['joueurs']) for f in fiches)} absents vérifiés ; "
                   f"{sum(f['statut'] == 'COMPLET' for f in fiches)}/{len(liste)} complets ; manques : {[(i, f['manques']) for i, f in enumerate(fiches, 1) if f['manques']]}", flush=True)
             F += fiches
             if etat in REFUS:   # refus de Google : on s'arrête, sans contourner
@@ -582,37 +637,64 @@ def interroger(listes: list[list[dict]], catalogue: dict | None = None) -> list[
     return F
 
 
+def rejouer(F: list[dict], a_faire: list[dict], catalogue: dict, bilans: dict, n: int) -> dict:
+    """Mêmes preuves données une deuxième fois à Gemini : on compare sa décision brute et la décision de la règle. Rien n'est republié."""
+    par_id = {f["match_id"]: f for f in F if f.get("methode") == METHODE and f["statut"] == "COMPLET"}
+    X = [{**x, "ancien": par_id[x["match_id"]], "essais": 0} for x in a_faire if x["match_id"] in par_id]
+    X = [x for x in X if preuves(x)][:n * TAILLE_LISTE]
+    L = []
+    for f in interroger([X[i:i + TAILLE_LISTE] for i in range(0, len(X), TAILLE_LISTE)], catalogue, bilans):
+        o = par_id[f["match_id"]]
+        A.archiver(AUDITS, {**f, "rejeu": True}, f["date"])
+        if f["statut"] == "COMPLET":
+            L.append({"match_id": f["match_id"], "match": f"{f['domicile']} – {f['exterieur']}", "regle": [o["decision"], f["decision"]], "gemini": [o["avis_gemini"]["decision"], f["avis_gemini"]["decision"]],
+                      "points": {p["point"]: [p["avis"], q["avis"]] for p in o["audit"] for q in f["audit"] if p["point"] == q["point"]}})
+    return {"fait_le": utc().isoformat(timespec="seconds"), "methode": METHODE, "matchs": len(L), "regle_changee": sum(l["regle"][0] != l["regle"][1] for l in L),
+            "gemini_change": sum(l["gemini"][0] != l["gemini"][1] for l in L), "detail": L}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--listes", type=int, default=18)
-    n = ap.parse_args().listes
+    ap.add_argument("--rejeu", type=int, default=0, help="nombre de listes à redonner à Gemini avec les mêmes preuves, pour mesurer la stabilité")
+    arg = ap.parse_args()
+    n, bilans = arg.listes, {}
     page = G.charger(G.PAGE)
     if not page:
         raise SystemExit("page_verif.json absent ou illisible")
     from verif_pronostic import CATALOGUE
+    bilans = page.get("matrice_categories") or {}        # vrais résultats des pronostics gelés, par marché
     maintenant, ancien = utc(), G.charger(SORTIE).get("matchs", [])
     a_faire = selection(page, ancien, maintenant, G.charger(CLASSEMENTS).get("matchs"), CATALOGUE)
     par_id = {m.get("match_id"): m for m in page["matchs"]}
     robustes = {m["match_id"]: m for m in G.charger(ROBUSTES).get("a_venir") or []}
     for x in a_faire:
-        x["dossier"] = A.dossier(par_id[x["match_id"]], x["pari"], x["classement"], x["pari"]["passages"], page.get("genere_le"))
+        x["dossier"] = A.dossier(par_id[x["match_id"]], x["pari"], x["classement"], x["pari"]["passages"], page.get("genere_le"), bilans.get(x["pari"]["marche"]))
         x["archetype"] = donnees_archetype(par_id[x["match_id"]], x["pari"], robustes)
-    # une liste ne mélange pas deux jours
+    if arg.rejeu:
+        tous = selection(page, [], maintenant, G.charger(CLASSEMENTS).get("matchs"), CATALOGUE)
+        for x in tous:
+            x["dossier"] = next((f.get("dossier") for f in ancien if f["match_id"] == x["match_id"]), None)
+            x["archetype"] = donnees_archetype(par_id[x["match_id"]], x["pari"], robustes)
+        STABILITE.write_text(json.dumps(rejouer(ancien, tous, CATALOGUE, bilans, arg.rejeu), ensure_ascii=False, indent=1), encoding="utf-8")
+        return 0
+    # une liste ne mélange pas deux jours, ni un match à chercher avec un match déjà enquêté
     listes, jour = [], None
-    for x in a_faire:
-        if x["date"] != jour or len(listes[-1]) >= TAILLE_LISTE:
+    for x in sorted(a_faire, key=lambda x: (x["date"], preuves(x) is None, x["coup_d_envoi_utc"])):
+        if (cle := (x["date"], preuves(x) is None)) != jour or len(listes[-1]) >= TAILLE_LISTE:
             listes.append([])
-            jour = x["date"]
+            jour = cle
         listes[-1].append(x)
     print(f"[gemini] {len(a_faire)} matchs à analyser, {len(listes)} listes, {min(n, len(listes))} pour cette session", flush=True)
-    nouveaux = interroger(listes[:n], CATALOGUE) if listes and n > 0 else []
+    nouveaux = interroger(listes[:n], CATALOGUE, bilans) if listes and n > 0 else []
     fiches = {f["match_id"]: f for f in ancien}
     DOSSIER.mkdir(parents=True, exist_ok=True)
     with JOURNAL.open("a", encoding="utf-8") as j:
         for f in nouveaux:
             fiches[f["match_id"]] = f
+            A.archiver(AUDITS, f, f["date"])
             if f["statut"] == "COMPLET" and G.date_utc(f["coup_d_envoi_utc"]) > utc():
-                j.write(json.dumps(f, ensure_ascii=False) + "\n")
+                j.write(json.dumps({k: v for k, v in f.items() if k not in ("analyse", "origines", "dossier", "estimations", "inconnues", "ancien")}, ensure_ascii=False) + "\n")
     limite = (maintenant - dt.timedelta(days=7)).isoformat()
     F = sorted((f for f in fiches.values() if f["coup_d_envoi_utc"] >= limite[:19]), key=lambda f: (f["coup_d_envoi_utc"], f["match_id"]))
     resultats(F, page, CATALOGUE)
