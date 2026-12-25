@@ -6,9 +6,11 @@ on:
     paths:
       - "renseignements/gemini_navigateur.py"
       - "renseignements/gemini_pronostics.py"
+      - "renseignements/gemini_contexte.py"
       - ".github/workflows/gemini-navigateur.yml"
       - "tests/test_gemini_navigateur.py"
       - "tests/test_gemini_pronostics.py"
+      - "tests/test_gemini_contexte.py"
   schedule:
     - cron: "0 */4 * * *"
   workflow_dispatch:
@@ -17,10 +19,6 @@ on:
         description: "Nombre de listes (10 matchs chacune) données à Gemini"
         required: false
         default: "8"
-      tours:
-        description: "essai"
-        required: false
-        default: "1"
 
 permissions:
   contents: write
@@ -48,12 +46,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y xvfb
       - name: Tests
-        run: python -m pytest tests/test_gemini_navigateur.py tests/test_gemini_pronostics.py -q
+        run: python -m pytest tests/test_gemini_navigateur.py tests/test_gemini_pronostics.py tests/test_gemini_contexte.py -q
       - name: Ouvrir Gemini dans Chromium invité et analyser
         env:
-          MODES: ${{ github.event.inputs.listes }}
-          TOURS: ${{ github.event.inputs.tours || '1' }}
-        run: xvfb-run -a python -m renseignements.essai_code
+          LISTES: ${{ github.event.inputs.listes || '8' }}
+        run: xvfb-run -a python -m renseignements.gemini_pronostics --listes "$LISTES"
       - name: Publier la vidéo et les captures du navigateur
         if: always()
         uses: actions/upload-artifact@v6

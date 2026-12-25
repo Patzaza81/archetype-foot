@@ -23,6 +23,12 @@ function gpControle(f) {
 }
 const GP_BADGE = { retenu: ["RETENU", "mp-tag-ok"], remplace: ["REMPLACÉ", "gp-tag-rem"], ecarte: ["ÉCARTÉ", "mp-tag-non"], incomplet: ["INCOMPLET : à ne pas jouer", "mp-tag-non"] };
 const gpRes = (p) => (p && p.resultat ? ` <span class="om-badge om-${p.resultat === "WIN" ? "WIN" : "LOSS"}">${p.resultat === "WIN" ? "GAGNÉ" : "PERDU"}</span>` : "");
+// Les origines ne sont jamais mélangées : code d'ARCHETYPE, chiffres d'ARCHETYPE, recherche Google
+function gpAnalyse(f) {
+  const bloc = (t, x) => (x ? `<details class="mp-det"><summary>${t}</summary><div class="gp-analyse">${gpE(x)}</div></details>` : ""), o = f.origines;
+  if (!o || !o.google) return bloc("L'analyse de Gemini", f.analyse);
+  return bloc("Trouvé sur Google", `${o.google}\n\nEnquête complète\n${o.enquete || ""}`) + bloc("Les chiffres d'ARCHETYPE", o.donnees) + bloc("La règle d'ARCHETYPE appliquée", o.code);
+}
 function gpCarte(f) {
   const h = gpHoraire(f.coup_d_envoi_utc), etat = gpEtat(f), [mot, cls] = GP_BADGE[etat], p = f.pronostic;
   const lien = (u) => { let d = u; try { d = new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } return `<li><a href="${gpE(u)}" target="_blank" rel="noopener noreferrer">${gpE(d)}</a></li>`; };
@@ -34,7 +40,7 @@ function gpCarte(f) {
     (etat !== "incomplet" ? gpControle(f) : "") +
     (etat !== "retenu" ? `<div class="om-info">Pari proposé par ARCHETYPE : ${gpE(f.pari.libelle)} (cote ${gpCote(f.pari.cote)})${gpRes(f.pari)}</div>` : "") +
     (f.raison && etat !== "incomplet" ? `<p class="gp-raison">${gpE(f.raison)}</p>` : "") +
-    (f.analyse ? `<details class="mp-det"><summary>L'analyse de Gemini</summary><div class="gp-analyse">${gpE(f.analyse)}</div></details>` : "") +
+    gpAnalyse(f) +
     (sources ? `<details class="mp-det"><summary>Sources (${(f.sources || []).length})</summary><ul class="el-regle">${sources}</ul></details>` : "") + `</div>`;
   return s;
 }

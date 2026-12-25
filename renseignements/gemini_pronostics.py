@@ -1,5 +1,6 @@
 """Page « Gemini pronostics » (Patrick, 24/12/2026) : une liste de paris, comme un coupon, est donnée à Gemini.
 
+Gemini lit d'abord le vrai code d'ARCHETYPE (`gemini_contexte`), puis enquête sur Google, puis rend ses verdicts.
 La liste vient de l'onglet Catégories : un pari par match, avec sa cote BetPawa. Gemini cherche les informations sur
 chaque match (absents, classement, style de jeu, confrontations…) et répond RETENU ou NON RETENU ; s'il écarte le pari,
 il choisit un remplacement parmi les marchés BetPawa du même match. La cote affichée est toujours celle d'ARCHETYPE,
@@ -14,17 +15,18 @@ import json
 import re
 from pathlib import Path
 
+from renseignements import gemini_contexte as C
 from renseignements import gemini_navigateur as G
 
 DOSSIER = Path("data/gemini_pronostics")
 SORTIE = DOSSIER / "pronostics.json"
+ROBUSTES = Path("data/pat_selection/robustes/pronostics.json")
 CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs joués de chaque équipe (page commune d'ARCHETYPE)
 JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne par match, écrite avant le coup d'envoi
 TAILLE_LISTE = 10                        # matchs par liste
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
-METHODE = 2                              # 2 = règles et vrais passages donnés à Gemini (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
+METHODE = 3                              # 3 = vrai code d'ARCHETYPE, puis enquête Google, puis verdicts (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
-ATTENTE_LISTE = 480                      # secondes laissées à Gemini pour écrire l'analyse d'une liste
 REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
 RANG = {"TIENT": 0, "TIENT AVEC RÉSERVE": 1}
 URL = re.compile(r"https?://[^\s)\]>\"']+")
@@ -149,7 +151,7 @@ def construire_prompt_code(liste: list[dict]) -> str:
         blocs.append(f"M{i} : verdict {d.get('verdict')} ; {d.get('xg')} ; Catégories : {' et '.join(d.get('categories') or ['aucun intervalle'])} ; Robustes : {' et '.join(d.get('robustes') or ['aucun pari retenu'])}")
     n = len(liste)
     debut = base[:base.index("2) Ensuite, pour chaque match")]
-    debut = debut.replace("Donne-moi toutes tes informations", "Calculs d'ARCHETYPE pour chaque pari proposé :\n" + "\n".join(blocs) + "\n\nLa recherche Google est maintenant OBLIGATOIRE pour les " + str(n) + " matchs : le code et les données ci-dessus ne la remplacent jamais.\n\nDonne-moi toutes tes informations", 1)
+    debut = debut.replace("Donne-moi toutes tes informations", "Calculs d'ARCHETYPE pour chaque pari proposé :\n" + "\n".join(blocs) + "\n\nUtilise ton enquête du message précédent et complète-la : la recherche Google reste OBLIGATOIRE pour les " + str(n) + " matchs, le code et les données ci-dessus ne la remplacent jamais.\n\nDonne-moi toutes tes informations", 1)
     return "Tu connais maintenant le code d'ARCHETYPE. " + debut + """2) Ensuite, pour chaque match, une partie courte qui commence par « MATCH M1 », puis « MATCH M2 », etc., avec ces rubriques, sans mélanger les origines :
 CODE : la règle du code qui explique pourquoi ce pari a été retenu (nom du fichier et de la fonction).
 DONNÉES : ce que disent les chiffres d'ARCHETYPE donnés dans cette liste, et s'ils confirment vraiment le pari.
@@ -202,7 +204,12 @@ def decouper(reponse: str, n: int) -> dict[int, dict]:
     return {i: {**({} if i in conflits else V.get(i, {})), "detail": D.get(i, "")} for i in range(1, n + 1)}
 
 
-def juger(x: dict, lu: dict, liens: list[dict]) -> dict:
+def externes(urls: list[str]) -> list[str]:
+    """Adresses sans doublon ; les pages de Google ne sont pas une source."""
+    return list(dict.fromkeys(u.rstrip(".,;:") for u in urls if not re.match(r"https?://([\w-]+\.)*google\.[a-z.]+/", u)))
+
+
+def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None) -> dict:
     """Résultat d'un match. COMPLET = verdict lisible, choix valable, partie détaillée et au moins une source propre au match."""
     detail, manques, final = lu.get("detail") or "", [], None
     verdict, code = lu.get("verdict"), lu.get("code") or ""
@@ -222,13 +229,19 @@ def juger(x: dict, lu: dict, liens: list[dict]) -> dict:
         manques.append("classement faux")
     if len(detail) < 200:
         manques.append("analyse")
-    urls = [u.rstrip(".,;:") for u in URL.findall(detail)]
+    origines = parties(detail)
+    if enquete is not None:         # méthode 3 : le code et les données ne remplacent jamais la recherche Google, et inversement
+        if not all(origines.get(k) for k in ("code", "donnees", "google")):
+            manques.append("origines")
+        if not externes(URL.findall(enquete)):
+            manques.append("recherche Google")
+    urls = [u.rstrip(".,;:") for u in URL.findall(detail + "\n" + (enquete or ""))]
     urls += [s["url"] for s in liens if len(s["titre"]) > 12 and s["titre"] in detail]
-    urls = list(dict.fromkeys(u for u in urls if not re.match(r"https?://([\w-]+\.)*google\.[a-z.]+/", u)))   # les pages de Google ne sont pas une source
+    urls = externes(urls)
     if not urls:
         manques.append("sources")
-    return {**{k: v for k, v in x.items() if k not in ("remplacements", "recents")}, "statut": "INCOMPLET" if manques else "COMPLET", "manques": manques,
-            "verdict": verdict, "raison": lu.get("raison"), "pronostic": final, "analyse": detail, "sources": urls[:12],
+    return {**{k: v for k, v in x.items() if k not in ("remplacements", "recents", "archetype")}, "statut": "INCOMPLET" if manques else "COMPLET", "manques": manques,
+            "verdict": verdict, "raison": lu.get("raison"), "pronostic": final, "analyse": detail, **({"origines": {**origines, "enquete": enquete}} if enquete else {}), "sources": urls,
             "essais": x["essais"] + 1, "methode": METHODE, "analyse_le": utc().isoformat(timespec="seconds")}
 
 
@@ -270,34 +283,46 @@ def controler(fiches: list[dict], page: dict, catalogue: dict, maintenant: dt.da
         f["controle"] = c
 
 
+def conversation(page, liste: list[dict]) -> tuple[str, dict[int, dict], dict[int, dict], list[dict], list[dict]]:
+    """Une conversation neuve par liste, en trois messages : le vrai code, l'enquête Google, les verdicts."""
+    page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
+    page.wait_for_timeout(6000)
+    etat, rep = G.poser(page, C.message())
+    corrige = C.corriger(rep)
+    enq = verdicts = ""
+    if etat not in REFUS:
+        etat, enq = G.poser(page, C.rappel(corrige) + construire_prompt_recherche(liste))
+    if etat not in REFUS:
+        etat, verdicts = G.poser(page, construire_prompt_code(liste))
+    n = len(liste)
+    return etat, decouper(verdicts, n), decouper(enq, n), corrige, [{"code": rep, "enquete": enq, "verdicts": verdicts}]
+
+
 def interroger(listes: list[list[dict]]) -> list[dict]:
-    """Une conversation Gemini neuve par liste ; capture et vidéo gardées dans la session GitHub Actions."""
+    """Capture, vidéo et texte complet de chaque conversation gardés dans la session GitHub Actions."""
     G.CAPTURES.mkdir(parents=True, exist_ok=True)
     G.VIDEOS.mkdir(parents=True, exist_ok=True)
-    G.ATTENTE_MAX_SECONDES = ATTENTE_LISTE
-    F = []
+    F, version = [], C.provenance()
     with G.sync_playwright() as p:
         nav = p.chromium.launch(headless=False, args=["--no-sandbox", "--disable-dev-shm-usage"])
         ctx = nav.new_context(viewport={"width": 1440, "height": 1100}, locale="fr-FR", timezone_id="Africa/Douala",
                               record_video_dir=str(G.VIDEOS), record_video_size={"width": 1440, "height": 1100})
         page = ctx.new_page()
         for k, liste in enumerate(listes, 1):
-            etat, reponse, liens = "ERREUR", "", []
-            try:
-                for _ in range(2):       # Gemini s'arrête parfois après quelques mots, ou répond sans chercher : question reposée une fois
-                    page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
-                    page.wait_for_timeout(6000)
-                    etat, reponse, liens, _v = G.envoyer_prompt(page, construire_prompt(liste), len(liste))
-                    if (len(reponse) > 1000 and URL.search(reponse + " ".join(x["url"] for x in liens))) or etat in REFUS:
-                        break
-                    print(f"[gemini] liste {k} : réponse courte ou sans source ({len(reponse)} caractères) : {reponse[:250]!r}", flush=True)
-                page.screenshot(path=str(G.CAPTURES / f"liste-{k:02d}.png"), full_page=True)
-            except Exception as exc:  # une liste en échec n'arrête pas les autres
-                etat = f"ERREUR {type(exc).__name__}"
-            (G.CAPTURES / f"liste-{k:02d}.txt").write_text(reponse, encoding="utf-8")
-            lu = decouper(reponse, len(liste))
-            fiches = [juger(x, lu[i], liens) for i, x in enumerate(liste, 1)]
-            print(f"[gemini] liste {k} : {len(reponse)} caractères, {len(liens)} liens, "
+            etat, lu, enq, corrige, textes = "ERREUR", decouper("", len(liste)), decouper("", len(liste)), [], []
+            for essai in (1, 2):         # une conversation coupée est refaite une fois
+                try:
+                    etat, lu, enq, corrige, textes = conversation(page, liste)
+                    page.screenshot(path=str(G.CAPTURES / f"liste-{k:02d}.png"), full_page=True)
+                except Exception as exc:  # une liste en échec n'arrête pas les autres
+                    etat = f"ERREUR {type(exc).__name__}"
+                if etat in REFUS or any(v.get("verdict") for v in lu.values()):
+                    break
+                print(f"[gemini] liste {k}, essai {essai} : aucun verdict ({etat})", flush=True)
+            (G.CAPTURES / f"liste-{k:02d}.json").write_text(json.dumps(textes, ensure_ascii=False, indent=1), encoding="utf-8")
+            note = [sum(c["juste"] for c in corrige), len(corrige)]
+            fiches = [{**juger(x, lu[i], [], enq[i]["detail"]), "comprehension": note, "version_archetype": version["commit"]} for i, x in enumerate(liste, 1)]
+            print(f"[gemini] liste {k} : code compris {note[0]}/{note[1]}, {sum(len(f['sources']) for f in fiches)} sources, "
                   f"{sum(f['statut'] == 'COMPLET' for f in fiches)}/{len(liste)} complets ; manques : {[(i, f['manques']) for i, f in enumerate(fiches, 1) if f['manques']]}", flush=True)
             F += fiches
             if etat in REFUS:   # refus de Google : on s'arrête, sans contourner
@@ -317,6 +342,10 @@ def main() -> int:
     from verif_pronostic import CATALOGUE
     maintenant, ancien = utc(), G.charger(SORTIE).get("matchs", [])
     a_faire = selection(page, ancien, maintenant, G.charger(CLASSEMENTS).get("matchs"), CATALOGUE)
+    par_id = {m.get("match_id"): m for m in page["matchs"]}
+    robustes = {m["match_id"]: m for m in G.charger(ROBUSTES).get("a_venir") or []}
+    for x in a_faire:
+        x["archetype"] = donnees_archetype(par_id[x["match_id"]], x["pari"], robustes)
     # une liste ne mélange pas deux jours
     listes, jour = [], None
     for x in a_faire:
@@ -338,7 +367,7 @@ def main() -> int:
     resultats(F, page, CATALOGUE)
     controler(F, page, CATALOGUE, utc())
     SORTIE.write_text(json.dumps({"genere_le": utc().isoformat(timespec="seconds"), "restants": len(a_faire) - sum(f["statut"] == "COMPLET" for f in nouveaux),
-                                  "cote_min": COTE_MIN, "matchs": F}, ensure_ascii=False, indent=1), encoding="utf-8")
+                                  "cote_min": COTE_MIN, "archetype": C.provenance(), "matchs": F}, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
 

@@ -209,6 +209,7 @@ def extraire_sources(page) -> list[dict]:
 LIRE_REPONSE = r"""(avant) => {
   const nom = (b) => (b.getAttribute('aria-label') || b.innerText || '').trim();
   document.querySelectorAll('button').forEach((b) => { if (/^(Voir les détails de la source|View source details)/i.test(nom(b))) b.style.display = 'none'; });
+  document.querySelectorAll('source-inline-chip, sources-carousel-inline').forEach((e) => { e.style.display = 'none'; });
   const R = document.querySelectorAll('model-response');
   if (R.length > avant) return R[R.length - 1].innerText || '';
   const copie = [...document.querySelectorAll('button')].filter((b) => /^(Copier la réponse|Copy response)/i.test(nom(b))).pop();
@@ -329,7 +330,6 @@ def envoyer_prompt(page, prompt: str, nombre_marches: int) -> tuple[str, str, li
 
 COMPTER = r"""() => [...document.querySelectorAll('button')].filter((b) => /^(Copier la réponse|Copy response)/i.test((b.getAttribute('aria-label') || b.innerText || '').trim())).length"""
 OCCUPE = r"""() => [...document.querySelectorAll('button')].some((b) => b.offsetParent && /stop|arrêter|interrompre/i.test((b.getAttribute('aria-label') || '') + ' ' + (b.title || '')))"""
-CITATIONS = r"""() => [...document.querySelectorAll('button')].map((b) => (b.getAttribute('aria-label') || '').trim()).filter((t) => /^(Voir les détails de la source|View source details)/i.test(t))"""
 
 
 def poser(page, texte: str, attente: int = 240) -> tuple[str, str]:
