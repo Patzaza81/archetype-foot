@@ -10,7 +10,7 @@ import inspect  # noqa: E402
 
 LISTE = [{"match_id": "1", "date": "2026-12-26", "coup_d_envoi_utc": "2026-12-26T15:00:00Z", "competition": "Ligue", "domicile": "A", "exterieur": "B", "classement": {}, "recents": {},
           "pari": {"marche": "12", "libelle": "Pas de match nul", "cote": 1.3}, "remplacements": [], "essais": 0}]
-DETAIL = "CODE : verif_pronostic.py, constat.\nDONNÉES : passé 7 fois sur 8.\nGOOGLE :\nAbsents : " + "Untel, blessé. " * 15 + "\nConfrontations : 12/03/2026, A 1-0 B.\nStyle de jeu : A en bloc bas, B en possession.\nEffet sur le pari : A joue bas et B manque de buteurs, donc peu de buts attendus.\nSources : https://exemple.com/a"
+DETAIL = "CODE : verif_pronostic.py, constat.\nDONNÉES : passé 7 fois sur 8.\nGOOGLE :\nAbsents : " + "Untel, blessé. " * 15 + "\nConfrontations : 12/03/2026, A 1-0 B.\nStyle de jeu : A défend en bloc bas, B garde la possession.\nEffet sur le pari : A joue bas et B manque de buteurs, donc peu de buts attendus.\nSources : https://exemple.com/a"
 
 
 def test_le_vrai_code_est_transmis_avec_sa_version():
@@ -88,8 +88,8 @@ def test_verdict_refuse_si_les_trois_exigences_manquent():
     assert juge(DETAIL.replace("12/03/2026, A 1-0 B", "non trouvé"), ENQUETE)["statut"] == "COMPLET"
     assert juge(DETAIL.replace("Untel, blessé. " * 15, "non trouvé"), ENQUETE + " " * 200)["manques"][-1:] == ["noms des absents"]
     assert juge(DETAIL.replace("Untel, blessé. " * 15, "six joueurs absents. " * 9), ENQUETE)["manques"] == ["noms des absents"]
-    assert juge(DETAIL.replace("A en bloc bas, B en possession", "rien"), ENQUETE)["manques"] == ["style de jeu"]
-    assert juge(DETAIL.replace("A en bloc bas, B en possession", "A garde le ballon au sol et B mise sur la vitesse de ses ailiers"), ENQUETE)["statut"] == "COMPLET"
+    assert juge(DETAIL.replace("A défend en bloc bas, B garde la possession", "rien"), ENQUETE)["manques"] == ["style de jeu"]
+    assert juge(DETAIL.replace("A défend en bloc bas, B garde la possession", "A garde le ballon au sol et B mise sur la vitesse de ses ailiers"), ENQUETE)["statut"] == "COMPLET"
 
 
 @pytest.mark.parametrize("style,manque", [
