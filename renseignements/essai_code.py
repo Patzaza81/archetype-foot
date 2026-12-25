@@ -21,19 +21,26 @@ with G.sync_playwright() as p:
                 r = {"mode": mode, "tour": tour, "liste": k, "notes": [], "debut": P.utc().isoformat(timespec="seconds")}
                 try:
                     pg.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000); pg.wait_for_timeout(5000)
-                    if mode == "E":
+                    if mode in "EF":
                         for j, t in enumerate(C.messages()):
                             etat, rep = G.poser(pg, (C.rappel(r["notes"][-1]["corrige"]) if r["notes"] else "") + t); print(f"[gemini] message {j+1} : {etat}, {len(rep)} caractères, model-response {pg.locator('model-response').count()}, copies {pg.evaluate(G.COMPTER)}", flush=True); r["notes"].append({"etat": etat, "longueur": len(t), "reponse": rep[:1500], "corrige": C.corriger(j, rep)})
-                    q = P.construire_prompt_code(L) if mode == "E" else P.construire_prompt(L) if mode == "C" else O.construire_prompt([OS[x["match_id"]] for x in L])
+                    enq = ""
+                    if mode == "F":
+                        etat, enq = G.poser(pg, (C.rappel(r["notes"][-1]["corrige"]) if r["notes"] else "") + P.construire_prompt_recherche(L)); r["enquete"] = enq; print(f"[gemini] enquête : {etat}, {len(enq)} caractères", flush=True); r["notes_ok"] = True
+                    q = P.construire_prompt_code(L).replace("La recherche Google est maintenant OBLIGATOIRE", "Utilise ton enquête du message précédent et complète-la : la recherche Google reste OBLIGATOIRE") if mode == "F" else P.construire_prompt_code(L) if mode == "E" else P.construire_prompt(L) if mode == "C" else O.construire_prompt([OS[x["match_id"]] for x in L])
                     avant = {l["url"] for l in G.extraire_sources(pg)}
-                    r["question"] = len(q); q = (C.rappel(r["notes"][-1]["corrige"]) if r["notes"] else "") + q; r["etat"], rep = G.poser(pg, q)
+                    r["question"] = len(q); q = (C.rappel(r["notes"][-1]["corrige"]) if r["notes"] and mode == "E" else "") + q; r["etat"], rep = G.poser(pg, q)
                     cit = pg.evaluate("""() => { const R = document.querySelectorAll('model-response'); const z = R.length ? R[R.length - 1] : document.querySelector('main'); return [...z.querySelectorAll('*')].filter(e => /source|citation/i.test(e.tagName + ' ' + e.className) && e.innerText && e.innerText.length < 120).map(e => e.tagName.toLowerCase() + ' : ' + e.innerText.replace(/\\s+/g, ' ').trim()); }""")
                     try:
                         z = pg.locator("text=/^MATCH M2/").last; z.scroll_into_view_if_needed(timeout=4000); pg.wait_for_timeout(600)
                     except Exception: pass
                     liens = [l for l in G.extraire_sources(pg) if l["url"] not in avant]
                     pg.screenshot(path=str(D / f"{mode}-{tour}-{k}.png"))
-                    lu = P.decouper(rep, len(L)); F = [P.juger(x, lu[i], liens) for i, x in enumerate(L, 1)]; P.controler(F, page, V.CATALOGUE, P.utc())
+                    lu = P.decouper(rep, len(L))
+                    if enq:
+                        E2 = P.decouper(enq, len(L))
+                        for i in lu: lu[i]["detail"] += "\n\nENQUÊTE :\n" + E2[i]["detail"]
+                    F = [P.juger(x, lu[i], liens) for i, x in enumerate(L, 1)]; P.controler(F, page, V.CATALOGUE, P.utc())
                     for f in F: f["parties"] = P.parties(f["analyse"])
                     r.update(reponse=rep, citations=cit, liens=liens, fiches=F)
                     # une adresse citée par Google (lien de la page) ou seulement écrite par Gemini ? et répond-elle ?

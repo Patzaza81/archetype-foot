@@ -163,6 +163,23 @@ Contre : …
 Sources : les adresses complètes (https://…) des pages lues pour ce match."""
 
 
+def construire_prompt_recherche(liste: list[dict]) -> str:
+    """Message réservé à la recherche Google, sans pari ni calcul : l'enquête externe ne dépend pas du code (demande de Patrick, 25/12/2026)."""
+    L = "\n".join(f"M{i}. {x['domicile']} – {x['exterieur']} | {x['competition']} | {x['coup_d_envoi_utc']} (UTC)" for i, x in enumerate(liste, 1))
+    return f"""Maintenant, uniquement une enquête sur Internet. Fais une recherche Google pour CHACUN des {len(liste)} matchs ci-dessous, sans donner de pronostic et sans parler du code.
+
+{L}
+
+Pour chaque match, une partie qui commence par « MATCH M1 », puis « MATCH M2 », etc. :
+Absents : tous les blessés, suspendus et incertains trouvés, équipe par équipe, avec la date de l'information.
+Compositions et entraîneurs : composition probable, rotation annoncée, changement d'entraîneur.
+Forme et enjeu : …
+Confrontations : …
+Actualités récentes : …
+Sources : les adresses complètes (https://…) des pages lues pour ce match.
+Cherche les avant-matchs, les sites des clubs et la presse locale, dans la langue du pays. Écris « non trouvé » seulement après avoir vraiment cherché ; n'invente rien."""
+
+
 def parties(detail: str) -> dict:
     """Les trois origines, séparées : code, données d'ARCHETYPE, recherche Google."""
     m = re.search(r"CODE\s*:(.*?)\n\s*DONNÉES\s*:(.*?)\n\s*GOOGLE\s*:(.*)", detail, re.S)
