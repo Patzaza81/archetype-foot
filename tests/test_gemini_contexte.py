@@ -10,7 +10,7 @@ import inspect  # noqa: E402
 
 LISTE = [{"match_id": "1", "date": "2026-12-26", "coup_d_envoi_utc": "2026-12-26T15:00:00Z", "competition": "Ligue", "domicile": "A", "exterieur": "B", "classement": {}, "recents": {},
           "pari": {"marche": "12", "libelle": "Pas de match nul", "cote": 1.3}, "remplacements": [], "essais": 0}]
-DETAIL = "CODE : verif_pronostic.py, constat.\nDONNÉES : passé 7 fois sur 8.\nGOOGLE :\nAbsents : " + "Untel, blessé. " * 15 + "\nSources : https://exemple.com/a"
+DETAIL = "CODE : verif_pronostic.py, constat.\nDONNÉES : passé 7 fois sur 8.\nGOOGLE :\nAbsents : " + "Untel, blessé. " * 15 + "\nConfrontations : 12/03/2026, A 1-0 B.\nEffet sur le pari : A joue bas et B manque de buteurs, donc peu de buts attendus.\nSources : https://exemple.com/a"
 
 
 def test_le_vrai_code_est_transmis_avec_sa_version():
@@ -52,3 +52,37 @@ def test_l_enquete_ne_parle_ni_de_pari_ni_de_cote():
     assert "recherche Google pour CHACUN" in q and "Pas de match nul" not in q and "1.3" not in q
     v = P.construire_prompt_code([{**LISTE[0], "archetype": {"verdict": "TIENT", "xg": "le xG confirme", "categories": [], "robustes": []}}])
     assert "OBLIGATOIRE" in v and "verdict TIENT ; le xG confirme" in v and v.index("CODE :") < v.index("DONNÉES :") < v.index("GOOGLE :")
+
+
+ENQUETE = ("Absents : A : Jean Dupont (genou, 24/12/2026) ; B : Paul Durand (suspendu).\nStyle de jeu : A joue en bloc bas et contre-attaque, B garde le ballon et presse haut.\nForme et enjeu : bonne.\n"
+           "Confrontations : 12/03/2026 A 1-0 B ; 02/11/2025 B 2-2 A ; 14/04/2025 A 0-0 B ; 20/10/2024 B 3-1 A ; 05/05/2024 A 1-1 B\nActualités récentes : rien.\nSources : https://club.com/news")
+
+
+@pytest.mark.parametrize("texte,manque", [
+    ("A : non trouvé. B : non trouvé.", False), ("A : trois absents : Jean Dupont, Paul Durand et Luc Martin. B : non trouvé.", False),
+    ("A : effectif de 25 joueurs complet. B : Paul Durand (genou).", False), ("A : six joueurs absents, noms non trouvés.", False),
+    ("A : Jean Dupont (genou). B : six joueurs indisponibles.", True), ("A : 8 absents dont Jean Dupont.", True), ("A : cinq blessés. B : Paul Durand, Luc Martin, Marc Petit, Eric Blanc, Yves Noir.", True)])
+def test_un_nombre_d_absents_sans_les_noms_est_repere(texte, manque):
+    assert P.absents_sans_nom(texte, ("A", "B")) is manque
+
+
+def test_ce_qui_manque_dans_l_enquete_est_redemande():
+    x = LISTE[0]
+    assert P.lacunes(x, ENQUETE) == []
+    bilan = ENQUETE.replace(P.rubrique(ENQUETE, "Confrontations"), "4 victoires de A sur les 24-25 décembre 2025, saison 2025-26")
+    assert P.lacunes(x, bilan) == ["la date et le score des 5 dernières confrontations"]
+    assert P.lacunes(x, ENQUETE.replace("Jean Dupont (genou, 24/12/2026)", "six joueurs absents")) == ["le nom de chaque absent, équipe par équipe"]
+    assert P.lacunes(x, ENQUETE.replace("Style de jeu", "Tactique")) == ["le style de jeu de chaque équipe"]
+    assert len(P.lacunes(x, "")) == 3
+    v = P.construire_prompt_code([{**x, "archetype": {}}], {1: ["le style de jeu de chaque équipe"]})
+    assert "M1 (A – B) : le style de jeu de chaque équipe" in v and "n'invente aucun nom" in v
+    assert "incomplète" not in P.construire_prompt_code([{**x, "archetype": {}}], {})
+
+
+def test_verdict_refuse_si_les_trois_exigences_manquent():
+    assert juge(DETAIL, ENQUETE)["statut"] == "COMPLET"
+    assert juge(DETAIL.replace("Effet sur le pari", "Avis"), ENQUETE)["manques"] == ["effet sur le pari"]
+    assert juge(DETAIL.replace("12/03/2026, A 1-0 B", "A domine"), ENQUETE)["manques"] == ["confrontations"]
+    assert juge(DETAIL.replace("12/03/2026, A 1-0 B", "non trouvé"), ENQUETE)["statut"] == "COMPLET"
+    assert juge(DETAIL.replace("Untel, blessé. " * 15, "non trouvé"), ENQUETE + " " * 200)["manques"][-1:] == ["noms des absents"]
+    assert juge(DETAIL.replace("Untel, blessé. " * 15, "six joueurs absents. " * 9), ENQUETE)["manques"] == ["noms des absents"]

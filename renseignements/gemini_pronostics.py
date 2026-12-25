@@ -25,7 +25,7 @@ CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs jou
 JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne par match, écrite avant le coup d'envoi
 TAILLE_LISTE = 10                        # matchs par liste
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
-METHODE = 3                              # 3 = vrai code d'ARCHETYPE, puis enquête Google, puis verdicts (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
+METHODE = 4                              # 4 = méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
 REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
 RANG = {"TIENT": 0, "TIENT AVEC RÉSERVE": 1}
@@ -142,7 +142,7 @@ def donnees_archetype(m: dict, pari: dict, robustes: dict) -> dict:
             "robustes": [f"{p['libelle']} ({p['cote']}), pire épreuve {p['taux']:.2f}" for p in (robustes.get(m["match_id"]) or {}).get("paris") or [] if p.get("taux") is not None]}
 
 
-def construire_prompt_code(liste: list[dict]) -> str:
+def construire_prompt_code(liste: list[dict], manquants: dict[int, list[str]] | None = None) -> str:
     """Liste envoyée APRÈS le code (gemini_contexte) dans la même conversation : règles du code, données d'ARCHETYPE et recherche Google séparées."""
     base = construire_prompt(liste)
     blocs = []
@@ -152,14 +152,19 @@ def construire_prompt_code(liste: list[dict]) -> str:
     n = len(liste)
     debut = base[:base.index("2) Ensuite, pour chaque match")]
     debut = debut.replace("Donne-moi toutes tes informations", "Calculs d'ARCHETYPE pour chaque pari proposé :\n" + "\n".join(blocs) + "\n\nUtilise ton enquête du message précédent et complète-la : la recherche Google reste OBLIGATOIRE pour les " + str(n) + " matchs, le code et les données ci-dessus ne la remplacent jamais.\n\nDonne-moi toutes tes informations", 1)
+    if manquants:
+        debut = ("Ton enquête est incomplète. Avant les verdicts, refais une recherche Google pour chercher précisément :\n"
+                 + "\n".join(f"M{i} ({liste[i - 1]['domicile']} – {liste[i - 1]['exterieur']}) : {' ; '.join(L)}" for i, L in sorted(manquants.items()))
+                 + "\nCe que tu ne trouves toujours pas : écris « non trouvé », n'invente aucun nom, aucune date, aucun score.\n\n") + debut
     return "Tu connais maintenant le code d'ARCHETYPE. " + debut + """2) Ensuite, pour chaque match, une partie courte qui commence par « MATCH M1 », puis « MATCH M2 », etc., avec ces rubriques, sans mélanger les origines :
 CODE : la règle du code qui explique pourquoi ce pari a été retenu (nom du fichier et de la fonction).
 DONNÉES : ce que disent les chiffres d'ARCHETYPE donnés dans cette liste, et s'ils confirment vraiment le pari.
 GOOGLE : seulement ce que tu viens de trouver sur Internet, avec les dates.
-Absents : …
+Absents : le nom de chaque absent, équipe par équipe. Reprends TOUS les noms de ton enquête. N'écris jamais un nombre d'absents sans donner les noms ; si une source donne seulement un nombre, écris « noms non trouvés ».
 Classement : …
-Forme et style de jeu : …
-Confrontations : …
+Forme et style de jeu : comment joue chaque équipe (pressing haut ou bloc bas, possession ou contre-attaque, buts marqués et encaissés).
+Confrontations : les 5 dernières, avec la date et le score de chacune.
+Effet sur le pari : ce que les styles de jeu et les absents changent concrètement pour le pari proposé (plus ou moins de buts, équipe avantagée).
 Pour : …
 Contre : …
 Sources : les adresses complètes (https://…) des pages lues pour ce match."""
@@ -173,10 +178,11 @@ def construire_prompt_recherche(liste: list[dict]) -> str:
 {L}
 
 Pour chaque match, une partie qui commence par « MATCH M1 », puis « MATCH M2 », etc. :
-Absents : tous les blessés, suspendus et incertains trouvés, équipe par équipe, avec la date de l'information.
+Absents : le NOM de chaque blessé, suspendu et incertain, équipe par équipe, avec le motif et la date de l'information. Jamais un simple nombre (« six joueurs absents ») : ouvre l'avant-match ou le site du club pour trouver les noms.
 Compositions et entraîneurs : composition probable, rotation annoncée, changement d'entraîneur.
+Style de jeu : pour chaque équipe, comment elle joue (pressing haut ou bloc bas, possession ou contre-attaque, solidité défensive, buts marqués et encaissés) et ce que cette opposition de styles peut donner.
 Forme et enjeu : …
-Confrontations : …
+Confrontations : les 5 dernières entre ces deux équipes, une par une : date, compétition, équipe à domicile, score. Pas seulement un bilan de victoires. S'il y en a moins de 5, donne celles qui existent et dis-le.
 Actualités récentes : …
 Sources : les adresses complètes (https://…) des pages lues pour ce match.
 Cherche les avant-matchs, les sites des clubs et la presse locale, dans la langue du pays. Écris « non trouvé » seulement après avoir vraiment cherché ; n'invente rien."""
@@ -186,6 +192,53 @@ def parties(detail: str) -> dict:
     """Les trois origines, séparées : code, données d'ARCHETYPE, recherche Google."""
     m = re.search(r"CODE\s*:(.*?)\n\s*DONNÉES\s*:(.*?)\n\s*GOOGLE\s*:(.*)", detail, re.S)
     return {"code": m.group(1).strip(), "donnees": m.group(2).strip(), "google": m.group(3).strip()} if m else {}
+
+
+RUBRIQUES = "Absents|Compositions|Classement|Forme|Style de jeu|Confrontations|Actualités|Effet sur le pari|Pour|Contre|Sources"
+NOMBRES = {"deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "plusieurs": 2}
+COMPTE = re.compile(r"(?<!effectif de )(?<!groupe de )(?<!liste de )\b(" + "|".join(NOMBRES) + r"|\d{1,2})\s+(?:autres\s+|principaux\s+)?(?:joueurs?|absents|blessés|forfaits|indisponibles|défenseurs|cadres|titulaires|éléments)\b", re.I)
+SCORE = re.compile(r"(?<![\d/.-])\d{1,2}\s?[-–]\s?\d{1,2}(?![\d/.-]|\s+(?:janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc))", re.I)
+VIDE = re.compile(r"non trouvé|aucune? (?:confrontation|rencontre|face)|première (?:confrontation|rencontre)|premier (?:match|duel|face)|jamais (?:joué|affront)", re.I)
+
+
+def rubrique(texte: str, nom: str) -> str:
+    """Contenu d'une rubrique (« Absents : … ») jusqu'à la rubrique suivante."""
+    m = re.search(rf"^\W*{nom}[^:\n]*:(.*?)(?=^\W*(?:{RUBRIQUES})\b[^:\n]*:|\Z)", texte or "", re.S | re.M | re.I)
+    return m.group(1).strip() if m else ""
+
+
+def noms(texte: str, equipes: tuple = ()) -> list[str]:
+    """Noms de joueurs d'un passage : éléments de liste qui commencent par une majuscule, hors noms des équipes."""
+    exclus = {w.lower() for e in equipes for w in re.findall(r"\w+", e)} | {"non", "aucun", "aucune", "information", "informations", "infos", "info", "source", "sources", "selon", "blessés", "blessé",
+                                                                                 "suspendus", "suspendu", "incertains", "incertain", "absents", "forfaits", "liste", "united", "city", "town", "fc", "sc", "retour", "autres", "le", "la", "les", "côté", "en"}
+    R = []
+    texte = re.sub(r"(?:^|(?<=[.;\n]))[^,;:.\n]*:", " ", texte)        # « Kawkab Marrakech : » est un titre, pas un joueur
+    for bout in re.split(r"[,;:()\n.]|\s(?:et|dont|notamment|incluant)\s", texte):
+        m = re.search(r"\b[A-ZÀ-ÖØ-Þ][\w'’-]+(?:\s+[A-ZÀ-ÖØ-Þ][\w'’-]*)*", bout)
+        if m and not all(w.lower() in exclus for w in re.findall(r"\w+", m.group())):
+            R.append(m.group())
+    return list(dict.fromkeys(R))
+
+
+def absents_sans_nom(texte: str, equipes: tuple) -> bool:
+    """« Six joueurs absents » sans les six noms : le nombre annoncé dépasse les noms donnés pour cette équipe."""
+    blocs = re.split("|".join(rf"(?={re.escape(e)}[^:\n;]{{0,40}}:)" for e in equipes if e) or r"(?!)", texte)
+    blocs = [b for b in blocs if not re.search(r"noms? (?:des autres |des absents |complets? )?non trouvés?", b, re.I)]      # dit clairement que les noms sont introuvables
+    return any(max([NOMBRES.get(n.lower()) or int(n) for n in COMPTE.findall(b)] or [0]) > len(noms(b, equipes)) for b in blocs)
+
+
+def lacunes(x: dict, enquete: str) -> list[str]:
+    """Ce qui manque dans l'enquête d'un match, redemandé dans le dernier message (demande de Patrick, 25/12/2026)."""
+    L, equipes = [], (x["domicile"], x["exterieur"])
+    a, c = rubrique(enquete, "Absents"), rubrique(enquete, "Confrontations")
+    if not a or absents_sans_nom(a, equipes):
+        L.append("le nom de chaque absent, équipe par équipe")
+    if len(SCORE.findall(c)) < 5 and not re.search(r"première (?:confrontation|rencontre)|premier (?:match|duel)", c, re.I):
+        L.append("la date et le score des 5 dernières confrontations")
+    s = rubrique(enquete, "Style de jeu")
+    if len(s) < 60 or VIDE.search(s):
+        L.append("le style de jeu de chaque équipe")
+    return L
 
 
 def decouper(reponse: str, n: int) -> dict[int, dict]:
@@ -235,6 +288,14 @@ def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None) -> d
             manques.append("origines")
         if not externes(URL.findall(enquete)):
             manques.append("recherche Google")
+        equipes, a = (x["domicile"], x["exterieur"]), rubrique(detail, "Absents")
+        if absents_sans_nom(a, equipes) or (not noms(a, equipes) and len(noms(rubrique(enquete, "Absents"), equipes)) > 1):
+            manques.append("noms des absents")          # un nombre sans noms, ou des noms de l'enquête oubliés au moment du verdict
+        c = rubrique(detail, "Confrontations")
+        if not (SCORE.search(c) or VIDE.search(c)):
+            manques.append("confrontations")
+        if len(rubrique(detail, "Effet sur le pari")) < 40:
+            manques.append("effet sur le pari")
     urls = [u.rstrip(".,;:") for u in URL.findall(detail + "\n" + (enquete or ""))]
     urls += [s["url"] for s in liens if len(s["titre"]) > 12 and s["titre"] in detail]
     urls = externes(urls)
@@ -291,11 +352,14 @@ def conversation(page, liste: list[dict]) -> tuple[str, dict[int, dict], dict[in
     corrige = C.corriger(rep)
     enq = verdicts = ""
     if etat not in REFUS:
-        etat, enq = G.poser(page, C.rappel(corrige) + construire_prompt_recherche(liste))
-    if etat not in REFUS:
-        etat, verdicts = G.poser(page, construire_prompt_code(liste))
+        etat, enq = G.poser(page, C.rappel(corrige) + construire_prompt_recherche(liste), 420)
     n = len(liste)
-    return etat, decouper(verdicts, n), decouper(enq, n), corrige, [{"code": rep, "enquete": enq, "verdicts": verdicts}]
+    lu_enq = decouper(enq, n)
+    manquants = {i: L for i, x in enumerate(liste, 1) if (L := lacunes(x, lu_enq[i]["detail"]))}
+    print(f"[gemini] à compléter après l'enquête : {manquants}", flush=True)
+    if etat not in REFUS:
+        etat, verdicts = G.poser(page, construire_prompt_code(liste, manquants), 420)
+    return etat, decouper(verdicts, n), lu_enq, corrige, [{"code": rep, "enquete": enq, "verdicts": verdicts}]
 
 
 def interroger(listes: list[list[dict]]) -> list[dict]:
