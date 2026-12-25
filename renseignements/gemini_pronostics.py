@@ -106,6 +106,7 @@ def construire_prompt(liste: list[dict]) -> str:
     return f"""Voici une liste de {n} matchs de football à venir, chacun avec un pari proposé et sa cote BetPawa.
 
 Règle d'ARCHETYPE : un pari tient si, dans les matchs déjà joués cette saison, il serait passé plus d'une fois sur deux chez l'équipe à domicile ET chez l'équipe à l'extérieur. Les passages réels sont donnés à côté de chaque pari et de chaque remplacement (dom = l'équipe à domicile, ext = l'équipe à l'extérieur). Ne choisis pas un remplacement passé moins souvent que le pari proposé, sauf information précise et sourcée (absence, suspension, enjeu) : cite-la alors dans la raison.
+ARCHETYPE a déjà fait ces calculs : ne les répète pas. Ton rôle est d'apporter ce qu'il ne sait pas (absents, suspendus, enjeu, fatigue, changement d'entraîneur, style de jeu, confrontations). Même un pari aux bons passages doit être NON RETENU si une information sourcée le contredit.
 
 {chr(10).join(L)}
 
@@ -118,7 +119,7 @@ Réponds en français, dans cet ordre exact :
 1) Commence par le tableau des verdicts, une ligne par match, les {n} lignes, sans en oublier, chaque ligne exactement sous cette forme :
 M1 | RETENU | A | raison principale en une phrase
 M2 | NON RETENU | R3 | raison principale en une phrase
-(A = le pari proposé est gardé ; R3 = le code du remplacement choisi ; AUCUN si aucun remplacement n'est bon.)
+(la raison est une information de football trouvée dans ta recherche, jamais un simple rappel des passages ; A = le pari proposé est gardé ; R3 = le code du remplacement choisi ; AUCUN si aucun remplacement n'est bon.)
 
 2) Ensuite, pour chaque match, une partie courte qui commence par « MATCH M1 », puis « MATCH M2 », etc. :
 Absents : …
