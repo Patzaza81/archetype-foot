@@ -209,6 +209,7 @@ def extraire_sources(page) -> list[dict]:
 LIRE_REPONSE = r"""(avant) => {
   const nom = (b) => (b.getAttribute('aria-label') || b.innerText || '').trim();
   document.querySelectorAll('button').forEach((b) => { if (/^(Voir les détails de la source|View source details)/i.test(nom(b))) b.style.display = 'none'; });
+  document.querySelectorAll('source-inline-chip, sources-carousel-inline').forEach((e) => { e.style.display = 'none'; });
   const R = document.querySelectorAll('model-response');
   if (R.length > avant) return R[R.length - 1].innerText || '';
   const copie = [...document.querySelectorAll('button')].filter((b) => /^(Copier la réponse|Copy response)/i.test(nom(b))).pop();
@@ -325,6 +326,51 @@ def envoyer_prompt(page, prompt: str, nombre_marches: int) -> tuple[str, str, li
         **rapport_test,
         "etat_generation": etat,
     }
+
+
+COMPTER = r"""() => [...document.querySelectorAll('button')].filter((b) => /^(Copier la réponse|Copy response)/i.test((b.getAttribute('aria-label') || b.innerText || '').trim())).length"""
+OCCUPE = r"""() => [...document.querySelectorAll('button')].some((b) => b.offsetParent && /stop|arrêter|interrompre/i.test((b.getAttribute('aria-label') || '') + ' ' + (b.title || '')))"""
+
+
+def poser(page, texte: str, attente: int = 240) -> tuple[str, str]:
+    """Pose une question dans la conversation déjà ouverte et attend SA réponse (jamais celle de la question d'avant)."""
+    if "accounts.google.com" in page.url:
+        return "AUTH_REQUIRED", ""
+    corps = (page.locator("body").inner_text(timeout=7000) or "").lower()
+    if any(x in corps for x in ("verify you are human", "unusual traffic", "captcha")):
+        return "BOT_CHECK", ""
+    champs = page.locator("div[contenteditable='true'], textarea, [role='textbox']")
+    champ = next((champs.nth(i) for i in reversed(range(min(champs.count(), 12))) if champs.nth(i).is_visible()), None)
+    if champ is None:
+        return "INPUT_NOT_FOUND", ""
+    plus_tard = page.get_by_role("button", name=re.compile(r"^(Pas maintenant|Not now)$", re.I))    # invitation facultative à se connecter : on décline, on reste invité
+    if plus_tard.count() and plus_tard.first.is_visible():
+        plus_tard.first.click(timeout=4000)
+        page.wait_for_timeout(500)
+    mr, copies = page.locator("model-response").count(), page.evaluate(COMPTER)
+    champ.click()
+    champ.fill(texte)
+    page.wait_for_timeout(800)
+    bouton = page.get_by_role("button", name=re.compile(r"(send|envoyer)", re.I))
+    try:
+        bouton.last.click(timeout=5000)
+    except Exception:
+        page.keyboard.press("Enter")
+    fin, dernier, stable = time.monotonic() + attente, "", 0
+    while time.monotonic() < fin:
+        time.sleep(3)
+        try:
+            # deux versions de la page : nouveau bloc <model-response>, ou nouveau bouton « Copier la réponse »
+            pret = page.locator("model-response").count() > mr or page.evaluate(COMPTER) > copies
+            occupe = page.evaluate(OCCUPE)
+            t = str(page.evaluate(LIRE_REPONSE, mr)).strip() if pret else ""
+        except Exception:
+            continue
+        stable = stable + 1 if t and t == dernier else 0
+        dernier = t
+        if stable >= 4 and not occupe:
+            return "TERMINE", t
+    return ("TIMEOUT", dernier) if dernier else ("NO_RESPONSE", "")
 
 
 def main() -> int:
