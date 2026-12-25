@@ -116,7 +116,7 @@ def test_sans_chiffre_l_impact_reste_indetermine():
     for impact in ("FAVORABLE", "DÉFAVORABLE"):
         a = P.absences(LISTE[0], ABSENT.format(poste="milieu", stats="non trouvé", impact=impact), {"marche": "1"}, verif_pronostic.CATALOGUE)
         assert a["bilan"] == a["joueurs"][0]["impact_pari"] == "INDÉTERMINÉ" and "aucune statistique" in a["joueurs"][0]["note"]
-    assert P.absences(LISTE[0], "ABSENT | aucun\nBilan des absences : NEUTRE, rien.", None, None) == {"joueurs": [], "bilan": "NEUTRE", "explication": "rien.", "contradictions": [], "aucun": True}
+    assert P.absences(LISTE[0], "ABSENT | aucun\nBilan des absences : NEUTRE, rien.", None, None) == {"joueurs": [], "bilan": "NEUTRE", "mesure": False, "explication": "rien.", "contradictions": [], "aucun": True}
 
 
 def test_contradiction_redemandee_puis_marquee_indeterminee():
@@ -150,3 +150,8 @@ def test_recherche_separee_sur_les_joueurs_absents(monkeypatch):
     assert "Jean Dupont" in posees[0] and "n'invente aucun chiffre" in posees[0] and "Pas de match nul" not in posees[0]
     v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}], {}, {1: D[1]})
     assert "Fiches des absents de M1" in v and "9 buts" in v
+
+
+def test_aucun_absent_ne_donne_pas_de_faux_nom():
+    assert P.noms("Pour Lee Man, aucun absent nominatif confirmé (non trouvé). Pour Kowloon City, aucun absent confirmé.", ("Lee Man", "Kowloon City")) == []
+    assert P.noms("Pour Lee Man : Jean Dupont (genou) selon WhoScored ; Paul Durand", ("Lee Man", "Kowloon City")) == ["Jean Dupont", "Paul Durand"]

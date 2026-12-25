@@ -5,7 +5,7 @@ La liste vient de l'onglet Catégories : un pari par match, avec sa cote BetPawa
 chaque match (absents, classement, style de jeu, confrontations…) et répond RETENU ou NON RETENU ; s'il écarte le pari,
 il choisit un remplacement parmi les marchés BetPawa du même match. La cote affichée est toujours celle d'ARCHETYPE,
 jamais celle de Gemini. Aucun moteur ne lit ces données. Navigateur invité : ni compte Google, ni API.
-Lancer : python -m renseignements.gemini_pronostics --listes 16
+Lancer : python -m renseignements.gemini_pronostics --listes 18
 """
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ SORTIE = DOSSIER / "pronostics.json"
 ROBUSTES = Path("data/pat_selection/robustes/pronostics.json")
 CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs joués de chaque équipe (page commune d'ARCHETYPE)
 JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne par match, écrite avant le coup d'envoi
-TAILLE_LISTE = 5                         # matchs par liste : l'examen de chaque absent demande de la place (10 avant le 25/12/2026)
+TAILLE_LISTE = 3                         # matchs par liste : l'examen de chaque absent demande de la place (essais du 25/12/2026 : à 5, le dernier message était coupé)
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
-METHODE = 7                              # 7 = méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
+METHODE = 8                              # 8 = méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
 REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
 RANG = {"TIENT": 0, "TIENT AVEC RÉSERVE": 1}
@@ -249,8 +249,9 @@ def rubrique(texte: str, nom: str) -> str:
 def noms(texte: str, equipes: tuple = ()) -> list[str]:
     """Noms de joueurs d'un passage : éléments de liste qui commencent par une majuscule, hors noms des équipes."""
     exclus = {w.lower() for e in equipes for w in re.findall(r"\w+", e)} | {"non", "aucun", "aucune", "information", "informations", "infos", "info", "source", "sources", "selon", "blessés", "blessé",
-                                                                                 "suspendus", "suspendu", "incertains", "incertain", "absents", "forfaits", "liste", "united", "city", "town", "fc", "sc", "retour", "autres", "le", "la", "les", "côté", "en"}
+                                                                                 "suspendus", "suspendu", "incertains", "incertain", "absents", "forfaits", "liste", "united", "city", "town", "fc", "sc", "retour", "autres", "le", "la", "les", "côté", "en", "pour", "whoscored", "forebet", "sofascore", "flashscore", "nouvel", "an", "boxing", "day"}
     R = []
+    texte = re.sub(r"[^.;\n]*\baucune?\s+(?:absent|absence|joueur|blessé|information|liste)[^.;\n]*", " ", texte, flags=re.I)
     texte = re.sub(r"(?:^|(?<=[.;\n]))[^,;:.\n]*:", " ", texte)        # « Kawkab Marrakech : » est un titre, pas un joueur
     for bout in re.split(r"[,;:()\n.]|\s(?:et|dont|notamment|incluant)\s", texte):
         m = re.search(r"\b[A-ZÀ-ÖØ-Þ][\w'’-]+(?:\s+[A-ZÀ-ÖØ-Þ][\w'’-]*)*", bout)
@@ -262,7 +263,7 @@ def noms(texte: str, equipes: tuple = ()) -> list[str]:
 def absents_sans_nom(texte: str, equipes: tuple) -> bool:
     """« Six joueurs absents » sans les six noms : le nombre annoncé dépasse les noms donnés pour cette équipe."""
     blocs = re.split("|".join(rf"(?={re.escape(e)}[^:\n;]{{0,40}}:)" for e in equipes if e) or r"(?!)", texte)
-    blocs = [b for b in blocs if not re.search(r"noms? (?:des autres |des absents |complets? )?non trouvés?", b, re.I)]      # dit clairement que les noms sont introuvables
+    blocs = [b for b in blocs if not re.search(r"noms? (?:des autres |des absents |complets? )?non (?:tous )?(?:trouvés?|détaillés?)", b, re.I)]      # dit clairement que les noms sont introuvables
     return any(max([NOMBRES.get(n.lower()) or int(n) for n in COMPTE.findall(b)] or [0]) > len(noms(b, equipes)) for b in blocs)
 
 
@@ -312,7 +313,7 @@ def absences(x: dict, detail: str, final: dict | None, catalogue: dict | None) -
     bilan, vus = impact_lu(texte), {j["impact_pari"] for j in J}
     if bilan in ("FAVORABLE", "DÉFAVORABLE") and bilan not in vus:      # une conclusion doit reposer sur au moins un joueur mesuré
         bilan = "INDÉTERMINÉ"
-    return {"joueurs": J, "bilan": bilan, "explication": re.sub(r"^\W*\w+\W*", "", texte).strip() or None, "contradictions": contradictions,
+    return {"joueurs": J, "bilan": bilan, "mesure": any(j["impact_pari"] != "INDÉTERMINÉ" for j in J), "explication": re.sub(r"^\W*\w+\W*", "", texte).strip() or None, "contradictions": contradictions,
             "aucun": bool(re.search(r"^\W*ABSENT\s*\|\s*aucun", detail, re.M | re.I))}
 
 
@@ -447,23 +448,25 @@ def controler(fiches: list[dict], page: dict, catalogue: dict, maintenant: dt.da
 def dossiers_joueurs(page, liste: list[dict], lu_enq: dict[int, dict]) -> dict[int, str]:
     """Un message par match qui a des absents nommés, dans des conversations à part (trois messages au plus chacune)."""
     D, k = {}, 0
-    for i, x in enumerate(liste, 1):
-        a = rubrique(lu_enq[i]["detail"], "Absents")
-        if not noms(a, (x["domicile"], x["exterieur"])):
-            continue
-        try:
-            if k % 3 == 0:
-                page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
-                page.wait_for_timeout(5000)
-            k += 1
-            etat, t = G.poser(page, construire_prompt_joueurs(x, a), 300)
-        except Exception as exc:         # sans fiche, l'impact reste INDÉTERMINÉ ; le match n'est pas perdu
-            print(f"[gemini] fiches des absents M{i} : {type(exc).__name__}", flush=True)
-            continue
-        if etat in REFUS:
-            break
-        if "|" in t:
-            D[i] = re.sub(r"\s*(content_copy|more_horiz)\b", "", t).strip()
+    A = {i: a for i, x in enumerate(liste, 1) if noms(a := rubrique(lu_enq[i]["detail"], "Absents"), (x["domicile"], x["exterieur"]))}
+    for tour in (1, 2):                  # une fiche vide est redemandée une fois, dans une conversation neuve
+        k = 0
+        for i in [i for i in A if i not in D]:
+            etat, t = "ERREUR", ""
+            try:
+                if k % 3 == 0:
+                    page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
+                    page.wait_for_timeout(5000)
+                k += 1
+                etat, t = G.poser(page, construire_prompt_joueurs(liste[i - 1], A[i]), 300)
+            except Exception as exc:     # sans fiche, l'impact reste INDÉTERMINÉ ; le match n'est pas perdu
+                etat = type(exc).__name__
+            if etat in REFUS:
+                return D
+            if t.count("|") >= 6:
+                D[i] = re.sub(r"\s*(content_copy|more_horiz)\b", "", t).strip()
+            else:
+                print(f"[gemini] fiche des absents M{i} vide, essai {tour} ({etat}, {len(t)} caractères)", flush=True)
     return D
 
 
@@ -486,7 +489,11 @@ def conversation(page, joueurs, liste: list[dict]) -> tuple[str, dict[int, dict]
     for i, t in dossiers.items():
         lu_enq[i]["detail"] += "\n\nFiches des absents\n" + t
     if etat not in REFUS:
-        etat, verdicts = G.poser(page, construire_prompt_code(liste, manquants, {i: re.split(r"\n\W*Sources?\s*:", t)[0] for i, t in dossiers.items()}), 600)
+        fiches = {i: re.split(r"\n\W*Sources?\s*:", t)[0].splitlines() for i, t in dossiers.items()}
+        while len(q := construire_prompt_code(liste, manquants, {i: "\n".join(L) for i, L in fiches.items()})) > C.LIMITE and any(fiches.values()):
+            max(fiches.values(), key=len).pop()          # message trop long : on retire d'abord les joueurs qui jouent le moins (fin de fiche)
+        etat, verdicts = G.poser(page, q, 600)
+        print(f"[gemini] dernier message {len(q)} caractères, réponse {len(verdicts)} ({etat})", flush=True)
     return etat, decouper(verdicts, n), lu_enq, corrige, [{"code": rep, "enquete": enq, "verdicts": verdicts}]
 
 
@@ -527,7 +534,7 @@ def interroger(listes: list[list[dict]], catalogue: dict | None = None) -> list[
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--listes", type=int, default=16)
+    ap.add_argument("--listes", type=int, default=18)
     n = ap.parse_args().listes
     page = G.charger(G.PAGE)
     if not page:

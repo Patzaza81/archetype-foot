@@ -37,7 +37,7 @@ function gpAbsences(f) {
   const ligne = (t, x) => (x ? `<span><b>${t} :</b> ${gpE(x)}</span>` : "");
   const fiche = (j) => `<div class="gp-absent"><strong>${gpE(j.joueur)}</strong><span>${gpE(j.equipe)} · ${gpE(j.poste)}</span>` + ligne("Statistiques", j.stats) + ligne("Statut", `${j.statut}, absence ${String(j.confirmation).toLowerCase()}`) +
     ligne("Remplaçant", j.remplacant) + ligne("Sur le match", j.impact_match) + ligne("Sur le pari", `${j.impact_pari}${j.note ? ` (${j.note})` : j.pourquoi ? `, ${j.pourquoi}` : ""}`) + `</div>`;
-  return `<div class="gp-controle ${cls}"><b>Absences : ${J.length ? mot : "aucun absent important connu"}</b>${a.explication ? `<span>${gpE(a.explication)}</span>` : ""}</div>` +
+  return `<div class="gp-controle ${cls}"><b>Absences : ${J.length ? mot : "aucun absent important connu"}</b>${a.explication ? `<span>${J.length && !a.mesure ? "Avis sans statistiques, à prendre avec prudence : " : ""}${gpE(a.explication)}</span>` : ""}</div>` +
     (J.length ? `<details class="mp-det"><summary>Joueurs absents importants (${J.length})</summary>${J.map(fiche).join("")}</details>` : "");
 }
 function gpCarte(f) {
