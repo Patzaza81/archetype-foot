@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-24T04:15:43Z",
+ "genere_le": "2026-12-25T02:30:17Z",
  "source": "journal gele data/calibration_p1/parallele/journal.jsonl + scores data/archive_test",
  "mode": "parallele",
  "calibration": {
@@ -9,9 +9,9 @@
   "texte": "Aucune correction validee : P1 calibre = P1 original."
  },
  "journal": {
-  "lignes": 1814,
+  "lignes": 1818,
   "anomalies": [],
-  "derniere_empreinte": "c90a685dd4aa56528411bd38d54b152fa5e55961c11e8da6466b32f86cc7cf64"
+  "derniere_empreinte": "1df9bcdd6d4c4a11fd373b215503d84ca22ac2a66a52e6cef9437f363b3e2ca1"
  },
  "apprentissage": {
   "matchs_termines": 1655,
@@ -772747,6 +772747,12 @@
    "derniers_matchs": {
     "dom": [
      {
+      "date": "2026-12-22",
+      "adversaire": "Leyton Orient",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
       "date": "2026-12-12",
       "adversaire": "Wycombe",
       "marques": 0,
@@ -773251,6 +773257,12 @@
      }
     ],
     "ext": [
+     {
+      "date": "2026-12-22",
+      "adversaire": "Mansfield",
+      "marques": 1,
+      "encaisses": 1
+     },
      {
       "date": "2026-12-12",
       "adversaire": "Huddersfield",
@@ -799449,6 +799461,12 @@
     ],
     "ext_dom": [
      {
+      "date": "2026-12-23",
+      "adversaire": "Lourosa",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
       "date": "2026-12-06",
       "adversaire": "Felgueiras",
       "marques": 0,
@@ -799486,6 +799504,1562 @@
      }
     ],
     "h2h": []
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
+   "match_id": "4w7fw1urhiobbd430k4ddtixg",
+   "date": "2026-12-28",
+   "coup_d_envoi_utc": "2026-12-28T08:00:00Z",
+   "competition": "Australie : A-Ligue",
+   "division": "AU1",
+   "domicile": "Sydney",
+   "exterieur": "Macarthur",
+   "p1_original": {
+    "dom": 0.46733616533440153,
+    "nul": 0.2415888853745436,
+    "ext": 0.29107494929105476,
+    "o15": 0.7880545740654303,
+    "o25": 0.5578832417940843,
+    "o35": 0.3341054779738998,
+    "btts": 0.5796129913479332
+   },
+   "p1_calibre": {
+    "dom": 0.46733616533440153,
+    "nul": 0.2415888853745436,
+    "ext": 0.29107494929105476,
+    "o15": 0.7880545740654303,
+    "o25": 0.5578832417940843,
+    "o35": 0.3341054779738998,
+    "btts": 0.5796129913479332
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.6574526533468705,
+    "buts_attendus_ext": 1.2592150516874263,
+    "k": 40,
+    "demi_vie_jours": 365,
+    "matchs_anterieurs_dom": 178,
+    "matchs_anterieurs_ext": 116,
+    "fd_dom": "Sydney",
+    "fd_ext": "Macarthur"
+   },
+   "gele_le": "2026-12-25T02:30:05Z",
+   "empreinte": "9f215e9af15c4aeded10d22a19caf875f074807dbe26a72e73e6f8def5cb86f1",
+   "mode": "parallele",
+   "n_historique_competition": 990,
+   "pari": {
+    "retenu": {
+     "cle": "2",
+     "libelle": "Victoire Macarthur",
+     "p1": 0.29107494929105476,
+     "cote": 3.85,
+     "valeur": 0.12063855477056085
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Sydney",
+      "p1": 0.46733616533440153,
+      "cote": 1.87,
+      "valeur": -0.12608137082466908
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.2415888853745436,
+      "cote": 3.75,
+      "valeur": -0.09404167984546152
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Macarthur",
+      "p1": 0.29107494929105476,
+      "cote": 3.85,
+      "valeur": 0.12063855477056085
+     },
+     {
+      "cle": "1N",
+      "libelle": "Sydney ou match nul",
+      "p1": 0.7089250507089451,
+      "cote": 1.27,
+      "valeur": -0.09966518559963977
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Macarthur",
+      "p1": 0.5326638346655983,
+      "cote": 1.87,
+      "valeur": -0.003918629175331145
+     },
+     {
+      "cle": "12",
+      "libelle": "Sydney ou Macarthur (pas de nul)",
+      "p1": 0.7584111146254563,
+      "cote": 1.29,
+      "valeur": -0.02164966213316133
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7880545740654303,
+      "cote": 1.21,
+      "valeur": -0.046453965380829354
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.21194542593456966,
+      "cote": 4.06,
+      "valeur": -0.13950157070564728
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.5578832417940843,
+      "cote": 1.71,
+      "valeur": -0.046019656532115816
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.44211675820591567,
+      "cote": 2.07,
+      "valeur": -0.08481831051375466
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.3341054779738998,
+      "cote": 2.75,
+      "valeur": -0.08120993557177558
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.6658945220261002,
+      "cote": 1.42,
+      "valeur": -0.05442977872293775
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5796129913479332,
+      "cote": 1.64,
+      "valeur": -0.049434694189389616
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.4203870086520668,
+      "cote": 2.13,
+      "valeur": -0.10457567157109782
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.87,
+    "N": 3.75,
+    "2": 3.85,
+    "1N": 1.27,
+    "N2": 1.87,
+    "12": 1.29,
+    "o15+": 1.21,
+    "o15-": 4.06,
+    "o25+": 1.71,
+    "o25-": 2.07,
+    "o35+": 2.75,
+    "o35-": 1.42,
+    "btts+": 1.64,
+    "btts-": 2.13
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-12-18",
+      "adversaire": "Perth Glory",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-12-06",
+      "adversaire": "Melbourne V",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-06",
+      "adversaire": "Central Coast",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Adelaide Utd",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-16",
+      "adversaire": "Ws Wanderers",
+      "marques": 0,
+      "encaisses": 0
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-12-11",
+      "adversaire": "Adelaide Utd",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-22",
+      "adversaire": "Wellington P",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Newcastle",
+      "marques": 1,
+      "encaisses": 1
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-12-12",
+      "adversaire": "Auckland",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-21",
+      "adversaire": "Brisbane",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Melbourne City",
+      "marques": 1,
+      "encaisses": 2
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-12-21",
+      "adversaire": "Central Coast",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-27",
+      "adversaire": "Melbourne City",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-08",
+      "adversaire": "Brisbane",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Ws Wanderers",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-17",
+      "adversaire": "Perth Glory",
+      "marques": 2,
+      "encaisses": 1
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2024-05-04",
+      "domicile": true,
+      "marques": 4,
+      "encaisses": 0
+     },
+     {
+      "date": "2024-04-20",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2023-12-09",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2022-12-24",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2022-10-29",
+      "domicile": false,
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2022-03-30",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2021-12-26",
+      "domicile": false,
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2021-11-27",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2021-02-28",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2021-01-30",
+      "domicile": false,
+      "marques": 3,
+      "encaisses": 0
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
+   "match_id": "4jc9pwg2d7snjpvinu2n55zx0",
+   "date": "2026-12-28",
+   "coup_d_envoi_utc": "2026-12-28T18:00:00Z",
+   "competition": "Portugal : Primeira Liga",
+   "division": "P1",
+   "domicile": "Maritimo",
+   "exterieur": "Braga",
+   "p1_original": {
+    "dom": 0.1720201840130536,
+    "nul": 0.2109984001622685,
+    "ext": 0.6169814158246778,
+    "o15": 0.7910502545183842,
+    "o25": 0.5622661957555276,
+    "o35": 0.338380582842597,
+    "btts": 0.5278050090164904
+   },
+   "p1_calibre": {
+    "dom": 0.1720201840130536,
+    "nul": 0.2109984001622685,
+    "ext": 0.6169814158246778,
+    "o15": 0.7910502545183842,
+    "o25": 0.5622661957555276,
+    "o35": 0.338380582842597,
+    "btts": 0.5278050090164904
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 0.9449412093520376,
+    "buts_attendus_ext": 1.9908264414657584,
+    "k": 10,
+    "demi_vie_jours": null,
+    "matchs_anterieurs_dom": 82,
+    "matchs_anterieurs_ext": 185,
+    "fd_dom": "Maritimo",
+    "fd_ext": "Sp Braga"
+   },
+   "gele_le": "2026-12-25T02:30:05Z",
+   "empreinte": "39ecae7b9cc1294a7106e3095b600b456edcc68cee1baaefdd020c6cdfbbbc42",
+   "mode": "parallele",
+   "n_historique_competition": 1664,
+   "pari": {
+    "retenu": {
+     "cle": "o15+",
+     "libelle": "Plus de 1,5 but",
+     "p1": 0.7910502545183842,
+     "cote": 1.29,
+     "valeur": 0.02045482832871559
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Maritimo",
+      "p1": 0.1720201840130536,
+      "cote": 5.16,
+      "valeur": -0.11237585049264331
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.2109984001622685,
+      "cote": 3.81,
+      "valeur": -0.19609609538175699
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Braga",
+      "p1": 0.6169814158246778,
+      "cote": 1.68,
+      "valeur": 0.036528778585458666
+     },
+     {
+      "cle": "1N",
+      "libelle": "Maritimo ou match nul",
+      "p1": 0.3830185841753221,
+      "cote": 2.11,
+      "valeur": -0.19183078739007042
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Braga",
+      "p1": 0.8279798159869463,
+      "cote": 1.19,
+      "valeur": -0.014704018975533972
+     },
+     {
+      "cle": "12",
+      "libelle": "Maritimo ou Braga (pas de nul)",
+      "p1": 0.7890015998377314,
+      "cote": 1.28,
+      "valeur": 0.009922047792296329
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7910502545183842,
+      "cote": 1.29,
+      "valeur": 0.02045482832871559
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.20894974548161582,
+      "cote": 3.55,
+      "valeur": -0.2582284035402639
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.5622661957555276,
+      "cote": 1.9,
+      "valeur": 0.06830577193550247
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.4377338042444724,
+      "cote": 1.88,
+      "valeur": -0.177060448020392
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.338380582842597,
+      "cote": 3.21,
+      "valeur": 0.08620167092473618
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.661619417157403,
+      "cote": 1.34,
+      "valeur": -0.11342998100907986
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.5278050090164904,
+      "cote": 1.89,
+      "valeur": -0.0024485329588331828
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.4721949909835096,
+      "cote": 1.88,
+      "valeur": -0.11227341695100201
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 5.16,
+    "N": 3.81,
+    "2": 1.68,
+    "1N": 2.11,
+    "N2": 1.19,
+    "12": 1.28,
+    "o15+": 1.29,
+    "o15-": 3.55,
+    "o25+": 1.9,
+    "o25-": 1.88,
+    "o35+": 3.21,
+    "o35-": 1.34,
+    "btts+": 1.89,
+    "btts-": 1.88
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-12-12",
+      "adversaire": "Rio Ave",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-27",
+      "adversaire": "Nacional",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-01",
+      "adversaire": "Santa Clara",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Porto",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Benfica",
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-22",
+      "adversaire": "Academico Viseu",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-08",
+      "adversaire": "Casa Pia",
+      "marques": 1,
+      "encaisses": 0
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-12-14",
+      "adversaire": "Benfica",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-30",
+      "adversaire": "Casa Pia",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-08",
+      "adversaire": "Rio Ave",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Nacional",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Santa Clara",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-10",
+      "adversaire": "Estrela",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Alverca",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Moreirense",
+      "marques": 2,
+      "encaisses": 2
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-12-20",
+      "adversaire": "Estrela",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-12-04",
+      "adversaire": "Sp Lisbon",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-10-23",
+      "adversaire": "Guimaraes",
+      "marques": 0,
+      "encaisses": 5
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Gil Vicente",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-14",
+      "adversaire": "Moreirense",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-29",
+      "adversaire": "Arouca",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Famalicao",
+      "marques": 2,
+      "encaisses": 1
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-12-22",
+      "adversaire": "Academico Viseu",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-12-05",
+      "adversaire": "Arouca",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-01",
+      "adversaire": "Famalicao",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-19",
+      "adversaire": "Gil Vicente",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-10-09",
+      "adversaire": "Sp Lisbon",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-09-14",
+      "adversaire": "Estoril",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-31",
+      "adversaire": "Guimaraes",
+      "marques": 1,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2023-02-12",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2022-08-21",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 5
+     },
+     {
+      "date": "2022-01-15",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2021-08-07",
+      "domicile": true,
+      "marques": 0,
+      "encaisses": 2
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
+   "match_id": "4j0zdfeif4lua1yp1q9sbkv84",
+   "date": "2026-12-28",
+   "coup_d_envoi_utc": "2026-12-28T18:45:00Z",
+   "competition": "Portugal : Primeira Liga",
+   "division": "P1",
+   "domicile": "Gil Vicente",
+   "exterieur": "Arouca",
+   "p1_original": {
+    "dom": 0.45496865669223874,
+    "nul": 0.2690422245877629,
+    "ext": 0.2759891187199987,
+    "o15": 0.6968671796106977,
+    "o25": 0.4366936267774437,
+    "o35": 0.22642517110551458,
+    "btts": 0.4831093665268236
+   },
+   "p1_calibre": {
+    "dom": 0.45496865669223874,
+    "nul": 0.2690422245877629,
+    "ext": 0.2759891187199987,
+    "o15": 0.6968671796106977,
+    "o25": 0.4366936267774437,
+    "o35": 0.22642517110551458,
+    "btts": 0.4831093665268236
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 1.3987076056683667,
+    "buts_attendus_ext": 1.0258484652558462,
+    "k": 10,
+    "demi_vie_jours": null,
+    "matchs_anterieurs_dom": 185,
+    "matchs_anterieurs_ext": 185,
+    "fd_dom": "Gil Vicente",
+    "fd_ext": "Arouca"
+   },
+   "gele_le": "2026-12-25T02:30:05Z",
+   "empreinte": "d67e5f773c6605cc30cb2c77de7895812e7cf8c8c99511b3ffdffde8889d3737",
+   "mode": "parallele",
+   "n_historique_competition": 1664,
+   "pari": {
+    "retenu": null,
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire Gil Vicente",
+      "p1": 0.45496865669223874,
+      "cote": 2.13,
+      "valeur": -0.030916761245531554
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.2690422245877629,
+      "cote": 3.36,
+      "valeur": -0.09601812538511667
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire Arouca",
+      "p1": 0.2759891187199987,
+      "cote": 3.54,
+      "valeur": -0.022998519731204592
+     },
+     {
+      "cle": "1N",
+      "libelle": "Gil Vicente ou match nul",
+      "p1": 0.7240108812800017,
+      "cote": 1.31,
+      "valeur": -0.051545745523197795
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou Arouca",
+      "p1": 0.5450313433077616,
+      "cote": 1.69,
+      "valeur": -0.07889702980988289
+     },
+     {
+      "cle": "12",
+      "libelle": "Gil Vicente ou Arouca (pas de nul)",
+      "p1": 0.7309577754122374,
+      "cote": 1.34,
+      "valeur": -0.020516580947601892
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.6968671796106977,
+      "cote": 1.35,
+      "valeur": -0.059229307525558106
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.30313282038930234,
+      "cote": 3.16,
+      "valeur": -0.04210028756980455
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.4366936267774437,
+      "cote": 2.08,
+      "valeur": -0.09167725630291701
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.5633063732225563,
+      "cote": 1.73,
+      "valeur": -0.025479974324977617
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.22642517110551458,
+      "cote": 3.69,
+      "valeur": -0.16449111862065124
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.7735748288944855,
+      "cote": 1.27,
+      "valeur": -0.017559967304003443
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.4831093665268236,
+      "cote": 1.87,
+      "valeur": -0.09658548459483973
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.5168906334731764,
+      "cote": 1.9,
+      "valeur": -0.017907796400964848
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 2.13,
+    "N": 3.36,
+    "2": 3.54,
+    "1N": 1.31,
+    "N2": 1.69,
+    "12": 1.34,
+    "o15+": 1.35,
+    "o15-": 3.16,
+    "o25+": 2.08,
+    "o25-": 1.73,
+    "o35+": 3.69,
+    "o35-": 1.27,
+    "btts+": 1.87,
+    "btts-": 1.9
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-12-12",
+      "adversaire": "Sp Lisbon",
+      "marques": 0,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-11-29",
+      "adversaire": "Estoril",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-02",
+      "adversaire": "Guimaraes",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Porto",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Maritimo",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-06",
+      "adversaire": "Academico Viseu",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-24",
+      "adversaire": "Casa Pia",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Rio Ave",
+      "marques": 1,
+      "encaisses": 0
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-12-11",
+      "adversaire": "Academico Viseu",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-12-05",
+      "adversaire": "Sp Braga",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-11-06",
+      "adversaire": "Famalicao",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Alverca",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Sp Lisbon",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-09-07",
+      "adversaire": "Estoril",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Porto",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-08",
+      "adversaire": "Guimaraes",
+      "marques": 1,
+      "encaisses": 0
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-12-19",
+      "adversaire": "Alverca",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-12-06",
+      "adversaire": "Estrela",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-08",
+      "adversaire": "Santa Clara",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-19",
+      "adversaire": "Sp Braga",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-09",
+      "adversaire": "Moreirense",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Benfica",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Famalicao",
+      "marques": 0,
+      "encaisses": 0
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-12-19",
+      "adversaire": "Casa Pia",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-28",
+      "adversaire": "Rio Ave",
+      "marques": 0,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-01",
+      "adversaire": "Nacional",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-11",
+      "adversaire": "Estrela",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-13",
+      "adversaire": "Santa Clara",
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-29",
+      "adversaire": "Maritimo",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Moreirense",
+      "marques": 4,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-05-11",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2025-12-28",
+      "domicile": false,
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2025-05-10",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2024-12-27",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2024-04-26",
+      "domicile": true,
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2023-12-16",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 3
+     },
+     {
+      "date": "2023-02-05",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2022-08-15",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2022-04-02",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 2
+     },
+     {
+      "date": "2021-11-05",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 1
+     }
+    ]
+   },
+   "statut": "a_venir",
+   "resultat": null,
+   "evaluation": null
+  },
+  {
+   "match_id": "4jyx0josuxcyjchkbrqo4yfbo",
+   "date": "2026-12-28",
+   "coup_d_envoi_utc": "2026-12-28T20:45:00Z",
+   "competition": "Portugal : Primeira Liga",
+   "division": "P1",
+   "domicile": "FC Porto",
+   "exterieur": "N. Madeira",
+   "p1_original": {
+    "dom": 0.7978836235271121,
+    "nul": 0.14129422525390434,
+    "ext": 0.060822151218983586,
+    "o15": 0.7969732963605949,
+    "o25": 0.5710170650340479,
+    "o35": 0.3469997155257812,
+    "btts": 0.3735468830053767
+   },
+   "p1_calibre": {
+    "dom": 0.7978836235271121,
+    "nul": 0.14129422525390434,
+    "ext": 0.060822151218983586,
+    "o15": 0.7969732963605949,
+    "o25": 0.5710170650340479,
+    "o35": 0.3469997155257812,
+    "btts": 0.3735468830053767
+   },
+   "methode": {
+    "dom": "P1",
+    "nul": "P1",
+    "ext": "P1",
+    "o15": "P1",
+    "o25": "P1",
+    "o35": "P1",
+    "btts": "P1"
+   },
+   "detail": {
+    "buts_attendus_dom": 2.44851570075662,
+    "buts_attendus_ext": 0.5257419445373729,
+    "k": 10,
+    "demi_vie_jours": null,
+    "matchs_anterieurs_dom": 185,
+    "matchs_anterieurs_ext": 83,
+    "fd_dom": "Porto",
+    "fd_ext": "Nacional"
+   },
+   "gele_le": "2026-12-25T02:30:05Z",
+   "empreinte": "1df9bcdd6d4c4a11fd373b215503d84ca22ac2a66a52e6cef9437f363b3e2ca1",
+   "mode": "parallele",
+   "n_historique_competition": 1664,
+   "pari": {
+    "retenu": {
+     "cle": "o35-",
+     "libelle": "Moins de 3,5 buts",
+     "p1": 0.6530002844742189,
+     "cote": 1.91,
+     "valeur": 0.247230543345758
+    },
+    "marches": [
+     {
+      "cle": "1",
+      "libelle": "Victoire FC Porto",
+      "p1": 0.7978836235271121,
+      "cote": 1.09,
+      "valeur": -0.13030685035544776
+     },
+     {
+      "cle": "N",
+      "libelle": "Match nul",
+      "p1": 0.14129422525390434,
+      "cote": 10.91,
+      "valeur": 0.5415199975200964
+     },
+     {
+      "cle": "2",
+      "libelle": "Victoire N. Madeira",
+      "p1": 0.060822151218983586,
+      "cote": 24.31,
+      "valeur": 0.4785864961334909
+     },
+     {
+      "cle": "1N",
+      "libelle": "FC Porto ou match nul",
+      "p1": 0.9391778487810164,
+      "cote": 1.02,
+      "valeur": -0.0420385942433632
+     },
+     {
+      "cle": "N2",
+      "libelle": "Match nul ou N. Madeira",
+      "p1": 0.20211637647288794,
+      "cote": 5.72,
+      "valeur": 0.15610567342491888
+     },
+     {
+      "cle": "12",
+      "libelle": "FC Porto ou N. Madeira (pas de nul)",
+      "p1": 0.8587057747460957,
+      "cote": 1.06,
+      "valeur": -0.0897718787691385
+     },
+     {
+      "cle": "o15+",
+      "libelle": "Plus de 1,5 but",
+      "p1": 0.7969732963605949,
+      "cote": 1.09,
+      "valeur": -0.13129910696695146
+     },
+     {
+      "cle": "o15-",
+      "libelle": "Moins de 1,5 but",
+      "p1": 0.20302670363940511,
+      "cote": 6.89,
+      "valeur": 0.3988539880755011
+     },
+     {
+      "cle": "o25+",
+      "libelle": "Plus de 2,5 buts",
+      "p1": 0.5710170650340479,
+      "cote": 1.34,
+      "valeur": -0.23483713285437569
+     },
+     {
+      "cle": "o25-",
+      "libelle": "Moins de 2,5 buts",
+      "p1": 0.4289829349659521,
+      "cote": 3.21,
+      "valeur": 0.3770352212407062
+     },
+     {
+      "cle": "o35+",
+      "libelle": "Plus de 3,5 buts",
+      "p1": 0.3469997155257812,
+      "cote": 1.86,
+      "valeur": -0.35458052912204696
+     },
+     {
+      "cle": "o35-",
+      "libelle": "Moins de 3,5 buts",
+      "p1": 0.6530002844742189,
+      "cote": 1.91,
+      "valeur": 0.247230543345758
+     },
+     {
+      "cle": "btts+",
+      "libelle": "Les deux équipes marquent",
+      "p1": 0.3735468830053767,
+      "cote": 2.38,
+      "valeur": -0.11095841844720356
+     },
+     {
+      "cle": "btts-",
+      "libelle": "Au moins une équipe ne marque pas",
+      "p1": 0.6264531169946232,
+      "cote": 1.56,
+      "valeur": -0.022733137488387678
+     }
+    ],
+    "cotes_disponibles": 14
+   },
+   "cotes_au_gel": {
+    "1": 1.09,
+    "N": 10.91,
+    "2": 24.31,
+    "1N": 1.02,
+    "N2": 5.72,
+    "12": 1.06,
+    "o15+": 1.09,
+    "o15-": 6.89,
+    "o25+": 1.34,
+    "o25-": 3.21,
+    "o35+": 1.86,
+    "o35-": 1.91,
+    "btts+": 2.38,
+    "btts-": 1.56
+   },
+   "derniers_matchs": {
+    "dom": [
+     {
+      "date": "2026-12-13",
+      "adversaire": "Estrela",
+      "marques": 3,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-29",
+      "adversaire": "Sp Lisbon",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-31",
+      "adversaire": "Estoril",
+      "marques": 4,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-20",
+      "adversaire": "Benfica",
+      "marques": 3,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-04",
+      "adversaire": "Moreirense",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Arouca",
+      "marques": 2,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-09",
+      "adversaire": "Alverca",
+      "marques": 2,
+      "encaisses": 0
+     }
+    ],
+    "ext": [
+     {
+      "date": "2026-12-13",
+      "adversaire": "Casa Pia",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-11-27",
+      "adversaire": "Maritimo",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-11-01",
+      "adversaire": "Arouca",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-11",
+      "adversaire": "Rio Ave",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-09-05",
+      "adversaire": "Sp Lisbon",
+      "marques": 0,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-08-23",
+      "adversaire": "Guimaraes",
+      "marques": 0,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-10",
+      "adversaire": "Santa Clara",
+      "marques": 2,
+      "encaisses": 2
+     }
+    ],
+    "dom_ext": [
+     {
+      "date": "2026-12-21",
+      "adversaire": "Famalicao",
+      "marques": 4,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-12-05",
+      "adversaire": "Santa Clara",
+      "marques": 2,
+      "encaisses": 2
+     },
+     {
+      "date": "2026-11-08",
+      "adversaire": "Guimaraes",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-10-24",
+      "adversaire": "Gil Vicente",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-10",
+      "adversaire": "Maritimo",
+      "marques": 2,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Casa Pia",
+      "marques": 4,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-08-29",
+      "adversaire": "Academico Viseu",
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-08-15",
+      "adversaire": "Rio Ave",
+      "marques": 2,
+      "encaisses": 0
+     }
+    ],
+    "ext_dom": [
+     {
+      "date": "2026-12-20",
+      "adversaire": "Moreirense",
+      "marques": 1,
+      "encaisses": 1
+     },
+     {
+      "date": "2026-12-05",
+      "adversaire": "Benfica",
+      "marques": 0,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-11-08",
+      "adversaire": "Academico Viseu",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-10-25",
+      "adversaire": "Sp Braga",
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2026-09-19",
+      "adversaire": "Famalicao",
+      "marques": 0,
+      "encaisses": 4
+     },
+     {
+      "date": "2026-09-12",
+      "adversaire": "Alverca",
+      "marques": 1,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-30",
+      "adversaire": "Estrela",
+      "marques": 2,
+      "encaisses": 3
+     },
+     {
+      "date": "2026-08-16",
+      "adversaire": "Estoril",
+      "marques": 2,
+      "encaisses": 0
+     }
+    ],
+    "h2h": [
+     {
+      "date": "2026-02-15",
+      "domicile": false,
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2025-09-13",
+      "domicile": true,
+      "marques": 1,
+      "encaisses": 0
+     },
+     {
+      "date": "2025-05-17",
+      "domicile": true,
+      "marques": 3,
+      "encaisses": 0
+     },
+     {
+      "date": "2025-01-12",
+      "domicile": false,
+      "marques": 0,
+      "encaisses": 2
+     }
+    ]
    },
    "statut": "a_venir",
    "resultat": null,
