@@ -14,7 +14,8 @@ from pathlib import Path
 DECISIONS = {"CONFIRMER": "RETENU", "AMÉLIORER": "NON RETENU", "REFUSER": "NON RETENU"}
 POINTS = ("STATISTIQUES", "DOMICILE ET EXTÉRIEUR", "CONFRONTATIONS", "ABSENCES", "ACTUALITÉ", "COTE")
 AVIS = ("SOUTIENT", "CONTREDIT", "NEUTRE", "INTROUVABLE")
-AUDIT = re.compile(r"^\W*AUDIT\s*\|\s*([^|\n]+?)\s*\|\s*(SOUTIENT|CONTREDIT|NEUTRE|INTROUVABLE)\b[^|\n]*\|\s*([^\n]+)", re.M | re.I)
+MEME_SENS = {"FAVORABLE": "SOUTIENT", "DÉFAVORABLE": "CONTREDIT", "INDÉTERMINÉ": "INTROUVABLE", "INDÉTERMINÉE": "INTROUVABLE"}     # mots que Gemini reprend du bilan des absences
+AUDIT = re.compile(r"^\W*AUDIT\s*\|\s*([^|\n]+?)\s*\|\s*(SOUTIENT|CONTREDIT|NEUTRE|INTROUVABLE|FAVORABLE|DÉFAVORABLE|INDÉTERMINÉE?)\b[^|\n]*\|\s*([^\n]+)", re.M | re.I)
 
 
 def _n(v, d=2) -> str:
@@ -87,7 +88,7 @@ def lire_audit(detail: str) -> list[dict]:
     for point, avis, preuve in AUDIT.findall(detail or ""):
         p = next((k for k in POINTS if point.upper().replace("É", "E").startswith(k.replace("É", "E")[:6])), None)
         if p and p not in R:
-            R[p] = {"point": p, "avis": avis.upper(), "preuve": preuve.strip(" |")}
+            R[p] = {"point": p, "avis": MEME_SENS.get(avis.upper(), avis.upper()), "preuve": preuve.strip(" |")}
     return [R[p] for p in POINTS if p in R]
 
 

@@ -324,11 +324,13 @@ def absences(x: dict, detail: str, final: dict | None, catalogue: dict | None) -
     J, contradictions = [], []
     for l in re.findall(r"^\W*ABSENT\s*\|(.+)$", detail, re.M):
         c = [t.strip() for t in l.split("|")]
-        if len(c) < 9 or not (impact := impact_lu(c[8])):
+        k = next((k for k in (8, 7) if len(c) > k and impact_lu(c[k])), None)     # Gemini oublie parfois la case « impact sur le match »
+        if k is None:
             continue
-        equipe, joueur, poste, stats, statut, etat, remplacant, match = c[:8]
-        j = {"equipe": equipe, "joueur": joueur, "poste": poste, "stats": stats, "statut": statut, "confirmation": etat, "remplacant": remplacant, "impact_match": match,
-             "impact_pari": impact, "pourquoi": " ".join(c[9:]) or None}
+        impact = impact_lu(c[k])
+        equipe, joueur, poste, stats, statut, etat, remplacant = c[:7]
+        j = {"equipe": equipe, "joueur": joueur, "poste": poste, "stats": stats, "statut": statut, "confirmation": etat, "remplacant": remplacant, "impact_match": c[7] if k == 8 else None,
+             "impact_pari": impact, "pourquoi": " ".join(c[k + 1:]) or None}
         if impact in ("FAVORABLE", "DÉFAVORABLE") and not re.search(r"\d", stats):
             j["impact_pari"], j["note"] = "INDÉTERMINÉ", "aucune statistique trouvée"
         mots = lambda t: {w.lower() for w in re.findall(r"\w+", t)}

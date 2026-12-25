@@ -80,3 +80,10 @@ def test_bilan_compare_initial_et_final_une_seule_fois(tmp_path):
 def test_la_cote_seule_ne_suffit_pas_a_refuser():
     v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}])
     assert "ne suffit jamais, seule, à refuser" in v and "pas un deuxième moteur" in v and "n'est pas une preuve" in v
+
+
+def test_mots_voisins_et_case_oubliee_acceptes():
+    a = A.lire_audit("AUDIT | ABSENCES | INDÉTERMINÉ | rien\nAUDIT | COTE | DÉFAVORABLE | 80 %\nAUDIT | STATISTIQUES | PEUT-ÊTRE | x")
+    assert [(p["point"], p["avis"]) for p in a] == [("ABSENCES", "INTROUVABLE"), ("COTE", "CONTREDIT")]
+    court = P.absences(LISTE[0], "ABSENT | A | Jean Dupont | ailier | 3 buts | TITULAIRE | CONFIRMÉE | Luc Martin | NEUTRE | peu\nBilan des absences : NEUTRE, rien.", None, None)
+    assert court["joueurs"][0]["impact_pari"] == "NEUTRE" and court["joueurs"][0]["impact_match"] is None and court["joueurs"][0]["pourquoi"] == "peu"
