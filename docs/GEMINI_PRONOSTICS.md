@@ -11,3 +11,16 @@ Demande : « fournir une liste pareille [un coupon] à l'IA de Google pour qu'il
 - Navigateur invité : ni compte Google, ni API ; si Google demande une connexion ou un contrôle, la session s'arrête.
 - Aucun moteur, règle ni ticket ne lit ces données. L'ancien bloc Gemini d'Analyse Verdict est retiré (remplacé par cette page).
 - **Contrôle sur les vrais matchs** (Patrick, 25/12/2026 : « ajoute ce contrôle ») : Gemini raisonne, Python compte. Pour chaque pari final, passages réels des deux équipes à leur lieu ; SOLIDE = verdict « TIENT » d'ARCHETYPE et remplacement pas moins bon que le pari d'origine, sinon FRAGILE (aucun nouveau seuil). Refait à chaque session, figé au coup d'envoi.
+
+## Ce qu'on donne à Gemini : essai du 25/12/2026
+
+Idée de Patrick : Gemini doit comprendre le système avant de juger. 20 matchs, 2 passages par méthode (40 réponses) :
+
+| Donné à Gemini | Réponses complètes | Paris solides | Remplacements moins bons |
+|---|---|---|---|
+| Liste seule | 40/40 | 17/40 | 11 |
+| Liste + code source | 18/40 | 13/18 | 2 |
+| **Liste + règle + vrais passages** | **40/40** | **31/40** | **1** |
+| Liste + code source + passages | 0/40 | – | – |
+
+Au-delà d'environ 32 000 caractères, la fenêtre invité coupe la question : le code source ne tient pas. Méthode retenue : la règle en français et les passages réels de chaque marché (`METHODE = 2`). Les analyses de l'ancienne méthode sont refaites avant le coup d'envoi ; dans le journal, la dernière ligne d'un match fait foi. « Solide » mesure l'accord avec les vrais matchs passés, pas encore les résultats à venir.

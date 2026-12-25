@@ -31,9 +31,10 @@ def test_un_pari_par_match_jamais_ne_tient_pas_ni_petite_cote():
 
 
 def test_match_complet_jamais_refait_incomplet_refait_trois_fois_au_plus():
-    page = {"matchs": [match(i, [NUL]) for i in "abc"]}
-    anciens = [{"match_id": "a", "statut": "COMPLET", "essais": 1}, {"match_id": "b", "statut": "INCOMPLET", "essais": 3}, {"match_id": "c", "statut": "INCOMPLET", "essais": 1}]
-    assert [x["match_id"] for x in P.selection(page, anciens, MAINTENANT)] == ["c"]
+    page = {"matchs": [match(i, [NUL]) for i in "abcd"]}
+    anciens = [{"match_id": "a", "statut": "COMPLET", "essais": 1, "methode": P.METHODE}, {"match_id": "b", "statut": "INCOMPLET", "essais": 3, "methode": P.METHODE},
+                {"match_id": "c", "statut": "INCOMPLET", "essais": 1, "methode": P.METHODE}, {"match_id": "d", "statut": "COMPLET", "essais": 1}]
+    assert [x["match_id"] for x in P.selection(page, anciens, MAINTENANT)] == ["c", "d"]      # d : ancienne méthode, refait
 
 
 def test_la_cote_du_remplacement_vient_d_archetype():
@@ -109,3 +110,10 @@ def test_controle_trois_cas_fragiles():
 def test_controle_fige_au_coup_d_envoi_et_non_verifiable_sans_match():
     assert _controle(NUL, "TIENT", [(1, 0)], [(0, 1)], ko="2026-12-25T05:00:00Z") is None
     assert _controle(NUL, "TIENT", [], [])["etat"] == "NON VÉRIFIABLE"
+
+
+def test_les_vrais_passages_sont_donnes_a_gemini():
+    m = match("p", [NUL], derniers_matchs={"dom": [{"marques": 1, "encaisses": 1}, {"marques": 2, "encaisses": 0}], "ext": [{"marques": 0, "encaisses": 3}]})
+    cat = {"12": lambda h, a: h != a, "total_moins_3.5": lambda h, a: h + a < 4}
+    q = P.construire_prompt(P.selection({"matchs": [m]}, [], MAINTENANT, None, cat))
+    assert "Pas de match nul [passé 1/2 dom, 1/1 ext] | cote BetPawa 1.4" in q and "R1 = Moins de 3,5 buts [passé 2/2 dom, 1/1 ext] (1.3)" in q

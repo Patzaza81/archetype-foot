@@ -22,6 +22,7 @@ CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs jou
 JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne par match, écrite avant le coup d'envoi
 TAILLE_LISTE = 10                        # matchs par liste
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
+METHODE = 2                              # 2 = règles et vrais passages donnés à Gemini (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
 ATTENTE_LISTE = 480                      # secondes laissées à Gemini pour écrire l'analyse d'une liste
 REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
@@ -32,6 +33,14 @@ LIGNE = re.compile(r"M(\d{1,2})\s*\|\s*(NON\s+RETENU|RETENU)\s*\|\s*([A-Z]\d{0,2
 
 def utc() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
+
+
+def passages(m: dict, marche: str, catalogue: dict | None) -> dict | None:
+    """Combien de fois le pari serait passé dans les vrais matchs : l'un à domicile, l'autre à l'extérieur."""
+    g, d = (catalogue or {}).get(marche), m.get("derniers_matchs") or {}
+    dom = [bool(g(x["marques"], x["encaisses"])) for x in d.get("dom") or []] if g else []
+    ext = [bool(g(x["encaisses"], x["marques"])) for x in d.get("ext") or []] if g else []
+    return {"dom": [sum(dom), len(dom)], "ext": [sum(ext), len(ext)], "taux": round(sum(dom + ext) / len(dom + ext), 4)} if dom and ext else None
 
 
 def pari_du_match(m: dict) -> dict | None:
@@ -57,7 +66,7 @@ def scores_recents(m: dict, cote: str) -> list[str]:
     return [f"{x['marques']}-{x['encaisses']}" for x in ((m.get("derniers_matchs") or {}).get(cote) or [])[:5]]
 
 
-def selection(page: dict, anciens: list[dict], maintenant: dt.datetime, classements: dict | None = None) -> list[dict]:
+def selection(page: dict, anciens: list[dict], maintenant: dt.datetime, classements: dict | None = None, catalogue: dict | None = None) -> list[dict]:
     """Matchs à donner à Gemini : à venir, avec un pari Catégories, pas encore analysés ; le plus proche d'abord."""
     deja = {r["match_id"]: r for r in anciens}
     S = []
@@ -66,30 +75,37 @@ def selection(page: dict, anciens: list[dict], maintenant: dt.datetime, classeme
         if m.get("statut") != "a_venir" or not m.get("match_id") or ko is None or ko <= maintenant:
             continue
         r = deja.get(m["match_id"])
-        if r and (r["statut"] == "COMPLET" or r.get("essais", 0) >= ESSAIS_MAX):
+        if r and r.get("methode") == METHODE and (r["statut"] == "COMPLET" or r.get("essais", 0) >= ESSAIS_MAX):
             continue
         pari = pari_du_match(m)
         if pari:
+            R = [{**p, "passages": passages(m, p["marche"], catalogue)} for p in remplacements(m, pari)]
             S.append({"match_id": m["match_id"], "date": m.get("date"), "coup_d_envoi_utc": m["coup_d_envoi_utc"],
                       "competition": " ".join(str(m.get("competition") or "").split()), "domicile": m["domicile"], "exterieur": m["exterieur"],
-                      "pari": {k: pari.get(k) for k in ("marche", "libelle", "cote")}, "remplacements": remplacements(m, pari),
+                      "pari": {**{k: pari.get(k) for k in ("marche", "libelle", "cote")}, "passages": passages(m, pari["marche"], catalogue)}, "remplacements": R,
                       "classement": {k: c[k] for k in ("dom", "ext") if (c := (classements or {}).get(m["match_id"]) or {}).get(k)},
                       "recents": {k: scores_recents(m, k) for k in ("dom", "ext")},
-                      "essais": (r or {}).get("essais", 0)})
+                      "essais": r.get("essais", 0) if r and r.get("methode") == METHODE else 0})
     return sorted(S, key=lambda x: (x["coup_d_envoi_utc"], x["match_id"]))
 
 
 def construire_prompt(liste: list[dict]) -> str:
+    def nom(p: dict) -> str:
+        c = p.get("passages")
+        return p["libelle"] + (f" [passé {c['dom'][0]}/{c['dom'][1]} dom, {c['ext'][0]}/{c['ext'][1]} ext]" if c else "")
+
     L = []
     for i, x in enumerate(liste, 1):
         cl = " ; ".join(f"{x[e]} {c[0]}e avec {c[1]} points en {c[2]} matchs" for k, e in (("dom", "domicile"), ("ext", "exterieur")) if (c := x["classement"].get(k)))
         rec = " ; ".join(f"{x[e]} {lieu} : {', '.join(x['recents'][k])}" for k, e, lieu in (("dom", "domicile", "à domicile"), ("ext", "exterieur", "à l'extérieur")) if x["recents"].get(k))
-        choix = " ; ".join(f"R{j} = {p['libelle']} ({p['cote']})" for j, p in enumerate(x["remplacements"], 1)) or "aucun"
+        choix = " ; ".join(f"R{j} = {nom(p)} ({p['cote']})" for j, p in enumerate(x["remplacements"], 1)) or "aucun"
         L.append(f"M{i}. {x['domicile']} – {x['exterieur']} | {x['competition']} | coup d'envoi {x['coup_d_envoi_utc']} (UTC)\n"
                  + (f"   Classement vérifié : {cl}\n" if cl else "") + (f"   Derniers scores vérifiés (buts de l'équipe d'abord) : {rec}\n" if rec else "") +
-                 f"   Pari proposé : {x['pari']['libelle']} | cote BetPawa {x['pari']['cote']}\n   Remplacements possibles : {choix}")
+                 f"   Pari proposé : {nom(x['pari'])} | cote BetPawa {x['pari']['cote']}\n   Remplacements possibles : {choix}")
     n = len(liste)
     return f"""Voici une liste de {n} matchs de football à venir, chacun avec un pari proposé et sa cote BetPawa.
+
+Règle d'ARCHETYPE : un pari tient si, dans les matchs déjà joués cette saison, il serait passé plus d'une fois sur deux chez l'équipe à domicile ET chez l'équipe à l'extérieur. Les passages réels sont donnés à côté de chaque pari et de chaque remplacement (dom = l'équipe à domicile, ext = l'équipe à l'extérieur). Ne choisis pas un remplacement passé moins souvent que le pari proposé, sauf information précise et sourcée (absence, suspension, enjeu) : cite-la alors dans la raison.
 
 {chr(10).join(L)}
 
@@ -157,7 +173,7 @@ def juger(x: dict, lu: dict, liens: list[dict]) -> dict:
         manques.append("sources")
     return {**{k: v for k, v in x.items() if k not in ("remplacements", "recents")}, "statut": "INCOMPLET" if manques else "COMPLET", "manques": manques,
             "verdict": verdict, "raison": lu.get("raison"), "pronostic": final, "analyse": detail, "sources": urls[:12],
-            "essais": x["essais"] + 1, "analyse_le": utc().isoformat(timespec="seconds")}
+            "essais": x["essais"] + 1, "methode": METHODE, "analyse_le": utc().isoformat(timespec="seconds")}
 
 
 def resultats(fiches: list[dict], page: dict, catalogue: dict) -> None:
@@ -180,24 +196,18 @@ def controler(fiches: list[dict], page: dict, catalogue: dict, maintenant: dt.da
     le pari d'origine quand Gemini l'a remplacé. Refait à chaque session jusqu'au coup d'envoi, puis figé."""
     M = {m.get("match_id"): m for m in page.get("matchs", [])}
 
-    def passages(m: dict, marche: str) -> dict | None:
-        g, d = catalogue.get(marche), m.get("derniers_matchs") or {}
-        dom = [bool(g(x["marques"], x["encaisses"])) for x in d.get("dom") or []] if g else []
-        ext = [bool(g(x["encaisses"], x["marques"])) for x in d.get("ext") or []] if g else []
-        return {"dom": [sum(dom), len(dom)], "ext": [sum(ext), len(ext)], "taux": round(sum(dom + ext) / len(dom + ext), 4)} if dom and ext else None
-
     for f in fiches:
         m, p = M.get(f["match_id"]), f.get("pronostic")
         if not m or not p or f["statut"] != "COMPLET" or G.date_utc(f["coup_d_envoi_utc"]) <= maintenant:
             continue
-        c = passages(m, p["marche"])
+        c = passages(m, p["marche"], catalogue)
         if not c:
             f["controle"] = {"etat": "NON VÉRIFIABLE"}
             continue
         publies = [q for l in (m.get("paris") or {}).values() for q in l or []] + G.extraire_marches_categories(m)
         verdict = next((q.get("verdict") for q in publies if q.get("marche") == p["marche"]), None)
         c["etat"] = "SOLIDE" if verdict == "TIENT" else "FRAGILE"      # réserve, ou marché qu'ARCHETYPE ne publie plus
-        avant = passages(m, f["pari"]["marche"]) if p["marche"] != f["pari"]["marche"] else None
+        avant = passages(m, f["pari"]["marche"], catalogue) if p["marche"] != f["pari"]["marche"] else None
         if avant:
             c["origine"] = {"dom": avant["dom"], "ext": avant["ext"], "taux": avant["taux"]}
             c["moins_bon"] = c["taux"] < avant["taux"]
@@ -250,7 +260,7 @@ def main() -> int:
         raise SystemExit("page_verif.json absent ou illisible")
     from verif_pronostic import CATALOGUE
     maintenant, ancien = utc(), G.charger(SORTIE).get("matchs", [])
-    a_faire = selection(page, ancien, maintenant, G.charger(CLASSEMENTS).get("matchs"))
+    a_faire = selection(page, ancien, maintenant, G.charger(CLASSEMENTS).get("matchs"), CATALOGUE)
     # une liste ne mélange pas deux jours
     listes, jour = [], None
     for x in a_faire:
