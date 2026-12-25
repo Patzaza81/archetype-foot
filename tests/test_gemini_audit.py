@@ -75,3 +75,8 @@ def test_bilan_compare_initial_et_final_une_seule_fois(tmp_path):
         b = A.bilan(c, F, 10)
         assert b["total"] == {"matchs": 3, "initiaux_gagnes": 1, "finaux": 2, "finaux_gagnes": 2} and b["REFUSER"]["finaux"] == 0
     assert len([json.loads(l) for l in c.read_text().splitlines()]) == 3
+
+
+def test_la_cote_seule_ne_suffit_pas_a_refuser():
+    v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}])
+    assert "ne suffit jamais, seule, à refuser" in v and "pas un deuxième moteur" in v and "n'est pas une preuve" in v

@@ -187,7 +187,7 @@ CONFIRMER : le pronostic initial est suffisamment soutenu.
 AMÉLIORER : un des autres marchés disponibles ci-dessus est mieux soutenu par les données ET par ton enquête. Une cote plus haute n'est pas une raison.
 REFUSER : les éléments le contredisent ou ne permettent pas de le soutenir. Ne le remplace pas artificiellement : le code est alors AUCUN.
 
-Règles : reprends les chiffres du dossier ARCHETYPE tels quels, ne les remplace jamais par une estimation. N'invente aucune statistique, absence ou source. Sépare ce qui est vérifié, ce qui est ton estimation et ce qui est introuvable. L'accord de plusieurs calculs d'ARCHETYPE (Catégories, Robustes) n'est pas une preuve : ils utilisent les mêmes matchs. Aucun marché hors de la liste. Peu de matchs = preuve faible, dis-le.
+Règles : reprends les chiffres du dossier ARCHETYPE tels quels, ne les remplace jamais par une estimation. N'invente aucune statistique, absence ou source. Sépare ce qui est vérifié, ce qui est ton estimation et ce qui est introuvable. L'accord de plusieurs calculs d'ARCHETYPE (Catégories, Robustes) n'est pas une preuve : ils utilisent les mêmes matchs. Aucun marché hors de la liste. Peu de matchs = preuve faible, dis-le. Le but est le taux de réussite, pas de battre BetPawa : une cote sans marge ne suffit jamais, seule, à refuser un pronostic.
 
 """ + CONSIGNE_ABSENTS + fiches + f"""Réponds en français, dans cet ordre exact : l'audit d'abord, les décisions à la fin.
 
