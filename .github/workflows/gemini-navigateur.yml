@@ -16,9 +16,9 @@ on:
   workflow_dispatch:
     inputs:
       listes:
-        description: "Nombre de listes (10 matchs chacune) données à Gemini"
+        description: "Nombre de listes (5 matchs chacune) données à Gemini"
         required: false
-        default: "8"
+        default: "16"
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ concurrency:
 jobs:
   gemini:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v5
         with:
@@ -49,7 +49,7 @@ jobs:
         run: python -m pytest tests/test_gemini_navigateur.py tests/test_gemini_pronostics.py tests/test_gemini_contexte.py -q
       - name: Ouvrir Gemini dans Chromium invité et analyser
         env:
-          LISTES: ${{ github.event.inputs.listes || '8' }}
+          LISTES: ${{ github.event.inputs.listes || '16' }}
         run: xvfb-run -a python -m renseignements.gemini_pronostics --listes "$LISTES"
       - name: Publier la vidéo et les captures du navigateur
         if: always()

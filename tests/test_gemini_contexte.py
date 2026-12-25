@@ -10,7 +10,7 @@ import inspect  # noqa: E402
 
 LISTE = [{"match_id": "1", "date": "2026-12-26", "coup_d_envoi_utc": "2026-12-26T15:00:00Z", "competition": "Ligue", "domicile": "A", "exterieur": "B", "classement": {}, "recents": {},
           "pari": {"marche": "12", "libelle": "Pas de match nul", "cote": 1.3}, "remplacements": [], "essais": 0}]
-DETAIL = "CODE : verif_pronostic.py, constat.\nDONNÉES : passé 7 fois sur 8.\nGOOGLE :\nAbsents : " + "Untel, blessé. " * 15 + "\nConfrontations : 12/03/2026, A 1-0 B.\nStyle de jeu : A défend en bloc bas, B garde la possession.\nEffet sur le pari : A joue bas et B manque de buteurs, donc peu de buts attendus.\nSources : https://exemple.com/a"
+DETAIL = "CODE : verif_pronostic.py, constat.\nDONNÉES : passé 7 fois sur 8.\nGOOGLE :\nAbsents : " + "Untel, blessé. " * 15 + "\nConfrontations : 12/03/2026, A 1-0 B.\nStyle de jeu : A défend en bloc bas, B garde la possession.\nImpact des absences :\nABSENT | A | Jean Dupont | avant-centre | 9 buts en 14 titularisations | TITULAIRE | CONFIRMÉE | Luc Martin, 1 but en 8 matchs | A marque moins | NEUTRE | le pari ne dépend pas de A seul\nBilan des absences : NEUTRE. A perd son buteur, sans effet net.\nEffet sur le pari : A joue bas et B manque de buteurs, donc peu de buts attendus.\nSources : https://exemple.com/a"
 
 
 def test_le_vrai_code_est_transmis_avec_sa_version():
@@ -55,7 +55,7 @@ def test_l_enquete_ne_parle_ni_de_pari_ni_de_cote():
 
 
 STYLE = "la manière de jouer de chaque équipe (système, pressing ou bloc bas, possession ou contre-attaque)"
-ENQUETE = ("Absents : A : Jean Dupont (genou, 24/12/2026) ; B : Paul Durand (suspendu).\nStyle de jeu : A joue en bloc bas et contre-attaque, B garde le ballon et presse haut.\nForme et enjeu : bonne.\n"
+ENQUETE = ("Absents : A : Jean Dupont (genou, 24/12/2026) ; B : Paul Durand (suspendu).\nImportance des absents : Jean Dupont, avant-centre, 9 buts en 14 titularisations ; Paul Durand, 12 matchs.\nStyle de jeu : A joue en bloc bas et contre-attaque, B garde le ballon et presse haut.\nForme et enjeu : bonne.\n"
            "Confrontations : 12/03/2026 A 1-0 B ; 02/11/2025 B 2-2 A ; 14/04/2025 A 0-0 B ; 20/10/2024 B 3-1 A ; 05/05/2024 A 1-1 B\nActualités récentes : rien.\nSources : https://club.com/news")
 
 
@@ -73,6 +73,8 @@ def test_ce_qui_manque_dans_l_enquete_est_redemande():
     bilan = ENQUETE.replace(P.rubrique(ENQUETE, "Confrontations"), "4 victoires de A sur les 24-25 décembre 2025, saison 2025-26")
     assert P.lacunes(x, bilan) == ["la date et le score des 5 dernières confrontations"]
     assert P.lacunes(x, ENQUETE.replace("Jean Dupont (genou, 24/12/2026)", "six joueurs absents")) == ["le nom de chaque absent, équipe par équipe"]
+    stats = P.lacunes(x, ENQUETE.replace("9 buts en 14 titularisations", "bon joueur"))
+    assert len(stats) == 1 and "Jean Dupont, Paul Durand" in stats[0]
     assert P.lacunes(x, ENQUETE.replace("Style de jeu", "Tactique")) == [STYLE]
     assert P.lacunes(x, ENQUETE.replace(P.rubrique(ENQUETE, "Absents"), "A : non trouvé ; B : non trouvé.")) == ["le nom de chaque absent, équipe par équipe"]
     assert len(P.lacunes(x, "")) == 3
@@ -98,3 +100,39 @@ def test_verdict_refuse_si_les_trois_exigences_manquent():
 def test_un_classement_n_est_pas_un_style_de_jeu(style, manque):
     e = ENQUETE.replace(P.rubrique(ENQUETE, "Style de jeu"), style)
     assert (STYLE in P.lacunes(LISTE[0], e)) is manque
+
+
+ABSENT = "ABSENT | A | Jean Dupont | {poste} | {stats} | TITULAIRE | CONFIRMÉE | Luc Martin | A change | {impact} | parce que\nBilan des absences : {impact}. Explication.\n"
+
+
+@pytest.mark.parametrize("marche,poste,impact,contredit", [
+    ("total_moins_3.5", "avant-centre", "FAVORABLE", False), ("1", "avant-centre", "DÉFAVORABLE", False), ("total_plus_1.5", "gardien", "FAVORABLE", False), ("1N&total_moins_4.5", "ailier", "FAVORABLE", False),
+    ("1", "avant-centre", "FAVORABLE", True), ("1N&total_plus_1.5", "attaquant", "FAVORABLE", True), ("total_moins_3.5", "gardien", "FAVORABLE", True), ("total_moins_3.5", "buteur", "DÉFAVORABLE", True)])
+def test_un_impact_illogique_est_repere(marche, poste, impact, contredit):
+    a = P.absences(LISTE[0], ABSENT.format(poste=poste, stats="9 buts en 14 matchs", impact=impact), {"marche": marche}, verif_pronostic.CATALOGUE)
+    assert bool(a["contradictions"]) is contredit
+    assert a["bilan"] == ("INDÉTERMINÉ" if contredit else impact)
+
+
+def test_sans_chiffre_l_impact_reste_indetermine():
+    for impact in ("FAVORABLE", "DÉFAVORABLE"):
+        a = P.absences(LISTE[0], ABSENT.format(poste="milieu", stats="non trouvé", impact=impact), {"marche": "1"}, verif_pronostic.CATALOGUE)
+        assert a["bilan"] == a["joueurs"][0]["impact_pari"] == "INDÉTERMINÉ" and "aucune statistique" in a["joueurs"][0]["note"]
+    assert P.absences(LISTE[0], "ABSENT | aucun\nBilan des absences : NEUTRE, rien.", None, None) == {"joueurs": [], "bilan": "NEUTRE", "explication": "rien.", "contradictions": [], "aucun": True}
+
+
+def test_contradiction_redemandee_puis_marquee_indeterminee():
+    x = {**LISTE[0], "pari": {"marche": "1", "libelle": "A gagne", "cote": 1.5}}
+    d = DETAIL.replace("NEUTRE", "FAVORABLE")
+    lu = P.decouper("MATCH M1\n" + d + "\nVERDICTS\nM1 | RETENU | A | absents connus", 1)[1]
+    assert "VERDICTS" not in lu["detail"] and lu["verdict"] == "RETENU"
+    assert P.juger(x, lu, [], ENQUETE, verif_pronostic.CATALOGUE)["manques"] == ["absences contredites par le pari"]
+    f = P.juger({**x, "essais": P.ESSAIS_MAX - 1}, lu, [], ENQUETE, verif_pronostic.CATALOGUE)
+    assert f["statut"] == "COMPLET" and f["absences"]["bilan"] == "INDÉTERMINÉ"
+    assert juge(DETAIL.replace("Bilan des absences", "Avis"), ENQUETE)["manques"] == ["impact des absences"]
+
+
+def test_consigne_ne_pas_compter_deux_fois():
+    v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}])
+    assert "jamais deux fois" in v and "remplaçant probable" in v and v.index("Bilan des absences") < v.index("VERDICTS")
+    assert "Commence par le tableau" not in v

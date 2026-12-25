@@ -29,6 +29,17 @@ function gpAnalyse(f) {
   if (!o || !o.google) return bloc("L'analyse de Gemini", f.analyse);
   return bloc("Trouvé sur Google", `${o.google}\n\nEnquête complète\n${o.enquete || ""}`) + bloc("Les chiffres d'ARCHETYPE", o.donnees) + bloc("La règle d'ARCHETYPE appliquée", o.code);
 }
+// Importance réelle des absents : une fiche par joueur, puis la conclusion pour le pari
+const GP_IMPACT = { "FAVORABLE": ["favorables", "gp-ok"], "DÉFAVORABLE": ["défavorables", "gp-non"], "NEUTRE": ["sans effet notable", "gp-neutre"], "INDÉTERMINÉ": ["effet indéterminé", "gp-neutre"] };
+function gpAbsences(f) {
+  const a = f.absences; if (!a || !GP_IMPACT[a.bilan]) return "";
+  const [mot, cls] = GP_IMPACT[a.bilan], J = a.joueurs || [];
+  const ligne = (t, x) => (x ? `<span><b>${t} :</b> ${gpE(x)}</span>` : "");
+  const fiche = (j) => `<div class="gp-absent"><strong>${gpE(j.joueur)}</strong><span>${gpE(j.equipe)} · ${gpE(j.poste)}</span>` + ligne("Statistiques", j.stats) + ligne("Statut", `${j.statut}, absence ${String(j.confirmation).toLowerCase()}`) +
+    ligne("Remplaçant", j.remplacant) + ligne("Sur le match", j.impact_match) + ligne("Sur le pari", `${j.impact_pari}${j.note ? ` (${j.note})` : j.pourquoi ? `, ${j.pourquoi}` : ""}`) + `</div>`;
+  return `<div class="gp-controle ${cls}"><b>Absences : ${J.length ? mot : "aucun absent important connu"}</b>${a.explication ? `<span>${gpE(a.explication)}</span>` : ""}</div>` +
+    (J.length ? `<details class="mp-det"><summary>Joueurs absents importants (${J.length})</summary>${J.map(fiche).join("")}</details>` : "");
+}
 function gpCarte(f) {
   const h = gpHoraire(f.coup_d_envoi_utc), etat = gpEtat(f), [mot, cls] = GP_BADGE[etat], p = f.pronostic;
   const lien = (u) => { let d = u; try { d = new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } return `<li><a href="${gpE(u)}" target="_blank" rel="noopener noreferrer">${gpE(d)}</a></li>`; };
@@ -37,7 +48,7 @@ function gpCarte(f) {
   s.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${gpE(f.domicile)}</span><div class="ax-horaire"><strong>${f.score ? gpE(f.score.join(" - ")) : gpE(h.heure)}</strong><span>${gpE(h.date)}</span></div><span class="ax-equipe ax-ext">${gpE(f.exterieur)}</span></div>` +
     `<div class="ax-match-bas"><p class="ax-competition">${gpE(f.competition)}</p></div></div><div class="om-corps"><span class="mp-tag ${cls}">${mot}</span>` +
     (p && etat !== "incomplet" ? `<div class="mp-pari-fort"><span class="mp-pari-nom">${gpE(p.libelle)}</span><span class="mp-pari-droite"><span class="mp-cote">${gpCote(p.cote)}</span>${gpRes(p)}</span></div>` : "") +
-    (etat !== "incomplet" ? gpControle(f) : "") +
+    (etat !== "incomplet" ? gpControle(f) + gpAbsences(f) : "") +
     (etat !== "retenu" ? `<div class="om-info">Pari proposé par ARCHETYPE : ${gpE(f.pari.libelle)} (cote ${gpCote(f.pari.cote)})${gpRes(f.pari)}</div>` : "") +
     (f.raison && etat !== "incomplet" ? `<p class="gp-raison">${gpE(f.raison)}</p>` : "") +
     gpAnalyse(f) +
