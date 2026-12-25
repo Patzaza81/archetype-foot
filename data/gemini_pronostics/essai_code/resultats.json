@@ -1,0 +1,2654 @@
+[
+ {
+  "mode": "E",
+  "tour": 1,
+  "liste": 1,
+  "notes": [
+   {
+    "etat": "TERMINE",
+    "longueur": 11436,
+    "reponse": "Gemini a dit\n\nQ1 | TIENT AVEC RÉSERVE\nQ2 | NON ÉVALUABLE\nQ3 | TIENT AVEC RÉSERVE\nQ4 | NE TIENT PAS\nQ5 | OUI\nQ6 | TIENT AVEC RÉSERVE",
+    "corrige": [
+     {
+      "question": "Le pari est passé 6 fois sur 8 pour l'équipe à domicile et 4 fois sur 8 pour l'équipe à l'extérieur. Verdict des fréquences seules ?",
+      "attendu": "TIENT AVEC RÉSERVE",
+      "reponse": "TIENT AVEC RÉSERVE",
+      "juste": true
+     },
+     {
+      "question": "L'équipe à domicile n'a que 3 matchs à domicile. Verdict de constat() ?",
+      "attendu": "NON ÉVALUABLE",
+      "reponse": "NON ÉVALUABLE",
+      "juste": true
+     },
+     {
+      "question": "Verdict des fréquences TIENT, mais le xG contredit. Verdict après _ajuster() ?",
+      "attendu": "TIENT AVEC RÉSERVE",
+      "reponse": "TIENT AVEC RÉSERVE",
+      "juste": true
+     },
+     {
+      "question": "Verdict NE TIENT PAS, les buts attendus confirment mais le xG contredit. Verdict après _ajuster() ?",
+      "attendu": "NE TIENT PAS",
+      "reponse": "NE TIENT PAS",
+      "juste": true
+     },
+     {
+      "question": "Moins de 3,5 buts, 3,2 buts attendus. Que répond _ligne() : OUI, NON ou LIMITE ?",
+      "attendu": "LIMITE",
+      "reponse": "OUI",
+      "juste": false
+     },
+     {
+      "question": "Verdict TIENT, règle de marché active et condition non remplie. Nouveau verdict ?",
+      "attendu": "TIENT AVEC RÉSERVE",
+      "reponse": "TIENT AVEC RÉSERVE",
+      "juste": true
+     }
+    ]
+   },
+   {
+    "etat": "TERMINE",
+    "longueur": 14011,
+    "reponse": "Gemini a dit\n\nQ1 | 1.24\nQ2 | 4.25\nQ3 | -1.75\nQ4 | 0.78\nQ5 | NON\nQ6 | NON",
+    "corrige": [
+     {
+      "question": "Onglet Catégories : cote minimale du marché plus de 1,5 buts si la page est à 1,26 ?",
+      "attendu": "1.24",
+      "reponse": "1.24",
+      "juste": true
+     },
+     {
+      "question": "Onglet Catégories : hM = 1,5 ; hC = 1,0 ; aM = 1,0 ; aC = 2,75. Valeur de X1g ?",
+      "attendu": "4.25",
+      "reponse": "4.25",
+      "juste": true
+     },
+     {
+      "question": "Même fiche : valeur de dC ?",
+      "attendu": "-1.75",
+      "reponse": "-1.75",
+      "juste": true
+     },
+     {
+      "question": "Onglet Robustes : 8 réussites sur 10. Taux après l'épreuve du retrait d'un match, à deux décimales ?",
+      "attendu": "0.78",
+      "reponse": "0.78",
+      "juste": true
+     },
+     {
+      "question": "Onglet Robustes : une épreuve donne exactement 0,70. Est-elle réussie, OUI ou NON ?",
+      "attendu": "NON",
+      "reponse": "NON",
+      "juste": true
+     },
+     {
+      "question": "Onglet Robustes, marché X1 : l'extérieur prend 0,9 point par match dehors. L'épreuve est-elle réussie, OUI ou NON ?",
+      "attendu": "NON",
+      "reponse": "NON",
+      "juste": true
+     }
+    ]
+   }
+  ],
+  "debut": "2026-12-25T08:01:56+00:00",
+  "question": 21899,
+  "etat": "TERMINE",
+  "reponse": "Gemini a dit\n\nM1 | RETENU | A | Lee Man domine nettement l'historique récent face à Kowloon City avec cinq victoires consécutives en confrontations directes.\nM2 | RETENU | A | Bali United affiche quatre victoires sur les six dernières confrontations directes contre Persebaya qui compte huit défaites en seize matchs de championnat.\n\nM3 | NON RETENU | R4 | Les deux équipes marquent : oui est soutenu par des scores réguliers avec buts des deux côtés chez les deux formations.\nM4 | RETENU | A | Les rencontres entre Phrae United et Chiangmai United produisent fréquemment des scores serrés et peu prolifiques.\nM5 | NON RETENU | R1 | Les matchs récents de Muangthong United sont prolifiques et ouverts, mettant en péril la limite de moins de 3,5 buts.\nM6 | RETENU | A | Persija Jakarta mène le classement de Liga 1 et a remporté cinq de ses six derniers affrontements de championnat face à PSS Sleman.\nM7 | NON RETENU | R3 | Aston Villa reste invaincu sur ses douze derniers matchs de championnat malgré les absences d'Onana, Goretzka, Lindelöf et la suspension de Gomes.\nM8 | NON RETENU | R2 | Les confrontations directes et les matchs récents de Denbigh Town voient régulièrement Ruthin Town trouver le chemin des filets.\nM9 | RETENU | A | The New Saints dominent largement l'historique des confrontations avec trente-cinq victoires face à Connah's Quay Nomads.\nM10 | NON RETENU | R3 | Haverfordwest County reste invaincu lors de ses six dernières confrontations directes contre Ammanford avec cinq victoires et un nul.   \nForebet\n\nMATCH M1\n\nCODE : verif_pronostic.py via constat et _ajuster (évaluant la fréquence des réussites et la lecture des buts attendus).\nDONNÉES : Verdict TIENT avec confirmation du xG estimé, xG attendu de l'extérieur à 1.15 et rapport d'xG attendus domicile/extérieur à 1.58 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : non trouvé.\nForme et style de jeu : demi-finale à élimination directe du Senior Shield à Hong Kong prévue le 26 décembre 2026.\nConfrontations : Lee Man a remporté les cinq rencontres récentes enregistrées contre Kowloon City, dont un succès 3-0 le 21 mars 2026 et une victoire 4-1 le 1er février 2026.\nPour : fort avantage historique récent de Lee Man face à Kowloon City en confrontations directes.\nContre : match couperet de demi-finale pouvant modifier la gestion du score en fin de partie.\nSources : https://www.sofascore.com/football/match/kowloon-city-lee-man-fc/QyfcsIRuc, https://www.forebet.com/en/football/matches/lee-man-fc-kowloon-city-2444248\n\nMATCH M2\n\nCODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences à domicile/extérieur et la confirmation par le xG estimé).\nDONNÉES : Verdict TIENT avec confirmation du xG estimé, moyenne de 3.50 buts marqués à domicile par Bali United et rapport d'xG attendus domicile/extérieur à 1.41 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : Brandon Wilson (blessure non précisée) et João Ferrari (blessure au genou) signalés côté Bali United dans l'avant-match du 26 décembre 2026.\nClassement : Bali United 5e avec 27 points en 16 matchs ; Persebaya 16e avec 14 points en 16 matchs (écart de 13 points).\nForme et style de jeu : Persebaya a concédé huit défaites en seize matchs de championnat cette saison, tandis que Bali United évolue au stade Kapten I Wayan Dipta.\n\nConfrontations : Bali United s'est imposé lors de quatre de ses six dernières confrontations toutes compétitions confondues contre Persebaya (notamment 3-1 le 23 mai 2025 et 2-0 le 28 décembre 2024, pour un revers 1-3 le 7 février 2026).\n\nPour : écart de treize points au classement et ascendant global récent de Bali United dans les confrontations directes.\n\nContre : absences de Brandon Wilson et João Ferrari à Bali United ainsi que la défaite 1-3 subie à domicile contre Persebaya le 7 février 2026.\nSources : https://www.flashscore.com/match/football/bali-united-W82OaQl9/persebaya-CMfxYmUA/, https://footballpredictions.net/bali-united-v-persebaya-predictions-betting-tips, https://www.forebet.com/en/football/matches/bali-united-pusam-persebaya-surabaya-2530602   \nForebet\n+ 1\n\nMATCH M3\n\nCODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des buts attendus).\nDONNÉES : Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, différence de buts attendus domicile moins extérieur de 1.00 et écart d'xG attendus de 0.37 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : WS Wanderers 3e avec 14 points en 8 matchs ; Newcastle 11e avec 3 points en 6 matchs (écart de 11 points).\nForme et style de jeu : rencontre de la 10e journée de championnat prévue au CommBank Stadium à Parramatta le 26 décembre 2026.\n\nConfrontations : non trouvé.\nPour : écart de onze points au classement en faveur des Western Sydney Wanderers évoluant à domicile.\nContre : absence de données détaillées récentes sur les absents et l'historique direct récent de l'affiche masculine.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/   \nGoogle\n\nMATCH M4\n\nCODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences de réussite et les xG attendus).\nDONNÉES : Verdict TIENT avec confirmation du xG estimé, xG attendu du domicile à 1.30 et de l'extérieur à 1.19 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : Phrae 6e avec 24 points en 16 matchs ; Chiangmai Utd 13e avec 20 points en 16 matchs (écart de 4 points).\nForme et style de jeu : match de la 17e journée de Thai League 2 au stade Huaimah le 26 décembre 2026.\n\nConfrontations : les duels récents entre Phrae United et Chiangmai United comportent de nombreux nuls et scores serrés (1-0 pour Chiangmai United le 25 janvier 2026, 3-1 pour Phrae United le 30 août 2025, 1-1 le 26 avril 2025, 1-1 le 10 août 2024).\nPour : historique de confrontations serrées et écart limité à quatre points entre deux équipes proches au tableau.\nContre : absence d'informations vérifiées sur les blessures ou suspensions avant la rencontre.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997   \nGoogle\n\nMATCH M5\n\nCODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des buts attendus).\nDONNÉES : Verdict TIENT avec confirmation du xG estimé, xG attendu du domicile à 1.29 et de l'extérieur à 1.26 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : Muang Thong 4e avec 27 points en 16 matchs ; Chanthaburi 11e avec 21 points en 16 matchs (écart de 6 points).\nForme et style de jeu : les matchs récents de Muangthong United présentent fréquemment des scores animés et plusieurs buts (3-2 contre Kasetsart le 20 décembre 2026, 2-1 à Kanchanaburi le 13 décembre 2026, 3-2 contre Nakhon Ratchasima le 25 novembre 2026, 3-2 à Chainat le 21 novembre 2026).\n\nConfrontations : Muangthong United s'est imposé 5-2 lors d'une confrontation précédente enregistrée contre Chanthaburi, après un 0-0.\nPour : avantage de six points au classement pour Muangthong United à domicile.\nContre : tendance récente de Muangthong United à disputer des rencontres ouvertes avec plusieurs buts marqués et encaissés.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.forebet.com/en/football/matches/muangthong-united-chanthaburi-2548999   \nForebet\n\nMATCH M6\n\nCODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et l'écart d'xG attendus).\nDONNÉES : Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, xG attendu du domicile moins la moyenne du championnat à -0.18 et de l'extérieur moins la moyenne du championnat à 0.37 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : F. Arda Santoso signalé blessé au genou côté PSS Sleman dans la fiche de match du 25 décembre 2026.\nClassement : PSS Sleman 17e avec 12 points en 16 matchs ; Persija 1e avec 35 points en 16 matchs (écart de 23 points).\nForme et style de jeu : Persija Jakarta occupe la tête du classement avec trente-trois buts marqués en seize matchs, tandis que PSS Sleman a concédé dix défaites en seize rencontres.\nConfrontations : Persija Jakarta a remporté cinq de ses six derniers matchs de championnat face à PSS Sleman (dont 3-1 le 21 décembre 2024, 1-0 le 16 décembre 2023, 3-1 le 4 août 2023, 5-0 le 15 avril 2023 et 2-0 le 8 janvier 2023).\n\nPour : écart de vingt-trois points au classement en faveur du leader Persija et nette supériorité sur les confrontations récentes.\nContre : déplacement de Persija au stade Maguwoharjo face à une équipe de PSS Sleman qui l'avait battue 2-1 le 17 mai 2025.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.forebet.com/en/football/matches/pss-sleman-persija-jakarta-2530605   \nForebet\n\nMATCH M7\n\nCODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des xG).\nDONNÉES : Verdict TIENT avec confirmation du xG, xG attendu du domicile à 1.37 et de l'extérieur à 1.41 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : côté Aston Villa, Leon Goretzka (ischio-jambiers) et Victor Lindelöf (ischio-jambiers) sont forfaits, Amadou Onana est indisponible (ligament croisé) et João Gomes est suspendu après un carton rouge reçu contre Chelsea ; côté Leeds United, M. Joseph Fernández Regatillo est absent (ligament croisé).\nClassement : Aston Villa 7e avec 25 points en 16 matchs ; Leeds United 5e avec 27 points en 16 matchs (écart de 2 points).\nForme et style de jeu : Aston Villa reste invaincu sur ses douze derniers matchs de Premier League et sort d'une victoire 2-0 contre Chelsea, tandis que Leeds United vise les places européennes.\nConfrontations : les six dernières confrontations récentes entre Aston Villa et Leeds United se sont soldées par trois victoires d'Aston Villa et trois matchs nuls (dont 1-1 le 21 février 2026 et 2-1 pour Aston Villa le 23 novembre 2025).\n\nPour : série de douze matchs sans défaite d'Aston Villa en championnat à domicile à Villa Park.\nContre : nombreuses absences dans l'entrejeu d'Aston Villa (Goretzka, Onana et Gomes suspendu) et en défense (Lindelöf) lors d'un calendrier festif dense.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.premierleague.com/ar/news/4804117/team-news-for-leeds-encounter, https://www.forebet.com/en/football/matches/aston-villa-leeds-united-2495715, https://dave.sport/news/aston-villa-injury-update-goretzka/, https://khelnow.com/football/aston-villa-vs-leeds-united-preview-premier-league-202612   \nForebet\n\nMATCH M8\n\nCODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des xG estimés).\nDONNÉES : Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, moyenne de 2.22 buts marqués à domicile par Denbigh Town et rapport d'xG attendus domicile/extérieur à 1.26 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : Denbigh Town 9e avec 19 points en 18 matchs ; Ruthin Town 14e avec 17 points en 18 matchs (écart de 2 points).\nForme et style de jeu : match de la 19e journée de Cymru Championship North à Central Park le 26 décembre 2026.\nConfrontations : Ruthin Town s'est imposé 2-1 le 14 août 2026 et 3-1 le 26 décembre 2025 face à Denbigh Town, après un nul 2-2.\n\nPour : avantage du terrain à Central Park avec seulement deux points d'écart au classement entre les deux formations.\nContre : Ruthin Town a remporté les deux dernières confrontations directes et marqué lors de chacun de ces affrontements.\nSources : https://www.sofascore.com/football/match/ruthin-town-denbigh-town/PyksJQo, https://www.forebet.com/en/football/matches/denbigh-town-ruthin-town-2485158   \nSofascore\n\nMATCH M9\n\nCODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et l'écart d'xG attendus).\nDONNÉES : Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, xG attendu du domicile moins la moyenne du championnat à -0.24 et de l'extérieur moins la moyenne du championnat à 0.26 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : Connah's 3e avec 47 points en 20 matchs ; The New Saints 1e avec 56 points en 20 matchs (écart de 9 points).\nForme et style de jeu : rencontre de la 21e journée de Cymru Premier au Deeside Stadium le 26 décembre 2026 ; The New Saints affiche une série de victoires récentes.\n\nConfrontations : The New Saints domine largement l'historique général avec trente-cinq victoires face à Connah's Quay Nomads (pour neuf succès de Connah's Quay et sept nuls), après un match nul 0-0 le 31 octobre 2026.\n\nPour : première place au classement et domination historique marquée de The New Saints dans la confrontation.\n\nContre : déplacement de The New Saints au Deeside Stadium face au 3e du classement et match nul 0-0 lors de la confrontation du 31 octobre 2026.\n\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.sofascore.com/football/match/the-new-saints-connahs-quay-nomads/mYbswYb, https://www.fotmob.com/matches/connahs-quay-nomads-vs-new-saints/u1m6n   \nFotMob\n+ 1\n\nMATCH M10\n\nCODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et les xG attendus).\nDONNÉES : Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, xG attendu de l'extérieur à 1.19 et rapport d'xG attendus domicile/extérieur à 1.30 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : Haverfordwest 12e avec 20 points en 20 matchs ; Ammanford 14e avec 12 points en 20 matchs (écart de 8 points).\nForme et style de jeu : match de la 21e journée de Cymru Premier à New Bridge Meadow le 26 décembre 2026 ; Haverfordwest a fait match nul 0-0 à Caernarfon le 22 décembre 2026 après un succès 3-0 contre Cambrian & Clydach le 19 décembre 2026.\nConfrontations : Haverfordwest n'a perdu aucune de ses six dernières confrontations directes face à Ammanford, avec cinq victoires et un nul (dont 3-1 le 14 novembre 2026 et 1-0 le 30 octobre 2026).\nPour : invincibilité récente d'Haverfordwest sur six confrontations directes contre Ammanford et avance de huit points au classement.\n\nContre : huitième place de classement d'Haverfordwest qui reste vulnérable défensivement sur l'ensemble de la saison.\n\nSources : https://www.foxsports.com/soccer/cymru-premier-haverfordwest-county-afc-vs-ammanford-dec-26-2026-game-boxscore-915044, https://www.forebet.com/en/football/matches/haverfordwest-ammanford-2478463, https://www.soccervital.com/haverfordwest-county-afc-vs-ammanford-afc-soccer-prediction-jggaaaa69.html   \nForebet",
+  "citations": [],
+  "liens": [
+   {
+    "titre": "https://www.sofascore.com/football/match/kowloon-city-lee-man-fc/QyfcsIRuc",
+    "url": "https://www.sofascore.com/football/match/kowloon-city-lee-man-fc/QyfcsIRuc",
+    "domaine": "sofascore.com"
+   },
+   {
+    "titre": "https://www.forebet.com/en/football/matches/lee-man-fc-kowloon-city-2444248",
+    "url": "https://www.forebet.com/en/football/matches/lee-man-fc-kowloon-city-2444248",
+    "domaine": "forebet.com"
+   },
+   {
+    "titre": "https://www.flashscore.com/match/football/bali-united-W82OaQl9/persebaya-CMfxYmUA/",
+    "url": "https://www.flashscore.com/match/football/bali-united-W82OaQl9/persebaya-CMfxYmUA/",
+    "domaine": "flashscore.com"
+   },
+   {
+    "titre": "https://footballpredictions.net/bali-united-v-persebaya-predictions-betting-tips",
+    "url": "https://footballpredictions.net/bali-united-v-persebaya-predictions-betting-tips",
+    "domaine": "footballpredictions.net"
+   },
+   {
+    "titre": "https://www.forebet.com/en/football/matches/bali-united-pusam-persebaya-surabaya-2530602",
+    "url": "https://www.forebet.com/en/football/matches/bali-united-pusam-persebaya-surabaya-2530602",
+    "domaine": "forebet.com"
+   },
+   {
+    "titre": "https://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/",
+    "url": "https://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/",
+    "domaine": "wswanderersfc.com.au"
+   },
+   {
+    "titre": "https://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997",
+    "url": "https://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997",
+    "domaine": "forebet.com"
+   },
+   {
+    "titre": "https://www.forebet.com/en/football/matches/muangthong-united-chanthaburi-2548999",
+    "url": "https://www.forebet.com/en/football/matches/muangthong-united-chanthaburi-2548999",
+    "domaine": "forebet.com"
+   },
+   {
+    "titre": "https://www.forebet.com/en/football/matches/pss-sleman-persija-jakarta-2530605",
+    "url": "https://www.forebet.com/en/football/matches/pss-sleman-persija-jakarta-2530605",
+    "domaine": "forebet.com"
+   },
+   {
+    "titre": "https://www.premierleague.com/ar/news/4804117/team-news-for-leeds-encounter",
+    "url": "https://www.premierleague.com/ar/news/4804117/team-news-for-leeds-encounter",
+    "domaine": "premierleague.com"
+   },
+   {
+    "titre": "https://www.forebet.com/en/football/matches/aston-villa-leeds-united-2495715",
+    "url": "https://www.forebet.com/en/football/matches/aston-villa-leeds-united-2495715",
+    "domaine": "forebet.com"
+   },
+   {
+    "titre": "https://dave.sport/news/aston-villa-injury-update-goretzka/",
+    "url": "https://dave.sport/news/aston-villa-injury-update-goretzka/",
+    "domaine": "dave.sport"
+   },
+   {
+    "titre": "https://khelnow.com/football/aston-villa-vs-leeds-united-preview-premier-league-202612",
+    "url": "https://khelnow.com/football/aston-villa-vs-leeds-united-preview-premier-league-202612",
+    "domaine": "khelnow.com"
+   },
+   {
+    "titre": "https://www.sofascore.com/football/match/ruthin-town-denbigh-town/PyksJQo",
+    "url": "https://www.sofascore.com/football/match/ruthin-town-denbigh-town/PyksJQo",
+    "domaine": "sofascore.com"
+   },
+   {
+    "titre": "https://www.forebet.com/en/football/matches/denbigh-town-ruthin-town-2485158",
+    "url": "https://www.forebet.com/en/football/matches/denbigh-town-ruthin-town-2485158",
+    "domaine": "forebet.com"
+   },
+   {
+    "titre": "https://www.sofascore.com/football/match/the-new-saints-connahs-quay-nomads/mYbswYb",
+    "url": "https://www.sofascore.com/football/match/the-new-saints-connahs-quay-nomads/mYbswYb",
+    "domaine": "sofascore.com"
+   },
+   {
+    "titre": "https://www.fotmob.com/matches/connahs-quay-nomads-vs-new-saints/u1m6n",
+    "url": "https://www.fotmob.com/matches/connahs-quay-nomads-vs-new-saints/u1m6n",
+    "domaine": "fotmob.com"
+   },
+   {
+    "titre": "https://www.foxsports.com/soccer/cymru-premier-haverfordwest-county-afc-vs-ammanford-dec-26-2026-game-boxscore-915044",
+    "url": "https://www.foxsports.com/soccer/cymru-premier-haverfordwest-county-afc-vs-ammanford-dec-26-2026-game-boxscore-915044",
+    "domaine": "foxsports.com"
+   },
+   {
+    "titre": "https://www.forebet.com/en/football/matches/haverfordwest-ammanford-2478463",
+    "url": "https://www.forebet.com/en/football/matches/haverfordwest-ammanford-2478463",
+    "domaine": "forebet.com"
+   },
+   {
+    "titre": "https://www.soccervital.com/haverfordwest-county-afc-vs-ammanford-afc-soccer-prediction-jggaaaa69.html",
+    "url": "https://www.soccervital.com/haverfordwest-county-afc-vs-ammanford-afc-soccer-prediction-jggaaaa69.html",
+    "domaine": "soccervital.com"
+   }
+  ],
+  "fiches": [
+   {
+    "match_id": "6blu05fcd4co3k4nfnearjbx0",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T07:00:00Z",
+    "competition": "Hong Kong : Senior Shield Demi-Finale",
+    "domicile": "Lee Man",
+    "exterieur": "Kowloon City",
+    "pari": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Lee Man ou nul et Moins de 4,5 buts",
+     "cote": 1.29,
+     "passages": {
+      "dom": [
+       5,
+       6
+      ],
+      "ext": [
+       6,
+       7
+      ],
+      "taux": 0.8462
+     }
+    },
+    "classement": {},
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG estimé confirme",
+     "categories": [
+      "xG attendu de l'extérieur = 1.15 (intervalle retenu : sans borne à 1.27)",
+      "xG attendu : rapport domicile / extérieur = 1.58 (intervalle retenu : 1.04 à sans borne)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "RETENU",
+    "raison": "Lee Man domine nettement l'historique récent face à Kowloon City avec cinq victoires consécutives en confrontations directes.",
+    "pronostic": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Lee Man ou nul et Moins de 4,5 buts",
+     "cote": 1.29,
+     "passages": {
+      "dom": [
+       5,
+       6
+      ],
+      "ext": [
+       6,
+       7
+      ],
+      "taux": 0.8462
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py via constat et _ajuster (évaluant la fréquence des réussites et la lecture des buts attendus).\nDONNÉES : Verdict TIENT avec confirmation du xG estimé, xG attendu de l'extérieur à 1.15 et rapport d'xG attendus domicile/extérieur à 1.58 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : non trouvé.\nForme et style de jeu : demi-finale à élimination directe du Senior Shield à Hong Kong prévue le 26 décembre 2026.\nConfrontations : Lee Man a remporté les cinq rencontres récentes enregistrées contre Kowloon City, dont un succès 3-0 le 21 mars 2026 et une victoire 4-1 le 1er février 2026.\nPour : fort avantage historique récent de Lee Man face à Kowloon City en confrontations directes.\nContre : match couperet de demi-finale pouvant modifier la gestion du score en fin de partie.\nSources : https://www.sofascore.com/football/match/kowloon-city-lee-man-fc/QyfcsIRuc, https://www.forebet.com/en/football/matches/lee-man-fc-kowloon-city-2444248",
+    "sources": [
+     "https://www.sofascore.com/football/match/kowloon-city-lee-man-fc/QyfcsIRuc",
+     "https://www.forebet.com/en/football/matches/lee-man-fc-kowloon-city-2444248"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:03:19+00:00",
+    "controle": {
+     "dom": [
+      5,
+      6
+     ],
+     "ext": [
+      6,
+      7
+     ],
+     "taux": 0.8462,
+     "etat": "SOLIDE"
+    },
+    "parties": {
+     "code": "verif_pronostic.py via constat et _ajuster (évaluant la fréquence des réussites et la lecture des buts attendus).",
+     "donnees": "Verdict TIENT avec confirmation du xG estimé, xG attendu de l'extérieur à 1.15 et rapport d'xG attendus domicile/extérieur à 1.58 ; aucun pari retenu dans Robustes.",
+     "google": "Absents : non trouvé.\nClassement : non trouvé.\nForme et style de jeu : demi-finale à élimination directe du Senior Shield à Hong Kong prévue le 26 décembre 2026.\nConfrontations : Lee Man a remporté les cinq rencontres récentes enregistrées contre Kowloon City, dont un succès 3-0 le 21 mars 2026 et une victoire 4-1 le 1er février 2026.\nPour : fort avantage historique récent de Lee Man face à Kowloon City en confrontations directes.\nContre : match couperet de demi-finale pouvant modifier la gestion du score en fin de partie.\nSources : https://www.sofascore.com/football/match/kowloon-city-lee-man-fc/QyfcsIRuc, https://www.forebet.com/en/football/matches/lee-man-fc-kowloon-city-2444248"
+    }
+   },
+   {
+    "match_id": "2clhqov8alq8wiz778i9ceiok",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T08:30:00Z",
+    "competition": "Indonésie : Ligue 1",
+    "domicile": "Bali United",
+    "exterieur": "Persebaya",
+    "pari": {
+     "marche": "1",
+     "libelle": "Bali United gagne",
+     "cote": 1.6,
+     "passages": {
+      "dom": [
+       7,
+       8
+      ],
+      "ext": [
+       5,
+       7
+      ],
+      "taux": 0.8
+     }
+    },
+    "classement": {
+     "dom": [
+      5,
+      27,
+      16
+     ],
+     "ext": [
+      16,
+      14,
+      16
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG estimé confirme",
+     "categories": [
+      "Buts marqués par match du domicile, à domicile = 3.50 (intervalle retenu : 1.80 à sans borne)",
+      "xG attendu : rapport domicile / extérieur = 1.41 (intervalle retenu : 1.24 à sans borne)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "RETENU",
+    "raison": "Bali United affiche quatre victoires sur les six dernières confrontations directes contre Persebaya qui compte huit défaites en seize matchs de championnat.",
+    "pronostic": {
+     "marche": "1",
+     "libelle": "Bali United gagne",
+     "cote": 1.6,
+     "passages": {
+      "dom": [
+       7,
+       8
+      ],
+      "ext": [
+       5,
+       7
+      ],
+      "taux": 0.8
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences à domicile/extérieur et la confirmation par le xG estimé).\nDONNÉES : Verdict TIENT avec confirmation du xG estimé, moyenne de 3.50 buts marqués à domicile par Bali United et rapport d'xG attendus domicile/extérieur à 1.41 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : Brandon Wilson (blessure non précisée) et João Ferrari (blessure au genou) signalés côté Bali United dans l'avant-match du 26 décembre 2026.\nClassement : Bali United 5e avec 27 points en 16 matchs ; Persebaya 16e avec 14 points en 16 matchs (écart de 13 points).\nForme et style de jeu : Persebaya a concédé huit défaites en seize matchs de championnat cette saison, tandis que Bali United évolue au stade Kapten I Wayan Dipta.\n\nConfrontations : Bali United s'est imposé lors de quatre de ses six dernières confrontations toutes compétitions confondues contre Persebaya (notamment 3-1 le 23 mai 2025 et 2-0 le 28 décembre 2024, pour un revers 1-3 le 7 février 2026).\n\nPour : écart de treize points au classement et ascendant global récent de Bali United dans les confrontations directes.\n\nContre : absences de Brandon Wilson et João Ferrari à Bali United ainsi que la défaite 1-3 subie à domicile contre Persebaya le 7 février 2026.\nSources : https://www.flashscore.com/match/football/bali-united-W82OaQl9/persebaya-CMfxYmUA/, https://footballpredictions.net/bali-united-v-persebaya-predictions-betting-tips, https://www.forebet.com/en/football/matches/bali-united-pusam-persebaya-surabaya-2530602   \nForebet\n+ 1",
+    "sources": [
+     "https://www.flashscore.com/match/football/bali-united-W82OaQl9/persebaya-CMfxYmUA/",
+     "https://footballpredictions.net/bali-united-v-persebaya-predictions-betting-tips",
+     "https://www.forebet.com/en/football/matches/bali-united-pusam-persebaya-surabaya-2530602"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:03:19+00:00",
+    "controle": {
+     "dom": [
+      7,
+      8
+     ],
+     "ext": [
+      5,
+      7
+     ],
+     "taux": 0.8,
+     "etat": "SOLIDE"
+    },
+    "parties": {
+     "code": "verif_pronostic.py via constat et _ajuster (évaluant les fréquences à domicile/extérieur et la confirmation par le xG estimé).",
+     "donnees": "Verdict TIENT avec confirmation du xG estimé, moyenne de 3.50 buts marqués à domicile par Bali United et rapport d'xG attendus domicile/extérieur à 1.41 ; aucun pari retenu dans Robustes.",
+     "google": "Absents : Brandon Wilson (blessure non précisée) et João Ferrari (blessure au genou) signalés côté Bali United dans l'avant-match du 26 décembre 2026.\nClassement : Bali United 5e avec 27 points en 16 matchs ; Persebaya 16e avec 14 points en 16 matchs (écart de 13 points).\nForme et style de jeu : Persebaya a concédé huit défaites en seize matchs de championnat cette saison, tandis que Bali United évolue au stade Kapten I Wayan Dipta.\n\nConfrontations : Bali United s'est imposé lors de quatre de ses six dernières confrontations toutes compétitions confondues contre Persebaya (notamment 3-1 le 23 mai 2025 et 2-0 le 28 décembre 2024, pour un revers 1-3 le 7 février 2026).\n\nPour : écart de treize points au classement et ascendant global récent de Bali United dans les confrontations directes.\n\nContre : absences de Brandon Wilson et João Ferrari à Bali United ainsi que la défaite 1-3 subie à domicile contre Persebaya le 7 février 2026.\nSources : https://www.flashscore.com/match/football/bali-united-W82OaQl9/persebaya-CMfxYmUA/, https://footballpredictions.net/bali-united-v-persebaya-predictions-betting-tips, https://www.forebet.com/en/football/matches/bali-united-pusam-persebaya-surabaya-2530602   \nForebet\n+ 1"
+    }
+   },
+   {
+    "match_id": "4v4o9s6mjyz09muhmzakc8hec",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T08:40:00Z",
+    "competition": "Australie : A-Ligue",
+    "domicile": "WS Wanderers",
+    "exterieur": "Newcastle",
+    "pari": {
+     "marche": "1N&total_plus_1.5",
+     "libelle": "WS Wanderers ou nul et Plus de 1,5 buts",
+     "cote": 1.34,
+     "passages": {
+      "dom": [
+       2,
+       4
+      ],
+      "ext": [
+       4,
+       4
+      ],
+      "taux": 0.75
+     }
+    },
+    "classement": {
+     "dom": [
+      3,
+      14,
+      8
+     ],
+     "ext": [
+      11,
+      3,
+      6
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT AVEC RÉSERVE",
+     "xg": "le xG estimé confirme",
+     "categories": [
+      "Buts marqués du domicile moins buts encaissés de l'extérieur = 1.00 (intervalle retenu : -0.86 à sans borne)",
+      "xG attendu : domicile moins extérieur = 0.37 (intervalle retenu : 0.30 à sans borne)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Les deux équipes marquent : oui est soutenu par des scores réguliers avec buts des deux côtés chez les deux formations.",
+    "pronostic": {
+     "marche": "btts_oui",
+     "libelle": "Les deux équipes marquent : oui",
+     "cote": 1.37,
+     "passages": {
+      "dom": [
+       3,
+       4
+      ],
+      "ext": [
+       4,
+       4
+      ],
+      "taux": 0.875
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des buts attendus).\nDONNÉES : Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, différence de buts attendus domicile moins extérieur de 1.00 et écart d'xG attendus de 0.37 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : WS Wanderers 3e avec 14 points en 8 matchs ; Newcastle 11e avec 3 points en 6 matchs (écart de 11 points).\nForme et style de jeu : rencontre de la 10e journée de championnat prévue au CommBank Stadium à Parramatta le 26 décembre 2026.\n\nConfrontations : non trouvé.\nPour : écart de onze points au classement en faveur des Western Sydney Wanderers évoluant à domicile.\nContre : absence de données détaillées récentes sur les absents et l'historique direct récent de l'affiche masculine.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/   \nGoogle",
+    "sources": [
+     "https://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:03:19+00:00",
+    "controle": {
+     "dom": [
+      3,
+      4
+     ],
+     "ext": [
+      4,
+      4
+     ],
+     "taux": 0.875,
+     "etat": "FRAGILE",
+     "origine": {
+      "dom": [
+       2,
+       4
+      ],
+      "ext": [
+       4,
+       4
+      ],
+      "taux": 0.75
+     },
+     "moins_bon": false
+    },
+    "parties": {
+     "code": "verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des buts attendus).",
+     "donnees": "Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, différence de buts attendus domicile moins extérieur de 1.00 et écart d'xG attendus de 0.37 ; aucun pari retenu dans Robustes.",
+     "google": "Absents : non trouvé.\nClassement : WS Wanderers 3e avec 14 points en 8 matchs ; Newcastle 11e avec 3 points en 6 matchs (écart de 11 points).\nForme et style de jeu : rencontre de la 10e journée de championnat prévue au CommBank Stadium à Parramatta le 26 décembre 2026.\n\nConfrontations : non trouvé.\nPour : écart de onze points au classement en faveur des Western Sydney Wanderers évoluant à domicile.\nContre : absence de données détaillées récentes sur les absents et l'historique direct récent de l'affiche masculine.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/   \nGoogle"
+    }
+   },
+   {
+    "match_id": "2cfchnb6ew6sb4q0jsvu4wg7o",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T11:00:00Z",
+    "competition": "Thaïlande : 2. Ligue",
+    "domicile": "Phrae",
+    "exterieur": "Chiangmai Utd",
+    "pari": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.34,
+     "passages": {
+      "dom": [
+       7,
+       7
+      ],
+      "ext": [
+       6,
+       7
+      ],
+      "taux": 0.9286
+     }
+    },
+    "classement": {
+     "dom": [
+      6,
+      24,
+      16
+     ],
+     "ext": [
+      13,
+      20,
+      16
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG estimé confirme",
+     "categories": [
+      "xG attendu du domicile = 1.30 (intervalle retenu : sans borne à 1.38)",
+      "xG attendu de l'extérieur = 1.19 (intervalle retenu : sans borne à 1.57)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "RETENU",
+    "raison": "Les rencontres entre Phrae United et Chiangmai United produisent fréquemment des scores serrés et peu prolifiques.",
+    "pronostic": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.34,
+     "passages": {
+      "dom": [
+       7,
+       7
+      ],
+      "ext": [
+       6,
+       7
+      ],
+      "taux": 0.9286
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences de réussite et les xG attendus).\nDONNÉES : Verdict TIENT avec confirmation du xG estimé, xG attendu du domicile à 1.30 et de l'extérieur à 1.19 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : Phrae 6e avec 24 points en 16 matchs ; Chiangmai Utd 13e avec 20 points en 16 matchs (écart de 4 points).\nForme et style de jeu : match de la 17e journée de Thai League 2 au stade Huaimah le 26 décembre 2026.\n\nConfrontations : les duels récents entre Phrae United et Chiangmai United comportent de nombreux nuls et scores serrés (1-0 pour Chiangmai United le 25 janvier 2026, 3-1 pour Phrae United le 30 août 2025, 1-1 le 26 avril 2025, 1-1 le 10 août 2024).\nPour : historique de confrontations serrées et écart limité à quatre points entre deux équipes proches au tableau.\nContre : absence d'informations vérifiées sur les blessures ou suspensions avant la rencontre.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997   \nGoogle",
+    "sources": [
+     "https://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:03:19+00:00",
+    "controle": {
+     "dom": [
+      7,
+      7
+     ],
+     "ext": [
+      6,
+      7
+     ],
+     "taux": 0.9286,
+     "etat": "SOLIDE"
+    },
+    "parties": {
+     "code": "verif_pronostic.py via constat et _ajuster (évaluant les fréquences de réussite et les xG attendus).",
+     "donnees": "Verdict TIENT avec confirmation du xG estimé, xG attendu du domicile à 1.30 et de l'extérieur à 1.19 ; aucun pari retenu dans Robustes.",
+     "google": "Absents : non trouvé.\nClassement : Phrae 6e avec 24 points en 16 matchs ; Chiangmai Utd 13e avec 20 points en 16 matchs (écart de 4 points).\nForme et style de jeu : match de la 17e journée de Thai League 2 au stade Huaimah le 26 décembre 2026.\n\nConfrontations : les duels récents entre Phrae United et Chiangmai United comportent de nombreux nuls et scores serrés (1-0 pour Chiangmai United le 25 janvier 2026, 3-1 pour Phrae United le 30 août 2025, 1-1 le 26 avril 2025, 1-1 le 10 août 2024).\nPour : historique de confrontations serrées et écart limité à quatre points entre deux équipes proches au tableau.\nContre : absence d'informations vérifiées sur les blessures ou suspensions avant la rencontre.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997   \nGoogle"
+    }
+   },
+   {
+    "match_id": "2d3ep4gwina2m8phqoeba7tas",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T12:00:00Z",
+    "competition": "Thaïlande : 2. Ligue",
+    "domicile": "Muang Thong",
+    "exterieur": "Chanthaburi",
+    "pari": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.32,
+     "passages": {
+      "dom": [
+       5,
+       8
+      ],
+      "ext": [
+       6,
+       7
+      ],
+      "taux": 0.7333
+     }
+    },
+    "classement": {
+     "dom": [
+      4,
+      27,
+      16
+     ],
+     "ext": [
+      11,
+      21,
+      16
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG estimé confirme",
+     "categories": [
+      "xG attendu du domicile = 1.29 (intervalle retenu : sans borne à 1.38)",
+      "xG attendu de l'extérieur = 1.26 (intervalle retenu : sans borne à 1.57)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Les matchs récents de Muangthong United sont prolifiques et ouverts, mettant en péril la limite de moins de 3,5 buts.",
+    "pronostic": {
+     "marche": "total_plus_1.5",
+     "libelle": "Plus de 1,5 buts",
+     "cote": 1.26,
+     "passages": {
+      "dom": [
+       6,
+       8
+      ],
+      "ext": [
+       3,
+       7
+      ],
+      "taux": 0.6
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des buts attendus).\nDONNÉES : Verdict TIENT avec confirmation du xG estimé, xG attendu du domicile à 1.29 et de l'extérieur à 1.26 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : Muang Thong 4e avec 27 points en 16 matchs ; Chanthaburi 11e avec 21 points en 16 matchs (écart de 6 points).\nForme et style de jeu : les matchs récents de Muangthong United présentent fréquemment des scores animés et plusieurs buts (3-2 contre Kasetsart le 20 décembre 2026, 2-1 à Kanchanaburi le 13 décembre 2026, 3-2 contre Nakhon Ratchasima le 25 novembre 2026, 3-2 à Chainat le 21 novembre 2026).\n\nConfrontations : Muangthong United s'est imposé 5-2 lors d'une confrontation précédente enregistrée contre Chanthaburi, après un 0-0.\nPour : avantage de six points au classement pour Muangthong United à domicile.\nContre : tendance récente de Muangthong United à disputer des rencontres ouvertes avec plusieurs buts marqués et encaissés.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.forebet.com/en/football/matches/muangthong-united-chanthaburi-2548999   \nForebet",
+    "sources": [
+     "https://www.forebet.com/en/football/matches/muangthong-united-chanthaburi-2548999"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:03:19+00:00",
+    "controle": {
+     "dom": [
+      6,
+      8
+     ],
+     "ext": [
+      3,
+      7
+     ],
+     "taux": 0.6,
+     "etat": "FRAGILE",
+     "origine": {
+      "dom": [
+       5,
+       8
+      ],
+      "ext": [
+       6,
+       7
+      ],
+      "taux": 0.7333
+     },
+     "moins_bon": true
+    },
+    "parties": {
+     "code": "verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des buts attendus).",
+     "donnees": "Verdict TIENT avec confirmation du xG estimé, xG attendu du domicile à 1.29 et de l'extérieur à 1.26 ; aucun pari retenu dans Robustes.",
+     "google": "Absents : non trouvé.\nClassement : Muang Thong 4e avec 27 points en 16 matchs ; Chanthaburi 11e avec 21 points en 16 matchs (écart de 6 points).\nForme et style de jeu : les matchs récents de Muangthong United présentent fréquemment des scores animés et plusieurs buts (3-2 contre Kasetsart le 20 décembre 2026, 2-1 à Kanchanaburi le 13 décembre 2026, 3-2 contre Nakhon Ratchasima le 25 novembre 2026, 3-2 à Chainat le 21 novembre 2026).\n\nConfrontations : Muangthong United s'est imposé 5-2 lors d'une confrontation précédente enregistrée contre Chanthaburi, après un 0-0.\nPour : avantage de six points au classement pour Muangthong United à domicile.\nContre : tendance récente de Muangthong United à disputer des rencontres ouvertes avec plusieurs buts marqués et encaissés.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.forebet.com/en/football/matches/muangthong-united-chanthaburi-2548999   \nForebet"
+    }
+   },
+   {
+    "match_id": "2ddcyc4ajbzctvsndhug6kjkk",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T12:00:00Z",
+    "competition": "Indonésie : Ligue 1",
+    "domicile": "PSS Sleman",
+    "exterieur": "Persija",
+    "pari": {
+     "marche": "N2&total_moins_4.5",
+     "libelle": "Persija ou nul et Moins de 4,5 buts",
+     "cote": 1.41,
+     "passages": {
+      "dom": [
+       4,
+       7
+      ],
+      "ext": [
+       4,
+       8
+      ],
+      "taux": 0.5333
+     }
+    },
+    "classement": {
+     "dom": [
+      17,
+      12,
+      16
+     ],
+     "ext": [
+      1,
+      35,
+      16
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT AVEC RÉSERVE",
+     "xg": "le xG estimé confirme",
+     "categories": [
+      "xG attendu du domicile moins la moyenne du championnat = -0.18 (intervalle retenu : sans borne à -0.08)",
+      "xG attendu de l'extérieur moins la moyenne du championnat = 0.37 (intervalle retenu : 0.24 à sans borne)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "RETENU",
+    "raison": "Persija Jakarta mène le classement de Liga 1 et a remporté cinq de ses six derniers affrontements de championnat face à PSS Sleman.",
+    "pronostic": {
+     "marche": "N2&total_moins_4.5",
+     "libelle": "Persija ou nul et Moins de 4,5 buts",
+     "cote": 1.41,
+     "passages": {
+      "dom": [
+       4,
+       7
+      ],
+      "ext": [
+       4,
+       8
+      ],
+      "taux": 0.5333
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et l'écart d'xG attendus).\nDONNÉES : Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, xG attendu du domicile moins la moyenne du championnat à -0.18 et de l'extérieur moins la moyenne du championnat à 0.37 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : F. Arda Santoso signalé blessé au genou côté PSS Sleman dans la fiche de match du 25 décembre 2026.\nClassement : PSS Sleman 17e avec 12 points en 16 matchs ; Persija 1e avec 35 points en 16 matchs (écart de 23 points).\nForme et style de jeu : Persija Jakarta occupe la tête du classement avec trente-trois buts marqués en seize matchs, tandis que PSS Sleman a concédé dix défaites en seize rencontres.\nConfrontations : Persija Jakarta a remporté cinq de ses six derniers matchs de championnat face à PSS Sleman (dont 3-1 le 21 décembre 2024, 1-0 le 16 décembre 2023, 3-1 le 4 août 2023, 5-0 le 15 avril 2023 et 2-0 le 8 janvier 2023).\n\nPour : écart de vingt-trois points au classement en faveur du leader Persija et nette supériorité sur les confrontations récentes.\nContre : déplacement de Persija au stade Maguwoharjo face à une équipe de PSS Sleman qui l'avait battue 2-1 le 17 mai 2025.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.forebet.com/en/football/matches/pss-sleman-persija-jakarta-2530605   \nForebet",
+    "sources": [
+     "https://www.forebet.com/en/football/matches/pss-sleman-persija-jakarta-2530605"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:03:19+00:00",
+    "controle": {
+     "dom": [
+      4,
+      7
+     ],
+     "ext": [
+      4,
+      8
+     ],
+     "taux": 0.5333,
+     "etat": "FRAGILE"
+    },
+    "parties": {
+     "code": "verif_pronostic.py via constat et _ajuster (évaluant les fréquences et l'écart d'xG attendus).",
+     "donnees": "Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, xG attendu du domicile moins la moyenne du championnat à -0.18 et de l'extérieur moins la moyenne du championnat à 0.37 ; aucun pari retenu dans Robustes.",
+     "google": "Absents : F. Arda Santoso signalé blessé au genou côté PSS Sleman dans la fiche de match du 25 décembre 2026.\nClassement : PSS Sleman 17e avec 12 points en 16 matchs ; Persija 1e avec 35 points en 16 matchs (écart de 23 points).\nForme et style de jeu : Persija Jakarta occupe la tête du classement avec trente-trois buts marqués en seize matchs, tandis que PSS Sleman a concédé dix défaites en seize rencontres.\nConfrontations : Persija Jakarta a remporté cinq de ses six derniers matchs de championnat face à PSS Sleman (dont 3-1 le 21 décembre 2024, 1-0 le 16 décembre 2023, 3-1 le 4 août 2023, 5-0 le 15 avril 2023 et 2-0 le 8 janvier 2023).\n\nPour : écart de vingt-trois points au classement en faveur du leader Persija et nette supériorité sur les confrontations récentes.\nContre : déplacement de Persija au stade Maguwoharjo face à une équipe de PSS Sleman qui l'avait battue 2-1 le 17 mai 2025.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.forebet.com/en/football/matches/pss-sleman-persija-jakarta-2530605   \nForebet"
+    }
+   },
+   {
+    "match_id": "5ffrow0svll0h4kpb0z4e347o",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T12:30:00Z",
+    "competition": "Angleterre : Premier League",
+    "domicile": "Aston Villa",
+    "exterieur": "Leeds United",
+    "pari": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.36,
+     "passages": {
+      "dom": [
+       6,
+       8
+      ],
+      "ext": [
+       7,
+       8
+      ],
+      "taux": 0.8125
+     }
+    },
+    "classement": {
+     "dom": [
+      7,
+      25,
+      16
+     ],
+     "ext": [
+      5,
+      27,
+      16
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu du domicile = 1.37 (intervalle retenu : sans borne à 1.38)",
+      "xG attendu de l'extérieur = 1.41 (intervalle retenu : sans borne à 1.57)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Aston Villa reste invaincu sur ses douze derniers matchs de championnat malgré les absences d'Onana, Goretzka, Lindelöf et la suspension de Gomes.",
+    "pronostic": {
+     "marche": "1N",
+     "libelle": "Aston Villa ou nul",
+     "cote": 1.34,
+     "passages": {
+      "dom": [
+       6,
+       8
+      ],
+      "ext": [
+       6,
+       8
+      ],
+      "taux": 0.75
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des xG).\nDONNÉES : Verdict TIENT avec confirmation du xG, xG attendu du domicile à 1.37 et de l'extérieur à 1.41 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : côté Aston Villa, Leon Goretzka (ischio-jambiers) et Victor Lindelöf (ischio-jambiers) sont forfaits, Amadou Onana est indisponible (ligament croisé) et João Gomes est suspendu après un carton rouge reçu contre Chelsea ; côté Leeds United, M. Joseph Fernández Regatillo est absent (ligament croisé).\nClassement : Aston Villa 7e avec 25 points en 16 matchs ; Leeds United 5e avec 27 points en 16 matchs (écart de 2 points).\nForme et style de jeu : Aston Villa reste invaincu sur ses douze derniers matchs de Premier League et sort d'une victoire 2-0 contre Chelsea, tandis que Leeds United vise les places européennes.\nConfrontations : les six dernières confrontations récentes entre Aston Villa et Leeds United se sont soldées par trois victoires d'Aston Villa et trois matchs nuls (dont 1-1 le 21 février 2026 et 2-1 pour Aston Villa le 23 novembre 2025).\n\nPour : série de douze matchs sans défaite d'Aston Villa en championnat à domicile à Villa Park.\nContre : nombreuses absences dans l'entrejeu d'Aston Villa (Goretzka, Onana et Gomes suspendu) et en défense (Lindelöf) lors d'un calendrier festif dense.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.premierleague.com/ar/news/4804117/team-news-for-leeds-encounter, https://www.forebet.com/en/football/matches/aston-villa-leeds-united-2495715, https://dave.sport/news/aston-villa-injury-update-goretzka/, https://khelnow.com/football/aston-villa-vs-leeds-united-preview-premier-league-202612   \nForebet",
+    "sources": [
+     "https://www.premierleague.com/ar/news/4804117/team-news-for-leeds-encounter",
+     "https://www.forebet.com/en/football/matches/aston-villa-leeds-united-2495715",
+     "https://dave.sport/news/aston-villa-injury-update-goretzka/",
+     "https://khelnow.com/football/aston-villa-vs-leeds-united-preview-premier-league-202612"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:03:19+00:00",
+    "controle": {
+     "dom": [
+      6,
+      8
+     ],
+     "ext": [
+      6,
+      8
+     ],
+     "taux": 0.75,
+     "etat": "FRAGILE",
+     "origine": {
+      "dom": [
+       6,
+       8
+      ],
+      "ext": [
+       7,
+       8
+      ],
+      "taux": 0.8125
+     },
+     "moins_bon": true
+    },
+    "parties": {
+     "code": "verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des xG).",
+     "donnees": "Verdict TIENT avec confirmation du xG, xG attendu du domicile à 1.37 et de l'extérieur à 1.41 ; aucun pari retenu dans Robustes.",
+     "google": "Absents : côté Aston Villa, Leon Goretzka (ischio-jambiers) et Victor Lindelöf (ischio-jambiers) sont forfaits, Amadou Onana est indisponible (ligament croisé) et João Gomes est suspendu après un carton rouge reçu contre Chelsea ; côté Leeds United, M. Joseph Fernández Regatillo est absent (ligament croisé).\nClassement : Aston Villa 7e avec 25 points en 16 matchs ; Leeds United 5e avec 27 points en 16 matchs (écart de 2 points).\nForme et style de jeu : Aston Villa reste invaincu sur ses douze derniers matchs de Premier League et sort d'une victoire 2-0 contre Chelsea, tandis que Leeds United vise les places européennes.\nConfrontations : les six dernières confrontations récentes entre Aston Villa et Leeds United se sont soldées par trois victoires d'Aston Villa et trois matchs nuls (dont 1-1 le 21 février 2026 et 2-1 pour Aston Villa le 23 novembre 2025).\n\nPour : série de douze matchs sans défaite d'Aston Villa en championnat à domicile à Villa Park.\nContre : nombreuses absences dans l'entrejeu d'Aston Villa (Goretzka, Onana et Gomes suspendu) et en défense (Lindelöf) lors d'un calendrier festif dense.\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.premierleague.com/ar/news/4804117/team-news-for-leeds-encounter, https://www.forebet.com/en/football/matches/aston-villa-leeds-united-2495715, https://dave.sport/news/aston-villa-injury-update-goretzka/, https://khelnow.com/football/aston-villa-vs-leeds-united-preview-premier-league-202612   \nForebet"
+    }
+   },
+   {
+    "match_id": "dljvmsyo1kilbwcws19bt55w4",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T13:00:00Z",
+    "competition": "Pays de Galles : Feeder Ligues Nord",
+    "domicile": "Denbigh Town",
+    "exterieur": "Ruthin Town",
+    "pari": {
+     "marche": "1",
+     "libelle": "Denbigh Town gagne",
+     "cote": 1.43,
+     "passages": {
+      "dom": [
+       2,
+       9
+      ],
+      "ext": [
+       5,
+       9
+      ],
+      "taux": 0.3889
+     }
+    },
+    "classement": {
+     "dom": [
+      9,
+      19,
+      18
+     ],
+     "ext": [
+      14,
+      17,
+      18
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT AVEC RÉSERVE",
+     "xg": "le xG estimé confirme",
+     "categories": [
+      "Buts marqués par match du domicile, à domicile = 2.22 (intervalle retenu : 1.80 à sans borne)",
+      "xG attendu : rapport domicile / extérieur = 1.26 (intervalle retenu : 1.24 à sans borne)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Les confrontations directes et les matchs récents de Denbigh Town voient régulièrement Ruthin Town trouver le chemin des filets.",
+    "pronostic": {
+     "marche": "ext_plus_0.5",
+     "libelle": "Ruthin Town marque plus de 0,5 buts",
+     "cote": 1.36,
+     "passages": {
+      "dom": [
+       8,
+       9
+      ],
+      "ext": [
+       5,
+       9
+      ],
+      "taux": 0.7222
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des xG estimés).\nDONNÉES : Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, moyenne de 2.22 buts marqués à domicile par Denbigh Town et rapport d'xG attendus domicile/extérieur à 1.26 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : Denbigh Town 9e avec 19 points en 18 matchs ; Ruthin Town 14e avec 17 points en 18 matchs (écart de 2 points).\nForme et style de jeu : match de la 19e journée de Cymru Championship North à Central Park le 26 décembre 2026.\nConfrontations : Ruthin Town s'est imposé 2-1 le 14 août 2026 et 3-1 le 26 décembre 2025 face à Denbigh Town, après un nul 2-2.\n\nPour : avantage du terrain à Central Park avec seulement deux points d'écart au classement entre les deux formations.\nContre : Ruthin Town a remporté les deux dernières confrontations directes et marqué lors de chacun de ces affrontements.\nSources : https://www.sofascore.com/football/match/ruthin-town-denbigh-town/PyksJQo, https://www.forebet.com/en/football/matches/denbigh-town-ruthin-town-2485158   \nSofascore",
+    "sources": [
+     "https://www.sofascore.com/football/match/ruthin-town-denbigh-town/PyksJQo",
+     "https://www.forebet.com/en/football/matches/denbigh-town-ruthin-town-2485158"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:03:19+00:00",
+    "controle": {
+     "dom": [
+      8,
+      9
+     ],
+     "ext": [
+      5,
+      9
+     ],
+     "taux": 0.7222,
+     "etat": "SOLIDE",
+     "origine": {
+      "dom": [
+       2,
+       9
+      ],
+      "ext": [
+       5,
+       9
+      ],
+      "taux": 0.3889
+     },
+     "moins_bon": false
+    },
+    "parties": {
+     "code": "verif_pronostic.py via constat et _ajuster (évaluant les fréquences et la lecture des xG estimés).",
+     "donnees": "Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, moyenne de 2.22 buts marqués à domicile par Denbigh Town et rapport d'xG attendus domicile/extérieur à 1.26 ; aucun pari retenu dans Robustes.",
+     "google": "Absents : non trouvé.\nClassement : Denbigh Town 9e avec 19 points en 18 matchs ; Ruthin Town 14e avec 17 points en 18 matchs (écart de 2 points).\nForme et style de jeu : match de la 19e journée de Cymru Championship North à Central Park le 26 décembre 2026.\nConfrontations : Ruthin Town s'est imposé 2-1 le 14 août 2026 et 3-1 le 26 décembre 2025 face à Denbigh Town, après un nul 2-2.\n\nPour : avantage du terrain à Central Park avec seulement deux points d'écart au classement entre les deux formations.\nContre : Ruthin Town a remporté les deux dernières confrontations directes et marqué lors de chacun de ces affrontements.\nSources : https://www.sofascore.com/football/match/ruthin-town-denbigh-town/PyksJQo, https://www.forebet.com/en/football/matches/denbigh-town-ruthin-town-2485158   \nSofascore"
+    }
+   },
+   {
+    "match_id": "1t3t6j30v3w5rrlrb1cxay710",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T14:30:00Z",
+    "competition": "Pays de Galles : Cymru Premier",
+    "domicile": "Connah's",
+    "exterieur": "The New Saints",
+    "pari": {
+     "marche": "N2&total_plus_1.5",
+     "libelle": "The New Saints ou nul et Plus de 1,5 buts",
+     "cote": 1.43,
+     "passages": {
+      "dom": [
+       2,
+       10
+      ],
+      "ext": [
+       7,
+       9
+      ],
+      "taux": 0.4737
+     }
+    },
+    "classement": {
+     "dom": [
+      3,
+      47,
+      20
+     ],
+     "ext": [
+      1,
+      56,
+      20
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT AVEC RÉSERVE",
+     "xg": "le xG estimé confirme",
+     "categories": [
+      "xG attendu du domicile moins la moyenne du championnat = -0.24 (intervalle retenu : sans borne à -0.15)",
+      "xG attendu de l'extérieur moins la moyenne du championnat = 0.26 (intervalle retenu : 0.24 à sans borne)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "RETENU",
+    "raison": "The New Saints dominent largement l'historique des confrontations avec trente-cinq victoires face à Connah's Quay Nomads.",
+    "pronostic": {
+     "marche": "N2&total_plus_1.5",
+     "libelle": "The New Saints ou nul et Plus de 1,5 buts",
+     "cote": 1.43,
+     "passages": {
+      "dom": [
+       2,
+       10
+      ],
+      "ext": [
+       7,
+       9
+      ],
+      "taux": 0.4737
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et l'écart d'xG attendus).\nDONNÉES : Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, xG attendu du domicile moins la moyenne du championnat à -0.24 et de l'extérieur moins la moyenne du championnat à 0.26 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : Connah's 3e avec 47 points en 20 matchs ; The New Saints 1e avec 56 points en 20 matchs (écart de 9 points).\nForme et style de jeu : rencontre de la 21e journée de Cymru Premier au Deeside Stadium le 26 décembre 2026 ; The New Saints affiche une série de victoires récentes.\n\nConfrontations : The New Saints domine largement l'historique général avec trente-cinq victoires face à Connah's Quay Nomads (pour neuf succès de Connah's Quay et sept nuls), après un match nul 0-0 le 31 octobre 2026.\n\nPour : première place au classement et domination historique marquée de The New Saints dans la confrontation.\n\nContre : déplacement de The New Saints au Deeside Stadium face au 3e du classement et match nul 0-0 lors de la confrontation du 31 octobre 2026.\n\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.sofascore.com/football/match/the-new-saints-connahs-quay-nomads/mYbswYb, https://www.fotmob.com/matches/connahs-quay-nomads-vs-new-saints/u1m6n   \nFotMob\n+ 1",
+    "sources": [
+     "https://www.sofascore.com/football/match/the-new-saints-connahs-quay-nomads/mYbswYb",
+     "https://www.fotmob.com/matches/connahs-quay-nomads-vs-new-saints/u1m6n"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:03:19+00:00",
+    "controle": {
+     "dom": [
+      2,
+      10
+     ],
+     "ext": [
+      7,
+      9
+     ],
+     "taux": 0.4737,
+     "etat": "FRAGILE"
+    },
+    "parties": {
+     "code": "verif_pronostic.py via constat et _ajuster (évaluant les fréquences et l'écart d'xG attendus).",
+     "donnees": "Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, xG attendu du domicile moins la moyenne du championnat à -0.24 et de l'extérieur moins la moyenne du championnat à 0.26 ; aucun pari retenu dans Robustes.",
+     "google": "Absents : non trouvé.\nClassement : Connah's 3e avec 47 points en 20 matchs ; The New Saints 1e avec 56 points en 20 matchs (écart de 9 points).\nForme et style de jeu : rencontre de la 21e journée de Cymru Premier au Deeside Stadium le 26 décembre 2026 ; The New Saints affiche une série de victoires récentes.\n\nConfrontations : The New Saints domine largement l'historique général avec trente-cinq victoires face à Connah's Quay Nomads (pour neuf succès de Connah's Quay et sept nuls), après un match nul 0-0 le 31 octobre 2026.\n\nPour : première place au classement et domination historique marquée de The New Saints dans la confrontation.\n\nContre : déplacement de The New Saints au Deeside Stadium face au 3e du classement et match nul 0-0 lors de la confrontation du 31 octobre 2026.\n\nSources : https://support.google.com/knowledgepanel/answer/9787176, https://www.sofascore.com/football/match/the-new-saints-connahs-quay-nomads/mYbswYb, https://www.fotmob.com/matches/connahs-quay-nomads-vs-new-saints/u1m6n   \nFotMob\n+ 1"
+    }
+   },
+   {
+    "match_id": "1tfrzlwoaodsm60rcp64pma6s",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T14:30:00Z",
+    "competition": "Pays de Galles : Cymru Premier",
+    "domicile": "Haverfordwest",
+    "exterieur": "Ammanford",
+    "pari": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Haverfordwest ou nul et Moins de 4,5 buts",
+     "cote": 1.32,
+     "passages": {
+      "dom": [
+       3,
+       10
+      ],
+      "ext": [
+       7,
+       10
+      ],
+      "taux": 0.5
+     }
+    },
+    "classement": {
+     "dom": [
+      12,
+      20,
+      20
+     ],
+     "ext": [
+      14,
+      12,
+      20
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT AVEC RÉSERVE",
+     "xg": "le xG estimé confirme",
+     "categories": [
+      "xG attendu de l'extérieur = 1.19 (intervalle retenu : sans borne à 1.27)",
+      "xG attendu : rapport domicile / extérieur = 1.30 (intervalle retenu : 1.04 à sans borne)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Haverfordwest County reste invaincu lors de ses six dernières confrontations directes contre Ammanford avec cinq victoires et un nul.",
+    "pronostic": {
+     "marche": "12&total_plus_1.5",
+     "libelle": "Pas de match nul et Plus de 1,5 buts",
+     "cote": 1.38,
+     "passages": {
+      "dom": [
+       7,
+       10
+      ],
+      "ext": [
+       7,
+       10
+      ],
+      "taux": 0.7
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py via constat et _ajuster (évaluant les fréquences et les xG attendus).\nDONNÉES : Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, xG attendu de l'extérieur à 1.19 et rapport d'xG attendus domicile/extérieur à 1.30 ; aucun pari retenu dans Robustes.\nGOOGLE :\nAbsents : non trouvé.\nClassement : Haverfordwest 12e avec 20 points en 20 matchs ; Ammanford 14e avec 12 points en 20 matchs (écart de 8 points).\nForme et style de jeu : match de la 21e journée de Cymru Premier à New Bridge Meadow le 26 décembre 2026 ; Haverfordwest a fait match nul 0-0 à Caernarfon le 22 décembre 2026 après un succès 3-0 contre Cambrian & Clydach le 19 décembre 2026.\nConfrontations : Haverfordwest n'a perdu aucune de ses six dernières confrontations directes face à Ammanford, avec cinq victoires et un nul (dont 3-1 le 14 novembre 2026 et 1-0 le 30 octobre 2026).\nPour : invincibilité récente d'Haverfordwest sur six confrontations directes contre Ammanford et avance de huit points au classement.\n\nContre : huitième place de classement d'Haverfordwest qui reste vulnérable défensivement sur l'ensemble de la saison.\n\nSources : https://www.foxsports.com/soccer/cymru-premier-haverfordwest-county-afc-vs-ammanford-dec-26-2026-game-boxscore-915044, https://www.forebet.com/en/football/matches/haverfordwest-ammanford-2478463, https://www.soccervital.com/haverfordwest-county-afc-vs-ammanford-afc-soccer-prediction-jggaaaa69.html   \nForebet",
+    "sources": [
+     "https://www.foxsports.com/soccer/cymru-premier-haverfordwest-county-afc-vs-ammanford-dec-26-2026-game-boxscore-915044",
+     "https://www.forebet.com/en/football/matches/haverfordwest-ammanford-2478463",
+     "https://www.soccervital.com/haverfordwest-county-afc-vs-ammanford-afc-soccer-prediction-jggaaaa69.html"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:03:19+00:00",
+    "controle": {
+     "dom": [
+      7,
+      10
+     ],
+     "ext": [
+      7,
+      10
+     ],
+     "taux": 0.7,
+     "etat": "SOLIDE",
+     "origine": {
+      "dom": [
+       3,
+       10
+      ],
+      "ext": [
+       7,
+       10
+      ],
+      "taux": 0.5
+     },
+     "moins_bon": false
+    },
+    "parties": {
+     "code": "verif_pronostic.py via constat et _ajuster (évaluant les fréquences et les xG attendus).",
+     "donnees": "Verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, xG attendu de l'extérieur à 1.19 et rapport d'xG attendus domicile/extérieur à 1.30 ; aucun pari retenu dans Robustes.",
+     "google": "Absents : non trouvé.\nClassement : Haverfordwest 12e avec 20 points en 20 matchs ; Ammanford 14e avec 12 points en 20 matchs (écart de 8 points).\nForme et style de jeu : match de la 21e journée de Cymru Premier à New Bridge Meadow le 26 décembre 2026 ; Haverfordwest a fait match nul 0-0 à Caernarfon le 22 décembre 2026 après un succès 3-0 contre Cambrian & Clydach le 19 décembre 2026.\nConfrontations : Haverfordwest n'a perdu aucune de ses six dernières confrontations directes face à Ammanford, avec cinq victoires et un nul (dont 3-1 le 14 novembre 2026 et 1-0 le 30 octobre 2026).\nPour : invincibilité récente d'Haverfordwest sur six confrontations directes contre Ammanford et avance de huit points au classement.\n\nContre : huitième place de classement d'Haverfordwest qui reste vulnérable défensivement sur l'ensemble de la saison.\n\nSources : https://www.foxsports.com/soccer/cymru-premier-haverfordwest-county-afc-vs-ammanford-dec-26-2026-game-boxscore-915044, https://www.forebet.com/en/football/matches/haverfordwest-ammanford-2478463, https://www.soccervital.com/haverfordwest-county-afc-vs-ammanford-afc-soccer-prediction-jggaaaa69.html   \nForebet"
+    }
+   }
+  ],
+  "adresses": {
+   "https://dave.sport/news/aston-villa-injury-update-goretzka/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://footballpredictions.net/bali-united-v-persebaya-predictions-betting-tips": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://khelnow.com/football/aston-villa-vs-leeds-united-preview-premier-league-202612": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.flashscore.com/match/football/bali-united-W82OaQl9/persebaya-CMfxYmUA/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.forebet.com/en/football/matches/aston-villa-leeds-united-2495715": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.forebet.com/en/football/matches/bali-united-pusam-persebaya-surabaya-2530602": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.forebet.com/en/football/matches/denbigh-town-ruthin-town-2485158": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.forebet.com/en/football/matches/haverfordwest-ammanford-2478463": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.forebet.com/en/football/matches/lee-man-fc-kowloon-city-2444248": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.forebet.com/en/football/matches/muangthong-united-chanthaburi-2548999": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.forebet.com/en/football/matches/pss-sleman-persija-jakarta-2530605": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.fotmob.com/matches/connahs-quay-nomads-vs-new-saints/u1m6n": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.foxsports.com/soccer/cymru-premier-haverfordwest-county-afc-vs-ammanford-dec-26-2026-game-boxscore-915044": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.premierleague.com/ar/news/4804117/team-news-for-leeds-encounter": {
+    "http": 401,
+    "lien_google": true
+   },
+   "https://www.soccervital.com/haverfordwest-county-afc-vs-ammanford-afc-soccer-prediction-jggaaaa69.html": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.sofascore.com/football/match/kowloon-city-lee-man-fc/QyfcsIRuc": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.sofascore.com/football/match/ruthin-town-denbigh-town/PyksJQo": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.sofascore.com/football/match/the-new-saints-connahs-quay-nomads/mYbswYb": {
+    "http": 403,
+    "lien_google": true
+   }
+  }
+ },
+ {
+  "mode": "E",
+  "tour": 1,
+  "liste": 2,
+  "notes": [
+   {
+    "etat": "TERMINE",
+    "longueur": 11436,
+    "reponse": "Gemini a dit\n\nQ1 | TIENT AVEC RÉSERVE (6/8 = 75 % > 50 % à domicile, 4/8 = 50 % pas strictement > 50 % à l'extérieur)\nQ2 | NON ÉVALUABLE (si NMIN est supérieur à 3, par exemple 4 ou 5, la valeur exacte de NMIN n'est pas affichée dans l'extrait)\nQ3 | TIENT AVEC RÉSERVE (baisse d'un cran depuis TIENT quand lect_x est False)\nQ4 | NE TIENT PAS (la remontée vers TIENT AVEC RÉSERVE exige lect_x dans (True, None), donc False ne fait pas remonter)\nQ5 | OUI (sens \"moins\" avec X = 3.5 et valeur = 3.2 : 3.2 <= 3.0 renvoie True)\nQ6 | TIENT AVEC RÉSERVE (condition de règle non remplie fait passer d'un cran vers le bas, de TIENT à TIENT AVEC RÉSERVE)",
+    "corrige": [
+     {
+      "question": "Le pari est passé 6 fois sur 8 pour l'équipe à domicile et 4 fois sur 8 pour l'équipe à l'extérieur. Verdict des fréquences seules ?",
+      "attendu": "TIENT AVEC RÉSERVE",
+      "reponse": "TIENT AVEC RÉSERVE (6/8 = 75 % > 50 % À DOMICILE. 4/8 = 50 % PAS STRICTEMENT > 50 % À L'EXTÉRIEUR)",
+      "juste": false
+     },
+     {
+      "question": "L'équipe à domicile n'a que 3 matchs à domicile. Verdict de constat() ?",
+      "attendu": "NON ÉVALUABLE",
+      "reponse": "NON ÉVALUABLE (SI NMIN EST SUPÉRIEUR À 3. PAR EXEMPLE 4 OU 5. LA VALEUR EXACTE DE NMIN N'EST PAS AFFICHÉE DANS L'EXTRAIT)",
+      "juste": false
+     },
+     {
+      "question": "Verdict des fréquences TIENT, mais le xG contredit. Verdict après _ajuster() ?",
+      "attendu": "TIENT AVEC RÉSERVE",
+      "reponse": "TIENT AVEC RÉSERVE (BAISSE D'UN CRAN DEPUIS TIENT QUAND LECT_X EST FALSE)",
+      "juste": false
+     },
+     {
+      "question": "Verdict NE TIENT PAS, les buts attendus confirment mais le xG contredit. Verdict après _ajuster() ?",
+      "attendu": "NE TIENT PAS",
+      "reponse": "NE TIENT PAS (LA REMONTÉE VERS TIENT AVEC RÉSERVE EXIGE LECT_X DANS (TRUE. NONE). DONC FALSE NE FAIT PAS REMONTER)",
+      "juste": false
+     },
+     {
+      "question": "Moins de 3,5 buts, 3,2 buts attendus. Que répond _ligne() : OUI, NON ou LIMITE ?",
+      "attendu": "LIMITE",
+      "reponse": "OUI (SENS \"MOINS\" AVEC X = 3.5 ET VALEUR = 3.2 : 3.2 <= 3.0 RENVOIE TRUE)",
+      "juste": false
+     },
+     {
+      "question": "Verdict TIENT, règle de marché active et condition non remplie. Nouveau verdict ?",
+      "attendu": "TIENT AVEC RÉSERVE",
+      "reponse": "TIENT AVEC RÉSERVE (CONDITION DE RÈGLE NON REMPLIE FAIT PASSER D'UN CRAN VERS LE BAS. DE TIENT À TIENT AVEC RÉSERVE)",
+      "juste": false
+     }
+    ]
+   },
+   {
+    "etat": "TERMINE",
+    "longueur": 14011,
+    "reponse": "Gemini a dit\n\nQ1 | 1,24 (COTE_MIN_MARCHE['total_plus_1.5'] = 1.24 et min(1.26, 1.24) = 1.24)\nQ2 | 4,25 (X1g = hM + aC = 1,5 + 2,75 = 4,25)\nQ3 | -1,75 (dC = hC - aC = 1,0 - 2,75 = -1,75)\nQ4 | 0,78 ((8 - 1) / (10 - 1) = 7 / 9 = 0,7778, arrondi à 0,78)\nQ5 | NON (chaque réussite doit DÉPASSER seuil = 0,70, et le test vérifie taux <= P[\"seuil\"] comme échec)\nQ6 | NON (la limite x1_points_ext_max est 0,8 point par match à l'extérieur au plus, et 0,9 > 0,8)",
+    "corrige": [
+     {
+      "question": "Onglet Catégories : cote minimale du marché plus de 1,5 buts si la page est à 1,26 ?",
+      "attendu": "1.24",
+      "reponse": "1.24 (COTE_MIN_MARCHE['TOTAL_PLUS_1.5'] = 1.24 ET MIN(1.26. 1.24) = 1.24)",
+      "juste": false
+     },
+     {
+      "question": "Onglet Catégories : hM = 1,5 ; hC = 1,0 ; aM = 1,0 ; aC = 2,75. Valeur de X1g ?",
+      "attendu": "4.25",
+      "reponse": "4.25 (X1G = HM + AC = 1.5 + 2.75 = 4.25)",
+      "juste": false
+     },
+     {
+      "question": "Même fiche : valeur de dC ?",
+      "attendu": "-1.75",
+      "reponse": "-1.75 (DC = HC - AC = 1.0 - 2.75 = -1.75)",
+      "juste": false
+     },
+     {
+      "question": "Onglet Robustes : 8 réussites sur 10. Taux après l'épreuve du retrait d'un match, à deux décimales ?",
+      "attendu": "0.78",
+      "reponse": "0.78 ((8 - 1) / (10 - 1) = 7 / 9 = 0.7778. ARRONDI À 0.78)",
+      "juste": false
+     },
+     {
+      "question": "Onglet Robustes : une épreuve donne exactement 0,70. Est-elle réussie, OUI ou NON ?",
+      "attendu": "NON",
+      "reponse": "NON (CHAQUE RÉUSSITE DOIT DÉPASSER SEUIL = 0.70. ET LE TEST VÉRIFIE TAUX <= P[\"SEUIL\"] COMME ÉCHEC)",
+      "juste": false
+     },
+     {
+      "question": "Onglet Robustes, marché X1 : l'extérieur prend 0,9 point par match dehors. L'épreuve est-elle réussie, OUI ou NON ?",
+      "attendu": "NON",
+      "reponse": "NON (LA LIMITE X1_POINTS_EXT_MAX EST 0.8 POINT PAR MATCH À L'EXTÉRIEUR AU PLUS. ET 0.9 > 0.8)",
+      "juste": false
+     }
+    ]
+   }
+  ],
+  "debut": "2026-12-25T08:03:23+00:00",
+  "question": 21155,
+  "etat": "TERMINE",
+  "reponse": "Gemini a dit\n\nM1 | RETENU | A | Choc du haut de tableau entre Bradford et Stockport avec trois blessés dans l'entrejeu côté hôtes et une dynamique prolifique des Hatters à l'extérieur.\nM2 | NON RETENU | R3 | Burton et Sheffield Wednesday composent avec de lourdes infirmeries mais affichent une forte tendance récente aux buts encaissés et marqués.\nM3 | NON RETENU | R10 | Doncaster reste invaincu sur ses quatre derniers matchs et affronte Wigan, sans défaite depuis huit rencontres mais fragile défensivement.\n\nM4 | RETENU | A | Huddersfield, leader et invaincu sur ses quatre derniers matchs, reçoit Blackpool, 23e sans victoire depuis neuf rencontres.\nM5 | RETENU | A | Leicester accueille à domicile un AFC Wimbledon frappé par une lourde crise de blessures et au bilan extérieur très faible.\nM6 | NON RETENU | R1 | Oxford United vise la montée directe à domicile malgré plusieurs absents, face à un Plymouth privé de joueurs clés et irrégulier.\nM7 | NON RETENU | R3 | Peterborough est sans victoire à domicile depuis neuf matchs et subit de nombreuses absences face à Wycombe.\n\nM8 | NON RETENU | R2 | Stevenage est sans victoire sur ses cinq derniers matchs de championnat tandis que Reading reste sur quatre succès en cinq rencontres.\nM9 | RETENU | A | Barnet, leader de League Two, affronte Colchester en difficulté au classement et touché par une longue liste de blessés.\n\nM10 | NON RETENU | R7 | Walsall, septième et solide à l'extérieur, se déplace chez un Bristol Rovers en série de trois défaites consécutives à domicile.   \nFlashscore.com\n+ 2\n\nMATCH M1\nCODE : verif_pronostic.py (constat, _ajuster, _lecture) et verif_categories.py (evaluer, mesures).\nDONNÉES : Pari proposé « Moins de 3,5 buts » validé 9/10 à domicile (Bradford) et 8/10 à l'extérieur (Stockport), avec verdict TIENT, confirmation du xG et intervalles xG attendus retenus en Catégories (1.18 domicile, 1.39 extérieur).\nGOOGLE :\nAbsents : Côté Bradford, Tyreik Wright, Bobby Pointon et Kieran Morgan sont indisponibles pour blessure et Reece Welch est incertain, tandis que Matt Pennington revient de suspension (24 déc. 2026).\n Côté Stockport, Brad Hills et Adama Sidibeh sont blessés (24 déc. 2026).\n\nClassement : Bradford est 4e avec 34 points en 19 matchs ; Stockport est 3e avec 39 points en 20 matchs (5 points d'écart).\nForme et style de jeu : Bradford reste sur une série de six matchs sans défaite en championnat et s'est imposé 1-0 à Bromley lors de sa dernière sortie (24 déc. 2026). Stockport, entraîné par Jimmy McNulty, a pris sept points sur ses trois derniers matchs de championnat et possède l'une des attaques les plus prolifiques de League One (38 buts marqués en 20 matchs).\n\nConfrontations : Bradford a remporté ses deux dernières confrontations face à Stockport, dont un succès 1-0 à domicile, sur un bilan de deux victoires, trois nuls et une défaite lors des six derniers duels (24 déc. 2026).\nPour : L'enjeu de montée directe et la densité défensive des deux équipes du top 4 soutiennent un match fermé sous 3,5 buts.\nContre : Stockport affiche un fort potentiel offensif et vient de marquer deux fois en fin de match contre MK Dons (24 déc. 2026).\nSources : https://starting11.com/bradford/injuries , https://www.whoscored.com/matches/1989482/preview/england-league-one-2026-2027-bradford-stockport-county , https://www.footboom1.com/en/news/football/1763258414-bradford-city-vs-stockport-county-prediction , https://www.sportsgambler.com/betting-tips/football/bradford-vs-stockport-prediction-lineups-odds-2026-12-26/ , https://www.sportsmole.co.uk/football/bradford-city/preview/bradford-vs-stockport-prediction-team-news-lineups_611760.html   \nFootboom\n+ 1\n\nMATCH M2\nCODE : verif_pronostic.py (constat, _ajuster, verif_regles.appliquer) et verif_categories.py (evaluer).\nDONNÉES : Pari proposé « Moins de 3,5 buts » passé 5/10 à domicile et 9/10 à l'extérieur, classé TIENT AVEC RÉSERVE par constat et confirmé par le xG, mais sans pari retenu dans Robustes. R3 (« Cage inviolée S. Wednesday: non ») est passé 9/10 à domicile et 9/10 à l'extérieur.\nGOOGLE :\nAbsents : Burton est privé de Charlie Webster, Will Collar, Jason Sraha, Jack Armer, Finn Delap et Joe Lewis sur blessure (24 déc. 2026).\n Sheffield Wednesday déplore les absences de Di'Shon Bernard, Liam Palmer, Liam Cooper, Max Lowe, Yan Valery, Tyler Onyango et Ali Al-Hamadi, ainsi que l'absence récente de Louie Barry (24 déc. 2026).\n\nClassement : Burton est 15e avec 24 points en 20 matchs ; Sheffield Wednesday est 10e avec 28 points en 20 matchs (4 points d'écart).\nForme et style de jeu : Burton a remporté son dernier match 1-0 à Blackpool mais n'a plus gagné à domicile depuis trois rencontres de championnat (19 et 24 déc. 2026).\n Sheffield Wednesday reste sur un nul 1-1 contre Luton et n'a pris que deux points sur ses cinq derniers matchs toutes compétitions confondues (19 et 24 déc. 2026).\n\nConfrontations : Lors de la dernière venue de Sheffield Wednesday au Pirelli Stadium en League One, Burton s'était imposé 3-2 (24 déc. 2026).\n\nPour : Sheffield Wednesday a marqué lors de neuf de ses dix matchs à l'extérieur dans les données d'ARCHETYPE et Burton marque régulièrement à domicile malgré ses absences.\nContre : Les défenses des deux clubs sont décimées par les blessures, ce qui crée un risque de désorganisation ou de scores ouverts malgré la méforme récente des visiteurs.\nSources : https://www.sportsgambler.com/betting-tips/football/burton-vs-sheffield-wednesday-prediction-lineups-odds-2026-12-26/ , https://www.sportsmole.co.uk/football/burton-albion/preview/burton-albion-vs-sheff-weds-prediction-team-news-lineups_611780.html , https://www.skysports.com/football/burton-albion-vs-sheffield-wednesday/8215549898434170232 , https://footystats.org/england/burton-albion-fc-vs-sheffield-wednesday-fc-h2h-stats   \nSports Mole\n+ 4\n\nMATCH M3\nCODE : verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).\nDONNÉES : Pari proposé « Moins de 3,5 buts » passé 7/9 à domicile et 8/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (1.35 domicile, 1.33 extérieur). R10 (« Doncaster ou nul et Moins de 3,5 buts ») est passé 6/9 à domicile et 7/10 à l'extérieur.\nGOOGLE :\nAbsents : Côté Doncaster, James Husband est disponible après l'annulation de son carton rouge reçu contre Wycombe, tandis que Harry Clifton est blessé et Darren Robinson revient de blessure à l'aine (24 déc. 2026).\n Côté Wigan, Ryan Trevitt, Morgan Fox et Connor Barrett sont blessés, tandis que Reggie Walsh et Luke Harris pourraient revenir (24 déc. 2026).\n\nClassement : Doncaster est 16e avec 23 points en 19 matchs ;\n Wigan est 17e avec 23 points en 20 matchs (0 point d'écart).\n\nForme et style de jeu : Doncaster est invaincu sur ses quatre derniers matchs de championnat et reste sur un succès 1-0 à Wycombe (24 déc. 2026).\n Wigan enchaîne huit matchs sans défaite et vient de faire match nul 1-1 contre Peterborough (24 déc. 2026).\n\nConfrontations : Wigan est invaincu lors de ses huit dernières confrontations face à Doncaster (sept victoires et un nul), dont un match nul 3-3 à l'Eco-Power Stadium (24 déc. 2026).\n\nPour : Doncaster présente une bonne dynamique récente à domicile et Wigan est privé de plusieurs éléments défensifs comme Morgan Fox et Connor Barrett.\n\nContre : L'historique récent des confrontations directes est nettement favorable à Wigan et a souvent donné lieu à des matchs animés.\nSources : https://www.flashscore.com/match/football/doncaster-hlzYDy5q/wigan-MgHlK2Na/ , https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3 , https://www.sportsgambler.com/betting-tips/football/doncaster-vs-wigan-prediction-lineups-odds-2026-12-26/ , https://www.sportsmole.co.uk/football/doncaster-rovers/preview/doncaster-vs-wigan-prediction-team-news-lineups_611735.html   \nFlashscore.com\n+ 5\n\nMATCH M4\nCODE : verif_pronostic.py (constat, _ajuster) et pat_selection/robuste.py (evaluer, epreuves).\nDONNÉES : Pari proposé « Huddersfield ou nul et Moins de 4,5 buts » validé 8/10 à domicile et 8/9 à l'extérieur, verdict TIENT, confirmé en Catégories (xG extérieur 1.18, rapport xG 1.39) et retenu dans Robustes (pire épreuve 0.74).\n\nGOOGLE :\nAbsents : Huddersfield est privé du défenseur Radinio Balker sur blessure ainsi que d'Ilias Bronkhorst et Archie Collins (24 déc. 2026).\n Blackpool doit composer sans Leighton Clarkson et Josh Earl, blessés, avec Dale Taylor incertain (24 déc. 2026).\n\nClassement : Huddersfield est 1er avec 41 points en 19 matchs ;\n Blackpool est 23e avec 14 points en 19 matchs (27 points d'écart).\n\nForme et style de jeu : Huddersfield reste sur quatre victoires consécutives, dont un succès 4-3 à Barnsley, avec une attaque menée par Joe Taylor (13 buts) et un xG moyen de 2.01 par match (24 déc. 2026).\n Blackpool est 23e, sans victoire sur ses neuf derniers matchs, et vient de perdre 1-0 à domicile contre Burton (24 déc. 2026).\nConfrontations : Blackpool est resté invaincu sur ses six dernières confrontations contre Huddersfield (trois victoires et trois nuls), dont un nul 2-2 la saison dernière (24 déc. 2026).\n\nPour : L'écart de classement, la dynamique du leader et les difficultés de Blackpool en zone de relégation appuient la double chance Huddersfield ou nul avec une marge de buts jusqu'à 4,5.\n\nContre : Huddersfield a concédé trois buts lors de son dernier match à Barnsley et Blackpool reste sur une série d'invincibilité dans les face-à-face récents.\n\nSources : https://www.flashscore.com/match/football/blackpool-8EFIJthC/huddersfield-xxxpBZl2/ , https://www.whoscored.com/matches/1989487/preview/england-league-one-2026-2027-huddersfield-blackpool , https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3   \nGoogle\n+ 6\n\nMATCH M5\nCODE : verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).\nDONNÉES : Pari proposé « Leicester ou nul et Moins de 4,5 buts » passé 6/9 à domicile et 6/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (xG extérieur 1.19, rapport xG 1.23).\nGOOGLE :\nAbsents : Côté Leicester, McFarlane, Stolarczyk, Nelson, Thomas et Smallbone sont indisponibles sur blessure et Lundstram est incertain pour maladie (23 déc. 2026).\n Côté AFC Wimbledon, l'entraîneur Johnnie Jackson fait face à une lourde crise de blessures avec notamment Matty Stevens, Marcus Browne, Donnell McNeilly, Sessegnon, McCoy-Splatt, Richards et Kirby absents, et Smith incertain (23 et 24 déc. 2026).\n\nClassement : Leicester est 8e avec 29 points en 19 matchs ; Wimbledon est 20e avec 20 points en 19 matchs (9 points d'écart).\nForme et style de jeu : Leicester a remporté son dernier match à domicile contre Sheffield Wednesday et vient de s'imposer 5-1 à Barnet en EFL Trophy après une défaite 2-1 à Reading (19, 22 et 24 déc. 2026).\n Wimbledon affiche un bilan extérieur très faible avec une seule victoire à l'extérieur en championnat et une attaque en manque de réalisme (23 et 24 déc. 2026).\nConfrontations : Lors de la dernière confrontation mentionnée entre les deux clubs le 23 février 2003, Leicester s'était imposé 4-0 (24 déc. 2026).\nPour : Leicester domine la possession au King Power Stadium et affronte une équipe de Wimbledon diminuée offensivement et fragile à l'extérieur.\n\nContre : Leicester peut manquer de précision dans le dernier geste et reste exposé aux transitions ou aux coups de pied arrêtés adverses.\nSources : https://lastwordonsports.com/football/2026/12/24/leicester-city-vs-wimbledon/ , https://www.thestatszone.com/leicester-vs-afc-wimbledon-preview-team-news-prediction-254247 , https://www.whoscored.com/matches/1989490/show/england-league-one-2026-2027-leicester-afc-wimbledon , https://www.skysports.com/football/leicester-city-vs-afc-wimbledon/8901012248554550232   \nThe Stats Zone\n+ 2\n\nMATCH M6\nCODE : verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer).\nDONNÉES : Pari proposé « Oxford Utd ou nul et Moins de 4,5 buts » passé 9/10 à domicile et 6/10 à l'extérieur, verdict TIENT avec confirmation du xG. R1 (« Oxford Utd ou nul ») est passé 10/10 à domicile et 6/10 à l'extérieur.\nGOOGLE :\nAbsents : Côté Oxford United, Siriki Dembele, Oliver Irow, Julio Pleguezuelo et Mathias Ross sont blessés, tandis que Bradley Ibrahim et Owen Oseni purgent le dernier match de leur suspension de trois matchs (23 et 24 déc. 2026). Côté Plymouth Argyle : non trouvé.\nClassement : Oxford United est 2e avec 40 points en 20 matchs ; Plymouth est 12e avec 26 points en 20 matchs (14 points d'écart).\nForme et style de jeu : Oxford United vise la montée directe en Championship, s'est imposé 1-0 à Wimbledon lors de son dernier match et pratique un jeu au sol avec un fort volume de frappes lointaines (19, 23 et 24 déc. 2026). Plymouth a fait match nul 2-2 contre Mansfield lors de sa dernière rencontre et reste irrégulier en déplacement (19 et 24 déc. 2026).\nConfrontations : Oxford United est invaincu sur ses deux dernières confrontations contre Plymouth, avec une victoire et un match nul (24 déc. 2026).\n\nPour : Oxford United joue la montée à domicile au Kassam Stadium et reste sur un succès à l'extérieur (24 déc. 2026).\nContre : Les suspensions et blessures réduisent les options d'Oxford United, notamment au milieu et en défense (24 déc. 2026).\nSources : https://www.oufc.co.uk/news/oxford-united-vs-plymouth-argyle-match-preview , https://argyle.life/first-team/matches/preview-oxford-vs-plymouth-argyle-12-26/ , https://www.skysports.com/football/oxford-united-vs-plymouth-argyle/8169764761525774232   \nSky Sports\n\nMATCH M7\nCODE : verif_pronostic.py (constat, _ajuster, verif_regles.appliquer) et verif_categories.py (evaluer).\nDONNÉES : Pari proposé « Moins de 3,5 buts » passé 8/10 à domicile et 5/10 à l'extérieur, verdict TIENT AVEC RÉSERVE avec confirmation du xG, mais sans pari retenu dans Robustes. R3 (« Wycombe ou nul ») est passé 9/10 à domicile et 8/10 à l'extérieur.\nGOOGLE :\nAbsents : Peterborough est privé de R. Adebisi, M. Garbett, S. Hughes, C. Johnston, T. O'Connor et D. Ormerod (23 et 24 déc. 2026).\n Wycombe doit composer sans Taylor (suspendu) ainsi que Grimmer, Ings, Quitirna et Macey (blessés) (23 déc. 2026).\n\nClassement : Peterborough est 21e avec 16 points en 20 matchs ;\n Wycombe est 14e avec 24 points en 19 matchs (8 points d'écart).\n\nForme et style de jeu : Peterborough est en zone de relégation (21e), n'a plus gagné à domicile depuis neuf matchs et vient de faire match nul 1-1 à Wigan après un revers 4-1 contre Notts County (15, 19 et 24 déc. 2026).\n Wycombe n'a perdu que trois de ses treize derniers matchs toutes compétitions confondues et reste sur trois matchs sans défaite à l'extérieur malgré une défaite 1-0 contre Doncaster (19, 23 et 24 déc. 2026).\n\nConfrontations : Peterborough a remporté ses deux derniers matchs contre Wycombe et reste invaincu sur ses trois dernières réceptions de Wycombe (une victoire et deux nuls) (24 déc. 2026).\n\nPour : Wycombe présente un bilan nettement plus solide au classement et en déplacement qu'un Peterborough en crise à domicile (24 déc. 2026).\n\nContre : Peterborough a réussi à ne pas perdre lors de ses trois dernières réceptions de Wycombe et a remporté les deux derniers face-à-face (24 déc. 2026).\n\nSources : https://www.thestatszone.com/peterborough-vs-wycombe-preview-team-news-prediction-254289 , https://www.sportsgambler.com/betting-tips/football/peterborough-vs-wycombe-prediction-lineups-odds-2026-12-26/ , https://www.flashscore.com/match/football/peterborough-tWeI85kh/wycombe-hl2V5JIl/   \nThe Stats Zone\n+ 5\n\nMATCH M8\nCODE : verif_pronostic.py (constat, _ajuster, verif_regles.appliquer) et verif_categories.py (evaluer).\nDONNÉES : Pari proposé « Moins de 3,5 buts » passé 8/9 à domicile et 5/10 à l'extérieur, verdict TIENT AVEC RÉSERVE avec confirmation du xG, mais sans pari retenu dans Robustes. R2 (« Reading ou nul ») est passé 6/9 à domicile et 6/10 à l'extérieur.\nGOOGLE :\nAbsents : Côté Stevenage, Terence Vancooten est incertain après un coup reçu contre Cambridge United et Kaelan Casey pourrait le remplacer (24 déc. 2026). Côté Reading, Kyreece Lisbie devrait revenir après une maladie, tandis que Jack Marriott et Haydon Roberts sont incertains après des pépins contre Leicester, et Josh Knight ou Jacob Brown pourraient débuter (24 déc. 2026).\n\nClassement : Stevenage est 18e avec 22 points en 18 matchs ; Reading est 6e avec 31 points en 20 matchs (9 points d'écart).\nForme et style de jeu : Stevenage est sans victoire sur ses cinq derniers matchs de championnat et vient de s'incliner 1-0 à Cambridge United (18 et 24 déc. 2026).\n Reading a remporté quatre de ses cinq derniers matchs toutes compétitions confondues, dont un succès 2-1 contre Leicester, et reste sur quatre matchs de championnat consécutifs avec plus de 2,5 buts (19 et 24 déc. 2026).\nConfrontations : Sur les cinq dernières confrontations, Reading s'est imposé deux fois, Stevenage une fois et deux matchs se sont terminés sur un nul, avec un succès 3-0 de Reading en août 2026 (26 déc. 2026).\n\nPour : Reading évolue dans le top 6, affiche une dynamique positive et a déjà battu Stevenage 3-0 cette saison (24 déc. 2026, 26 déc. 2026).\n\nContre : Stevenage concède peu à domicile (0,7 but par match en moyenne cette saison), ce qui peut freiner les visiteurs (26 déc. 2026).\n\nSources : https://www.whoscored.com/matches/1989506/preview/england-league-one-2026-2027-stevenage-reading , https://www.soccerway.com/match/reading-EmlVDpVP/stevenage-ANwyQM2M/   \nWhoScored.com\n+ 2\n\nMATCH M9\nCODE : verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).\nDONNÉES : Pari proposé « Barnet ou nul et Moins de 4,5 buts » passé 9/10 à domicile et 10/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (xG extérieur 1.22, rapport xG 1.27).\nGOOGLE :\nAbsents : Côté Barnet, Brandon Comley, Kane Smith, Nikola Tavares et Noel-Williams sont indisponibles, tandis que Kabongo Tshimanga se rapproche d'un retour (23 et 24 déc. 2026). Côté Colchester, Teddy Bishop, Ellis Iandolo, Sam Kuffour, Oscar Thorn, Paul Digby, Ronnie Harvey, Kaion Lisbie, Beryly Lubala, Kylian Kouassi et Jake Leake figurent parmi les absents ou blessés, tandis que Jay Williams et Ihionvien sont incertains (23 et 24 déc. 2026).\n\nClassement : Barnet est 1er avec 37 points en 19 matchs ;\n Colchester est 18e avec 21 points en 20 matchs (16 points d'écart).\nForme et style de jeu : Barnet occupe la tête de la League Two malgré un revers 5-1 contre Leicester en EFL Trophy et un nul 1-1 à Grimsby en championnat (19, 22 et 24 déc. 2026).\n Colchester a perdu quatre de ses cinq derniers matchs toutes compétitions confondues, dont une défaite 1-0 à domicile contre Fleetwood (20 et 24 déc. 2026).\n\nConfrontations : Sur les six dernières confrontations récentes entre les deux clubs, Colchester compte trois victoires, Barnet une victoire et deux matchs se sont terminés sur un nul (24 déc. 2026).\nPour : Barnet est leader à domicile face à une équipe de Colchester en difficulté au classement et lourdement touchée par les blessures (23 et 24 déc. 2026).\n\nContre : Colchester a remporté plusieurs confrontations récentes contre Barnet et le leader vient d'encaisser cinq buts en coupe (22 et 24 déc. 2026).\n\nSources : https://www.thestatszone.com/barnet-vs-colchester-preview-team-news-prediction-254308 , https://www.whoscored.com/matches/1990315/preview/england-league-two-2026-2027-barnet-colchester , https://www.squawka.com/en/news/previews/barnet-vs-colchester-predictions-saturday-26-12-2026/ , https://www.flashscore.com/match/football/barnet-4KcaFam1/colchester-xYu73rNn/ , https://www.skysports.com/football/barnet-vs-colchester-united/6275543896679392232   \nSquawka\n+ 4\n\nMATCH M10\nCODE : verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).\nDONNÉES : Pari proposé « Walsall marque plus de 0,5 buts » passé 6/10 à domicile et 8/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (xG extérieur 1.49, différence xG -0.31). R7 (« Walsall ou nul et Moins de 4,5 buts ») est passé 6/10 à domicile et 10/10 à l'extérieur.\nGOOGLE :\nAbsents : Côté Bristol Rovers, cinq joueurs figurent parmi les incertitudes ou absents sur blessure (24 déc. 2026).\n Côté Walsall, quatre joueurs sont confirmés absents pour le déplacement au Memorial Stadium (24 déc. 2026).\n\nClassement : Bristol Rovers est 21e avec 20 points en 20 matchs ; Walsall est 7e avec 30 points en 19 matchs (10 points d'écart).\nForme et style de jeu : Bristol Rovers, désormais entraîné par Ian Evatt, a perdu cinq de ses sept derniers matchs toutes compétitions confondues et reste sur trois défaites consécutives à domicile, ainsi qu'un revers 1-0 à Rochdale (19 et 24 déc. 2026). Walsall reste sur une défaite contre Shrewsbury mais occupe une place de barragiste et affiche un bilan solide à l'extérieur (19 et 24 déc. 2026).\nConfrontations : Sur les six dernières confrontations en championnat, Bristol Rovers compte trois victoires contre Walsall (25 déc. 2026).\n\nPour : Bristol Rovers encaisse régulièrement à domicile et traverse une passe difficile près de la zone de relégation face à une équipe de Walsall bien classée (24 déc. 2026).\nContre : Walsall a échoué à marquer lors de certains déplacements récents comme à Rotherham ou Newport et reste sur un revers (1, 12 et 24 déc. 2026).\n\nSources : https://www.whoscored.com/matches/1990316/preview/england-league-two-2026-2027-bristol-rovers-walsall , https://www.sportsgambler.com/betting-tips/football/bristol-rovers-vs-walsall-prediction-lineups-odds-2026-12-26/ , https://www.forebet.com/en/football/matches/bristol-rovers-walsall-fc-2508367 , https://www.skysports.com/football/bristol-rovers-vs-walsall/7779439532338401232   \nWhoScored.com\n+ 3",
+  "citations": [],
+  "liens": [
+   {
+    "titre": "https://starting11.com/bradford/injuries",
+    "url": "https://starting11.com/bradford/injuries",
+    "domaine": "starting11.com"
+   },
+   {
+    "titre": "https://www.whoscored.com/matches/1989482/preview/england-league-one-2026-2027-bradford-stockport-county",
+    "url": "https://www.whoscored.com/matches/1989482/preview/england-league-one-2026-2027-bradford-stockport-county",
+    "domaine": "whoscored.com"
+   },
+   {
+    "titre": "https://www.footboom1.com/en/news/football/1763258414-bradford-city-vs-stockport-county-prediction",
+    "url": "https://www.footboom1.com/en/news/football/1763258414-bradford-city-vs-stockport-county-prediction",
+    "domaine": "footboom1.com"
+   },
+   {
+    "titre": "https://www.sportsgambler.com/betting-tips/football/bradford-vs-stockport-prediction-lineups-odds-2026-12-26/",
+    "url": "https://www.sportsgambler.com/betting-tips/football/bradford-vs-stockport-prediction-lineups-odds-2026-12-26/",
+    "domaine": "sportsgambler.com"
+   },
+   {
+    "titre": "https://www.sportsmole.co.uk/football/bradford-city/preview/bradford-vs-stockport-prediction-team-news-lineups_611760.html",
+    "url": "https://www.sportsmole.co.uk/football/bradford-city/preview/bradford-vs-stockport-prediction-team-news-lineups_611760.html",
+    "domaine": "sportsmole.co.uk"
+   },
+   {
+    "titre": "https://www.sportsgambler.com/betting-tips/football/burton-vs-sheffield-wednesday-prediction-lineups-odds-2026-12-26/",
+    "url": "https://www.sportsgambler.com/betting-tips/football/burton-vs-sheffield-wednesday-prediction-lineups-odds-2026-12-26/",
+    "domaine": "sportsgambler.com"
+   },
+   {
+    "titre": "https://www.sportsmole.co.uk/football/burton-albion/preview/burton-albion-vs-sheff-weds-prediction-team-news-lineups_611780.html",
+    "url": "https://www.sportsmole.co.uk/football/burton-albion/preview/burton-albion-vs-sheff-weds-prediction-team-news-lineups_611780.html",
+    "domaine": "sportsmole.co.uk"
+   },
+   {
+    "titre": "https://www.skysports.com/football/burton-albion-vs-sheffield-wednesday/8215549898434170232",
+    "url": "https://www.skysports.com/football/burton-albion-vs-sheffield-wednesday/8215549898434170232",
+    "domaine": "skysports.com"
+   },
+   {
+    "titre": "https://footystats.org/england/burton-albion-fc-vs-sheffield-wednesday-fc-h2h-stats",
+    "url": "https://footystats.org/england/burton-albion-fc-vs-sheffield-wednesday-fc-h2h-stats",
+    "domaine": "footystats.org"
+   },
+   {
+    "titre": "https://www.flashscore.com/match/football/doncaster-hlzYDy5q/wigan-MgHlK2Na/",
+    "url": "https://www.flashscore.com/match/football/doncaster-hlzYDy5q/wigan-MgHlK2Na/",
+    "domaine": "flashscore.com"
+   },
+   {
+    "titre": "https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3",
+    "url": "https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3",
+    "domaine": "fotmob.com"
+   },
+   {
+    "titre": "https://www.sportsgambler.com/betting-tips/football/doncaster-vs-wigan-prediction-lineups-odds-2026-12-26/",
+    "url": "https://www.sportsgambler.com/betting-tips/football/doncaster-vs-wigan-prediction-lineups-odds-2026-12-26/",
+    "domaine": "sportsgambler.com"
+   },
+   {
+    "titre": "https://www.sportsmole.co.uk/football/doncaster-rovers/preview/doncaster-vs-wigan-prediction-team-news-lineups_611735.html",
+    "url": "https://www.sportsmole.co.uk/football/doncaster-rovers/preview/doncaster-vs-wigan-prediction-team-news-lineups_611735.html",
+    "domaine": "sportsmole.co.uk"
+   },
+   {
+    "titre": "https://www.flashscore.com/match/football/blackpool-8EFIJthC/huddersfield-xxxpBZl2/",
+    "url": "https://www.flashscore.com/match/football/blackpool-8EFIJthC/huddersfield-xxxpBZl2/",
+    "domaine": "flashscore.com"
+   },
+   {
+    "titre": "https://www.whoscored.com/matches/1989487/preview/england-league-one-2026-2027-huddersfield-blackpool",
+    "url": "https://www.whoscored.com/matches/1989487/preview/england-league-one-2026-2027-huddersfield-blackpool",
+    "domaine": "whoscored.com"
+   },
+   {
+    "titre": "https://lastwordonsports.com/football/2026/12/24/leicester-city-vs-wimbledon/",
+    "url": "https://lastwordonsports.com/football/2026/12/24/leicester-city-vs-wimbledon/",
+    "domaine": "lastwordonsports.com"
+   },
+   {
+    "titre": "https://www.thestatszone.com/leicester-vs-afc-wimbledon-preview-team-news-prediction-254247",
+    "url": "https://www.thestatszone.com/leicester-vs-afc-wimbledon-preview-team-news-prediction-254247",
+    "domaine": "thestatszone.com"
+   },
+   {
+    "titre": "https://www.whoscored.com/matches/1989490/show/england-league-one-2026-2027-leicester-afc-wimbledon",
+    "url": "https://www.whoscored.com/matches/1989490/show/england-league-one-2026-2027-leicester-afc-wimbledon",
+    "domaine": "whoscored.com"
+   },
+   {
+    "titre": "https://www.skysports.com/football/leicester-city-vs-afc-wimbledon/8901012248554550232",
+    "url": "https://www.skysports.com/football/leicester-city-vs-afc-wimbledon/8901012248554550232",
+    "domaine": "skysports.com"
+   },
+   {
+    "titre": "https://www.oufc.co.uk/news/oxford-united-vs-plymouth-argyle-match-preview",
+    "url": "https://www.oufc.co.uk/news/oxford-united-vs-plymouth-argyle-match-preview",
+    "domaine": "oufc.co.uk"
+   },
+   {
+    "titre": "https://argyle.life/first-team/matches/preview-oxford-vs-plymouth-argyle-12-26/",
+    "url": "https://argyle.life/first-team/matches/preview-oxford-vs-plymouth-argyle-12-26/",
+    "domaine": "argyle.life"
+   },
+   {
+    "titre": "https://www.skysports.com/football/oxford-united-vs-plymouth-argyle/8169764761525774232",
+    "url": "https://www.skysports.com/football/oxford-united-vs-plymouth-argyle/8169764761525774232",
+    "domaine": "skysports.com"
+   },
+   {
+    "titre": "https://www.thestatszone.com/peterborough-vs-wycombe-preview-team-news-prediction-254289",
+    "url": "https://www.thestatszone.com/peterborough-vs-wycombe-preview-team-news-prediction-254289",
+    "domaine": "thestatszone.com"
+   },
+   {
+    "titre": "https://www.sportsgambler.com/betting-tips/football/peterborough-vs-wycombe-prediction-lineups-odds-2026-12-26/",
+    "url": "https://www.sportsgambler.com/betting-tips/football/peterborough-vs-wycombe-prediction-lineups-odds-2026-12-26/",
+    "domaine": "sportsgambler.com"
+   },
+   {
+    "titre": "https://www.flashscore.com/match/football/peterborough-tWeI85kh/wycombe-hl2V5JIl/",
+    "url": "https://www.flashscore.com/match/football/peterborough-tWeI85kh/wycombe-hl2V5JIl/",
+    "domaine": "flashscore.com"
+   },
+   {
+    "titre": "https://www.whoscored.com/matches/1989506/preview/england-league-one-2026-2027-stevenage-reading",
+    "url": "https://www.whoscored.com/matches/1989506/preview/england-league-one-2026-2027-stevenage-reading",
+    "domaine": "whoscored.com"
+   },
+   {
+    "titre": "https://www.soccerway.com/match/reading-EmlVDpVP/stevenage-ANwyQM2M/",
+    "url": "https://www.soccerway.com/match/reading-EmlVDpVP/stevenage-ANwyQM2M/",
+    "domaine": "soccerway.com"
+   },
+   {
+    "titre": "https://www.thestatszone.com/barnet-vs-colchester-preview-team-news-prediction-254308",
+    "url": "https://www.thestatszone.com/barnet-vs-colchester-preview-team-news-prediction-254308",
+    "domaine": "thestatszone.com"
+   },
+   {
+    "titre": "https://www.whoscored.com/matches/1990315/preview/england-league-two-2026-2027-barnet-colchester",
+    "url": "https://www.whoscored.com/matches/1990315/preview/england-league-two-2026-2027-barnet-colchester",
+    "domaine": "whoscored.com"
+   },
+   {
+    "titre": "https://www.squawka.com/en/news/previews/barnet-vs-colchester-predictions-saturday-26-12-2026/",
+    "url": "https://www.squawka.com/en/news/previews/barnet-vs-colchester-predictions-saturday-26-12-2026/",
+    "domaine": "squawka.com"
+   },
+   {
+    "titre": "https://www.flashscore.com/match/football/barnet-4KcaFam1/colchester-xYu73rNn/",
+    "url": "https://www.flashscore.com/match/football/barnet-4KcaFam1/colchester-xYu73rNn/",
+    "domaine": "flashscore.com"
+   },
+   {
+    "titre": "https://www.skysports.com/football/barnet-vs-colchester-united/6275543896679392232",
+    "url": "https://www.skysports.com/football/barnet-vs-colchester-united/6275543896679392232",
+    "domaine": "skysports.com"
+   },
+   {
+    "titre": "https://www.whoscored.com/matches/1990316/preview/england-league-two-2026-2027-bristol-rovers-walsall",
+    "url": "https://www.whoscored.com/matches/1990316/preview/england-league-two-2026-2027-bristol-rovers-walsall",
+    "domaine": "whoscored.com"
+   },
+   {
+    "titre": "https://www.sportsgambler.com/betting-tips/football/bristol-rovers-vs-walsall-prediction-lineups-odds-2026-12-26/",
+    "url": "https://www.sportsgambler.com/betting-tips/football/bristol-rovers-vs-walsall-prediction-lineups-odds-2026-12-26/",
+    "domaine": "sportsgambler.com"
+   },
+   {
+    "titre": "https://www.forebet.com/en/football/matches/bristol-rovers-walsall-fc-2508367",
+    "url": "https://www.forebet.com/en/football/matches/bristol-rovers-walsall-fc-2508367",
+    "domaine": "forebet.com"
+   },
+   {
+    "titre": "https://www.skysports.com/football/bristol-rovers-vs-walsall/7779439532338401232",
+    "url": "https://www.skysports.com/football/bristol-rovers-vs-walsall/7779439532338401232",
+    "domaine": "skysports.com"
+   }
+  ],
+  "fiches": [
+   {
+    "match_id": "2kycn0rmxtcmbtdxeoyd1ugwk",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+    "competition": "Angleterre : League One",
+    "domicile": "Bradford",
+    "exterieur": "Stockport",
+    "pari": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.34,
+     "passages": {
+      "dom": [
+       9,
+       10
+      ],
+      "ext": [
+       8,
+       10
+      ],
+      "taux": 0.85
+     }
+    },
+    "classement": {
+     "dom": [
+      4,
+      34,
+      19
+     ],
+     "ext": [
+      3,
+      39,
+      20
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu du domicile = 1.18 (intervalle retenu : sans borne à 1.38)",
+      "xG attendu de l'extérieur = 1.39 (intervalle retenu : sans borne à 1.57)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "RETENU",
+    "raison": "Choc du haut de tableau entre Bradford et Stockport avec trois blessés dans l'entrejeu côté hôtes et une dynamique prolifique des Hatters à l'extérieur.",
+    "pronostic": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.34,
+     "passages": {
+      "dom": [
+       9,
+       10
+      ],
+      "ext": [
+       8,
+       10
+      ],
+      "taux": 0.85
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py (constat, _ajuster, _lecture) et verif_categories.py (evaluer, mesures).\nDONNÉES : Pari proposé « Moins de 3,5 buts » validé 9/10 à domicile (Bradford) et 8/10 à l'extérieur (Stockport), avec verdict TIENT, confirmation du xG et intervalles xG attendus retenus en Catégories (1.18 domicile, 1.39 extérieur).\nGOOGLE :\nAbsents : Côté Bradford, Tyreik Wright, Bobby Pointon et Kieran Morgan sont indisponibles pour blessure et Reece Welch est incertain, tandis que Matt Pennington revient de suspension (24 déc. 2026).\n Côté Stockport, Brad Hills et Adama Sidibeh sont blessés (24 déc. 2026).\n\nClassement : Bradford est 4e avec 34 points en 19 matchs ; Stockport est 3e avec 39 points en 20 matchs (5 points d'écart).\nForme et style de jeu : Bradford reste sur une série de six matchs sans défaite en championnat et s'est imposé 1-0 à Bromley lors de sa dernière sortie (24 déc. 2026). Stockport, entraîné par Jimmy McNulty, a pris sept points sur ses trois derniers matchs de championnat et possède l'une des attaques les plus prolifiques de League One (38 buts marqués en 20 matchs).\n\nConfrontations : Bradford a remporté ses deux dernières confrontations face à Stockport, dont un succès 1-0 à domicile, sur un bilan de deux victoires, trois nuls et une défaite lors des six derniers duels (24 déc. 2026).\nPour : L'enjeu de montée directe et la densité défensive des deux équipes du top 4 soutiennent un match fermé sous 3,5 buts.\nContre : Stockport affiche un fort potentiel offensif et vient de marquer deux fois en fin de match contre MK Dons (24 déc. 2026).\nSources : https://starting11.com/bradford/injuries , https://www.whoscored.com/matches/1989482/preview/england-league-one-2026-2027-bradford-stockport-county , https://www.footboom1.com/en/news/football/1763258414-bradford-city-vs-stockport-county-prediction , https://www.sportsgambler.com/betting-tips/football/bradford-vs-stockport-prediction-lineups-odds-2026-12-26/ , https://www.sportsmole.co.uk/football/bradford-city/preview/bradford-vs-stockport-prediction-team-news-lineups_611760.html   \nFootboom\n+ 1",
+    "sources": [
+     "https://starting11.com/bradford/injuries",
+     "https://www.whoscored.com/matches/1989482/preview/england-league-one-2026-2027-bradford-stockport-county",
+     "https://www.footboom1.com/en/news/football/1763258414-bradford-city-vs-stockport-county-prediction",
+     "https://www.sportsgambler.com/betting-tips/football/bradford-vs-stockport-prediction-lineups-odds-2026-12-26/",
+     "https://www.sportsmole.co.uk/football/bradford-city/preview/bradford-vs-stockport-prediction-team-news-lineups_611760.html"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:04:49+00:00",
+    "controle": {
+     "dom": [
+      9,
+      10
+     ],
+     "ext": [
+      8,
+      10
+     ],
+     "taux": 0.85,
+     "etat": "SOLIDE"
+    },
+    "parties": {
+     "code": "verif_pronostic.py (constat, _ajuster, _lecture) et verif_categories.py (evaluer, mesures).",
+     "donnees": "Pari proposé « Moins de 3,5 buts » validé 9/10 à domicile (Bradford) et 8/10 à l'extérieur (Stockport), avec verdict TIENT, confirmation du xG et intervalles xG attendus retenus en Catégories (1.18 domicile, 1.39 extérieur).",
+     "google": "Absents : Côté Bradford, Tyreik Wright, Bobby Pointon et Kieran Morgan sont indisponibles pour blessure et Reece Welch est incertain, tandis que Matt Pennington revient de suspension (24 déc. 2026).\n Côté Stockport, Brad Hills et Adama Sidibeh sont blessés (24 déc. 2026).\n\nClassement : Bradford est 4e avec 34 points en 19 matchs ; Stockport est 3e avec 39 points en 20 matchs (5 points d'écart).\nForme et style de jeu : Bradford reste sur une série de six matchs sans défaite en championnat et s'est imposé 1-0 à Bromley lors de sa dernière sortie (24 déc. 2026). Stockport, entraîné par Jimmy McNulty, a pris sept points sur ses trois derniers matchs de championnat et possède l'une des attaques les plus prolifiques de League One (38 buts marqués en 20 matchs).\n\nConfrontations : Bradford a remporté ses deux dernières confrontations face à Stockport, dont un succès 1-0 à domicile, sur un bilan de deux victoires, trois nuls et une défaite lors des six derniers duels (24 déc. 2026).\nPour : L'enjeu de montée directe et la densité défensive des deux équipes du top 4 soutiennent un match fermé sous 3,5 buts.\nContre : Stockport affiche un fort potentiel offensif et vient de marquer deux fois en fin de match contre MK Dons (24 déc. 2026).\nSources : https://starting11.com/bradford/injuries , https://www.whoscored.com/matches/1989482/preview/england-league-one-2026-2027-bradford-stockport-county , https://www.footboom1.com/en/news/football/1763258414-bradford-city-vs-stockport-county-prediction , https://www.sportsgambler.com/betting-tips/football/bradford-vs-stockport-prediction-lineups-odds-2026-12-26/ , https://www.sportsmole.co.uk/football/bradford-city/preview/bradford-vs-stockport-prediction-team-news-lineups_611760.html   \nFootboom\n+ 1"
+    }
+   },
+   {
+    "match_id": "2l9y2u7mvb02g25w4uda3wjkk",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+    "competition": "Angleterre : League One",
+    "domicile": "Burton Albion",
+    "exterieur": "S. Wednesday",
+    "pari": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.43,
+     "passages": {
+      "dom": [
+       5,
+       10
+      ],
+      "ext": [
+       9,
+       10
+      ],
+      "taux": 0.7
+     }
+    },
+    "classement": {
+     "dom": [
+      15,
+      24,
+      20
+     ],
+     "ext": [
+      10,
+      28,
+      20
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT AVEC RÉSERVE",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu du domicile = 1.35 (intervalle retenu : sans borne à 1.38)",
+      "xG attendu de l'extérieur = 1.53 (intervalle retenu : sans borne à 1.57)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Burton et Sheffield Wednesday composent avec de lourdes infirmeries mais affichent une forte tendance récente aux buts encaissés et marqués.",
+    "pronostic": {
+     "marche": "cage_ext_non",
+     "libelle": "Cage inviolée S. Wednesday: non",
+     "cote": 1.32,
+     "passages": {
+      "dom": [
+       9,
+       10
+      ],
+      "ext": [
+       9,
+       10
+      ],
+      "taux": 0.9
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py (constat, _ajuster, verif_regles.appliquer) et verif_categories.py (evaluer).\nDONNÉES : Pari proposé « Moins de 3,5 buts » passé 5/10 à domicile et 9/10 à l'extérieur, classé TIENT AVEC RÉSERVE par constat et confirmé par le xG, mais sans pari retenu dans Robustes. R3 (« Cage inviolée S. Wednesday: non ») est passé 9/10 à domicile et 9/10 à l'extérieur.\nGOOGLE :\nAbsents : Burton est privé de Charlie Webster, Will Collar, Jason Sraha, Jack Armer, Finn Delap et Joe Lewis sur blessure (24 déc. 2026).\n Sheffield Wednesday déplore les absences de Di'Shon Bernard, Liam Palmer, Liam Cooper, Max Lowe, Yan Valery, Tyler Onyango et Ali Al-Hamadi, ainsi que l'absence récente de Louie Barry (24 déc. 2026).\n\nClassement : Burton est 15e avec 24 points en 20 matchs ; Sheffield Wednesday est 10e avec 28 points en 20 matchs (4 points d'écart).\nForme et style de jeu : Burton a remporté son dernier match 1-0 à Blackpool mais n'a plus gagné à domicile depuis trois rencontres de championnat (19 et 24 déc. 2026).\n Sheffield Wednesday reste sur un nul 1-1 contre Luton et n'a pris que deux points sur ses cinq derniers matchs toutes compétitions confondues (19 et 24 déc. 2026).\n\nConfrontations : Lors de la dernière venue de Sheffield Wednesday au Pirelli Stadium en League One, Burton s'était imposé 3-2 (24 déc. 2026).\n\nPour : Sheffield Wednesday a marqué lors de neuf de ses dix matchs à l'extérieur dans les données d'ARCHETYPE et Burton marque régulièrement à domicile malgré ses absences.\nContre : Les défenses des deux clubs sont décimées par les blessures, ce qui crée un risque de désorganisation ou de scores ouverts malgré la méforme récente des visiteurs.\nSources : https://www.sportsgambler.com/betting-tips/football/burton-vs-sheffield-wednesday-prediction-lineups-odds-2026-12-26/ , https://www.sportsmole.co.uk/football/burton-albion/preview/burton-albion-vs-sheff-weds-prediction-team-news-lineups_611780.html , https://www.skysports.com/football/burton-albion-vs-sheffield-wednesday/8215549898434170232 , https://footystats.org/england/burton-albion-fc-vs-sheffield-wednesday-fc-h2h-stats   \nSports Mole\n+ 4",
+    "sources": [
+     "https://www.sportsgambler.com/betting-tips/football/burton-vs-sheffield-wednesday-prediction-lineups-odds-2026-12-26/",
+     "https://www.sportsmole.co.uk/football/burton-albion/preview/burton-albion-vs-sheff-weds-prediction-team-news-lineups_611780.html",
+     "https://www.skysports.com/football/burton-albion-vs-sheffield-wednesday/8215549898434170232",
+     "https://footystats.org/england/burton-albion-fc-vs-sheffield-wednesday-fc-h2h-stats"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:04:49+00:00",
+    "controle": {
+     "dom": [
+      9,
+      10
+     ],
+     "ext": [
+      9,
+      10
+     ],
+     "taux": 0.9,
+     "etat": "SOLIDE",
+     "origine": {
+      "dom": [
+       5,
+       10
+      ],
+      "ext": [
+       9,
+       10
+      ],
+      "taux": 0.7
+     },
+     "moins_bon": false
+    },
+    "parties": {
+     "code": "verif_pronostic.py (constat, _ajuster, verif_regles.appliquer) et verif_categories.py (evaluer).",
+     "donnees": "Pari proposé « Moins de 3,5 buts » passé 5/10 à domicile et 9/10 à l'extérieur, classé TIENT AVEC RÉSERVE par constat et confirmé par le xG, mais sans pari retenu dans Robustes. R3 (« Cage inviolée S. Wednesday: non ») est passé 9/10 à domicile et 9/10 à l'extérieur.",
+     "google": "Absents : Burton est privé de Charlie Webster, Will Collar, Jason Sraha, Jack Armer, Finn Delap et Joe Lewis sur blessure (24 déc. 2026).\n Sheffield Wednesday déplore les absences de Di'Shon Bernard, Liam Palmer, Liam Cooper, Max Lowe, Yan Valery, Tyler Onyango et Ali Al-Hamadi, ainsi que l'absence récente de Louie Barry (24 déc. 2026).\n\nClassement : Burton est 15e avec 24 points en 20 matchs ; Sheffield Wednesday est 10e avec 28 points en 20 matchs (4 points d'écart).\nForme et style de jeu : Burton a remporté son dernier match 1-0 à Blackpool mais n'a plus gagné à domicile depuis trois rencontres de championnat (19 et 24 déc. 2026).\n Sheffield Wednesday reste sur un nul 1-1 contre Luton et n'a pris que deux points sur ses cinq derniers matchs toutes compétitions confondues (19 et 24 déc. 2026).\n\nConfrontations : Lors de la dernière venue de Sheffield Wednesday au Pirelli Stadium en League One, Burton s'était imposé 3-2 (24 déc. 2026).\n\nPour : Sheffield Wednesday a marqué lors de neuf de ses dix matchs à l'extérieur dans les données d'ARCHETYPE et Burton marque régulièrement à domicile malgré ses absences.\nContre : Les défenses des deux clubs sont décimées par les blessures, ce qui crée un risque de désorganisation ou de scores ouverts malgré la méforme récente des visiteurs.\nSources : https://www.sportsgambler.com/betting-tips/football/burton-vs-sheffield-wednesday-prediction-lineups-odds-2026-12-26/ , https://www.sportsmole.co.uk/football/burton-albion/preview/burton-albion-vs-sheff-weds-prediction-team-news-lineups_611780.html , https://www.skysports.com/football/burton-albion-vs-sheffield-wednesday/8215549898434170232 , https://footystats.org/england/burton-albion-fc-vs-sheffield-wednesday-fc-h2h-stats   \nSports Mole\n+ 4"
+    }
+   },
+   {
+    "match_id": "2lm4vjf9zqz5aprdy5yz2hv6c",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+    "competition": "Angleterre : League One",
+    "domicile": "Doncaster",
+    "exterieur": "Wigan Ath",
+    "pari": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.38,
+     "passages": {
+      "dom": [
+       7,
+       9
+      ],
+      "ext": [
+       8,
+       10
+      ],
+      "taux": 0.7895
+     }
+    },
+    "classement": {
+     "dom": [
+      16,
+      23,
+      19
+     ],
+     "ext": [
+      17,
+      23,
+      20
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu du domicile = 1.35 (intervalle retenu : sans borne à 1.38)",
+      "xG attendu de l'extérieur = 1.33 (intervalle retenu : sans borne à 1.57)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Doncaster reste invaincu sur ses quatre derniers matchs et affronte Wigan, sans défaite depuis huit rencontres mais fragile défensivement.",
+    "pronostic": {
+     "marche": "1N&total_moins_3.5",
+     "libelle": "Doncaster ou nul et Moins de 3,5 buts",
+     "cote": 1.95,
+     "passages": {
+      "dom": [
+       6,
+       9
+      ],
+      "ext": [
+       7,
+       10
+      ],
+      "taux": 0.6842
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).\nDONNÉES : Pari proposé « Moins de 3,5 buts » passé 7/9 à domicile et 8/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (1.35 domicile, 1.33 extérieur). R10 (« Doncaster ou nul et Moins de 3,5 buts ») est passé 6/9 à domicile et 7/10 à l'extérieur.\nGOOGLE :\nAbsents : Côté Doncaster, James Husband est disponible après l'annulation de son carton rouge reçu contre Wycombe, tandis que Harry Clifton est blessé et Darren Robinson revient de blessure à l'aine (24 déc. 2026).\n Côté Wigan, Ryan Trevitt, Morgan Fox et Connor Barrett sont blessés, tandis que Reggie Walsh et Luke Harris pourraient revenir (24 déc. 2026).\n\nClassement : Doncaster est 16e avec 23 points en 19 matchs ;\n Wigan est 17e avec 23 points en 20 matchs (0 point d'écart).\n\nForme et style de jeu : Doncaster est invaincu sur ses quatre derniers matchs de championnat et reste sur un succès 1-0 à Wycombe (24 déc. 2026).\n Wigan enchaîne huit matchs sans défaite et vient de faire match nul 1-1 contre Peterborough (24 déc. 2026).\n\nConfrontations : Wigan est invaincu lors de ses huit dernières confrontations face à Doncaster (sept victoires et un nul), dont un match nul 3-3 à l'Eco-Power Stadium (24 déc. 2026).\n\nPour : Doncaster présente une bonne dynamique récente à domicile et Wigan est privé de plusieurs éléments défensifs comme Morgan Fox et Connor Barrett.\n\nContre : L'historique récent des confrontations directes est nettement favorable à Wigan et a souvent donné lieu à des matchs animés.\nSources : https://www.flashscore.com/match/football/doncaster-hlzYDy5q/wigan-MgHlK2Na/ , https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3 , https://www.sportsgambler.com/betting-tips/football/doncaster-vs-wigan-prediction-lineups-odds-2026-12-26/ , https://www.sportsmole.co.uk/football/doncaster-rovers/preview/doncaster-vs-wigan-prediction-team-news-lineups_611735.html   \nFlashscore.com\n+ 5",
+    "sources": [
+     "https://www.flashscore.com/match/football/doncaster-hlzYDy5q/wigan-MgHlK2Na/",
+     "https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3",
+     "https://www.sportsgambler.com/betting-tips/football/doncaster-vs-wigan-prediction-lineups-odds-2026-12-26/",
+     "https://www.sportsmole.co.uk/football/doncaster-rovers/preview/doncaster-vs-wigan-prediction-team-news-lineups_611735.html"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:04:49+00:00",
+    "controle": {
+     "dom": [
+      6,
+      9
+     ],
+     "ext": [
+      7,
+      10
+     ],
+     "taux": 0.6842,
+     "etat": "SOLIDE",
+     "origine": {
+      "dom": [
+       7,
+       9
+      ],
+      "ext": [
+       8,
+       10
+      ],
+      "taux": 0.7895
+     },
+     "moins_bon": true
+    },
+    "parties": {
+     "code": "verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).",
+     "donnees": "Pari proposé « Moins de 3,5 buts » passé 7/9 à domicile et 8/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (1.35 domicile, 1.33 extérieur). R10 (« Doncaster ou nul et Moins de 3,5 buts ») est passé 6/9 à domicile et 7/10 à l'extérieur.",
+     "google": "Absents : Côté Doncaster, James Husband est disponible après l'annulation de son carton rouge reçu contre Wycombe, tandis que Harry Clifton est blessé et Darren Robinson revient de blessure à l'aine (24 déc. 2026).\n Côté Wigan, Ryan Trevitt, Morgan Fox et Connor Barrett sont blessés, tandis que Reggie Walsh et Luke Harris pourraient revenir (24 déc. 2026).\n\nClassement : Doncaster est 16e avec 23 points en 19 matchs ;\n Wigan est 17e avec 23 points en 20 matchs (0 point d'écart).\n\nForme et style de jeu : Doncaster est invaincu sur ses quatre derniers matchs de championnat et reste sur un succès 1-0 à Wycombe (24 déc. 2026).\n Wigan enchaîne huit matchs sans défaite et vient de faire match nul 1-1 contre Peterborough (24 déc. 2026).\n\nConfrontations : Wigan est invaincu lors de ses huit dernières confrontations face à Doncaster (sept victoires et un nul), dont un match nul 3-3 à l'Eco-Power Stadium (24 déc. 2026).\n\nPour : Doncaster présente une bonne dynamique récente à domicile et Wigan est privé de plusieurs éléments défensifs comme Morgan Fox et Connor Barrett.\n\nContre : L'historique récent des confrontations directes est nettement favorable à Wigan et a souvent donné lieu à des matchs animés.\nSources : https://www.flashscore.com/match/football/doncaster-hlzYDy5q/wigan-MgHlK2Na/ , https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3 , https://www.sportsgambler.com/betting-tips/football/doncaster-vs-wigan-prediction-lineups-odds-2026-12-26/ , https://www.sportsmole.co.uk/football/doncaster-rovers/preview/doncaster-vs-wigan-prediction-team-news-lineups_611735.html   \nFlashscore.com\n+ 5"
+    }
+   },
+   {
+    "match_id": "2lxl9cibhwejti1n50dbax6ok",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+    "competition": "Angleterre : League One",
+    "domicile": "Huddersfield",
+    "exterieur": "Blackpool",
+    "pari": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Huddersfield ou nul et Moins de 4,5 buts",
+     "cote": 1.42,
+     "passages": {
+      "dom": [
+       8,
+       10
+      ],
+      "ext": [
+       8,
+       9
+      ],
+      "taux": 0.8421
+     }
+    },
+    "classement": {
+     "dom": [
+      1,
+      41,
+      19
+     ],
+     "ext": [
+      23,
+      14,
+      19
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu de l'extérieur = 1.18 (intervalle retenu : sans borne à 1.27)",
+      "xG attendu : rapport domicile / extérieur = 1.39 (intervalle retenu : 1.04 à sans borne)"
+     ],
+     "robustes": [
+      "X1 + moins de 4,5 buts (1.42), pire épreuve 0.74"
+     ]
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "RETENU",
+    "raison": "Huddersfield, leader et invaincu sur ses quatre derniers matchs, reçoit Blackpool, 23e sans victoire depuis neuf rencontres.",
+    "pronostic": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Huddersfield ou nul et Moins de 4,5 buts",
+     "cote": 1.42,
+     "passages": {
+      "dom": [
+       8,
+       10
+      ],
+      "ext": [
+       8,
+       9
+      ],
+      "taux": 0.8421
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py (constat, _ajuster) et pat_selection/robuste.py (evaluer, epreuves).\nDONNÉES : Pari proposé « Huddersfield ou nul et Moins de 4,5 buts » validé 8/10 à domicile et 8/9 à l'extérieur, verdict TIENT, confirmé en Catégories (xG extérieur 1.18, rapport xG 1.39) et retenu dans Robustes (pire épreuve 0.74).\n\nGOOGLE :\nAbsents : Huddersfield est privé du défenseur Radinio Balker sur blessure ainsi que d'Ilias Bronkhorst et Archie Collins (24 déc. 2026).\n Blackpool doit composer sans Leighton Clarkson et Josh Earl, blessés, avec Dale Taylor incertain (24 déc. 2026).\n\nClassement : Huddersfield est 1er avec 41 points en 19 matchs ;\n Blackpool est 23e avec 14 points en 19 matchs (27 points d'écart).\n\nForme et style de jeu : Huddersfield reste sur quatre victoires consécutives, dont un succès 4-3 à Barnsley, avec une attaque menée par Joe Taylor (13 buts) et un xG moyen de 2.01 par match (24 déc. 2026).\n Blackpool est 23e, sans victoire sur ses neuf derniers matchs, et vient de perdre 1-0 à domicile contre Burton (24 déc. 2026).\nConfrontations : Blackpool est resté invaincu sur ses six dernières confrontations contre Huddersfield (trois victoires et trois nuls), dont un nul 2-2 la saison dernière (24 déc. 2026).\n\nPour : L'écart de classement, la dynamique du leader et les difficultés de Blackpool en zone de relégation appuient la double chance Huddersfield ou nul avec une marge de buts jusqu'à 4,5.\n\nContre : Huddersfield a concédé trois buts lors de son dernier match à Barnsley et Blackpool reste sur une série d'invincibilité dans les face-à-face récents.\n\nSources : https://www.flashscore.com/match/football/blackpool-8EFIJthC/huddersfield-xxxpBZl2/ , https://www.whoscored.com/matches/1989487/preview/england-league-one-2026-2027-huddersfield-blackpool , https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3   \nGoogle\n+ 6",
+    "sources": [
+     "https://www.flashscore.com/match/football/blackpool-8EFIJthC/huddersfield-xxxpBZl2/",
+     "https://www.whoscored.com/matches/1989487/preview/england-league-one-2026-2027-huddersfield-blackpool",
+     "https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:04:49+00:00",
+    "controle": {
+     "dom": [
+      8,
+      10
+     ],
+     "ext": [
+      8,
+      9
+     ],
+     "taux": 0.8421,
+     "etat": "SOLIDE"
+    },
+    "parties": {
+     "code": "verif_pronostic.py (constat, _ajuster) et pat_selection/robuste.py (evaluer, epreuves).",
+     "donnees": "Pari proposé « Huddersfield ou nul et Moins de 4,5 buts » validé 8/10 à domicile et 8/9 à l'extérieur, verdict TIENT, confirmé en Catégories (xG extérieur 1.18, rapport xG 1.39) et retenu dans Robustes (pire épreuve 0.74).",
+     "google": "Absents : Huddersfield est privé du défenseur Radinio Balker sur blessure ainsi que d'Ilias Bronkhorst et Archie Collins (24 déc. 2026).\n Blackpool doit composer sans Leighton Clarkson et Josh Earl, blessés, avec Dale Taylor incertain (24 déc. 2026).\n\nClassement : Huddersfield est 1er avec 41 points en 19 matchs ;\n Blackpool est 23e avec 14 points en 19 matchs (27 points d'écart).\n\nForme et style de jeu : Huddersfield reste sur quatre victoires consécutives, dont un succès 4-3 à Barnsley, avec une attaque menée par Joe Taylor (13 buts) et un xG moyen de 2.01 par match (24 déc. 2026).\n Blackpool est 23e, sans victoire sur ses neuf derniers matchs, et vient de perdre 1-0 à domicile contre Burton (24 déc. 2026).\nConfrontations : Blackpool est resté invaincu sur ses six dernières confrontations contre Huddersfield (trois victoires et trois nuls), dont un nul 2-2 la saison dernière (24 déc. 2026).\n\nPour : L'écart de classement, la dynamique du leader et les difficultés de Blackpool en zone de relégation appuient la double chance Huddersfield ou nul avec une marge de buts jusqu'à 4,5.\n\nContre : Huddersfield a concédé trois buts lors de son dernier match à Barnsley et Blackpool reste sur une série d'invincibilité dans les face-à-face récents.\n\nSources : https://www.flashscore.com/match/football/blackpool-8EFIJthC/huddersfield-xxxpBZl2/ , https://www.whoscored.com/matches/1989487/preview/england-league-one-2026-2027-huddersfield-blackpool , https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3   \nGoogle\n+ 6"
+    }
+   },
+   {
+    "match_id": "2m9e2zcte10pgiffbcbue5pg4",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+    "competition": "Angleterre : League One",
+    "domicile": "Leicester",
+    "exterieur": "Wimbledon",
+    "pari": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Leicester ou nul et Moins de 4,5 buts",
+     "cote": 1.44,
+     "passages": {
+      "dom": [
+       6,
+       9
+      ],
+      "ext": [
+       6,
+       10
+      ],
+      "taux": 0.6316
+     }
+    },
+    "classement": {
+     "dom": [
+      8,
+      29,
+      19
+     ],
+     "ext": [
+      20,
+      20,
+      19
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu de l'extérieur = 1.19 (intervalle retenu : sans borne à 1.27)",
+      "xG attendu : rapport domicile / extérieur = 1.23 (intervalle retenu : 1.04 à sans borne)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "RETENU",
+    "raison": "Leicester accueille à domicile un AFC Wimbledon frappé par une lourde crise de blessures et au bilan extérieur très faible.",
+    "pronostic": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Leicester ou nul et Moins de 4,5 buts",
+     "cote": 1.44,
+     "passages": {
+      "dom": [
+       6,
+       9
+      ],
+      "ext": [
+       6,
+       10
+      ],
+      "taux": 0.6316
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).\nDONNÉES : Pari proposé « Leicester ou nul et Moins de 4,5 buts » passé 6/9 à domicile et 6/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (xG extérieur 1.19, rapport xG 1.23).\nGOOGLE :\nAbsents : Côté Leicester, McFarlane, Stolarczyk, Nelson, Thomas et Smallbone sont indisponibles sur blessure et Lundstram est incertain pour maladie (23 déc. 2026).\n Côté AFC Wimbledon, l'entraîneur Johnnie Jackson fait face à une lourde crise de blessures avec notamment Matty Stevens, Marcus Browne, Donnell McNeilly, Sessegnon, McCoy-Splatt, Richards et Kirby absents, et Smith incertain (23 et 24 déc. 2026).\n\nClassement : Leicester est 8e avec 29 points en 19 matchs ; Wimbledon est 20e avec 20 points en 19 matchs (9 points d'écart).\nForme et style de jeu : Leicester a remporté son dernier match à domicile contre Sheffield Wednesday et vient de s'imposer 5-1 à Barnet en EFL Trophy après une défaite 2-1 à Reading (19, 22 et 24 déc. 2026).\n Wimbledon affiche un bilan extérieur très faible avec une seule victoire à l'extérieur en championnat et une attaque en manque de réalisme (23 et 24 déc. 2026).\nConfrontations : Lors de la dernière confrontation mentionnée entre les deux clubs le 23 février 2003, Leicester s'était imposé 4-0 (24 déc. 2026).\nPour : Leicester domine la possession au King Power Stadium et affronte une équipe de Wimbledon diminuée offensivement et fragile à l'extérieur.\n\nContre : Leicester peut manquer de précision dans le dernier geste et reste exposé aux transitions ou aux coups de pied arrêtés adverses.\nSources : https://lastwordonsports.com/football/2026/12/24/leicester-city-vs-wimbledon/ , https://www.thestatszone.com/leicester-vs-afc-wimbledon-preview-team-news-prediction-254247 , https://www.whoscored.com/matches/1989490/show/england-league-one-2026-2027-leicester-afc-wimbledon , https://www.skysports.com/football/leicester-city-vs-afc-wimbledon/8901012248554550232   \nThe Stats Zone\n+ 2",
+    "sources": [
+     "https://lastwordonsports.com/football/2026/12/24/leicester-city-vs-wimbledon/",
+     "https://www.thestatszone.com/leicester-vs-afc-wimbledon-preview-team-news-prediction-254247",
+     "https://www.whoscored.com/matches/1989490/show/england-league-one-2026-2027-leicester-afc-wimbledon",
+     "https://www.skysports.com/football/leicester-city-vs-afc-wimbledon/8901012248554550232"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:04:49+00:00",
+    "controle": {
+     "dom": [
+      6,
+      9
+     ],
+     "ext": [
+      6,
+      10
+     ],
+     "taux": 0.6316,
+     "etat": "SOLIDE"
+    },
+    "parties": {
+     "code": "verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).",
+     "donnees": "Pari proposé « Leicester ou nul et Moins de 4,5 buts » passé 6/9 à domicile et 6/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (xG extérieur 1.19, rapport xG 1.23).",
+     "google": "Absents : Côté Leicester, McFarlane, Stolarczyk, Nelson, Thomas et Smallbone sont indisponibles sur blessure et Lundstram est incertain pour maladie (23 déc. 2026).\n Côté AFC Wimbledon, l'entraîneur Johnnie Jackson fait face à une lourde crise de blessures avec notamment Matty Stevens, Marcus Browne, Donnell McNeilly, Sessegnon, McCoy-Splatt, Richards et Kirby absents, et Smith incertain (23 et 24 déc. 2026).\n\nClassement : Leicester est 8e avec 29 points en 19 matchs ; Wimbledon est 20e avec 20 points en 19 matchs (9 points d'écart).\nForme et style de jeu : Leicester a remporté son dernier match à domicile contre Sheffield Wednesday et vient de s'imposer 5-1 à Barnet en EFL Trophy après une défaite 2-1 à Reading (19, 22 et 24 déc. 2026).\n Wimbledon affiche un bilan extérieur très faible avec une seule victoire à l'extérieur en championnat et une attaque en manque de réalisme (23 et 24 déc. 2026).\nConfrontations : Lors de la dernière confrontation mentionnée entre les deux clubs le 23 février 2003, Leicester s'était imposé 4-0 (24 déc. 2026).\nPour : Leicester domine la possession au King Power Stadium et affronte une équipe de Wimbledon diminuée offensivement et fragile à l'extérieur.\n\nContre : Leicester peut manquer de précision dans le dernier geste et reste exposé aux transitions ou aux coups de pied arrêtés adverses.\nSources : https://lastwordonsports.com/football/2026/12/24/leicester-city-vs-wimbledon/ , https://www.thestatszone.com/leicester-vs-afc-wimbledon-preview-team-news-prediction-254247 , https://www.whoscored.com/matches/1989490/show/england-league-one-2026-2027-leicester-afc-wimbledon , https://www.skysports.com/football/leicester-city-vs-afc-wimbledon/8901012248554550232   \nThe Stats Zone\n+ 2"
+    }
+   },
+   {
+    "match_id": "2nvhdexussf4f0w2fo1ywxfro",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+    "competition": "Angleterre : League One",
+    "domicile": "Oxford Utd",
+    "exterieur": "Plymouth",
+    "pari": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Oxford Utd ou nul et Moins de 4,5 buts",
+     "cote": 1.53,
+     "passages": {
+      "dom": [
+       9,
+       10
+      ],
+      "ext": [
+       6,
+       10
+      ],
+      "taux": 0.75
+     }
+    },
+    "classement": {
+     "dom": [
+      2,
+      40,
+      20
+     ],
+     "ext": [
+      12,
+      26,
+      20
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu de l'extérieur = 1.27 (intervalle retenu : sans borne à 1.27)",
+      "xG attendu : rapport domicile / extérieur = 1.22 (intervalle retenu : 1.04 à sans borne)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Oxford United vise la montée directe à domicile malgré plusieurs absents, face à un Plymouth privé de joueurs clés et irrégulier.",
+    "pronostic": {
+     "marche": "1N",
+     "libelle": "Oxford Utd ou nul",
+     "cote": 1.28,
+     "passages": {
+      "dom": [
+       10,
+       10
+      ],
+      "ext": [
+       6,
+       10
+      ],
+      "taux": 0.8
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer).\nDONNÉES : Pari proposé « Oxford Utd ou nul et Moins de 4,5 buts » passé 9/10 à domicile et 6/10 à l'extérieur, verdict TIENT avec confirmation du xG. R1 (« Oxford Utd ou nul ») est passé 10/10 à domicile et 6/10 à l'extérieur.\nGOOGLE :\nAbsents : Côté Oxford United, Siriki Dembele, Oliver Irow, Julio Pleguezuelo et Mathias Ross sont blessés, tandis que Bradley Ibrahim et Owen Oseni purgent le dernier match de leur suspension de trois matchs (23 et 24 déc. 2026). Côté Plymouth Argyle : non trouvé.\nClassement : Oxford United est 2e avec 40 points en 20 matchs ; Plymouth est 12e avec 26 points en 20 matchs (14 points d'écart).\nForme et style de jeu : Oxford United vise la montée directe en Championship, s'est imposé 1-0 à Wimbledon lors de son dernier match et pratique un jeu au sol avec un fort volume de frappes lointaines (19, 23 et 24 déc. 2026). Plymouth a fait match nul 2-2 contre Mansfield lors de sa dernière rencontre et reste irrégulier en déplacement (19 et 24 déc. 2026).\nConfrontations : Oxford United est invaincu sur ses deux dernières confrontations contre Plymouth, avec une victoire et un match nul (24 déc. 2026).\n\nPour : Oxford United joue la montée à domicile au Kassam Stadium et reste sur un succès à l'extérieur (24 déc. 2026).\nContre : Les suspensions et blessures réduisent les options d'Oxford United, notamment au milieu et en défense (24 déc. 2026).\nSources : https://www.oufc.co.uk/news/oxford-united-vs-plymouth-argyle-match-preview , https://argyle.life/first-team/matches/preview-oxford-vs-plymouth-argyle-12-26/ , https://www.skysports.com/football/oxford-united-vs-plymouth-argyle/8169764761525774232   \nSky Sports",
+    "sources": [
+     "https://www.oufc.co.uk/news/oxford-united-vs-plymouth-argyle-match-preview",
+     "https://argyle.life/first-team/matches/preview-oxford-vs-plymouth-argyle-12-26/",
+     "https://www.skysports.com/football/oxford-united-vs-plymouth-argyle/8169764761525774232"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:04:49+00:00",
+    "controle": {
+     "dom": [
+      10,
+      10
+     ],
+     "ext": [
+      6,
+      10
+     ],
+     "taux": 0.8,
+     "etat": "SOLIDE",
+     "origine": {
+      "dom": [
+       9,
+       10
+      ],
+      "ext": [
+       6,
+       10
+      ],
+      "taux": 0.75
+     },
+     "moins_bon": false
+    },
+    "parties": {
+     "code": "verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer).",
+     "donnees": "Pari proposé « Oxford Utd ou nul et Moins de 4,5 buts » passé 9/10 à domicile et 6/10 à l'extérieur, verdict TIENT avec confirmation du xG. R1 (« Oxford Utd ou nul ») est passé 10/10 à domicile et 6/10 à l'extérieur.",
+     "google": "Absents : Côté Oxford United, Siriki Dembele, Oliver Irow, Julio Pleguezuelo et Mathias Ross sont blessés, tandis que Bradley Ibrahim et Owen Oseni purgent le dernier match de leur suspension de trois matchs (23 et 24 déc. 2026). Côté Plymouth Argyle : non trouvé.\nClassement : Oxford United est 2e avec 40 points en 20 matchs ; Plymouth est 12e avec 26 points en 20 matchs (14 points d'écart).\nForme et style de jeu : Oxford United vise la montée directe en Championship, s'est imposé 1-0 à Wimbledon lors de son dernier match et pratique un jeu au sol avec un fort volume de frappes lointaines (19, 23 et 24 déc. 2026). Plymouth a fait match nul 2-2 contre Mansfield lors de sa dernière rencontre et reste irrégulier en déplacement (19 et 24 déc. 2026).\nConfrontations : Oxford United est invaincu sur ses deux dernières confrontations contre Plymouth, avec une victoire et un match nul (24 déc. 2026).\n\nPour : Oxford United joue la montée à domicile au Kassam Stadium et reste sur un succès à l'extérieur (24 déc. 2026).\nContre : Les suspensions et blessures réduisent les options d'Oxford United, notamment au milieu et en défense (24 déc. 2026).\nSources : https://www.oufc.co.uk/news/oxford-united-vs-plymouth-argyle-match-preview , https://argyle.life/first-team/matches/preview-oxford-vs-plymouth-argyle-12-26/ , https://www.skysports.com/football/oxford-united-vs-plymouth-argyle/8169764761525774232   \nSky Sports"
+    }
+   },
+   {
+    "match_id": "2o72cd4vqpva1c4bv0e53p0k4",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+    "competition": "Angleterre : League One",
+    "domicile": "Peterborough",
+    "exterieur": "Wycombe",
+    "pari": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.54,
+     "passages": {
+      "dom": [
+       8,
+       10
+      ],
+      "ext": [
+       5,
+       10
+      ],
+      "taux": 0.65
+     }
+    },
+    "classement": {
+     "dom": [
+      21,
+      16,
+      20
+     ],
+     "ext": [
+      14,
+      24,
+      19
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT AVEC RÉSERVE",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu du domicile = 1.34 (intervalle retenu : sans borne à 1.38)",
+      "xG attendu de l'extérieur = 1.53 (intervalle retenu : sans borne à 1.57)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Peterborough est sans victoire à domicile depuis neuf matchs et subit de nombreuses absences face à Wycombe.",
+    "pronostic": {
+     "marche": "N2",
+     "libelle": "Wycombe ou nul",
+     "cote": 1.47,
+     "passages": {
+      "dom": [
+       9,
+       10
+      ],
+      "ext": [
+       8,
+       10
+      ],
+      "taux": 0.85
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py (constat, _ajuster, verif_regles.appliquer) et verif_categories.py (evaluer).\nDONNÉES : Pari proposé « Moins de 3,5 buts » passé 8/10 à domicile et 5/10 à l'extérieur, verdict TIENT AVEC RÉSERVE avec confirmation du xG, mais sans pari retenu dans Robustes. R3 (« Wycombe ou nul ») est passé 9/10 à domicile et 8/10 à l'extérieur.\nGOOGLE :\nAbsents : Peterborough est privé de R. Adebisi, M. Garbett, S. Hughes, C. Johnston, T. O'Connor et D. Ormerod (23 et 24 déc. 2026).\n Wycombe doit composer sans Taylor (suspendu) ainsi que Grimmer, Ings, Quitirna et Macey (blessés) (23 déc. 2026).\n\nClassement : Peterborough est 21e avec 16 points en 20 matchs ;\n Wycombe est 14e avec 24 points en 19 matchs (8 points d'écart).\n\nForme et style de jeu : Peterborough est en zone de relégation (21e), n'a plus gagné à domicile depuis neuf matchs et vient de faire match nul 1-1 à Wigan après un revers 4-1 contre Notts County (15, 19 et 24 déc. 2026).\n Wycombe n'a perdu que trois de ses treize derniers matchs toutes compétitions confondues et reste sur trois matchs sans défaite à l'extérieur malgré une défaite 1-0 contre Doncaster (19, 23 et 24 déc. 2026).\n\nConfrontations : Peterborough a remporté ses deux derniers matchs contre Wycombe et reste invaincu sur ses trois dernières réceptions de Wycombe (une victoire et deux nuls) (24 déc. 2026).\n\nPour : Wycombe présente un bilan nettement plus solide au classement et en déplacement qu'un Peterborough en crise à domicile (24 déc. 2026).\n\nContre : Peterborough a réussi à ne pas perdre lors de ses trois dernières réceptions de Wycombe et a remporté les deux derniers face-à-face (24 déc. 2026).\n\nSources : https://www.thestatszone.com/peterborough-vs-wycombe-preview-team-news-prediction-254289 , https://www.sportsgambler.com/betting-tips/football/peterborough-vs-wycombe-prediction-lineups-odds-2026-12-26/ , https://www.flashscore.com/match/football/peterborough-tWeI85kh/wycombe-hl2V5JIl/   \nThe Stats Zone\n+ 5",
+    "sources": [
+     "https://www.thestatszone.com/peterborough-vs-wycombe-preview-team-news-prediction-254289",
+     "https://www.sportsgambler.com/betting-tips/football/peterborough-vs-wycombe-prediction-lineups-odds-2026-12-26/",
+     "https://www.flashscore.com/match/football/peterborough-tWeI85kh/wycombe-hl2V5JIl/"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:04:49+00:00",
+    "controle": {
+     "dom": [
+      9,
+      10
+     ],
+     "ext": [
+      8,
+      10
+     ],
+     "taux": 0.85,
+     "etat": "FRAGILE",
+     "origine": {
+      "dom": [
+       8,
+       10
+      ],
+      "ext": [
+       5,
+       10
+      ],
+      "taux": 0.65
+     },
+     "moins_bon": false
+    },
+    "parties": {
+     "code": "verif_pronostic.py (constat, _ajuster, verif_regles.appliquer) et verif_categories.py (evaluer).",
+     "donnees": "Pari proposé « Moins de 3,5 buts » passé 8/10 à domicile et 5/10 à l'extérieur, verdict TIENT AVEC RÉSERVE avec confirmation du xG, mais sans pari retenu dans Robustes. R3 (« Wycombe ou nul ») est passé 9/10 à domicile et 8/10 à l'extérieur.",
+     "google": "Absents : Peterborough est privé de R. Adebisi, M. Garbett, S. Hughes, C. Johnston, T. O'Connor et D. Ormerod (23 et 24 déc. 2026).\n Wycombe doit composer sans Taylor (suspendu) ainsi que Grimmer, Ings, Quitirna et Macey (blessés) (23 déc. 2026).\n\nClassement : Peterborough est 21e avec 16 points en 20 matchs ;\n Wycombe est 14e avec 24 points en 19 matchs (8 points d'écart).\n\nForme et style de jeu : Peterborough est en zone de relégation (21e), n'a plus gagné à domicile depuis neuf matchs et vient de faire match nul 1-1 à Wigan après un revers 4-1 contre Notts County (15, 19 et 24 déc. 2026).\n Wycombe n'a perdu que trois de ses treize derniers matchs toutes compétitions confondues et reste sur trois matchs sans défaite à l'extérieur malgré une défaite 1-0 contre Doncaster (19, 23 et 24 déc. 2026).\n\nConfrontations : Peterborough a remporté ses deux derniers matchs contre Wycombe et reste invaincu sur ses trois dernières réceptions de Wycombe (une victoire et deux nuls) (24 déc. 2026).\n\nPour : Wycombe présente un bilan nettement plus solide au classement et en déplacement qu'un Peterborough en crise à domicile (24 déc. 2026).\n\nContre : Peterborough a réussi à ne pas perdre lors de ses trois dernières réceptions de Wycombe et a remporté les deux derniers face-à-face (24 déc. 2026).\n\nSources : https://www.thestatszone.com/peterborough-vs-wycombe-preview-team-news-prediction-254289 , https://www.sportsgambler.com/betting-tips/football/peterborough-vs-wycombe-prediction-lineups-odds-2026-12-26/ , https://www.flashscore.com/match/football/peterborough-tWeI85kh/wycombe-hl2V5JIl/   \nThe Stats Zone\n+ 5"
+    }
+   },
+   {
+    "match_id": "2oijto4369u8gkmd785ijqntg",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+    "competition": "Angleterre : League One",
+    "domicile": "Stevenage",
+    "exterieur": "Reading",
+    "pari": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.34,
+     "passages": {
+      "dom": [
+       8,
+       9
+      ],
+      "ext": [
+       5,
+       10
+      ],
+      "taux": 0.6842
+     }
+    },
+    "classement": {
+     "dom": [
+      18,
+      22,
+      18
+     ],
+     "ext": [
+      6,
+      31,
+      20
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT AVEC RÉSERVE",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu du domicile = 1.26 (intervalle retenu : sans borne à 1.38)",
+      "xG attendu de l'extérieur = 1.43 (intervalle retenu : sans borne à 1.57)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Stevenage est sans victoire sur ses cinq derniers matchs de championnat tandis que Reading reste sur quatre succès en cinq rencontres.",
+    "pronostic": {
+     "marche": "N2",
+     "libelle": "Reading ou nul",
+     "cote": 1.33,
+     "passages": {
+      "dom": [
+       6,
+       9
+      ],
+      "ext": [
+       6,
+       10
+      ],
+      "taux": 0.6316
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py (constat, _ajuster, verif_regles.appliquer) et verif_categories.py (evaluer).\nDONNÉES : Pari proposé « Moins de 3,5 buts » passé 8/9 à domicile et 5/10 à l'extérieur, verdict TIENT AVEC RÉSERVE avec confirmation du xG, mais sans pari retenu dans Robustes. R2 (« Reading ou nul ») est passé 6/9 à domicile et 6/10 à l'extérieur.\nGOOGLE :\nAbsents : Côté Stevenage, Terence Vancooten est incertain après un coup reçu contre Cambridge United et Kaelan Casey pourrait le remplacer (24 déc. 2026). Côté Reading, Kyreece Lisbie devrait revenir après une maladie, tandis que Jack Marriott et Haydon Roberts sont incertains après des pépins contre Leicester, et Josh Knight ou Jacob Brown pourraient débuter (24 déc. 2026).\n\nClassement : Stevenage est 18e avec 22 points en 18 matchs ; Reading est 6e avec 31 points en 20 matchs (9 points d'écart).\nForme et style de jeu : Stevenage est sans victoire sur ses cinq derniers matchs de championnat et vient de s'incliner 1-0 à Cambridge United (18 et 24 déc. 2026).\n Reading a remporté quatre de ses cinq derniers matchs toutes compétitions confondues, dont un succès 2-1 contre Leicester, et reste sur quatre matchs de championnat consécutifs avec plus de 2,5 buts (19 et 24 déc. 2026).\nConfrontations : Sur les cinq dernières confrontations, Reading s'est imposé deux fois, Stevenage une fois et deux matchs se sont terminés sur un nul, avec un succès 3-0 de Reading en août 2026 (26 déc. 2026).\n\nPour : Reading évolue dans le top 6, affiche une dynamique positive et a déjà battu Stevenage 3-0 cette saison (24 déc. 2026, 26 déc. 2026).\n\nContre : Stevenage concède peu à domicile (0,7 but par match en moyenne cette saison), ce qui peut freiner les visiteurs (26 déc. 2026).\n\nSources : https://www.whoscored.com/matches/1989506/preview/england-league-one-2026-2027-stevenage-reading , https://www.soccerway.com/match/reading-EmlVDpVP/stevenage-ANwyQM2M/   \nWhoScored.com\n+ 2",
+    "sources": [
+     "https://www.whoscored.com/matches/1989506/preview/england-league-one-2026-2027-stevenage-reading",
+     "https://www.soccerway.com/match/reading-EmlVDpVP/stevenage-ANwyQM2M/"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:04:49+00:00",
+    "controle": {
+     "dom": [
+      6,
+      9
+     ],
+     "ext": [
+      6,
+      10
+     ],
+     "taux": 0.6316,
+     "etat": "SOLIDE",
+     "origine": {
+      "dom": [
+       8,
+       9
+      ],
+      "ext": [
+       5,
+       10
+      ],
+      "taux": 0.6842
+     },
+     "moins_bon": true
+    },
+    "parties": {
+     "code": "verif_pronostic.py (constat, _ajuster, verif_regles.appliquer) et verif_categories.py (evaluer).",
+     "donnees": "Pari proposé « Moins de 3,5 buts » passé 8/9 à domicile et 5/10 à l'extérieur, verdict TIENT AVEC RÉSERVE avec confirmation du xG, mais sans pari retenu dans Robustes. R2 (« Reading ou nul ») est passé 6/9 à domicile et 6/10 à l'extérieur.",
+     "google": "Absents : Côté Stevenage, Terence Vancooten est incertain après un coup reçu contre Cambridge United et Kaelan Casey pourrait le remplacer (24 déc. 2026). Côté Reading, Kyreece Lisbie devrait revenir après une maladie, tandis que Jack Marriott et Haydon Roberts sont incertains après des pépins contre Leicester, et Josh Knight ou Jacob Brown pourraient débuter (24 déc. 2026).\n\nClassement : Stevenage est 18e avec 22 points en 18 matchs ; Reading est 6e avec 31 points en 20 matchs (9 points d'écart).\nForme et style de jeu : Stevenage est sans victoire sur ses cinq derniers matchs de championnat et vient de s'incliner 1-0 à Cambridge United (18 et 24 déc. 2026).\n Reading a remporté quatre de ses cinq derniers matchs toutes compétitions confondues, dont un succès 2-1 contre Leicester, et reste sur quatre matchs de championnat consécutifs avec plus de 2,5 buts (19 et 24 déc. 2026).\nConfrontations : Sur les cinq dernières confrontations, Reading s'est imposé deux fois, Stevenage une fois et deux matchs se sont terminés sur un nul, avec un succès 3-0 de Reading en août 2026 (26 déc. 2026).\n\nPour : Reading évolue dans le top 6, affiche une dynamique positive et a déjà battu Stevenage 3-0 cette saison (24 déc. 2026, 26 déc. 2026).\n\nContre : Stevenage concède peu à domicile (0,7 but par match en moyenne cette saison), ce qui peut freiner les visiteurs (26 déc. 2026).\n\nSources : https://www.whoscored.com/matches/1989506/preview/england-league-one-2026-2027-stevenage-reading , https://www.soccerway.com/match/reading-EmlVDpVP/stevenage-ANwyQM2M/   \nWhoScored.com\n+ 2"
+    }
+   },
+   {
+    "match_id": "2okhjpm3igql0asgt8d2ruhas",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+    "competition": "Angleterre : League Two",
+    "domicile": "Barnet",
+    "exterieur": "Colchester Utd",
+    "pari": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Barnet ou nul et Moins de 4,5 buts",
+     "cote": 1.38,
+     "passages": {
+      "dom": [
+       9,
+       10
+      ],
+      "ext": [
+       10,
+       10
+      ],
+      "taux": 0.95
+     }
+    },
+    "classement": {
+     "dom": [
+      1,
+      37,
+      19
+     ],
+     "ext": [
+      18,
+      21,
+      20
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu de l'extérieur = 1.22 (intervalle retenu : sans borne à 1.27)",
+      "xG attendu : rapport domicile / extérieur = 1.27 (intervalle retenu : 1.04 à sans borne)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "RETENU",
+    "raison": "Barnet, leader de League Two, affronte Colchester en difficulté au classement et touché par une longue liste de blessés.",
+    "pronostic": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Barnet ou nul et Moins de 4,5 buts",
+     "cote": 1.38,
+     "passages": {
+      "dom": [
+       9,
+       10
+      ],
+      "ext": [
+       10,
+       10
+      ],
+      "taux": 0.95
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).\nDONNÉES : Pari proposé « Barnet ou nul et Moins de 4,5 buts » passé 9/10 à domicile et 10/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (xG extérieur 1.22, rapport xG 1.27).\nGOOGLE :\nAbsents : Côté Barnet, Brandon Comley, Kane Smith, Nikola Tavares et Noel-Williams sont indisponibles, tandis que Kabongo Tshimanga se rapproche d'un retour (23 et 24 déc. 2026). Côté Colchester, Teddy Bishop, Ellis Iandolo, Sam Kuffour, Oscar Thorn, Paul Digby, Ronnie Harvey, Kaion Lisbie, Beryly Lubala, Kylian Kouassi et Jake Leake figurent parmi les absents ou blessés, tandis que Jay Williams et Ihionvien sont incertains (23 et 24 déc. 2026).\n\nClassement : Barnet est 1er avec 37 points en 19 matchs ;\n Colchester est 18e avec 21 points en 20 matchs (16 points d'écart).\nForme et style de jeu : Barnet occupe la tête de la League Two malgré un revers 5-1 contre Leicester en EFL Trophy et un nul 1-1 à Grimsby en championnat (19, 22 et 24 déc. 2026).\n Colchester a perdu quatre de ses cinq derniers matchs toutes compétitions confondues, dont une défaite 1-0 à domicile contre Fleetwood (20 et 24 déc. 2026).\n\nConfrontations : Sur les six dernières confrontations récentes entre les deux clubs, Colchester compte trois victoires, Barnet une victoire et deux matchs se sont terminés sur un nul (24 déc. 2026).\nPour : Barnet est leader à domicile face à une équipe de Colchester en difficulté au classement et lourdement touchée par les blessures (23 et 24 déc. 2026).\n\nContre : Colchester a remporté plusieurs confrontations récentes contre Barnet et le leader vient d'encaisser cinq buts en coupe (22 et 24 déc. 2026).\n\nSources : https://www.thestatszone.com/barnet-vs-colchester-preview-team-news-prediction-254308 , https://www.whoscored.com/matches/1990315/preview/england-league-two-2026-2027-barnet-colchester , https://www.squawka.com/en/news/previews/barnet-vs-colchester-predictions-saturday-26-12-2026/ , https://www.flashscore.com/match/football/barnet-4KcaFam1/colchester-xYu73rNn/ , https://www.skysports.com/football/barnet-vs-colchester-united/6275543896679392232   \nSquawka\n+ 4",
+    "sources": [
+     "https://www.thestatszone.com/barnet-vs-colchester-preview-team-news-prediction-254308",
+     "https://www.whoscored.com/matches/1990315/preview/england-league-two-2026-2027-barnet-colchester",
+     "https://www.squawka.com/en/news/previews/barnet-vs-colchester-predictions-saturday-26-12-2026/",
+     "https://www.flashscore.com/match/football/barnet-4KcaFam1/colchester-xYu73rNn/",
+     "https://www.skysports.com/football/barnet-vs-colchester-united/6275543896679392232"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:04:49+00:00",
+    "controle": {
+     "dom": [
+      9,
+      10
+     ],
+     "ext": [
+      10,
+      10
+     ],
+     "taux": 0.95,
+     "etat": "SOLIDE"
+    },
+    "parties": {
+     "code": "verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).",
+     "donnees": "Pari proposé « Barnet ou nul et Moins de 4,5 buts » passé 9/10 à domicile et 10/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (xG extérieur 1.22, rapport xG 1.27).",
+     "google": "Absents : Côté Barnet, Brandon Comley, Kane Smith, Nikola Tavares et Noel-Williams sont indisponibles, tandis que Kabongo Tshimanga se rapproche d'un retour (23 et 24 déc. 2026). Côté Colchester, Teddy Bishop, Ellis Iandolo, Sam Kuffour, Oscar Thorn, Paul Digby, Ronnie Harvey, Kaion Lisbie, Beryly Lubala, Kylian Kouassi et Jake Leake figurent parmi les absents ou blessés, tandis que Jay Williams et Ihionvien sont incertains (23 et 24 déc. 2026).\n\nClassement : Barnet est 1er avec 37 points en 19 matchs ;\n Colchester est 18e avec 21 points en 20 matchs (16 points d'écart).\nForme et style de jeu : Barnet occupe la tête de la League Two malgré un revers 5-1 contre Leicester en EFL Trophy et un nul 1-1 à Grimsby en championnat (19, 22 et 24 déc. 2026).\n Colchester a perdu quatre de ses cinq derniers matchs toutes compétitions confondues, dont une défaite 1-0 à domicile contre Fleetwood (20 et 24 déc. 2026).\n\nConfrontations : Sur les six dernières confrontations récentes entre les deux clubs, Colchester compte trois victoires, Barnet une victoire et deux matchs se sont terminés sur un nul (24 déc. 2026).\nPour : Barnet est leader à domicile face à une équipe de Colchester en difficulté au classement et lourdement touchée par les blessures (23 et 24 déc. 2026).\n\nContre : Colchester a remporté plusieurs confrontations récentes contre Barnet et le leader vient d'encaisser cinq buts en coupe (22 et 24 déc. 2026).\n\nSources : https://www.thestatszone.com/barnet-vs-colchester-preview-team-news-prediction-254308 , https://www.whoscored.com/matches/1990315/preview/england-league-two-2026-2027-barnet-colchester , https://www.squawka.com/en/news/previews/barnet-vs-colchester-predictions-saturday-26-12-2026/ , https://www.flashscore.com/match/football/barnet-4KcaFam1/colchester-xYu73rNn/ , https://www.skysports.com/football/barnet-vs-colchester-united/6275543896679392232   \nSquawka\n+ 4"
+    }
+   },
+   {
+    "match_id": "2owg4bbhriwlzcnh2n6ishkic",
+    "date": "2026-12-26",
+    "coup_d_envoi_utc": "2026-12-26T15:00:00Z",
+    "competition": "Angleterre : League Two",
+    "domicile": "Bristol Rovers",
+    "exterieur": "Walsall",
+    "pari": {
+     "marche": "ext_plus_0.5",
+     "libelle": "Walsall marque plus de 0,5 buts",
+     "cote": 1.24,
+     "passages": {
+      "dom": [
+       6,
+       10
+      ],
+      "ext": [
+       8,
+       10
+      ],
+      "taux": 0.7
+     }
+    },
+    "classement": {
+     "dom": [
+      21,
+      20,
+      20
+     ],
+     "ext": [
+      7,
+      30,
+      19
+     ]
+    },
+    "essais": 1,
+    "archetype": {
+     "verdict": "TIENT",
+     "xg": "le xG confirme",
+     "categories": [
+      "xG attendu de l'extérieur = 1.49 (intervalle retenu : 1.43 à sans borne)",
+      "xG attendu : domicile moins extérieur = -0.31 (intervalle retenu : sans borne à -0.12)"
+     ],
+     "robustes": []
+    },
+    "statut": "COMPLET",
+    "manques": [],
+    "verdict": "NON RETENU",
+    "raison": "Walsall, septième et solide à l'extérieur, se déplace chez un Bristol Rovers en série de trois défaites consécutives à domicile.",
+    "pronostic": {
+     "marche": "N2&total_moins_4.5",
+     "libelle": "Walsall ou nul et Moins de 4,5 buts",
+     "cote": 1.72,
+     "passages": {
+      "dom": [
+       6,
+       10
+      ],
+      "ext": [
+       10,
+       10
+      ],
+      "taux": 0.8
+     }
+    },
+    "analyse": "CODE : verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).\nDONNÉES : Pari proposé « Walsall marque plus de 0,5 buts » passé 6/10 à domicile et 8/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (xG extérieur 1.49, différence xG -0.31). R7 (« Walsall ou nul et Moins de 4,5 buts ») est passé 6/10 à domicile et 10/10 à l'extérieur.\nGOOGLE :\nAbsents : Côté Bristol Rovers, cinq joueurs figurent parmi les incertitudes ou absents sur blessure (24 déc. 2026).\n Côté Walsall, quatre joueurs sont confirmés absents pour le déplacement au Memorial Stadium (24 déc. 2026).\n\nClassement : Bristol Rovers est 21e avec 20 points en 20 matchs ; Walsall est 7e avec 30 points en 19 matchs (10 points d'écart).\nForme et style de jeu : Bristol Rovers, désormais entraîné par Ian Evatt, a perdu cinq de ses sept derniers matchs toutes compétitions confondues et reste sur trois défaites consécutives à domicile, ainsi qu'un revers 1-0 à Rochdale (19 et 24 déc. 2026). Walsall reste sur une défaite contre Shrewsbury mais occupe une place de barragiste et affiche un bilan solide à l'extérieur (19 et 24 déc. 2026).\nConfrontations : Sur les six dernières confrontations en championnat, Bristol Rovers compte trois victoires contre Walsall (25 déc. 2026).\n\nPour : Bristol Rovers encaisse régulièrement à domicile et traverse une passe difficile près de la zone de relégation face à une équipe de Walsall bien classée (24 déc. 2026).\nContre : Walsall a échoué à marquer lors de certains déplacements récents comme à Rotherham ou Newport et reste sur un revers (1, 12 et 24 déc. 2026).\n\nSources : https://www.whoscored.com/matches/1990316/preview/england-league-two-2026-2027-bristol-rovers-walsall , https://www.sportsgambler.com/betting-tips/football/bristol-rovers-vs-walsall-prediction-lineups-odds-2026-12-26/ , https://www.forebet.com/en/football/matches/bristol-rovers-walsall-fc-2508367 , https://www.skysports.com/football/bristol-rovers-vs-walsall/7779439532338401232   \nWhoScored.com\n+ 3",
+    "sources": [
+     "https://www.whoscored.com/matches/1990316/preview/england-league-two-2026-2027-bristol-rovers-walsall",
+     "https://www.sportsgambler.com/betting-tips/football/bristol-rovers-vs-walsall-prediction-lineups-odds-2026-12-26/",
+     "https://www.forebet.com/en/football/matches/bristol-rovers-walsall-fc-2508367",
+     "https://www.skysports.com/football/bristol-rovers-vs-walsall/7779439532338401232"
+    ],
+    "methode": 2,
+    "analyse_le": "2026-12-25T08:04:49+00:00",
+    "controle": {
+     "dom": [
+      6,
+      10
+     ],
+     "ext": [
+      10,
+      10
+     ],
+     "taux": 0.8,
+     "etat": "FRAGILE",
+     "origine": {
+      "dom": [
+       6,
+       10
+      ],
+      "ext": [
+       8,
+       10
+      ],
+      "taux": 0.7
+     },
+     "moins_bon": false
+    },
+    "parties": {
+     "code": "verif_pronostic.py (constat, _ajuster) et verif_categories.py (evaluer, dans).",
+     "donnees": "Pari proposé « Walsall marque plus de 0,5 buts » passé 6/10 à domicile et 8/10 à l'extérieur, verdict TIENT avec confirmation du xG et intervalles xG attendus retenus (xG extérieur 1.49, différence xG -0.31). R7 (« Walsall ou nul et Moins de 4,5 buts ») est passé 6/10 à domicile et 10/10 à l'extérieur.",
+     "google": "Absents : Côté Bristol Rovers, cinq joueurs figurent parmi les incertitudes ou absents sur blessure (24 déc. 2026).\n Côté Walsall, quatre joueurs sont confirmés absents pour le déplacement au Memorial Stadium (24 déc. 2026).\n\nClassement : Bristol Rovers est 21e avec 20 points en 20 matchs ; Walsall est 7e avec 30 points en 19 matchs (10 points d'écart).\nForme et style de jeu : Bristol Rovers, désormais entraîné par Ian Evatt, a perdu cinq de ses sept derniers matchs toutes compétitions confondues et reste sur trois défaites consécutives à domicile, ainsi qu'un revers 1-0 à Rochdale (19 et 24 déc. 2026). Walsall reste sur une défaite contre Shrewsbury mais occupe une place de barragiste et affiche un bilan solide à l'extérieur (19 et 24 déc. 2026).\nConfrontations : Sur les six dernières confrontations en championnat, Bristol Rovers compte trois victoires contre Walsall (25 déc. 2026).\n\nPour : Bristol Rovers encaisse régulièrement à domicile et traverse une passe difficile près de la zone de relégation face à une équipe de Walsall bien classée (24 déc. 2026).\nContre : Walsall a échoué à marquer lors de certains déplacements récents comme à Rotherham ou Newport et reste sur un revers (1, 12 et 24 déc. 2026).\n\nSources : https://www.whoscored.com/matches/1990316/preview/england-league-two-2026-2027-bristol-rovers-walsall , https://www.sportsgambler.com/betting-tips/football/bristol-rovers-vs-walsall-prediction-lineups-odds-2026-12-26/ , https://www.forebet.com/en/football/matches/bristol-rovers-walsall-fc-2508367 , https://www.skysports.com/football/bristol-rovers-vs-walsall/7779439532338401232   \nWhoScored.com\n+ 3"
+    }
+   }
+  ],
+  "adresses": {
+   "https://argyle.life/first-team/matches/preview-oxford-vs-plymouth-argyle-12-26/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://footystats.org/england/burton-albion-fc-vs-sheffield-wednesday-fc-h2h-stats": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://lastwordonsports.com/football/2026/12/24/leicester-city-vs-wimbledon/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://starting11.com/bradford/injuries": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.flashscore.com/match/football/barnet-4KcaFam1/colchester-xYu73rNn/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.flashscore.com/match/football/blackpool-8EFIJthC/huddersfield-xxxpBZl2/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.flashscore.com/match/football/doncaster-hlzYDy5q/wigan-MgHlK2Na/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.flashscore.com/match/football/peterborough-tWeI85kh/wycombe-hl2V5JIl/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.footboom1.com/en/news/football/1763258414-bradford-city-vs-stockport-county-prediction": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.forebet.com/en/football/matches/bristol-rovers-walsall-fc-2508367": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.fotmob.com/matches/wigan-athletic-vs-doncaster-rovers/2t4wj3": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.oufc.co.uk/news/oxford-united-vs-plymouth-argyle-match-preview": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.skysports.com/football/barnet-vs-colchester-united/6275543896679392232": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.skysports.com/football/bristol-rovers-vs-walsall/7779439532338401232": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.skysports.com/football/burton-albion-vs-sheffield-wednesday/8215549898434170232": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.skysports.com/football/leicester-city-vs-afc-wimbledon/8901012248554550232": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.skysports.com/football/oxford-united-vs-plymouth-argyle/8169764761525774232": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.soccerway.com/match/reading-EmlVDpVP/stevenage-ANwyQM2M/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.sportsgambler.com/betting-tips/football/bradford-vs-stockport-prediction-lineups-odds-2026-12-26/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.sportsgambler.com/betting-tips/football/bristol-rovers-vs-walsall-prediction-lineups-odds-2026-12-26/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.sportsgambler.com/betting-tips/football/burton-vs-sheffield-wednesday-prediction-lineups-odds-2026-12-26/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.sportsgambler.com/betting-tips/football/doncaster-vs-wigan-prediction-lineups-odds-2026-12-26/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.sportsgambler.com/betting-tips/football/peterborough-vs-wycombe-prediction-lineups-odds-2026-12-26/": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.sportsmole.co.uk/football/bradford-city/preview/bradford-vs-stockport-prediction-team-news-lineups_611760.html": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.sportsmole.co.uk/football/burton-albion/preview/burton-albion-vs-sheff-weds-prediction-team-news-lineups_611780.html": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.sportsmole.co.uk/football/doncaster-rovers/preview/doncaster-vs-wigan-prediction-team-news-lineups_611735.html": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.squawka.com/en/news/previews/barnet-vs-colchester-predictions-saturday-26-12-2026/": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.thestatszone.com/barnet-vs-colchester-preview-team-news-prediction-254308": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.thestatszone.com/leicester-vs-afc-wimbledon-preview-team-news-prediction-254247": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.thestatszone.com/peterborough-vs-wycombe-preview-team-news-prediction-254289": {
+    "http": 200,
+    "lien_google": true
+   },
+   "https://www.whoscored.com/matches/1989482/preview/england-league-one-2026-2027-bradford-stockport-county": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.whoscored.com/matches/1989487/preview/england-league-one-2026-2027-huddersfield-blackpool": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.whoscored.com/matches/1989490/show/england-league-one-2026-2027-leicester-afc-wimbledon": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.whoscored.com/matches/1989506/preview/england-league-one-2026-2027-stevenage-reading": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.whoscored.com/matches/1990315/preview/england-league-two-2026-2027-barnet-colchester": {
+    "http": 403,
+    "lien_google": true
+   },
+   "https://www.whoscored.com/matches/1990316/preview/england-league-two-2026-2027-bristol-rovers-walsall": {
+    "http": 403,
+    "lien_google": true
+   }
+  }
+ }
+]
