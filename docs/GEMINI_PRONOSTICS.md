@@ -50,3 +50,14 @@ Après l'enquête, Python relève ce qui manque match par match (`lacunes`) et l
 
 Mesure sur les mêmes 73 matchs, méthode 3 puis méthode 5 : sources par match 4,7 puis 6,2 ; matchs avec les 5 confrontations 1 puis 47 ; noms cités environ 330 puis 465 ; 73 complets sur 73 ; paris solides 48 puis 49 ; remplacements moins bons 8 puis 8. Scores des confrontations de cette saison présentes dans les archives d'ARCHETYPE : 17 exacts sur 17 donnés, 2 manquants.
 Limites : dans les petits championnats, absents et style de jeu restent souvent « non trouvé » ; les dates de vieilles confrontations peuvent être fausses (Barnet – Colchester : matchs de 2017 et 2018 datés de 2023 et 2024, scores exacts).
+
+## Méthode 9 : ce que chaque absent représente vraiment (demande de Patrick, 25/12/2026)
+
+« Il ne suffit pas de connaître les joueurs absents, il faut mesurer ce qu'ils représentent réellement dans leur équipe et ce que leur absence change pour le pronostic. »
+
+1. **Recherche séparée** : dans un deuxième onglet, un message par match pour les absents nommés dans l'enquête : poste, matchs et titularisations, minutes, buts et passes (offensifs), tacles, interceptions et duels (défensifs), arrêts et buts encaissés (gardien), statut, absence confirmée ou incertaine, remplaçant probable avec ses chiffres, sources. Demandées dans la même enquête, ces statistiques n'étaient trouvées que pour 2 joueurs sur 15.
+2. **Pari final annoncé d'abord**, puis une ligne par absent mesurée sur ce pari (`ABSENT | … | FAVORABLE, DÉFAVORABLE, NEUTRE ou INDÉTERMINÉ`) et une conclusion « Bilan des absences ». Avant cette règle, Gemini jugeait parfois les absents sur le pari qu'il venait d'abandonner.
+3. **Pas de double compte** : si le joueur manque depuis plusieurs matchs, la forme récente contient déjà son absence ; la baisse de buts de l'équipe est la même conséquence.
+4. **Contrôles de Python** (`absences`, `sens`) : sans statistique, l'impact devient INDÉTERMINÉ ; un impact illogique est repéré par la seule logique du pari (moins de buts pour une équipe peut-il aider ce pari ?), sans aucun seuil ; le match est alors redemandé, et au dernier essai l'impact est marqué INDÉTERMINÉ.
+
+Listes de 3 matchs (à 5, le dernier message était coupé) ; environ 3 minutes par liste. Aucune règle des moteurs n'est modifiée ; le contrôle Solide / Fragile reste fondé sur les seuls matchs passés.
