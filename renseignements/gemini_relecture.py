@@ -4,8 +4,8 @@ Lancer : python -m renseignements.gemini_relecture
 """
 from __future__ import annotations
 
+import gzip
 import json
-from pathlib import Path
 
 from renseignements import gemini_audit as A
 from renseignements import gemini_navigateur as G
@@ -18,16 +18,23 @@ def relire(f: dict, x: dict, bilans: dict, catalogue: dict) -> dict:
         return f
     H = [tuple(h) for h in f.get("confrontations") or []]
     decision, final, confiance, raison = A.decider({**x, "pari": f["pari"]}, f["audit"], A.meilleur_marche({**x, "pari": f["pari"]}, bilans, H, catalogue))
-    return {**f, "decision": decision, "pronostic": {k: v for k, v in final.items() if k != "verdict"} if final else None, "confiance": confiance, "raison": raison, "verdict": A.DECISIONS[decision]}
+    return {**{k: v for k, v in f.items() if k != "deuxieme_lecture"}, "decision": decision, "pronostic": {k: v for k, v in final.items() if k != "verdict"} if final else None, "confiance": confiance, "raison": raison, "verdict": A.DECISIONS[decision]}
 
 
 def main() -> int:
     from verif_pronostic import CATALOGUE
     page, sortie, maintenant = G.charger(G.PAGE), G.charger(P.SORTIE), P.utc()
     X = {x["match_id"]: x for x in P.selection(page, [], maintenant, G.charger(P.CLASSEMENTS).get("matchs"), CATALOGUE)}
-    bilans, n = A.bilans_marches(Path("."), CATALOGUE), 0
+    bilans, n = A.bilans_marches(P.SELECTIONS, P.ARCHIVES, CATALOGUE), 0
+    lus = {}                             # deuxièmes lectures déjà faites avec les mêmes preuves
+    for g in P.AUDITS.glob("*.jsonl.gz"):
+        with gzip.open(g, "rt", encoding="utf-8") as j:
+            lus.update({r["match_id"]: r for r in map(json.loads, j) if r.get("rejeu") and r.get("methode") == P.METHODE})
     for i, f in enumerate(sortie["matchs"]):
         g = relire(f, X[f["match_id"]], bilans, CATALOGUE) if f["match_id"] in X else f
+        deux = lus.get(f["match_id"])
+        if f["match_id"] in X and g["statut"] == "COMPLET" and g.get("decision", "CONFIRMER") != "CONFIRMER" and deux and deux["empreinte_preuves"] == g["empreinte_preuves"]:
+            g = P.trancher(g, relire(deux, X[f["match_id"]], bilans, CATALOGUE))
         if g != f:
             n += 1
             sortie["matchs"][i] = g

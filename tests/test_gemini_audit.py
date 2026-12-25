@@ -168,12 +168,13 @@ def test_petit_echantillon_ne_prouve_rien(autre, initial, attendu):
 
 def test_bilan_des_marches_sur_pronostics_geles(tmp_path):
     import gzip
-    (tmp_path / "data/verif_pronostics").mkdir(parents=True), (tmp_path / "data/archive_test").mkdir()
+    V, T = tmp_path / "gel", tmp_path / "scores"
+    V.mkdir(), T.mkdir()
     l = lambda i, gel, marche, sel="categories": json.dumps({"match_id": i, "selection": sel, "gele_le": gel, "coup_d_envoi_utc": "2026-12-25T15:00:00Z", "paris": [{"marche": marche}]})
-    (tmp_path / "data/verif_pronostics/journal_selections.jsonl").write_text("\n".join([l("a", "2026-12-24", "1"), l("a", "2026-12-25T01", "12"), l("a", "2026-12-25T16", "2"), l("b", "2026-12-24", "12"), l("b", "2026-12-24", "1", "regles"), l("c", "2026-12-24", "12")]))
-    with gzip.open(tmp_path / "data/archive_test/2026-12-25.json.gz", "wt") as j:
+    (V / "journal_selections.jsonl").write_text("\n".join([l("a", "2026-12-24", "1"), l("a", "2026-12-25T01", "12"), l("a", "2026-12-25T16", "2"), l("b", "2026-12-24", "12"), l("b", "2026-12-24", "1", "regles"), l("c", "2026-12-24", "12")]))
+    with gzip.open(T / "2026-12-25.json.gz", "wt") as j:
         json.dump({"a": {"score": {"buts_dom": 1, "buts_ext": 0}}, "b": {"score": {"buts_dom": 1, "buts_ext": 1}}, "c": {"score": None}}, j)
-    assert A.bilans_marches(tmp_path, CATALOGUE) == {"12": {"reussis": 1, "paris": 2, "taux": 0.5}}
+    assert A.bilans_marches(V / "journal_selections.jsonl", T, CATALOGUE) == {"12": {"reussis": 1, "paris": 2, "taux": 0.5}}
 
 
 def test_relecture_reproduit_la_decision_sans_gemini():
@@ -184,3 +185,22 @@ def test_relecture_reproduit_la_decision_sans_gemini():
     f["audit"] = pts(K, K, K)
     assert (L.relire(f, x, BILANS, CATALOGUE)["decision"], L.relire(f, x, {}, CATALOGUE)["decision"]) == ("AMÉLIORER", "REFUSER")
     assert L.relire({**f, "methode": 10}, x, BILANS, CATALOGUE)["decision"] == "CONFIRMER"
+
+
+def test_un_refus_doit_etre_confirme_par_une_deuxieme_lecture():
+    d, e = "Dossier ARCHETYPE, données du 25", "Absents : x. https://club.com/news"
+    f = {"match_id": "1", "statut": "COMPLET", "decision": "REFUSER", "pronostic": None, "pari": LISTE[0]["pari"], "dossier": d, "origines": {"enquete": e}, "essais": 1, "audit": []}
+    oui, non = [{**f, "essais": 2}], [{**f, "decision": "CONFIRMER", "pronostic": f["pari"]}]
+    assert P.confirmer([f], [LISTE[0]], lambda L: oui)[0]["decision"] == "REFUSER"
+    g = P.confirmer([f], [LISTE[0]], lambda L: non)[0]
+    assert (g["decision"], g["pronostic"], g["deuxieme_lecture"]["premiere"]) == ("CONFIRMER", f["pari"], "REFUSER")
+    assert P.confirmer([f], [LISTE[0]], lambda L: [{**f, "statut": "INCOMPLET"}])[0]["decision"] == "REFUSER"
+    P.confirmer(non, [LISTE[0]], lambda L: pytest.fail("un pronostic confirmé n'est jamais relu"))
+
+
+def test_classement_faux_bloque_mais_classement_absent_est_une_reserve():
+    x, l = {**LISTE[0], "classement": {"dom": [1, 37, 19], "ext": [18, 21, 20]}}, "M1 | CONFIRMER | A | MOYENNE | ok"
+    c = lambda t: P.juger(x, lu(l, DETAIL.replace("Audit du pronostic initial", t + "\nForme : bonne.\nAudit du pronostic initial")), [], ENQUETE, CATALOGUE, {}, {})
+    assert c("Classement : A 1er avec 37 points, B 18e avec 21 points")["statut"] == "COMPLET"
+    assert c("Classement : A 3e avec 33 points, B 17e avec 16 points")["manques"] == ["classement non conforme"]
+    assert (c("Classement : non vérifié")["statut"], c("Classement : non vérifié")["reserves"]) == ("COMPLET", ["classement non repris"])

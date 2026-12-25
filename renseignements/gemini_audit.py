@@ -51,14 +51,14 @@ def confrontations(m: dict) -> list[str]:
     return sorted(R, reverse=True)
 
 
-def bilans_marches(racine: Path, catalogue: dict) -> dict:
+def bilans_marches(selections: Path, archives: Path, catalogue: dict) -> dict:
     """Vrais résultats, marché par marché, des pronostics Catégories gelés avant le coup d'envoi (dernier gel de chaque match)."""
     choix, scores = {}, {}
-    for l in (racine / "data/verif_pronostics/journal_selections.jsonl").open(encoding="utf-8"):
+    for l in selections.open(encoding="utf-8"):
         r = json.loads(l)
         if r.get("selection") == "categories" and r["gele_le"] < r["coup_d_envoi_utc"]:
             choix[r["match_id"]] = r["paris"]
-    for g in sorted((racine / "data/archive_test").glob("*.json.gz")):
+    for g in sorted(archives.glob("*.json.gz")):
         with gzip.open(g, "rt", encoding="utf-8") as j:
             for i, m in json.load(j).items():
                 b = m.get("score") or {}

@@ -2648,6 +2648,42 @@
      "taux": 0.3889
     },
     "moins_bon": false
+   },
+   "deuxieme_lecture": {
+    "decision": "AMÉLIORER",
+    "confirmee": true,
+    "audit": [
+     {
+      "point": "STATISTIQUES",
+      "avis": "CONTREDIT",
+      "preuve": "La fréquence passée du pari n'est que de 2/9 chez Denbigh à domicile et 5/9 chez Ruthin à l'extérieur (38.9 %), largement sous les 69.9 % implicites de la cote 1.43."
+     },
+     {
+      "point": "DOMICILE ET EXTÉRIEUR",
+      "avis": "CONTREDIT",
+      "preuve": "Denbigh n'a gagné que 2 de ses 9 matchs à domicile (2 victoires, 2 nuls, 5 défaites) et encaisse 2.00 but par match à domicile."
+     },
+     {
+      "point": "CONFRONTATIONS",
+      "avis": "CONTREDIT",
+      "preuve": "Pari passé 0 fois sur 5 confrontations trouvées"
+     },
+     {
+      "point": "ABSENCES",
+      "avis": "NEUTRE",
+      "preuve": "0 titulaires absents confirmés et vérifiés"
+     },
+     {
+      "point": "ACTUALITÉ",
+      "avis": "CONTREDIT",
+      "preuve": "Denbigh sort de défaites récentes à domicile (0-1 contre Guilsfield le 19/12, 1-3 contre Colwyn Bay le 01/12) dans un derby du Boxing Day où Ruthin a gagné récemment et n'a pas perdu lors des 5 derniers face-à-face."
+     },
+     {
+      "point": "COTE",
+      "avis": "CONTREDIT",
+      "preuve": "La cote 1.43 implique 69.9 % de réussite, bien au-dessus de la fréquence observée de 38.9 % sur les matchs de domicile/extérieur du dossier."
+     }
+    ]
    }
   },
   {
@@ -3383,30 +3419,8 @@
    "statut": "COMPLET",
    "manques": [],
    "verdict": "NON RETENU",
-   "raison": "La recherche contredit le pronostic initial (confrontations et absences et actualité) et Burton Albion marque plus de 0,5 buts est mieux soutenu sur les mêmes matchs.",
-   "pronostic": {
-    "marche": "dom_plus_0.5",
-    "libelle": "Burton Albion marque plus de 0,5 buts",
-    "cote": 1.29,
-    "passages": {
-     "dom": [
-      9,
-      10
-     ],
-     "ext": [
-      9,
-      10
-     ],
-     "taux": 0.9
-    },
-    "comparaison": {
-     "matchs": 20,
-     "initial": 14,
-     "autre": 18,
-     "autre_seul": 6,
-     "initial_seul": 2
-    }
-   },
+   "raison": "La recherche contredit le pronostic initial (confrontations et absences et actualité) et aucun autre marché du match n'est mieux soutenu.",
+   "pronostic": null,
    "analyse": ". Burton Albion – S. Wednesday\n\nCODE : verif_pronostic.py (constat, _attendus, _lecture, _ajuster) et verif_categories.py (evaluer, dans, mesures).\nDONNÉES : Pronostic initial total_moins_3.5 (cote 1.43, probabilité implicite 69.9 %) ; passé 5/10 chez Burton Albion à domicile (10 matchs : 1.60 but marqué, 1.80 encaissé) et 9/10 chez S. Wednesday à l'extérieur (10 matchs : 1.10 but marqué, 1.40 encaissé), soit 70.0 % de fréquence combinée sur les deux lieux ; saison entière (20 matchs chacun) : Burton Albion 1.40 marqué / 1.75 encaissé, xG créé 0.89 / concédé 1.64 ; S. Wednesday 1.50 marqué / 1.20 encaissé, xG créé 1.46 / concédé 1.54 ; buts attendus ARCHETYPE : Burton Albion 1.31, S. Wednesday 1.46, total 2.76 ; championnat : 1.37 but par équipe et par match sur 464 résultats d'équipe ; Catégories : 8878/11657 (76.2 %) sur les matchs semblables de la saison, bilan réel gelé 78/102 ; justification moteur : verdict TIENT AVEC RÉSERVE, le xG confirme.\nGOOGLE : Aperçus publiés entre le 20 et le 25 décembre 2026 pour le match du 26 décembre 2026 (15h00 heure locale / 15h00 UTC / 8h00 MST) au Pirelli Stadium en EFL League One. Burton (15e, 24 points en 20 matchs) vient de battre Blackpool 1-0 le 19/12/2026 et marque régulièrement (6 matchs consécutifs avec au moins un but marqué selon source), mais a encaissé 35 buts en championnat. Sheffield Wednesday (10e, 28 points en 20 matchs) reste sur 5 matchs de championnat sans victoire (3 nuls, 2 défaites, dont un nul 1-1 contre Luton le 19/12/2026) avec 3 buts marqués et 10 encaissés sur ses 5 derniers matchs de ligue et de nombreuses absences défensives.\nAbsents : Burton Albion : Charlie Webster, Will Collar, Jason Sraha, Jack Armer, Finn Delap, Joe Lewis, Kain Adom, Ciaran Gilligan ;\n Sheffield Wednesday : Di'Shon Bernard, Liam Palmer, Liam Cooper, Max Lowe, Yan Valery, Tyler Onyango, Ali Al-Hamadi, Louie Barry, George Brown.\nAudit du pronostic initial :\nAUDIT | STATISTIQUES | SOUTIENT | Le pari est passé 5/10 à domicile pour Burton et 9/10 à l'extérieur pour Sheffield Wednesday (70.0 %), avec un total attendu ARCHETYPE de 2.76 buts (sous 3,5 buts) et 76.2 % de réussite en Catégories.\nAUDIT | DOMICILE ET EXTÉRIEUR | CONTREDIT | Burton a encaissé 1.80 but par match à domicile (9/10 avec but encaissé) et marqué 1.60 but par match à domicile, tandis que Sheffield Wednesday a encaissé 10 buts lors de ses 5 derniers matchs de championnat.\nAUDIT | CONFRONTATIONS | CONTREDIT | Les 5 dernières confrontations recensées entre les deux clubs ont toutes dépassé 3,5 buts : Burton 3-2 Sheffield Wednesday (15/04/2023), Sheffield Wednesday 4-2 Burton (29/10/2022), Sheffield Wednesday 2-3 Burton (20/09/2022), Sheffield Wednesday 5-2 Burton (01/03/2022) et Burton 0-2 Sheffield Wednesday (05/02/2022, seul match sous 3,5 buts dans cette liste).\nAUDIT | ABSENCES | CONTREDIT | Les absences de défenseurs titulaires et de rotation des deux côtés (Finn Delap, Di'Shon Bernard, Liam Cooper, Max Lowe, Yan Valery, Liam Palmer, Jason Sraha, Jack Armer, Joe Lewis) affaiblissent les arrière-gardes et favorisent des buts.\nAUDIT | ACTUALITÉ | CONTREDIT | Sheffield Wednesday sort d'une série de 5 matchs sans victoire avec 10 buts encaissés et une défense décimée, tandis que Burton marque régulièrement mais concède beaucoup (35 buts en championnat).\nAUDIT | COTE | SOUTIENT | La cote de 1.43 correspond à une probabilité implicite de 69.9 %, légèrement inférieure à la fréquence combinée (70.0 %) et au taux Catégories (76.2 %).\nImpact des absences :\nABSENT | Burton Albion | Charlie Webster | Milieu de terrain | 15 matchs (15 titularisations), 2 buts, 0 passe décisive (1312 minutes) | TITULAIRE | CONFIRMÉE | Non chiffré | Titulaire régulier au milieu de terrain | DÉFAVORABLE | La perte d'un titulaire au milieu peut déséquilibrer le bloc et ouvrir le jeu.\nABSENT | Burton Albion | Finn Delap | Défenseur central | 9 matchs (9 titularisations), 3 buts, 0 passe décisive (763 minutes) | TITULAIRE | CONFIRMÉE | Non chiffré | Défenseur central titulaire et buteur (3 buts) | DÉFAVORABLE | L'absence d'un défenseur central titulaire fragilise la défense et augmente le risque de buts encaissés.\nABSENT | Burton Albion | Will Collar | Milieu de terrain | 16 matchs, 3 buts, 0 passe décisive (875 minutes) | ROTATION | CONFIRMÉE | Non chiffré | Joueur de rotation productif devant le but (3 buts) | NEUTRE | Impact modéré sur le total global des buts.\nABSENT | Sheffield Wednesday | Yan Valery | Défenseur / Arrière droit | 16 matchs, 1 but, 0 passe décisive (1353 minutes) | TITULAIRE | INCERTAINE | Liam Palmer (12 matchs, 0 but, lui-même signalé blessé) | Arrière droit très utilisé (1353 minutes) | DÉFAVORABLE | Fragilise le couloir défensif droit et peut favoriser des buts.\nABSENT | Sheffield Wednesday | Liam Cooper | Défenseur central | 16 matchs (14 titularisations), 0 but, 1 passe décisive (1169 minutes) | TITULAIRE | CONFIRMÉE | Non chiffré | Défenseur central expérimenté et titulaire | DÉFAVORABLE | L'absence d'un cadre défensif accroît la vulnérabilité sur coups de pied arrêtés et transitions.\nABSENT | Sheffield Wednesday | Di'Shon Bernard | Défenseur central | 8 matchs (8 titularisations), 1 but, 0 passe décisive (538 minutes) | TITULAIRE | CONFIRMÉE | Non chiffré | Défenseur central titulaire | DÉFAVORABLE | Réduit encore les options axiales défensives.\nABSENT | Sheffield Wednesday | Max Lowe | Défenseur latéral / Central | 7 matchs (5 titularisations), 0 but, 0 passe décisive (499 minutes) | ROTATION | CONFIRMÉE | Non chiffré | Joueur défensif polyvalent | DÉFAVORABLE | Limite les solutions défensives sur les côtés et dans l'axe.\nABSENT | Sheffield Wednesday | Liam Palmer | Défenseur / Milieu latéral droit | 12 matchs, 0 but (470 minutes) | ROTATION | INCERTAINE | Non chiffré | Défenseur de rotation également incertain | DÉFAVORABLE | Ajoute de l'incertitude sur le côté droit défensif.\nBilan des absences : DÉFAVORABLE, la concentration d'absences parmi les défenseurs des deux équipes et l'historique récent de buts de Sheffield Wednesday (10 encaissés en 5 matchs) fragilisent le pari Moins de 3,5 buts.\nClassement : Burton Albion est 15e (24 points en 20 matchs) et Sheffield Wednesday est 10e (28 points en 20 matchs) en EFL League One.\nForme : Burton Albion reste sur une victoire 1-0 à Blackpool le 19/12/2026 (1 défaite sur les 4 derniers matchs de championnat) ; Sheffield Wednesday reste sur 5 matchs de championnat sans victoire (nul 1-1 contre Luton le 19/12/2026, 10 buts encaissés sur cette série).\nStyle de jeu : Burton Albion évolue en 3-4-3 sous Gary Bowyer avec des pistons actifs et une attaque qui marque régulièrement mais concède beaucoup, tandis que Sheffield Wednesday sous Dave Challinor cherche à se réajuster avec une défense très diminuée par les blessures.\nConfrontations : 15/04/2023 Burton 3-2 Sheffield Wednesday ; 29/10/2022 Sheffield Wednesday 4-2 Burton ; 20/09/2022 Sheffield Wednesday 2-3 Burton ; 01/03/2022 Sheffield Wednesday 5-2 Burton ; 05/02/2022 Burton 0-2 Sheffield Wednesday.\nEffet sur le pari : Les absences défensives multiples (Delap, Cooper, Bernard, Lowe, Valery), les 10 buts encaissés par Sheffield Wednesday sur ses 5 derniers matchs de championnat et les scores passés entre ces deux équipes contredisent total_moins_3.5, tandis que R1 (Burton Albion marque plus de 0,5 buts, cote 1.29) est passé 9/10 dom et 9/10 ext, et R2 (Cage inviolée S. Wednesday: non, cote 1.32) est passé 9/10 dom et 9/10 ext (18/20 chacun contre 14/20 pour le pronostic initial).\nPour : Fréquence passée de 70.0 % (5/10 dom, 9/10 ext), total attendu de 2.76 buts et cote de 1.43 (69.9 % implicite).\nContre : Défenses affaiblies des deux côtés par plusieurs blessures, 10 buts encaissés par Sheffield Wednesday sur ses 5 derniers matchs et confrontations historiquement prolifiques.\nEstimations : L'accumulation de défenseurs absents des deux côtés rend un match ouvert plus probable que ne l'indique la moyenne de buts attendus.\nInformations manquantes : Confirmation officielle des compositions de départ et statistiques précises des remplaçants alignés.\nSources : https://www.sportsgambler.com/betting-tips/football/burton-vs-sheffield-wednesday-prediction-lineups-odds-2026-12-26/ ; https://www.squawka.com/en/news/previews/burton-vs-sheffield-wednesday-predictions-saturday-26-12-2026/ ; https://www.sportsmole.co.uk/football/burton-albion/preview/burton-albion-vs-sheff-weds-prediction-team-news-lineups_611780.html",
    "origines": {
     "code": "verif_pronostic.py (constat, _attendus, _lecture, _ajuster) et verif_categories.py (evaluer, dans, mesures).",
@@ -3589,7 +3603,7 @@
      "preuve": "La cote de 1.43 correspond à une probabilité implicite de 69.9 %, légèrement inférieure à la fréquence combinée (70.0 %) et au taux Catégories (76.2 %)."
     }
    ],
-   "decision": "AMÉLIORER",
+   "decision": "REFUSER",
    "confiance": "ÉLEVÉE",
    "reserves": [],
    "erreurs": [],
@@ -3694,6 +3708,42 @@
      "taux": 0.7
     },
     "moins_bon": false
+   },
+   "deuxieme_lecture": {
+    "decision": "REFUSER",
+    "confirmee": true,
+    "audit": [
+     {
+      "point": "STATISTIQUES",
+      "avis": "NEUTRE",
+      "preuve": "Fréquence passée du dossier à 70.0 % (5/10 à domicile pour Burton et 9/10 à l'extérieur pour Sheffield Wednesday), buts attendus à 2.76, avec 76.2 % (8878/11657) dans Catégories et 78/102 sur le bilan réel gelé."
+     },
+     {
+      "point": "DOMICILE ET EXTÉRIEUR",
+      "avis": "CONTREDIT",
+      "preuve": "Burton Albion n'a respecté Moins de 3,5 buts que dans 5/10 matchs à domicile, encaissant 1.80 but/match et marquant 1.60 but/match (plusieurs matchs à 3, 4, 5 ou 7 buts comme 2-5 Reading, 1-2 Luton, 1-3 Huddersfield, 4-1 AFC Wimbledon)."
+     },
+     {
+      "point": "CONFRONTATIONS",
+      "avis": "CONTREDIT",
+      "preuve": "Pari passé 1 fois sur 5 confrontations trouvées"
+     },
+     {
+      "point": "ABSENCES",
+      "avis": "CONTREDIT",
+      "preuve": "5 titulaires absents confirmés et vérifiés ; défavorables : Finn Delap, Di'Shon Bernard, Liam Cooper, Yan Valery"
+     },
+     {
+      "point": "ACTUALITÉ",
+      "avis": "NEUTRE",
+      "preuve": "Burton reste sur un succès 1-0 à Blackpool le 19/12/2026 et 8 points d'avance sur la zone rouge ; Sheffield Wednesday est à 5 matchs sans victoire en championnat (1-1 contre Luton le 19/12/2026) à 3 points des barrages."
+     },
+     {
+      "point": "COTE",
+      "avis": "NEUTRE",
+      "preuve": "La cote de 1.43 correspond à une probabilité implicite de 69.9 %, quasi alignée avec la fréquence passée du dossier (70.0 %, soit 14/20), et inférieure aux 76.2 % de la catégorie et 78/102 (76.5 %) du bilan réel gelé."
+     }
+    ]
    }
   },
   {
@@ -10355,30 +10405,8 @@
    "statut": "COMPLET",
    "manques": [],
    "verdict": "NON RETENU",
-   "raison": "La recherche contredit le pronostic initial (confrontations et actualité) et Bournemouth marque plus de 0,5 buts est mieux soutenu sur les mêmes matchs.",
-   "pronostic": {
-    "marche": "ext_plus_0.5",
-    "libelle": "Bournemouth marque plus de 0,5 buts",
-    "cote": 1.28,
-    "passages": {
-     "dom": [
-      5,
-      8
-     ],
-     "ext": [
-      7,
-      7
-     ],
-     "taux": 0.8
-    },
-    "comparaison": {
-     "matchs": 15,
-     "initial": 10,
-     "autre": 12,
-     "autre_seul": 5,
-     "initial_seul": 3
-    }
-   },
+   "raison": "La recherche contredit le pronostic initial (confrontations et actualité) et aucun autre marché du match n'est mieux soutenu.",
+   "pronostic": null,
    "analyse": "Tottenham – Bournemouth (2026-12-26T15:00:00Z / 08:00 AM MST)\n\nCODE : verif_pronostic.py (constat, _attendus, _lecture, _ajuster) et verif_regles.py (traits, appliquer) / verif_categories.py (evaluer).\n\nDONNÉES : Pronostic initial : Moins de 3,5 buts (total_moins_3.5), cote 1.43 (probabilité contenue dans la cote 69.9 %). Passé 6/8 chez Tottenham à domicile et 4/7 chez Bournemouth à l'extérieur (soit 66.7 % sur ces matchs). Tottenham à domicile (8 matchs) : 1.38 but marqué, 1.00 encaissé ; Bournemouth à l'extérieur (7 matchs) : 1.71 but marqué, 2.14 encaissé. Buts attendus ARCHETYPE : Tottenham 1.52, Bournemouth 1.31, total 2.83. Saison (16 matchs chacun) : Tottenham 1.06 marqué / 1.06 encaissé, xG créé 1.34 / concédé 1.12 ; Bournemouth 1.38 marqué / 1.38 encaissé, xG créé 1.82 / concédé 1.37. Championnat : 1.42 but par équipe et par match sur 320 résultats d'équipe. Onglet Catégories : passé 8878 fois sur 11657 (76.2 %) ; bilan réel : 78 gagnés sur 102. Justification du moteur : verdict TIENT ; le xG confirme ; xG attendu du domicile 1.29, intervalle sans borne à 1.38 ; xG attendu de l'extérieur 1.31, intervalle sans borne à 1.57.\n\nGOOGLE : Match prévu le 26/12/2026 à 15:00 GMT (08:00 AM MST) au Tottenham Hotspur Stadium (Journée 17 de Premier League).\n Tottenham : Tosin Adarabioyo, Xavi Simons, Wilson Odobert, Savio et Mykhailo Mudryk blessés/indisponibles, Richarlison indisponible/inéligible, Luca Williams-Barnett de retour dans le groupe après fatigue à Anfield (points des 22–24/12/2026).\n Bournemouth : Juanlu Sanchez, Alex Toth, Julian Araujo et Romain Faivre forfaits/blessés, Alex Scott touché à la tête contre Coventry puis incertain/pressenti disponible selon Marco Rose (points des 22–25/12/2026).\n\nAbsents :\n\nTottenham : Tosin Adarabioyo, Xavi Simons, Wilson Odobert, Savio, Mykhailo Mudryk, Richarlison (Luca Williams-Barnett de retour dans le groupe).\n\nBournemouth : Juanlu Sanchez, Alex Toth, Julian Araujo, Romain Faivre, Alex Scott.\n\nAudit du pronostic initial :\nAUDIT | STATISTIQUES | SOUTIENT | Total des buts attendus ARCHETYPE à 2.83 (sous 3.5) et fréquence combinée passée à 66.7 % (6/8 domicile, 4/7 extérieur), proche de la probabilité implicite de la cote 1.43 (69.9 %).\nAUDIT | DOMICILE ET EXTÉRIEUR | CONTREDIT | Bournemouth à l'extérieur affiche 1.71 but marqué et 2.14 encaissés par match (7/7 matchs avec but marqué, 6/7 avec but encaissé, dont 1-4 à Arsenal et 1-5 à Chelsea), face à un Tottenham à 1.38 marqué et 1.00 encaissé à domicile.\nAUDIT | CONFRONTATIONS | INTROUVABLE | Aucune confrontation dans ARCHETYPE ; sur les 5 derniers face-à-face cités (07/01/2026 3-2, 30/08/2025 0-1, 09/03/2025 2-2, 05/12/2024 1-0, 31/12/2023 3-1), 4 matchs sur 5 sont restés sous 4 buts, mais l'échantillon est limité et antérieur.\nAUDIT | ABSENCES | CONTREDIT | Bournemouth compte plusieurs absences défensives/latérales (Juanlu Sanchez, Julian Araujo, Alex Toth, Romain Faivre) face à une attaque de Tottenham pouvant aligner Marmoush, Maddison, Kudus et Williams-Barnett ou Solanke/Tel, tandis que Tottenham manque de plusieurs joueurs offensifs/ailiers/milieux (Xavi Simons, Odobert, Savio, Mudryk, Richarlison) et du défenseur Adarabioyo.\n\nAUDIT | ACTUALITÉ | CONTREDIT | Tottenham (12e, 20 pts) sort d'une défaite 2-1 à Liverpool et reste invaincu sur ses 5 derniers matchs à domicile en championnat, tandis que Bournemouth (11e, 23 pts) n'a plus gagné depuis 4 matchs et vient d'encaisser de nombreux buts dans un calendrier dense de trois matchs en huit jours.\nAUDIT | COTE | NEUTRE | La probabilité contenue dans la cote 1.43 (69.9 %) est très proche de la fréquence passée sur les matchs du lieu (66.7 %) et inférieure aux 76.2 % de l'onglet Catégories.\n\nImpact des absences :\nABSENT | Tottenham | Tosin Adarabioyo | Défenseur | 3 matchs joués, 2 titularisations en Premier League, 121 minutes, 2 tacles, 2 interceptions, 2 duels au sol gagnés + 5 duels aériens gagnés (données One-versus-One 2026-27) | ROTATION | CONFIRMÉE | Marcos Senesi (5 matchs, 3 titularisations, 0 but) ou Ben Davies (0 match / non trouvé dans l'extrait FBref, 0 but) | profondeur défensive réduite en rotation sur un enchaînement de 3 matchs en 8 jours | DÉFAVORABLE | L'indisponibilité de 10 à 15 jours (blessure au mollet) réduit les options de rotation défensive, ce qui peut peser sur la tenue défensive en fin de série et augmenter le risque de buts.\nABSENT | Tottenham | Savio | Milieu offensif / Ailier | 5 matchs joués, 4 titularisations en Premier League, 356 minutes, 0 but, 0 passe décisive en Premier League (1 but, 1 passe en EFL Cup) | ROTATION | CONFIRMÉE | Omar Marmoush (15 matchs, 10 titularisations, 1 but) ou Mathys Tel (10 matchs, 7 titularisations, 1 but) | absence d'une option d'aile de rotation, compensée par des profils offensifs disponibles | NEUTRE | Aucun but ni passe décisive en Premier League cette saison, et des solutions offensives restent disponibles dans l'effectif.\nABSENT | Tottenham | Richarlison | Attaquant | 1 match joué en Premier League, 67 minutes (2 apparitions toutes compétitions confondues, 158 minutes, 1 but) | REMPLAÇANT | CONFIRMÉE | Dominic Solanke (15 matchs, 10 titularisations, 2 buts) ou Mathys Tel (10 matchs, 7 titularisations, 1 but) | temps de jeu très limité en championnat (67 minutes) | NEUTRE | Sa faible participation en Premier League et la disponibilité d'autres attaquants rendent l'impact direct neutre.\nABSENT | Tottenham | Xavi Simons | Milieu / Ailier | blessure aux ligaments croisés / genou, longue absence en fin de récupération (statistiques de saison non détaillées) | INCONNU | CONFIRMÉE | remplaçant non chiffré | statistiques de saison absentes | INDÉTERMINÉ | Les statistiques détaillées de matchs, buts et passes de la saison ne sont pas fournies.\n\nABSENT | Tottenham | Wilson Odobert | Ailier / Milieu | blessure aux ligaments croisés / genou, longue absence (statistiques de saison non détaillées) | INCONNU | CONFIRMÉE | remplaçant non chiffré | statistiques de saison absentes | INDÉTERMINÉ | Les statistiques détaillées de matchs, buts et passes de la saison ne sont pas fournies.\n\nABSENT | Tottenham | Mykhailo Mudryk | Ailier / Milieu | blessure à la cheville / mollet (statistiques de saison non détaillées) | INCONNU | CONFIRMÉE | remplaçant non chiffré | statistiques de saison absentes | INDÉTERMINÉ | Les statistiques détaillées de matchs, buts et passes de la saison ne sont pas fournies.\n\nABSENT | Bournemouth | Alex Scott | Milieu | 11 matchs joués, 9 titularisations en Premier League, 775 minutes, 1 but, 1 passe décisive (3 passes selon One-versus-One) | TITULAIRE | INCERTAINE | Lewis Cook (13 matchs, 4 titularisations, 0 but) | incertitude levée ou faible sur un titulaire au milieu (1 but, 1 à 3 passes décisives) | NEUTRE | Signalé apte après l'entraînement du 24/12/2026 selon Marco Rose, l'impact attendu reste neutre.\nABSENT | Bournemouth | Alex Toth | Milieu | 2 matchs joués, 0 titularisation en Premier League, 17 minutes (26 minutes xGStat ; 16 minutes en Ligue Europa), 0 but, 0 passe décisive | REMPLAÇANT | CONFIRMÉE | Lewis Cook (13 matchs, 4 titularisations, 0 but) | temps de jeu très réduit en championnat (17 minutes, 0 titularisation) | NEUTRE | Avec 17 minutes en Premier League et aucun but ou passe décisive, l'impact est neutre.\nABSENT | Bournemouth | Juanlu Sanchez | Défenseur / Piston | forfait signalé les 22–25/12/2026 (statistiques de saison non détaillées) | INCONNU | CONFIRMÉE | remplaçant non chiffré | statistiques de saison absentes | INDÉTERMINÉ | Les chiffres complets de matchs, buts, passes et actions défensives ne sont pas fournis.\nABSENT | Bournemouth | Julian Araujo | Défenseur / Latéral | blessure à la cuisse signalée les 22–24/12/2026 (statistiques de saison non détaillées) | INCONNU | CONFIRMÉE | remplaçant non chiffré | statistiques de saison absentes | INDÉTERMINÉ | Les chiffres complets de matchs, buts, passes et actions défensives ne sont pas fournis.\nABSENT | Bournemouth | Romain Faivre | Milieu / Ailier | ischio-jambiers, fiche blessures consultée le 25/12/2026 (statistiques de saison non détaillées) | INCONNU | CONFIRMÉE | remplaçant non chiffré | statistiques de saison absentes | INDÉTERMINÉ | Les chiffres complets de matchs, buts, passes et actions défensives ne sont pas fournis.\n\nBilan des absences : INDÉTERMINÉ ; plusieurs joueurs ont des statistiques manquantes (Sanchez, Araujo, Faivre, Xavi Simons, Odobert, Mudryk), tandis que les absences chiffrées (Adarabioyo, Savio, Richarlison, Toth) et l'aptitude évoquée d'Alex Scott n'établissent pas un basculement clair sur le seuil de 3,5 buts.\n\nClassement : Tottenham 12e (20 points en 16 matchs) ; Bournemouth 11e (23 points en 16 matchs).\n\nForme : Tottenham sort d'une défaite 2-1 à Liverpool et reste invaincu sur ses 5 derniers matchs à domicile en championnat ; Bournemouth n'a remporté aucun de ses 4 derniers matchs et a encaissé de nombreux buts récemment (notamment 4 à Arsenal).\n\nStyle de jeu : Tottenham sous Roberto De Zerbi cherche à relancer court depuis l'arrière et à multiplier les circuits courts et permutations offensives malgré une efficacité irrégulière devant le but. Bournemouth sous Marco Rose privilégie le pressing/contre-pressing et les transitions rapides avec des latéraux projetés qui peuvent laisser des espaces dans leur dos lorsque l'intensité baisse.\n\nConfrontations : 07/01/2026 Bournemouth 3-2 Tottenham ; 30/08/2025 Tottenham 0-1 Bournemouth ; 09/03/2025 Bournemouth 2-2 Tottenham ; 05/12/2024 Bournemouth 1-0 Tottenham ;\n 31/12/2023 Tottenham 3-1 Bournemouth.\n\nEffet sur le pari : Le profil ouvert de Bournemouth à l'extérieur (1.71 marqué, 2.14 encaissé) et le jeu porté vers l'avant des deux équipes augmentent le risque de matchs animés, même si les buts attendus ARCHETYPE (2.83) restent sous 3.5.\n\nPour : Total des buts attendus ARCHETYPE à 2.83 (sous 3.5), fréquence passée à 66.7 % (6/8 domicile, 4/7 extérieur), et 4/5 confrontations récentes sous 4 buts.\n\nContre : 2.14 buts encaissés par match pour Bournemouth à l'extérieur (et 1.71 marqué), 6/7 matchs à l'extérieur de Bournemouth avec but encaissé, et profils offensifs/transitions des deux équipes.\n\nEstimations : La dynamique défensive récente de Bournemouth à l'extérieur suggère qu'un scénario à 3 buts reste plausible sans dépasser systématiquement 3,5 buts, mais la marge reste étroite.\n\nInformations manquantes : Les feuilles de match officielles, l'état exact des blessés non chiffrés (Sanchez, Araujo, Faivre, Xavi Simons, Odobert, Mudryk) et la gestion de la rotation sur trois matchs en huit jours.\n\nSources :\n\nhttps://support.google.com/knowledgepanel/answer/9787176\n\nhttps://lastwordonsports.com/football/2026/12/24/tottenham-vs-bournemouth-2/",
    "origines": {
     "code": "verif_pronostic.py (constat, _attendus, _lecture, _ajuster) et verif_regles.py (traits, appliquer) / verif_categories.py (evaluer).",
@@ -10617,7 +10645,7 @@
      "preuve": "La probabilité contenue dans la cote 1.43 (69.9 %) est très proche de la fréquence passée sur les matchs du lieu (66.7 %) et inférieure aux 76.2 % de l'onglet Catégories."
     }
    ],
-   "decision": "AMÉLIORER",
+   "decision": "REFUSER",
    "confiance": "MOYENNE",
    "reserves": [],
    "erreurs": [],
@@ -10739,6 +10767,42 @@
      "taux": 0.6667
     },
     "moins_bon": false
+   },
+   "deuxieme_lecture": {
+    "decision": "REFUSER",
+    "confirmee": true,
+    "audit": [
+     {
+      "point": "STATISTIQUES",
+      "avis": "SOUTIENT",
+      "preuve": "Total des buts attendus à 2.83 sous 3.5 et fréquence favorable à domicile chez Tottenham (6/8), avec un échantillon limité à 8 matchs à domicile et 7 à l'extérieur."
+     },
+     {
+      "point": "DOMICILE ET EXTÉRIEUR",
+      "avis": "CONTREDIT",
+      "preuve": "Bournemouth marque 1.71 but/match et encaisse 2.14 buts/match à l'extérieur (6/7 matchs à 3 buts ou plus), ce qui pousse les matchs de Bournemouth à l'extérieur vers des scores fournis."
+     },
+     {
+      "point": "CONFRONTATIONS",
+      "avis": "CONTREDIT",
+      "preuve": "Pari passé 2 fois sur 5 confrontations trouvées"
+     },
+     {
+      "point": "ABSENCES",
+      "avis": "NEUTRE",
+      "preuve": "0 titulaires absents confirmés et vérifiés"
+     },
+     {
+      "point": "ACTUALITÉ",
+      "avis": "CONTREDIT",
+      "preuve": "Bournemouth traverse une série de matchs sans victoire en encaissant beaucoup de buts (dont 4 à Arsenal), tandis que le calendrier des fêtes (trois matchs en huit jours) pèse sur les rotations."
+     },
+     {
+      "point": "COTE",
+      "avis": "NEUTRE",
+      "preuve": "La cote de 1.43 correspond à une probabilité implicite de 69.9 %, proche de la fréquence passée combinée (66.7 %) et inférieure au taux Catégories (76.2 %)."
+     }
+    ]
    }
   },
   {
@@ -11791,30 +11855,8 @@
    "statut": "COMPLET",
    "manques": [],
    "verdict": "NON RETENU",
-   "raison": "La recherche contredit le pronostic initial (confrontations et actualité) et Limavady Utd marque plus de 0,5 buts est mieux soutenu sur les mêmes matchs.",
-   "pronostic": {
-    "marche": "ext_plus_0.5",
-    "libelle": "Limavady Utd marque plus de 0,5 buts",
-    "cote": 1.4,
-    "passages": {
-     "dom": [
-      8,
-      10
-     ],
-     "ext": [
-      6,
-      10
-     ],
-     "taux": 0.7
-    },
-    "comparaison": {
-     "matchs": 20,
-     "initial": 12,
-     "autre": 14,
-     "autre_seul": 7,
-     "initial_seul": 5
-    }
-   },
+   "raison": "La recherche contredit le pronostic initial (confrontations et actualité) et aucun autre marché du match n'est mieux soutenu.",
+   "pronostic": null,
    "analyse": ". Bangor – Limavady Utd\n\nCODE : verif_pronostic.py (fonction constat, _ligne, _lecture, _ajuster) et verif_regles.py (appliquer pour total_moins_3.5 avec seuil x_tot <= 2.41).\nDONNÉES : Pronostic initial total_moins_3.5 (cote 1.34, probabilité implicite 74.6 %). Passé 6/10 chez Bangor à domicile et 6/10 chez Limavady Utd à l'extérieur (soit 60.0 % sur 20 matchs cumulés). Bangor à domicile (10 matchs) : 1.10 but marqué, 1.80 encaissé, a marqué 7/10, a encaissé 8/10. Limavady Utd à l'extérieur (10 matchs) : 0.90 but marqué, 2.00 encaissés, a marqué 6/10, a encaissé 10/10. Saison (21 matchs chacun) : Bangor 0.86 marqué / 1.71 encaissé / xG estimé créé 1.07 / concédé 1.60 ;\n Limavady 1.05 marqué / 1.86 encaissé / xG estimé créé 1.19 / concédé 1.68. Buts attendus ARCHETYPE : Bangor 1.47, Limavady 1.30, total 2.77. Championnat : 1.42 but par équipe et par match sur 248 résultats. Catégories : passé 8878/11657 (76.2 %), bilan réel 78/102. Confrontation dans ARCHETYPE : 2026-09-15 Bangor 1-3 Limavady Utd (chez Limavady Utd).\n\nGOOGLE : Match de la 22e journée de NIFL Premiership le 26 décembre 2026 à 15h00 UTC à Clandeboye Park / Bangor Fuels Arena (8h00 MST).\n Bangor (11e, 16 pts en 21 matchs) reste sur une défaite 4-0 à Coleraine le 19 décembre 2026, un nul 1-1 contre Linfield le 11 décembre 2026 et une défaite 1-0 à Cliftonville le 5 décembre 2026. Limavady United (10e, 21 pts en 21 matchs) sort d'une défaite 1-0 contre Larne le 19 décembre 2026 après une défaite 4-0 en League Cup contre Larne le 16 décembre 2026 et un nul 2-2 à Ballymena le 12 décembre 2026. Les aperçus soulignent des défenses perméables des deux côtés (36 buts encaissés pour Bangor, 38 pour Limavady en championnat) et des proportions élevées de matchs à plus de 2,5 buts.\n\nAbsents : Bangor FC : aucun joueur blessé signalé sur la liste consultée ; suspendus ou incertains nominatifs non trouvés. Limavady United : Philip Lowry (cuisse, incertain), Danny Lafferty (aine, incertain), Aaron Jarvis (jambe, incertain), Jamie McGonigle (coup, incertain).\n\nAudit du pronostic initial :\nAUDIT | STATISTIQUES | NEUTRE | Fréquence passée modérée (6/10 dom et 6/10 ext, soit 60.0 %), mais buts attendus ARCHETYPE à 2.77 (sous 3.5) et xG estimé bas (1.07/1.60 et 1.19/1.68).\nAUDIT | DOMICILE ET EXTÉRIEUR | CONTREDIT | Limavady Utd a encaissé dans 10/10 de ses déplacements (2.00 buts/match) et Bangor encaisse 1.80 but/match à domicile (8/10), exposant le match à des scores élevés.\nAUDIT | CONFRONTATIONS | CONTREDIT | La confrontation la plus récente du 15/09/2026 a produit 4 buts (Bangor 1-3 Limavady United) et 3 des 5 dernières rencontres ont atteint au moins 3 ou 4 buts.\n\nAUDIT | ABSENCES | INDÉTERMINÉ | Quatre absences incertaines chez Limavady United (dont les titulaires Lowry, Lafferty, McGonigle) sans confirmation officielle à la date du 26 décembre 2026.\nAUDIT | ACTUALITÉ | CONTREDIT | Lourds revers récents (Bangor 0-4 à Coleraine le 19/12/2026 ; Limavady 0-4 en League Cup contre Larne le 16/12/2026) et défenses friables des deux équipes.\n\nAUDIT | COTE | CONTREDIT | Probabilité implicite de la cote 1.34 élevée à 74.6 %, supérieure à la fréquence observée de 60.0 % (12/20).\nImpact des absences :\nABSENT | Limavady United | Philip Lowry | Milieu de terrain | 21 matchs, 21 titularisations, 3 buts en NIFL Premiership 2026/27 | TITULAIRE | INCERTAINE | Stephen Lowry (17 matchs, 0 but) ou Ruairi Boorman (20 matchs, 0 but) | Réduit un peu l'impact offensif au milieu (3 buts) et peut limiter la maîtrise du ballon | INDÉTERMINÉ | Statut incertain non confirmé pour le 26 décembre 2026 ;\n remplaçants cités sans but cette saison.\nABSENT | Limavady United | Danny Lafferty | Défenseur | 19 matchs, 18 titularisations en NIFL Premiership 2026/27 | TITULAIRE | INCERTAINE | Tiarnan Boorman (19 matchs, 0 but) ou Stephen O'Donnell (10 matchs, 1 but) | Fragiliserait la ligne défensive de Limavady si absent, ce qui irait plutôt dans le sens de buts encaissés | INDÉTERMINÉ | Absence non confirmée et statistiques défensives détaillées absentes.\nABSENT | Limavady United | Aaron Jarvis | Milieu de terrain | 15 matchs, 10 titularisations en NIFL Premiership 2026/27, 0 but | ROTATION | INCERTAINE | Alfie Gaston (15 matchs, 2 buts) ou Ronan Wilson (21 matchs, 1 but) | Impact limité sur le volume de buts vu son faible apport offensif (0 but) | INDÉTERMINÉ | Statut incertain non confirmé.\nABSENT | Limavady United | Jamie McGonigle | Attaquant | 9 matchs, 9 titularisations, 769 min, 7 buts en NIFL Premiership 2026/27 | TITULAIRE | INCERTAINE | John Butcher (17 matchs, 2 buts) ou Oisin Duffy (20 matchs, 3 buts) | Buteur principal de Limavady (7 buts) : une absence confirmée réduirait l'attaque visiteuse | INDÉTERMINÉ | Blessure incertaine sans confirmation définitive pour le match du 26 décembre 2026.\n\nBilan des absences : INDÉTERMINÉ, car toutes les absences signalées chez Limavady United sont incertaines et non confirmées, avec des effets opposés selon les postes (attaque vs défense).\nClassement : Bangor 11e (16 points en 21 matchs), Limavady Utd 10e (21 points en 21 matchs).\nForme : Bangor reste sur une défaite 4-0 à Coleraine le 19 décembre 2026, un nul 1-1 contre Linfield le 11 décembre 2026 et une défaite 1-0 à Cliftonville le 5 décembre 2026 ;\n Limavady Utd vient de perdre 1-0 contre Larne le 19 décembre 2026 après une défaite 4-0 contre Larne le 16 décembre 2026 et un nul 2-2 à Ballymena le 12 décembre 2026.\n\nStyle de jeu : Bangor joue avec une production offensive limitée (0.86 but/match en championnat) et une défense exposée (1.71 but encaissé/match).\n Limavady Utd affiche un profil offensif modeste (1.05 à 1.10 but/match en championnat) mais une défense perméable (1.81 à 1.86 but encaissé/match).\n\nConfrontations : 2026-09-15 Limavady United 3-1 Bangor FC ;\n 2025-04-05 Limavady United 2-2 Bangor FC ; 2025-01-10 Bangor FC 1-0 Limavady United ; 2024-11-12 Limavady United 0-3 Bangor FC ; 2024-08-31 Bangor FC 1-3 Limavady United.\nEffet sur le pari : La faiblesse défensive des deux équipes et les 4 buts de la confrontation de septembre 2026 menacent la barre des 3,5 buts, même si les moyennes offensives de saison restent modestes.\nPour : Buts attendus ARCHETYPE à 2.77 (sous 3.5) et moyennes de buts marqués par match inférieures à 1.15 pour chaque équipe.\nContre : Fréquence passée à 60.0 % (12/20) sous la cote implicite de 74.6 %, défenses très perméables (1.80 encaissé à domicile pour Bangor, 2.00 à l'extérieur pour Limavady) et 4 buts lors du dernier face-à-face.\nEstimations : Les projections de buts varient selon les modèles (2.77 dans ARCHETYPE, autour de 2.9 dans les aperçus), ce qui montre une sensibilité élevée au scénario de match.\n\nInformations manquantes : Confirmation officielle de la disponibilité de McGonigle, Lowry, Lafferty et Jarvis, ainsi que les compositions de départ.\nSources :\nhttps://eaglepredict.com/predictions/match/bangor-vs-limavady-united-prediction-nifl-premiership-26-12-2026/\nhttps://www.apwin.com/predictions/bangor-vs-limavady-united-prediction-nifl-premiership-26-12-2026/\nhttps://www.nifootballleague.com/news/2026/december/irish-league-guide-26-27-december-2026/",
    "origines": {
     "code": "verif_pronostic.py (fonction constat, _ligne, _lecture, _ajuster) et verif_regles.py (appliquer pour total_moins_3.5 avec seuil x_tot <= 2.41).",
@@ -11936,7 +11978,7 @@
      "preuve": "Probabilité implicite de la cote 1.34 élevée à 74.6 %, supérieure à la fréquence observée de 60.0 % (12/20)."
     }
    ],
-   "decision": "AMÉLIORER",
+   "decision": "REFUSER",
    "confiance": "MOYENNE",
    "reserves": [],
    "erreurs": [],
@@ -12028,6 +12070,42 @@
      "taux": 0.6
     },
     "moins_bon": false
+   },
+   "deuxieme_lecture": {
+    "decision": "REFUSER",
+    "confirmee": true,
+    "audit": [
+     {
+      "point": "STATISTIQUES",
+      "avis": "CONTREDIT",
+      "preuve": "la fréquence passée sur les matchs de rôle n'est que de 6/10 chez Bangor à domicile et 6/10 chez Limavady Utd à l'extérieur (60.0 %), nettement sous la probabilité contenue dans la cote de 1.34 (74.6 %), malgré un total de buts attendus de 2.77 dans ARCHETYPE."
+     },
+     {
+      "point": "DOMICILE ET EXTÉRIEUR",
+      "avis": "CONTREDIT",
+      "preuve": "Bangor encaisse 1.80 but/match à domicile (8/10) et Limavady Utd encaisse 2.00 buts/match à l'extérieur (10/10), portant le cumul des moyennes de buts encaissés à 3.80 buts/match."
+     },
+     {
+      "point": "CONFRONTATIONS",
+      "avis": "CONTREDIT",
+      "preuve": "Pari passé 2 fois sur 5 confrontations trouvées"
+     },
+     {
+      "point": "ABSENCES",
+      "avis": "NEUTRE",
+      "preuve": "0 titulaires absents confirmés et vérifiés"
+     },
+     {
+      "point": "ACTUALITÉ",
+      "avis": "CONTREDIT",
+      "preuve": "Limavady United a récemment encaissé 4 buts en League Cup (4-0 contre Larne le 16 décembre 2026) et fait 2-2 à Ballymena (12 décembre 2026), tandis que Bangor a encaissé 4 buts à Coleraine le 19 décembre 2026 ; de plus, la fiche d'enquête signale un taux de plus de 2,5 buts d'environ 53 % chez Bangor et 67 % chez Limavady."
+     },
+     {
+      "point": "COTE",
+      "avis": "CONTREDIT",
+      "preuve": "la cote de 1.34 intègre une probabilité de 74.6 %, supérieure à la fréquence observée dans le rôle (60.0 %, 6/10 et 6/10), ce qui rend la cote courte au regard des fréquences passées."
+     }
+    ]
    }
   },
   {
@@ -15951,7 +16029,43 @@
     12
    ],
    "version_archetype": "8e7e14b10c",
-   "version_gemini": "non affichée"
+   "version_gemini": "non affichée",
+   "deuxieme_lecture": {
+    "decision": "REFUSER",
+    "confirmee": true,
+    "audit": [
+     {
+      "point": "STATISTIQUES",
+      "avis": "SOUTIENT",
+      "preuve": "Total de buts attendus à 2.46 sous 3,5 buts, 8878/11657 (76.2 %) sur la saison en Catégories et 78/102 en bilan réel gelé."
+     },
+     {
+      "point": "DOMICILE ET EXTÉRIEUR",
+      "avis": "SOUTIENT",
+      "preuve": "Passé 8/9 chez Virtus à domicile (0.89 but marqué, 1.33 encaissé) et 7/8 chez Benevento à l'extérieur (0.88 but marqué, 1.50 encaissé)."
+     },
+     {
+      "point": "CONFRONTATIONS",
+      "avis": "NEUTRE",
+      "preuve": "Pari passé 1 fois sur 2 confrontations trouvées, moins de 4 : rien à conclure"
+     },
+     {
+      "point": "ABSENCES",
+      "avis": "CONTREDIT",
+      "preuve": "3 titulaires absents confirmés et vérifiés ; défavorables : Federico Del Frate, Pietro Beruatto, Mattia Maita"
+     },
+     {
+      "point": "ACTUALITÉ",
+      "avis": "CONTREDIT",
+      "preuve": "Virtus reste sur 3 défaites consécutives en Serie B et Benevento affiche plus de 2,5 buts dans 6 de ses 7 derniers matchs de Serie B (avant-match du 24–25/12/2026)."
+     },
+     {
+      "point": "COTE",
+      "avis": "SOUTIENT",
+      "preuve": "Probabilité implicite de 80.6 % à la cote 1.24, inférieure à la fréquence passée combinée de 88.2 % (15/17) et au bilan réel en Catégories (78/102, soit 76.5 %)."
+     }
+    ]
+   }
   },
   {
    "match_id": "89oxub1eyvsvhbz05513nz7ys",
@@ -16725,7 +16839,43 @@
     12
    ],
    "version_archetype": "8e7e14b10c",
-   "version_gemini": "non affichée"
+   "version_gemini": "non affichée",
+   "deuxieme_lecture": {
+    "decision": "REFUSER",
+    "confirmee": true,
+    "audit": [
+     {
+      "point": "STATISTIQUES",
+      "avis": "CONTREDIT",
+      "preuve": "Buts attendus à 3.40 et xG à la limite de la ligne (1.36 dom / 1.51 ext), face à un seuil de moins de 3,5 buts ; fréquence passée de 53.3 % (3/7 dom, 5/8 ext) sur de petits échantillons."
+     },
+     {
+      "point": "DOMICILE ET EXTÉRIEUR",
+      "avis": "CONTREDIT",
+      "preuve": "Man United à domicile (7 matchs) marque 1.86 but et encaisse 2.29 (a marqué 4/7, encaissé 7/7) ; Not. Forest à l'extérieur (8 matchs) marque 1.12 et encaisse 1.75 (a marqué 6/8, encaissé 8/8)."
+     },
+     {
+      "point": "CONFRONTATIONS",
+      "avis": "CONTREDIT",
+      "preuve": "Pari passé 2 fois sur 5 confrontations trouvées"
+     },
+     {
+      "point": "ABSENCES",
+      "avis": "NEUTRE",
+      "preuve": "0 titulaires absents confirmés et vérifiés"
+     },
+     {
+      "point": "ACTUALITÉ",
+      "avis": "CONTREDIT",
+      "preuve": "Man United affiche 1 victoire, 1 nul et 3 défaites sur ses 5 derniers matchs (défaite 3-2 contre Arsenal le 20 décembre 2026) ; Not. Forest est invaincu sur ses 5 derniers matchs (2 victoires, 3 nuls, dont 2-1 contre Everton le 20 décembre 2026 et 2-2 à Sunderland le 13 décembre 2026)."
+     },
+     {
+      "point": "COTE",
+      "avis": "CONTREDIT",
+      "preuve": "Probabilité implicite de 66.2 % (cote 1.51) supérieure à la fréquence passée observée de 53.3 % (3/7 + 5/8)."
+     }
+    ]
+   }
   },
   {
    "match_id": "algvh83dflpnrn6rpxo7eghec",
@@ -18406,7 +18556,43 @@
     12
    ],
    "version_archetype": "8e7e14b10c",
-   "version_gemini": "non affichée"
+   "version_gemini": "non affichée",
+   "deuxieme_lecture": {
+    "decision": "REFUSER",
+    "confirmee": true,
+    "audit": [
+     {
+      "point": "STATISTIQUES",
+      "avis": "CONTREDIT",
+      "preuve": "Moins de 3,5 buts ne serait passé que 4/8 à domicile pour Borneo et 5/7 à l'extérieur pour Madura Utd. (60.0 % combiné), sous le seuil de 50 % d'un côté comme de l'autre (4/8 = 50.0 %)."
+     },
+     {
+      "point": "DOMICILE ET EXTÉRIEUR",
+      "avis": "NEUTRE",
+      "preuve": "Borneo marque 1.62 but et encaisse 1.25 à domicile (5/8 avec au moins 2 buts encaissés), tandis que Madura Utd. marque 0.86 et encaisse 1.29 à l'extérieur (5/7 sous 3,5 buts totaux dans le dossier)."
+     },
+     {
+      "point": "CONFRONTATIONS",
+      "avis": "CONTREDIT",
+      "preuve": "Pari passé 1 fois sur 5 confrontations trouvées"
+     },
+     {
+      "point": "ABSENCES",
+      "avis": "NEUTRE",
+      "preuve": "0 titulaires absents confirmés et vérifiés"
+     },
+     {
+      "point": "ACTUALITÉ",
+      "avis": "CONTREDIT",
+      "preuve": "Borneo vient de disputer un match conclu par un score de 4 buts le 24 décembre 2026 (4-0 contre Arema) au milieu d'une série dense de 7 matchs en 24 jours, tandis que Madura United enchaîne aussi un rythme très soutenu (nul 1-1 le 23 décembre 2026)."
+     },
+     {
+      "point": "COTE",
+      "avis": "CONTREDIT",
+      "preuve": "La probabilité implicite de la cote 1.42 (70.4 %) est nettement supérieure à la fréquence passée de 60.0 % (4/8 et 5/7)."
+     }
+    ]
+   }
   },
   {
    "match_id": "akqo5385x9cmjihrl4miaho2c",

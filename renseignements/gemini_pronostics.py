@@ -22,6 +22,8 @@ from renseignements import gemini_navigateur as G
 
 DOSSIER = Path("data/gemini_pronostics")
 SORTIE = DOSSIER / "pronostics.json"
+SELECTIONS = Path("data/verif_pronostics/journal_selections.jsonl")      # pronostics Catégories gelés avant match
+ARCHIVES = Path("data/archive_test")         # scores réels
 ROBUSTES = Path("data/pat_selection/robustes/pronostics.json")
 CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs joués de chaque équipe (page commune d'ARCHETYPE)
 AUDITS = DOSSIER / "audits"               # archive complète compressée, un fichier par jour de match
@@ -96,7 +98,7 @@ def selection(page: dict, anciens: list[dict], maintenant: dt.datetime, classeme
                       "pari": {**{k: pari.get(k) for k in ("marche", "libelle", "cote")}, "passages": origine}, "remplacements": R,
                       "classement": {k: c[k] for k in ("dom", "ext") if (c := (classements or {}).get(m["match_id"]) or {}).get(k)},
                       "recents": {k: scores_recents(m, k) for k in ("dom", "ext")},
-                      "verdict_archetype": pari.get("verdict"), "ancien": {k: r.get(k) for k in ("origines", "dossier", "pari", "sources_etat")} if r else None,
+                      "verdict_archetype": pari.get("verdict"), "ancien": {k: r.get(k) for k in ("origines", "dossier", "pari", "confrontations")} if r else None,
                       "essais": r.get("essais", 0) if r and r.get("methode") == METHODE else 0})
     return sorted(S, key=lambda x: (x["coup_d_envoi_utc"], x["match_id"]))
 
@@ -422,7 +424,8 @@ def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None, cata
             manques.append("choix")
     m = re.search(r"Classement\s*:(.*?)(?:\n\s*Forme|\Z)", detail, re.I | re.S)     # un classement différent du vrai = raisonnement faussé, match à refaire
     if x.get("classement") and not all(re.search(rf"\b{c[1]}\b", m.group(1) if m else "") for c in x["classement"].values()):
-        manques.append("classement non conforme")
+        dit = re.search(r"\d+\s*(?:pts|points)", m.group(1) if m else "")
+        (manques if enquete is None or dit else reserves).append("classement non conforme" if enquete is None or dit else "classement non repris")      # faux : à refaire ; absent : réserve
     if len(detail) < 200:
         manques.append("analyse")
     origines, plus, final = parties(detail), {}, avis
@@ -444,7 +447,8 @@ def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None, cata
             k["verifie"] = k["joueur"] in vus
         if not imp["joueurs"] and not imp["aucun"]:
             reserves.append("impact des absences")
-        H = next((h for t in (enquete, detail) if (h := A.scores_confrontations(rubrique(t, "Confrontations"), x, x["coup_d_envoi_utc"]))), [])
+        H = [tuple(h) for h in ((x.get("ancien") or {}).get("confrontations") or [])] if preuves(x) == enquete else []       # mêmes preuves : mêmes confrontations
+        H = H or next((h for t in (enquete, detail) if (h := A.scores_confrontations(rubrique(t, "Confrontations"), x, x["coup_d_envoi_utc"]))), [])
         points["CONFRONTATIONS"] = A.point_confrontations(H, x["pari"]["marche"], catalogue)
         points["ABSENCES"] = A.point_absences(imp["joueurs"])
         L = [points[k] for k in A.POINTS if k in points]
@@ -639,6 +643,27 @@ def interroger(listes: list[list[dict]], catalogue: dict | None = None, bilans: 
     return F
 
 
+def confirmer(F: list[dict], a_faire: list[dict], lire) -> list[dict]:
+    """Un refus ou une amélioration doit résister à une deuxième lecture des MÊMES preuves ; sinon le pronostic initial est gardé."""
+    par_id = {x["match_id"]: x for x in a_faire}
+    D = [f for f in F if f["statut"] == "COMPLET" and f["decision"] != "CONFIRMER" and not f.get("deuxieme_lecture") and f["match_id"] in par_id]
+    X = [x for f in D if preuves(x := {**par_id[f["match_id"]], "dossier": f["dossier"], "ancien": f, "essais": f["essais"] - 1})]
+    lus = {g["match_id"]: g for g in (lire([X[i:i + TAILLE_LISTE] for i in range(0, len(X), TAILLE_LISTE)]) if X else [])}
+    return [trancher(f, lus[f["match_id"]]) if f["match_id"] in lus else f for f in F]
+
+
+def trancher(f: dict, g: dict) -> dict:
+    """Première et deuxième lecture : d'accord, la décision reste ; sinon le doute profite au pronostic d'ARCHETYPE."""
+    if g["statut"] != "COMPLET":
+        return f
+    m = lambda z: (z["decision"], (z.get("pronostic") or {}).get("marche"))
+    note = {"decision": g["decision"], "confirmee": m(f) == m(g), "audit": g["audit"]}
+    if note["confirmee"]:
+        return {**f, "deuxieme_lecture": note}
+    return {**f, "deuxieme_lecture": {**note, "premiere": f["decision"]}, "decision": "CONFIRMER", "verdict": "RETENU", "pronostic": f["pari"], "confiance": "FAIBLE",
+            "raison": "Une première lecture allait contre le pronostic d'ARCHETYPE, la deuxième lecture des mêmes preuves ne l'a pas confirmé : il est gardé."}
+
+
 def rejouer(F: list[dict], a_faire: list[dict], catalogue: dict, bilans: dict, n: int) -> dict:
     """Mêmes preuves données une deuxième fois à Gemini : on compare sa décision brute et la décision de la règle. Rien n'est republié."""
     par_id = {f["match_id"]: f for f in F if f.get("methode") == METHODE and f["statut"] == "COMPLET"}
@@ -665,7 +690,7 @@ def main() -> int:
     if not page:
         raise SystemExit("page_verif.json absent ou illisible")
     from verif_pronostic import CATALOGUE
-    bilans = A.bilans_marches(Path("."), CATALOGUE)        # vrais résultats des pronostics gelés, par marché
+    bilans = A.bilans_marches(SELECTIONS, ARCHIVES, CATALOGUE)        # vrais résultats des pronostics gelés, par marché
     maintenant, ancien = utc(), G.charger(SORTIE).get("matchs", [])
     a_faire = selection(page, ancien, maintenant, G.charger(CLASSEMENTS).get("matchs"), CATALOGUE)
     par_id = {m.get("match_id"): m for m in page["matchs"]}
@@ -689,6 +714,7 @@ def main() -> int:
         listes[-1].append(x)
     print(f"[gemini] {len(a_faire)} matchs à analyser, {len(listes)} listes, {min(n, len(listes))} pour cette session", flush=True)
     nouveaux = interroger(listes[:n], CATALOGUE, bilans) if listes and n > 0 else []
+    nouveaux = confirmer(nouveaux, a_faire, lambda L: interroger(L, CATALOGUE, bilans))
     fiches = {f["match_id"]: f for f in ancien}
     DOSSIER.mkdir(parents=True, exist_ok=True)
     with JOURNAL.open("a", encoding="utf-8") as j:
