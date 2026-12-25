@@ -10,7 +10,7 @@ import inspect  # noqa: E402
 
 LISTE = [{"match_id": "1", "date": "2026-12-26", "coup_d_envoi_utc": "2026-12-26T15:00:00Z", "competition": "Ligue", "domicile": "A", "exterieur": "B", "classement": {}, "recents": {},
           "pari": {"marche": "12", "libelle": "Pas de match nul", "cote": 1.3}, "remplacements": [], "essais": 0}]
-DETAIL = "CODE : verif_pronostic.py, constat.\nDONNÉES : passé 7 fois sur 8.\nGOOGLE :\nAbsents : " + "Untel, blessé. " * 15 + "\nConfrontations : 12/03/2026, A 1-0 B.\nEffet sur le pari : A joue bas et B manque de buteurs, donc peu de buts attendus.\nSources : https://exemple.com/a"
+DETAIL = "CODE : verif_pronostic.py, constat.\nDONNÉES : passé 7 fois sur 8.\nGOOGLE :\nAbsents : " + "Untel, blessé. " * 15 + "\nConfrontations : 12/03/2026, A 1-0 B.\nStyle de jeu : A en bloc bas, B en possession.\nEffet sur le pari : A joue bas et B manque de buteurs, donc peu de buts attendus.\nSources : https://exemple.com/a"
 
 
 def test_le_vrai_code_est_transmis_avec_sa_version():
@@ -54,6 +54,7 @@ def test_l_enquete_ne_parle_ni_de_pari_ni_de_cote():
     assert "OBLIGATOIRE" in v and "verdict TIENT ; le xG confirme" in v and v.index("CODE :") < v.index("DONNÉES :") < v.index("GOOGLE :")
 
 
+STYLE = "la manière de jouer de chaque équipe (système, pressing ou bloc bas, possession ou contre-attaque)"
 ENQUETE = ("Absents : A : Jean Dupont (genou, 24/12/2026) ; B : Paul Durand (suspendu).\nStyle de jeu : A joue en bloc bas et contre-attaque, B garde le ballon et presse haut.\nForme et enjeu : bonne.\n"
            "Confrontations : 12/03/2026 A 1-0 B ; 02/11/2025 B 2-2 A ; 14/04/2025 A 0-0 B ; 20/10/2024 B 3-1 A ; 05/05/2024 A 1-1 B\nActualités récentes : rien.\nSources : https://club.com/news")
 
@@ -72,10 +73,10 @@ def test_ce_qui_manque_dans_l_enquete_est_redemande():
     bilan = ENQUETE.replace(P.rubrique(ENQUETE, "Confrontations"), "4 victoires de A sur les 24-25 décembre 2025, saison 2025-26")
     assert P.lacunes(x, bilan) == ["la date et le score des 5 dernières confrontations"]
     assert P.lacunes(x, ENQUETE.replace("Jean Dupont (genou, 24/12/2026)", "six joueurs absents")) == ["le nom de chaque absent, équipe par équipe"]
-    assert P.lacunes(x, ENQUETE.replace("Style de jeu", "Tactique")) == ["le style de jeu de chaque équipe"]
+    assert P.lacunes(x, ENQUETE.replace("Style de jeu", "Tactique")) == [STYLE]
     assert len(P.lacunes(x, "")) == 3
-    v = P.construire_prompt_code([{**x, "archetype": {}}], {1: ["le style de jeu de chaque équipe"]})
-    assert "M1 (A – B) : le style de jeu de chaque équipe" in v and "n'invente aucun nom" in v
+    v = P.construire_prompt_code([{**x, "archetype": {}}], {1: ["le style de jeu"]})
+    assert "M1 (A – B) : le style de jeu" in v and "n'invente aucun nom" in v
     assert "incomplète" not in P.construire_prompt_code([{**x, "archetype": {}}], {})
 
 
@@ -86,3 +87,12 @@ def test_verdict_refuse_si_les_trois_exigences_manquent():
     assert juge(DETAIL.replace("12/03/2026, A 1-0 B", "non trouvé"), ENQUETE)["statut"] == "COMPLET"
     assert juge(DETAIL.replace("Untel, blessé. " * 15, "non trouvé"), ENQUETE + " " * 200)["manques"][-1:] == ["noms des absents"]
     assert juge(DETAIL.replace("Untel, blessé. " * 15, "six joueurs absents. " * 9), ENQUETE)["manques"] == ["noms des absents"]
+    assert juge(DETAIL.replace("A en bloc bas, B en possession", "A est premier, B est dernier"), ENQUETE)["manques"] == ["style de jeu"]
+
+
+@pytest.mark.parametrize("style,manque", [
+    ("A joue en 4-3-3 avec un pressing haut, B défend en bloc bas.", False), ("A garde la possession ; B cherche la contre-attaque.", False), ("Jeu direct pour A, ligne haute pour B.", False),
+    ("A est premier avec 36 buts marqués, B est 18e.", True), ("Match équilibré entre deux équipes proches au classement.", True), ("non trouvé", True)])
+def test_un_classement_n_est_pas_un_style_de_jeu(style, manque):
+    e = ENQUETE.replace(P.rubrique(ENQUETE, "Style de jeu"), style)
+    assert (STYLE in P.lacunes(LISTE[0], e)) is manque

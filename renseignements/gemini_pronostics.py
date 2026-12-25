@@ -25,7 +25,7 @@ CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs jou
 JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne par match, écrite avant le coup d'envoi
 TAILLE_LISTE = 10                        # matchs par liste
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
-METHODE = 4                              # 4 = méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
+METHODE = 5                              # 5 = méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
 REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
 RANG = {"TIENT": 0, "TIENT AVEC RÉSERVE": 1}
@@ -162,7 +162,8 @@ DONNÉES : ce que disent les chiffres d'ARCHETYPE donnés dans cette liste, et s
 GOOGLE : seulement ce que tu viens de trouver sur Internet, avec les dates.
 Absents : le nom de chaque absent, équipe par équipe. Reprends TOUS les noms de ton enquête. N'écris jamais un nombre d'absents sans donner les noms ; si une source donne seulement un nombre, écris « noms non trouvés ».
 Classement : …
-Forme et style de jeu : comment joue chaque équipe (pressing haut ou bloc bas, possession ou contre-attaque, buts marqués et encaissés).
+Forme : …
+Style de jeu : une phrase par équipe sur sa MANIÈRE de jouer (système, pressing haut ou bloc bas, possession ou contre-attaque, jeu direct ou construit, solidité ou fragilité défensive). Le classement, les absents et les résultats ne sont pas un style de jeu.
 Confrontations : les 5 dernières, avec la date et le score de chacune.
 Effet sur le pari : ce que les styles de jeu et les absents changent concrètement pour le pari proposé (plus ou moins de buts, équipe avantagée).
 Pour : …
@@ -180,7 +181,7 @@ def construire_prompt_recherche(liste: list[dict]) -> str:
 Pour chaque match, une partie qui commence par « MATCH M1 », puis « MATCH M2 », etc. :
 Absents : le NOM de chaque blessé, suspendu et incertain, équipe par équipe, avec le motif et la date de l'information. Jamais un simple nombre (« six joueurs absents ») : ouvre l'avant-match ou le site du club pour trouver les noms.
 Compositions et entraîneurs : composition probable, rotation annoncée, changement d'entraîneur.
-Style de jeu : pour chaque équipe, comment elle joue (pressing haut ou bloc bas, possession ou contre-attaque, solidité défensive, buts marqués et encaissés) et ce que cette opposition de styles peut donner.
+Style de jeu : une phrase par équipe sur sa MANIÈRE de jouer (système habituel, pressing haut ou bloc bas, possession ou contre-attaque, jeu direct ou construit, solidité ou fragilité défensive), trouvée dans les analyses, les déclarations de l'entraîneur ou les statistiques, puis ce que cette opposition peut donner. Le classement et les résultats ne sont pas un style de jeu.
 Forme et enjeu : …
 Confrontations : les 5 dernières entre ces deux équipes, une par une : date, compétition, équipe à domicile, score. Pas seulement un bilan de victoires. S'il y en a moins de 5, donne celles qui existent et dis-le.
 Actualités récentes : …
@@ -198,6 +199,7 @@ RUBRIQUES = "Absents|Compositions|Classement|Forme|Style de jeu|Confrontations|A
 NOMBRES = {"deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "plusieurs": 2}
 COMPTE = re.compile(r"(?<!effectif de )(?<!groupe de )(?<!liste de )\b(" + "|".join(NOMBRES) + r"|\d{1,2})\s+(?:autres\s+|principaux\s+)?(?:joueurs?|absents|blessés|forfaits|indisponibles|défenseurs|cadres|titulaires|éléments)\b", re.I)
 SCORE = re.compile(r"(?<![\d/.-])\d{1,2}\s?[-–]\s?\d{1,2}(?![\d/.-]|\s+(?:janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc))", re.I)
+TACTIQUE = re.compile(r"\b\d-\d-\d(?:-\d)?\b|press(?:ing|e\b|ent)|\bbloc\b|possession|contre-attaque|contres?\b|transition|jeu (?:direct|long|court|construit|offensif|défensif)|construi|coups? de pied arrêtés|ligne (?:haute|basse)|vertical|repli|couloirs?|centres?\b", re.I)
 VIDE = re.compile(r"non trouvé|aucune? (?:confrontation|rencontre|face)|première (?:confrontation|rencontre)|premier (?:match|duel|face)|jamais (?:joué|affront)", re.I)
 
 
@@ -236,8 +238,8 @@ def lacunes(x: dict, enquete: str) -> list[str]:
     if len(SCORE.findall(c)) < 5 and not re.search(r"première (?:confrontation|rencontre)|premier (?:match|duel)", c, re.I):
         L.append("la date et le score des 5 dernières confrontations")
     s = rubrique(enquete, "Style de jeu")
-    if len(s) < 60 or VIDE.search(s):
-        L.append("le style de jeu de chaque équipe")
+    if len(TACTIQUE.findall(s)) < 2:             # au moins un trait de jeu par équipe, pas seulement des résultats
+        L.append("la manière de jouer de chaque équipe (système, pressing ou bloc bas, possession ou contre-attaque)")
     return L
 
 
@@ -294,6 +296,9 @@ def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None) -> d
         c = rubrique(detail, "Confrontations")
         if not (SCORE.search(c) or VIDE.search(c)):
             manques.append("confrontations")
+        s = rubrique(detail, "Style de jeu")
+        if not (TACTIQUE.search(s) or VIDE.search(s)):
+            manques.append("style de jeu")
         if len(rubrique(detail, "Effet sur le pari")) < 40:
             manques.append("effet sur le pari")
     urls = [u.rstrip(".,;:") for u in URL.findall(detail + "\n" + (enquete or ""))]
