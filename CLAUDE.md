@@ -92,3 +92,5 @@ Les contrats et règles détaillées référencés par les documents spécialis�
 - Pour alpha, seulement les marchés que la page affiche vraiment (règle `af-alpha-selection.js`). Utiliser `python bilan_reel.py [--solidite-min 0.78]` ; ne pas recompter à la main.
 - Tout rapport annonce le nombre de matchs, de paris et la période ; ne pas citer le nombre de lignes de journal comme un nombre de matchs.
 - Si la période est courte ou l'échantillon petit, le dire. Les poids de la Solidité sont appris sur l'archive : le préciser quand elle sert de filtre.
+
+- Gemini pronostics (Patrick, 24/12/2026 ; page `pronostics_gemini.html`, code `renseignements/gemini_pronostics.py`, JS `archetype_gemini.js`, workflow `gemini-navigateur.yml`) : la liste des paris de l'onglet Catégories, comme un coupon (un par match, vrai classement et vrais scores joints), donnée à Gemini en navigateur invité ; RETENU ou remplacement parmi les marchés BetPawa du match (cote 1,23 ou plus, toujours celle d'ARCHETYPE) ; classement différent du vrai, source ou verdict manquant = INCOMPLET ; journal gelé `data/gemini_pronostics/journal.jsonl` ; autonome, hors tickets : `docs/GEMINI_PRONOSTICS.md`

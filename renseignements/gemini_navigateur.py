@@ -203,19 +203,33 @@ def extraire_sources(page) -> list[dict]:
     return sources[:40]
 
 
+# Google sert deux versions de la page aux invités : avec des balises <model-response>, ou sans (24/12/2026). Dans la seconde,
+# la réponse est le bloc du bouton « Copier la réponse », qui n'apparaît qu'une fois la réponse finie. Le bloc ne doit jamais
+# contenir la question. Les étiquettes de citation (« Sofascore + 2 ») sont masquées : les adresses restent dans les liens.
+LIRE_REPONSE = r"""(avant) => {
+  const nom = (b) => (b.getAttribute('aria-label') || b.innerText || '').trim();
+  document.querySelectorAll('button').forEach((b) => { if (/^(Voir les détails de la source|View source details)/i.test(nom(b))) b.style.display = 'none'; });
+  const R = document.querySelectorAll('model-response');
+  if (R.length > avant) return R[R.length - 1].innerText || '';
+  const copie = [...document.querySelectorAll('button')].filter((b) => /^(Copier la réponse|Copy response)/i.test(nom(b))).pop();
+  let bloc = '';
+  for (let e = copie && copie.parentElement; e && e !== document.body; e = e.parentElement) {
+    if ([...e.querySelectorAll('button')].some((b) => /^(Copier le prompt|Modifier le prompt|Copy prompt|Edit prompt)/i.test(nom(b)))) break;
+    bloc = e.innerText || '';
+  }
+  return bloc;
+}"""
+
+
 def attendre_fin_generation(page, avant: int) -> tuple[str, str]:
     debut = time.monotonic()
     dernier_texte = ""
     stable_depuis: float | None = None
     texte_final = ""
     while time.monotonic() - debut < ATTENTE_MAX_SECONDES:
-        reponses = page.locator("model-response")
-        if reponses.count() > avant:
-            try:
-                texte = reponses.nth(reponses.count() - 1).inner_text(timeout=3000).strip()
-            except Exception:
-                texte = ""
-        else:
+        try:
+            texte = str(page.evaluate(LIRE_REPONSE, avant)).strip()
+        except Exception:
             texte = ""
         boutons = page.locator("button")
         generation_active = False
@@ -242,7 +256,7 @@ def attendre_fin_generation(page, avant: int) -> tuple[str, str]:
                 texte_final = texte
                 page.wait_for_timeout(2500)  # laisse les cartes de sources se rendre après le texte
                 try:
-                    texte_final = page.locator("model-response").nth(page.locator("model-response").count() - 1).inner_text(timeout=3000).strip()
+                    texte_final = str(page.evaluate(LIRE_REPONSE, avant)).strip() or texte
                 except Exception:
                     pass
                 return "TERMINE", texte_final
@@ -305,7 +319,7 @@ def envoyer_prompt(page, prompt: str, nombre_marches: int) -> tuple[str, str, li
         statut = "NO_RESPONSE"
     elif etat == "TIMEOUT_INCOMPLET":
         statut = "INCOMPLET"
-    return statut, reponse[-40000:], sources, {
+    return statut, reponse[-120000:], sources, {
         "complete": complet,
         "controles": validation,
         **rapport_test,

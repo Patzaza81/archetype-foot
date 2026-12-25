@@ -5,16 +5,18 @@ on:
     branches: ["main"]
     paths:
       - "renseignements/gemini_navigateur.py"
+      - "renseignements/gemini_pronostics.py"
       - ".github/workflows/gemini-navigateur.yml"
       - "tests/test_gemini_navigateur.py"
+      - "tests/test_gemini_pronostics.py"
   schedule:
     - cron: "0 */4 * * *"
   workflow_dispatch:
     inputs:
-      max:
-        description: "Nombre de matchs à analyser dans Gemini"
+      listes:
+        description: "Nombre de listes (10 matchs chacune) données à Gemini"
         required: false
-        default: "10"
+        default: "8"
 
 permissions:
   contents: write
@@ -26,29 +28,27 @@ concurrency:
 jobs:
   gemini:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Installer Playwright
         run: |
           python -m pip install --upgrade pip
-          pip install playwright pytest
+          pip install playwright pytest numpy
           playwright install --with-deps chromium
           sudo apt-get update
           sudo apt-get install -y xvfb
       - name: Tests
-        run: python -m pytest tests/test_gemini_navigateur.py -q
+        run: python -m pytest tests/test_gemini_navigateur.py tests/test_gemini_pronostics.py -q
       - name: Ouvrir Gemini dans Chromium invité et analyser
         env:
-          MAX_MATCHS: ${{ github.event.inputs.max }}
-        run: |
-          MAX="${MAX_MATCHS:-2}"
-          xvfb-run -a python -m renseignements.gemini_navigateur --max "$MAX"
+          LISTES: ${{ github.event.inputs.listes || '8' }}
+        run: xvfb-run -a python -m renseignements.gemini_pronostics --listes "$LISTES"
       - name: Publier la vidéo et les captures du navigateur
         if: always()
         uses: actions/upload-artifact@v6
@@ -59,13 +59,17 @@ jobs:
           retention-days: 14
       - name: Publier le rapport Gemini
         if: success()
+        env:
+          BRANCHE: ${{ github.ref_name }}
         run: |
           set -e
           git config user.name "archetype-foot-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/renseignements/gemini_navigateur.json
+          git add data/gemini_pronostics
           if git diff --cached --quiet; then echo "Aucun rapport nouveau."; exit 0; fi
-          git commit -m "Publie les recherches Gemini en navigateur invité"
-          git fetch origin main
-          git rebase -X theirs origin/main
-          git push origin HEAD:main
+          git commit -m "Gemini pronostics : analyses et journal"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "$BRANCHE" && git push origin "HEAD:$BRANCHE" && exit 0
+            sleep 10
+          done
+          exit 1
