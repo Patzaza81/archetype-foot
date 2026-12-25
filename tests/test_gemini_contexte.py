@@ -74,6 +74,7 @@ def test_ce_qui_manque_dans_l_enquete_est_redemande():
     assert P.lacunes(x, bilan) == ["la date et le score des 5 dernières confrontations"]
     assert P.lacunes(x, ENQUETE.replace("Jean Dupont (genou, 24/12/2026)", "six joueurs absents")) == ["le nom de chaque absent, équipe par équipe"]
     assert P.lacunes(x, ENQUETE.replace("Style de jeu", "Tactique")) == [STYLE]
+    assert P.lacunes(x, ENQUETE.replace(P.rubrique(ENQUETE, "Absents"), "A : non trouvé ; B : non trouvé.")) == ["le nom de chaque absent, équipe par équipe"]
     assert len(P.lacunes(x, "")) == 3
     v = P.construire_prompt_code([{**x, "archetype": {}}], {1: ["le style de jeu"]})
     assert "M1 (A – B) : le style de jeu" in v and "n'invente aucun nom" in v
@@ -87,7 +88,8 @@ def test_verdict_refuse_si_les_trois_exigences_manquent():
     assert juge(DETAIL.replace("12/03/2026, A 1-0 B", "non trouvé"), ENQUETE)["statut"] == "COMPLET"
     assert juge(DETAIL.replace("Untel, blessé. " * 15, "non trouvé"), ENQUETE + " " * 200)["manques"][-1:] == ["noms des absents"]
     assert juge(DETAIL.replace("Untel, blessé. " * 15, "six joueurs absents. " * 9), ENQUETE)["manques"] == ["noms des absents"]
-    assert juge(DETAIL.replace("A en bloc bas, B en possession", "A est premier, B est dernier"), ENQUETE)["manques"] == ["style de jeu"]
+    assert juge(DETAIL.replace("A en bloc bas, B en possession", "rien"), ENQUETE)["manques"] == ["style de jeu"]
+    assert juge(DETAIL.replace("A en bloc bas, B en possession", "A garde le ballon au sol et B mise sur la vitesse de ses ailiers"), ENQUETE)["statut"] == "COMPLET"
 
 
 @pytest.mark.parametrize("style,manque", [

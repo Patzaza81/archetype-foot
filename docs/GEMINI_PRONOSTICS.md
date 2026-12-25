@@ -37,3 +37,16 @@ Essai complet sur tous les matchs à venir : avec la règle et les passages seul
 
 Preuves du 25/12/2026 (mêmes 20 matchs, 2 passages chacun, système en ligne et méthode 3 en alternance) : 6,2 sources par match contre 2,3 ; de vrais absents cités dans 30 réponses sur 40 contre 18 ; 25 paris solides sur 40 contre 18 ; questions sur le code 45 justes sur 48. Donner le code et la liste sans message d'enquête séparé réduisait la recherche (2,6 sources contre 2,9) : version écartée.
 Sur les 73 matchs à venir : 73 complets ; 4,7 sources par match contre 2,4 ; 48 paris solides contre 38 ; absents cités dans autant de matchs (41 contre 41).
+
+## Méthode 5 : trois exigences de plus (demande de Patrick, 25/12/2026)
+
+Comparé à un audit Google complet fourni par Patrick, Gemini manquait de confrontations, de noms et de style de jeu. La conversation garde ses trois messages, avec en plus :
+
+1. **Confrontations** : les 5 dernières, une par une, avec date et score (un simple bilan ne suffit pas).
+2. **Absents** : le nom de chaque joueur, jamais un simple nombre ; sinon « noms non trouvés » écrit clairement.
+3. **Style de jeu** : la manière de jouer de chaque équipe, séparée de la forme, puis une rubrique « Effet sur le pari ».
+
+Après l'enquête, Python relève ce qui manque match par match (`lacunes`) et le redemande dans le dernier message, avec une nouvelle recherche Google. Un verdict sans confrontation ni « non trouvé », sans « Effet sur le pari », sans style de jeu ou avec un nombre d'absents sans noms reste INCOMPLET (`juger`). « Non trouvé » est accepté : Gemini ne doit rien inventer.
+
+Mesure sur les mêmes 73 matchs, méthode 3 puis méthode 5 : sources par match 4,7 puis 6,1 ; matchs avec les 5 confrontations 1 puis 47 ; noms cités environ 330 puis 465 ; paris solides 48 puis 44 ; remplacements moins bons 8 puis 7. Scores des confrontations de cette saison présentes dans les archives d'ARCHETYPE : 17 exacts sur 17 donnés, 2 manquants.
+Limites : dans les petits championnats, absents et style de jeu restent souvent « non trouvé » ; les dates de vieilles confrontations peuvent être fausses (Barnet – Colchester : matchs de 2017 et 2018 datés de 2023 et 2024, scores exacts).

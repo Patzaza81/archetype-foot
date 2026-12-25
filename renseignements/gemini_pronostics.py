@@ -233,7 +233,7 @@ def lacunes(x: dict, enquete: str) -> list[str]:
     """Ce qui manque dans l'enquête d'un match, redemandé dans le dernier message (demande de Patrick, 25/12/2026)."""
     L, equipes = [], (x["domicile"], x["exterieur"])
     a, c = rubrique(enquete, "Absents"), rubrique(enquete, "Confrontations")
-    if not a or absents_sans_nom(a, equipes):
+    if not noms(a, equipes) or absents_sans_nom(a, equipes):
         L.append("le nom de chaque absent, équipe par équipe")
     if len(SCORE.findall(c)) < 5 and not re.search(r"première (?:confrontation|rencontre)|premier (?:match|duel)", c, re.I):
         L.append("la date et le score des 5 dernières confrontations")
@@ -297,7 +297,7 @@ def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None) -> d
         if not (SCORE.search(c) or VIDE.search(c)):
             manques.append("confrontations")
         s = rubrique(detail, "Style de jeu")
-        if not (TACTIQUE.search(s) or VIDE.search(s)):
+        if len(s) < 40 and not VIDE.search(s):      # la liste de mots TACTIQUE sert à redemander, jamais à refuser : elle rejetait de vraies descriptions
             manques.append("style de jeu")
         if len(rubrique(detail, "Effet sur le pari")) < 40:
             manques.append("effet sur le pari")
