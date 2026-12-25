@@ -226,7 +226,7 @@ def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None) -> d
             manques.append("choix")
     m = re.search(r"Classement\s*:(.*?)(?:\n\s*Forme|\Z)", detail, re.I | re.S)     # un classement différent du vrai = raisonnement faussé, match à refaire
     if x.get("classement") and not all(re.search(rf"\b{c[1]}\b", m.group(1) if m else "") for c in x["classement"].values()):
-        manques.append("classement faux")
+        manques.append("classement non conforme")
     if len(detail) < 200:
         manques.append("analyse")
     origines = parties(detail)
@@ -316,9 +316,10 @@ def interroger(listes: list[list[dict]]) -> list[dict]:
                     page.screenshot(path=str(G.CAPTURES / f"liste-{k:02d}.png"), full_page=True)
                 except Exception as exc:  # une liste en échec n'arrête pas les autres
                     etat = f"ERREUR {type(exc).__name__}"
-                if etat in REFUS or any(v.get("verdict") for v in lu.values()):
+                sourcee = any(externes(URL.findall(e["detail"])) for e in enq.values())
+                if etat in REFUS or (sourcee and any(v.get("verdict") for v in lu.values())):
                     break
-                print(f"[gemini] liste {k}, essai {essai} : aucun verdict ({etat})", flush=True)
+                print(f"[gemini] liste {k}, essai {essai} : enquête sans source ou aucun verdict ({etat})", flush=True)
             (G.CAPTURES / f"liste-{k:02d}.json").write_text(json.dumps(textes, ensure_ascii=False, indent=1), encoding="utf-8")
             note = [sum(c["juste"] for c in corrige), len(corrige)]
             fiches = [{**juger(x, lu[i], [], enq[i]["detail"]), "comprehension": note, "version_archetype": version["commit"]} for i, x in enumerate(liste, 1)]
