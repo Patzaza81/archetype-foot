@@ -48,7 +48,7 @@ jobs:
       - name: Ouvrir Gemini dans Chromium invité et analyser
         env:
           LISTES: ${{ github.event.inputs.listes || '8' }}
-        run: xvfb-run -a python -m renseignements.gemini_pronostics --listes "$LISTES"
+        run: xvfb-run -a python -m renseignements.essai_architecture
       - name: Publier la vidéo et les captures du navigateur
         if: always()
         uses: actions/upload-artifact@v6
