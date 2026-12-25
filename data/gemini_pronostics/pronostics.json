@@ -1,9 +1,9 @@
 {
- "genere_le": "2026-12-25T09:18:24+00:00",
- "restants": 9,
+ "genere_le": "2026-12-25T09:23:16+00:00",
+ "restants": 0,
  "cote_min": 1.23,
  "archetype": {
-  "commit": "ac45e2c830",
+  "commit": "dd57358b17",
   "fichiers": {
    "verif_pronostic.py": "765c3d391d",
    "verif_regles.py": "527d8eda17",
@@ -47,19 +47,63 @@
      13
     ]
    },
-   "essais": 1,
-   "statut": "INCOMPLET",
-   "manques": [
-    "recherche Google",
-    "sources"
-   ],
-   "verdict": "RETENU",
-   "raison": "Mansura (6e, 24 pts) affronte Delta United (19e, 8 pts) avec un écart net au classement et un historique de matchs à domicile de Delta United où le but adverse est fréquent.",
+   "essais": 2,
+   "statut": "COMPLET",
+   "manques": [],
+   "verdict": "NON RETENU",
+   "raison": "Mansura reste sur une défaite 1-0 à l'extérieur contre La Viena FC le 11 décembre 2026 face à un Delta United relégable en grande difficulté.",
    "pronostic": {
-    "marche": "ext_plus_0.5",
-    "libelle": "Mansura marque plus de 0,5 buts",
-    "cote": 1.24,
+    "marche": "2",
+    "libelle": "Mansura gagne",
+    "cote": 1.85,
     "passages": {
+     "dom": [
+      5,
+      8
+     ],
+     "ext": [
+      2,
+      7
+     ],
+     "taux": 0.4667
+    }
+   },
+   "analyse": "CODE : verif_pronostic.py (constat(), _lecture(), _ajuster()) et verif_regles.py (appliquer(), règle active 1N / total_plus_2.5 selon marché) encadrent l'évaluation des fréquences et la remontée ou l'ajustement par buts attendus/xG.\nDONNÉES : ARCHETYPE indique le verdict TIENT avec xG estimé confirmant, un xG attendu de l'extérieur = 1.50 (intervalle retenu 1.43 à sans borne) et un écart xG attendu domicile moins extérieur = -0.36 (intervalle retenu sans borne à -0.12), sans pari retenu dans Robustes.\nGOOGLE :\n\nAbsents : Delta United : non trouvé ; Mansura : non trouvé.\n\nClassement : Delta United 19e avec 8 points en 14 matchs ; Mansura 6e avec 24 points en 13 matchs (d'autres sources de presse au 24 décembre 2026 mentionnent 17 matchs et 9 points pour Delta United, et 16 matchs et 25 points pour Mansura).\n\nForme et style de jeu : Mansura a perdu 1-0 à l'extérieur contre La Viena FC le 11 décembre 2026 et battu Proxy SC 2-1 le 18 décembre 2026.\n\nConfrontations : Non trouvé pour la saison en cours dans les résultats consultés.\n\nPour : L'écart de classement et le statut offensif de Mansura (6e) face à un relégable (19e) soutiennent la logique d'un match à buts ou d'un avantage extérieur.\n\nContre : La défaite à l'extérieur de Mansura le 11 décembre 2026 sans marquer (0-1 à La Viena FC) montre que le but extérieur n'est pas garanti sur chaque déplacement.\n\nSources :\n\nhttps://www.flashscore.com/match/football/delta-united-x6F5TwDt/el-mansoura-dt3L4JJS/\n\nhttps://www.sofascore.com/football/match/mega-sport-belqas-el-mansoura/khAbsmQZj\n\nhttps://ahlmasrnews.com/news/sport/13512850/%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9-%D9%88%D8%AF%D9%84%D8%AA%D8%A7-%D9%8A%D9%88%D9%86%D8%A7%D9%8A%D8%AA%D8%AF-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86\n\nhttps://koraplus.com/matchdetails/200899562/%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-%D8%AF%D9%84%D8%AA%D8%A7-%D9%8A%D9%88%D9%86%D8%A7%D9%8A%D8%AA%D8%AF-%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9",
+   "origines": {
+    "code": "verif_pronostic.py (constat(), _lecture(), _ajuster()) et verif_regles.py (appliquer(), règle active 1N / total_plus_2.5 selon marché) encadrent l'évaluation des fréquences et la remontée ou l'ajustement par buts attendus/xG.",
+    "donnees": "ARCHETYPE indique le verdict TIENT avec xG estimé confirmant, un xG attendu de l'extérieur = 1.50 (intervalle retenu 1.43 à sans borne) et un écart xG attendu domicile moins extérieur = -0.36 (intervalle retenu sans borne à -0.12), sans pari retenu dans Robustes.",
+    "google": "Absents : Delta United : non trouvé ; Mansura : non trouvé.\n\nClassement : Delta United 19e avec 8 points en 14 matchs ; Mansura 6e avec 24 points en 13 matchs (d'autres sources de presse au 24 décembre 2026 mentionnent 17 matchs et 9 points pour Delta United, et 16 matchs et 25 points pour Mansura).\n\nForme et style de jeu : Mansura a perdu 1-0 à l'extérieur contre La Viena FC le 11 décembre 2026 et battu Proxy SC 2-1 le 18 décembre 2026.\n\nConfrontations : Non trouvé pour la saison en cours dans les résultats consultés.\n\nPour : L'écart de classement et le statut offensif de Mansura (6e) face à un relégable (19e) soutiennent la logique d'un match à buts ou d'un avantage extérieur.\n\nContre : La défaite à l'extérieur de Mansura le 11 décembre 2026 sans marquer (0-1 à La Viena FC) montre que le but extérieur n'est pas garanti sur chaque déplacement.\n\nSources :\n\nhttps://www.flashscore.com/match/football/delta-united-x6F5TwDt/el-mansoura-dt3L4JJS/\n\nhttps://www.sofascore.com/football/match/mega-sport-belqas-el-mansoura/khAbsmQZj\n\nhttps://ahlmasrnews.com/news/sport/13512850/%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9-%D9%88%D8%AF%D9%84%D8%AA%D8%A7-%D9%8A%D9%88%D9%86%D8%A7%D9%8A%D8%AA%D8%AF-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86\n\nhttps://koraplus.com/matchdetails/200899562/%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-%D8%AF%D9%84%D8%AA%D8%A7-%D9%8A%D9%88%D9%86%D8%A7%D9%8A%D8%AA%D8%AF-%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9",
+    "enquete": "Delta United – Mansura (Égypte : 2. Ligue | 25/12/2026, 6:30 AM CST)\n\nAbsents : Delta United : non trouvé ; Mansura (El Mansoura) : non trouvé.\n\nCompositions et entraîneurs : Composition probable : non trouvé. Rotation annoncée : non trouvé. Changement d'entraîneur : non trouvé. (À noter : la fiche de match indique l'arbitre Abdelkarim Nassar au Stade Petro Sport).\n\nForme et enjeu : 18e journée de Deuxième Division égyptienne (Division 2 A).\n Delta United occupe la 19e place avec 9 points en 17 matchs (1 victoire, 6 nuls, 10 défaites ; 14 buts marqués, 29 encaissés) et reste sur un nul 1-1 contre Telecom Egypt (18/12/2026) et deux revers (1-3 contre Proxy SC le 10/12/2026 et 1-3 contre FC Masar le 04/12/2026).\n Mansura (El Mansoura) est 6e avec 28 points en 16 matchs (8 victoires, 4 nuls, 4 défaites ; 23 buts marqués, 17 encaissés) après un succès 2-1 contre Proxy SC (18/12/2026), une défaite 0-1 contre La Viena FC (11/12/2026) et un nul 2-2 contre El Seka El Hadid (03/12/2026).\n\nConfrontations : Non trouvé sur les résultats récents consultés (seules des scores passés de 1-1 et 2-3 apparaissent sur la fiche du match sans détail de dates).\n\nActualités récentes : Match programmé le 25 décembre 2026 à 12h30 UTC (6:30 AM CST), non encore commencé à l'heure actuelle.\n\nSources :\n\nhttps://www.flashscore.com/match/football/delta-united-x6F5TwDt/el-mansoura-dt3L4JJS/\n\nhttps://www.sofascore.com/football/match/mega-sport-belqas-el-mansoura/khAbsmQZj\n\nhttps://www.sofascore.com/ar/football/team/mega-sport-belqas/1249562\n\nhttps://nb-bet.com/en/Events/1656428-mega-sport-el-mansura-prognoz-na-match\n\nhttps://footballzz.co.uk/head-to-head/2026-12-25/egypt/second-division/delta-united/el-mansoura/MTA3MjU2LTE5NDA=\n\nhttps://www.ysscores.com/ar/match/5963647/Delta-United-FC-vs-Mansoura-SC"
+   },
+   "sources": [
+    "https://www.flashscore.com/match/football/delta-united-x6F5TwDt/el-mansoura-dt3L4JJS/",
+    "https://www.sofascore.com/football/match/mega-sport-belqas-el-mansoura/khAbsmQZj",
+    "https://ahlmasrnews.com/news/sport/13512850/%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9-%D9%88%D8%AF%D9%84%D8%AA%D8%A7-%D9%8A%D9%88%D9%86%D8%A7%D9%8A%D8%AA%D8%AF-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86",
+    "https://koraplus.com/matchdetails/200899562/%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-%D8%AF%D9%84%D8%AA%D8%A7-%D9%8A%D9%88%D9%86%D8%A7%D9%8A%D8%AA%D8%AF-%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9",
+    "https://www.sofascore.com/ar/football/team/mega-sport-belqas/1249562",
+    "https://nb-bet.com/en/Events/1656428-mega-sport-el-mansura-prognoz-na-match",
+    "https://footballzz.co.uk/head-to-head/2026-12-25/egypt/second-division/delta-united/el-mansoura/MTA3MjU2LTE5NDA=",
+    "https://www.ysscores.com/ar/match/5963647/Delta-United-FC-vs-Mansoura-SC"
+   ],
+   "methode": 3,
+   "analyse_le": "2026-12-25T09:21:51+00:00",
+   "comprehension": [
+    11,
+    12
+   ],
+   "version_archetype": "dd57358b17",
+   "controle": {
+    "dom": [
+     5,
+     8
+    ],
+    "ext": [
+     2,
+     7
+    ],
+    "taux": 0.4667,
+    "etat": "FRAGILE",
+    "origine": {
      "dom": [
       7,
       8
@@ -69,17 +113,9 @@
       7
      ],
      "taux": 0.7333
-    }
-   },
-   "analyse": "CODE : Dans verif_pronostic.py, constat() vérifie d'abord un minimum de matchs par lieu (NMIN = 4) et compare les fréquences de réussite à domicile et à l'extérieur (pa et pb), puis verif_regles.py (appliquer()) contrôle le seuil de buts du championnat (champ_buts >= 1.51 pour btts_oui, ou règles actives du marché) et _ajuster() ajuste le verdict selon les buts attendus et l'xG.\nDONNÉES : Le pari proposé (Mansura marque plus de 0,5 buts, cote 1.24) affiche 7/8 à domicile pour Delta United et 4/7 à l'extérieur pour Mansura, avec un verdict TIENT et un xG estimé confirmant ; l'xG attendu extérieur est de 1.50 et l'écart d'xG attendu (domicile moins extérieur) est de -0.36.\nGOOGLE : non trouvé (recherche Google non effectuée dans ce tour).\nAbsents : non trouvé\nClassement : Delta United 19e avec 8 points en 14 matchs ; Mansura 6e avec 24 points en 13 matchs.\nForme et style de jeu : Delta United à domicile (1-3, 1-2, 1-0, 2-2, 0-1) ; Mansura à l'extérieur (0-1, 1-1, 3-2, 1-0, 0-2).\nConfrontations : non trouvé\nPour : Écart de 16 points au classement en faveur de Mansura avec un match en moins joué, et fréquence élevée de buts encaissés par Delta United à domicile.\nContre : Mansura n'a marqué que dans 4 de ses 7 déplacements selon les statistiques fournies, et aucune donnée Google fraîche n'a pu être vérifiée ici.\nSources : non trouvé",
-   "sources": [],
-   "methode": 3,
-   "analyse_le": "2026-12-25T09:05:29+00:00",
-   "comprehension": [
-    12,
-    12
-   ],
-   "version_archetype": "ac45e2c830"
+    },
+    "moins_bon": true
+   }
   },
   {
    "match_id": "2rvy5lto19ah5zrqemnxqk5ck",
@@ -105,39 +141,74 @@
     }
    },
    "classement": {},
-   "essais": 1,
-   "statut": "INCOMPLET",
-   "manques": [
-    "recherche Google",
-    "sources"
-   ],
+   "essais": 2,
+   "statut": "COMPLET",
+   "manques": [],
    "verdict": "NON RETENU",
-   "raison": "Les matchs de JRBT à l'extérieur affichent des scores très ouverts (jusqu'à 1-6), ce qui rend la double chance Mascara ou nul moins lisible face à une simple ligne de buts totale.",
+   "raison": "GC Mascara, leader du classement, affronte JRB Taghit (16e) après une récente défaite 2-1 contre la JSM Tiaret dans une Ligue 2 très fermée.",
    "pronostic": {
-    "marche": "total_moins_4.5",
-    "libelle": "Moins de 4,5 buts",
-    "cote": 1.42,
+    "marche": "total_moins_3.5",
+    "libelle": "Moins de 3,5 buts",
+    "cote": 1.98,
     "passages": {
      "dom": [
       6,
       7
      ],
      "ext": [
+      4,
+      7
+     ],
+     "taux": 0.7143
+    }
+   },
+   "analyse": "CODE : verif_pronostic.py (constat(), _ligne(), _ajuster()) et verif_regles.py (appliquer(), seuil x_tot / champ_buts selon le marché) régissent la validation statistique.\nDONNÉES : ARCHETYPE donne TIENT avec xG estimé confirmant, xG attendu de l'extérieur = 0.90 (intervalle retenu sans borne à 1.27) et rapport xG attendu domicile / extérieur = 2.15 (intervalle retenu 1.04 à sans borne), sans pari retenu dans Robustes.\nGOOGLE :\n\nAbsents : GC Mascara : non trouvé ;\n JRB Taghit : non trouvé.\n\nClassement : GC Mascara est classé 1er et JRB Taghit 16e dans la fiche de la 14e journée de Ligue 2 (2026).\n\nForme et style de jeu : Rencontre de la 14e journée de Ligue 2 algérienne programmée le 25 décembre 2026 à 14h00 UTC (8:00 AM CST).\n\nConfrontations : Non trouvé dans les résultats récents consultés.\n\nPour : GC Mascara évolue à domicile en tête du classement face à une équipe de bas de tableau (16e).\n\nContre : Les matchs de bas/haut de tableau en Ligue 2 algérienne restent souvent tactiques et contrôlés, avec peu d'informations d'avant-match publiées sur les effectifs.\n\nSources :\n\nhttps://www.sofascore.com/fr/football/match/jrb-taghit-gc-mascara/oORbsErpj\n\nhttps://www.xscores.com/soccer/match/algeria/gc-mascara-vs-jrb-taghit/2026-2027/3039610\n\nhttps://www.365scores.com/ar/football/team/gc-mascara-11114/standings",
+   "origines": {
+    "code": "verif_pronostic.py (constat(), _ligne(), _ajuster()) et verif_regles.py (appliquer(), seuil x_tot / champ_buts selon le marché) régissent la validation statistique.",
+    "donnees": "ARCHETYPE donne TIENT avec xG estimé confirmant, xG attendu de l'extérieur = 0.90 (intervalle retenu sans borne à 1.27) et rapport xG attendu domicile / extérieur = 2.15 (intervalle retenu 1.04 à sans borne), sans pari retenu dans Robustes.",
+    "google": "Absents : GC Mascara : non trouvé ;\n JRB Taghit : non trouvé.\n\nClassement : GC Mascara est classé 1er et JRB Taghit 16e dans la fiche de la 14e journée de Ligue 2 (2026).\n\nForme et style de jeu : Rencontre de la 14e journée de Ligue 2 algérienne programmée le 25 décembre 2026 à 14h00 UTC (8:00 AM CST).\n\nConfrontations : Non trouvé dans les résultats récents consultés.\n\nPour : GC Mascara évolue à domicile en tête du classement face à une équipe de bas de tableau (16e).\n\nContre : Les matchs de bas/haut de tableau en Ligue 2 algérienne restent souvent tactiques et contrôlés, avec peu d'informations d'avant-match publiées sur les effectifs.\n\nSources :\n\nhttps://www.sofascore.com/fr/football/match/jrb-taghit-gc-mascara/oORbsErpj\n\nhttps://www.xscores.com/soccer/match/algeria/gc-mascara-vs-jrb-taghit/2026-2027/3039610\n\nhttps://www.365scores.com/ar/football/team/gc-mascara-11114/standings",
+    "enquete": "Mascara – JRBT (Algérie : Ligue 2 Est | 25/12/2026, 8:00 AM CST)\n\nAbsents : GC Mascara : non trouvé ;\n JRB Taghit (JRBT) : non trouvé.\n\nCompositions et entraîneurs : Composition probable : non trouvé (seuls quelques noms de l'effectif actuel de GC Mascara apparaissent sur Sofascore, dont Abdenour Abbes, Ismail Ghanmi, Nasreddine Benlebna et Hamza Bousseder).\n Rotation annoncée : non trouvé. Changement d'entraîneur : non trouvé.\n\nForme et enjeu : 14e journée de Ligue 2 algérienne (indiquée comme Centre-Ouest sur Sofascore).\n GC Mascara figure en tête du classement (1er), tandis que JRB Taghit est 16e.\n GC Mascara a disputé récemment une rencontre perdue 2-1 face à la JSM Tiaret en Ligue 2.\n\nConfrontations : Indiqué comme la première confrontation officielle entre GC Mascara et JRBT.\n\nActualités récentes : Rencontre prévue le 25 décembre 2026 à 14h00 UTC (8:00 AM CST).\n\nSources :\n\nhttps://www.365scores.com/football/match/ligue-2-5802/gc-mascara-jrb-taghit-11114-97026-5802\n\nhttps://www.365scores.com/ar/football/match/ligue-2-5802/gc-mascara-jrb-taghit-11114-97026-5802\n\nhttps://www.matchendirect.fr/live-score/mascara-jrbt_2rvy5lto19ah5zrqemnxqk5ck.html\n\nhttps://www.sofascore.com/fr/football/match/jrb-taghit-gc-mascara/oORbsErpj\n\nhttps://www.sofascore.com/ar/football/team/gc-mascara/231964"
+   },
+   "sources": [
+    "https://www.sofascore.com/fr/football/match/jrb-taghit-gc-mascara/oORbsErpj",
+    "https://www.xscores.com/soccer/match/algeria/gc-mascara-vs-jrb-taghit/2026-2027/3039610",
+    "https://www.365scores.com/ar/football/team/gc-mascara-11114/standings",
+    "https://www.365scores.com/football/match/ligue-2-5802/gc-mascara-jrb-taghit-11114-97026-5802",
+    "https://www.365scores.com/ar/football/match/ligue-2-5802/gc-mascara-jrb-taghit-11114-97026-5802",
+    "https://www.matchendirect.fr/live-score/mascara-jrbt_2rvy5lto19ah5zrqemnxqk5ck.html",
+    "https://www.sofascore.com/ar/football/team/gc-mascara/231964"
+   ],
+   "methode": 3,
+   "analyse_le": "2026-12-25T09:21:51+00:00",
+   "comprehension": [
+    11,
+    12
+   ],
+   "version_archetype": "dd57358b17",
+   "controle": {
+    "dom": [
+     6,
+     7
+    ],
+    "ext": [
+     4,
+     7
+    ],
+    "taux": 0.7143,
+    "etat": "SOLIDE",
+    "origine": {
+     "dom": [
+      5,
+      7
+     ],
+     "ext": [
       6,
       7
      ],
-     "taux": 0.8571
-    }
-   },
-   "analyse": "CODE : Dans verif_pronostic.py, constat() évalue les fréquences à domicile et à l'extérieur (pa et pb) après contrôle de NMIN = 4, et _lecture() / _ajuster() vérifient si les buts attendus et l'xG confirment ou limitent le marché.\nDONNÉES : Le pari proposé (Mascara ou nul et Moins de 4,5 buts, cote 1.43) est passé 5/7 à domicile pour Mascara et 6/7 à l'extérieur pour JRBT (TIENT, xG estimé confirmant ; xG attendu extérieur = 0.90, rapport d'xG attendu domicile / extérieur = 2.15), tandis que R3 (Moins de 4,5 buts, cote 1.42) affiche 6/7 dom et 6/7 ext.\nGOOGLE : non trouvé (recherche Google non effectuée dans ce tour).\nAbsents : non trouvé\nClassement : non trouvé\nForme et style de jeu : Mascara à domicile (0-1, 3-0, 5-1, 1-0, 2-0) ; JRBT à l'extérieur (0-2, 1-2, 0-4, 0-2, 1-6).\nConfrontations : non trouvé\nPour : La ligne totale sous 4,5 buts est soutenue par les fréquences élevées (6/7 des deux côtés) et un xG attendu extérieur contenu à 0.90.\nContre : JRBT a subi des scores lourds à l'extérieur (notamment 1-6 et 0-4), et aucune source externe n'a pu être consultée dans ce tour.\nSources : non trouvé",
-   "sources": [],
-   "methode": 3,
-   "analyse_le": "2026-12-25T09:05:29+00:00",
-   "comprehension": [
-    12,
-    12
-   ],
-   "version_archetype": "ac45e2c830"
+     "taux": 0.7857
+    },
+    "moins_bon": true
+   }
   },
   {
    "match_id": "88qnq7lhymvhqcjifldut7dp0",
@@ -174,19 +245,60 @@
      10
     ]
    },
-   "essais": 1,
-   "statut": "INCOMPLET",
-   "manques": [
-    "recherche Google",
-    "sources"
-   ],
-   "verdict": "RETENU",
-   "raison": "Al Ittifaq (3e, 20 pts) domine au classement face à A'Ali (11e, 8 pts) et présente un historique de matchs sans match nul marqué.",
+   "essais": 2,
+   "statut": "COMPLET",
+   "manques": [],
+   "verdict": "NON RETENU",
+   "raison": "A'Ali n'a pris qu'un seul point sur ses quatre derniers matchs de championnat et affronte un Al Ittifaq bien mieux classé dans un match à forte probabilité de score serré.",
    "pronostic": {
-    "marche": "12",
-    "libelle": "Pas de match nul",
-    "cote": 1.27,
+    "marche": "total_moins_3.5",
+    "libelle": "Moins de 3,5 buts",
+    "cote": 1.28,
     "passages": {
+     "dom": [
+      3,
+      4
+     ],
+     "ext": [
+      2,
+      4
+     ],
+     "taux": 0.625
+    }
+   },
+   "analyse": "CODE : verif_pronostic.py (constat(), _lecture(), _ajuster()) et verif_regles.py (appliquer()) évaluent la fréquence d'absence de nul et l'impact des tendances de championnat.\nDONNÉES : ARCHETYPE rapporte TIENT avec pari non lisible avec le xG estimé, Buts marqués du domicile plus buts encaissés de l'extérieur = 4.25 (intervalle retenu 3.35 à sans borne) et écart xG attendu domicile moins extérieur = 0.54 (intervalle retenu 0.30 à sans borne), sans pari retenu dans Robustes.\nGOOGLE :\n\nAbsents : Al Ittifaq : non trouvé ; A'Ali : non trouvé.\n\nClassement : Al Ittifaq 3e avec 20 points en 10 matchs ; A'Ali 11e avec 8 points en 10 matchs (11e et dernière journée de la phase régulière de la Bahraini Premier League 2026–27).\n\nForme et style de jeu : Le 11 décembre 2026, Al Ittifaq a battu Al Najma 1-0 à l'extérieur tandis qu'A'Ali a perdu 2-1 contre Al-Ahli ; le 5 décembre 2026, A'Ali s'est incliné 5-0 face à Al-Muharraq, et le 3 décembre 2026, Al Ittifaq a perdu 2-0 contre Sitra.\n\nConfrontations : Sur les rencontres récentes référencées entre les deux clubs, plusieurs nuls et victoires serrées apparaissent (dont des 1-1 et 0-0 en divisions bahreïniennes).\n\nPour : Al Ittifaq (3e) aborde la 11e journée avec une dynamique supérieure à A'Ali (11e), qui a encaissé lourdement début décembre 2026.\n\nContre : La dernière journée de phase régulière et l'historique de scores serrés entre les deux équipes maintiennent un risque de partage des points.\n\nSources :\n\nhttps://www.sofascore.com/fr/football/match/aali-al-ittifaq/dxKbstlEd\n\nhttps://m.aiscore.com/match-al-ittifaq-a'ali-fc/xvkjoi2mmwrt879\n\nhttps://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D8%B6%D8%AF-%D8%B9%D8%A7%D9%84%D9%8A-2026-12-25",
+   "origines": {
+    "code": "verif_pronostic.py (constat(), _lecture(), _ajuster()) et verif_regles.py (appliquer()) évaluent la fréquence d'absence de nul et l'impact des tendances de championnat.",
+    "donnees": "ARCHETYPE rapporte TIENT avec pari non lisible avec le xG estimé, Buts marqués du domicile plus buts encaissés de l'extérieur = 4.25 (intervalle retenu 3.35 à sans borne) et écart xG attendu domicile moins extérieur = 0.54 (intervalle retenu 0.30 à sans borne), sans pari retenu dans Robustes.",
+    "google": "Absents : Al Ittifaq : non trouvé ; A'Ali : non trouvé.\n\nClassement : Al Ittifaq 3e avec 20 points en 10 matchs ; A'Ali 11e avec 8 points en 10 matchs (11e et dernière journée de la phase régulière de la Bahraini Premier League 2026–27).\n\nForme et style de jeu : Le 11 décembre 2026, Al Ittifaq a battu Al Najma 1-0 à l'extérieur tandis qu'A'Ali a perdu 2-1 contre Al-Ahli ; le 5 décembre 2026, A'Ali s'est incliné 5-0 face à Al-Muharraq, et le 3 décembre 2026, Al Ittifaq a perdu 2-0 contre Sitra.\n\nConfrontations : Sur les rencontres récentes référencées entre les deux clubs, plusieurs nuls et victoires serrées apparaissent (dont des 1-1 et 0-0 en divisions bahreïniennes).\n\nPour : Al Ittifaq (3e) aborde la 11e journée avec une dynamique supérieure à A'Ali (11e), qui a encaissé lourdement début décembre 2026.\n\nContre : La dernière journée de phase régulière et l'historique de scores serrés entre les deux équipes maintiennent un risque de partage des points.\n\nSources :\n\nhttps://www.sofascore.com/fr/football/match/aali-al-ittifaq/dxKbstlEd\n\nhttps://m.aiscore.com/match-al-ittifaq-a'ali-fc/xvkjoi2mmwrt879\n\nhttps://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D8%B6%D8%AF-%D8%B9%D8%A7%D9%84%D9%8A-2026-12-25",
+    "enquete": "Al Ittifaq – A'Ali (Bahreïn : Premiere Ligue | 25/12/2026, 9:00 AM CST)\n\nAbsents : Al Ittifaq (Al Ittifaq Maqaba) : non trouvé ;\n A'Ali (A'Ali SC) : non trouvé.\n\nCompositions et entraîneurs : Composition probable : non trouvé.\n Rotation annoncée : non trouvé. Changement d'entraîneur : non trouvé.\n\nForme et enjeu : 11e et dernière journée de la phase régulière de la saison 2026–27 de la Bahraini Premier League.\n Al Ittifaq est classé 3e et A'Ali 11e.\n Résultats récents relevés dans la compétition : Al Ittifaq s'est imposé 1-0 à l'extérieur contre Al Najma (11/12/2026) après une défaite 2-0 à domicile face à Sitra (03/12/2026) et un succès 2-0 à l'extérieur contre East Riffa (27/11/2026) ;\n A'Ali a perdu 2-1 à domicile contre Al-Ahli (11/12/2026) et 5-0 à l'extérieur contre Al-Muharraq (05/12/2026), après un revers 4-0 face à Al Riffa (28/11/2026).\n\nConfrontations : Non trouvé dans les résultats consultés.\n\nActualités récentes : Match programmé le 25 décembre 2026 à 15h00 UTC (9:00 AM CST) au Stade national de Bahreïn.\n\nSources :\n\nhttps://www.sofascore.com/fr/football/match/aali-al-ittifaq/dxKbstlEd\n\nhttps://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D8%B6%D8%AF-%D8%B9%D8%A7%D9%84%D9%8A-2026-12-25\n\nhttps://www.sport24.rest/match/17585537\n\nhttps://betora.app/ar/tawaqo/bahrain-premier-league/aali-vs-al-ittifaq-maqaba"
+   },
+   "sources": [
+    "https://www.sofascore.com/fr/football/match/aali-al-ittifaq/dxKbstlEd",
+    "https://m.aiscore.com/match-al-ittifaq-a",
+    "https://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D8%B6%D8%AF-%D8%B9%D8%A7%D9%84%D9%8A-2026-12-25",
+    "https://www.sport24.rest/match/17585537",
+    "https://betora.app/ar/tawaqo/bahrain-premier-league/aali-vs-al-ittifaq-maqaba"
+   ],
+   "methode": 3,
+   "analyse_le": "2026-12-25T09:21:51+00:00",
+   "comprehension": [
+    11,
+    12
+   ],
+   "version_archetype": "dd57358b17",
+   "controle": {
+    "dom": [
+     3,
+     4
+    ],
+    "ext": [
+     2,
+     4
+    ],
+    "taux": 0.625,
+    "etat": "FRAGILE",
+    "origine": {
      "dom": [
       3,
       4
@@ -196,17 +308,9 @@
       4
      ],
      "taux": 0.875
-    }
-   },
-   "analyse": "CODE : Dans verif_pronostic.py, constat() calcule la réussite à domicile et à l'extérieur (pa et pb) sur l'échantillon filtré par NMIN = 4, et _lecture() renvoie None si le marché n'est pas lisible via _attendus / xg_attendus, laissant _ajuster() et verif_regles.py (appliquer()) encadrer le verdict.\nDONNÉES : Le pari proposé (Pas de match nul, cote 1.27) est passé 3/4 à domicile pour Al Ittifaq et 4/4 à l'extérieur pour A'Ali (TIENT, pari non lisible avec le xG estimé ; catégorie buts marqués domicile + buts encaissés extérieur = 4.25, écart d'xG attendu = 0.54).\nGOOGLE : non trouvé (recherche Google non effectuée dans ce tour).\nAbsents : non trouvé\nClassement : Al Ittifaq 3e avec 20 points en 10 matchs ; A'Ali 11e avec 8 points en 10 matchs.\nForme et style de jeu : Al Ittifaq à domicile (0-2, 3-0, 2-2, 1-0) ; A'Ali à l'extérieur (0-5, 2-1, 1-2, 1-3).\nConfrontations : non trouvé\nPour : Écart de 12 points entre le 3e et le 11e après 10 matchs, et absence de match nul sur les 4 derniers déplacements d'A'Ali.\nContre : Al Ittifaq a concédé un nul (2-2) à domicile dans sa série récente, et aucune vérification web n'a pu être réalisée dans ce tour.\nSources : non trouvé",
-   "sources": [],
-   "methode": 3,
-   "analyse_le": "2026-12-25T09:05:29+00:00",
-   "comprehension": [
-    12,
-    12
-   ],
-   "version_archetype": "ac45e2c830"
+    },
+    "moins_bon": true
+   }
   },
   {
    "match_id": "ayzmwfmlubqk708vtjkn73tg",
@@ -232,19 +336,61 @@
     }
    },
    "classement": {},
-   "essais": 1,
-   "statut": "INCOMPLET",
-   "manques": [
-    "recherche Google",
-    "sources"
-   ],
-   "verdict": "RETENU",
-   "raison": "En quart de finale de coupe, l'avantage du terrain d'Al Nasr et le profil défensif de Fanja à l'extérieur soutiennent une double chance avec plafond de buts.",
+   "essais": 2,
+   "statut": "COMPLET",
+   "manques": [],
+   "verdict": "NON RETENU",
+   "raison": "Le quart de finale retour de Coupe du Sultan Qaboos s'ouvre sur un nul 1-1 à l'aller le 16 décembre 2026 entre deux équipes très serrées.",
    "pronostic": {
-    "marche": "1N&total_moins_4.5",
-    "libelle": "Al Nasr ou nul et Moins de 4,5 buts",
-    "cote": 1.4,
+    "marche": "total_moins_2.5",
+    "libelle": "Moins de 2,5 buts",
+    "cote": 1.5,
     "passages": {
+     "dom": [
+      3,
+      5
+     ],
+     "ext": [
+      4,
+      4
+     ],
+     "taux": 0.7778
+    }
+   },
+   "analyse": "CODE : verif_pronostic.py (constat(), _ligne(), _ajuster()) et verif_regles.py (appliquer()) traitent la lecture des lignes de buts et des xG.\nDONNÉES : ARCHETYPE indique TIENT avec xG estimé confirmant, xG attendu de l'extérieur = 1.05 (intervalle retenu sans borne à 1.27) et rapport xG attendu domicile / extérieur = 1.08 (intervalle retenu 1.04 à sans borne), sans pari retenu dans Robustes.\nGOOGLE :\n\nAbsents : Al Nasr : non trouvé ; Fanja : non trouvé.\n\nClassement : Rencontre de quart de finale de la Coupe du Sultan Qaboos 2026–27 (match aller disputé le 16 décembre 2026 soldé par un nul 1-1).\n\nForme et style de jeu : Lors du quart de finale du 16 décembre 2026, les compositions alignées ont montré Fanja en 4-1-4-1 (entraîneur Ahmed Abdel Salam) face à Al Nasr en 3-4-2-1.\n\nConfrontations : Outre le nul 1-1 du 16 décembre 2026 en coupe, les confrontations récentes de 2026 incluent une victoire 3-1 de Fanja le 25 septembre 2026 et un succès 2-0 d'Al Nasr le 30 août 2026.\n\nPour : Al Nasr reçoit après un nul 1-1 à l'extérieur le 16 décembre 2026 et dispose d'une base solide à domicile.\n\nContre : L'enjeu d'élimination directe en quart de finale de coupe favorise la prudence tactique et limite l'ouverture excessive du score.\n\nSources :\n\nhttps://www.flashscore.com/match/football/al-nasr-lvWVs1Kj/fanja-sc-0AXrV3Zi/\n\nhttps://www.sofascore.com/football/match/al-nasrcsc-fanja-sc/bZxsjVH\n\nhttps://www.ysscores.com/ar/lineup/29512955/Fanja-SC-vs-Al-Nasr-Club",
+   "origines": {
+    "code": "verif_pronostic.py (constat(), _ligne(), _ajuster()) et verif_regles.py (appliquer()) traitent la lecture des lignes de buts et des xG.",
+    "donnees": "ARCHETYPE indique TIENT avec xG estimé confirmant, xG attendu de l'extérieur = 1.05 (intervalle retenu sans borne à 1.27) et rapport xG attendu domicile / extérieur = 1.08 (intervalle retenu 1.04 à sans borne), sans pari retenu dans Robustes.",
+    "google": "Absents : Al Nasr : non trouvé ; Fanja : non trouvé.\n\nClassement : Rencontre de quart de finale de la Coupe du Sultan Qaboos 2026–27 (match aller disputé le 16 décembre 2026 soldé par un nul 1-1).\n\nForme et style de jeu : Lors du quart de finale du 16 décembre 2026, les compositions alignées ont montré Fanja en 4-1-4-1 (entraîneur Ahmed Abdel Salam) face à Al Nasr en 3-4-2-1.\n\nConfrontations : Outre le nul 1-1 du 16 décembre 2026 en coupe, les confrontations récentes de 2026 incluent une victoire 3-1 de Fanja le 25 septembre 2026 et un succès 2-0 d'Al Nasr le 30 août 2026.\n\nPour : Al Nasr reçoit après un nul 1-1 à l'extérieur le 16 décembre 2026 et dispose d'une base solide à domicile.\n\nContre : L'enjeu d'élimination directe en quart de finale de coupe favorise la prudence tactique et limite l'ouverture excessive du score.\n\nSources :\n\nhttps://www.flashscore.com/match/football/al-nasr-lvWVs1Kj/fanja-sc-0AXrV3Zi/\n\nhttps://www.sofascore.com/football/match/al-nasrcsc-fanja-sc/bZxsjVH\n\nhttps://www.ysscores.com/ar/lineup/29512955/Fanja-SC-vs-Al-Nasr-Club",
+    "enquete": "Al Nasr – Fanja (Oman : Coupe Quarts de Finale | 25/12/2026, 9:45 AM CST)\n\nAbsents : Al Nasr (Al Nasr Salalah) : non trouvé ;\n Fanja (Fanja SC) : non trouvé.\n\nCompositions et entraîneurs : Composition probable : non trouvé.\n Rotation annoncée : non trouvé. Changement d'entraîneur : non trouvé.\n\nForme et enjeu : Quart de finale retour de la Coupe du Sultan Qaboos 2026–27.\n Le match aller du 16 décembre 2026 s'est soldé par un match nul 1-1.\n En championnat d'Oman, Al Nasr a battu Sohar 1-0 à l'extérieur le 21 décembre 2026 et fait nul 1-1 contre Saham le 12 décembre 2026 ;\n Fanja a remporté un match 1-0 à l'extérieur contre Sur Club le 21 décembre 2026 et battu Bahla 1-0 le 11 décembre 2026.\n\nConfrontations : Outre le nul 1-1 en quart de finale aller le 16 décembre 2026, Al Nasr avait battu Fanja 2-0 le 30 août 2026 en championnat d'Oman, tandis que Fanja s'était imposé 3-1 le 25 septembre 2026.\n\nActualités récentes : Manche retour programmée le 25 décembre 2026 à 15h45 UTC (9:45 AM CST) à Al-Saada (Salalah).\n\nSources :\n\nhttps://www.flashscore.com/match/football/al-nasr-lvWVs1Kj/fanja-sc-0AXrV3Zi/\n\nhttps://www.bari91.com/soccer_clubs/compare/Al_Nasr_Salalah_vs_Fanja/17219\n\nhttps://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%86%D9%8A-%D8%B6%D8%AF-%D9%81%D9%86%D8%AC%D8%A7%D8%A1-2026-12-25\n\nhttps://www.youtube.com/watch?v=fDxOVoVH97g"
+   },
+   "sources": [
+    "https://www.flashscore.com/match/football/al-nasr-lvWVs1Kj/fanja-sc-0AXrV3Zi/",
+    "https://www.sofascore.com/football/match/al-nasrcsc-fanja-sc/bZxsjVH",
+    "https://www.ysscores.com/ar/lineup/29512955/Fanja-SC-vs-Al-Nasr-Club",
+    "https://www.bari91.com/soccer_clubs/compare/Al_Nasr_Salalah_vs_Fanja/17219",
+    "https://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%86%D9%8A-%D8%B6%D8%AF-%D9%81%D9%86%D8%AC%D8%A7%D8%A1-2026-12-25",
+    "https://www.youtube.com/watch?v=fDxOVoVH97g"
+   ],
+   "methode": 3,
+   "analyse_le": "2026-12-25T09:21:51+00:00",
+   "comprehension": [
+    11,
+    12
+   ],
+   "version_archetype": "dd57358b17",
+   "controle": {
+    "dom": [
+     3,
+     5
+    ],
+    "ext": [
+     4,
+     4
+    ],
+    "taux": 0.7778,
+    "etat": "FRAGILE",
+    "origine": {
      "dom": [
       4,
       5
@@ -254,17 +400,9 @@
       4
      ],
      "taux": 0.7778
-    }
-   },
-   "analyse": "CODE : Dans verif_pronostic.py, constat() vérifie NMIN = 4 et les ratios de réussite (pa, pb), _lecture() contrôle la cohérence avec les buts attendus et l'xG, et _ajuster() ainsi que verif_regles.py (appliquer()) valident le maintien du verdict.\nDONNÉES : Le pari proposé (Al Nasr ou nul et Moins de 4,5 buts, cote 1.4) est passé 4/5 à domicile pour Al Nasr et 3/4 à l'extérieur pour Fanja (TIENT, xG estimé confirmant ; xG attendu extérieur = 1.05, rapport d'xG attendu domicile / extérieur = 1.08).\nGOOGLE : non trouvé (recherche Google non effectuée dans ce tour).\nAbsents : non trouvé\nClassement : non trouvé\nForme et style de jeu : Al Nasr à domicile (2-1, 0-3, 1-0, 2-0, 2-0) ; Fanja à l'extérieur (1-0, 1-1, 0-0, 0-2).\nConfrontations : non trouvé\nPour : Al Nasr a remporté 4 de ses 5 matchs à domicile (dont trois victoires sans encaisser), et Fanja reste sur des scores faibles à l'extérieur.\nContre : Format de quart de finale de coupe où l'enjeu d'élimination directe peut modifier les approches, et aucune donnée Google fraîche n'a été récupérée ici.\nSources : non trouvé",
-   "sources": [],
-   "methode": 3,
-   "analyse_le": "2026-12-25T09:05:29+00:00",
-   "comprehension": [
-    12,
-    12
-   ],
-   "version_archetype": "ac45e2c830"
+    },
+    "moins_bon": false
+   }
   },
   {
    "match_id": "2ic91g843q199e8bh4w2asdn8",
@@ -301,14 +439,11 @@
      9
     ]
    },
-   "essais": 1,
-   "statut": "INCOMPLET",
-   "manques": [
-    "recherche Google",
-    "sources"
-   ],
+   "essais": 2,
+   "statut": "COMPLET",
+   "manques": [],
    "verdict": "NON RETENU",
-   "raison": "Al Reef (11e, 4 pts) concède régulièrement à domicile tandis qu'Al Hala (7e, 14 pts) joue des matchs à l'extérieur très prolifiques, rendant la ligne totale moins dépendante d'un résultat sec.",
+   "raison": "Al Hala reste sur deux revers consécutifs contre Shabab Manama les 15 et 19 décembre 2026 face à un Al Reef en bas de tableau.",
    "pronostic": {
     "marche": "total_moins_4.5",
     "libelle": "Moins de 4,5 buts",
@@ -325,15 +460,51 @@
      "taux": 0.7778
     }
    },
-   "analyse": "CODE : Dans verif_pronostic.py, constat() attribue TIENT AVEC RÉSERVE lorsqu'un seul des deux côtés dépasse 50 % de réussite (pa ou pb), puis _ajuster() et verif_regles.py (appliquer()) vérifient l'xG et les règles propres au marché.\nDONNÉES : Le pari proposé (Al Hala ou nul et Moins de 4,5 buts, cote 1.33) est passé 4/4 à domicile pour Al Reef et 2/5 à l'extérieur pour Al Hala (TIENT AVEC RÉSERVE, xG estimé confirmant ; écart d'xG domicile vs moyenne du championnat = -0.39, extérieur vs moyenne = +0.27), tandis que R1 (Moins de 4,5 buts, cote 1.26) affiche 4/4 dom et 3/5 ext.\nGOOGLE : non trouvé (recherche Google non effectuée dans ce tour).\nAbsents : non trouvé\nClassement : Al Reef 11e avec 4 points en 9 matchs ; Al Hala 7e avec 14 points en 9 matchs.\nForme et style de jeu : Al Reef à domicile (0-3, 1-2, 0-2, 1-3) ; Al Hala à l'extérieur (1-2, 1-0, 3-4, 7-0, 2-2).\nConfrontations : non trouvé\nPour : Al Hala compte 10 points d'avance au classement sur Al Reef après 9 journées, et la ligne sous 4,5 buts reste un repère statistique de base.\nContre : Al Hala affiche une fréquence faible (2/5) sur le pari combiné à l'extérieur avec des matchs très ouverts (3-4, 7-0, 2-2), et aucune recherche Google n'a pu être exécutée ici.\nSources : non trouvé",
-   "sources": [],
+   "analyse": "CODE : verif_pronostic.py (constat(), _ajuster()) et verif_regles.py (appliquer()) encadrent le verdict TIENT AVEC RÉSERVE et l'application des règles de marché.\nDONNÉES : ARCHETYPE signale TIENT AVEC RÉSERVE avec xG estimé confirmant, xG attendu du domicile moins la moyenne du championnat = -0.39 (intervalle retenu sans borne à -0.08) et xG attendu de l'extérieur moins la moyenne du championnat = 0.27 (intervalle retenu 0.24 à sans borne), sans pari retenu dans Robustes.\nGOOGLE :\n\nAbsents : Al Reef : non trouvé ; Al Hala : non trouvé.\n\nClassement : Al Reef 11e avec 4 points en 9 matchs ; Al Hala 7e avec 14 points en 9 matchs (10e journée de 2e division de Bahreïn 2026–27).\n\nForme et style de jeu : Al Hala a perdu 2-1 contre Shabab Manama le 15 décembre 2026 et 1-0 en coupe contre Shabab Manama le 19 décembre 2026 ; Al Reef a perdu 2-0 contre Ittihad le 14 décembre 2026 et 3-0 contre Shabab Manama le 30 novembre 2026.\n\nConfrontations : Lors des face-à-face récents cités sur Forebet, Al Hala s'est imposé 5-0 le 13 avril 2026 et 4-0 le 19 septembre 2024, après des nuls 3-3 (5 décembre 2025) et 1-1 (19 janvier 2025).\n\nPour : Al Hala devance Al Reef au classement (7e contre 11e) et a largement dominé les récentes confrontations directes.\n\nContre : Al Hala reste sur deux revers récents (15 et 19 décembre 2026) et plusieurs confrontations entre les deux clubs ont déjà produit des scores animés.\n\nSources :\n\nhttps://www.forebet.com/en/football/matches/ittihad-al-reef-al-hala-2567703\n\nhttps://www.sofascore.com/football/match/etehad-alreef-al-hala/yjtsulEd\n\nhttps://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D9%8A%D9%81-%D8%B6%D8%AF-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A9-2026-12-25\n\nhttps://akhbar-alkhaleej.com/news/article/1462220",
+   "origines": {
+    "code": "verif_pronostic.py (constat(), _ajuster()) et verif_regles.py (appliquer()) encadrent le verdict TIENT AVEC RÉSERVE et l'application des règles de marché.",
+    "donnees": "ARCHETYPE signale TIENT AVEC RÉSERVE avec xG estimé confirmant, xG attendu du domicile moins la moyenne du championnat = -0.39 (intervalle retenu sans borne à -0.08) et xG attendu de l'extérieur moins la moyenne du championnat = 0.27 (intervalle retenu 0.24 à sans borne), sans pari retenu dans Robustes.",
+    "google": "Absents : Al Reef : non trouvé ; Al Hala : non trouvé.\n\nClassement : Al Reef 11e avec 4 points en 9 matchs ; Al Hala 7e avec 14 points en 9 matchs (10e journée de 2e division de Bahreïn 2026–27).\n\nForme et style de jeu : Al Hala a perdu 2-1 contre Shabab Manama le 15 décembre 2026 et 1-0 en coupe contre Shabab Manama le 19 décembre 2026 ; Al Reef a perdu 2-0 contre Ittihad le 14 décembre 2026 et 3-0 contre Shabab Manama le 30 novembre 2026.\n\nConfrontations : Lors des face-à-face récents cités sur Forebet, Al Hala s'est imposé 5-0 le 13 avril 2026 et 4-0 le 19 septembre 2024, après des nuls 3-3 (5 décembre 2025) et 1-1 (19 janvier 2025).\n\nPour : Al Hala devance Al Reef au classement (7e contre 11e) et a largement dominé les récentes confrontations directes.\n\nContre : Al Hala reste sur deux revers récents (15 et 19 décembre 2026) et plusieurs confrontations entre les deux clubs ont déjà produit des scores animés.\n\nSources :\n\nhttps://www.forebet.com/en/football/matches/ittihad-al-reef-al-hala-2567703\n\nhttps://www.sofascore.com/football/match/etehad-alreef-al-hala/yjtsulEd\n\nhttps://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D9%8A%D9%81-%D8%B6%D8%AF-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A9-2026-12-25\n\nhttps://akhbar-alkhaleej.com/news/article/1462220",
+    "enquete": "Al Reef – Al Hala (Bahreïn : 2e Division | 25/12/2026, 10:00 AM CST)\n\nAbsents : Ittihad Al Reef (Al Reef) : non trouvé ; Al Hala : non trouvé.\n\nCompositions et entraîneurs : Composition probable : non trouvé.\n Rotation annoncée : non trouvé. Changement d'entraîneur : non trouvé.\n\nForme et enjeu : 10e journée de la 2e division de Bahreïn (2026–27).\n Ittihad Al Reef figure en bas de tableau (11e place selon la source statistique consultée), après une défaite 2-0 contre Al-Ittihad le 14 décembre 2026 et un revers 3-0 contre Shabab Manama le 30 novembre 2026. Al Hala (7e place selon la même source) sort d'une défaite 1-0 en coupe contre Shabab Manama le 19 décembre 2026 et d'un revers 2-1 en championnat face à Shabab Manama le 15 décembre 2026.\n\nConfrontations : Lors des face-à-face récents cités sur Forebet : Al Hala s'est imposé 5-0 le 13 avril 2026 et 4-0 le 19 septembre 2024, tandis que deux matchs se sont achevés sur des nuls (3-3 le 5 décembre 2025 et 1-1 le 19 janvier 2025).\n\nActualités récentes : Rencontre programmée le 25 décembre 2026 à 16h00 UTC (10:00 AM CST).\n\nSources :\n\nhttps://www.sofascore.com/football/match/etehad-alreef-al-hala/yjtsulEd\n\nhttps://www.forebet.com/en/football/matches/ittihad-al-reef-al-hala-2567703\n\nhttps://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D9%8A%D9%81-%D8%B6%D8%AF-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A9-2026-12-25\n\nhttps://m.aiscore.com/aa/tournament-division-2/4ndqmlixzvi5kve/matches"
+   },
+   "sources": [
+    "https://www.forebet.com/en/football/matches/ittihad-al-reef-al-hala-2567703",
+    "https://www.sofascore.com/football/match/etehad-alreef-al-hala/yjtsulEd",
+    "https://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D9%8A%D9%81-%D8%B6%D8%AF-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A9-2026-12-25",
+    "https://akhbar-alkhaleej.com/news/article/1462220",
+    "https://m.aiscore.com/aa/tournament-division-2/4ndqmlixzvi5kve/matches"
+   ],
    "methode": 3,
-   "analyse_le": "2026-12-25T09:05:29+00:00",
+   "analyse_le": "2026-12-25T09:21:51+00:00",
    "comprehension": [
-    12,
+    11,
     12
    ],
-   "version_archetype": "ac45e2c830"
+   "version_archetype": "dd57358b17",
+   "controle": {
+    "dom": [
+     4,
+     4
+    ],
+    "ext": [
+     3,
+     5
+    ],
+    "taux": 0.7778,
+    "etat": "SOLIDE",
+    "origine": {
+     "dom": [
+      4,
+      4
+     ],
+     "ext": [
+      2,
+      5
+     ],
+     "taux": 0.6667
+    },
+    "moins_bon": false
+   }
   },
   {
    "match_id": "8y2rzs7a5cbpgwi0nw45hj578",
@@ -370,19 +541,59 @@
      10
     ]
    },
-   "essais": 1,
-   "statut": "INCOMPLET",
-   "manques": [
-    "recherche Google",
-    "sources"
-   ],
-   "verdict": "RETENU",
-   "raison": "Kawkab (2e, 20 pts) reçoit FUS Rabat (10e, 13 pts) avec une dynamique de domicile solide et un profil de rencontres souvent contenu sous 4,5 buts.",
+   "essais": 2,
+   "statut": "COMPLET",
+   "manques": [],
+   "verdict": "NON RETENU",
+   "raison": "Kawkab Marrakech (2e) reçoit FUS Rabat (10e) après un nul 0-0 à Zemamra le 20 décembre 2026 dans un duel équilibré de Botola Pro.",
    "pronostic": {
-    "marche": "1N&total_moins_4.5",
-    "libelle": "Kawkab ou nul et Moins de 4,5 buts",
-    "cote": 1.39,
+    "marche": "1N",
+    "libelle": "Kawkab ou nul",
+    "cote": 1.38,
     "passages": {
+     "dom": [
+      4,
+      5
+     ],
+     "ext": [
+      4,
+      5
+     ],
+     "taux": 0.8
+    }
+   },
+   "analyse": "CODE : verif_pronostic.py (constat(), _ligne(), _ajuster()) et verif_regles.py (appliquer()) évaluent la cohérence du combiné double chance / buts et l'ajustement par xG.\nDONNÉES : ARCHETYPE donne TIENT avec xG estimé confirmant, xG attendu de l'extérieur = 1.09 (intervalle retenu sans borne à 1.27) et rapport xG attendu domicile / extérieur = 1.06 (intervalle retenu 1.04 à sans borne), sans pari retenu dans Robustes.\nGOOGLE :\n\nAbsents : Kawkab Marrakech : non trouvé ; FUS Rabat : non trouvé.\n\nClassement : Kawkab 2e avec 20 points en 10 matchs ; FUS Rabat 10e avec 13 points en 10 matchs (12e journée de Botola Pro 2026–27).\n\nForme et style de jeu : Kawkab Marrakech a fait match nul 0-0 contre RCA Zemamra le 20 décembre 2026 après une victoire 1-0 contre Moghreb Atlético Tétouan le 11 décembre 2026 ; FUS Rabat a battu Difaâ Hassani d'El Jadida 2-0 le 18 décembre 2026 après un nul 3-3 contre Widad Sportive de Témara le 11 décembre 2026.\n\nConfrontations : Kawkab Marrakech s'est imposé 2-0 le 25 juin 2026 après un nul 1-1 le 15 février 2026.\n\nPour : Kawkab Marrakech occupe la 2e place de Botola Pro avec 7 points d'avance sur FUS Rabat (10e) et évolue à domicile.\n\nContre : FUS Rabat sort d'une victoire 2-0 le 18 décembre 2026 et reste capable de résister à l'extérieur dans un championnat disputé.\n\nSources :\n\nhttps://www.flashscore.com/match/football/fus-rabat-zP99MHKe/kawkab-marrakech-lA6RXjzH/\n\nhttps://www.forebet.com/en/football/matches/kawkab-marrakech-fus-rabat-2568166\n\nhttps://www.filgoal.com/matches/371124",
+   "origines": {
+    "code": "verif_pronostic.py (constat(), _ligne(), _ajuster()) et verif_regles.py (appliquer()) évaluent la cohérence du combiné double chance / buts et l'ajustement par xG.",
+    "donnees": "ARCHETYPE donne TIENT avec xG estimé confirmant, xG attendu de l'extérieur = 1.09 (intervalle retenu sans borne à 1.27) et rapport xG attendu domicile / extérieur = 1.06 (intervalle retenu 1.04 à sans borne), sans pari retenu dans Robustes.",
+    "google": "Absents : Kawkab Marrakech : non trouvé ; FUS Rabat : non trouvé.\n\nClassement : Kawkab 2e avec 20 points en 10 matchs ; FUS Rabat 10e avec 13 points en 10 matchs (12e journée de Botola Pro 2026–27).\n\nForme et style de jeu : Kawkab Marrakech a fait match nul 0-0 contre RCA Zemamra le 20 décembre 2026 après une victoire 1-0 contre Moghreb Atlético Tétouan le 11 décembre 2026 ; FUS Rabat a battu Difaâ Hassani d'El Jadida 2-0 le 18 décembre 2026 après un nul 3-3 contre Widad Sportive de Témara le 11 décembre 2026.\n\nConfrontations : Kawkab Marrakech s'est imposé 2-0 le 25 juin 2026 après un nul 1-1 le 15 février 2026.\n\nPour : Kawkab Marrakech occupe la 2e place de Botola Pro avec 7 points d'avance sur FUS Rabat (10e) et évolue à domicile.\n\nContre : FUS Rabat sort d'une victoire 2-0 le 18 décembre 2026 et reste capable de résister à l'extérieur dans un championnat disputé.\n\nSources :\n\nhttps://www.flashscore.com/match/football/fus-rabat-zP99MHKe/kawkab-marrakech-lA6RXjzH/\n\nhttps://www.forebet.com/en/football/matches/kawkab-marrakech-fus-rabat-2568166\n\nhttps://www.filgoal.com/matches/371124",
+    "enquete": "Kawkab – FUS Rabat (Maroc : Botola Pro | 25/12/2026, 12:00 PM CST)\n\nAbsents : Kawkab Marrakech : non trouvé ; FUS Rabat : non trouvé.\n\nCompositions et entraîneurs : Composition probable : non trouvé (Btolat indique que la composition de la rencontre n'est pas encore disponible à la date du 25 décembre 2026).\n Rotation annoncée : non trouvé. Changement d'entraîneur : non trouvé.\n\nForme et enjeu : 12e journée de la Botola Pro 2026–27. Kawkab Marrakech reste sur un match nul 0-0 à l'extérieur contre le RCA Zemamra (20/12/2026) et une victoire 1-0 à domicile face au Moghreb Atlético Tétouan (11/12/2026). Le FUS Rabat a battu le Difaâ Hassani d'El Jadida 2-0 à domicile le 18 décembre 2026 après un nul 3-3 contre le Widad Sportive de Témara le 11 décembre 2026 et un 0-0 contre l'Ittihad Riadhi de Tanger le 6 décembre 2026.\n\nConfrontations : Sur les rencontres récentes référencées, Kawkab Marrakech s'est imposé 2-0 le 25 juin 2026, après un nul 1-1 le 15 février 2026.\n\nActualités récentes : Match prévu le 25 décembre 2026 à 20h00 UTC (12:00 PM CST) au Grand Stade de Marrakech.\n\nSources :\n\nhttps://www.flashscore.com/match/football/fus-rabat-zP99MHKe/kawkab-marrakech-lA6RXjzH/\n\nhttps://www.forebet.com/en/football/matches/kawkab-marrakech-fus-rabat-2568166\n\nhttps://www.filgoal.com/matches/371124\n\nhttps://www.btolat.com/matches/lineup/237652"
+   },
+   "sources": [
+    "https://www.flashscore.com/match/football/fus-rabat-zP99MHKe/kawkab-marrakech-lA6RXjzH/",
+    "https://www.forebet.com/en/football/matches/kawkab-marrakech-fus-rabat-2568166",
+    "https://www.filgoal.com/matches/371124",
+    "https://www.btolat.com/matches/lineup/237652"
+   ],
+   "methode": 3,
+   "analyse_le": "2026-12-25T09:21:51+00:00",
+   "comprehension": [
+    11,
+    12
+   ],
+   "version_archetype": "dd57358b17",
+   "controle": {
+    "dom": [
+     4,
+     5
+    ],
+    "ext": [
+     4,
+     5
+    ],
+    "taux": 0.8,
+    "etat": "SOLIDE",
+    "origine": {
      "dom": [
       4,
       5
@@ -392,17 +603,9 @@
       5
      ],
      "taux": 0.7
-    }
-   },
-   "analyse": "CODE : Dans verif_pronostic.py, constat() évalue la fréquence sur chaque lieu (pa, pb avec NMIN = 4), et _lecture(), _ajuster() et verif_regles.py (appliquer()) vérifient la confirmation par les buts attendus / xG et les seuils applicables.\nDONNÉES : Le pari proposé (Kawkab ou nul et Moins de 4,5 buts, cote 1.39) est passé 4/5 à domicile pour Kawkab et 3/5 à l'extérieur pour FUS Rabat (TIENT, xG estimé confirmant ; xG attendu extérieur = 1.09, rapport d'xG attendu domicile / extérieur = 1.06).\nGOOGLE : non trouvé (recherche Google non effectuée dans ce tour).\nAbsents : non trouvé\nClassement : Kawkab 2e avec 20 points en 10 matchs ; FUS Rabat 10e avec 13 points en 10 matchs.\nForme et style de jeu : Kawkab à domicile (1-0, 2-1, 1-1, 2-1, 2-3) ; FUS Rabat à l'extérieur (3-3, 0-1, 1-0, 0-0, 1-2).\nConfrontations : non trouvé\nPour : Kawkab occupe la 2e place (20 pts en 10 matchs) avec 7 points d'avance sur FUS Rabat (10e, 13 pts) et une solidité globale à domicile.\nContre : Kawkab a cédé lors de son dernier match à domicile (2-3) et FUS Rabat a connu un match nul prolifique (3-3) à l'extérieur, sans vérification Google disponible dans ce tour.\nSources : non trouvé",
-   "sources": [],
-   "methode": 3,
-   "analyse_le": "2026-12-25T09:05:29+00:00",
-   "comprehension": [
-    12,
-    12
-   ],
-   "version_archetype": "ac45e2c830"
+    },
+    "moins_bon": false
+   }
   },
   {
    "match_id": "6blu05fcd4co3k4nfnearjbx0",
@@ -608,49 +811,65 @@
      6
     ]
    },
-   "essais": 1,
-   "statut": "INCOMPLET",
-   "manques": [
-    "classement faux"
-   ],
-   "verdict": "NON RETENU",
-   "raison": "Newcastle reste sur une longue série sans victoire et affiche une défense perméable à l'extérieur, favorisant un but encaissé côté Wanderers.",
+   "essais": 2,
+   "statut": "COMPLET",
+   "manques": [],
+   "verdict": "RETENU",
+   "raison": "WS Wanderers reste sur une victoire 3-0 à l'extérieur et affiche 3 victoires en 4 matchs à domicile face à un Newcastle sans victoire lors de ses 8 derniers matchs.",
    "pronostic": {
-    "marche": "cage_dom_non",
-    "libelle": "Cage inviolée WS Wanderers: non",
-    "cote": 1.26,
+    "marche": "1N&total_plus_1.5",
+    "libelle": "WS Wanderers ou nul et Plus de 1,5 buts",
+    "cote": 1.34,
     "passages": {
      "dom": [
-      3,
+      2,
       4
      ],
      "ext": [
       4,
       4
      ],
-     "taux": 0.875
+     "taux": 0.75
     }
    },
-   "analyse": "CODE : Expliqué dans verif_pronostic.py via constat() et _ajuster() pour l'évaluation initiale du pari proposé, puis orienté vers le remplacement retenu en fonction des éléments contextuels.\nDONNÉES : Le pari proposé (WS Wanderers ou nul et Plus de 1,5 buts, cote 1.34) a passé 2/4 à domicile et 4/4 à l'extérieur, avec un verdict TIENT AVEC RÉSERVE et un xG estimé confirmant (écart d'xG attendus domicile/extérieur de 0.37).\nGOOGLE :\nAbsents : non trouvé (vérifié le 25/12/2026).\nClassement : 10e journée de la saison régulière d'A-League 2026-2027 ; les informations complètes du classement n'ont pas été trouvées dans les résultats consultés (25/12/2026).\nForme et style de jeu : rencontre programmée au CommBank Stadium à Parramatta (25/12/2026) ;\n les détails de style de jeu n'ont pas été trouvés (25/12/2026).\nConfrontations : non trouvé pour l'équipe masculine sur la période récente (25/12/2026).\nPour : réception au CommBank Stadium et confirmation du xG estimé sur le volume de buts.\nContre : le double chance avec plus de 1,5 buts reste dépendant du résultat exact, alors que R1 (Cage inviolée WS Wanderers: non, cote 1.26) affiche de solides fréquences (3/4 dom, 4/4 ext).\nSources :\n\nhttps://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/",
+   "analyse": "CODE : La fonction constat dans verif_pronostic.py évalue les fréquences de réussite par lieu (A[\"reussi\"] / A[\"n\"] > 0.5 et B[\"reussi\"] / B[\"n\"] > 0.5), les buts attendus via _attendus et _lecture, puis les ajustements via _ajuster et verif_regles.appliquer dans verif_regles.py.\nDONNÉES : Le pari proposé obtient le verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, une différence de buts marqués/encaissés de 1.00 (dans l'intervalle -0.86 à sans borne) et un écart de xG attendu de 0.37 (dans l'intervalle 0.30 à sans borne), tandis qu'aucun pronostic n'est retenu dans l'onglet Robustes.\nGOOGLE :\nAbsents : Anthony Pantazopoulos blessé aux ischio-jambiers chez WS Wanderers (communiqué du 22 décembre 2026) ; Nathan Barrie de retour de suspension et Liam Gillion réintégrant le groupe après blessure (22 décembre 2026). Chez Newcastle, aucune liste officielle d'absents confirmée pour cette 10e journée (données de disponibilité consultées au 25 décembre 2026).\n\nClassement : WS Wanderers occupe la 3e place (14 points en 8 matchs) et Newcastle la 11e place (3 points en 6 matchs) dans la saison régulière d'A-League Men 2026-2027.\nForme et style de jeu : WS Wanderers vient d'une victoire 3-0 à l'extérieur contre Brisbane Roar et compte 3 victoires sur ses 4 réceptions cette saison, avec un jeu axé sur la possession (60,5 % sur ses 10 derniers matchs de championnat) et l'efficacité de Brandon Borrello (6 buts).\n Newcastle n'a remporté aucun de ses 8 derniers matchs de championnat.\nConfrontations : Sur les 10 dernières confrontations toutes compétitions confondues relevées par les bases statistiques, WS Wanderers compte 4 victoires, Newcastle 3 victoires et 3 nuls (dont une victoire 2-1 de Newcastle au CommBank Stadium le 16 janvier 2026 et un succès 2-1 de Newcastle le 6 mars 2026).\n\nPour : WS Wanderers affiche un net avantage de dynamique et de classement à domicile au CommBank Stadium face à une équipe de Newcastle en disette de victoires.\n\nContre : Newcastle s'est déjà imposé 2-1 à Parramatta en janvier 2026 et l'absence d'Anthony Pantazopoulos réduit les options défensives latérales des Wanderers.\nSources :\n\nhttps://wswanderersfc.com.au/news/ins-outs-wanderers-v-jets-6/\n\nhttps://wswanderersfc.com.au/news/wanderers-injury-update/\n\nhttps://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/\n\nhttps://www.sportsgambler.com/betting-tips/football/western-sydney-wanderers-vs-newcastle-jets-prediction-lineups-odds-2026-12-26/\n\nhttps://www.aiscore.com/head-to-head/soccer-newcastle-jets-vs-western-sydney",
    "origines": {
-    "code": "Expliqué dans verif_pronostic.py via constat() et _ajuster() pour l'évaluation initiale du pari proposé, puis orienté vers le remplacement retenu en fonction des éléments contextuels.",
-    "donnees": "Le pari proposé (WS Wanderers ou nul et Plus de 1,5 buts, cote 1.34) a passé 2/4 à domicile et 4/4 à l'extérieur, avec un verdict TIENT AVEC RÉSERVE et un xG estimé confirmant (écart d'xG attendus domicile/extérieur de 0.37).",
-    "google": "Absents : non trouvé (vérifié le 25/12/2026).\nClassement : 10e journée de la saison régulière d'A-League 2026-2027 ; les informations complètes du classement n'ont pas été trouvées dans les résultats consultés (25/12/2026).\nForme et style de jeu : rencontre programmée au CommBank Stadium à Parramatta (25/12/2026) ;\n les détails de style de jeu n'ont pas été trouvés (25/12/2026).\nConfrontations : non trouvé pour l'équipe masculine sur la période récente (25/12/2026).\nPour : réception au CommBank Stadium et confirmation du xG estimé sur le volume de buts.\nContre : le double chance avec plus de 1,5 buts reste dépendant du résultat exact, alors que R1 (Cage inviolée WS Wanderers: non, cote 1.26) affiche de solides fréquences (3/4 dom, 4/4 ext).\nSources :\n\nhttps://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/",
-    "enquete": "Absents :\n\nWS Wanderers : Anthony Pantazopoulos (blessure aux ischio-jambiers, grade 2, annoncé indisponible 4 à 6 semaines dans un communiqué du club daté du 16/11/2026 ; aucune mise à jour postérieure confirmée au 25/12/2026).\n\nNewcastle : aucune nouvelle blessure signalée dans les 30 derniers jours selon la base de données consultée au 25/12/2026 ; noms listés sur la page de suivi des blessures : Thomas Aquilina, Lolley, Alex Grant, Will Kennedy, Max Burgess, Daniel Wilmering, Will Dobson (dates de référence non précisées ou anciennes sur l'extrait, sans confirmation officielle du club pour le 26/12/2026).\n\nCompositions et entraîneurs : Composition probable : non trouvé. Rotation annoncée : non trouvé. Changement d'entraîneur : non trouvé.\nForme et enjeu : 10e journée d'A-League Men au CommBank Stadium (Parramatta). Western Sydney sort d'une victoire 3-0 à l'extérieur contre Brisbane Roar et compte 3 victoires en 4 matchs à domicile cette saison.\n Newcastle n'a remporté aucun de ses 8 derniers matchs ni aucun de ses 7 derniers déplacements (3 défaites sur les 5 derniers matchs).\nConfrontations : Sur les 10 dernières confrontations : 4 victoires pour Western Sydney, 3 victoires pour Newcastle, 3 nuls ;\n au CommBank Stadium sur les 8 précédents duels : 4 nuls, 3 succès des Wanderers et 1 victoire des Jets (dernier duel à Parramatta remporté 2-1 par Newcastle).\n\nActualités récentes : Avant-match publiés le 25/12/2026 soulignant la série sans victoire de Newcastle et le bilan à domicile des Wanderers.\nSources :\n\nhttps://www.sportsgambler.com/betting-tips/football/western-sydney-wanderers-vs-newcastle-jets-prediction-lineups-odds-2026-12-26/\n\nhttps://wswanderersfc.com.au/news/wanderers-injury-update/\n\nhttps://m.dongqiudi.com/en/injuries/50003394"
+    "code": "La fonction constat dans verif_pronostic.py évalue les fréquences de réussite par lieu (A[\"reussi\"] / A[\"n\"] > 0.5 et B[\"reussi\"] / B[\"n\"] > 0.5), les buts attendus via _attendus et _lecture, puis les ajustements via _ajuster et verif_regles.appliquer dans verif_regles.py.",
+    "donnees": "Le pari proposé obtient le verdict TIENT AVEC RÉSERVE avec confirmation du xG estimé, une différence de buts marqués/encaissés de 1.00 (dans l'intervalle -0.86 à sans borne) et un écart de xG attendu de 0.37 (dans l'intervalle 0.30 à sans borne), tandis qu'aucun pronostic n'est retenu dans l'onglet Robustes.",
+    "google": "Absents : Anthony Pantazopoulos blessé aux ischio-jambiers chez WS Wanderers (communiqué du 22 décembre 2026) ; Nathan Barrie de retour de suspension et Liam Gillion réintégrant le groupe après blessure (22 décembre 2026). Chez Newcastle, aucune liste officielle d'absents confirmée pour cette 10e journée (données de disponibilité consultées au 25 décembre 2026).\n\nClassement : WS Wanderers occupe la 3e place (14 points en 8 matchs) et Newcastle la 11e place (3 points en 6 matchs) dans la saison régulière d'A-League Men 2026-2027.\nForme et style de jeu : WS Wanderers vient d'une victoire 3-0 à l'extérieur contre Brisbane Roar et compte 3 victoires sur ses 4 réceptions cette saison, avec un jeu axé sur la possession (60,5 % sur ses 10 derniers matchs de championnat) et l'efficacité de Brandon Borrello (6 buts).\n Newcastle n'a remporté aucun de ses 8 derniers matchs de championnat.\nConfrontations : Sur les 10 dernières confrontations toutes compétitions confondues relevées par les bases statistiques, WS Wanderers compte 4 victoires, Newcastle 3 victoires et 3 nuls (dont une victoire 2-1 de Newcastle au CommBank Stadium le 16 janvier 2026 et un succès 2-1 de Newcastle le 6 mars 2026).\n\nPour : WS Wanderers affiche un net avantage de dynamique et de classement à domicile au CommBank Stadium face à une équipe de Newcastle en disette de victoires.\n\nContre : Newcastle s'est déjà imposé 2-1 à Parramatta en janvier 2026 et l'absence d'Anthony Pantazopoulos réduit les options défensives latérales des Wanderers.\nSources :\n\nhttps://wswanderersfc.com.au/news/ins-outs-wanderers-v-jets-6/\n\nhttps://wswanderersfc.com.au/news/wanderers-injury-update/\n\nhttps://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/\n\nhttps://www.sportsgambler.com/betting-tips/football/western-sydney-wanderers-vs-newcastle-jets-prediction-lineups-odds-2026-12-26/\n\nhttps://www.aiscore.com/head-to-head/soccer-newcastle-jets-vs-western-sydney",
+    "enquete": "Absents :\n\nWS Wanderers : Anthony Pantazopoulos (blessé aux ischio-jambiers, communiqué officiel du club daté du 22 décembre 2026). Nathan Barrie revient de suspension et Liam Gillion réintègre le groupe élargi après blessure (22 décembre 2026).\n\nNewcastle Jets : Aucune liste officielle d'absents confirmée pour la 10e journée à la date de consultation (25 décembre 2026) ; Will Dobson figure avec une date de retour indiquée au 27 décembre 2026 pour une blessure au mollet et Thomas Aquilina avec une blessure au ligament croisé (données de base joueurs non datées du jour).\n\nCompositions et entraîneurs :\n\nWS Wanderers : Entraîneur principal : Ufuk Talay (22 décembre 2026). Groupe élargi annoncé comprenant notamment Lawrence Thomas, Jordan Holmes, Alex Gersbach, Brandon Borrello, Nicolas Milanovic, Hiroshi Ibusuki et Liam Gillion.\n Composition probable non détaillée dans les sources consultées.\n\nNewcastle Jets : Entraîneur et composition probable : non trouvé.\n\nForme et enjeu :\n\nWS Wanderers arrive après une victoire 3-0 à l'extérieur contre Brisbane Roar et compte 3 victoires sur ses 4 derniers matchs à domicile cette saison (14 points en 8 matchs selon le classement affiché sur Flashscore).\n\nNewcastle Jets est en difficulté avec 3 points en 6 matchs (0 victoire, 3 nuls, 3 défaites sur Flashscore ; sans victoire sur ses 8 derniers matchs de championnat selon SportsGambler).\n\nMatch de la 10e journée d'A-League Men au CommBank Stadium de Parramatta (Boxing Day, 26 décembre 2026).\n\nConfrontations :\n\nnon trouvé (seule une rencontre d'A-League Women du 11 décembre 2026, remportée 2-1 par Newcastle Jets, apparaît dans les données d'historique récupérées).\n\nActualités récentes :\n\nWS Wanderers a communiqué le 22 décembre 2026 sur la préparation du Boxing Day à CommBank Stadium, notant le retour de suspension de Nathan Barrie et la disponibilité de Liam Gillion.\n Brandon Borrello a marqué lors de ses deux derniers matchs de championnat.\n\nSources :\n\nhttps://wswanderersfc.com.au/news/ins-outs-wanderers-v-jets-6/\n\nhttps://wswanderersfc.com.au/news/wanderers-injury-update/\n\nhttps://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/\n\nhttps://www.flashscoreusa.com/game/soccer/newcastle-jets-EaZ5xZo0/western-sydney-wanderers-l00pXxBN/\n\nhttps://www.sofascore.com/football/match/western-sydney-wanderers-newcastle-jets/JibsBiE\n\nhttps://www.sportsgambler.com/betting-tips/football/western-sydney-wanderers-vs-newcastle-jets-prediction-lineups-odds-2026-12-26/\n\nhttps://news.bet365.com/en-gb/article/football-western-sydney-wanderers-newcastle-jets-prediction-and-tips/2026122115070102243\n\nhttps://m.dongqiudi.com/en/injuries/50012370\n\nhttps://m.dongqiudi.com/en/injuries/50003394"
    },
    "sources": [
+    "https://wswanderersfc.com.au/news/ins-outs-wanderers-v-jets-6/",
+    "https://wswanderersfc.com.au/news/wanderers-injury-update/",
     "https://wswanderersfc.com.au/match/a-league-men/western-sydney-wanderers-vs-newcastle-jets-26-12-2026/",
     "https://www.sportsgambler.com/betting-tips/football/western-sydney-wanderers-vs-newcastle-jets-prediction-lineups-odds-2026-12-26/",
-    "https://wswanderersfc.com.au/news/wanderers-injury-update/",
+    "https://www.aiscore.com/head-to-head/soccer-newcastle-jets-vs-western-sydney",
+    "https://www.flashscoreusa.com/game/soccer/newcastle-jets-EaZ5xZo0/western-sydney-wanderers-l00pXxBN/",
+    "https://www.sofascore.com/football/match/western-sydney-wanderers-newcastle-jets/JibsBiE",
+    "https://news.bet365.com/en-gb/article/football-western-sydney-wanderers-newcastle-jets-prediction-and-tips/2026122115070102243",
+    "https://m.dongqiudi.com/en/injuries/50012370",
     "https://m.dongqiudi.com/en/injuries/50003394"
    ],
    "methode": 3,
-   "analyse_le": "2026-12-25T09:07:08+00:00",
+   "analyse_le": "2026-12-25T09:23:16+00:00",
    "comprehension": [
-    12,
+    11,
     12
    ],
-   "version_archetype": "ac45e2c830"
+   "version_archetype": "dd57358b17",
+   "controle": {
+    "dom": [
+     2,
+     4
+    ],
+    "ext": [
+     4,
+     4
+    ],
+    "taux": 0.75,
+    "etat": "FRAGILE"
+   }
   },
   {
    "match_id": "2cfchnb6ew6sb4q0jsvu4wg7o",
@@ -687,13 +906,11 @@
      16
     ]
    },
-   "essais": 1,
-   "statut": "INCOMPLET",
-   "manques": [
-    "classement faux"
-   ],
+   "essais": 2,
+   "statut": "COMPLET",
+   "manques": [],
    "verdict": "RETENU",
-   "raison": "Les duels récents entre Phrae et Chiangmai United sont serrés et peu prolifiques, ce qui soutient le moins de 3,5 buts.",
+   "raison": "Phrae et Chiangmai Utd affichent des bilans offensifs mesurés sur leurs récentes sorties avec une majorité de rencontres sous la barre des 3 buts.",
    "pronostic": {
     "marche": "total_moins_3.5",
     "libelle": "Moins de 3,5 buts",
@@ -710,26 +927,44 @@
      "taux": 0.9286
     }
    },
-   "analyse": "CODE : Expliqué dans verif_pronostic.py via constat() et _ajuster(), ainsi que dans verif_categories.py via mesures() et evaluer().\nDONNÉES : Le pari proposé (Moins de 3,5 buts, cote 1.34) a réussi dans 7/7 matchs à domicile et 6/7 à l'extérieur, avec un xG estimé confirmant (xG attendus 1.30 à domicile et 1.19 à l'extérieur).\nGOOGLE :\nAbsents : non trouvé (vérifié le 25/12/2026).\nClassement : 17e journée de Thai League 2 (saison 2026-2027) ;\n Phrae United 6e (24 points en 16 matchs) et Chiangmai United 14e selon Sofascore (25/12/2026).\nForme et style de jeu : les détails de style de jeu n'ont pas été trouvés (25/12/2026).\nConfrontations : non trouvé sur la page consultée (25/12/2026).\nPour : fort taux de réussite historique sous les 3,5 buts et xG attendus modérés des deux côtés.\nContre : écart de classement entre le 6e et le 14e pouvant créer des ouvertures en fin de rencontre.\nSources :\n\nhttps://www.sofascore.com/football/match/chiangmai-united-phrae-united/gufcsdUhc",
+   "analyse": "CODE : La fonction constat dans verif_pronostic.py et evaluer dans verif_categories.py vérifient les fréquences par lieu, les bornes d'intervalle via dans et wilson sur les matchs non vus.\nDONNÉES : Le pari proposé reçoit le verdict TIENT avec confirmation du xG estimé, un xG attendu à domicile de 1.30 (dans l'intervalle sans borne à 1.38) et un xG attendu à l'extérieur de 1.19 (dans l'intervalle sans borne à 1.57), sans pronostic retenu dans l'onglet Robustes.\nGOOGLE :\nAbsents : non trouvé (aucune liste officielle de blessés ou suspendus publiée pour ce match de Thai League 2 à la date de consultation du 25 décembre 2026).\nClassement : Phrae se présente en 6e position (24 points en 16 matchs) et Chiangmai Utd en 13e position (20 points en 16 matchs) de Thai League 2.\nForme et style de jeu : Sur ses 5 derniers matchs de championnat répertoriés (25 novembre au 20 décembre 2026), Chiangmai Utd a inscrit 3 buts et encaissé 5 buts, avec 3 rencontres sous la barre des 2,5 buts (dont deux victoires 1-0 contre Chainat et Muang Loei United et un nul 0-0 contre Police Tero).\n Phrae a enchaîné des scores serrés en décembre (0-0 contre Satun le 12 décembre, 1-1 contre Uttaradit le 5 décembre, 2-2 contre Police Tero le 20 décembre).\n\nConfrontations : Lors des 4 dernières confrontations de Thai League 2 répertoriées (août 2024 à janvier 2026), les scores ont été 1-0 pour Chiangmai Utd (25 janvier 2026), 3-1 pour Phrae (30 août 2025), 1-1 (26 avril 2025) et 1-1 (10 août 2024).\nPour : L'écart de 4 points seulement entre le 6e et le 13e ainsi que la fréquence élevée de matchs fermés ou à scores contenus sur les dernières sorties des deux équipes soutiennent un scénario à moins de 3,5 buts.\nContre : Les confrontations directes historiques comportent parfois des rencontres ouvertes (comme le 3-1 d'août 2025) et l'absence d'informations officielles sur les effectifs limite la visibilité sur d'éventuels forfaits.\nSources :\n\nhttps://www.soccervital.com/phrae-united-vs-chiangmai-united-soccer-prediction-jggaaa5g6.html\n\nhttps://www.bettingtips.today/betting-tips/ID100333506-phrae-united-vs-chiangmai-united-prediction-betting-tips/\n\nhttps://www.sofascore.com/football/match/chiangmai-united-phrae-united/gufcsdUhc\n\nhttps://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997",
    "origines": {
-    "code": "Expliqué dans verif_pronostic.py via constat() et _ajuster(), ainsi que dans verif_categories.py via mesures() et evaluer().",
-    "donnees": "Le pari proposé (Moins de 3,5 buts, cote 1.34) a réussi dans 7/7 matchs à domicile et 6/7 à l'extérieur, avec un xG estimé confirmant (xG attendus 1.30 à domicile et 1.19 à l'extérieur).",
-    "google": "Absents : non trouvé (vérifié le 25/12/2026).\nClassement : 17e journée de Thai League 2 (saison 2026-2027) ;\n Phrae United 6e (24 points en 16 matchs) et Chiangmai United 14e selon Sofascore (25/12/2026).\nForme et style de jeu : les détails de style de jeu n'ont pas été trouvés (25/12/2026).\nConfrontations : non trouvé sur la page consultée (25/12/2026).\nPour : fort taux de réussite historique sous les 3,5 buts et xG attendus modérés des deux côtés.\nContre : écart de classement entre le 6e et le 14e pouvant créer des ouvertures en fin de rencontre.\nSources :\n\nhttps://www.sofascore.com/football/match/chiangmai-united-phrae-united/gufcsdUhc",
-    "enquete": "Absents :\n\nPhrae : non trouvé (date : 25/12/2026).\n\nChiangmai Utd : non trouvé (date : 25/12/2026).\n\nCompositions et entraîneurs : Composition probable : non trouvé. Rotation annoncée : non trouvé. Changement d'entraîneur : non trouvé.\nForme et enjeu : 17e journée de Thai League 2 au Huaimah Stadium.\n Phrae United occupe la 6e place et Chiangmai United la 13e/14e place selon les classements affichés (6 victoires sur les 15 derniers matchs pour Phrae ; 5 victoires sur les 15 derniers pour Chiangmai).\n\nConfrontations : Historique récent en Thai League 2 : victoire 1-0 de Chiangmai United le 25/01/2026, victoire 3-1 de Phrae United le 30/08/2025, nul 1-1 le 26/04/2025, nul 1-1 le 10/08/2024, victoire 4-1 de Chiangmai United le 06/04/2024 et nul 1-1 le 17/12/2023.\n\nActualités récentes : Avant-match publiés entre le 23/12/2026 et le 25/12/2026.\n\nSources :\n\nhttps://www.soccervital.com/phrae-united-vs-chiangmai-united-soccer-prediction-jggaaa5g6.html\n\nhttps://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997\n\nhttps://www.sofascore.com/football/match/chiangmai-united-phrae-united/gufcsdUhc\n\nhttps://www.fotmob.com/en-GB/matches/phrae-united-vs-chiangmai-united/g7x8ztk6"
+    "code": "La fonction constat dans verif_pronostic.py et evaluer dans verif_categories.py vérifient les fréquences par lieu, les bornes d'intervalle via dans et wilson sur les matchs non vus.",
+    "donnees": "Le pari proposé reçoit le verdict TIENT avec confirmation du xG estimé, un xG attendu à domicile de 1.30 (dans l'intervalle sans borne à 1.38) et un xG attendu à l'extérieur de 1.19 (dans l'intervalle sans borne à 1.57), sans pronostic retenu dans l'onglet Robustes.",
+    "google": "Absents : non trouvé (aucune liste officielle de blessés ou suspendus publiée pour ce match de Thai League 2 à la date de consultation du 25 décembre 2026).\nClassement : Phrae se présente en 6e position (24 points en 16 matchs) et Chiangmai Utd en 13e position (20 points en 16 matchs) de Thai League 2.\nForme et style de jeu : Sur ses 5 derniers matchs de championnat répertoriés (25 novembre au 20 décembre 2026), Chiangmai Utd a inscrit 3 buts et encaissé 5 buts, avec 3 rencontres sous la barre des 2,5 buts (dont deux victoires 1-0 contre Chainat et Muang Loei United et un nul 0-0 contre Police Tero).\n Phrae a enchaîné des scores serrés en décembre (0-0 contre Satun le 12 décembre, 1-1 contre Uttaradit le 5 décembre, 2-2 contre Police Tero le 20 décembre).\n\nConfrontations : Lors des 4 dernières confrontations de Thai League 2 répertoriées (août 2024 à janvier 2026), les scores ont été 1-0 pour Chiangmai Utd (25 janvier 2026), 3-1 pour Phrae (30 août 2025), 1-1 (26 avril 2025) et 1-1 (10 août 2024).\nPour : L'écart de 4 points seulement entre le 6e et le 13e ainsi que la fréquence élevée de matchs fermés ou à scores contenus sur les dernières sorties des deux équipes soutiennent un scénario à moins de 3,5 buts.\nContre : Les confrontations directes historiques comportent parfois des rencontres ouvertes (comme le 3-1 d'août 2025) et l'absence d'informations officielles sur les effectifs limite la visibilité sur d'éventuels forfaits.\nSources :\n\nhttps://www.soccervital.com/phrae-united-vs-chiangmai-united-soccer-prediction-jggaaa5g6.html\n\nhttps://www.bettingtips.today/betting-tips/ID100333506-phrae-united-vs-chiangmai-united-prediction-betting-tips/\n\nhttps://www.sofascore.com/football/match/chiangmai-united-phrae-united/gufcsdUhc\n\nhttps://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997",
+    "enquete": "Absents :\n\nPhrae United : non trouvé (mention générique sans nom de joueur sur Baan Football le 24 décembre 2026).\n\nChiangmai United : non trouvé.\n\nCompositions et entraîneurs :\n\nPhrae United : Entraîneur mentionné sur Rubiscore : Ronachai Jinakate (donnée non datée). Composition probable et rotation : non trouvé.\n\nChiangmai United : Entraîneur, composition probable et rotation : non trouvé.\n\nForme et enjeu :\n\nChiangmai United a remporté ses deux derniers matchs de championnat en décembre 2026 (1-0 contre Chainat Hornbill le 6 décembre 2026 et 1-0 contre Muang Loei United le 19 décembre 2026), après deux défaites fin novembre (2-5 contre Nakhonpathom United et 1-2 contre Mahasarakham FC).\n\nPhrae United figure dans le haut de tableau (6e place indiquée sur Sofascore et FootballDatabase), tandis que Chiangmai United occupe la 14e place sur Sofascore.\n\n17e journée de Thai League 2 (2026-2027) au Thunghong Stadium / Huai Ma Stadium à Phrae le 26 décembre 2026.\n\nConfrontations :\n\nConfrontations récentes listées sur Forebet : Chiangmai United 1-0 Phrae United (25 janvier 2026), Phrae United 3-1 Chiangmai United (30 août 2025), Chiangmai United 1-1 Phrae United (26 avril 2025), Phrae United 1-1 Chiangmai United (10 août 2024).\n\nActualités récentes :\n\nRencontre programmée le 26 décembre 2026 à 18h00 heure locale en Thaïlande (11h00 UTC), diffusée sur Monomax.\n\nSources :\n\nhttps://www.monomax.me/sports/matches/6116\n\nhttps://www.sofascore.com/football/match/chiangmai-united-phrae-united/gufcsdUhc\n\nhttps://www.footballdatabase.eu/en/match/overview/3501265-phrae_united-chiangmai_united\n\nhttps://www.fotmob.com/en-GB/matches/phrae-united-vs-chiangmai-united/g7x8ztk6\n\nhttps://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997\n\nhttps://baan.football/gurus/3047613?guru=25969\n\nhttps://www.siamnews.com/football/match/1602791\n\nhttps://rubiscore.com/football/match/chiangmai-united-vs-phrae-united-C2lFQcmONH7"
    },
    "sources": [
-    "https://www.sofascore.com/football/match/chiangmai-united-phrae-united/gufcsdUhc",
     "https://www.soccervital.com/phrae-united-vs-chiangmai-united-soccer-prediction-jggaaa5g6.html",
+    "https://www.bettingtips.today/betting-tips/ID100333506-phrae-united-vs-chiangmai-united-prediction-betting-tips/",
+    "https://www.sofascore.com/football/match/chiangmai-united-phrae-united/gufcsdUhc",
     "https://www.forebet.com/en/football/matches/phrae-united-chiangmai-united-2548997",
-    "https://www.fotmob.com/en-GB/matches/phrae-united-vs-chiangmai-united/g7x8ztk6"
+    "https://www.monomax.me/sports/matches/6116",
+    "https://www.footballdatabase.eu/en/match/overview/3501265-phrae_united-chiangmai_united",
+    "https://www.fotmob.com/en-GB/matches/phrae-united-vs-chiangmai-united/g7x8ztk6",
+    "https://baan.football/gurus/3047613?guru=25969",
+    "https://www.siamnews.com/football/match/1602791",
+    "https://rubiscore.com/football/match/chiangmai-united-vs-phrae-united-C2lFQcmONH7"
    ],
    "methode": 3,
-   "analyse_le": "2026-12-25T09:07:08+00:00",
+   "analyse_le": "2026-12-25T09:23:16+00:00",
    "comprehension": [
-    12,
+    11,
     12
    ],
-   "version_archetype": "ac45e2c830"
+   "version_archetype": "dd57358b17",
+   "controle": {
+    "dom": [
+     7,
+     7
+    ],
+    "ext": [
+     6,
+     7
+    ],
+    "taux": 0.9286,
+    "etat": "SOLIDE"
+   }
   },
   {
    "match_id": "bjawxpmabfeo62fs81pyubod0",
@@ -4650,18 +4885,68 @@
      17
     ]
    },
-   "essais": 1,
-   "statut": "INCOMPLET",
-   "manques": [
-    "classement faux"
-   ],
-   "verdict": "RETENU",
-   "raison": "Newroz est invaincu sur ses 8 derniers matchs à domicile en championnat et Al-Karkh n'a pris qu'une victoire en 9 déplacements.",
+   "essais": 2,
+   "statut": "COMPLET",
+   "manques": [],
+   "verdict": "NON RETENU",
+   "raison": "Cinq des six confrontations récentes entre Newroz et Karkh se sont soldées par moins de 2,5 buts dont un récent 0-0.",
    "pronostic": {
-    "marche": "total_moins_3.5",
-    "libelle": "Moins de 3,5 buts",
-    "cote": 1.25,
+    "marche": "1N&btts_non",
+    "libelle": "Newroz ou nul et Les deux équipes marquent : non",
+    "cote": 1.95,
     "passages": {
+     "dom": [
+      5,
+      8
+     ],
+     "ext": [
+      4,
+      9
+     ],
+     "taux": 0.5294
+    }
+   },
+   "analyse": "CODE : La fonction constat dans verif_pronostic.py et evaluer dans verif_categories.py établissent le verdict initial des fréquences et des intervalles, tandis que le remplacement R7 est retenu face au profil fermé des confrontations directes.\nDONNÉES : Le pari proposé (Moins de 3,5 buts) affiche le verdict TIENT avec confirmation du xG estimé, un xG attendu à domicile de 1.37 (dans l'intervalle sans borne à 1.38) et un xG attendu à l'extérieur de 1.08 (dans l'intervalle sans borne à 1.57), sans pronostic retenu dans l'onglet Robustes.\nGOOGLE :\nAbsents : non trouvé (aucune communication officielle sur les blessés ou suspendus de Newroz SC et Al-Karkh SC à la date de consultation du 25 décembre 2026).\nClassement : Newroz occupe la 4e place avec 28 points en 17 matchs et Karkh la 18e place avec 13 points en 17 matchs (15 points d'écart) dans la saison 2026-2027 de Ligue irakienne.\nForme et style de jeu : Sur ses 8 derniers matchs à domicile répertoriés dans la compétition (août à novembre 2026), Newroz affiche un bilan de 4 victoires, 4 nuls et 0 défaite, avec 5 cages inviolées et 1,63 but marqué par match ; Karkh n'a remporté qu'1 de ses 9 derniers déplacements dans la compétition et marque en moyenne 0,78 but à l'extérieur tout en concédant 1,44 but.\nConfrontations : Sur les 6 confrontations récentes enregistrées dans la compétition, 3 nuls et 2 victoires de Karkh pour 1 victoire de Newroz ont été relevés, incluant le 0-0 du 8 avril 2026 et le 1-0 du 14 janvier 2025, avec une nette tendance aux matchs à moins de 2,5 buts.\nPour : Newroz est invaincu sur ses 8 réceptions répertoriées et Karkh peine à marquer en déplacement (0,78 but par match), ce qui rend le remplacement R7 (Newroz ou nul et Les deux équipes marquent : non) pertinent.\nContre : Karkh a déjà pris l'ascendant sur plusieurs confrontations récentes et Newroz a concédé des matchs nuls à domicile (4 nuls sur 8 réceptions listées).\n\nSources :\n\nhttps://www.sofascore.com/football/match/newroz-sc-al-karkh/faDcsFDid\n\nhttps://matchstat.com/predictions-tips/football-soccer/al-karkh/newroz-sc/320005/396430/\n\nhttps://www.forebet.com/en/football/matches/newroz-sc-(irq)-karkh-sc-2563908\n\nhttps://www.365scores.com/ar/football/match/iraqi-league-6822/karkh-sc-newroz-15981-67500-6822",
+   "origines": {
+    "code": "La fonction constat dans verif_pronostic.py et evaluer dans verif_categories.py établissent le verdict initial des fréquences et des intervalles, tandis que le remplacement R7 est retenu face au profil fermé des confrontations directes.",
+    "donnees": "Le pari proposé (Moins de 3,5 buts) affiche le verdict TIENT avec confirmation du xG estimé, un xG attendu à domicile de 1.37 (dans l'intervalle sans borne à 1.38) et un xG attendu à l'extérieur de 1.08 (dans l'intervalle sans borne à 1.57), sans pronostic retenu dans l'onglet Robustes.",
+    "google": "Absents : non trouvé (aucune communication officielle sur les blessés ou suspendus de Newroz SC et Al-Karkh SC à la date de consultation du 25 décembre 2026).\nClassement : Newroz occupe la 4e place avec 28 points en 17 matchs et Karkh la 18e place avec 13 points en 17 matchs (15 points d'écart) dans la saison 2026-2027 de Ligue irakienne.\nForme et style de jeu : Sur ses 8 derniers matchs à domicile répertoriés dans la compétition (août à novembre 2026), Newroz affiche un bilan de 4 victoires, 4 nuls et 0 défaite, avec 5 cages inviolées et 1,63 but marqué par match ; Karkh n'a remporté qu'1 de ses 9 derniers déplacements dans la compétition et marque en moyenne 0,78 but à l'extérieur tout en concédant 1,44 but.\nConfrontations : Sur les 6 confrontations récentes enregistrées dans la compétition, 3 nuls et 2 victoires de Karkh pour 1 victoire de Newroz ont été relevés, incluant le 0-0 du 8 avril 2026 et le 1-0 du 14 janvier 2025, avec une nette tendance aux matchs à moins de 2,5 buts.\nPour : Newroz est invaincu sur ses 8 réceptions répertoriées et Karkh peine à marquer en déplacement (0,78 but par match), ce qui rend le remplacement R7 (Newroz ou nul et Les deux équipes marquent : non) pertinent.\nContre : Karkh a déjà pris l'ascendant sur plusieurs confrontations récentes et Newroz a concédé des matchs nuls à domicile (4 nuls sur 8 réceptions listées).\n\nSources :\n\nhttps://www.sofascore.com/football/match/newroz-sc-al-karkh/faDcsFDid\n\nhttps://matchstat.com/predictions-tips/football-soccer/al-karkh/newroz-sc/320005/396430/\n\nhttps://www.forebet.com/en/football/matches/newroz-sc-(irq)-karkh-sc-2563908\n\nhttps://www.365scores.com/ar/football/match/iraqi-league-6822/karkh-sc-newroz-15981-67500-6822",
+    "enquete": "Absents :\n\nNewroz SC :\n non trouvé.\n\nAl-Karkh SC : non trouvé.\n\nCompositions et entraîneurs :\n\nNewroz SC :\n Entraîneur, composition probable et rotation : non trouvé.\n\nAl-Karkh SC : Entraîneur principal mentionné sur FotMob : Haitham Shaaban (donnée non datée). Composition probable et rotation : non trouvé.\n\nForme et enjeu :\n\nAprès 17 journées de championnat d'Irak 2026-2027, Newroz SC est 4e avec 28 points (7 victoires, 7 nuls, 3 défaites), restant notamment sur un match nul 0-0 contre Al-Naft le 5 décembre 2026 et une défaite 2-1 chez Al-Zawra'a le 13 décembre 2026.\n\nAl-Karkh SC est 18e avec 13 points (3 victoires, 4 nuls, 10 défaites), après un match nul 1-1 contre Diyala FC le 5 décembre 2026 et une défaite 2-0 contre Al Mina'a le 11 décembre 2026.\n\n18e journée de Ligue irakienne au stade de Newroz le 26 décembre 2026 (15h30 UTC).\n\nConfrontations :\n\nFace-à-face récents (Sofascore / Forebet) : Newroz SC 0-0 Al-Karkh (8 avril 2026), Al-Karkh 3-0 Newroz SC (22 janvier 2026), Al-Karkh 2-2 Newroz SC (18 avril 2025), Newroz SC 1-0 Al-Karkh (14 janvier 2025).\n\nActualités récentes :\n\nLes matchs de la 18e journée du championnat d'Irak s'étalent du 24 au 26 décembre 2026, avec la réception d'Al-Karkh par Newroz prévue le samedi 26 décembre 2026.\n\nSources :\n\nhttps://www.sofascore.com/fr/football/match/newroz-sc-al-karkh/faDcsFDid\n\nhttps://www.365scores.com/ar/football/match/iraqi-league-6822/karkh-sc-newroz-15981-67500-6822\n\nhttps://www.365scores.com/football/match/iraqi-league-6822/karkh-sc-newroz-15981-67500-6822\n\nhttps://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D9%86%D9%88%D8%B1%D9%88%D8%B2-%D8%B6%D8%AF-%D8%A7%D9%84%D9%83%D8%B1%D8%AE-2026-12-26\n\nhttps://www.filgoal.com/matches/370464\n\nhttps://oddspedia.com/football/al-karkh-sc-newroz-sc-883031\n\nhttps://www.forebet.com/en/football/matches/newroz-sc-(irq)-karkh-sc-2563908\n\nhttps://football-md.com/match/276769662\n\nhttps://www.totalcorner.com/stats/newroz-sc-vs-al-karkh/206634399\n\nhttps://www.fotmob.com/teams/191818/overview/al-karkh\n\nhttps://www.besoccer.com/team/al-karkh"
+   },
+   "sources": [
+    "https://www.sofascore.com/football/match/newroz-sc-al-karkh/faDcsFDid",
+    "https://matchstat.com/predictions-tips/football-soccer/al-karkh/newroz-sc/320005/396430/",
+    "https://www.forebet.com/en/football/matches/newroz-sc-(irq",
+    "https://www.365scores.com/ar/football/match/iraqi-league-6822/karkh-sc-newroz-15981-67500-6822",
+    "https://www.sofascore.com/fr/football/match/newroz-sc-al-karkh/faDcsFDid",
+    "https://www.365scores.com/football/match/iraqi-league-6822/karkh-sc-newroz-15981-67500-6822",
+    "https://www.winwin.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D9%86%D9%88%D8%B1%D9%88%D8%B2-%D8%B6%D8%AF-%D8%A7%D9%84%D9%83%D8%B1%D8%AE-2026-12-26",
+    "https://www.filgoal.com/matches/370464",
+    "https://oddspedia.com/football/al-karkh-sc-newroz-sc-883031",
+    "https://football-md.com/match/276769662",
+    "https://www.totalcorner.com/stats/newroz-sc-vs-al-karkh/206634399",
+    "https://www.fotmob.com/teams/191818/overview/al-karkh",
+    "https://www.besoccer.com/team/al-karkh"
+   ],
+   "methode": 3,
+   "analyse_le": "2026-12-25T09:23:16+00:00",
+   "comprehension": [
+    11,
+    12
+   ],
+   "version_archetype": "dd57358b17",
+   "controle": {
+    "dom": [
+     5,
+     8
+    ],
+    "ext": [
+     4,
+     9
+    ],
+    "taux": 0.5294,
+    "etat": "FRAGILE",
+    "origine": {
      "dom": [
       6,
       8
@@ -4671,26 +4956,9 @@
       9
      ],
      "taux": 0.7647
-    }
-   },
-   "analyse": "Newroz – Karkh\n\nCODE : constat() dans verif_pronostic.py évalue la fréquence (TIENT) avec confirmation du xG estimé, et verif_categories.evaluer() contrôle les xG attendus (1,37 domicile et 1,08 extérieur).\n\nDONNÉES : « Moins de 3,5 buts » affiche 6/8 à domicile et 7/9 à l'extérieur avec un verdict TIENT et des xG attendus modérés (1,37 et 1,08), cohérents avec des scores fréquemment serrés (1-1, 1-0, 0-0, 2-0).\n\nGOOGLE :\n\nAbsents : non trouvé sur les pages consultées (25/12/2026).\n\nClassement : Newroz SC est 4e et Al-Karkh 18e en 18e journée d'Iraq Stars League (26/12/2026).\n\nForme et style de jeu : Newroz SC affiche des scores courts récents (2-0, 1-1, 2-1, 0-2, 0-0) tandis qu'Al-Karkh a notamment fait nul 1-1 à Diyala et perdu 2-0 contre Al Mina'a en décembre 2026.\n\nConfrontations : Les deux dernières confrontations directes en 2026 ont donné un match nul 0-0 le 08/04/2026 et une victoire 3-0 d'Al-Karkh le 22/01/2026 ; sur 6 duels récents, 3 se sont terminés sur un nul (26/12/2026).\n\nPour : L'avantage de classement de Newroz (4e contre 18e) et la tendance récente à des matchs fermés ou à faible volume de buts (0-0, 1-1, 2-0).\n\nContre : Un sursaut offensif d'Al-Karkh (18e) en lutte pour des points ou un scénario à 4 buts reste possible si le match s'ouvre tôt.\n\nSources :\n\nhttps://www.sofascore.com/fr/football/match/newroz-sc-al-karkh/faDcsFDid\n\nhttps://support.google.com/knowledgepanel/answer/9787176",
-   "origines": {
-    "code": "constat() dans verif_pronostic.py évalue la fréquence (TIENT) avec confirmation du xG estimé, et verif_categories.evaluer() contrôle les xG attendus (1,37 domicile et 1,08 extérieur).",
-    "donnees": "« Moins de 3,5 buts » affiche 6/8 à domicile et 7/9 à l'extérieur avec un verdict TIENT et des xG attendus modérés (1,37 et 1,08), cohérents avec des scores fréquemment serrés (1-1, 1-0, 0-0, 2-0).",
-    "google": "Absents : non trouvé sur les pages consultées (25/12/2026).\n\nClassement : Newroz SC est 4e et Al-Karkh 18e en 18e journée d'Iraq Stars League (26/12/2026).\n\nForme et style de jeu : Newroz SC affiche des scores courts récents (2-0, 1-1, 2-1, 0-2, 0-0) tandis qu'Al-Karkh a notamment fait nul 1-1 à Diyala et perdu 2-0 contre Al Mina'a en décembre 2026.\n\nConfrontations : Les deux dernières confrontations directes en 2026 ont donné un match nul 0-0 le 08/04/2026 et une victoire 3-0 d'Al-Karkh le 22/01/2026 ; sur 6 duels récents, 3 se sont terminés sur un nul (26/12/2026).\n\nPour : L'avantage de classement de Newroz (4e contre 18e) et la tendance récente à des matchs fermés ou à faible volume de buts (0-0, 1-1, 2-0).\n\nContre : Un sursaut offensif d'Al-Karkh (18e) en lutte pour des points ou un scénario à 4 buts reste possible si le match s'ouvre tôt.\n\nSources :\n\nhttps://www.sofascore.com/fr/football/match/newroz-sc-al-karkh/faDcsFDid\n\nhttps://support.google.com/knowledgepanel/answer/9787176",
-    "enquete": "Newroz – Karkh (2026-12-26T15:30:00Z, Iraq Stars League)\n\nAbsents :\n\nNewroz : non trouvé (date de l'information : non trouvé).\n\nKarkh : non trouvé (date de l'information : non trouvé).\n\nCompositions et entraîneurs : composition probable non trouvée ; rotation annoncée non trouvée ; changement d'entraîneur non trouvé.\n\nForme et enjeu : 18e journée d'Iraq Stars League (2026-2027). Newroz SC est classé 4e et Al-Karkh 18e au moment de la fiche consultée.\n Sur ses 8 derniers matchs à domicile dans la compétition, Newroz SC présente 4 victoires, 4 nuls et 0 défaite (1,63 but marqué et 0,75 encaissé par match), avec une victoire 2-0 contre Al Jaish SC en Coupe d'Irak le 18/12/2026 et une défaite 2-1 contre Al-Zawraa en championnat le 13/12/2026. Al-Karkh affiche 1 victoire, 2 nuls et 6 défaites sur ses 9 derniers déplacements dans la compétition (0,78 but marqué et 1,44 encaissé par match).\n\nConfrontations : Sur 6 confrontations récentes répertoriées en championnat, Al-Karkh compte 2 victoires, Newroz SC 1 et 3 nuls. Les deux dernières rencontres se sont soldées par un 0-0 le 08/04/2026 et une victoire 3-0 d'Al-Karkh le 22/01/2026.\n\nActualités récentes : Rencontre prévue le 26 décembre 2026 à 15h30 UTC.\n\nSources :\n\nhttps://matchstat.com/predictions-tips/football-soccer/al-karkh/newroz-sc/320005/396430/\n\nhttps://www.sofascore.com/fr/football/match/newroz-sc-al-karkh/faDcsFDid"
-   },
-   "sources": [
-    "https://www.sofascore.com/fr/football/match/newroz-sc-al-karkh/faDcsFDid",
-    "https://matchstat.com/predictions-tips/football-soccer/al-karkh/newroz-sc/320005/396430/"
-   ],
-   "methode": 3,
-   "analyse_le": "2026-12-25T09:13:49+00:00",
-   "comprehension": [
-    12,
-    12
-   ],
-   "version_archetype": "ac45e2c830"
+    },
+    "moins_bon": true
+   }
   },
   {
    "match_id": "beeih4rw9371dgwvrt9xm1hw",
