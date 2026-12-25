@@ -24,3 +24,5 @@ Idée de Patrick : Gemini doit comprendre le système avant de juger. 20 matchs,
 | Liste + code source + passages | 0/40 | – | – |
 
 Au-delà d'environ 32 000 caractères, la fenêtre invité coupe la question : le code source ne tient pas. Méthode retenue : la règle en français et les passages réels de chaque marché (`METHODE = 2`). Les analyses de l'ancienne méthode sont refaites avant le coup d'envoi ; dans le journal, la dernière ligne d'un match fait foi. « Solide » mesure l'accord avec les vrais matchs passés, pas encore les résultats à venir.
+
+Essai complet sur tous les matchs à venir : avec la règle et les passages seuls, Gemini recopiait les chiffres comme raison (51 paris solides sur 68, aucune information nouvelle). La question lui demande donc une information de football trouvée dans sa recherche : 42 solides sur 69, contre 39 sur 77 avec l'ancienne méthode. Le contrôle Solide / Fragile reste nécessaire : 27 paris sur 69 sont encore fragiles. Seul le bilan des matchs joués dira quelle méthode réussit le mieux.
