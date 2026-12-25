@@ -55,7 +55,7 @@ def test_l_enquete_ne_parle_ni_de_pari_ni_de_cote():
 
 
 STYLE = "la manière de jouer de chaque équipe (système, pressing ou bloc bas, possession ou contre-attaque)"
-ENQUETE = ("Absents : A : Jean Dupont (genou, 24/12/2026) ; B : Paul Durand (suspendu).\nImportance des absents : Jean Dupont, avant-centre, 9 buts en 14 titularisations ; Paul Durand, 12 matchs.\nStyle de jeu : A joue en bloc bas et contre-attaque, B garde le ballon et presse haut.\nForme et enjeu : bonne.\n"
+ENQUETE = ("Absents : A : Jean Dupont (genou, 24/12/2026) ; B : Paul Durand (suspendu).\nStyle de jeu : A joue en bloc bas et contre-attaque, B garde le ballon et presse haut.\nForme et enjeu : bonne.\n"
            "Confrontations : 12/03/2026 A 1-0 B ; 02/11/2025 B 2-2 A ; 14/04/2025 A 0-0 B ; 20/10/2024 B 3-1 A ; 05/05/2024 A 1-1 B\nActualités récentes : rien.\nSources : https://club.com/news")
 
 
@@ -73,8 +73,6 @@ def test_ce_qui_manque_dans_l_enquete_est_redemande():
     bilan = ENQUETE.replace(P.rubrique(ENQUETE, "Confrontations"), "4 victoires de A sur les 24-25 décembre 2025, saison 2025-26")
     assert P.lacunes(x, bilan) == ["la date et le score des 5 dernières confrontations"]
     assert P.lacunes(x, ENQUETE.replace("Jean Dupont (genou, 24/12/2026)", "six joueurs absents")) == ["le nom de chaque absent, équipe par équipe"]
-    stats = P.lacunes(x, ENQUETE.replace("9 buts en 14 titularisations", "bon joueur"))
-    assert len(stats) == 1 and "Jean Dupont, Paul Durand" in stats[0]
     assert P.lacunes(x, ENQUETE.replace("Style de jeu", "Tactique")) == [STYLE]
     assert P.lacunes(x, ENQUETE.replace(P.rubrique(ENQUETE, "Absents"), "A : non trouvé ; B : non trouvé.")) == ["le nom de chaque absent, équipe par équipe"]
     assert len(P.lacunes(x, "")) == 3
@@ -136,3 +134,19 @@ def test_consigne_ne_pas_compter_deux_fois():
     v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}])
     assert "jamais deux fois" in v and "remplaçant probable" in v and v.index("Bilan des absences") < v.index("VERDICTS")
     assert "Commence par le tableau" not in v
+
+
+def test_recherche_separee_sur_les_joueurs_absents(monkeypatch):
+    class Page:
+        ouvertures = 0
+        def goto(self, *a, **k): self.ouvertures += 1
+        def wait_for_timeout(self, *a): pass
+    posees = []
+    monkeypatch.setattr(P.G, "poser", lambda page, t, n: (posees.append(t), ("TERMINE", "JOUEUR | A | Jean Dupont | avant-centre | 14 | 1200 | 9 buts\nSources : https://x.com"))[1])
+    L, vide = [LISTE[0]] * 5, ENQUETE.replace(P.rubrique(ENQUETE, "Absents"), "A : non trouvé ; B : non trouvé.")
+    page = Page()
+    D = P.dossiers_joueurs(page, L, {1: {"detail": ENQUETE}, 2: {"detail": vide}, 3: {"detail": ENQUETE}, 4: {"detail": ENQUETE}, 5: {"detail": ENQUETE}})
+    assert sorted(D) == [1, 3, 4, 5] and page.ouvertures == 2        # trois messages au plus par conversation
+    assert "Jean Dupont" in posees[0] and "n'invente aucun chiffre" in posees[0] and "Pas de match nul" not in posees[0]
+    v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}], {}, {1: D[1]})
+    assert "Fiches des absents de M1" in v and "9 buts" in v

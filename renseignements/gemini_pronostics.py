@@ -25,7 +25,7 @@ CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs jou
 JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne par match, écrite avant le coup d'envoi
 TAILLE_LISTE = 5                         # matchs par liste : l'examen de chaque absent demande de la place (10 avant le 25/12/2026)
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
-METHODE = 6                              # 6 = méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
+METHODE = 7                              # 7 = méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
 REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
 RANG = {"TIENT": 0, "TIENT AVEC RÉSERVE": 1}
@@ -144,7 +144,9 @@ def donnees_archetype(m: dict, pari: dict, robustes: dict) -> dict:
 
 CONSIGNE_ABSENTS = """Importance réelle des absents : connaître les noms ne suffit pas.
 - Mesure ce que chaque absent représente (titulaire ou non, matchs, buts, passes, rôle défensif, arrêts) et ce que vaut son remplaçant, puis ce que cela change pour le pari : victoire, double chance, plus ou moins de buts, équipe qui marque.
-- Aucune absence n'est favorable ou défavorable automatiquement : un remplaçant peu utilisé absent est NEUTRE ; sans statistique trouvée, l'impact est INDÉTERMINÉ.
+- Aucune absence n'est favorable ou défavorable automatiquement : un remplaçant peu utilisé absent est NEUTRE ; sans statistique trouvée, l'impact est INDÉTERMINÉ. Quand les chiffres du joueur sont connus, tranche (FAVORABLE, DÉFAVORABLE ou NEUTRE) même si le remplaçant n'est pas chiffré, en le disant.
+- L'impact sur le match est ton raisonnement de football à partir de ces chiffres : ne réponds jamais « non trouvé » à cet endroit.
+- Vérifie que chaque joueur, absent ou remplaçant, appartient bien à l'équipe indiquée.
 - Un buteur absent fragilise la victoire de son équipe et les paris « plus de buts », mais peut renforcer un pari « moins de buts ». Un gardien ou un défenseur titulaire absent agit dans l'autre sens.
 - Ne compte jamais deux fois le même effet : si le joueur manque depuis plusieurs matchs, la forme et les scores récents contiennent déjà son absence, et la baisse de buts de son équipe est la même conséquence que son absence.
 - Si les absences contredisent le pari que tu gardes, choisis un autre remplacement ou explique dans le bilan pourquoi tu le gardes quand même.
@@ -152,7 +154,7 @@ CONSIGNE_ABSENTS = """Importance réelle des absents : connaître les noms ne su
 """
 
 
-def construire_prompt_code(liste: list[dict], manquants: dict[int, list[str]] | None = None) -> str:
+def construire_prompt_code(liste: list[dict], manquants: dict[int, list[str]] | None = None, dossiers: dict[int, str] | None = None) -> str:
     """Liste envoyée APRÈS le code (gemini_contexte) dans la même conversation : règles du code, données d'ARCHETYPE et recherche Google séparées."""
     base = construire_prompt(liste)
     blocs = []
@@ -162,11 +164,12 @@ def construire_prompt_code(liste: list[dict], manquants: dict[int, list[str]] | 
     n = len(liste)
     debut = base[:base.index("Réponds en français, dans cet ordre exact")]
     debut = debut.replace("Donne-moi toutes tes informations", "Calculs d'ARCHETYPE pour chaque pari proposé :\n" + "\n".join(blocs) + "\n\nUtilise ton enquête du message précédent et complète-la : la recherche Google reste OBLIGATOIRE pour les " + str(n) + " matchs, le code et les données ci-dessus ne la remplacent jamais.\n\nDonne-moi toutes tes informations", 1)
+    fiches = "".join(f"Fiches des absents de M{i}, trouvées sur Google dans une recherche séparée (utilise ces chiffres) :\n{t}\n\n" for i, t in sorted((dossiers or {}).items()))
     if manquants:
         debut = ("Ton enquête est incomplète. Avant les verdicts, refais une recherche Google pour chercher précisément :\n"
                  + "\n".join(f"M{i} ({liste[i - 1]['domicile']} – {liste[i - 1]['exterieur']}) : {' ; '.join(L)}" for i, L in sorted(manquants.items()))
                  + "\nCe que tu ne trouves toujours pas : écris « non trouvé », n'invente aucun nom, aucune date, aucun score.\n\n") + debut
-    return "Tu connais maintenant le code d'ARCHETYPE. " + debut + CONSIGNE_ABSENTS + f"""Réponds en français, dans cet ordre exact : l'analyse d'abord, les verdicts à la fin.
+    return "Tu connais maintenant le code d'ARCHETYPE. " + debut + CONSIGNE_ABSENTS + fiches + f"""Réponds en français, dans cet ordre exact : l'analyse d'abord, les verdicts à la fin.
 
 1) Pour chaque match, une partie courte qui commence par « MATCH M1 », puis « MATCH M2 », etc., avec ces rubriques, sans mélanger les origines :
 CODE : la règle du code qui explique pourquoi ce pari a été retenu (nom du fichier et de la fonction).
@@ -192,6 +195,19 @@ M2 | NON RETENU | R3 | raison principale en une phrase
 (la raison est une information de football trouvée dans ta recherche, jamais un simple rappel des passages ; A = le pari proposé est gardé ; R3 = le code du remplacement choisi ; AUCUN si aucun remplacement n'est bon. Le pari final est celui dont tu as mesuré l'impact des absences.)"""
 
 
+def construire_prompt_joueurs(x: dict, absents: str) -> str:
+    """Recherche séparée, un match par message : ce que chaque absent représente vraiment dans son équipe (Patrick, 25/12/2026)."""
+    return f"""Match : {x['domicile']} – {x['exterieur']} | {x['competition']} | {x['coup_d_envoi_utc']} (UTC).
+Absents annoncés :
+{absents}
+
+Pour chacun de ces joueurs, fais une recherche Google de ses statistiques de la saison en cours (par exemple son nom suivi de « stats 2026-27 », sur FotMob, Sofascore, Transfermarkt, FBref, BBC, WhoScored ou le site du club). Aucun pronostic.
+Réponds avec une ligne par joueur, sans tableau, exactement sous cette forme :
+JOUEUR | équipe | nom | poste | matchs joués et titularisations | minutes | buts et passes décisives (joueur offensif), ou tacles, interceptions, duels (défenseur, milieu défensif), ou arrêts, buts encaissés et matchs sans but encaissé (gardien) | TITULAIRE ou ROTATION ou REMPLAÇANT | absence CONFIRMÉE ou INCERTAINE, motif, depuis quand il manque | remplaçant probable dans la même équipe, avec ses matchs et ses buts
+Commence par les joueurs qui jouent le plus. Saison précédente seulement si la saison en cours ne suffit pas, en l'écrivant. Écris « non trouvé » pour un chiffre introuvable : n'invente aucun chiffre.
+Termine par « Sources : » et les adresses complètes (https://…) des pages lues."""
+
+
 def construire_prompt_recherche(liste: list[dict]) -> str:
     """Message réservé à la recherche Google, sans pari ni calcul : l'enquête externe ne dépend pas du code (demande de Patrick, 25/12/2026)."""
     L = "\n".join(f"M{i}. {x['domicile']} – {x['exterieur']} | {x['competition']} | {x['coup_d_envoi_utc']} (UTC)" for i, x in enumerate(liste, 1))
@@ -201,7 +217,6 @@ def construire_prompt_recherche(liste: list[dict]) -> str:
 
 Pour chaque match, une partie qui commence par « MATCH M1 », puis « MATCH M2 », etc. :
 Absents : le NOM de chaque blessé, suspendu et incertain, équipe par équipe, avec le motif et la date de l'information. Jamais un simple nombre (« six joueurs absents ») : ouvre l'avant-match ou le site du club pour trouver les noms.
-Importance des absents : pour chaque absent qui compte dans son équipe (titulaire habituel ou joueur de rotation), une phrase avec : poste et rôle ; matchs joués et titularisations cette saison ; minutes ; buts et passes décisives pour un joueur offensif ; tacles, interceptions, duels pour un défenseur ou un milieu défensif ; arrêts, buts encaissés et matchs sans but encaissé pour un gardien ; depuis combien de matchs il manque ; absence confirmée ou incertaine ; remplaçant probable et son niveau (matchs, buts). Saison actuelle d'abord ; saison précédente seulement si la saison actuelle ne suffit pas, en le disant. Une statistique introuvable s'écrit « non trouvé » : n'en invente aucune.
 Compositions et entraîneurs : composition probable, rotation annoncée, changement d'entraîneur.
 Style de jeu : une phrase par équipe sur sa MANIÈRE de jouer (système habituel, pressing haut ou bloc bas, possession ou contre-attaque, jeu direct ou construit, solidité ou fragilité défensive), trouvée dans les analyses, les déclarations de l'entraîneur ou les statistiques, puis ce que cette opposition peut donner. Le classement et les résultats ne sont pas un style de jeu.
 Forme et enjeu : …
@@ -307,9 +322,6 @@ def lacunes(x: dict, enquete: str) -> list[str]:
     a, c = rubrique(enquete, "Absents"), rubrique(enquete, "Confrontations")
     if not noms(a, equipes) or absents_sans_nom(a, equipes):
         L.append("le nom de chaque absent, équipe par équipe")
-    n, imp = noms(a, equipes), rubrique(enquete, "Importance des absents")
-    if n and len(re.findall(r"\d+\s*(?:matchs?|titularisations?|buts?|apparitions?|minutes?|passes?|arrêts?)", imp, re.I)) < 2:
-        L.append("les statistiques de cette saison des absents importants (" + ", ".join(n) + ") et leur remplaçant")
     if len(SCORE.findall(c)) < 5 and not re.search(r"première (?:confrontation|rencontre)|premier (?:match|duel)", c, re.I):
         L.append("la date et le score des 5 dernières confrontations")
     s = rubrique(enquete, "Style de jeu")
@@ -432,7 +444,30 @@ def controler(fiches: list[dict], page: dict, catalogue: dict, maintenant: dt.da
         f["controle"] = c
 
 
-def conversation(page, liste: list[dict]) -> tuple[str, dict[int, dict], dict[int, dict], list[dict], list[dict]]:
+def dossiers_joueurs(page, liste: list[dict], lu_enq: dict[int, dict]) -> dict[int, str]:
+    """Un message par match qui a des absents nommés, dans des conversations à part (trois messages au plus chacune)."""
+    D, k = {}, 0
+    for i, x in enumerate(liste, 1):
+        a = rubrique(lu_enq[i]["detail"], "Absents")
+        if not noms(a, (x["domicile"], x["exterieur"])):
+            continue
+        try:
+            if k % 3 == 0:
+                page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
+                page.wait_for_timeout(5000)
+            k += 1
+            etat, t = G.poser(page, construire_prompt_joueurs(x, a), 300)
+        except Exception as exc:         # sans fiche, l'impact reste INDÉTERMINÉ ; le match n'est pas perdu
+            print(f"[gemini] fiches des absents M{i} : {type(exc).__name__}", flush=True)
+            continue
+        if etat in REFUS:
+            break
+        if "|" in t:
+            D[i] = re.sub(r"\s*(content_copy|more_horiz)\b", "", t).strip()
+    return D
+
+
+def conversation(page, joueurs, liste: list[dict]) -> tuple[str, dict[int, dict], dict[int, dict], list[dict], list[dict]]:
     """Une conversation neuve par liste, en trois messages : le vrai code, l'enquête Google, les verdicts."""
     page.goto(G.GEMINI_URL, wait_until="domcontentloaded", timeout=60000)
     page.wait_for_timeout(6000)
@@ -445,8 +480,13 @@ def conversation(page, liste: list[dict]) -> tuple[str, dict[int, dict], dict[in
     lu_enq = decouper(enq, n)
     manquants = {i: L for i, x in enumerate(liste, 1) if (L := lacunes(x, lu_enq[i]["detail"]))}
     print(f"[gemini] à compléter après l'enquête : {manquants}", flush=True)
+    dossiers = dossiers_joueurs(joueurs, liste, lu_enq) if etat not in REFUS else {}
+    chiffres = sum(bool(re.search(r"\d", "|".join(l.split("|")[4:7]))) for t in dossiers.values() for l in t.splitlines() if l.count("|") >= 6)
+    print(f"[gemini] fiches des absents : {len(dossiers)} matchs, {chiffres} joueurs chiffrés", flush=True)
+    for i, t in dossiers.items():
+        lu_enq[i]["detail"] += "\n\nFiches des absents\n" + t
     if etat not in REFUS:
-        etat, verdicts = G.poser(page, construire_prompt_code(liste, manquants), 600)
+        etat, verdicts = G.poser(page, construire_prompt_code(liste, manquants, {i: re.split(r"\n\W*Sources?\s*:", t)[0] for i, t in dossiers.items()}), 600)
     return etat, decouper(verdicts, n), lu_enq, corrige, [{"code": rep, "enquete": enq, "verdicts": verdicts}]
 
 
@@ -459,12 +499,12 @@ def interroger(listes: list[list[dict]], catalogue: dict | None = None) -> list[
         nav = p.chromium.launch(headless=False, args=["--no-sandbox", "--disable-dev-shm-usage"])
         ctx = nav.new_context(viewport={"width": 1440, "height": 1100}, locale="fr-FR", timezone_id="Africa/Douala",
                               record_video_dir=str(G.VIDEOS), record_video_size={"width": 1440, "height": 1100})
-        page = ctx.new_page()
+        page, joueurs = ctx.new_page(), ctx.new_page()      # deuxième onglet : recherche séparée sur les joueurs absents
         for k, liste in enumerate(listes, 1):
             etat, lu, enq, corrige, textes = "ERREUR", decouper("", len(liste)), decouper("", len(liste)), [], []
             for essai in (1, 2):         # une conversation coupée est refaite une fois
                 try:
-                    etat, lu, enq, corrige, textes = conversation(page, liste)
+                    etat, lu, enq, corrige, textes = conversation(page, joueurs, liste)
                     page.screenshot(path=str(G.CAPTURES / f"liste-{k:02d}.png"), full_page=True)
                 except Exception as exc:  # une liste en échec n'arrête pas les autres
                     etat = f"ERREUR {type(exc).__name__}"
