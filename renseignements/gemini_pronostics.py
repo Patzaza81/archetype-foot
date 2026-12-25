@@ -131,6 +131,44 @@ Contre : …
 Sources : les adresses complètes (https://…) des pages lues pour ce match."""
 
 
+def donnees_archetype(m: dict, pari: dict, robustes: dict) -> dict:
+    """Ce qu'ARCHETYPE a calculé pour ce match : verdict, xG, intervalle de Catégories, paris Robustes."""
+    q = next((p for p in G.extraire_marches_categories(m) if p.get("marche") == pari["marche"]), {})
+    f = lambda v: "sans borne" if v is None else f"{v:.2f}"
+    return {"verdict": q.get("verdict"), "xg": q.get("lecture_xg"),
+            "categories": [f"{c['libelle']} = {c['valeur']:.2f} (intervalle retenu : {f(c['bas'])} à {f(c['haut'])})" for c in (q.get("categorie") or {}).get("conditions") or []],
+            "robustes": [f"{p['libelle']} ({p['cote']}), pire épreuve {p['taux']:.2f}" for p in (robustes.get(m["match_id"]) or {}).get("paris") or [] if p.get("taux") is not None]}
+
+
+def construire_prompt_code(liste: list[dict]) -> str:
+    """Liste envoyée APRÈS le code (gemini_contexte) dans la même conversation : règles du code, données d'ARCHETYPE et recherche Google séparées."""
+    base = construire_prompt(liste)
+    blocs = []
+    for i, x in enumerate(liste, 1):
+        d = x.get("archetype") or {}
+        blocs.append(f"M{i} : verdict {d.get('verdict')} ; {d.get('xg')} ; Catégories : {' et '.join(d.get('categories') or ['aucun intervalle'])} ; Robustes : {' et '.join(d.get('robustes') or ['aucun pari retenu'])}")
+    n = len(liste)
+    debut = base[:base.index("2) Ensuite, pour chaque match")]
+    debut = debut.replace("Donne-moi toutes tes informations", "Calculs d'ARCHETYPE pour chaque pari proposé :\n" + "\n".join(blocs) + "\n\nLa recherche Google est maintenant OBLIGATOIRE pour les " + str(n) + " matchs : le code et les données ci-dessus ne la remplacent jamais.\n\nDonne-moi toutes tes informations", 1)
+    return "Tu connais maintenant le code d'ARCHETYPE. " + debut + """2) Ensuite, pour chaque match, une partie courte qui commence par « MATCH M1 », puis « MATCH M2 », etc., avec ces rubriques, sans mélanger les origines :
+CODE : la règle du code qui explique pourquoi ce pari a été retenu (nom du fichier et de la fonction).
+DONNÉES : ce que disent les chiffres d'ARCHETYPE donnés dans cette liste, et s'ils confirment vraiment le pari.
+GOOGLE : seulement ce que tu viens de trouver sur Internet, avec les dates.
+Absents : …
+Classement : …
+Forme et style de jeu : …
+Confrontations : …
+Pour : …
+Contre : …
+Sources : les adresses complètes (https://…) des pages lues pour ce match."""
+
+
+def parties(detail: str) -> dict:
+    """Les trois origines, séparées : code, données d'ARCHETYPE, recherche Google."""
+    m = re.search(r"CODE\s*:(.*?)\n\s*DONNÉES\s*:(.*?)\n\s*GOOGLE\s*:(.*)", detail, re.S)
+    return {"code": m.group(1).strip(), "donnees": m.group(2).strip(), "google": m.group(3).strip()} if m else {}
+
+
 def decouper(reponse: str, n: int) -> dict[int, dict]:
     """Lit la réponse : le verdict de chaque match et sa partie détaillée. Un match absent ou contradictoire reste sans verdict."""
     V, conflits = {}, set()

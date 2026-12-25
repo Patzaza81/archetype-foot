@@ -327,6 +327,45 @@ def envoyer_prompt(page, prompt: str, nombre_marches: int) -> tuple[str, str, li
     }
 
 
+COMPTER = r"""() => [...document.querySelectorAll('button')].filter((b) => /^(Copier la réponse|Copy response)/i.test((b.getAttribute('aria-label') || b.innerText || '').trim())).length"""
+CITATIONS = r"""() => [...document.querySelectorAll('button')].map((b) => (b.getAttribute('aria-label') || '').trim()).filter((t) => /^(Voir les détails de la source|View source details)/i.test(t))"""
+
+
+def poser(page, texte: str, attente: int = 240) -> tuple[str, str]:
+    """Pose une question dans la conversation déjà ouverte et attend SA réponse (jamais celle de la question d'avant)."""
+    if "accounts.google.com" in page.url:
+        return "AUTH_REQUIRED", ""
+    corps = (page.locator("body").inner_text(timeout=7000) or "").lower()
+    if any(x in corps for x in ("verify you are human", "unusual traffic", "captcha")):
+        return "BOT_CHECK", ""
+    champs = page.locator("div[contenteditable='true'], textarea, [role='textbox']")
+    champ = next((champs.nth(i) for i in reversed(range(min(champs.count(), 12))) if champs.nth(i).is_visible()), None)
+    if champ is None:
+        return "INPUT_NOT_FOUND", ""
+    mr, copies = page.locator("model-response").count(), page.evaluate(COMPTER)
+    champ.click()
+    champ.fill(texte)
+    page.wait_for_timeout(800)
+    bouton = page.get_by_role("button", name=re.compile(r"(send|envoyer)", re.I))
+    try:
+        bouton.last.click(timeout=5000)
+    except Exception:
+        page.keyboard.press("Enter")
+    fin, dernier, stable = time.monotonic() + attente, "", 0
+    while time.monotonic() < fin:
+        time.sleep(3)
+        try:
+            pret = page.evaluate(COMPTER) > copies
+            t = str(page.evaluate(LIRE_REPONSE, mr)).strip() if pret else ""
+        except Exception:
+            continue
+        stable = stable + 1 if t and t == dernier else 0
+        dernier = t
+        if stable >= 3:
+            return "TERMINE", t
+    return ("TIMEOUT", dernier) if dernier else ("NO_RESPONSE", "")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=10)

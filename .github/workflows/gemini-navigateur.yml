@@ -17,6 +17,10 @@ on:
         description: "Nombre de listes (10 matchs chacune) données à Gemini"
         required: false
         default: "8"
+      tours:
+        description: "essai"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
@@ -47,8 +51,9 @@ jobs:
         run: python -m pytest tests/test_gemini_navigateur.py tests/test_gemini_pronostics.py -q
       - name: Ouvrir Gemini dans Chromium invité et analyser
         env:
-          LISTES: ${{ github.event.inputs.listes || '8' }}
-        run: xvfb-run -a python -m renseignements.gemini_pronostics --listes "$LISTES"
+          MODES: ${{ github.event.inputs.listes }}
+          TOURS: ${{ github.event.inputs.tours || '1' }}
+        run: xvfb-run -a python -m renseignements.essai_code
       - name: Publier la vidéo et les captures du navigateur
         if: always()
         uses: actions/upload-artifact@v6
