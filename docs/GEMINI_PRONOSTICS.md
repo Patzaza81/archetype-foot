@@ -26,3 +26,14 @@ Idée de Patrick : Gemini doit comprendre le système avant de juger. 20 matchs,
 Au-delà d'environ 32 000 caractères, la fenêtre invité coupe la question : le code source ne tient pas. Méthode retenue : la règle en français et les passages réels de chaque marché (`METHODE = 2`). Les analyses de l'ancienne méthode sont refaites avant le coup d'envoi ; dans le journal, la dernière ligne d'un match fait foi. « Solide » mesure l'accord avec les vrais matchs passés, pas encore les résultats à venir.
 
 Essai complet sur tous les matchs à venir : avec la règle et les passages seuls, Gemini recopiait les chiffres comme raison (51 paris solides sur 68, aucune information nouvelle). La question lui demande donc une information de football trouvée dans sa recherche : 42 solides sur 69, contre 39 sur 77 avec l'ancienne méthode. Le contrôle Solide / Fragile reste nécessaire : 27 paris sur 69 sont encore fragiles. Seul le bilan des matchs joués dira quelle méthode réussit le mieux.
+
+## Méthode 3 : le vrai code, puis l'enquête Google (demande de Patrick, 25/12/2026)
+
+« Obtenir un Gemini qui connaît ARCHETYPE Foot et qui continue à enquêter sur Internet. L'un ne doit jamais remplacer l'autre. » Une conversation neuve par liste, en trois messages :
+
+1. **Le code** (`renseignements/gemini_contexte.py`) : fonctions réelles de `verif_pronostic.py`, `verif_regles.py`, `verif_categories.py` et `pat_selection/robuste.py`, extraites par Python avec leur empreinte Git, puis 12 questions dont les bonnes réponses sortent du vrai code. Les erreurs sont corrigées dans le message suivant.
+2. **L'enquête Google** : seulement les matchs, sans pari ni cote. Sans aucune source externe, la conversation est refaite une fois, sinon les matchs restent INCOMPLETS.
+3. **Les verdicts** : paris, données d'ARCHETYPE (passages, verdict, xG, intervalles de Catégories, paris Robustes), réponse en trois origines séparées : CODE, DONNÉES, GOOGLE.
+
+Preuves du 25/12/2026 (mêmes 20 matchs, 2 passages chacun, système en ligne et méthode 3 en alternance) : 6,2 sources par match contre 2,3 ; de vrais absents cités dans 30 réponses sur 40 contre 18 ; 25 paris solides sur 40 contre 18 ; questions sur le code 45 justes sur 48. Donner le code et la liste sans message d'enquête séparé réduisait la recherche (2,6 sources contre 2,9) : version écartée.
+Sur les 73 matchs à venir : 73 complets ; 4,7 sources par match contre 2,4 ; 48 paris solides contre 38 ; absents cités dans autant de matchs (41 contre 41).
