@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-25",
- "gele_le": "2026-12-24T04:22:09Z",
+ "gele_le": "2026-12-25T02:36:02Z",
  "modele_sha256": "43eb697402954b1e2b1fa72c12a93be85460943a547fa22f21aaf094a8bb36c2",
  "moteurs_calibres": [
   "Sigma",
@@ -12,13 +12,13 @@
  "sources": {
   "Sigma": {
    "statut": "présent",
-   "pronostics": 11,
-   "genere_le": "2026-12-24T04:10:19+00:00"
+   "pronostics": 12,
+   "genere_le": "2026-12-25T02:25:55+00:00"
   },
   "Sigma Europe": {
    "statut": "absent",
    "pronostics": 0,
-   "genere_le": "2026-12-24T04:10:21+00:00",
+   "genere_le": "2026-12-25T02:25:57+00:00",
    "motif": "aucun pronostic pour ce jour sur un match pas encore commencé",
    "calibre": false,
    "note": "neutralisé : sans historique de calibration, n'influence ni l'accord, ni les désaccords, ni la cote"
@@ -26,7 +26,7 @@
   "Élites": {
    "statut": "présent",
    "pronostics": 2,
-   "genere_le": "2026-12-24T04:09:21+00:00"
+   "genere_le": "2026-12-25T02:25:16+00:00"
   },
   "Omega": {
    "statut": "absent",
@@ -38,18 +38,18 @@
   },
   "Verdict": {
    "statut": "présent",
-   "pronostics": 296,
-   "genere_le": "2026-12-24T04:16:52Z"
+   "pronostics": 299,
+   "genere_le": "2026-12-25T02:31:14Z"
   },
   "Catégories": {
    "statut": "présent",
-   "pronostics": 7,
-   "genere_le": "2026-12-24T04:16:52Z"
+   "pronostics": 8,
+   "genere_le": "2026-12-25T02:31:14Z"
   },
   "Best sélection": {
    "statut": "présent",
    "pronostics": 5,
-   "genere_le": "2026-12-24T04:16:52Z"
+   "genere_le": "2026-12-25T02:31:14Z"
   }
  },
  "deja_commences": [],
@@ -60,6 +60,130 @@
  "classement": [
   {
    "rang": 1,
+   "match": "2byjyf82kpbb1knf6360niiok",
+   "competition": "Iraq : Ligue Irakienne",
+   "domicile": "Gaz Al-Shamal",
+   "exterieur": "Naft",
+   "coup_d_envoi_utc": "2026-12-25T12:30:00Z",
+   "marche": "total_moins_2.5",
+   "sig": "4200455",
+   "cote": 1.26,
+   "probabilite": 0.7612,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 25,
+    "reussite": 0.84,
+    "wilson": 0.6535,
+    "retenus": 20,
+    "reussite_retenus": 0.85,
+    "borne_haute_retenus": 0.9476,
+    "periodes_retenus": [
+     {
+      "du": "2019-01-11",
+      "au": "2024-02-17",
+      "n": 10,
+      "reussite": 0.9
+     },
+     {
+      "du": "2024-02-24",
+      "au": "2026-02-08",
+      "n": 10,
+      "reussite": 0.8
+     }
+    ],
+    "controle": "pas de suspension possible : 20 retenus réglés, il en faut au moins 100",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_2.5|moins",
+    "cote": 1.26,
+    "prise_le": "2026-12-25T02:17:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.26
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "total_moins_2.5",
+     "cote": 1.26,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "7a0e2326716d8b9bc20323ef3b3de7dca363019dc0c8b54c5c5cae2b6dbb1cd8",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "match": "2ic91g843q199e8bh4w2asdn8",
+   "competition": "Bahreïn : 2e Division",
+   "domicile": "Al Reef",
+   "exterieur": "Al Hala",
+   "coup_d_envoi_utc": "2026-12-25T16:00:00Z",
+   "marche": "total_moins_4.5",
+   "sig": "17617985239071",
+   "cote": 1.26,
+   "probabilite": 0.7586,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 1561,
+    "reussite": 0.729,
+    "wilson": 0.7064,
+    "retenus": 1276,
+    "reussite_retenus": 0.7343,
+    "borne_haute_retenus": 0.7578,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-15",
+      "au": "2020-02-22",
+      "n": 638,
+      "reussite": 0.7539
+     },
+     {
+      "du": "2020-02-23",
+      "au": "2026-05-19",
+      "n": 638,
+      "reussite": 0.7147
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_4.5|moins",
+    "cote": 1.26,
+    "prise_le": "2026-12-25T02:17:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.26
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "total_moins_4.5",
+     "cote": 1.26,
+     "avis": "TIENT",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "ab58683bb0fb595efa81bcee5af808d8138f0126799863670c21562530de91f8",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 3,
    "match": "8y2rzs7a5cbpgwi0nw45hj578",
    "competition": "Maroc : Botola Pro",
    "domicile": "Kawkab",
@@ -101,7 +225,7 @@
    "cote_betpawa": {
     "marche": "over_under_exterieur_1.5|moins",
     "cote": 1.26,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.26
    },
@@ -111,7 +235,7 @@
      "marche": "over_under_exterieur_1.5|moins",
      "cote": 1.26,
      "avis": "propose",
-     "gele_le": "2026-12-24T04:10:19+00:00",
+     "gele_le": "2026-12-25T02:25:55+00:00",
      "cote_prise_le": "2026-12-23T02:01:00Z",
      "empreinte": "6368b9b3d5b7637888e015bb4e5224f8874895c95014aca705306204c05d569a",
      "source": "data/sigma/pronostics.json",
@@ -122,25 +246,25 @@
      "marche": "ext_moins_1.5",
      "cote": 1.26,
      "avis": "RESERVE",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "7deee3f51b797d7f8c6700c66da6a74a4f0dd4deecab79586f4ffcfa950db85a",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "d5144dc0970d94bba0b67bd34ca0182cbb25883d78aa3efa7a8c972e44831bfa",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 2,
-   "match": "2ic91g843q199e8bh4w2asdn8",
-   "competition": "Bahreïn : 2e Division",
-   "domicile": "Al Reef",
-   "exterieur": "Al Hala",
-   "coup_d_envoi_utc": "2026-12-25T16:00:00Z",
-   "marche": "12&total_plus_1.5",
-   "sig": "1328903397983747395279166325955487740",
+   "rang": 4,
+   "match": "2rvy5lto19ah5zrqemnxqk5ck",
+   "competition": "Algérie : Ligue 2 Est",
+   "domicile": "Mascara",
+   "exterieur": "JRBT",
+   "coup_d_envoi_utc": "2026-12-25T14:00:00Z",
+   "marche": "1N&total_plus_2.5",
+   "sig": "2657806478822598680663242626763325440",
    "cote": 1.27,
-   "probabilite": 0.7536,
+   "probabilite": 0.7551,
    "moteurs": "Verdict",
    "accord": 1,
    "opposes": 0,
@@ -148,178 +272,45 @@
    "retenu": true,
    "calibration_marche": {
     "statut": "insuffisante",
-    "n": 849,
-    "reussite": 0.7527,
-    "wilson": 0.7225,
-    "retenus": 815,
-    "reussite_retenus": 0.7534,
-    "borne_haute_retenus": 0.7817,
+    "n": 45,
+    "reussite": 0.7778,
+    "wilson": 0.6373,
+    "retenus": 40,
+    "reussite_retenus": 0.8,
+    "borne_haute_retenus": 0.895,
     "periodes_retenus": [
      {
-      "du": "2011-10-01",
-      "au": "2019-05-24",
-      "n": 408,
-      "reussite": 0.7647
+      "du": "2011-12-03",
+      "au": "2019-05-15",
+      "n": 20,
+      "reussite": 0.9
      },
      {
-      "du": "2019-10-20",
-      "au": "2026-05-21",
-      "n": 407,
-      "reussite": 0.742
+      "du": "2019-12-06",
+      "au": "2026-01-17",
+      "n": 20,
+      "reussite": 0.7
      }
     ],
-    "controle": "réussite des retenus compatible avec la cible",
+    "controle": "pas de suspension possible : 40 retenus réglés, il en faut au moins 100",
     "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
    },
    "cote_betpawa": {
-    "marche": "dc_total_1.5|12|plus",
+    "marche": "dc_total_2.5|1N|plus",
     "cote": 1.27,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.27
    },
    "entrees": [
     {
      "moteur": "Verdict",
-     "marche": "12&total_plus_1.5",
+     "marche": "1N&total_plus_2.5",
      "cote": 1.27,
-     "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "047ae86c2cb45a8dc08bb29e4442cf3de63f0912ffcad89e0f3019d5bf10d95e",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 3,
-   "match": "2rgictm7n9siqoam8e13kf1n8",
-   "competition": "Algérie : Ligue 2 Est",
-   "domicile": "ESM Koléa",
-   "exterieur": "JSM Tiaret",
-   "coup_d_envoi_utc": "2026-12-25T14:00:00Z",
-   "marche": "handicap_-1.5|exterieur",
-   "sig": "1994978403126359590937043185700962303",
-   "cote": 1.27,
-   "probabilite": 0.7526,
-   "moteurs": "Sigma",
-   "accord": 1,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "suffisante",
-    "n": 2062,
-    "reussite": 0.7435,
-    "wilson": 0.7242,
-    "retenus": 2060,
-    "reussite_retenus": 0.7432,
-    "borne_haute_retenus": 0.7616,
-    "periodes_retenus": [
-     {
-      "du": "2011-10-01",
-      "au": "2018-02-17",
-      "n": 1030,
-      "reussite": 0.7417
-     },
-     {
-      "du": "2018-02-17",
-      "au": "2026-05-16",
-      "n": 1030,
-      "reussite": 0.7447
-     }
-    ],
-    "controle": "réussite des retenus compatible avec la cible"
-   },
-   "cote_betpawa": {
-    "marche": "handicap_-1.5|exterieur",
-    "cote": 1.27,
-    "prise_le": "2026-12-24T04:02:00Z",
-    "source": "data/archive_test/2026-12-25.json.gz",
-    "cote_des_moteurs": 1.27
-   },
-   "entrees": [
-    {
-     "moteur": "Sigma",
-     "marche": "handicap_-1.5|exterieur",
-     "cote": 1.27,
-     "avis": "propose",
-     "gele_le": "2026-12-24T04:10:19+00:00",
-     "cote_prise_le": "2026-12-23T15:55:00Z",
-     "empreinte": "9a151508b6b3fd15219075174e19ded3ef20175a9ee367d6a6601c48fc0698a7",
-     "source": "data/sigma/pronostics.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 4,
-   "match": "40afhvwyawtvn9v2r7yaqv3mc",
-   "competition": "Israël : Coupe de l'Etat 8e Tour",
-   "domicile": "H Jerusalem",
-   "exterieur": "Hapoel Haifa",
-   "coup_d_envoi_utc": "2026-12-25T12:00:00Z",
-   "marche": "cage_ext_non",
-   "sig": "2658455991569831745807614120560687104",
-   "cote": 1.27,
-   "probabilite": 0.7525,
-   "moteurs": "Sigma+Verdict",
-   "accord": 2,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "suffisante",
-    "n": 10706,
-    "reussite": 0.7325,
-    "wilson": 0.724,
-    "retenus": 9350,
-    "reussite_retenus": 0.7328,
-    "borne_haute_retenus": 0.7417,
-    "periodes_retenus": [
-     {
-      "du": "2011-09-17",
-      "au": "2018-11-03",
-      "n": 4675,
-      "reussite": 0.7363
-     },
-     {
-      "du": "2018-11-03",
-      "au": "2026-05-24",
-      "n": 4675,
-      "reussite": 0.7294
-     }
-    ],
-    "controle": "réussite des retenus compatible avec la cible"
-   },
-   "cote_betpawa": {
-    "marche": "cages_inviolees_exterieur|non",
-    "cote": 1.27,
-    "prise_le": "2026-12-24T04:02:00Z",
-    "source": "data/archive_test/2026-12-25.json.gz",
-    "cote_des_moteurs": 1.27
-   },
-   "entrees": [
-    {
-     "moteur": "Sigma",
-     "marche": "cages_inviolees_exterieur|non",
-     "cote": 1.27,
-     "avis": "propose",
-     "gele_le": "2026-12-24T04:10:19+00:00",
-     "cote_prise_le": "2026-12-24T02:07:00Z",
-     "empreinte": "d9c0c992e37b996b1f46da74fb5ea1290d0eced4952b87050c0b29a750a473b9",
-     "source": "data/sigma/pronostics.json",
-     "versions": 1
-    },
-    {
-     "moteur": "Verdict",
-     "marche": "cage_ext_non",
-     "cote": 1.27,
-     "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "58a9a2d0fde65bd56f577626512b0726fca6172b80b6ade30e0a39e12b0e8d25",
+     "avis": "RESERVE",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "6ff226d78662707b2633754a26e93b25e41c2e9f21dcbd082d9751a4a368854b",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -327,71 +318,60 @@
   },
   {
    "rang": 5,
-   "match": "88qnq7lhymvhqcjifldut7dp0",
-   "competition": "Bahreïn : Premiere Ligue",
-   "domicile": "Al Ittifaq",
-   "exterieur": "A'Ali",
-   "coup_d_envoi_utc": "2026-12-25T15:00:00Z",
-   "marche": "12",
-   "sig": "1328903397983747395279166325955489790",
+   "match": "5iw3v4ykhqo5rot4lt4yuyl90",
+   "competition": "Égypte : 2. Ligue",
+   "domicile": "Seka El Hadid",
+   "exterieur": "Pharco",
+   "coup_d_envoi_utc": "2026-12-25T12:30:00Z",
+   "marche": "ext_moins_1.5",
+   "sig": "3896125048710061180958887328618499",
    "cote": 1.26,
-   "probabilite": 0.7496,
-   "moteurs": "Verdict+Catégories",
-   "accord": 2,
+   "probabilite": 0.7542,
+   "moteurs": "Verdict",
+   "accord": 1,
    "opposes": 0,
    "verdict_contre": false,
    "retenu": true,
    "calibration_marche": {
     "statut": "suffisante",
-    "n": 13134,
-    "reussite": 0.7366,
-    "wilson": 0.729,
-    "retenus": 12091,
-    "reussite_retenus": 0.741,
-    "borne_haute_retenus": 0.7488,
+    "n": 7808,
+    "reussite": 0.7287,
+    "wilson": 0.7188,
+    "retenus": 7088,
+    "reussite_retenus": 0.73,
+    "borne_haute_retenus": 0.7402,
     "periodes_retenus": [
      {
       "du": "2011-09-17",
-      "au": "2018-11-05",
-      "n": 6046,
-      "reussite": 0.7461
+      "au": "2018-10-27",
+      "n": 3544,
+      "reussite": 0.7288
      },
      {
-      "du": "2018-11-05",
-      "au": "2026-05-24",
-      "n": 6045,
-      "reussite": 0.736
+      "du": "2018-10-27",
+      "au": "2026-05-31",
+      "n": 3544,
+      "reussite": 0.7311
      }
     ],
     "controle": "réussite des retenus compatible avec la cible"
    },
    "cote_betpawa": {
-    "marche": "double_chance|12",
+    "marche": "over_under_exterieur_1.5|moins",
     "cote": 1.26,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.26
    },
    "entrees": [
     {
      "moteur": "Verdict",
-     "marche": "12",
+     "marche": "ext_moins_1.5",
      "cote": 1.26,
-     "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "73b89d5cdb766c9871a4c670e769be8d6a2b2b4c6a6c11e3233ba18a2029f0ba",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    },
-    {
-     "moteur": "Catégories",
-     "marche": "12",
-     "cote": 1.26,
-     "avis": "propose",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "3e471ec335d34b9faf25a7b2bbbdec148efbbc9000bb33281094272f8a685a71",
+     "avis": "RESERVE",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "386a117285f06e453a75dfc6ffb4f1d76dcf13cbca4eef87a3f506428dec8833",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -399,6 +379,190 @@
   },
   {
    "rang": 6,
+   "match": "5jjry4qfyn8nyvsk0dkiv1r10",
+   "competition": "Égypte : 2. Ligue",
+   "domicile": "Delta United",
+   "exterieur": "Mansura",
+   "coup_d_envoi_utc": "2026-12-25T12:30:00Z",
+   "marche": "N2&total_moins_4.5",
+   "sig": "16805919",
+   "cote": 1.27,
+   "probabilite": 0.7534,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 1303,
+    "reussite": 0.7206,
+    "wilson": 0.6957,
+    "retenus": 938,
+    "reussite_retenus": 0.7292,
+    "borne_haute_retenus": 0.7567,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-24",
+      "au": "2019-04-21",
+      "n": 469,
+      "reussite": 0.7143
+     },
+     {
+      "du": "2019-04-26",
+      "au": "2026-05-24",
+      "n": 469,
+      "reussite": 0.7441
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "dc_total_4.5|N2|moins",
+    "cote": 1.27,
+    "prise_le": "2026-12-25T02:17:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "N2&total_moins_4.5",
+     "cote": 1.27,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "9c734837982b92622b35015a4537e965466db243e978db7d957cd24415f942da",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 7,
+   "match": "88qnq7lhymvhqcjifldut7dp0",
+   "competition": "Bahreïn : Premiere Ligue",
+   "domicile": "Al Ittifaq",
+   "exterieur": "A'Ali",
+   "coup_d_envoi_utc": "2026-12-25T15:00:00Z",
+   "marche": "total_moins_3.5",
+   "sig": "8602531855",
+   "cote": 1.28,
+   "probabilite": 0.7512,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 9617,
+    "reussite": 0.7457,
+    "wilson": 0.7369,
+    "retenus": 9521,
+    "reussite_retenus": 0.746,
+    "borne_haute_retenus": 0.7547,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-05-06",
+      "n": 4760,
+      "reussite": 0.7445
+     },
+     {
+      "du": "2018-05-06",
+      "au": "2026-05-31",
+      "n": 4761,
+      "reussite": 0.7475
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_3.5|moins",
+    "cote": 1.28,
+    "prise_le": "2026-12-25T02:17:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.28
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "total_moins_3.5",
+     "cote": 1.28,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "112c1ce883affa042b1c4240bb8d616e099c3a02d45b4c7c0fb8e4a970604c14",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 8,
+   "match": "41crgjnhrjapbk9yruuoxpnv8",
+   "competition": "Israël : Coupe de l'Etat 8e Tour",
+   "domicile": "Kiryat Yam SC",
+   "exterieur": "Ironi K. Shmona",
+   "coup_d_envoi_utc": "2026-12-25T12:00:00Z",
+   "marche": "dom_moins_1.5",
+   "sig": "4194303",
+   "cote": 1.27,
+   "probabilite": 0.7487,
+   "moteurs": "Sigma",
+   "accord": 1,
+   "opposes": 1,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 3039,
+    "reussite": 0.7233,
+    "wilson": 0.7071,
+    "retenus": 2465,
+    "reussite_retenus": 0.7367,
+    "borne_haute_retenus": 0.7537,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-21",
+      "au": "2019-11-23",
+      "n": 1232,
+      "reussite": 0.7224
+     },
+     {
+      "du": "2019-11-23",
+      "au": "2026-05-24",
+      "n": 1233,
+      "reussite": 0.751
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_domicile_1.5|moins",
+    "cote": 1.27,
+    "prise_le": "2026-12-25T02:17:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.27
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "over_under_domicile_1.5|moins",
+     "cote": 1.27,
+     "avis": "propose",
+     "gele_le": "2026-12-25T02:25:55+00:00",
+     "cote_prise_le": "2026-12-25T02:17:00Z",
+     "empreinte": "838d8de2657aa222b5821f659c747f685367d014553ace676f79993133acca5f",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 9,
    "match": "5j7zcrboaf8lkoils89h3vifo",
    "competition": "Égypte : 2. Ligue",
    "domicile": "Proxy",
@@ -440,7 +604,7 @@
    "cote_betpawa": {
     "marche": "dc_total_4.5|1N|moins",
     "cote": 1.3,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.3
    },
@@ -450,7 +614,7 @@
      "marche": "dc_total_4.5|1N|moins",
      "cote": 1.3,
      "avis": "propose",
-     "gele_le": "2026-12-24T04:10:19+00:00",
+     "gele_le": "2026-12-25T02:25:55+00:00",
      "cote_prise_le": "2026-12-23T15:55:00Z",
      "empreinte": "df048f410b749a76bf89ae74f66ccbe77d38b6f21475c8c7e4265edfafca8579",
      "source": "data/sigma/pronostics.json",
@@ -461,8 +625,8 @@
      "marche": "1N&total_moins_4.5",
      "cote": 1.3,
      "avis": "RESERVE",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
      "empreinte": "cd3ceb2b84d561b26d2399440a7efe77870598a19ec2825f7de1c829a58c413c",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -470,80 +634,68 @@
    ]
   },
   {
-   "rang": 7,
-   "match": "41crgjnhrjapbk9yruuoxpnv8",
-   "competition": "Israël : Coupe de l'Etat 8e Tour",
-   "domicile": "Kiryat Yam SC",
-   "exterieur": "Ironi K. Shmona",
-   "coup_d_envoi_utc": "2026-12-25T12:00:00Z",
-   "marche": "ext_moins_2.5",
-   "sig": "9090958446990142755570737100109831",
+   "rang": 10,
+   "match": "2rgictm7n9siqoam8e13kf1n8",
+   "competition": "Algérie : Ligue 2 Est",
+   "domicile": "ESM Koléa",
+   "exterieur": "JSM Tiaret",
+   "coup_d_envoi_utc": "2026-12-25T14:00:00Z",
+   "marche": "handicap_-1.5|exterieur",
+   "sig": "1994978403126359590937043185700962303",
    "cote": 1.28,
-   "probabilite": 0.7468,
-   "moteurs": "Sigma+Verdict",
-   "accord": 2,
+   "probabilite": 0.746,
+   "moteurs": "Sigma",
+   "accord": 1,
    "opposes": 0,
    "verdict_contre": false,
    "retenu": true,
    "calibration_marche": {
-    "statut": "insuffisante",
-    "n": 1388,
-    "reussite": 0.7378,
-    "wilson": 0.714,
-    "retenus": 1095,
-    "reussite_retenus": 0.7498,
-    "borne_haute_retenus": 0.7745,
+    "statut": "suffisante",
+    "n": 2062,
+    "reussite": 0.7435,
+    "wilson": 0.7242,
+    "retenus": 2060,
+    "reussite_retenus": 0.7432,
+    "borne_haute_retenus": 0.7616,
     "periodes_retenus": [
      {
-      "du": "2011-09-26",
-      "au": "2020-02-22",
-      "n": 548,
-      "reussite": 0.7646
+      "du": "2011-10-01",
+      "au": "2018-02-17",
+      "n": 1030,
+      "reussite": 0.7417
      },
      {
-      "du": "2020-02-29",
-      "au": "2026-05-24",
-      "n": 547,
-      "reussite": 0.7349
+      "du": "2018-02-17",
+      "au": "2026-05-16",
+      "n": 1030,
+      "reussite": 0.7447
      }
     ],
-    "controle": "réussite des retenus compatible avec la cible",
-    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+    "controle": "réussite des retenus compatible avec la cible"
    },
    "cote_betpawa": {
-    "marche": "over_under_exterieur_2.5|moins",
+    "marche": "handicap_-1.5|exterieur",
     "cote": 1.28,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.28
    },
    "entrees": [
     {
      "moteur": "Sigma",
-     "marche": "over_under_exterieur_2.5|moins",
+     "marche": "handicap_-1.5|exterieur",
      "cote": 1.28,
      "avis": "propose",
-     "gele_le": "2026-12-24T04:10:19+00:00",
-     "cote_prise_le": "2026-12-24T02:07:00Z",
-     "empreinte": "324643ccaf3095b7103e5234fdb66f59fed7056c8a0ccc4bd24f25ba4809b459",
+     "gele_le": "2026-12-25T02:25:55+00:00",
+     "cote_prise_le": "2026-12-25T02:17:00Z",
+     "empreinte": "dc1d8780d42cc7f3923142b98a7471bb2e24aba98860774e4d89eb5876326d2d",
      "source": "data/sigma/pronostics.json",
-     "versions": 1
-    },
-    {
-     "moteur": "Verdict",
-     "marche": "ext_moins_2.5",
-     "cote": 1.28,
-     "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "8571893bc0b277059e1d3ff4e25edb48752e5be46b219ce972156af77c823998",
-     "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 8,
+   "rang": 11,
    "match": "2dk4twm2eru53909jnrv37uok",
    "competition": "Bangladesh : Première Ligue",
    "domicile": "Mohammedan",
@@ -586,7 +738,7 @@
    "cote_betpawa": {
     "marche": "over_under_2.5|plus",
     "cote": 1.28,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.28
    },
@@ -596,77 +748,16 @@
      "marche": "total_plus_2.5",
      "cote": 1.28,
      "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "c43b6910aff61174b379a5acc2ad0c02f4c1319135364fb1a9277fdeedd042f3",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "ea2623cb71099e72c24c172322df70c9022704587e38595c03e8e8c388281f21",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
   },
   {
-   "rang": 9,
-   "match": "40jsu3ttkyvejg8600hojr8d0",
-   "competition": "Israël : Coupe de l'Etat 8e Tour",
-   "domicile": "H Kfar Shalem",
-   "exterieur": "Hapoel Afula",
-   "coup_d_envoi_utc": "2026-12-25T12:00:00Z",
-   "marche": "1N",
-   "sig": "2657806478822598680663242626767525889",
-   "cote": 1.29,
-   "probabilite": 0.7431,
-   "moteurs": "Verdict",
-   "accord": 1,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "suffisante",
-    "n": 6256,
-    "reussite": 0.7513,
-    "wilson": 0.7404,
-    "retenus": 6213,
-    "reussite_retenus": 0.7516,
-    "borne_haute_retenus": 0.7622,
-    "periodes_retenus": [
-     {
-      "du": "2011-09-20",
-      "au": "2019-02-02",
-      "n": 3106,
-      "reussite": 0.7492
-     },
-     {
-      "du": "2019-02-02",
-      "au": "2026-05-31",
-      "n": 3107,
-      "reussite": 0.7541
-     }
-    ],
-    "controle": "réussite des retenus compatible avec la cible"
-   },
-   "cote_betpawa": {
-    "marche": "double_chance|1N",
-    "cote": 1.29,
-    "prise_le": "2026-12-24T04:02:00Z",
-    "source": "data/archive_test/2026-12-25.json.gz",
-    "cote_des_moteurs": 1.29
-   },
-   "entrees": [
-    {
-     "moteur": "Verdict",
-     "marche": "1N",
-     "cote": 1.29,
-     "avis": "RESERVE",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "eef91be583e3ea93573512360d81ae4939cdf4593cdd95c517c9f2ea55296900",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 10,
+   "rang": 12,
    "match": "8cotgciwusxpofmi3fw9hg8wk",
    "competition": "Algérie : Ligue 2 Est",
    "domicile": "Teleghma",
@@ -708,7 +799,7 @@
    "cote_betpawa": {
     "marche": "over_under_3.5|moins",
     "cote": 1.29,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.29
    },
@@ -718,133 +809,9 @@
      "marche": "total_moins_3.5",
      "cote": 1.29,
      "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "9ab1b4ee86b91db43034d7855cce2721b42a96cfaf36d6685d32a0e6f130a7b1",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 11,
-   "match": "2rvy5lto19ah5zrqemnxqk5ck",
-   "competition": "Algérie : Ligue 2 Est",
-   "domicile": "Mascara",
-   "exterieur": "JRBT",
-   "coup_d_envoi_utc": "2026-12-25T14:00:00Z",
-   "marche": "1N&total_plus_2.5",
-   "sig": "2657806478822598680663242626763325440",
-   "cote": 1.29,
-   "probabilite": 0.742,
-   "moteurs": "Verdict",
-   "accord": 1,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "insuffisante",
-    "n": 45,
-    "reussite": 0.7778,
-    "wilson": 0.6373,
-    "retenus": 40,
-    "reussite_retenus": 0.8,
-    "borne_haute_retenus": 0.895,
-    "periodes_retenus": [
-     {
-      "du": "2011-12-03",
-      "au": "2019-05-15",
-      "n": 20,
-      "reussite": 0.9
-     },
-     {
-      "du": "2019-12-06",
-      "au": "2026-01-17",
-      "n": 20,
-      "reussite": 0.7
-     }
-    ],
-    "controle": "pas de suspension possible : 40 retenus réglés, il en faut au moins 100",
-    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
-   },
-   "cote_betpawa": {
-    "marche": "dc_total_2.5|1N|plus",
-    "cote": 1.29,
-    "prise_le": "2026-12-24T04:02:00Z",
-    "source": "data/archive_test/2026-12-25.json.gz",
-    "cote_des_moteurs": 1.29
-   },
-   "entrees": [
-    {
-     "moteur": "Verdict",
-     "marche": "1N&total_plus_2.5",
-     "cote": 1.29,
-     "avis": "RESERVE",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "9b39a7555bca56b66dae8a4d6b31fcb18f28d6fb80033b5df70dcc9752a0ac63",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 12,
-   "match": "73k1zx9e90q23zs278z6mjj84",
-   "competition": "Tunisie : Ligue 1",
-   "domicile": "Stade Tunisien",
-   "exterieur": "Omrane",
-   "coup_d_envoi_utc": "2026-12-25T13:00:00Z",
-   "marche": "1N&total_moins_3.5",
-   "sig": "8602523649",
-   "cote": 1.3,
-   "probabilite": 0.7407,
-   "moteurs": "Verdict",
-   "accord": 1,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "insuffisante",
-    "n": 37,
-    "reussite": 0.7297,
-    "wilson": 0.5702,
-    "retenus": 33,
-    "reussite_retenus": 0.7576,
-    "borne_haute_retenus": 0.8717,
-    "periodes_retenus": [
-     {
-      "du": "2012-12-08",
-      "au": "2019-04-07",
-      "n": 16,
-      "reussite": 0.75
-     },
-     {
-      "du": "2019-12-01",
-      "au": "2025-10-25",
-      "n": 17,
-      "reussite": 0.7647
-     }
-    ],
-    "controle": "pas de suspension possible : 33 retenus réglés, il en faut au moins 100",
-    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
-   },
-   "cote_betpawa": {
-    "marche": "dc_total_3.5|1N|moins",
-    "cote": 1.3,
-    "prise_le": "2026-12-24T04:02:00Z",
-    "source": "data/archive_test/2026-12-25.json.gz",
-    "cote_des_moteurs": 1.3
-   },
-   "entrees": [
-    {
-     "moteur": "Verdict",
-     "marche": "1N&total_moins_3.5",
-     "cote": 1.3,
-     "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "36ade10d593106b92bea09e21f92a84cf4bca68aea1ec8407c53ab63ae831561",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "1e6ccbc57d8493c848e5fafca731b717a92d5bd54552fc31a4a0207311fc42cc",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -852,68 +819,6 @@
   },
   {
    "rang": 13,
-   "match": "5jjry4qfyn8nyvsk0dkiv1r10",
-   "competition": "Égypte : 2. Ligue",
-   "domicile": "Delta United",
-   "exterieur": "Mansura",
-   "coup_d_envoi_utc": "2026-12-25T12:30:00Z",
-   "marche": "N2&total_moins_4.5",
-   "sig": "16805919",
-   "cote": 1.29,
-   "probabilite": 0.7403,
-   "moteurs": "Verdict",
-   "accord": 1,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "insuffisante",
-    "n": 1303,
-    "reussite": 0.7206,
-    "wilson": 0.6957,
-    "retenus": 938,
-    "reussite_retenus": 0.7292,
-    "borne_haute_retenus": 0.7567,
-    "periodes_retenus": [
-     {
-      "du": "2011-09-24",
-      "au": "2019-04-21",
-      "n": 469,
-      "reussite": 0.7143
-     },
-     {
-      "du": "2019-04-26",
-      "au": "2026-05-24",
-      "n": 469,
-      "reussite": 0.7441
-     }
-    ],
-    "controle": "réussite des retenus compatible avec la cible",
-    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
-   },
-   "cote_betpawa": {
-    "marche": "dc_total_4.5|N2|moins",
-    "cote": 1.29,
-    "prise_le": "2026-12-24T04:02:00Z",
-    "source": "data/archive_test/2026-12-25.json.gz",
-    "cote_des_moteurs": 1.29
-   },
-   "entrees": [
-    {
-     "moteur": "Verdict",
-     "marche": "N2&total_moins_4.5",
-     "cote": 1.29,
-     "avis": "RESERVE",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "3d46e19abf710cf5e1e1e0de8de49f6a11685758ba54a37d937f36e8c1bec896",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 14,
    "match": "2qt2t7tgetsd1u7x5o9kk86c4",
    "competition": "Algérie : Ligue 2 Est",
    "domicile": "USM Blida",
@@ -956,7 +861,7 @@
    "cote_betpawa": {
     "marche": "dc_total_4.5|12|moins",
     "cote": 1.28,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.28
    },
@@ -966,9 +871,70 @@
      "marche": "12&total_moins_4.5",
      "cote": 1.28,
      "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
      "empreinte": "fa203b8714704e36a100acd7c87272a19aa3599a60edb46b1aa27aea47829115",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 14,
+   "match": "40jsu3ttkyvejg8600hojr8d0",
+   "competition": "Israël : Coupe de l'Etat 8e Tour",
+   "domicile": "H Kfar Shalem",
+   "exterieur": "Hapoel Afula",
+   "coup_d_envoi_utc": "2026-12-25T12:00:00Z",
+   "marche": "12",
+   "sig": "1328903397983747395279166325955489790",
+   "cote": 1.28,
+   "probabilite": 0.7366,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 13134,
+    "reussite": 0.7366,
+    "wilson": 0.729,
+    "retenus": 12091,
+    "reussite_retenus": 0.741,
+    "borne_haute_retenus": 0.7488,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-11-05",
+      "n": 6046,
+      "reussite": 0.7461
+     },
+     {
+      "du": "2018-11-05",
+      "au": "2026-05-24",
+      "n": 6045,
+      "reussite": 0.736
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "double_chance|12",
+    "cote": 1.28,
+    "prise_le": "2026-12-25T02:17:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.28
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "12",
+     "cote": 1.28,
+     "avis": "TIENT",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "79dbe44bef7f0c55ffc5bc122c94f8b6f083d81581e771fae900bc63ee92c4bd",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -1017,7 +983,7 @@
    "cote_betpawa": {
     "marche": "double_chance|12",
     "cote": 1.28,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.28
    },
@@ -1027,9 +993,9 @@
      "marche": "12",
      "cote": 1.28,
      "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "f3c9f658d42b617bb84b3141bb09ee4b2466c5ada860a2773d3526ad1ac82494",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "d50e26a8c1dc31bed7cf1a69cdc32ff7cf582dede9cbbbbcb86939dca6ffa332",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
@@ -1037,61 +1003,62 @@
   },
   {
    "rang": 16,
-   "match": "5iw3v4ykhqo5rot4lt4yuyl90",
-   "competition": "Égypte : 2. Ligue",
-   "domicile": "Seka El Hadid",
-   "exterieur": "Pharco",
-   "coup_d_envoi_utc": "2026-12-25T12:30:00Z",
-   "marche": "N2",
-   "sig": "1330202106333317415672819288398362623",
-   "cote": 1.29,
-   "probabilite": 0.7366,
-   "moteurs": "Sigma",
+   "match": "73k1zx9e90q23zs278z6mjj84",
+   "competition": "Tunisie : Ligue 1",
+   "domicile": "Stade Tunisien",
+   "exterieur": "Omrane",
+   "coup_d_envoi_utc": "2026-12-25T13:00:00Z",
+   "marche": "1N&total_moins_3.5",
+   "sig": "8602523649",
+   "cote": 1.31,
+   "probabilite": 0.7345,
+   "moteurs": "Verdict",
    "accord": 1,
-   "opposes": 1,
+   "opposes": 0,
    "verdict_contre": false,
    "retenu": true,
    "calibration_marche": {
-    "statut": "suffisante",
-    "n": 2112,
-    "reussite": 0.7614,
-    "wilson": 0.7427,
-    "retenus": 2047,
-    "reussite_retenus": 0.7616,
-    "borne_haute_retenus": 0.7796,
+    "statut": "insuffisante",
+    "n": 37,
+    "reussite": 0.7297,
+    "wilson": 0.5702,
+    "retenus": 33,
+    "reussite_retenus": 0.7576,
+    "borne_haute_retenus": 0.8717,
     "periodes_retenus": [
      {
-      "du": "2011-09-24",
-      "au": "2019-11-02",
-      "n": 1024,
-      "reussite": 0.748
+      "du": "2012-12-08",
+      "au": "2019-04-07",
+      "n": 16,
+      "reussite": 0.75
      },
      {
-      "du": "2019-11-02",
-      "au": "2026-05-24",
-      "n": 1023,
-      "reussite": 0.7752
+      "du": "2019-12-01",
+      "au": "2025-10-25",
+      "n": 17,
+      "reussite": 0.7647
      }
     ],
-    "controle": "réussite des retenus compatible avec la cible"
+    "controle": "pas de suspension possible : 33 retenus réglés, il en faut au moins 100",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
    },
    "cote_betpawa": {
-    "marche": "double_chance|N2",
-    "cote": 1.29,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "marche": "dc_total_3.5|1N|moins",
+    "cote": 1.31,
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
-    "cote_des_moteurs": 1.29
+    "cote_des_moteurs": 1.31
    },
    "entrees": [
     {
-     "moteur": "Sigma",
-     "marche": "double_chance|N2",
-     "cote": 1.29,
-     "avis": "propose",
-     "gele_le": "2026-12-24T04:10:19+00:00",
-     "cote_prise_le": "2026-12-23T15:55:00Z",
-     "empreinte": "f410ffe61a3493e75f4dd4e89cff4ef8c09808a2e67e49f4f6c3ede066489606",
-     "source": "data/sigma/pronostics.json",
+     "moteur": "Verdict",
+     "marche": "1N&total_moins_3.5",
+     "cote": 1.31,
+     "avis": "TIENT",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "e6763845ad36a751c15e05e7fb56e8aa603e81c130dee97829342eb3035a97d3",
+     "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
@@ -1139,7 +1106,7 @@
    "cote_betpawa": {
     "marche": "handicap_-1.5|exterieur",
     "cote": 1.3,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.3
    },
@@ -1149,7 +1116,7 @@
      "marche": "handicap_-1.5|exterieur",
      "cote": 1.3,
      "avis": "propose",
-     "gele_le": "2026-12-24T04:10:19+00:00",
+     "gele_le": "2026-12-25T02:25:55+00:00",
      "cote_prise_le": "2026-12-23T15:55:00Z",
      "empreinte": "dcb49353bca518fb178a9c568df4c1b75395379050ae0536c1816f8714dd1624",
      "source": "data/sigma/pronostics.json",
@@ -1159,6 +1126,150 @@
   },
   {
    "rang": 18,
+   "match": "40afhvwyawtvn9v2r7yaqv3mc",
+   "competition": "Israël : Coupe de l'Etat 8e Tour",
+   "domicile": "H Jerusalem",
+   "exterieur": "Hapoel Haifa",
+   "coup_d_envoi_utc": "2026-12-25T12:00:00Z",
+   "marche": "cage_ext_non",
+   "sig": "2658455991569831745807614120560687104",
+   "cote": 1.3,
+   "probabilite": 0.733,
+   "moteurs": "Sigma+Verdict",
+   "accord": 2,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 10706,
+    "reussite": 0.7325,
+    "wilson": 0.724,
+    "retenus": 9350,
+    "reussite_retenus": 0.7328,
+    "borne_haute_retenus": 0.7417,
+    "periodes_retenus": [
+     {
+      "du": "2011-09-17",
+      "au": "2018-11-03",
+      "n": 4675,
+      "reussite": 0.7363
+     },
+     {
+      "du": "2018-11-03",
+      "au": "2026-05-24",
+      "n": 4675,
+      "reussite": 0.7294
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "cages_inviolees_exterieur|non",
+    "cote": 1.3,
+    "prise_le": "2026-12-25T02:17:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.3
+   },
+   "entrees": [
+    {
+     "moteur": "Sigma",
+     "marche": "cages_inviolees_exterieur|non",
+     "cote": 1.3,
+     "avis": "propose",
+     "gele_le": "2026-12-25T02:25:55+00:00",
+     "cote_prise_le": "2026-12-25T02:17:00Z",
+     "empreinte": "bed897d45f80bdc0bf865f9a33a7581f62ba62ea87386851c0624f756a823eac",
+     "source": "data/sigma/pronostics.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Verdict",
+     "marche": "dom_plus_0.5",
+     "cote": 1.28,
+     "avis": "TIENT",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "8e072f9f6618e8cf5046cb883504114f5c26ab34af8bcc1d69188a1662b54562",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    },
+    {
+     "moteur": "Verdict",
+     "marche": "cage_ext_non",
+     "cote": 1.3,
+     "avis": "TIENT",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "8e072f9f6618e8cf5046cb883504114f5c26ab34af8bcc1d69188a1662b54562",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 19,
+   "match": "9zpzqkawezeqm5fg78jxwaa6s",
+   "competition": "Algérie : Ligue 1",
+   "domicile": "USM Alger",
+   "exterieur": "MC Alger",
+   "coup_d_envoi_utc": "2026-12-25T17:00:00Z",
+   "marche": "dom_moins_1.5",
+   "sig": "4194303",
+   "cote": 1.3,
+   "probabilite": 0.7284,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": true,
+   "calibration_marche": {
+    "statut": "suffisante",
+    "n": 3039,
+    "reussite": 0.7233,
+    "wilson": 0.7071,
+    "retenus": 2465,
+    "reussite_retenus": 0.7367,
+    "borne_haute_retenus": 0.7537,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-21",
+      "au": "2019-11-23",
+      "n": 1232,
+      "reussite": 0.7224
+     },
+     {
+      "du": "2019-11-23",
+      "au": "2026-05-24",
+      "n": 1233,
+      "reussite": 0.751
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_domicile_1.5|moins",
+    "cote": 1.3,
+    "prise_le": "2026-12-25T02:17:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.3
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "dom_moins_1.5",
+     "cote": 1.3,
+     "avis": "RESERVE",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "74068f4987c6683d4e49a67910790ce92216573dd734086ece360ca6ae33bedb",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 20,
    "match": "42nu2kb5oe0jv6x6unok57thw",
    "competition": "Israël : Coupe de l'Etat 8e Tour",
    "domicile": "M. Netanya",
@@ -1201,7 +1312,7 @@
    "cote_betpawa": {
     "marche": "over_under_2.5|plus",
     "cote": 1.32,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.32
    },
@@ -1211,133 +1322,10 @@
      "marche": "over_under_2.5|plus",
      "cote": 1.32,
      "avis": "propose",
-     "gele_le": "2026-12-24T04:10:19+00:00",
+     "gele_le": "2026-12-25T02:25:55+00:00",
      "cote_prise_le": "2026-12-24T02:07:00Z",
      "empreinte": "bfe7e0d4d2fb153919d11c504d88eb59f4135aeecc267ae041781833cb73065b",
      "source": "data/sigma/pronostics.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 19,
-   "match": "2bwbdt4poi1quw1bp0ddjx9n8",
-   "competition": "Bangladesh : Première Ligue",
-   "domicile": "PWD",
-   "exterieur": "Bashundhara",
-   "coup_d_envoi_utc": "2026-12-25T08:30:00Z",
-   "marche": "total_moins_4.5",
-   "sig": "17617985239071",
-   "cote": 1.32,
-   "probabilite": 0.7198,
-   "moteurs": "Verdict",
-   "accord": 1,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "insuffisante",
-    "n": 1561,
-    "reussite": 0.729,
-    "wilson": 0.7064,
-    "retenus": 1276,
-    "reussite_retenus": 0.7343,
-    "borne_haute_retenus": 0.7578,
-    "periodes_retenus": [
-     {
-      "du": "2011-10-15",
-      "au": "2020-02-22",
-      "n": 638,
-      "reussite": 0.7539
-     },
-     {
-      "du": "2020-02-23",
-      "au": "2026-05-19",
-      "n": 638,
-      "reussite": 0.7147
-     }
-    ],
-    "controle": "réussite des retenus compatible avec la cible",
-    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
-   },
-   "cote_betpawa": {
-    "marche": "over_under_4.5|moins",
-    "cote": 1.32,
-    "prise_le": "2026-12-24T04:02:00Z",
-    "source": "data/archive_test/2026-12-25.json.gz",
-    "cote_des_moteurs": 1.32
-   },
-   "entrees": [
-    {
-     "moteur": "Verdict",
-     "marche": "total_moins_4.5",
-     "cote": 1.32,
-     "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "c1639d3a17c268cfea0b215e8b3afbeecd7edcf18a0eb2012d9701e9d10886da",
-     "source": "data/verif_pronostics/page_verif.json",
-     "versions": 1
-    }
-   ]
-  },
-  {
-   "rang": 20,
-   "match": "9zpzqkawezeqm5fg78jxwaa6s",
-   "competition": "Algérie : Ligue 1",
-   "domicile": "USM Alger",
-   "exterieur": "MC Alger",
-   "coup_d_envoi_utc": "2026-12-25T17:00:00Z",
-   "marche": "ext_moins_1.5",
-   "sig": "3896125048710061180958887328618499",
-   "cote": 1.31,
-   "probabilite": 0.7189,
-   "moteurs": "Verdict",
-   "accord": 1,
-   "opposes": 0,
-   "verdict_contre": false,
-   "retenu": true,
-   "calibration_marche": {
-    "statut": "suffisante",
-    "n": 7808,
-    "reussite": 0.7287,
-    "wilson": 0.7188,
-    "retenus": 7088,
-    "reussite_retenus": 0.73,
-    "borne_haute_retenus": 0.7402,
-    "periodes_retenus": [
-     {
-      "du": "2011-09-17",
-      "au": "2018-10-27",
-      "n": 3544,
-      "reussite": 0.7288
-     },
-     {
-      "du": "2018-10-27",
-      "au": "2026-05-31",
-      "n": 3544,
-      "reussite": 0.7311
-     }
-    ],
-    "controle": "réussite des retenus compatible avec la cible"
-   },
-   "cote_betpawa": {
-    "marche": "over_under_exterieur_1.5|moins",
-    "cote": 1.31,
-    "prise_le": "2026-12-24T04:02:00Z",
-    "source": "data/archive_test/2026-12-25.json.gz",
-    "cote_des_moteurs": 1.31
-   },
-   "entrees": [
-    {
-     "moteur": "Verdict",
-     "marche": "ext_moins_1.5",
-     "cote": 1.31,
-     "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
-     "empreinte": "628cd98ce82bb5b12763ae0711d78a49d0421ef3a0f0b1d656c1048d741b480b",
-     "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
     }
    ]
@@ -1386,7 +1374,7 @@
    "cote_betpawa": {
     "marche": "dc_total_3.5|1N|moins",
     "cote": 1.36,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.36
    },
@@ -1396,8 +1384,8 @@
      "marche": "1N&total_moins_3.5",
      "cote": 1.36,
      "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
      "empreinte": "f35771b8c040ef419e8caeefe7bab416a65d722b685c96cb7d9e00f560dcacb6",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1447,7 +1435,7 @@
    "cote_betpawa": {
     "marche": "double_chance|1N",
     "cote": 1.35,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.35
    },
@@ -1457,8 +1445,8 @@
      "marche": "1N",
      "cote": 1.35,
      "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
      "empreinte": "283857a0fd40f114085cda5673b9567faea273f626a07e8efb8fb2c45c4a0dd2",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
@@ -1467,6 +1455,68 @@
   },
   {
    "rang": 23,
+   "match": "2bwbdt4poi1quw1bp0ddjx9n8",
+   "competition": "Bangladesh : Première Ligue",
+   "domicile": "PWD",
+   "exterieur": "Bashundhara",
+   "coup_d_envoi_utc": "2026-12-25T08:30:00Z",
+   "marche": "total_moins_4.5",
+   "sig": "17617985239071",
+   "cote": 1.37,
+   "probabilite": 0.6905,
+   "moteurs": "Verdict",
+   "accord": 1,
+   "opposes": 0,
+   "verdict_contre": false,
+   "retenu": false,
+   "calibration_marche": {
+    "statut": "insuffisante",
+    "n": 1561,
+    "reussite": 0.729,
+    "wilson": 0.7064,
+    "retenus": 1276,
+    "reussite_retenus": 0.7343,
+    "borne_haute_retenus": 0.7578,
+    "periodes_retenus": [
+     {
+      "du": "2011-10-15",
+      "au": "2020-02-22",
+      "n": 638,
+      "reussite": 0.7539
+     },
+     {
+      "du": "2020-02-23",
+      "au": "2026-05-19",
+      "n": 638,
+      "reussite": 0.7147
+     }
+    ],
+    "controle": "réussite des retenus compatible avec la cible",
+    "note": "historique trop court pour mesurer la réussite propre du marché ; ce n'est pas un jugement sur le marché, il reste sélectionnable"
+   },
+   "cote_betpawa": {
+    "marche": "over_under_4.5|moins",
+    "cote": 1.37,
+    "prise_le": "2026-12-25T02:17:00Z",
+    "source": "data/archive_test/2026-12-25.json.gz",
+    "cote_des_moteurs": 1.37
+   },
+   "entrees": [
+    {
+     "moteur": "Verdict",
+     "marche": "total_moins_4.5",
+     "cote": 1.37,
+     "avis": "TIENT",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
+     "empreinte": "573f08c4986ce758d3ebbe46a66877c0abcbecd45a24680fb2cd83a757386902",
+     "source": "data/verif_pronostics/page_verif.json",
+     "versions": 1
+    }
+   ]
+  },
+  {
+   "rang": 24,
    "match": "42efs0zkt0gz9sip4em98e6tw",
    "competition": "Israël : Coupe de l'Etat 8e Tour",
    "domicile": "Kafr Qasim",
@@ -1509,7 +1559,7 @@
    "cote_betpawa": {
     "marche": "over_under_exterieur_2.5|moins",
     "cote": 1.37,
-    "prise_le": "2026-12-24T04:02:00Z",
+    "prise_le": "2026-12-25T02:17:00Z",
     "source": "data/archive_test/2026-12-25.json.gz",
     "cote_des_moteurs": 1.37
    },
@@ -1519,8 +1569,8 @@
      "marche": "ext_moins_2.5",
      "cote": 1.37,
      "avis": "TIENT",
-     "gele_le": "2026-12-24T04:16:52Z",
-     "cote_prise_le": "2026-12-24T04:16:52Z",
+     "gele_le": "2026-12-25T02:31:14Z",
+     "cote_prise_le": "2026-12-25T02:31:14Z",
      "empreinte": "320b4833d9cb05e2287391a74c012f39112da249d57678e922542a8a891fbbef",
      "source": "data/verif_pronostics/page_verif.json",
      "versions": 1
