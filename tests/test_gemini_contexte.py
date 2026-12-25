@@ -116,7 +116,7 @@ def test_sans_chiffre_l_impact_reste_indetermine():
     for impact in ("FAVORABLE", "DÉFAVORABLE"):
         a = P.absences(LISTE[0], ABSENT.format(poste="milieu", stats="non trouvé", impact=impact), {"marche": "1"}, verif_pronostic.CATALOGUE)
         assert a["bilan"] == a["joueurs"][0]["impact_pari"] == "INDÉTERMINÉ" and "aucune statistique" in a["joueurs"][0]["note"]
-    assert P.absences(LISTE[0], "ABSENT | aucun\nBilan des absences : NEUTRE, rien.", None, None) == {"joueurs": [], "bilan": "NEUTRE", "mesure": False, "explication": "rien.", "contradictions": [], "aucun": True}
+    assert P.absences(LISTE[0], "ABSENT | aucun\nBilan des absences : NEUTRE, rien.", None, None) == {"joueurs": [], "bilan": "NEUTRE", "mesure": False, "explication": "rien.", "contradictions": [], "pari_propose": None, "code_final": None, "aucun": True}
 
 
 def test_contradiction_redemandee_puis_marquee_indeterminee():
@@ -155,3 +155,12 @@ def test_recherche_separee_sur_les_joueurs_absents(monkeypatch):
 def test_aucun_absent_ne_donne_pas_de_faux_nom():
     assert P.noms("Pour Lee Man, aucun absent nominatif confirmé (non trouvé). Pour Kowloon City, aucun absent confirmé.", ("Lee Man", "Kowloon City")) == []
     assert P.noms("Pour Lee Man : Jean Dupont (genou) selon WhoScored ; Paul Durand", ("Lee Man", "Kowloon City")) == ["Jean Dupont", "Paul Durand"]
+
+
+def test_les_absents_sont_juges_sur_le_pari_final():
+    v = P.construire_prompt_code([{**LISTE[0], "archetype": {}}])
+    assert v.index("Pari proposé face aux absences") < v.index("\nPari final :") < v.index("\nImpact des absences")
+    bon = DETAIL.replace("Impact des absences :", "Pari proposé face aux absences : DÉFAVORABLE, A perd son buteur.\nPari final : A, pas de match nul\nImpact des absences :")
+    f = juge(bon, ENQUETE)
+    assert f["statut"] == "COMPLET" and (f["absences"]["pari_propose"], f["absences"]["code_final"]) == ("DÉFAVORABLE", "A")
+    assert juge(bon.replace("Pari final : A", "Pari final : R2"), ENQUETE)["manques"] == ["pari final différent du verdict"]

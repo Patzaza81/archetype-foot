@@ -25,7 +25,7 @@ CLASSEMENTS = Path("data/classements_matchs.json")   # place, points, matchs jou
 JOURNAL = DOSSIER / "journal.jsonl"      # en ajout seulement : une ligne par match, écrite avant le coup d'envoi
 TAILLE_LISTE = 3                         # matchs par liste : l'examen de chaque absent demande de la place (essais du 25/12/2026 : à 5, le dernier message était coupé)
 COTE_MIN = 1.23                          # demande de Patrick (24/12/2026) : « une cote jouable au moins 1.23 »
-METHODE = 8                              # 8 = méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
+METHODE = 9                              # 9 = méthode 3 (vrai code, enquête Google, verdicts) + noms des absents, 5 confrontations, effet du style de jeu, importance mesurée de chaque absent (25/12/2026) ; une analyse d'une méthode plus ancienne est refaite avant le coup d'envoi
 ESSAIS_MAX = 3                           # une analyse incomplète est redemandée deux fois au plus
 REFUS = ("AUTH_REQUIRED", "BOT_CHECK", "SIGN_IN_REQUIRED")
 RANG = {"TIENT": 0, "TIENT AVEC RÉSERVE": 1}
@@ -176,10 +176,12 @@ CODE : la règle du code qui explique pourquoi ce pari a été retenu (nom du fi
 DONNÉES : ce que disent les chiffres d'ARCHETYPE donnés dans cette liste, et s'ils confirment vraiment le pari.
 GOOGLE : seulement ce que tu viens de trouver sur Internet, avec les dates.
 Absents : le nom de chaque absent, équipe par équipe. Reprends TOUS les noms de ton enquête. N'écris jamais un nombre d'absents sans donner les noms ; si une source donne seulement un nombre, écris « noms non trouvés ».
-Impact des absences : une ligne par absent qui compte, exactement sous cette forme, sans tableau :
+Pari proposé face aux absences : FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ, puis une phrase : ce que les absents changent pour le pari proposé.
+Pari final : A (le pari proposé est gardé) ou le code du remplacement (R3), puis son nom. C'est le même choix que dans les verdicts.
+Impact des absences : mesuré par rapport au PARI FINAL ci-dessus, jamais par rapport au pari proposé que tu as abandonné. Une ligne par absent qui compte, exactement sous cette forme, sans tableau :
 ABSENT | équipe | joueur | poste | statistiques de la saison | TITULAIRE ou ROTATION ou REMPLAÇANT ou INCONNU | CONFIRMÉE ou INCERTAINE | remplaçant probable et son niveau | impact sur le match | FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ | pourquoi, pour le pari final
 (écris « ABSENT | aucun » si aucun absent important n'est connu)
-Bilan des absences : FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ, puis une phrase qui explique l'effet total sur le pari final.
+Bilan des absences : FAVORABLE ou DÉFAVORABLE ou NEUTRE ou INDÉTERMINÉ, puis une phrase qui nomme le pari final et explique l'effet total des absents sur lui.
 Classement : …
 Forme : …
 Style de jeu : une phrase par équipe sur sa MANIÈRE de jouer (système, pressing haut ou bloc bas, possession ou contre-attaque, jeu direct ou construit, solidité ou fragilité défensive). Le classement, les absents et les résultats ne sont pas un style de jeu.
@@ -232,7 +234,7 @@ def parties(detail: str) -> dict:
     return {"code": m.group(1).strip(), "donnees": m.group(2).strip(), "google": m.group(3).strip()} if m else {}
 
 
-RUBRIQUES = "Absents|Importance des absents|Impact des absences|Bilan des absences|Compositions|Classement|Forme|Style de jeu|Confrontations|Actualités|Effet sur le pari|Pour|Contre|Sources"
+RUBRIQUES = "Absents|Pari proposé face aux absences|Pari final|Importance des absents|Impact des absences|Bilan des absences|Compositions|Classement|Forme|Style de jeu|Confrontations|Actualités|Effet sur le pari|Pour|Contre|Sources"
 NOMBRES = {"deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "plusieurs": 2}
 COMPTE = re.compile(r"(?<!effectif de )(?<!groupe de )(?<!liste de )\b(" + "|".join(NOMBRES) + r"|\d{1,2})\s+(?:autres\s+|principaux\s+)?(?:joueurs?|absents|blessés|forfaits|indisponibles|défenseurs|cadres|titulaires|éléments)\b", re.I)
 SCORE = re.compile(r"(?<![\d/.-])\d{1,2}\s?[-–]\s?\d{1,2}(?![\d/.-]|\s+(?:janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc))", re.I)
@@ -314,6 +316,7 @@ def absences(x: dict, detail: str, final: dict | None, catalogue: dict | None) -
     if bilan in ("FAVORABLE", "DÉFAVORABLE") and bilan not in vus:      # une conclusion doit reposer sur au moins un joueur mesuré
         bilan = "INDÉTERMINÉ"
     return {"joueurs": J, "bilan": bilan, "mesure": any(j["impact_pari"] != "INDÉTERMINÉ" for j in J), "explication": re.sub(r"^\W*\w+\W*", "", texte).strip() or None, "contradictions": contradictions,
+            "pari_propose": impact_lu(rubrique(detail, "Pari proposé face aux absences")), "code_final": (re.match(r"\W*(A|R\d{1,2}|AUCUN)\b", rubrique(detail, "Pari final")) or [None, None])[1],
             "aucun": bool(re.search(r"^\W*ABSENT\s*\|\s*aucun", detail, re.M | re.I))}
 
 
@@ -388,6 +391,8 @@ def juger(x: dict, lu: dict, liens: list[dict], enquete: str | None = None, cata
         imp = absences(x, detail, final, catalogue)
         if not imp["bilan"] or not (imp["joueurs"] or imp["aucun"]) or (imp["aucun"] and not imp["joueurs"] and imp["bilan"] == "DÉFAVORABLE"):
             manques.append("impact des absences")
+        elif imp["code_final"] and imp["code_final"] != (code or "A"):
+            manques.append("pari final différent du verdict")       # les absents auraient été jugés sur un autre pari
         elif imp["contradictions"] and x["essais"] + 1 < ESSAIS_MAX:
             manques.append("absences contredites par le pari")
         s = rubrique(detail, "Style de jeu")
