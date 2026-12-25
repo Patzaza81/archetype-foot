@@ -16,6 +16,7 @@ from pathlib import Path
 DECISIONS = {"CONFIRMER": "RETENU", "AMÉLIORER": "NON RETENU", "REFUSER": "NON RETENU"}
 POINTS = ("STATISTIQUES", "DOMICILE ET EXTÉRIEUR", "CONFRONTATIONS", "ABSENCES", "ACTUALITÉ", "COTE")
 AVIS = ("SOUTIENT", "CONTREDIT", "NEUTRE", "INTROUVABLE")
+REGLE_STABLE = 11                                          # première méthode à règle unique ; les essais antérieurs sont comptés à part
 EXTERNES = ("CONFRONTATIONS", "ABSENCES", "ACTUALITÉ")      # ce que la recherche apporte ; les statistiques sont déjà dans le pronostic initial
 MATCHS_MIN = 4                                             # règle d'ARCHETYPE : moins de 4 matchs = rien à conclure
 MEME_SENS = {"FAVORABLE": "SOUTIENT", "DÉFAVORABLE": "CONTREDIT", "INDÉTERMINÉ": "INTROUVABLE", "INDÉTERMINÉE": "INTROUVABLE"}     # mots que Gemini reprend du bilan des absences
@@ -264,7 +265,8 @@ def bilan(chemin: Path, fiches: list[dict], methode: int) -> dict:
     if neufs:
         with chemin.open("a", encoding="utf-8") as j:
             j.writelines(json.dumps(l, ensure_ascii=False) + "\n" for l in neufs)
-    T = lignes + neufs
+    tout = lignes + neufs
+    T, anciens = [l for l in tout if l["methode"] >= REGLE_STABLE], [l for l in tout if l["methode"] < REGLE_STABLE]
     gagne = lambda p: bool(p) and p["resultat"] == "WIN"
     def compte(L: list[dict], cle: str = "final") -> dict:
         fin = [l for l in L if (l["final"] if cle == "final" else l["gemini"]["pronostic"])]
@@ -273,4 +275,4 @@ def bilan(chemin: Path, fiches: list[dict], methode: int) -> dict:
     R = [l for l in T if l["decision"] == "REFUSER"]
     return {"methode": methode, "total": compte(T), **{d: compte([l for l in T if l["decision"] == d]) for d in DECISIONS},
             "refus": {"justifies": sum(not gagne(l["initial"]) for l in R), "a_tort": sum(gagne(l["initial"]) for l in R)},
-            "gemini_seul": compte([l for l in T if l["gemini"]["decision"]], "gemini")}
+            "avant_regle_stable": compte(anciens), "gemini_seul": compte([l for l in T if l["gemini"]["decision"]], "gemini")}

@@ -18,6 +18,8 @@ def relire(f: dict, x: dict, bilans: dict, catalogue: dict) -> dict:
         return f
     H = [tuple(h) for h in f.get("confrontations") or []]
     decision, final, confiance, raison = A.decider({**x, "pari": f["pari"]}, f["audit"], A.meilleur_marche({**x, "pari": f["pari"]}, bilans, H, catalogue))
+    autres = " ".join(f"{p['passages'][k][0]}/{p['passages'][k][1]}" for p in [f["pari"], *x["remplacements"]] if p.get("passages") for k in ("dom", "ext"))
+    f = {**f, "erreurs": A.chiffres_faux((f.get("origines") or {}).get("donnees", ""), f.get("dossier") or "", autres), "promesses": A.promesses(f.get("analyse"))}
     return {**{k: v for k, v in f.items() if k != "deuxieme_lecture"}, "decision": decision, "pronostic": {k: v for k, v in final.items() if k != "verdict"} if final else None, "confiance": confiance, "raison": raison, "verdict": A.DECISIONS[decision]}
 
 

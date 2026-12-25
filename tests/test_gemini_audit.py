@@ -134,11 +134,11 @@ def test_bilan_compare_initial_et_final_une_seule_fois(tmp_path):
     f = lambda i, d, a, b, t="2026-12-25T14:00:00": {"match_id": i, "coup_d_envoi_utc": "2026-12-25T15:00:00Z", "analyse_le": t, "decision": d, "methode": 11, "statut": "COMPLET", "score": [1, 0], "pari": {"marche": "12", "cote": 1.3, "resultat": a},
                                 "pronostic": {"marche": "1", "cote": 1.5, "resultat": b} if b else None, "avis_gemini": {"decision": "REFUSER", "pronostic": None}}
     F, c = [f("1", "CONFIRMER", "WIN", "WIN"), f("2", "AMÉLIORER", "LOSS", "WIN"), f("3", "REFUSER", "LOSS", None), f("6", "REFUSER", "WIN", None), {**f("4", "CONFIRMER", "WIN", "WIN"), "statut": "INCOMPLET"},
-            f("5", "CONFIRMER", "WIN", "WIN", "2026-12-25T15:30:00")], tmp_path / "b.jsonl"          # 5 : analysé après le coup d'envoi, jamais compté
+            f("5", "CONFIRMER", "WIN", "WIN", "2026-12-25T15:30:00"), {**f("7", "CONFIRMER", "WIN", "WIN"), "methode": 10}], tmp_path / "b.jsonl"          # 5 : analysé après le coup d'envoi, jamais compté
     for _ in (1, 2):
         b = A.bilan(c, F, 11)
-        assert b["total"] == {"matchs": 4, "initiaux_gagnes": 2, "finaux": 2, "finaux_gagnes": 2} and b["refus"] == {"justifies": 1, "a_tort": 1} and b["gemini_seul"]["finaux"] == 0
-    assert len(c.read_text().splitlines()) == 4
+        assert b["total"] == {"matchs": 4, "initiaux_gagnes": 2, "finaux": 2, "finaux_gagnes": 2} and b["refus"] == {"justifies": 1, "a_tort": 1} and b["gemini_seul"]["finaux"] == 0 and b["avant_regle_stable"]["matchs"] == 1
+    assert len(c.read_text().splitlines()) == 5
 
 
 def test_archive_complete_en_ajout_seulement(tmp_path):

@@ -76,3 +76,22 @@ ARCHETYPE produit le pronostic à partir de ses règles ; Gemini examine les pre
 6. **Évaluation** : `data/gemini_pronostics/bilan.jsonl` garde, une fois par match terminé, le résultat du pronostic initial et du pronostic final, par décision. Pour les refusés, on regarde si le pronostic initial aurait gagné.
 
 Essai du 25/12/2026 sur les 71 matchs de référence encore à venir (2 déjà commencés, exclus) : 66 audits complets, 5 à redemander. Confirmés 42 (fréquence réelle moyenne du pronostic initial 78 %), améliorés 7 (64 %), refusés 17 (58 %). Paris finaux solides : 40 sur 49, aucun remplacement moins bon que l'initial. Aucune fraction fausse repérée ; aucune décision contraire à son audit parmi les audits complets. Sur 19 matchs refaits, 8 ont changé de décision : l'avis de Gemini n'est pas stable. Aucun match audité n'est encore terminé dans les données : le taux de réussite initial / final reste à mesurer.
+
+## Méthode 11 : une décision stable (demandes de Patrick, 25/12/2026, PR #259 non validée)
+
+**Constat.** Sur 883 pronostics Catégories gelés avant match (25/11 au 24/12/2026), le pronostic initial réussit à 73,6 %, que sa fréquence passée soit basse (moins de 55 % : 38 sur 50) ou haute (plus de 85 % : 114 sur 161). Le remplacer par un marché du même match plus souvent passé fait baisser la réussite : 79 sur 108 avant, 69 sur 108 après. Refuser ou remplacer sur la seule fréquence n'est donc pas justifié.
+
+**Règle unique** (`gemini_audit.decider`) : Gemini apporte les preuves, la règle décide, la cote n'y entre pas.
+- Le pronostic initial est gardé, sauf si la majorité des trois points de la recherche (confrontations, absences, actualité) le contredit et qu'aucun ne le soutient. Moins de 4 matchs au même lieu : refusé.
+- **Confrontations** : comptées par Python à partir des scores trouvés (4 au moins). **Absences** : seulement les titulaires, absents confirmés, avec statistiques, dont le nom figure dans une source ouverte par Python. **Actualité** : fait daté et sourcé.
+- **Améliorer** (`meilleur_marche`) : verdict TIENT, meilleur sur les mêmes matchs réels des deux équipes, bilan réel du marché supérieur au-delà de deux écarts types, confrontations pas contraires. Sinon : refusé, sans remplacement.
+- Un refus ou une amélioration doit être confirmé par une deuxième lecture des mêmes preuves ; sinon le pronostic initial est gardé.
+- L'avis brut de Gemini est gardé à part et mesuré lui aussi.
+
+**Mêmes données, même décision** : un audit complet n'est jamais refait ; un audit incomplet réutilise l'enquête déjà gardée (`preuves`). Mesure : `--rejeu N` (`stabilite.json`).
+
+**Tout est gardé** : `audits/AAAA-MM-JJ.jsonl.gz`, en ajout seulement (dossier, enquête, réponse, sources et leur état, pronostic initial et final, avis de Gemini, version du service Gemini, version du code, analyses incomplètes, rejeux, relectures). `journal.jsonl` ne garde que l'essentiel. Google n'affiche pas le nom du modèle en mode invité : on garde la version du service web.
+
+**Après les vrais résultats** : `bilan.jsonl` compare initial, final et avis de Gemini seul, une fois par match, seulement si l'audit était fini avant le coup d'envoi ; un refus est « à raison » ou « à tort ». Les essais d'avant la règle stable sont comptés à part.
+
+**Mesure du 25/12/2026** : 68 matchs, 68 audits complets (3 autres matchs avaient commencé et gardent leur audit précédent). Confirmés 61, amélioré 1, refusés 6. Mêmes preuves données deux fois à Gemini (66 matchs) : son avis change 15 fois, la décision de la règle 1 fois, et ce cas est couvert par la deuxième lecture. Absents retrouvés dans une source ouverte : 254 sur 265. Aucune adresse citée introuvable (404) ; 625 refusent la lecture automatique (403).
