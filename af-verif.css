@@ -37,3 +37,13 @@
 .vf-cat-chip .om-badge{margin-left:2px}
 .theme-nuit .vf-cat-chip{background:#16302E;color:#CFF1EC}
 .theme-nuit .vf-cat-cote{color:#7FE3D6}
+
+/* Analyse contextuelle (26/12/2026) : un seul bloc fermé au-dessus des onglets ; ouvert, un match par ligne */
+.vf-ctx{border:1px solid rgba(8,127,120,.2);border-radius:16px;background:#fff;padding:0 14px}
+.vf-ctx>summary{cursor:pointer;padding:13px 0;font:700 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#174743}
+.vf-ctx>summary small{display:block;margin-top:3px;font-size:12px;font-weight:500;opacity:.75}
+.vf-ctx[open]{padding-bottom:12px}
+.vf-ctx .om-dm-eq{margin-top:8px;overflow-x:auto}
+.vf-ctx .om-dm-eq summary{cursor:pointer;padding-bottom:6px;line-height:1.4}
+.theme-nuit .vf-ctx{background:#1B1D22;border-color:rgba(21,152,141,.3)}
+.theme-nuit .vf-ctx>summary{color:#CFE9E5}
