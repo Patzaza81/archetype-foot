@@ -134,7 +134,7 @@ function pmChips(f, fin) {
   return `<div class="vf-cat-marches" role="list" aria-label="Pari du match">${(f.paris || []).map((p) => {
     const g = p.resultat ? p.resultat === "WIN" : null;
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
-    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(p.libelle)}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${p.scenario ? `Scénario ${ptE(p.scenario)} ${ptPct((p.historique || [])[1] ? p.historique[0] / p.historique[1] : null)}` : `${ptE(p.source)} ${ptPct((p.bilan_source || {}).reussite)}`}</span>${badge}</span>`;
+    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(p.libelle)}</span><span class="vf-cat-cote"><span class="pm-cote">Cote <span class="pm-n">${fr(p.cote)}</span></span><span class="pm-sep"> · </span><span class="pm-source">${p.scenario ? `Scénario ${ptE(p.scenario)} ${ptPct((p.historique || [])[1] ? p.historique[0] / p.historique[1] : null)}` : `${ptE(p.source)} ${ptPct((p.bilan_source || {}).reussite)}`}</span></span>${badge}</span>`;
   }).join("")}</div>`;
 }
 function pmCle(f) {              // la phrase clé visible sans déplier : ce que disent les deux équipes à leur lieu
