@@ -26,3 +26,14 @@ Police Inter hébergée sur le site (`fonts/`, licence OFL), repli sur la police
 6. Nouvelle page : `af-barre.css`, `af-classement.css`, puis `af-design.css` ; `af-classement.js`, puis `af-design.js` ; classe `af-ds`.
 
 Contrôles : `tests/test_design_system.py`.
+
+## Le duel (Patrick, 28/12/2026 : direction 3, calendrier de la 2)
+
+Identité visuelle du site. Trois conditions de Patrick : le duel est l'identité principale (turquoise / bleu nuit, cote dorée) ; le Journal garde le calendrier de la proposition 2 ; **la lisibilité passe avant l'effet** (équipes, pronostic et cote visibles tout de suite, même sur iPhone 8 Plus).
+
+- Couleurs : `--du-dom` (équipe qui reçoit), `--du-ext` (équipe qui se déplace), `--du-coupe` (l'affiche), `--du-or` (la pièce). Tout est à la fin de `af-design.css`.
+- Carte de match : affiche en deux camps, puis championnat et heure (ou score), le pari, sa preuve, et enfin le classement avec l'écart de points. C'est le HTML des moteurs, mis en forme seulement.
+- Pièce d'or sur la coupure : seulement quand la carte propose UN pari. Plusieurs paris : chaque cote reste à côté du sien, en or, pour ne jamais laisser un doute.
+- Une pièce ne contient qu'une cote ou un taux de réussite. Elle ne reçoit pas le toucher : toute l'affiche ouvre la carte.
+- `af-duel.js` (lecture seule) : grands duels de l'accueil (`data/selector/classements/`, pronostics retenus pas encore commencés, ordre du Selector) et d'Analyse Verdict (Best sélection, choix fait par la page) ; calendrier du Journal (`data/selector/bilan.json`, paris enregistrés avant le coup d'envoi). Le reste du Journal (marchés, observatoire, équipes, opportunités, méthode) est inchangé. Un marché inconnu garde son nom d'origine.
+- Barre du bas (moins de 900 px) : faite par `af-design.js` avec les liens de `.af-nav`. Une page ajoutée au menu apparaît donc d'elle-même dans la feuille « Tous les moteurs ». Au-dessus de 900 px, le menu du haut reste.

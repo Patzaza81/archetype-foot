@@ -43,7 +43,7 @@ def test_liens_de_la_barre_vers_des_pages_existantes(page):
 # les scripts métier (V2, V3, Journal, panier). Aucun script métier ne change, ni d'ordre ni de nom.
 PRESENTATION_AUTORISEE = {
     "pronostics_v3.html": ["drapeaux.js", "af-drapeaux-cartes.js", "af-date-navigation.js", "meilleures_selections.js", "af-repli-carte.js", "af-classement.js", "af-design.js"],
-    "journal.html": ["drapeaux.js", "af-drapeaux-cartes.js", "af-repli-carte.js", "af-classement.js", "af-design.js"],
+    "journal.html": ["drapeaux.js", "af-drapeaux-cartes.js", "af-repli-carte.js", "af-classement.js", "af-duel.js", "af-design.js"],
     "panier.html": ["drapeaux.js", "af-drapeaux-cartes.js", "af-classement.js", "af-design.js"],
 }
 

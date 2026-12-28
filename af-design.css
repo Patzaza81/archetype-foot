@@ -361,3 +361,194 @@ body.af-ds.af-v3 .ax-carte.ax-replie:active{transform:scale(.985)}
 /* Filtres de Pat sélection et Trident : mêmes couleurs que partout, de jour comme de nuit */
 body.af-ds:is(.theme-nuit,.af-fond) .ds-rangee .om-onglet:not(.om-onglet-actif){border-color:transparent;background:var(--ds-creux);color:var(--ds-texte)}
 body.af-ds:is(.theme-nuit,.af-fond) .ds-rangee .om-onglet.om-onglet-actif{border-color:transparent;background:var(--ds-plein);color:#fff}
+
+/* ═══════════════ LE DUEL (28/12/2026) — identité visuelle du site ═══════════════
+   Deux camps, turquoise à domicile et bleu nuit à l'extérieur ; la cote en pièce d'or sur la coupure. La lisibilité passe avant l'effet. */
+body.af-ds{--du-dom:#0F766E;--du-ext:#14283F;--du-coupe:linear-gradient(115deg,var(--du-dom) calc(50% - .5px),var(--du-ext) calc(50% + .5px));--du-or:radial-gradient(circle at 32% 26%,#F8E2AE,#E2B65E 46%,#C8963A);--du-encre-or:#2B1D00}
+body.af-ds.theme-nuit{--ds-fond:#070F1A;--ds-carte:#101F31;--ds-creux:#1B2F46;--ds-teinte:#123540;--ds-verre:rgba(7,15,26,.92);--du-dom:#0E6A63;--du-ext:#1F3D5F}
+body.af-ds :is(.ds-piece,.ax-carte .vf-cat-marches>.vf-cat-chip:only-child .pm-cote,.ax-carte .om-corps:not(:has(.vf-cat-marches))>.vf-famille:first-child>.vf-pari:nth-child(2) .om-cote,.mp-pari-fort .mp-cote,.sx-carte .sx-cote,.tn-ticket-tete .odds,.ac .ticket .cote){
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:50%;background:var(--du-or);color:var(--du-encre-or);font-weight:800;line-height:1;letter-spacing:-.045em;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 4px rgba(255,255,255,.16),0 6px 16px rgba(7,15,26,.32)}
+
+/* Carte de match : les deux camps en haut */
+body.af-ds.af-v3 .ax-carte:not(.jr-bloc){position:relative;padding:0;overflow:hidden;border:0;box-shadow:var(--ds-ombre)}
+body.af-ds.af-v3 .ax-liste-matchs{gap:14px}
+body.af-ds:is(.af-v3,.af-journal) .ax-carte .ax-match,body.af-ds:is(.af-v3,.af-journal) .ax-carte.ax-replie .ax-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(112px,auto) auto;grid-template-areas:"dom ext" "compet heure";gap:0;padding:0;background:none}
+body.af-ds:is(.af-v3,.af-journal) .ax-carte .ax-ligne-match{display:contents}
+body.af-ds:is(.af-v3,.af-journal) .ax-carte .ax-match::before{content:"";place-self:stretch;grid-area:1/1/2/3;background:var(--du-coupe)}
+body.af-ds:is(.af-v3,.af-journal) .ax-carte .ax-equipe,body.af-ds:is(.af-v3,.af-journal) .ax-carte.ax-replie .ax-equipe{position:relative;grid-area:dom;align-self:center;min-width:0;padding:10px 38px 10px 16px;color:#fff;font-size:1.125rem;font-weight:750;line-height:1.1;letter-spacing:-.03em;text-align:left;overflow-wrap:anywhere}
+body.af-ds:is(.af-v3,.af-journal) .ax-carte .ax-equipe.ax-ext,body.af-ds:is(.af-v3,.af-journal) .ax-carte.ax-replie .ax-equipe.ax-ext{grid-area:ext;padding:10px 16px 10px 38px;text-align:right}
+body.af-ds:is(.af-v3,.af-journal) .ax-carte .ax-horaire{grid-area:heure;display:flex;align-items:baseline;justify-content:flex-end;gap:7px;padding:11px 16px 0 6px;text-align:right}
+body.af-ds:is(.af-v3,.af-journal) .ax-carte .ax-horaire strong{order:2;font-size:1.0625rem;font-weight:750;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.af-ds:is(.af-v3,.af-journal) .ax-carte .ax-horaire span{font-size:.8125rem;white-space:nowrap}
+body.af-ds:is(.af-v3,.af-journal) .ax-carte .ax-match-bas{grid-area:compet;display:block;min-width:0;margin:0;padding:11px 0 0 16px;border:0}
+body.af-ds:is(.af-v3,.af-journal) .ax-carte .ax-competition{margin:0;font-size:.8125rem;line-height:1.35;text-align:left}
+
+/* Le pari vient juste après l'affiche, le classement ensuite (ordre visuel seulement) */
+body.af-ds.af-v3 .ax-carte:not(.jr-bloc){display:flex;flex-direction:column}
+body.af-ds.af-v3 .ax-carte.ax-replie:has(>.om-corps)>.afc{order:1;margin:0 16px 12px;border-bottom:0;padding-bottom:0}
+body.af-ds.af-v3 .ax-carte>.ax-details{order:2}
+
+/* La cote, sur la coupure */
+body.af-ds .ax-carte :is(.om-corps,.vf-cat-marches,.vf-cat-chip,.vf-famille,.vf-pari,.vf-pari .om-ligne,.vf-droite,.mp-pari-fort,.mp-pari-droite){position:static}
+body.af-ds .ax-carte :is(.vf-cat-marches>.vf-cat-chip:only-child .pm-cote,.om-corps:not(:has(.vf-cat-marches))>.vf-famille:first-child>.vf-pari:nth-child(2) .om-cote,.mp-pari-fort .mp-cote){position:absolute;pointer-events:none;z-index:2;top:23px;left:50%;width:66px;height:66px;margin:0 0 0 -33px;padding:0;border:0;font-size:.6875rem}
+body.af-ds .ax-carte :is(.vf-cat-marches>.vf-cat-chip:only-child .pm-n,.om-corps:not(:has(.vf-cat-marches))>.vf-famille:first-child>.vf-pari:nth-child(2) .om-cote .pm-n){font-size:1.3125rem;font-weight:800;line-height:1;letter-spacing:-.05em;color:inherit}
+body.af-ds.af-v3 .ax-carte .om-corps .mp-pari-fort .mp-pari-droite .mp-cote{font-size:1.3125rem;font-weight:800}
+body.af-ds .ax-carte .mp-pari-fort .mp-cote::before{content:"Cote";font-size:.6875rem;font-weight:500;letter-spacing:0}
+body.af-ds .ax-carte .vf-cat-chip:only-child :is(.vf-cat-nom,.pm-source:not(:empty)){display:block}
+body.af-ds .ax-carte .vf-cat-chip:only-child .pm-source{margin-top:3px;font-size:.8125rem}
+/* Plusieurs paris : chaque cote reste à côté du sien, en or */
+body.af-ds .ax-carte :is(.vf-cat-chip:not(:only-child) .pm-n,.vf-pari .om-cote .pm-n){padding:3px 9px;border-radius:99px;background:var(--du-or);color:var(--du-encre-or);font-size:1.125rem;font-weight:800;line-height:1.2;letter-spacing:-.03em}
+body.af-ds .ax-carte .om-corps:not(:has(.vf-cat-marches))>.vf-famille:first-child>.vf-pari:nth-child(2) .om-cote .pm-n{padding:0;background:none}
+
+/* Le pari, juste sous l'affiche */
+body.af-ds .ax-carte .om-corps{padding:9px 16px 13px}
+body.af-ds .ax-carte .vf-cat-marches{gap:8px;margin:0 0 8px}
+body.af-ds .ax-carte .vf-cat-chip:only-child{display:block;padding:0;border-radius:0;background:none}
+body.af-ds .ax-carte .vf-cat-nom,body.af-ds .ax-carte .mp-pari-nom{font-size:1.25rem;font-weight:800;line-height:1.18;letter-spacing:-.03em}
+body.af-ds .ax-carte.ax-replie .om-corps:not(:has(.vf-cat-marches))>.vf-famille:first-child>.vf-pari .om-ligne{padding:0;border:0;background:none}
+body.af-ds .ax-carte .om-corps:not(:has(.vf-cat-marches))>.vf-famille:first-child>.vf-pari:nth-child(2) .om-ligne>span:first-child{font-size:1.25rem;font-weight:800;line-height:1.18;letter-spacing:-.03em}
+body.af-ds .ax-carte .om-sous{letter-spacing:0}
+body.af-ds .ax-carte.ax-replie .om-corps:not(:has(.vf-cat-marches))>.vf-famille:first-child>.om-bloc-titre{margin:0 0 2px;padding:0;border:0}
+body.af-ds .ax-carte .mp-pari-fort{padding:0;border:0;background:none}
+body.af-ds .ax-carte .afc{margin:10px 16px 0;padding:9px 0}
+
+/* Selector : même affiche */
+body.af-ds .sx-carte{position:relative;display:flex;flex-direction:column;gap:0;padding:0;border:0;overflow:hidden}
+body.af-ds .sx-carte .sx-carte-tete{height:46px;margin:0;padding:0 14px;flex-wrap:nowrap}
+body.af-ds .sx-carte .sx-compet{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.af-ds .sx-carte .sx-affiche{display:block;margin:0;padding:0}
+body.af-ds .sx-carte .sx-equipes{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:112px;margin:0;background:var(--du-coupe);color:#fff}
+body.af-ds .sx-carte .sx-equipes b{min-width:0;padding:10px 38px 10px 16px;color:#fff;font-size:1.125rem;font-weight:750;line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+body.af-ds .sx-carte .sx-equipes b:last-child{padding:10px 16px 10px 38px;text-align:right}
+body.af-ds .sx-carte .sx-contre{display:none}
+body.af-ds .sx-carte .sx-heure{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:8px;margin:0;padding:12px 16px 0;text-align:center}
+body.af-ds .sx-carte .sx-heure b{font-size:1.125rem;font-weight:750;letter-spacing:-.02em}
+body.af-ds .sx-carte .sx-pari{position:static;display:block;margin:4px 16px 0;padding:0;border:0;background:none;text-align:center}
+body.af-ds .sx-carte .sx-pari-texte{font-size:1.25rem;font-weight:800;line-height:1.18;letter-spacing:-.03em;color:var(--ds-texte)}
+body.af-ds .sx-carte .sx-cote{position:absolute;pointer-events:none;z-index:2;top:69px;left:50%;width:66px;height:66px;margin:0 0 0 -33px;padding:0;font-size:1.3125rem}
+body.af-ds .sx-carte :is(.sx-cote,.sx-cote *){color:var(--du-encre-or)}
+body.af-ds .sx-carte .sx-cote small{font-size:.6875rem;font-weight:500;letter-spacing:0;text-transform:none}
+body.af-ds .sx-carte>:is(.sx-chance,.sx-moteurs,.sx-histo,.sx-sans-histo){margin:12px 16px 0}
+body.af-ds .sx-carte>:last-child{margin-bottom:14px}
+
+body.af-ds .sx-carte::before{display:none}
+body.af-ds .sx-carte .sx-rang{background:var(--du-or);color:var(--du-encre-or)}
+body.af-ds .sx-carte .afc{order:3;margin:12px 16px 0;padding:9px 0;border-radius:0;border-block:1px solid var(--ds-ligne);background:none;color:var(--ds-texte)}
+
+/* V3 : un pari par rang, chacun avec sa cote en or */
+body.af-ds.af-v3 .ax-carte .ax-resume-cote strong{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--du-or);color:var(--du-encre-or);font-size:1.375rem;font-weight:800;line-height:1.15;letter-spacing:-.04em}
+
+/* Grand duel : accueil et Analyse Verdict, on passe de l'un à l'autre du pouce */
+body.af-ds .du-zone{margin:0 0 26px}
+body.af-ds .du-zone:has(.du-vide){min-height:120px}
+body.af-ds .du-vide{padding:28px 2px;color:var(--ds-doux)}
+body.af-ds .du-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 2px 10px}
+body.af-ds .du-tete h2{margin:0;font-size:1.375rem;font-weight:800;line-height:1.12;letter-spacing:-.035em;color:var(--ds-texte)}
+body.af-ds .du-tete :is(a,button){flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ds-accent);font-size:.9375rem;font-weight:650;text-decoration:none;cursor:pointer}
+body.af-ds .du-pile{display:flex;gap:12px;margin:0 -14px;padding:0 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.af-ds .du-pile::-webkit-scrollbar{display:none}
+body.af-ds .du-duel{position:relative;flex:0 0 calc(100% - 16px);display:grid;grid-template-rows:188px 188px auto;border-radius:30px;overflow:hidden;background:var(--ds-carte);scroll-snap-align:start}
+body.af-ds .du-camp{position:relative;padding:20px;color:#fff}
+body.af-ds .du-dom{z-index:1;background:var(--du-dom);clip-path:polygon(0 0,100% 0,100% calc(100% - 62px),0 100%)}
+body.af-ds .du-ext{display:flex;flex-direction:column;justify-content:flex-end;height:250px;margin-top:-62px;background:var(--du-ext);text-align:right}
+body.af-ds .du-camp h3{margin:0;font-size:2.75rem;font-weight:850;line-height:.96;letter-spacing:-.055em;overflow-wrap:anywhere;text-wrap:balance;color:#fff}
+body.af-ds .du-dom h3{padding-right:62px}
+body.af-ds .du-long h3{font-size:2.0625rem}
+body.af-ds .du-camp p{margin:7px 0 0;font-size:.9375rem;color:#EAF6F4}
+body.af-ds .du-ext p{margin:0 0 7px;color:#CBD8E6}
+body.af-ds .du-quand{position:absolute;top:20px;right:20px;font-size:1.125rem;font-weight:750;font-variant-numeric:tabular-nums}
+body.af-ds .du-scores{display:flex;gap:5px;margin-top:11px}
+body.af-ds .du-ext .du-scores{justify-content:flex-end;margin:0 0 11px}
+body.af-ds .du-scores i{display:grid;place-items:center;min-width:36px;height:26px;padding:0 5px;border-radius:8px;background:rgba(7,15,26,.24);font-style:normal;font-size:.8125rem;font-weight:650;font-variant-numeric:tabular-nums}
+body.af-ds .du-ext .du-scores i{background:rgba(255,255,255,.14)}
+body.af-ds .du-scores .v{background:#fff!important;color:#14283F}
+body.af-ds .du-piece{position:absolute;z-index:3;top:109px;right:20px;width:96px;height:96px;font-size:2rem}
+body.af-ds .du-piece small{font-size:.75rem;font-weight:500;letter-spacing:0}
+body.af-ds .du-pari{padding:16px 20px 18px;text-align:center}
+body.af-ds .du-pari b{display:block;font-size:1.375rem;font-weight:800;line-height:1.15;letter-spacing:-.035em}
+body.af-ds .du-pari :is(span,small){display:block;margin-top:6px;font-size:.9375rem;line-height:1.4;color:var(--ds-doux);text-wrap:balance}
+body.af-ds .du-pari span:empty{display:none}
+body.af-ds .du-pari small{font-size:.8125rem}
+body.af-ds .du-points{display:flex;justify-content:center}
+body.af-ds .du-points button{width:44px;height:44px;margin:0 -8px;padding:0;border:0;background:none;cursor:pointer}
+body.af-ds .du-points button::before{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:9px;background:var(--ds-doux);opacity:.5}
+body.af-ds .du-points button[aria-current]::before{width:22px;opacity:1;background:var(--ds-accent)}
+
+/* Tickets : une chaîne de duels, la cote totale en pièce */
+body.af-ds .tn-ticket{margin:14px 0 0;padding:4px 14px;border:0;border-radius:18px;background:var(--ds-fond)}
+body.af-ds .tn-ticket-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;font-size:1.125rem;font-weight:800;letter-spacing:-.03em}
+body.af-ds .tn-ticket-tete .odds{flex:none;width:72px;height:72px;font-size:.6875rem;color:var(--du-encre-or)}
+body.af-ds .tn-ticket-tete .pm-n{font-size:1.4375rem}
+body.af-ds .tn-leg{position:relative;padding:12px 0 12px 28px;border-top:1px solid var(--ds-ligne)}
+body.af-ds .ac .selections .sel{position:relative}
+body.af-ds .tn-leg::before{content:"";position:absolute;left:0;top:15px;width:16px;height:16px;border-radius:50%;background:var(--du-coupe)}
+body.af-ds .tn-leg:not(:last-child)::after{content:"";position:absolute;left:7px;top:35px;bottom:-11px;width:2px;background:var(--ds-ligne)}
+body.af-ds .ac .ticket .cote{flex:none;width:76px;height:76px;min-width:0;padding:0}
+body.af-ds .ac .ticket .cote :is(b,small){color:inherit}
+body.af-ds .ac .ticket .cote small{max-width:50px;font-size:.6875rem;line-height:1;letter-spacing:0}
+body.af-ds .ac .ticket .cote b{font-size:1.4375rem;font-weight:800;line-height:1.1}
+body.af-ds :is(.ac .cote-sel,.tn-leg .odds){font-weight:800;letter-spacing:-.03em;color:var(--ds-or-texte)}
+
+/* Journal : gagnés contre perdus, puis le calendrier */
+body.af-ds .du-total{position:relative;height:250px;margin:10px 0 12px;border-radius:24px;overflow:hidden;background:var(--du-ext);color:#fff}
+body.af-ds .du-total::before{content:"";position:absolute;inset:0;background:var(--du-dom);clip-path:polygon(0 0,100% 0,100% calc(var(--p)*1% - 20px),0 calc(var(--p)*1% + 20px))}
+body.af-ds .du-total>div{position:absolute;left:18px}
+body.af-ds .du-total b{display:block;font-weight:850;line-height:.88;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+body.af-ds .du-total span{font-size:.9375rem;font-weight:650}
+body.af-ds .du-gagnes{top:20px}
+body.af-ds .du-gagnes b{margin-bottom:8px;font-size:5.25rem}
+body.af-ds .du-perdus{bottom:12px;display:flex;align-items:baseline;gap:8px}
+body.af-ds .du-perdus b{font-size:1.75rem;letter-spacing:-.04em}
+body.af-ds .du-total .ds-piece{position:absolute;right:16px;top:calc(var(--p)*1%);width:94px;height:94px;margin-top:-58px;font-size:1.4375rem;font-weight:800}
+body.af-ds .du-cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+body.af-ds .du-cal button{min-height:74px;padding:9px 4px 8px 8px;border:0;border-radius:14px;background:color-mix(in srgb,var(--du-dom) calc(var(--f)*1%),var(--ds-creux));color:var(--ds-texte);text-align:left;cursor:pointer}
+body.af-ds.theme-nuit .du-cal button{background:color-mix(in srgb,#1FA092 calc(var(--f)*1%),var(--ds-creux))}
+body.af-ds .du-cal :is(span,small){display:block;font-size:.75rem;line-height:1.3;white-space:nowrap}
+body.af-ds .du-cal b{display:block;font-size:1.125rem;font-weight:800;line-height:1.25;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+body.af-ds .du-cal button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ds-or)}
+body.af-ds .du-res h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:22px 0 4px;font-size:1.0625rem;font-weight:750;letter-spacing:-.02em}
+body.af-ds .du-res h3 small{font-size:.8125rem;font-weight:500;letter-spacing:0;color:var(--ds-doux)}
+body.af-ds .du-fini{display:grid;grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr);align-items:center;padding:11px 0;border-bottom:1px solid var(--ds-ligne);font-size:.9375rem;font-weight:650;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+body.af-ds .du-fini>span:nth-child(3){text-align:right}
+body.af-ds .du-fini strong{justify-self:center;padding:6px 9px;border-radius:11px;background:var(--du-dom);color:#fff;font-size:1.0625rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.af-ds .du-non strong{background:none;color:var(--ds-texte);box-shadow:inset 0 0 0 2px var(--ds-perdu)}
+body.af-ds .du-fini small{grid-column:1/-1;margin-top:5px;text-align:center;font-size:.8125rem;font-weight:400;letter-spacing:0;color:var(--ds-doux)}
+body.af-ds .du-fini small b{color:var(--ds-gagne)}
+body.af-ds .du-non small b{color:var(--ds-perdu)}
+body.af-ds .du-plus{display:block;width:100%;min-height:46px;margin-top:10px;border:0;border-radius:14px;background:var(--ds-creux);color:var(--ds-texte);font-size:.9375rem;font-weight:650;cursor:pointer}
+
+/* Barre du bas : la pièce du centre mène à Analyse Verdict */
+body.af-ds .ds-bas,body.af-ds .ds-feuille:not([open]){display:none}
+@media(max-width:899px){
+  body.af-ds:has(.ds-bas){padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  body.af-ds .af-nav{display:none}
+  body.af-ds .af-barre-in{flex-wrap:nowrap;justify-content:space-between;padding-block:4px}
+  body.af-ds .ds-bas{position:fixed;inset:auto 0 0;z-index:60;display:grid;grid-template-columns:1fr 1fr 88px 1fr 1fr;height:calc(70px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-radius:24px 24px 0 0;background:var(--ds-carte);box-shadow:0 -6px 26px rgba(7,15,26,.14)}
+  body.af-ds.theme-nuit .ds-bas{background:#14283F}
+  body.af-ds .ds-bas :is(a,button){display:grid;place-items:center;align-content:center;gap:3px;min-width:0;padding:0;border:0;background:none;color:var(--ds-doux);font-size:.75rem;font-weight:650;letter-spacing:-.01em;text-decoration:none;cursor:pointer}
+  body.af-ds .ds-bas svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  body.af-ds .ds-bas [aria-current]{color:var(--ds-accent)}
+  body.af-ds .ds-bas .ds-bas-or{width:74px;height:74px;margin:-24px auto 0;border-radius:50%;background:var(--du-or);color:var(--du-encre-or);box-shadow:0 0 0 5px var(--ds-fond),0 8px 18px rgba(7,15,26,.26)}
+  body.af-ds .ds-bas .ds-bas-or[aria-current]{box-shadow:0 0 0 4px var(--ds-fond),0 0 0 7px var(--ds-accent)}
+}
+@media(scripting:none){body.af-ds .af-nav{display:flex}}
+body.af-ds .ds-feuille{width:100%;max-width:560px;max-height:84vh;margin:auto auto 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:28px 28px 0 0;background:var(--ds-carte);color:var(--ds-texte)}
+body.af-ds .ds-feuille::backdrop{background:rgba(7,15,26,.6)}
+body.af-ds .ds-feuille>div:first-child{display:flex;align-items:center;justify-content:space-between}
+body.af-ds .ds-feuille h2{margin:0;font-size:1.375rem;font-weight:800;letter-spacing:-.035em}
+body.af-ds .ds-feuille button{width:44px;height:44px;border:0;border-radius:50%;background:var(--ds-creux);color:var(--ds-texte);font-size:1rem;cursor:pointer}
+body.af-ds .ds-liens{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+body.af-ds .ds-liens a{display:flex;align-items:center;min-height:50px;padding:6px 14px;border-radius:14px;background:var(--ds-creux);color:var(--ds-texte);font-size:.9375rem;font-weight:650;line-height:1.2;text-decoration:none}
+body.af-ds .ds-liens a[aria-current]{background:var(--ds-plein);color:#fff}
+
+@media(max-width:395px){body.af-ds .du-dom .du-scores i:nth-child(5){display:none}}
+@media(max-width:350px){
+  body.af-ds .du-dom .du-scores i:nth-child(4){display:none}
+  body.af-ds .du-camp h3{font-size:2.25rem}body.af-ds .du-long h3{font-size:1.75rem}
+  body.af-ds .du-piece{width:84px;height:84px;font-size:1.6875rem}
+  body.af-ds:is(.af-v3,.af-journal) .ax-carte :is(.ax-equipe,.ax-equipe.ax-ext),body.af-ds:is(.af-v3,.af-journal) .ax-carte.ax-replie :is(.ax-equipe,.ax-equipe.ax-ext),body.af-ds .sx-carte .sx-equipes b{font-size:.9375rem}
+  body.af-ds .du-cal{gap:4px}body.af-ds .du-cal button{padding-left:5px}body.af-ds .du-cal span{letter-spacing:-.03em}
+  body.af-ds :is(.ax-carte,.sx-carte) .afc{gap:6px}
+  body.af-ds .afc-ecart{padding:5px 8px}
+  body.af-ds .afc-eq{display:block;min-width:0}body.af-ds .afc-eq>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}

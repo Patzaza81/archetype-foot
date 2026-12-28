@@ -1,7 +1,7 @@
 /* af-design.js — comportements du système de design (28/12/2026), chargé en dernier. Présentation seule : aucune donnée lue ni modifiée.
    1. introduction ramenée à deux lignes ; 2. bilans et explications repliés sous leur titre (rien n'est retiré, un toucher ouvre) ;
    3. filtres sur une ligne qui défile, onglet choisi ramené à l'écran ; 4. onglet choisi retrouvé en revenant sur la page ; 5. bouton jour / nuit
-   des pages qui n'ont pas de script pour lui. */
+   des pages qui n'ont pas de script pour lui ; 6. barre du bas sur téléphone, faite avec les liens du menu de la page (rien n'est retiré). */
 (function () {
   "use strict";
   if (!document.body.classList.contains("af-ds")) return;
@@ -120,10 +120,39 @@
     });
   }
 
+  // Barre du bas : Accueil, Tickets, Verdict, Journal, et tous les autres liens du menu dans une feuille.
+  function barreDuBas() {
+    var L = tous(".af-nav a"), D = { "index.html": "Accueil", "tickets.html": "Tickets", "pronostics_verif.html": "Verdict", "journal.html": "Journal" };
+    if (!L.length || document.querySelector(".ds-bas")) return;
+    var n = document.createElement("nav"), f = document.createElement("dialog"), ici = false;
+    n.className = "ds-bas"; n.setAttribute("aria-label", "Navigation du bas"); f.className = "ds-feuille"; f.setAttribute("aria-label", "Tous les moteurs");
+    function lien(a, texte) {
+      var x = document.createElement("a"); x.href = a.getAttribute("href");
+      if (a.hasAttribute("aria-current")) x.setAttribute("aria-current", "page");
+      x.textContent = texte; return x;
+    }
+    Object.keys(D).forEach(function (h) {
+      var a = L.filter(function (x) { return x.getAttribute("href") === h; })[0]; if (!a) return;
+      var x = lien(a, ""), t = document.createElement("span"); x.appendChild(a.querySelector("svg").cloneNode(true)); t.textContent = D[h]; x.appendChild(t);
+      if (h === "pronostics_verif.html") x.className = "ds-bas-or";
+      if (a.hasAttribute("aria-current")) ici = true;
+      n.appendChild(x);
+    });
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-haspopup", "dialog");
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Moteurs</span>';
+    if (!ici && document.querySelector(".af-nav [aria-current]")) b.setAttribute("aria-current", "true");
+    n.appendChild(b);
+    f.innerHTML = '<div><h2>Tous les moteurs</h2><button type="button" aria-label="Fermer">✕</button></div><div class="ds-liens"></div>';
+    L.forEach(function (a) { if (!D[a.getAttribute("href")] || a.getAttribute("href") === "pronostics_verif.html") f.lastChild.appendChild(lien(a, tous("small,b", a).map(function (x) { return x.textContent; }).join(" ").replace(/^(Moteur|Top du jour) /, ""))); });
+    b.addEventListener("click", function () { if (f.showModal) f.showModal(); else f.setAttribute("open", ""); });
+    f.addEventListener("click", function (ev) { if (ev.target === f || ev.target.closest("button")) { if (f.close) f.close(); else f.removeAttribute("open"); } });
+    document.body.appendChild(n); document.body.appendChild(f);
+  }
+
   var prevu = false;
   function passer() { prevu = false; introductions(); notes(); replis(); rangees(); retrouver(); }
   function bientot() { if (!prevu) { prevu = true; requestAnimationFrame(passer); } }
-  theme(); passer();
+  barreDuBas(); theme(); passer();
   new MutationObserver(bientot).observe(document.querySelector(".ax-conteneur") || document.querySelector("main") || document.body, { childList: true, subtree: true });
   window.addEventListener("hashchange", bientot);
   document.addEventListener("click", function () { setTimeout(bientot, 0); });

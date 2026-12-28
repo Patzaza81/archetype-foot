@@ -18,7 +18,7 @@
   }
   function ticket(t, i, titre) {
     var c = 1; t.forEach(function (p) { c *= p.cote; });
-    return '<div class="tn-ticket"><div class="tn-ticket-tete"><span>' + (titre ? e(titre) : "Ticket " + (i + 1) + " · " + t.length + " matchs") + "</span><span class=\"odds\">Cote " + fr(c) + "</span></div>" + t.map(leg).join("") + "</div>";
+    return '<div class="tn-ticket"><div class="tn-ticket-tete"><span>' + (titre ? e(titre) : "Ticket " + (i + 1) + " · " + t.length + " matchs") + "</span><span class=\"odds\">Cote <span class=\"pm-n\">" + fr(c) + "</span></span></div>" + t.map(leg).join("") + "</div>";
   }
   function tailles() {
     document.getElementById("tn-tailles").innerHTML = (D.tailles || [2, 3, 4, 5]).map(function (k) {
