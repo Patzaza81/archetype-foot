@@ -91,7 +91,7 @@ function elPhrase(f) {           // la règle remplie, en une phrase (même pré
 function elResume(m, L) {        // carte repliée : les marchés retenus (bandeau), la règle du plus sûr, sa ligne de pari
   const fini = m.statut === "termine", P = L.map(elPari), p = P[0];
   const badge = (q) => (fini && q.gagne != null ? ` <span class="om-badge om-${q.gagne ? "WIN" : "LOSS"}">${q.gagne ? "GAGNÉ" : "PERDU"}</span>` : "");
-  const bandeau = `<div class="vf-cat-marches" role="list" aria-label="Marchés retenus pour ce match">${P.map((q) => `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${elE(q.libelle)}</span><span class="vf-cat-cote">Cote ${fr(q.cote)}</span>${badge(q)}</span>`).join("")}</div>`;
+  const bandeau = `<div class="vf-cat-marches" role="list" aria-label="Marchés retenus pour ce match">${P.map((q) => `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${elE(q.libelle)}</span><span class="vf-cat-cote"><span class="pm-cote">Cote <span class="pm-n">${fr(q.cote)}</span></span></span>${badge(q)}</span>`).join("")}</div>`;
   return bandeau + elPhrase(L[0]) + `<div class="om-bloc vf-famille vf-meilleur"><div class="om-bloc-titre">Marché le plus sûr d'Élites</div>${elLigne(p, fini)}</div>`;
 }
 function elListes(m, L) {        // carte dépliée : tous les marchés retenus du match, du plus sûr au moins sûr

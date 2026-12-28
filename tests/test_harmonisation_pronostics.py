@@ -56,7 +56,7 @@ def test_aucun_contenu_masque_ajoute_ou_deplace():
                                               ("journal.html", "af-journal", 'href="journal.css')])
 def test_pages_chargent_la_couche_apres_leurs_styles(page, classe, avant):
     s = lit(page)
-    assert f'<body class="ax-page af-fond {classe}">' in s
+    assert re.search(rf'<body class="ax-page af-fond {classe}( af-pomme)?">', s)   # af-pomme : style Apple design (28/12/2026)
     assert 'href="af-pronostics.css"' in s
     assert s.index(avant) < s.index('href="af-pronostics.css"')   # la couche vient après les styles de la page
     if page == "journal.html":

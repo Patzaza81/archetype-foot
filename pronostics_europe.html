@@ -12,8 +12,9 @@
 <link rel="stylesheet" href="af-p1.css?v=20261105b">
 <link rel="stylesheet" href="af-verif.css?v=20261205b">
 <link rel="stylesheet" href="af-classement.css?v=20261223a">
+<link rel="stylesheet" href="af-apple.css?v=20261228a">
 </head>
-<body class="ax-page af-fond af-v3">
+<body class="ax-page af-fond af-v3 af-pomme">
 <script>try{if(localStorage.getItem("archetype_theme_nuit")==="1")document.body.classList.add("theme-nuit")}catch(e){}</script>
 <div class="af-barre">
   <div class="af-barre-in">
@@ -45,7 +46,7 @@
 </div>
 <div class="ax-conteneur">
   <div class="ax-entete">
-    <h1>MOTEUR EUROPE</h1>
+    <h1>Moteur Europe</h1>
     <div class="om-onglets eu-onglets" role="tablist" aria-label="Onglets du moteur Europe">
       <button type="button" class="om-onglet om-onglet-actif" role="tab" aria-selected="true" data-eu="europe">Moteur Europe</button>
       <button type="button" class="om-onglet" role="tab" aria-selected="false" data-eu="sigma">Sigma Europe</button>
@@ -176,7 +177,7 @@
 .theme-nuit .om-h-ok{background:#12423D;color:#7FE3D6}.theme-nuit .om-h-diff{background:#4A3A14;color:#F0CF80}
 </style>
 <style>
-/* Onglet Sigma Europe (moteur_sigma_europe, archetype_sigma_europe.js) */
+/* Onglet Sigma Europe (moteur_sigma_europe, archetype_sigma_europe.js?v=20261228a) */
 .mp-verdict{margin:12px 0;padding:14px 16px;border-radius:16px;border:1px solid rgba(183,121,31,.35);border-left:6px solid #B7791F;background:rgba(183,121,31,.10)}
 .mp-verdict b.mp-gros{display:block;font:800 18px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;margin-bottom:4px}
 .mp-verdict p{margin:4px 0 0;font-size:13px;line-height:1.4}
@@ -212,9 +213,9 @@
 .eu-onglets .om-onglet{font-size:14px;min-height:38px;padding:8px 16px}
 </style>
 <script src="archetype_europe_gamma.js?v=20261103d"></script>
-<script src="archetype_sigma_europe.js?v=20261207a"></script>
+<script src="archetype_sigma_europe.js?v=20261228a"></script>
 <script>
-// Onglets du moteur Europe : « Moteur Europe » (archetype_europe_gamma.js) et « Sigma Europe » (archetype_sigma_europe.js, adresse #sigma).
+// Onglets du moteur Europe : « Moteur Europe » (archetype_europe_gamma.js) et « Sigma Europe » (archetype_sigma_europe.js?v=20261228a, adresse #sigma).
 (function () {
   const barre = document.querySelector(".eu-onglets"); if (!barre) return;
   const montre = (k) => {

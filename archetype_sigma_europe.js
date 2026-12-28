@@ -103,7 +103,7 @@ function sgCarte(f) {
   const section = document.createElement("section"); section.className = "ax-carte ax-replie"; section.setAttribute("aria-expanded", "false");
   const g = f.resultat ? f.resultat === "WIN" : null;
   const badge = fin && g != null ? ` <span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
-  let corps = `<div class="vf-cat-marches" role="list" aria-label="Pari retenu pour ce match"><span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${sgE(f.libelle)}</span><span class="vf-cat-cote">Cote ${fr(f.cote)}</span>${badge}</span></div>` +
+  let corps = `<div class="vf-cat-marches" role="list" aria-label="Pari retenu pour ce match"><span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${sgE(f.libelle)}</span><span class="vf-cat-cote"><span class="pm-cote">Cote <span class="pm-n">${fr(f.cote)}</span></span></span>${badge}</span></div>` +
     sgPhrase(f) + `<div class="om-bloc vf-famille"><div class="om-bloc-titre">Pari Sigma Europe</div>${sgLigne(f, fin)}</div>`;
   if (m.statut === "en_cours_ou_resultat_attendu") corps += `<div class="om-info">Coup d'envoi passé : résultat pas encore enregistré.</div>`;
   section.innerHTML = `<div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">${sgE(m.domicile)}</span><div class="ax-horaire"><strong>${fin ? sgE(m.resultat.buts_dom + " - " + m.resultat.buts_ext) : sgE(h.heure)}</strong><span>${sgE(h.date)}</span></div><span class="ax-equipe ax-ext">${sgE(m.exterieur)}</span></div>` +

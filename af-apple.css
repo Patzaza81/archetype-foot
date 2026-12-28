@@ -11,8 +11,7 @@ body.af-pomme .af-nav a[aria-current="page"] b{font-size:11.5px;letter-spacing:-
 
 /* Titres */
 body.af-pomme.af-v3 .ax-entete{text-align:left;margin-top:14px}
-body.af-pomme.af-v3 .ax-entete h1{margin:0 2px 14px;font-size:clamp(1.9rem,8.4vw,2.6rem);font-weight:800;line-height:1.06;letter-spacing:-.025em;text-transform:lowercase;text-wrap:balance;color:var(--p-texte)}
-body.af-pomme.af-v3 .ax-entete h1::first-letter{text-transform:uppercase}
+body.af-pomme.af-v3 .ax-entete h1{margin:0 2px 14px;font-size:clamp(1.9rem,8.4vw,2.6rem);font-weight:800;line-height:1.06;letter-spacing:-.025em;text-transform:none;text-wrap:balance;color:var(--p-texte)}
 body.af-pomme .om-titre{margin:34px 2px 12px;font-size:1.375rem;font-weight:800;line-height:1.15;letter-spacing:-.018em;opacity:1;color:var(--p-texte)}
 body.af-pomme.af-v3 .ax-maj{text-align:left;margin:0 2px 12px;font-size:.8125rem;font-weight:500;color:var(--p-doux)}
 
@@ -78,10 +77,11 @@ body.af-pomme .om-corps{padding:12px 16px 14px}
 body.af-pomme .vf-cat-marches{align-items:stretch;margin:0 0 10px}
 body.af-pomme .vf-cat-chip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 14px;border-radius:16px;background:var(--p-teinte);color:var(--p-texte)}
 body.af-pomme .vf-cat-nom{grid-column:1;font-size:1.25rem;font-weight:800;line-height:1.2;letter-spacing:-.018em;overflow-wrap:anywhere}
+body.af-pomme .vf-cat-chip:not(:has(.pm-source:not(:empty))) .vf-cat-nom{grid-row:1/span 2}
 body.af-pomme .vf-cat-cote{display:contents}
 body.af-pomme .pm-cote{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;align-items:flex-end;font-size:.75rem;font-weight:500;line-height:1.2;color:var(--p-doux)}
 body.af-pomme .pm-cote .pm-n{font-size:1.75rem;font-weight:800;line-height:1.05;letter-spacing:-.022em;font-variant-numeric:tabular-nums;color:var(--p-accent)}
-body.af-pomme .pm-sep{display:none}
+body.af-pomme :is(.pm-sep,.pm-source:empty){display:none}
 body.af-pomme .pm-source{grid-column:1;text-wrap:balance;font-size:.75rem;font-weight:500;line-height:1.35;color:var(--p-doux);white-space:normal}
 body.af-pomme .vf-cat-chip .om-badge{grid-column:1/-1;justify-self:start;margin:6px 0 0}
 body.af-pomme .pt-cle{margin:0;font-size:.9375rem;line-height:1.4}
@@ -103,6 +103,23 @@ body.af-pomme .om-dm-nom{font-size:1.0625rem;letter-spacing:-.012em}
 body.af-pomme .om-dm{min-height:46px;font-size:.9375rem;border-top-color:var(--p-ligne)}
 body.af-pomme .om-dm-date{flex-basis:56px;font-size:.8125rem;font-weight:500}
 body.af-pomme .om-dm-puces span{font-size:.8125rem;background:var(--p-creux);color:var(--p-texte)}
+
+/* Sections dépliables : la flèche dit qu'on peut ouvrir, elle se retourne une fois ouvert */
+body.af-pomme :is(.mp-det,.pt-epreuves)>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer}
+body.af-pomme :is(.mp-det,.pt-epreuves)>summary::-webkit-details-marker{display:none}
+body.af-pomme :is(.mp-det,.pt-epreuves)>summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease-out}
+body.af-pomme :is(.mp-det,.pt-epreuves)[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+body.af-pomme .vf-ctx{border:0;border-radius:22px;background:var(--p-carte);box-shadow:var(--p-ombre)}
+
+/* V3 : mêmes surfaces et mêmes commandes que les autres moteurs */
+body.af-pomme.af-v3 .ax-bandeau,body.af-pomme.af-v3.theme-nuit .ax-bandeau{margin:0 2px 6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:left;font-size:.9375rem;font-weight:400;line-height:1.47;color:var(--p-doux)}
+body.af-pomme.ax-page .ms-onglets{gap:0;margin:18px 0;padding:3px;border-radius:14px;background:var(--p-creux)}
+body.af-pomme.ax-page .ms-onglet{padding:8px 6px;font-size:.875rem;color:var(--p-texte)}
+body.af-pomme.ax-page .ms-onglet.ms-actif{background:#087F78;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+body.af-pomme.af-v3 .ax-carte .ax-onglets{padding-top:14px}
+body.af-pomme.af-v3 .ax-carte .ax-onglet.ax-actif{background:#087F78}
+body.af-pomme .eu-onglets{margin-bottom:16px}
+body.af-pomme.theme-nuit :is(.vf-onglets,.om-onglets,.el-onglets){background:none}
 
 /* Réponse immédiate au toucher */
 body.af-pomme :is(.om-onglet,.af-date-controls button,.af-league-trigger,.af-nav a,.af-bouton-icone){transition:transform .1s ease-out;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
