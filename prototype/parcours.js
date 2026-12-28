@@ -61,14 +61,16 @@
   function match(x) {
     return '<div class="match"><span>' + e(x.d) + "</span><time>" + (x.ko ? heure(x.ko) : e(x.h || "")) + "</time><span>" + e(x.e) + "</span></div>";
   }
+  /* Le pari et sa cote, côte à côte, même importance (Patrick, 28/12/2026 : la cote est un élément charnière) */
+  function cote(c) { return '<span class="cote"><small>Cote</small>' + fr(c) + "</span>"; }
   function prono(x, ouvert) {
     var c = confirmations(x), q = Math.round(x.proba * 100);
     return '<details class="prono"' + (ouvert ? " open" : "") + "><summary>" + match(x) +
-      '<div class="corps"><p class="type">' + e(x.f) + '</p><h3>' + e(x.p) + "</h3>" +
+      '<div class="corps"><div class="pari"><div><p class="type">' + e(x.f) + '</p><h3>' + e(x.p) + "</h3></div>" + cote(x.cote) + "</div>" +
       '<div class="fiab"><span>Fiabilité</span><i style="--p:' + q + '"></i><b>' + q + " %</b></div>" +
       '<p class="raison">' + e(pourquoi(x)) + "</p>" +
       '<p class="par">Proposé par ' + x.moteurs.map(function (m) { return "<b>" + e(m[0]) + "</b>"; }).join(", ") + "</p>" +
-      '<div class="pied"><span class="ouvrir">Voir l\'analyse</span><span>cote ' + fr(x.cote) + "</span></div></div></summary>" +
+      '<div class="pied"><span class="ouvrir">Voir l\'analyse</span></div></div></summary>' +
       '<div class="analyse"><p class="comp">' + drapeau(x.c) + e(x.c) + "</p>" +
       (c[0].length ? '<h4>Ce qui confirme</h4><ul class="oui">' + c[0].map(function (t) { return "<li>" + e(t) + "</li>"; }).join("") + "</ul>" : "") +
       '<h4>Points d\'attention</h4><ul class="non">' + c[1].map(function (t) { return "<li>" + e(t) + "</li>"; }).join("") + (c[2] ? '<li class="info">' + e(c[2]) + "</li>" : "") + "</ul>" +
@@ -78,7 +80,7 @@
       '<p class="note">Cote BetPawa ' + fr(x.cote) + (x.cote_le ? ", relevée le " + new Date(x.cote_le).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Douala" }) : "") + ".</p></div></details>";
   }
   function simple(x) {     // pronostic d'un moteur précis
-    return '<div class="prono seul">' + match(x) + '<div class="corps"><h3>' + e(x.p) + '</h3><div class="pied"><span>' + maj(dj(x.ko ? douala(new Date(x.ko)) : x.j, { weekday: "short", day: "numeric" })) + ", " + drapeau(x.c) + e(x.c) + "</span><span>cote " + fr(x.cote) + "</span></div></div></div>";
+    return '<div class="prono seul">' + match(x) + '<div class="corps"><div class="pari"><h3>' + e(x.p) + "</h3>" + cote(x.cote) + '</div><div class="pied"><span>' + maj(dj(x.ko ? douala(new Date(x.ko)) : x.j, { weekday: "short", day: "numeric" })) + ", " + drapeau(x.c) + e(x.c) + "</span></div></div></div>";
   }
   function jours() { return D.jours.map(function (j) { return { j: j.j, n: j.analyses, L: D.pronos.filter(function (x) { return x.j === j.j && avenir(x); }) }; }).filter(function (j) { return j.L.length; }); }
   function reel(b) { return b ? "<b>" + nb(b.g) + "</b> gagnés sur <b>" + nb(b.n) + "</b>" : "Pas encore de bilan publié"; }
@@ -128,7 +130,7 @@
       var J = Object.keys(D.tickets).sort().filter(function (j) { return j >= douala(new Date()); });
       function bloc(t, titre) {
         if (!t.every(function (p) { return new Date(p.coup_d_envoi_utc) > Date.now(); })) return "";
-        return '<div class="ticket"><h3>' + e(titre) + "</h3><ol>" + t.map(function (p) { return "<li><span>" + heure(p.coup_d_envoi_utc) + "  " + e(p.domicile) + " – " + e(p.exterieur) + "</span><b>" + e(p.libelle) + "</b></li>"; }).join("") + '</ol><p class="note">cote totale ' + fr(t.reduce(function (c, p) { return c * p.cote; }, 1)) + "</p></div>";
+        return '<div class="ticket"><div class="pari"><h3>' + e(titre) + "</h3>" + cote(t.reduce(function (c, p) { return c * p.cote; }, 1)).replace("Cote", "Cote totale") + "</div><ol>" + t.map(function (p) { return "<li><div><span>" + heure(p.coup_d_envoi_utc) + "  " + e(p.domicile) + " – " + e(p.exterieur) + "</span><b>" + e(p.libelle) + "</b></div><strong>" + fr(p.cote) + "</strong></li>"; }).join("") + '</ol></div>';
       }
       var h = J.map(function (j) {
         var T = D.tickets[j], o = "";
@@ -143,7 +145,7 @@
       var F = D.finis.filter(function (x) { return x.j === jourR; }), K = Object.keys(M).filter(function (k) { return D.moteurs[k].b; });
       return "<h1>Résultats</h1>" + '<div class="preuve"><b>' + D.bilan.g + "</b><span>gagnés sur " + D.bilan.n + " pronostics terminés (" + pc(D.bilan.g, D.bilan.n) + ")</span></div>" + '<p class="chapo">Tous enregistrés avant le coup d\'envoi, depuis le ' + dj(J[J.length - 1], { day: "numeric", month: "long" }) + ". Touchez un jour.</p>" +
         '<div class="cal">' + J.slice(0, 15).map(function (j) { var r = D.bilan.jours[j]; return '<button type="button" data-jour="' + j + '" aria-pressed="' + (j === jourR) + '"><span>' + dj(j, { weekday: "short", day: "numeric" }) + "</span><b>" + r.g + "/" + r.n + "</b><small>" + pc(r.g, r.n) + "</small></button>"; }).join("") + "</div>" +
-        '<h2 id="jour">' + maj(dj(jourR, { weekday: "long", day: "numeric", month: "long" })) + "</h2>" + F.map(function (x) { return '<div class="fini ' + (x.ok ? "ok" : "ko") + '"><div><b>' + e(x.p) + "</b><span>" + e(x.d) + " " + e(String(x.s).replace("-", "–")) + " " + e(x.e) + "</span></div><strong>" + (x.ok ? "Gagné" : "Perdu") + "</strong></div>"; }).join("") +
+        '<h2 id="jour">' + maj(dj(jourR, { weekday: "long", day: "numeric", month: "long" })) + "</h2>" + F.map(function (x) { return '<div class="fini ' + (x.ok ? "ok" : "ko") + '"><div><b>' + e(x.p) + "</b><span>" + e(x.d) + " " + e(String(x.s).replace("-", "–")) + " " + e(x.e) + ", cote " + fr(x.cote) + "</span></div><strong>" + (x.ok ? "Gagné" : "Perdu") + "</strong></div>"; }).join("") +
         "<h2>Moteur par moteur</h2>" + K.map(function (k) { var b = D.moteurs[k].b; return '<a class="barre" href="#moteur/' + k + '"><span>' + e(M[k].n) + "</span><span>" + nb(b.g) + " sur " + nb(b.n) + '</span><i style="--p:' + (b.g / b.n * 100).toFixed(1) + '"></i></a>'; }).join("") +
         '<p class="note">Les moteurs ne jouent pas les mêmes paris ni les mêmes périodes : comparez avec prudence.</p><a class="bouton second" href="../journal.html">Ouvrir le Journal complet</a>';
     }

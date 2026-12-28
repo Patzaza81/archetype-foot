@@ -2,7 +2,7 @@
 
 Demande de Patrick : revoir le parcours et la navigation avant toute nouvelle page. Prototype à valider, rien n'est branché sur le site.
 
-- Ordre d'une carte : match, type de pari, pronostic, fiabilité, raison, moteurs, puis la cote en dernier.
+- Ordre d'une carte : match, puis le pronostic et sa cote côte à côte, même importance (Patrick, 28/12/2026 : « la cote est un élément charnière »), fiabilité, raison, moteurs.
 - Cinq rubriques : Accueil, Pronostics, Moteurs, Tickets, Résultats. Le Journal complet est dans Résultats ; Corners, Système et Compte sont en bas de l'accueil.
 - « Fiabilité » = `probabilite` du Selector, telle quelle. Confirmations et points d'attention = avis de Verdict, lecture du xG et absents FotMob déjà publiés. Rien n'est calculé ici.
 - `donnees.js` = instantané des vrais fichiers, écrit par `construire_donnees.py` (lecture seule). La version finale lira les fichiers du site en direct.
