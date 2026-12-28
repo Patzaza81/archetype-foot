@@ -358,3 +358,6 @@ body.af-ds.af-v3 .ax-carte.ax-replie:active{transform:scale(.985)}
 @media(prefers-contrast:more){body.af-ds{--ds-doux:#33445A;--ds-ligne:rgba(23,20,27,.45)}body.af-ds.theme-nuit{--ds-doux:#D9E3EE;--ds-ligne:rgba(255,255,255,.5)}body.af-ds .af-barre{background:var(--ds-carte)}}
 @media(max-width:350px){body.af-ds .afc-eq,body.af-ds .afc-ext{display:flex}body.af-ds .afc-eq b{white-space:nowrap}body.af-ds .ac .ac-boutons{flex-wrap:nowrap}body.af-ds .ac .btn{flex:1;padding:0 8px;font-size:.8125rem}body.af-ds .af-date-controls button{font-size:.75rem}body.af-ds .af-date-heading{flex-wrap:wrap}body.af-ds .af-date-heading span{text-align:left}}
 @media(min-width:720px){body.af-ds .ds-rangee{flex-wrap:wrap;margin-inline:0!important;padding-inline:0!important}}
+/* Filtres de Pat sélection et Trident : mêmes couleurs que partout, de jour comme de nuit */
+body.af-ds:is(.theme-nuit,.af-fond) .ds-rangee .om-onglet:not(.om-onglet-actif){border-color:transparent;background:var(--ds-creux);color:var(--ds-texte)}
+body.af-ds:is(.theme-nuit,.af-fond) .ds-rangee .om-onglet.om-onglet-actif{border-color:transparent;background:var(--ds-plein);color:#fff}
