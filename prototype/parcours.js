@@ -38,7 +38,7 @@
     if (t.z) { t.L = filtre(T[0].L); t.F = filtre(T[0].F); }
   });
   D.moteurs.selector = [{ t: "Selector", b: { g: D.bilan.g, n: D.bilan.n }, L: D.pronos.map(function (x) { return { id: x.id, ko: x.ko, c: x.c, d: x.d, e: x.e, P: [{ p: x.p, cote: x.cote, r: x.rd ? pourquoi(x) : "" }] }; }) }];
-  var ORDRE = ["selector", "verdict", "categories", "best", "sigma", "elites", "pat", "trident", "scenarios", "moteurs", "gemini", "europe", "v3", "selections", "corners"], ouvre = {}, passes = "";
+  var ORDRE = ["selector", "verdict", "categories", "best", "sigma", "elites", "europe", "selections", "pat", "trident", "scenarios", "moteurs", "gemini", "v3", "corners"], ouvre = {}, passes = "";
   var CLE = { Verdict: "verdict", "Catégories": "categories", "Best sélection": "best", Sigma: "sigma", "Élites": "elites" };
   function reste(L) { return L.filter(avenir).filter(function (x) { return x.ko || x.j >= douala(new Date()); }); }
   function venir(k) { var o = D.moteurs[k].map(function (t) { return reste(t.L).length; }); return Math.max.apply(null, o); }
@@ -107,6 +107,8 @@
     var m = M[k], n = venir(k), o = D.moteurs[k].length;
     return '<a class="moteur" href="#moteur/' + k + '"><h3>' + e(m.n) + "</h3><p>" + e(m.q) + '</p><div><span>' + (n ? "<b>" + n + "</b> match" + s(n) + " à venir" : k === "corners" ? "Sur sa page" : "Aucun match à venir") + (o > 1 ? ", " + o + " onglets" : "") + "</span><span>" + (k === "pat" ? "Un bilan par onglet" : reel(bilan(k))) + "</span></div></a>";
   }
+  // tous les moteurs d'un coup d'œil, sans défiler sur le côté
+  function grille() { return '<div class="grille">' + ORDRE.map(function (k) { var n = venir(k); return '<a href="#moteur/' + k + '"><b>' + e(M[k].n) + "</b><span>" + (n ? n + " match" + s(n) + " à venir" : k === "corners" ? "Sur sa page" : k === "europe" ? "Résultats passés" : "Pas de match") + "</span></a>"; }).join("") + "</div>"; }
   function flux() {
     return '<div class="flux"><div class="cinq">' + Object.keys(M).filter(function (k) { return M[k].sel; }).map(function (k) { return '<a href="#moteur/' + k + '">' + e(M[k].n) + "</a>"; }).join("") + '</div><p class="fleche" aria-hidden="true">↓</p><a class="sel" href="#moteur/selector"><b>Selector</b><span>compare leurs paris et garde les plus sûrs, un seul par match</span></a><p class="fleche" aria-hidden="true">↓</p><a class="res" href="#pronostics">Les pronostics du jour</a></div>';
   }
@@ -117,7 +119,7 @@
       return '<section class="intro"><h1>Les pronostics foot les plus sûrs du jour</h1><p>Un seul pari par match, trouvé et expliqué par nos moteurs d\'analyse.</p></section><div class="rangee rail" role="group" aria-label="Les moteurs"><a class="tous" href="#moteurs">Les moteurs</a>' + ORDRE.map(function (k) { return '<a href="#moteur/' + k + '">' + e(M[k].n) + "</a>"; }).join("") + "</div>" +
         (j ? '<div class="tete"><h2>' + e(nomJour(j.j)) + '</h2><a href="#pronostics">Voir les ' + j.L.length + "</a></div>" + j.L.slice().sort(surs).slice(0, 3).map(function (x) { return prono(x); }).join("") + '<a class="bouton" href="#pronostics">Tous les pronostics</a>'
           : '<p class="vide">Tous les matchs de cet instantané ont commencé. Sur le vrai site, la sélection suivante apparaît chaque nuit.</p>') +
-        '<section><h2>D\'où viennent ces pronostics</h2>' + flux() + '<a class="bouton second" href="#moteurs">Découvrir tous les moteurs</a></section>' +
+        '<section><h2>D\'où viennent ces pronostics</h2>' + flux() + "</section><section><h2>Tous les moteurs</h2>" + grille() + '<a class="bouton second" href="#moteurs">Ce que fait chaque moteur</a></section>' +
         '<section><h2>Est-ce que ça marche ?</h2><a class="preuve" href="#resultats"><b>' + D.bilan.g + "</b><span>pronostics gagnés sur " + D.bilan.n + " terminés, tous enregistrés avant le match</span></a></section>" +
         '<section><h2>Aller plus loin</h2><div class="liens">' + [["#tickets", "Tickets du jour", "Des pronostics déjà réunis, de 2 à 5 matchs"], ["../journal.html", "Journal", "Les types de paris qui gagnent, par championnat"], ["../corners_cartons.html", "Corners et cartons", "Les lignes de corners et de cartons"], ["../systeme.html", "Système", "L'état des données du site"], ["../compte.html", "Mon compte", "Votre abonnement"]].map(function (l) { return '<a href="' + l[0] + '"><b>' + l[1] + "</b><span>" + l[2] + "</span></a>"; }).join("") + "</div></section>";
     },
@@ -133,19 +135,19 @@
     },
     moteurs: function () {
       var A = ORDRE.filter(function (k) { return M[k].sel || k === "selector"; }), B = ORDRE.filter(function (k) { return A.indexOf(k) < 0; });
-      return "<h1>Les moteurs</h1>" + '<p class="chapo">Chaque moteur pose une question différente au match. Voici laquelle, et ce qu\'il a réellement gagné.</p>' +
+      return "<h1>Les moteurs</h1>" + '<p class="chapo">Chaque moteur pose une question différente au match. Voici laquelle, et ce qu\'il a réellement gagné.</p>' + grille() +
         "<h2>Ils font les pronostics du jour</h2>" + flux() + A.map(ligneMoteur).join("") +
         '<h2>Ils travaillent à part</h2><p class="chapo">Leurs pronostics ne passent pas par le Selector. Consultez-les chez eux.</p>' + B.map(ligneMoteur).join("");
     },
     moteur: function (k, n) {
       var m = M[k]; if (!m) return V.moteurs();
-      var T = D.moteurs[k], t = T[+n] || T[0], i = T.indexOf(t), b = t.b, A = reste(t.L), F = t.F || [], C = t.L.filter(function (x) { return x.ko && !avenir(x); }), L = passes === "1" ? F : passes === "2" ? C : A, plus = ouvre[k + i + passes], dit = [i ? "" : m.dit, periode(b)].filter(Boolean);
+      var T = D.moteurs[k], t = T[+n] || T[0], i = T.indexOf(t), b = t.b, A = reste(t.L), F = t.F || [], C = t.L.filter(function (x) { return x.ko && !avenir(x); }), vu = passes || (!A.length && F.length ? "1" : "0"), L = vu === "1" ? F : vu === "2" ? C : A, plus = ouvre[k + i + passes], dit = [i ? "" : m.dit, periode(b)].filter(Boolean);
       return '<a class="retour" href="#moteurs">← Les moteurs</a><h1>' + e(m.n) + '</h1><p class="question">' + e(m.q) + "</p>" +
         '<details class="fiche"><summary>Comment il travaille</summary><dl><dt>Ce qu\'il analyse</dt><dd>' + e(m.a) + "</dd><dt>Ce qu'il apporte</dt><dd>" + e(m.r) + "</dd></dl></details>" +
-        (T.length > 1 ? '<div class="rangee onglets">' + T.map(function (x, y) { return '<a href="#moteur/' + k + "/" + y + '"' + (x === t ? ' aria-current="true"' : "") + ">" + e(x.t) + " <span>" + reste(x.L).length + "</span></a>"; }).join("") + "</div>" : "<br>") +
+        (T.length > 1 ? '<div class="rangee onglets">' + T.map(function (x, y) { return '<a href="#moteur/' + k + "/" + y + '"' + (x === t ? ' aria-current="true"' : "") + ">" + e(x.t) + (reste(x.L).length || !x.F.length ? " <span>" + reste(x.L).length + "</span>" : "") + "</a>"; }).join("") + "</div>" : "<br>") +
         '<div class="bil"><b>' + (T.length > 1 ? "Résultats réels de « " + e(t.t) + " »" : "Ses résultats réels") + "</b><p>" + reel(b) + (b ? " (" + pc(b.g, b.n) + ")" : "") + "</p>" + (dit.length ? "<small>" + dit.map(e).join(". ") + ".</small>" : "") + "</div>" +
-        (k === "corners" ? "<h2>Ses lignes sont sur sa page</h2>" : '<div class="bascule' + (C.length ? " trois" : "") + '"><button type="button" data-passes="" aria-pressed="' + !passes + '">À venir <span>' + A.length + '</span></button><button type="button" data-passes="1" aria-pressed="' + (passes === "1") + '">Terminés' + (k === "selector" ? "" : " <span>" + F.length + "</span>") + "</button></div>").replace("</button>", "</button>" + (C.length ? '<button type="button" data-passes="2" aria-pressed="' + (passes === "2") + '">Commencés <span>' + C.length + "</span></button>" : "")) +
-        (k !== "corners" && !L.length ? '<p class="vide">' + (passes === "1" ? "Aucun match terminé dans cet onglet." : "Aucun match à venir dans cet onglet.") + "</p>" : "") + L.slice(0, plus ? L.length : 10).map(simple).join("") +
+        (k === "corners" ? "<h2>Ses lignes sont sur sa page</h2>" : '<div class="bascule' + (C.length ? " trois" : "") + '"><button type="button" data-passes="0" aria-pressed="' + (vu === "0") + '">À venir <span>' + A.length + '</span></button><button type="button" data-passes="1" aria-pressed="' + (vu === "1") + '">Terminés' + (k === "selector" ? "" : " <span>" + F.length + "</span>") + "</button></div>").replace("</button>", "</button>" + (C.length ? '<button type="button" data-passes="2" aria-pressed="' + (vu === "2") + '">Commencés <span>' + C.length + "</span></button>" : "")) +
+        (k !== "corners" && !L.length ? '<p class="vide">' + (k === "selections" ? "Aucun match de sélections nationales dans les données du site pour l'instant. Ce moteur affichera ses pronostics dès qu'un match officiel sera collecté." : vu === "1" ? "Aucun match terminé dans cet onglet." : "Aucun match à venir dans cet onglet.") + "</p>" : "") + L.slice(0, plus ? L.length : 10).map(simple).join("") +
         (L.length > 10 && !plus ? '<button type="button" class="bouton" data-plus="' + k + i + passes + '">Afficher les ' + (L.length - 10) + " autres</button>" : "") + '<a class="bouton second" href="../' + m.p + '.html">Ouvrir sa page complète</a>';
     },
     tickets: function () {

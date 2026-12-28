@@ -198,6 +198,29 @@ def elites(L):
     return S
 
 
+def europe(cle):
+    """Matchs terminés des deux méthodes Europe : dernier pronostic gelé avant le match et son résultat, lus dans le journal."""
+    P, S, H = {}, [], {}
+    for f in dict.fromkeys(("sigma_europe", cle)):
+        for t in (R / f"data/{f}/journal.jsonl").read_text(encoding="utf-8").splitlines():
+            x = json.loads(t)
+            if x["type"] == "pronostic":
+                H.setdefault(x["match_id"], x["fiche"].get("derniers_matchs"))
+                if f == cle:
+                    P[x["match_id"]] = x["fiche"]
+            elif f == cle and x["match_id"] in P:
+                m = {**P[x["match_id"]], "score": x["score"]}
+                if cle == "sigma_europe":
+                    q = {"p": m["libelle"].split(" (")[0], "cote": m["cote"], "r": "Règle Sigma Europe remplie, cote BetPawa dans sa fourchette.", **fin(x)}
+                else:
+                    g, y = m.get("principal"), next((y for y in x["paris"] if y["role"] == "principal" and y.get("gagne") is not None and not y.get("rembourse")), None)
+                    if not g or not y:
+                        continue
+                    q = {"p": nom(canon("|".join(y["cle"])), m["domicile"], m["exterieur"]), "cote": y["cote"], "r": f"Vrai dans {g['k']} scénarios sur {g['n']}, d'après les matchs passés des deux équipes.", **fin(y)}
+                S.append((m, q))
+    return [carte({**m, "derniers_matchs": H.get(m["match_id"])}, [q]) for m, q in sorted(S, key=lambda z: z[0]["coup_d_envoi_utc"], reverse=True)]
+
+
 PS = {x: J(f"data/pat_selection/{x}/pronostics.json") for x in ("buts", "points", "robustes", "classement", "btts")}
 tri, moi, sce, eli, sig = (J(f"data/{x}/pronostics.json") for x in ("trident", "moteurs", "scenarios", "elites", "sigma"))
 v3, gem = J("data/v3/pronostics_v3.json"), J("data/gemini_pronostics/pronostics.json")
@@ -240,7 +263,7 @@ moteurs = {
     "scenarios": [onglet("Scénarios", lister(sce["a_venir"], rc), b(sce["bilan"]["tout"]), lister(sce["reglees"], rc))],
     "moteurs": [onglet("Pronostics des moteurs", lister(moi["a_venir"], rm), b(moi["bilan"]["tout"]), lister(moi["reglees"], rm))],
     "gemini": [onglet("Gemini", gemini(G), {"g": gem["bilan"]["total"]["finaux_gagnes"], "n": gem["bilan"]["total"]["finaux"]}, gemini(GF))],
-    "europe": [onglet("Europe-Gamma", [], {"g": eg["bilan"]["apercu_non_calibre"]["gagnes"], "n": eg["bilan"]["apercu_non_calibre"]["regles"]}), onglet("Sigma Europe", [], b(eu["bilan"]["tout"], "matchs"))],
+    "europe": [onglet("Europe-Gamma", [], {"g": eg["bilan"]["apercu_non_calibre"]["gagnes"], "n": eg["bilan"]["apercu_non_calibre"]["regles"]}, europe("europe_gamma")), onglet("Sigma Europe", [], b(eu["bilan"]["tout"], "matchs"), europe("sigma_europe"))],
     "v3": [onglet("V3", [{**carte({**m, "coup_d_envoi_utc": None}, [{"p": p["libelle"], "cote": p["cote"], "r": p["justification"].replace("✓ ", "").replace(" ; ", ". ") + "."} for p in m["selections"]]), "j": m["date"], "h": m["heure"]} for m in v3["matchs"] if m["selections"]])],
     "selections": [onglet("Équipe nationale", [])],
     "corners": [onglet("Corners et cartons", [])],
