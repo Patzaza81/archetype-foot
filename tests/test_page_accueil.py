@@ -24,7 +24,7 @@ MAINTENANT = datetime(2026, 12, 8, 6, 0, tzinfo=timezone.utc)
 def test_barre_commune_et_bouton_de_theme():
     assert PAGE.count('class="af-barre"') == 1 and 'href="af-barre.css"' in PAGE
     assert PAGE.count('id="ax-bouton-theme"') == 1 and 'getElementById("ax-bouton-theme")' in PAGE
-    assert '<body class="ax-page af-fond af-v3">' in PAGE and 'class="ax-conteneur ac"' in PAGE
+    assert '<body class="ax-page af-fond af-v3 af-ds">' in PAGE and 'class="ax-conteneur ac"' in PAGE
     assert re.findall(r'aria-current="page"', PAGE) == ['aria-current="page"']
     assert '<a href="index.html" aria-current="page"' in PAGE
 

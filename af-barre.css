@@ -3,8 +3,8 @@
    Couleurs = valeurs de theme.css (--af-*), redéfinies ici pour les pages qui ne chargent pas theme.css.
    Mode nuit : body.theme-nuit, même clé de stockage que le reste du site (archetype_theme_nuit).
    Ce fichier ne touche à rien d'autre que la barre et le fond de page : aucun bloc de pronostic n'est restylé. */
-body{--afb-fond:#F7F1E7;--afb-surface:#FFFFFF;--afb-texte:#17141B;--afb-doux:#5B6763;--afb-ligne:rgba(8,127,120,.16);--afb-accent:#087F78;--afb-or:#C49A3A}
-body.theme-nuit{--afb-fond:#0E1018;--afb-surface:#171A25;--afb-texte:#F4F2F7;--afb-doux:#A9B3B8;--afb-ligne:rgba(21,152,141,.28);--afb-accent:#2BB3A6}
+body{--afb-fond:#F8F6F0;--afb-surface:#FFFFFF;--afb-texte:#14283F;--afb-doux:#56657A;--afb-ligne:rgba(15,118,110,.16);--afb-accent:#0F766E;--afb-or:#D6A84F}
+body.theme-nuit{--afb-fond:#0B1828;--afb-surface:#14283F;--afb-texte:#EEF3F8;--afb-doux:#A3B3C6;--afb-ligne:rgba(92,198,187,.28);--afb-accent:#5CC6BB}
 body.af-fond{background:var(--afb-fond)}
 
 .af-barre{position:sticky;top:0;z-index:30;background:var(--afb-surface);border-bottom:1px solid var(--afb-ligne);padding-top:env(safe-area-inset-top);
@@ -37,7 +37,7 @@ body.af-fond{background:var(--afb-fond)}
    Libellé sur deux lignes au plus : « Moteur » en petit au-dessus du nom. Mode nuit : couleurs éclaircies. Liens et ordre inchangés. */
 .af-barre-in{flex-wrap:wrap;gap:2px 10px;padding-block:6px}
 .af-nav{order:3;flex-basis:100%;gap:8px;padding:2px 2px 6px;scroll-snap-type:x proximity}
-.af-nav a{--c:#087F78;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:none;width:78px;height:62px;padding:3px 2px;
+.af-nav a{--c:#0F766E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:none;width:78px;height:62px;padding:3px 2px;
   border:1.5px solid var(--afb-ligne);border-radius:16px;background:var(--afb-surface);color:var(--c);scroll-snap-align:start;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 @supports (background:color-mix(in srgb,red 10%,white)){
   .af-nav a{background:color-mix(in srgb,var(--c) 11%,var(--afb-surface));border-color:color-mix(in srgb,var(--c) 38%,transparent)}
@@ -57,14 +57,14 @@ body.theme-nuit .af-nav a[aria-current="page"]{color:#fff}
 
 /* 09/12/2026 : onglet ARCHETYPE Selector, juste après Accueil sur toutes les pages : carte toujours pleine (vert profond, étoile et
    « Top du jour » dorés) pour être reconnue d'un coup d'œil ; page courante : anneau doré. */
-.af-nav a.af-nav-selector{background:linear-gradient(150deg,#0E5E58 0%,#0A4A46 60%,#073632 100%);border-color:#C49A3A;color:#fff;box-shadow:0 4px 12px rgba(10,74,70,.30)}
+.af-nav a.af-nav-selector{background:linear-gradient(150deg,#1D3650 0%,#14283F 60%,#0B1828 100%);border-color:#D6A84F;color:#fff;box-shadow:0 4px 12px rgba(10,74,70,.30)}
 .af-nav a.af-nav-selector svg{width:24px;height:24px}
 .af-nav a.af-nav-selector svg .e{fill:#F3D58E;stroke:#F3D58E;stroke-width:1.2;opacity:1}
 .af-nav a.af-nav-selector small{color:#F3D58E;opacity:1;letter-spacing:.03em}
-.af-nav a.af-nav-selector[aria-current="page"]{background:linear-gradient(150deg,#0E5E58 0%,#0A4A46 60%,#073632 100%);border-color:#C49A3A;color:#fff;
-  box-shadow:0 0 0 2px var(--afb-surface),0 0 0 4px #C49A3A,0 6px 14px rgba(0,0,0,.25)}
-body.theme-nuit .af-nav a.af-nav-selector{color:#fff;background:linear-gradient(150deg,#13827A 0%,#0E5E58 100%);border-color:#E3B04B}
-body.theme-nuit .af-nav a.af-nav-selector[aria-current="page"]{box-shadow:0 0 0 2px var(--afb-surface),0 0 0 4px #E3B04B}
+.af-nav a.af-nav-selector[aria-current="page"]{background:linear-gradient(150deg,#1D3650 0%,#14283F 60%,#0B1828 100%);border-color:#D6A84F;color:#fff;
+  box-shadow:0 0 0 2px var(--afb-surface),0 0 0 4px #D6A84F,0 6px 14px rgba(0,0,0,.25)}
+body.theme-nuit .af-nav a.af-nav-selector{color:#fff;background:linear-gradient(150deg,#13827A 0%,#1D3650 100%);border-color:#D6A84F}
+body.theme-nuit .af-nav a.af-nav-selector[aria-current="page"]{box-shadow:0 0 0 2px var(--afb-surface),0 0 0 4px #D6A84F}
 /* Toujours visible : quand la barre défile (téléphone, onglet courant recentré), le Selector reste collé au bord gauche. */
 /* Les ombres couleur de fond de chaque côté masquent les onglets qui passent dessous (l'écart entre onglets est de 8 px). */
 .af-nav a.af-nav-selector{position:sticky;left:0;z-index:2}
