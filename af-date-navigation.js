@@ -11,6 +11,21 @@
   const expanded = new Set();
   let observer = null;
   let refreshQueued = false;
+  // Date et championnat choisis : retrouvés sur les autres pages pendant la même visite (28/12/2026).
+  const KEY = "archetype_filtre_date";
+  let wanted = null;
+  try { wanted = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { wanted = null; }
+  if (wanted && (wanted.mode === "today" || wanted.mode === "tomorrow")) mode = wanted.mode;
+  function remember() {
+    wanted = null;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ mode, date: selectedDate, league: selectedLeague })); } catch (e) { /* stockage indisponible */ }
+  }
+  function restore(cards) {          // une fois les cartes chargées : seulement si la page a cette date ou ce championnat
+    if (!wanted || !cards.length) return;
+    if (wanted.mode === "date" && cards.some(c => cardDate(c) === wanted.date)) { mode = "date"; selectedDate = wanted.date; }
+    if (wanted.league && cards.some(c => cardLeague(c) === wanted.league)) selectedLeague = wanted.league;
+    wanted = null;
+  }
 
   function localIso(date) {
     return date.getFullYear() + "-" + String(date.getMonth()+1).padStart(2,"0") + "-" + String(date.getDate()).padStart(2,"0");
@@ -80,6 +95,7 @@
     bar.querySelectorAll("button[data-mode]").forEach(button => button.addEventListener("click", () => {
       mode = button.dataset.mode;
       selectedDate = "";
+      remember();
       applyFilter();
     }));
     bar.querySelector("#af-league-trigger").addEventListener("click", () => {
@@ -92,7 +108,7 @@
     });
     bar.querySelector("#af-league-list").addEventListener("click", event => {
       const choice = event.target.closest("[data-league]");
-      if (choice) { selectedLeague = choice.dataset.league; leagueOpen = false; leagueSearch = ""; applyFilter(); return; }
+      if (choice) { selectedLeague = choice.dataset.league; leagueOpen = false; leagueSearch = ""; remember(); applyFilter(); return; }
       const country = event.target.closest("[data-country]");
       if (country) {
         const c = country.dataset.country;
@@ -108,6 +124,7 @@
     bar.querySelector("#af-date-select").addEventListener("change", event => {
       selectedDate = event.target.value;
       mode = selectedDate ? "date" : "all";
+      remember();
       applyFilter();
     });
   }
@@ -188,6 +205,7 @@
   function applyFilter() {
     ensureBar();
     const cards = getCards();
+    restore(cards);
     updateDateOptions(cards);
     updateLeagueUI(cards);
     const today = localIso(new Date());
@@ -213,7 +231,7 @@
     const select = bar.querySelector("#af-date-select");
     if (select) select.value = mode === "date" ? selectedDate : "";
     const count = bar.querySelector("#af-date-count");
-    if (count) count.textContent = cards.length ? shown+" pronostic(s) affiché(s) sur "+cards.length+" carte(s) chargée(s)" : "Aucun pronostic chargé pour le moment";
+    if (count) count.textContent = cards.length ? (shown === cards.length ? shown+(shown > 1 ? " matchs" : " match") : shown+" sur "+cards.length+" matchs") : "Aucun pronostic chargé pour le moment";
   }
   function scheduleRefresh() {
     if (refreshQueued) return;

@@ -1,0 +1,363 @@
+/* af-design.css — SYSTÈME DE DESIGN ARCHETYPE (28/12/2026), chargé en DERNIER sur toutes les pages, actif sur <body class="af-ds">.
+   Source unique des couleurs, de la police, des rayons et des composants. Règles d'usage : docs/DESIGN_SYSTEM.md.
+   Présentation seule : aucun calcul, pronostic, cote ni donnée. Base : skill « apple-design » d'Emil Kowalski (licence MIT) et cahier des charges de Patrick. */
+@font-face{font-family:"Inter";src:url("fonts/inter-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-ext.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ═════ 1. Jetons ═════ */
+body.af-ds{
+  --ds-turquoise:#0F766E;--ds-marine:#14283F;--ds-creme:#F8F6F0;--ds-or:#D6A84F;--ds-ardoise:#64748B;
+  --ds-fond:var(--ds-creme);--ds-carte:#FFFFFF;--ds-texte:var(--ds-marine);--ds-doux:#56657A;
+  --ds-ligne:rgba(20,40,63,.11);--ds-creux:#EFEDE5;--ds-teinte:#E6F1EF;--ds-or-teinte:#FAF1DC;--ds-or-texte:#7A5813;
+  --ds-accent:var(--ds-turquoise);--ds-plein:var(--ds-turquoise);
+  --ds-gagne:#1E7B4F;--ds-perdu:#B3261E;--ds-attention:#8A5A00;
+  --ds-ombre:0 1px 2px rgba(20,40,63,.04),0 6px 18px rgba(20,40,63,.05);--ds-verre:rgba(255,255,255,.9);
+  --ds-r-carte:20px;--ds-r-bloc:14px;--ds-r-petit:10px;
+  --ds-police:"Inter",system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  font-family:var(--ds-police);background:var(--ds-fond);color:var(--ds-texte);-webkit-font-smoothing:antialiased}
+body.af-ds.theme-nuit{
+  --ds-fond:#0B1828;--ds-carte:#14283F;--ds-texte:#EEF3F8;--ds-doux:#A3B3C6;
+  --ds-ligne:rgba(163,179,198,.17);--ds-creux:#1D3650;--ds-teinte:#173A48;--ds-or-teinte:#2B2F33;--ds-or-texte:#E4C27E;
+  --ds-accent:#5CC6BB;--ds-gagne:#7BD88F;--ds-perdu:#F28B82;--ds-attention:#F2B24C;
+  --ds-ombre:0 0 0 1px rgba(163,179,198,.08);--ds-verre:rgba(15,31,50,.92);color-scheme:dark}
+/* Les anciennes variables des pages pointent toutes vers les jetons */
+body.af-ds.af-fond,body.af-ds .ac{--afb-fond:var(--ds-fond);--afb-surface:var(--ds-carte);--afb-texte:var(--ds-texte);--afb-doux:var(--ds-doux);--afb-ligne:var(--ds-ligne);--afb-accent:var(--ds-accent);--afb-or:var(--ds-or);
+  --af-cream:var(--ds-fond);--af-ink:var(--ds-texte);--af-night:var(--ds-fond);--af-night-card:var(--ds-carte);--af-gold:var(--ds-texte);
+  --f:var(--ds-carte);--t:var(--ds-texte);--d:var(--ds-doux);--l:var(--ds-ligne);--s2:var(--ds-creux);--a:var(--ds-accent);--a2:var(--ds-plein);--or:var(--ds-or-texte);
+  --tb-bg:var(--ds-fond);--tb-card:var(--ds-carte);--tb-card2:var(--ds-creux);--tb-blue:var(--ds-plein);--tb-violet:var(--ds-plein);--tb-gold:var(--ds-accent);--tb-text:var(--ds-texte);--tb-muted:var(--ds-doux);--tb-border:var(--ds-ligne);--tb-green:var(--ds-gagne);--tb-red:var(--ds-perdu);
+  --cc-bg:var(--ds-fond);--cc-card:var(--ds-carte);--cc-soft:var(--ds-creux);--cc-main:var(--ds-accent);--cc-text:var(--ds-texte);--cc-muted:var(--ds-doux);--cc-line:var(--ds-ligne);--cc-gold:var(--ds-texte);
+  --bg:var(--ds-fond);--surface:var(--ds-carte);--surface-2:var(--ds-creux);--turquoise:var(--ds-accent);--gold:var(--ds-or-texte);--green:var(--ds-gagne);--red:var(--ds-perdu);--text:var(--ds-texte);--text-secondary:var(--ds-doux);--border:var(--ds-ligne);
+  --sx-fond:var(--ds-fond);--sx-surface:var(--ds-carte);--sx-encre:var(--ds-texte);--sx-doux:var(--ds-doux);--sx-ligne:var(--ds-ligne);--sx-vert:var(--ds-accent);--sx-vert-fonce:var(--ds-plein);--sx-or:var(--ds-or);--sx-or-texte:var(--ds-or-texte);--sx-teinte:var(--ds-teinte);--sx-ombre:var(--ds-ombre);--sx-piste:var(--ds-creux)}
+body.af-ds .ax-carte{--ax-fond:var(--ds-carte);--ax-texte:var(--ds-texte);--ax-doux:var(--ds-doux);--ax-ligne:var(--ds-ligne);--ax-vert:var(--ds-gagne);--ax-accent:var(--ds-plein);--ax-accent-2:var(--ds-plein);--ax-accent-texte:var(--ds-accent);--ax-bouton:var(--ds-plein);--ax-bleu:var(--ds-plein);--ax-bleu-texte:var(--ds-accent);--ax-violet:var(--ds-plein);--ax-violet-texte:var(--ds-accent);--ax-or-texte:var(--ds-texte);--ax-vide-fond:var(--ds-creux);--ax-vide-texte:var(--ds-doux)}
+body.af-ds :is(*,button,input,select){font-family:var(--ds-police)}
+body.af-ds :is(b,strong,h1,h2,h3){font-family:inherit}
+
+/* ═════ 2. Barre et menu ═════ */
+body.af-ds .af-barre{background:var(--ds-verre);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom-color:var(--ds-ligne)}
+body.af-ds .af-nav a.af-nav-selector:not([aria-current="page"]){box-shadow:0 4px 12px rgba(10,74,70,.3)}
+body.af-ds .af-nav a[aria-current="page"] b{font-size:11.5px;letter-spacing:-.02em}
+
+
+body.af-ds .af-barre-in{gap:0 10px;padding-block:4px 0}
+body.af-ds .af-bouton-icone,body.af-ds .af-compte{width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;font-size:17px}
+body.af-ds .af-compte span+span{display:none}
+body.af-ds .af-actions{gap:0}
+body.af-ds .af-logo{min-height:44px}
+body.af-ds .af-nav{gap:2px;margin:0 -16px;flex-basis:calc(100% + 32px);padding:0 12px 6px}
+body.af-ds .af-nav a{width:auto;min-width:62px;height:50px;padding:4px 9px;gap:3px;border:0;border-radius:12px;background:transparent;color:var(--ds-doux);box-shadow:none}
+body.af-ds .af-nav a svg{width:20px;height:20px}
+body.af-ds .af-nav a b,body.af-ds .af-nav a b.af-long,body.af-ds .af-nav a[aria-current="page"] b{font-size:12.5px;font-weight:650;letter-spacing:-.01em}
+body.af-ds .af-nav a small{display:inline;font-size:12.5px;font-weight:500;letter-spacing:-.01em;text-transform:none;opacity:1}
+body.af-ds .af-nav a span{flex-direction:row;gap:3px}
+body.af-ds .af-nav a[aria-current="page"]{background:var(--ds-teinte);color:var(--ds-accent);box-shadow:none}
+body.af-ds .af-nav a.af-nav-selector,body.af-ds .af-nav a.af-nav-selector[aria-current="page"]{position:static;background:var(--ds-marine);color:#fff;box-shadow:none}
+body.af-ds.theme-nuit .af-nav a.af-nav-selector{background:var(--ds-creux)}
+body.af-ds .af-nav a.af-nav-selector[aria-current="page"]{box-shadow:inset 0 0 0 1.5px var(--ds-or)}
+body.af-ds .af-nav a.af-nav-selector small{display:none}
+
+/* ═════ 3. Haut de page compact ═════ */
+body.af-ds .ax-conteneur{padding-top:6px}
+body.af-ds .om-intro{gap:10px}
+body.af-ds .om-intro-ico{width:24px;height:24px;font-size:12px;background:var(--ds-teinte);color:var(--ds-accent)}
+body.af-ds .om-intro>div{min-width:0;flex:1}
+body.af-ds :is(.om-intro.ds-court p,.ds-coupe){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+body.af-ds .ds-lien{appearance:none;min-height:44px;margin:-6px 0 -8px;padding:0;border:0;background:none;color:var(--ds-accent);font-size:.875rem;font-weight:600;cursor:pointer}
+body.af-ds .om-info+.ds-lien{margin-left:14px}
+body.af-ds .ds-pli{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin:10px 0;padding:0 16px;border:0;border-radius:var(--ds-r-bloc);background:var(--ds-carte);box-shadow:var(--ds-ombre);color:var(--ds-texte);font-size:.9375rem;font-weight:650;text-align:left;cursor:pointer}
+body.af-ds :is(.ds-pli,.ds-repli .mp-gros)::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid var(--ds-doux);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease-out}
+body.af-ds :is(.ds-pli,.ds-repli .mp-gros)[aria-expanded="true"]::after{margin-top:4px;transform:rotate(-135deg)}
+body.af-ds .ds-pli[aria-expanded="false"]+*{display:none}
+body.af-ds .mp-verdict.ds-repli{margin:10px 0;padding:4px 16px}
+body.af-ds .mp-verdict.ds-repli b.mp-gros{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:0;font-size:1rem;font-weight:650;letter-spacing:-.01em;cursor:pointer}
+body.af-ds .ds-repli:has(.mp-gros[aria-expanded="false"])>:not(.mp-gros){display:none}
+body.af-ds .ds-repli:has(.mp-gros[aria-expanded="true"]){padding-bottom:16px}
+body.af-ds .adm{margin:4px 0 12px;padding:12px 16px}
+body.af-ds .adm-t{font-size:.875rem;font-weight:650;color:var(--ds-or-texte)}
+body.af-ds .adm ul{margin:0}
+body.af-ds .adm li{padding:4px 0;border-top:0}
+body.af-ds .adm-m b{font-size:1.0625rem;font-weight:650}
+body.af-ds .adm-m small{font-size:.75rem;color:var(--ds-doux)}
+body.af-ds .adm-c{padding:0;background:none;color:var(--ds-or-texte);font-size:1.5rem;font-weight:750;align-items:flex-end;line-height:1.1}
+body.af-ds .adm-b{margin-top:4px;font-size:.75rem;font-weight:600;color:var(--ds-or-texte)}
+/* Filtres : une ligne qui défile, jamais un mur de boutons */
+body.af-ds .ds-rangee{display:flex;flex-wrap:nowrap;gap:8px;margin:6px -14px!important;padding:2px 14px!important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.af-ds .ds-rangee::-webkit-scrollbar{display:none}
+body.af-ds .ds-rangee>*{flex:0 0 auto}
+
+/* Titres */
+body.af-ds.af-v3 .ax-entete{text-align:left;margin-top:14px}
+body.af-ds.af-v3 .ax-entete h1{margin:0 2px 14px;font-size:clamp(1.9rem,8.4vw,2.6rem);font-weight:800;line-height:1.06;letter-spacing:-.025em;text-transform:none;text-wrap:balance;color:var(--ds-texte)}
+body.af-ds .om-titre{margin:34px 2px 12px;font-size:1.375rem;font-weight:800;line-height:1.15;letter-spacing:-.018em;opacity:1;color:var(--ds-texte)}
+body.af-ds.af-v3 .ax-maj{text-align:left;margin:0 2px 12px;font-size:.8125rem;font-weight:500;color:var(--ds-doux)}
+
+/* Surfaces de tête : à plat, une seule profondeur */
+body.af-ds .om-intro{align-items:flex-start;gap:12px;margin:0 2px 6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+body.af-ds .om-intro-ico{width:32px;height:32px;font-size:16px}
+body.af-ds .om-intro p{font-size:.9375rem;font-weight:400;line-height:1.47;color:var(--ds-doux)}
+body.af-ds .adm{border:0;border-radius:var(--ds-r-carte);padding:16px 18px;margin:0 0 18px;background:var(--ds-or-teinte);box-shadow:none}
+body.af-ds.theme-nuit .adm{background:var(--ds-or-teinte)}
+body.af-ds .adm-m b{font-size:1.125rem;letter-spacing:-.012em}
+body.af-ds .adm-m small{font-size:.8125rem;line-height:1.4}
+body.af-ds .adm-c{border-radius:14px;padding:8px 14px;font-size:1.25rem}
+body.af-ds .adm-b{font-size:.8125rem}
+
+/* Filtre par date et championnat : deux lignes */
+body.af-ds .af-date-navigation{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:8px 0;margin:12px 0;padding:12px;border:0;border-radius:var(--ds-r-carte);background:var(--ds-carte);box-shadow:var(--ds-ombre)}
+body.af-ds .af-date-heading{grid-column:1/-1;display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px}
+body.af-ds .af-date-heading strong{font-size:.875rem;font-weight:650;color:var(--ds-texte);white-space:nowrap}
+body.af-ds .af-date-heading span{font-size:.75rem;color:var(--ds-doux);text-align:right}
+body.af-ds :is(.af-date-controls,.af-league-controls){display:contents}
+body.af-ds .af-date-controls button{grid-column:span 6;min-height:44px;margin:0;padding:0 4px;border:3px solid var(--ds-creux);border-radius:0;background:var(--ds-creux);color:var(--ds-texte);font-size:.875rem;font-weight:600;white-space:nowrap}
+body.af-ds .af-date-controls button:first-child{border-radius:12px 0 0 12px}
+body.af-ds .af-date-controls button[data-mode="all"]{grid-column:span 8;border-radius:0 12px 12px 0}
+body.af-ds .af-date-controls button.is-active{border-radius:12px;background:var(--ds-plein);background-clip:padding-box;box-shadow:inset 0 0 0 0 transparent;color:#fff}
+body.af-ds .af-date-navigation .af-date-select-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.af-ds .af-date-controls select{grid-column:1/10;width:auto;min-width:0;margin-right:4px}
+body.af-ds .af-league-trigger{grid-column:10/-1;width:auto;min-width:0;margin-left:4px;gap:6px}
+body.af-ds .af-league-trigger .af-flag{width:18px;height:18px;font-size:14px;line-height:18px}
+body.af-ds .af-league-trigger .af-league-name{white-space:nowrap}
+body.af-ds .af-league-trigger .af-flag-all{display:none}
+body.af-ds .af-league-trigger .af-league-name small{display:none}
+body.af-ds .af-league-panel{grid-column:1/-1;margin:0;border-color:var(--ds-ligne);border-radius:var(--ds-r-bloc);background:var(--ds-carte);box-shadow:none}
+body.af-ds :is(.af-date-controls select,.af-league-trigger){min-height:44px;padding:0 8px;border:0;border-radius:12px;background-color:var(--ds-creux);color:var(--ds-texte);font-size:.8125rem;font-weight:600;letter-spacing:-.01em}
+body.af-ds .af-league-search{font-size:16px;min-height:44px}
+body.af-ds .af-date-navigation [hidden]{display:none!important}
+
+/* Onglets de marchés */
+body.af-ds .el-onglets{position:static;margin:10px 0;padding:0;background:none;gap:8px}
+body.af-ds .om-onglet{min-height:44px;padding:0 15px;border-color:transparent;background:var(--ds-creux);color:var(--ds-texte);font-size:.875rem;font-weight:600}
+body.af-ds .om-onglet-actif{background:var(--ds-plein);color:#fff}
+body.af-ds .mp-verdict{margin:18px 0;padding:18px;border:0;border-radius:var(--ds-r-carte);background:var(--ds-teinte)}
+body.af-ds .mp-verdict b.mp-gros{font-size:1.375rem;letter-spacing:-.018em}
+body.af-ds .mp-verdict p{font-size:.9375rem;line-height:1.47}
+body.af-ds .mp-det summary{min-height:44px;display:flex;align-items:center;font-size:.9375rem;color:var(--ds-accent)}
+
+/* Carte de match */
+body.af-ds.af-v3 .ax-liste-matchs{gap:16px}
+body.af-ds.af-v3 .ax-carte{border:0;border-radius:var(--ds-r-carte);background:var(--ds-carte);box-shadow:var(--ds-ombre)}
+body.af-ds.af-v3 .ax-carte .ax-match,body.af-ds.af-v3 .ax-carte.ax-replie .ax-match{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"compet compet" "dom heure" "ext heure";column-gap:14px;row-gap:1px;padding:15px 16px 0}
+body.af-ds.af-v3 .ax-carte .ax-actions-tete:empty{display:none}
+body.af-ds.af-v3 .ax-carte .ax-competition{margin-bottom:5px;font-size:.8125rem;letter-spacing:.005em;color:var(--ds-doux)}
+body.af-ds.af-v3 .ax-carte .ax-equipe,body.af-ds.af-v3 .ax-carte.ax-replie .ax-equipe{font-size:1.1875rem;font-weight:700;line-height:1.28;letter-spacing:-.016em}
+body.af-ds.af-v3 .ax-carte .ax-horaire{justify-items:end;text-align:right;align-content:center}
+body.af-ds.af-v3 .ax-carte .ax-horaire strong{font-size:1.1875rem;font-weight:700;letter-spacing:-.016em}
+body.af-ds.af-v3 .ax-carte .ax-horaire span{font-size:.8125rem;font-weight:500;color:var(--ds-doux)}
+
+/* Classement et écart de points : toujours bien visibles */
+body.af-ds .ax-carte .afc{margin:12px 16px 0;padding:10px 0;border-radius:0;border-block:1px solid var(--ds-ligne);background:none;color:var(--ds-texte)}
+body.af-ds .afc-nom{font-size:.8125rem;font-weight:500;color:var(--ds-doux)}
+body.af-ds .afc-eq b{font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
+body.af-ds .afc-eq small{font-size:.8125rem;letter-spacing:0;font-weight:500}
+body.af-ds .afc-eq>span:not(.afc-nom){font-size:.8125rem}
+body.af-ds .afc-j{opacity:1;color:var(--ds-doux)}
+body.af-ds .afc-ecart{padding:9px 14px;border-radius:16px}
+body.af-ds .afc-ecart b{font-size:1.0625rem;letter-spacing:-.012em}
+body.af-ds .afc-ecart span,body.af-ds .afc-ecart .afc-au{font-size:.75rem;opacity:1}
+
+/* Le pari : l'élément le plus fort de la carte, la cote à droite */
+body.af-ds .om-corps{padding:12px 16px 14px}
+body.af-ds .vf-cat-marches{align-items:stretch;margin:0 0 10px}
+body.af-ds .vf-cat-chip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 14px;border-radius:16px;background:var(--ds-teinte);color:var(--ds-texte)}
+body.af-ds .vf-cat-nom{grid-column:1;font-size:1.25rem;font-weight:800;line-height:1.2;letter-spacing:-.018em;overflow-wrap:anywhere}
+body.af-ds .vf-cat-chip:not(:has(.pm-source:not(:empty))) .vf-cat-nom{grid-row:1/span 2}
+body.af-ds .vf-cat-cote{display:contents}
+body.af-ds .pm-cote{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;align-items:flex-end;font-size:.75rem;font-weight:500;line-height:1.2;color:var(--ds-doux)}
+body.af-ds .pm-cote .pm-n{font-size:1.75rem;font-weight:800;line-height:1.05;letter-spacing:-.022em;font-variant-numeric:tabular-nums;color:var(--ds-accent)}
+body.af-ds :is(.pm-sep,.pm-source:empty){display:none}
+body.af-ds .pm-source{grid-column:1;text-wrap:balance;font-size:.75rem;font-weight:500;line-height:1.35;color:var(--ds-doux);white-space:normal}
+body.af-ds .vf-cat-chip .om-badge{grid-column:1/-1;justify-self:start;margin:6px 0 0}
+body.af-ds .pt-cle{margin:0;font-size:.9375rem;line-height:1.4}
+body.af-ds .om-info{font-size:.8125rem;line-height:1.45;opacity:1;color:var(--ds-doux)}
+body.af-ds .pt-voir{margin:8px 0 0;font-size:.875rem;font-weight:600;opacity:1;color:var(--ds-accent)}
+
+/* Détail déplié : filets fins, texte aéré */
+body.af-ds .om-bloc-titre{margin:18px 0 8px;font-size:1.0625rem;font-weight:700;letter-spacing:-.012em}
+body.af-ds .el-regle{padding-left:0;list-style:none;font-size:.9375rem;line-height:1.5}
+body.af-ds .el-regle li+li{margin-top:12px}
+body.af-ds.af-v3 .ax-carte .ax-details{margin:0 16px;border-top-color:var(--ds-ligne)}
+body.af-ds .om-table{width:100%;margin:4px 0 8px;font-size:.875rem;font-variant-numeric:tabular-nums}
+body.af-ds .om-table :is(th,td){padding:11px 6px;border:0;border-bottom:1px solid var(--ds-ligne)}
+body.af-ds .om-table th{font-size:.75rem;font-weight:600;opacity:1;color:var(--ds-doux)}
+body.af-ds .om-table tr>:first-child{padding-left:0;text-align:left}
+body.af-ds .om-dm-eq{padding:0 0 6px;border:0;border-radius:0;background:none;box-shadow:none}
+body.af-ds .om-dm-eq+.om-dm-eq{padding-top:16px;border-top:1px solid var(--ds-ligne)}
+body.af-ds .om-dm-nom{font-size:1.0625rem;letter-spacing:-.012em}
+body.af-ds .om-dm{min-height:46px;font-size:.9375rem;border-top-color:var(--ds-ligne)}
+body.af-ds .om-dm-date{flex-basis:56px;font-size:.8125rem;font-weight:500}
+body.af-ds .om-dm-puces span{font-size:.8125rem;background:var(--ds-creux);color:var(--ds-texte)}
+
+/* Sections dépliables : la flèche dit qu'on peut ouvrir, elle se retourne une fois ouvert */
+body.af-ds :is(.mp-det,.pt-epreuves)>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer}
+body.af-ds :is(.mp-det,.pt-epreuves)>summary::-webkit-details-marker{display:none}
+body.af-ds :is(.mp-det,.pt-epreuves)>summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease-out}
+body.af-ds :is(.mp-det,.pt-epreuves)[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+body.af-ds .vf-ctx{border:0;border-radius:var(--ds-r-carte);background:var(--ds-carte);box-shadow:var(--ds-ombre)}
+
+/* V3 : mêmes surfaces et mêmes commandes que les autres moteurs */
+body.af-ds.af-v3 .ax-bandeau,body.af-ds.af-v3.theme-nuit .ax-bandeau{margin:0 2px 6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:left;font-size:.9375rem;font-weight:400;line-height:1.47;color:var(--ds-doux)}
+body.af-ds.ax-page .ms-onglets{gap:0;margin:18px 0;padding:3px;border-radius:14px;background:var(--ds-creux)}
+body.af-ds.ax-page .ms-onglet{padding:8px 6px;font-size:.875rem;color:var(--ds-texte)}
+body.af-ds.ax-page .ms-onglet.ms-actif{background:var(--ds-plein);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+body.af-ds.af-v3 .ax-carte .ax-onglets{padding-top:14px}
+body.af-ds.af-v3 .ax-carte .ax-onglet.ax-actif{background:var(--ds-plein)}
+body.af-ds .eu-onglets{margin-bottom:16px}
+body.af-ds.theme-nuit :is(.vf-onglets,.om-onglets,.el-onglets){background:none}
+
+/* ═════ Cartes compactes ═════ */
+body.af-ds.af-v3 .ax-liste-matchs{gap:12px}
+body.af-ds.af-v3 .ax-carte{border:1px solid var(--ds-ligne)}
+body.af-ds.af-v3 .ax-carte .ax-match,body.af-ds.af-v3 .ax-carte.ax-replie .ax-match{padding:13px 16px 0}
+body.af-ds.af-v3 .ax-carte .ax-equipe,body.af-ds.af-v3 .ax-carte.ax-replie .ax-equipe,body.af-ds.af-v3 .ax-carte .ax-horaire strong{font-size:1.0625rem;font-weight:650}
+body.af-ds .ax-carte .afc{margin:10px 16px 0;padding:8px 0}
+body.af-ds .afc-eq{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 6px}
+body.af-ds .afc-ext{grid-template-columns:1fr auto}
+body.af-ds :is(.afc-nom,.afc-j){grid-column:1/-1}
+body.af-ds .afc-nom{font-size:.75rem}
+body.af-ds .afc-eq b{font-size:1.1875rem}
+body.af-ds .afc-eq small{font-size:.75rem;color:var(--ds-doux)}
+body.af-ds .afc-tete b{color:var(--ds-accent)}
+body.af-ds .afc-eq>span:not(.afc-nom,.afc-j){font-weight:600;font-size:.8125rem}
+body.af-ds .afc-j{font-size:.75rem}
+body.af-ds .afc-ecart{padding:6px 12px;border-radius:12px;background:var(--ds-creux);color:var(--ds-texte)}
+body.af-ds .afc-ecart b{font-size:1rem;font-weight:700}
+body.af-ds .afc-ecart span,body.af-ds .afc-ecart .afc-au{font-size:.6875rem;color:var(--ds-doux)}
+body.af-ds .om-corps{padding:10px 16px 12px}
+body.af-ds .vf-cat-nom{font-size:1.125rem;font-weight:700}
+body.af-ds .pm-cote .pm-n{font-size:1.625rem;font-weight:750}
+body.af-ds .ax-carte.ax-replie .om-corps>.om-info{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* Carte repliée : le pari et la cote une seule fois, en grand ; la preuve chiffrée et la jauge restent */
+body.af-ds .ax-replie .om-corps:has(.vf-cat-marches) .vf-meilleur :is(.om-bloc-titre,.om-cote){display:none}
+body.af-ds .ax-replie .om-corps:has(.vf-cat-marches) .vf-meilleur .vf-pari{padding:4px 0 0;border:0}
+body.af-ds .ax-replie .om-corps:has(.vf-cat-marches) .vf-meilleur .om-ligne>span:first-child{font-size:0}
+body.af-ds .om-sous,body.af-ds .ax-replie .vf-meilleur .om-ligne .om-sous{margin-top:2px;font-size:.75rem;line-height:1.4;opacity:1;color:var(--ds-doux)}
+body.af-ds .ax-replie .om-corps:not(:has(.vf-cat-marches)) .om-bloc-titre{margin:0 0 6px;font-size:.75rem;font-weight:500;letter-spacing:0;color:var(--ds-doux)}
+body.af-ds .ax-replie .om-corps:not(:has(.vf-cat-marches)) .vf-pari .om-ligne{padding:10px 14px;border-radius:16px;background:var(--ds-teinte);font-size:1.125rem;font-weight:700;line-height:1.2;letter-spacing:-.015em}
+body.af-ds .ax-replie .om-corps:not(:has(.vf-cat-marches)) .vf-pari .om-ligne .om-cote{font-size:1.125rem;font-weight:750;color:var(--ds-accent)}
+body.af-ds .ax-replie .om-corps:not(:has(.vf-cat-marches)) .vf-pari .om-ligne .om-sous{font-weight:400;letter-spacing:0}
+body.af-ds .vf-pari .om-ligne{font-size:.9375rem;font-weight:600}
+body.af-ds .vf-pari .om-cote{font-size:.9375rem;font-weight:700}
+body.af-ds .vf-taux span{font-size:.75rem}
+/* V3 */
+body.af-ds.af-v3 .ax-carte .ax-onglet{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-block:0}
+body.af-ds.af-v3 .ax-carte .ax-resume-rang{position:relative;padding:12px 14px;border-radius:16px;background:var(--ds-teinte)}
+body.af-ds.af-v3 .ax-carte .ax-resume-rang>:not(.ax-resume-corps){position:absolute;right:14px;bottom:12px}
+body.af-ds.af-v3 .ax-carte .ax-resume-marche{font-size:1.125rem;font-weight:700;color:var(--ds-texte)}
+body.af-ds.af-v3 .ax-carte .ax-resume-cote strong{font-size:1.625rem;font-weight:750;color:var(--ds-accent)}
+/* Statuts : une couleur par sens, toujours avec un mot. Un signal exploratoire a un contour en pointillés, jamais un fond plein. */
+body.af-ds .om-WIN{background:color-mix(in srgb,var(--ds-gagne) 16%,transparent);color:var(--ds-gagne)}
+body.af-ds .om-LOSS{background:color-mix(in srgb,var(--ds-perdu) 14%,transparent);color:var(--ds-perdu)}
+body.af-ds .ds-explore,body.af-ds.af-v3 .ax-bandeau.ds-explore,body.af-ds.af-v3.theme-nuit .ax-bandeau.ds-explore{width:fit-content;margin:0 0 8px;padding:5px 12px;border:1.5px dashed var(--ds-or);border-radius:var(--ds-r-petit);color:var(--ds-or-texte);font-size:.8125rem;font-weight:600}
+
+/* ═════ Accueil ═════ */
+body.af-ds .ac .carte{border:1px solid var(--ds-ligne);border-radius:var(--ds-r-carte);background:var(--ds-carte);box-shadow:var(--ds-ombre)}
+body.af-ds .ac .btn{min-height:44px;border-radius:12px;font-size:.9375rem;font-weight:650}
+body.af-ds .ac .btn.plein{background:var(--ds-plein)}
+body.af-ds .ac .btn.vide{border-color:var(--ds-ligne)}
+body.af-ds .ac .ac-boutons{justify-content:flex-start}
+body.af-ds .ac .sel{padding:12px 0;border-radius:0;background:none;border-top:1px solid var(--ds-ligne)}
+body.af-ds .ac .sel.sel-max{border-left:0;padding-left:0}
+body.af-ds .ac .selections{gap:0}
+body.af-ds .ac .sel .equipes{font-size:.9375rem;font-weight:650}
+body.af-ds .ac .sel .pari{font-size:.9375rem;font-weight:650}
+body.af-ds .ac .pari .moteur,body.af-ds .ac :is(.comp,.preuve,.cote small,.badge small){font-size:.75rem;font-weight:400}
+body.af-ds .ac .cote-sel{font-size:1.125rem;font-weight:750;color:var(--ds-accent);font-variant-numeric:tabular-nums}
+body.af-ds .ac .cote b{font-size:1.625rem;font-weight:750;color:var(--ds-accent)}
+body.af-ds .ac .bandeau{border:0;border-radius:var(--ds-r-carte);background:var(--ds-marine);color:#EEF3F8}
+body.af-ds .ac .piliers span{color:#BCC9D8}
+body.af-ds .ac .pied a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ═════ Selector ═════ */
+body.af-ds .sx{padding-top:14px;gap:18px}
+body.af-ds .sx-hero{padding:18px 20px;border-radius:var(--ds-r-carte);background:var(--ds-marine);box-shadow:none}
+body.af-ds .sx-hero-motif{display:none}
+body.af-ds .sx-surtitre{font-size:.75rem;letter-spacing:.08em}
+body.af-ds .sx-hero h1{margin-top:6px;max-width:none;font-size:1.5rem;font-weight:750}
+body.af-ds .sx-accroche{margin-top:8px!important;font-size:.875rem}
+body.af-ds .sx-chiffre{margin-top:12px;gap:12px}
+body.af-ds .sx-chiffre-n{font-size:2.5rem;color:var(--ds-or)}
+body.af-ds .sx-puces{margin-top:12px;gap:6px}
+body.af-ds .sx-puces li{padding:4px 10px;border:0;font-size:.75rem;backdrop-filter:none}
+body.af-ds .sx-tri button{min-height:44px}
+body.af-ds :is(.sx-histo summary,.sx-autres summary,.afd-onglet,.vf-ctx summary,.vf-reste summary){min-height:44px}
+body.af-ds .afd-onglet{display:inline-flex;align-items:center;padding:0 15px;border:0;background:var(--ds-creux);color:var(--ds-texte);font-size:.875rem;font-weight:600}
+body.af-ds .afd-onglet-actif{background:var(--ds-plein);color:#fff}
+body.af-ds .sx-jour{border-radius:var(--ds-r-bloc);box-shadow:none}
+
+/* ═════ Journal ═════ */
+body.af-ds.af-journal .ax-entete{text-align:left;margin-top:14px}
+body.af-ds.af-journal .ax-entete h1,body.af-ds .ds-entete h1{margin:0 2px 6px;font-size:clamp(1.75rem,8vw,2.375rem)!important;font-weight:750!important;line-height:1.08!important;letter-spacing:-.025em!important;color:var(--ds-texte)!important}
+body.af-ds.af-journal .ax-bandeau,body.af-ds.af-journal.theme-nuit .ax-bandeau{margin:0 2px;padding:0;border:0;background:none;box-shadow:none;color:var(--ds-doux);font-size:.9375rem;font-weight:400;text-align:left}
+body.af-ds.af-journal .ax-maj{margin:6px 2px 12px;text-align:left;font-size:.8125rem;font-weight:500}
+body.af-ds.af-journal .ax-liste-matchs{gap:12px}
+body.af-ds.af-journal .ax-carte{border:1px solid var(--ds-ligne);border-radius:var(--ds-r-carte);box-shadow:var(--ds-ombre)}
+body.af-ds.af-journal .jr-titre{font-size:1.1875rem;font-weight:700;letter-spacing:-.015em;color:var(--ds-texte)}
+body.af-ds.af-journal .jr-onglets button,body.af-ds.af-journal .jr-filtres button{min-height:44px;padding:0 15px;border:0;border-radius:999px;background:var(--ds-creux);color:var(--ds-texte);font-size:.875rem;font-weight:600;box-shadow:none}
+body.af-ds.af-journal .jr-onglets button:is(.actif,[aria-selected="true"],[aria-current]),body.af-ds.af-journal .jr-filtres button.actif{background:var(--ds-plein);color:#fff}
+body.af-ds.af-journal .jr-chiffre b{font-variant-numeric:tabular-nums}
+
+/* ═════ Tickets, Corners, Système et pages de compte (anciennes feuilles style.css / theme.css) ═════ */
+body.af-ds .ds-entete{max-width:640px;margin:18px auto 0;padding:0 14px}
+body.af-ds .ds-entete p{margin:0 2px 8px;font-size:.8125rem!important;color:var(--ds-doux)}
+body.af-ds>main{width:auto;max-width:640px;margin:0 auto;padding:0 14px 40px}
+body.af-ds :is(.section,.match,.bloc-systeme,.carte-abonnement,.intro-abonnement,.hero-compte,.hero,body>main>.carte,.bandeau:not(.ac *),form.carte,section.carte:not(.ac *)){margin:12px 0!important;padding:16px!important;border:1px solid var(--ds-ligne)!important;border-radius:var(--ds-r-carte)!important;background:var(--ds-carte)!important;color:var(--ds-texte)!important;box-shadow:var(--ds-ombre)!important}
+body.af-ds :is(.section h2,.bloc-systeme h2,.hero h2,.hero-compte h2,.intro-abonnement h2){margin:0 0 6px;font-size:1.1875rem;font-weight:700;line-height:1.25;letter-spacing:-.015em;color:var(--ds-texte)}
+body.af-ds .section h3{font-size:.9375rem}
+body.af-ds .help{font-size:.8125rem;line-height:1.5}
+body.af-ds .chip{min-height:44px;padding:0 15px;border:0;background:var(--ds-creux);color:var(--ds-texte);font-size:.875rem;font-weight:600}
+body.af-ds .chip:is(.active,.actif){background:var(--ds-plein);color:#fff}
+body.af-ds .tn-ticket{margin:10px 0 0;padding:0;border:0;border-top:1px solid var(--ds-ligne);border-radius:0;background:none}
+body.af-ds .tn-ticket-tete{padding:12px 0 4px;font-size:.9375rem;font-weight:700}
+body.af-ds .tn-ticket-tete .odds{font-size:1.125rem}
+body.af-ds .tn-leg{padding:10px 0;font-size:.9375rem;line-height:1.4}
+body.af-ds .tn-leg small{font-size:.75rem}
+body.af-ds .tn-leg .odds{font-size:1.125rem;font-variant-numeric:tabular-nums}
+body.af-ds .odds{color:var(--ds-accent)}
+body.af-ds .tn-note{font-size:.75rem;font-weight:600}
+body.af-ds .tn-bilan :is(td,th){padding:9px 4px;font-size:.8125rem}
+body.af-ds .tn-leg>div>div:not(.afc){font-weight:650}
+body.af-ds .bandeau:not(.ac *){padding:0 16px!important}
+body.af-ds .bandeau:not(.ac *)[open]{padding-bottom:16px!important}
+body.af-ds .equipes summary::before{margin-right:5px}
+body.af-ds .sx-carte :is(.sx-cote,.sx-cote *){color:var(--ds-accent)}
+body.af-ds :is(.section,.bandeau,.equipes) summary{display:flex;align-items:center;min-height:44px;font-size:.875rem;font-weight:600;color:var(--ds-accent)}
+body.af-ds .nav-row{display:none}
+body.af-ds .nav-row .help{display:inline}
+body.af-ds .champ input{min-height:48px;border:1px solid var(--ds-ligne)!important;border-radius:12px;background:var(--ds-creux)!important;color:var(--ds-texte)!important;font-size:16px}
+body.af-ds :is(.bouton-principal,.bouton-secondaire,.option-connexion){min-height:48px;border-radius:12px!important;font-size:.9375rem;font-weight:650}
+body.af-ds .bouton-principal{background:var(--ds-plein)!important}
+body.af-ds .nav-pages{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:8px 0 0!important}
+body.af-ds .nav-bouton{display:inline-flex;align-items:center;min-height:44px;padding:0 16px!important;border-radius:12px!important;background:var(--ds-teinte)!important;color:var(--ds-accent)!important;font-size:.875rem!important;box-shadow:none!important}
+body.af-ds .nav-pages a{flex:0 0 auto;width:auto!important;max-width:none!important;flex-direction:row!important;gap:6px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 16px!important;border-radius:12px!important;background:var(--ds-teinte)!important;color:var(--ds-accent)!important;font-size:.875rem!important;box-shadow:none!important}
+body.af-ds .bloc-systeme{overflow-x:auto}
+
+/* Lisibilité : contraste d'au moins 4,5 pour tout texte */
+body.af-ds .om-WIN{background:color-mix(in srgb,var(--ds-gagne) 10%,var(--ds-carte));color:color-mix(in srgb,var(--ds-gagne) 88%,var(--ds-texte))}
+body.af-ds .om-LOSS{background:color-mix(in srgb,var(--ds-perdu) 9%,var(--ds-carte));color:color-mix(in srgb,var(--ds-perdu) 88%,var(--ds-texte))}
+body.af-ds :is(.om-dm-score,.afd-dm-score){color:var(--ds-doux)}
+body.af-ds :is(.om-dm-res,.afd-dm-res){color:#fff}
+body.af-ds :is(.om-v,.afd-v){background:#1E7B4F}body.af-ds :is(.om-n,.afd-n){background:#5B6B80}body.af-ds :is(.om-d,.afd-d){background:#B3364F}
+body.af-ds .om-onglet small{opacity:1;font-weight:500}
+body.af-ds .mk-expl{opacity:1;color:var(--ds-doux)}
+body.af-ds .sx-jour[aria-pressed="true"] :is(.sx-jour-nom,.sx-jour-sous){color:#fff}
+body.af-ds.theme-nuit .jr-badge.b-A_JOUER{color:#0B1828}
+body.af-ds .ind{background:var(--ds-carte)}
+body.af-ds :is(.ind.n4,.tag.bonne){color:var(--ds-gagne)}body.af-ds :is(.ind.n2,.tag.moyenne){color:var(--ds-attention)}body.af-ds :is(.ind.n1,.ind.n0,.tag.faible){color:var(--ds-perdu)}
+body.af-ds:not(.theme-nuit) .om-ko{color:var(--ds-attention)}
+/* Pages de compte */
+body.af-ds :is(.hero,.hero-compte,.intro-abonnement) p{color:var(--ds-doux)!important}
+body.af-ds .champ{min-width:0}body.af-ds .champ input{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+body.af-ds :is(.bouton-principal,.bouton-secondaire,.option-connexion){display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;box-sizing:border-box}
+
+/* Réponse immédiate au toucher */
+body.af-ds :is(.om-onglet,.af-date-controls button,.af-league-trigger,.af-nav a,.af-bouton-icone){transition:transform .1s ease-out;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body.af-ds :is(.om-onglet,.af-date-controls button,.af-league-trigger,.af-nav a,.af-bouton-icone):active{transform:scale(.97)}
+body.af-ds.af-v3 .ax-carte{-webkit-tap-highlight-color:transparent;transition:transform .1s ease-out}
+body.af-ds.af-v3 .ax-carte.ax-replie:active{transform:scale(.985)}
+@media(prefers-reduced-motion:reduce){body.af-ds *{transition:none!important}body.af-ds :active{transform:none!important}}
+@media(prefers-reduced-transparency:reduce){body.af-ds .af-barre{background:var(--ds-carte);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-contrast:more){body.af-ds{--ds-doux:#33445A;--ds-ligne:rgba(23,20,27,.45)}body.af-ds.theme-nuit{--ds-doux:#D9E3EE;--ds-ligne:rgba(255,255,255,.5)}body.af-ds .af-barre{background:var(--ds-carte)}}
+@media(max-width:350px){body.af-ds .afc-eq,body.af-ds .afc-ext{display:flex}body.af-ds .afc-eq b{white-space:nowrap}body.af-ds .ac .ac-boutons{flex-wrap:nowrap}body.af-ds .ac .btn{flex:1;padding:0 8px;font-size:.8125rem}body.af-ds .af-date-controls button{font-size:.75rem}body.af-ds .af-date-heading{flex-wrap:wrap}body.af-ds .af-date-heading span{text-align:left}}
+@media(min-width:720px){body.af-ds .ds-rangee{flex-wrap:wrap;margin-inline:0!important;padding-inline:0!important}}
+/* Filtres de Pat sélection et Trident : mêmes couleurs que partout, de jour comme de nuit */
+body.af-ds:is(.theme-nuit,.af-fond) .ds-rangee .om-onglet:not(.om-onglet-actif){border-color:transparent;background:var(--ds-creux);color:var(--ds-texte)}
+body.af-ds:is(.theme-nuit,.af-fond) .ds-rangee .om-onglet.om-onglet-actif{border-color:transparent;background:var(--ds-plein);color:#fff}

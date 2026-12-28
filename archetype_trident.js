@@ -97,7 +97,7 @@ function ptChips(f, fin) {
     const g = p.resultat ? p.resultat === "WIN" : null;
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
     const star = p.palier === "Accord de sources" ? `<span class="pt-etoile" title="Accord de sources" aria-label="Accord de sources">★</span> ` : "";
-    return `<span class="vf-cat-chip${p.palier === "Accord de sources" ? " pt-chip-etoile" : ""}" role="listitem"><span class="vf-cat-nom">${star}${ptE(p.libelle || ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${ptE(p.palier)} ${ptE(p.precision)} %</span>${badge}</span>`;
+    return `<span class="vf-cat-chip${p.palier === "Accord de sources" ? " pt-chip-etoile" : ""}" role="listitem"><span class="vf-cat-nom">${star}${ptE(p.libelle || ptLibelle(p.marche))}</span><span class="vf-cat-cote"><span class="pm-cote">Cote <span class="pm-n">${fr(p.cote)}</span></span><span class="pm-sep"> · </span><span class="pm-source">${ptE(p.palier)} ${ptE(p.precision)} %</span></span>${badge}</span>`;
   }).join("")}</div>`;
 }
 function ptCle(f) {

@@ -10,42 +10,42 @@
    devant archetype.css (max 0,3,0) sans !important. */
 
 /* ══════════ Page ══════════ */
-body:is(.af-v2,.af-v3,.af-panier,.af-journal){color:#17141B;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit{background:#0E1018;color:#F4F2F7}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-entete h1{color:#087F78;font-size:clamp(26px,7vw,34px);font-weight:800;letter-spacing:.02em}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-entete h1{color:#2BB3A6}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal){color:#14283F;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit{background:#0B1828;color:#EEF3F8}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-entete h1{color:#0F766E;font-size:clamp(26px,7vw,34px);font-weight:800;letter-spacing:.02em}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-entete h1{color:#5CC6BB}
 /* Bandeau : couleur exacte du bandeau de l'accueil (--bandeau) */
-body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-bandeau{border-radius:12px;padding:12px 16px;background:#0F2A28;box-shadow:none;font-weight:600}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-bandeau{background:#0A1716;border:1px solid rgba(21,152,141,.28)}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-maj{color:#5B6763}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-maj{color:#A9B3B8}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-bandeau{border-radius:12px;padding:12px 16px;background:#14283F;box-shadow:none;font-weight:600}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-bandeau{background:#14283F;border:1px solid rgba(92,198,187,.28)}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-maj{color:#56657A}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-maj{color:#A3B3C6}
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-liste-matchs{gap:14px}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-etat-vide{border-radius:14px;border-color:rgba(8,127,120,.16)}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-etat-vide{background:#171A25;border-color:rgba(21,152,141,.28)}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-etat-vide p{color:#A9B3B8}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-etat-vide{border-radius:14px;border-color:rgba(15,118,110,.16)}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-etat-vide{background:#14283F;border-color:rgba(92,198,187,.28)}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-etat-vide p{color:#A3B3C6}
 
 /* ══════════ Carte : jetons ══════════ */
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte{
-  --ax-fond:#FFFFFF; --ax-texte:#17141B; --ax-doux:#5B6763; --ax-ligne:rgba(8,127,120,.16);
-  --ax-surface2:#F1F6F4; --ax-accent:#087F78; --ax-accent-2:#06645F; --ax-accent-texte:#087F78;
+  --ax-fond:#FFFFFF; --ax-texte:#14283F; --ax-doux:#56657A; --ax-ligne:rgba(15,118,110,.16);
+  --ax-surface2:#F1F6F4; --ax-accent:#0F766E; --ax-accent-2:#0B5C56; --ax-accent-texte:#0F766E;
   --ax-vert:#1F7A44;
-  --ax-or:#9A701B;     --ax-or-texte:#7D5A12;
-  --ax-bleu:#087F78;   --ax-bleu-texte:#06645F;
-  --ax-violet:#06645F; --ax-violet-texte:#06645F;
-  --ax-vide-fond:transparent; --ax-vide-texte:#5B6763;
-  --ax-piste:#DCEDEA; --ax-anneau:#15988D; --ax-centre:#0F3B37;
-  --ax-etoile:#C49A3A; --ax-etoile-vide:#DDD8CC;
-  --ax-bouton:#087F78;
+  --ax-or:#8A6420;     --ax-or-texte:#7D5A12;
+  --ax-bleu:#0F766E;   --ax-bleu-texte:#0B5C56;
+  --ax-violet:#0B5C56; --ax-violet-texte:#0B5C56;
+  --ax-vide-fond:transparent; --ax-vide-texte:#56657A;
+  --ax-piste:#DCEDEA; --ax-anneau:#0F766E; --ax-centre:#0F3B37;
+  --ax-etoile:#D6A84F; --ax-etoile-vide:#DDD8CC;
+  --ax-bouton:#0F766E;
   border-radius:14px;
   box-shadow:0 2px 10px rgba(15,42,40,.06);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-carte{
-  --ax-fond:#171A25; --ax-texte:#F4F2F7; --ax-doux:#A9B3B8; --ax-ligne:rgba(21,152,141,.28);
-  --ax-surface2:#1E2230; --ax-accent:#2BB3A6; --ax-accent-2:#15988D; --ax-accent-texte:#2BB3A6;
+  --ax-fond:#14283F; --ax-texte:#EEF3F8; --ax-doux:#A3B3C6; --ax-ligne:rgba(92,198,187,.28);
+  --ax-surface2:#1D3650; --ax-accent:#5CC6BB; --ax-accent-2:#0F766E; --ax-accent-texte:#5CC6BB;
   --ax-vert:#5FD08A;
-  --ax-or-texte:#E3B04B; --ax-bleu-texte:#2BB3A6; --ax-violet-texte:#5CC9BE;
-  --ax-vide-texte:#A9B3B8;
+  --ax-or-texte:#D6A84F; --ax-bleu-texte:#5CC6BB; --ax-violet-texte:#5CC9BE;
+  --ax-vide-texte:#A3B3C6;
   --ax-piste:#22302E; --ax-centre:#0F3B37;
   --ax-etoile-vide:#3A3F50;
   box-shadow:0 2px 12px rgba(0,0,0,.35);
@@ -84,10 +84,10 @@ body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-onglet{
   border:1px solid var(--ax-ligne);background:var(--ax-surface2);color:var(--ax-texte);
   font-size:13.5px;font-weight:700;line-height:1.2;box-shadow:none}
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-onglet.ax-actif{background:linear-gradient(135deg,var(--ax-accent),var(--ax-accent-2));border-color:transparent;color:#fff;font-weight:800}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-carte .ax-onglet.ax-actif{background:linear-gradient(135deg,#087F78,#06645F)}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-carte .ax-onglet.ax-actif{background:linear-gradient(135deg,#0F766E,#0B5C56)}
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-onglet.ax-vide{background:transparent;border-style:dashed;color:var(--ax-vide-texte);font-weight:600}
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-onglet small{font-size:11.5px;font-weight:600}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-onglet:focus-visible{outline:3px solid #C49A3A;outline-offset:2px}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-onglet:focus-visible{outline:3px solid #D6A84F;outline-offset:2px}
 
 /* ══════════ Aperçu replié : une ligne de sélection façon accueil ══════════ */
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-resume{border-top:0;padding:0 14px 14px}
@@ -132,7 +132,7 @@ body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-vigilance-titre{lett
 /* Pied : bouton secondaire de l'accueil (contour sarcelle) */
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-pied{padding:10px 14px 14px}
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-bouton-details{min-height:44px;padding:0 18px;border:1.5px solid var(--ax-accent);border-radius:10px;color:var(--ax-accent-texte);font-size:14.5px}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte :is(.ax-bouton-details,.ax-details summary,.ax-retirer):focus-visible{outline-color:#C49A3A}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte :is(.ax-bouton-details,.ax-details summary,.ax-retirer):focus-visible{outline-color:#D6A84F}
 
 /* ══════════ Écrans larges ══════════ */
 @media (min-width:600px){
@@ -151,10 +151,10 @@ body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte :is(.ax-bouton-details,.
 
 /* ══════════ Panier : bouton « Retirer » et match sans sélection ══════════ */
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-carte .ax-actions-tete{margin-top:6px}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-retirer{min-height:34px;padding:0 14px;border:1px solid rgba(8,127,120,.28);border-radius:999px;background:transparent;color:#5B6763;font-size:13px;font-weight:700}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-retirer{border-color:rgba(21,152,141,.4);color:#A9B3B8}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-retirer:focus-visible{outline:3px solid #C49A3A;outline-offset:2px}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-retirer{min-height:34px;padding:0 14px;border:1px solid rgba(15,118,110,.28);border-radius:999px;background:transparent;color:#56657A;font-size:13px;font-weight:700}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-retirer{border-color:rgba(92,198,187,.4);color:#A3B3C6}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-retirer:focus-visible{outline:3px solid #D6A84F;outline-offset:2px}
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-etat-vide{padding:16px;background:#FFFFFF;text-align:left;box-shadow:0 2px 10px rgba(15,42,40,.06)}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-etat-vide strong{font-size:16.5px;font-weight:700;color:#17141B}
-body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-etat-vide strong{color:#F4F2F7}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-etat-vide strong{font-size:16.5px;font-weight:700;color:#14283F}
+body:is(.af-v2,.af-v3,.af-panier,.af-journal).theme-nuit .ax-etat-vide strong{color:#EEF3F8}
 body:is(.af-v2,.af-v3,.af-panier,.af-journal) .ax-etat-vide .ax-retirer-bloc{margin-top:12px}

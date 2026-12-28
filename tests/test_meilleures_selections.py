@@ -296,7 +296,7 @@ def test_pourcentage_affiche_arrondi_comme_le_site():
 @pytest.mark.parametrize("page,moteur,js", [("pronostics_v3.html", "V3", "archetype_v3.js")])
 def test_pages_branchees(page, moteur, js):
     h = (RACINE / page).read_text(encoding="utf-8")
-    assert f'class="ax-page af-fond af-v{moteur[1]}"' in h
+    assert f'class="ax-page af-fond af-v{moteur[1]} af-ds"' in h
     assert re.search(r"af-meilleures\.css\?v=\d", h)
     assert h.index(js) < h.index("af-date-navigation.js") < h.index("meilleures_selections.js")
 
