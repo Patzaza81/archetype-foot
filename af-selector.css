@@ -1,8 +1,8 @@
 /* af-selector.css — page ARCHETYPE Selector (selector.html). Classes préfixées « sx- » : aucune collision avec les autres pages.
-   Mêmes couleurs que le site (vert ARCHETYPE #087F78, or #C49A3A, fond crème) ; mode nuit : body.theme-nuit. */
+   Mêmes couleurs que le site (vert ARCHETYPE #0F766E, or #D6A84F, fond crème) ; mode nuit : body.theme-nuit. */
 .sx-page{
-  --sx-fond:#F7F1E7;--sx-surface:#FFFFFF;--sx-encre:#17141B;--sx-doux:#5B6763;--sx-ligne:rgba(8,127,120,.14);
-  --sx-vert:#087F78;--sx-vert-fonce:#0A4A46;--sx-or:#C49A3A;--sx-or-texte:#8A6614;--sx-teinte:#EEF6F4;
+  --sx-fond:#F8F6F0;--sx-surface:#FFFFFF;--sx-encre:#14283F;--sx-doux:#56657A;--sx-ligne:rgba(15,118,110,.14);
+  --sx-vert:#0F766E;--sx-vert-fonce:#14283F;--sx-or:#D6A84F;--sx-or-texte:#8A6614;--sx-teinte:#EEF6F4;
   --sx-gagne:#2E9E6B;--sx-perdu:#D94F6B;--sx-attente:#CBD5D2;--sx-piste:#E3ECE9;
   --sx-ombre:0 1px 2px rgba(15,42,40,.04),0 8px 28px rgba(15,42,40,.07);
   margin:0;color:var(--sx-encre);
@@ -10,8 +10,8 @@
   -webkit-font-smoothing:antialiased;
 }
 .sx-page.theme-nuit{
-  --sx-fond:#0E1018;--sx-surface:#171A25;--sx-encre:#F4F2F7;--sx-doux:#A9B3B8;--sx-ligne:rgba(43,179,166,.20);
-  --sx-vert:#2BB3A6;--sx-or:#E3B04B;--sx-or-texte:#E3B04B;--sx-teinte:#1C2A2D;
+  --sx-fond:#0B1828;--sx-surface:#14283F;--sx-encre:#EEF3F8;--sx-doux:#A3B3C6;--sx-ligne:rgba(43,179,166,.20);
+  --sx-vert:#5CC6BB;--sx-or:#D6A84F;--sx-or-texte:#D6A84F;--sx-teinte:#1C2A2D;
   --sx-gagne:#4CC38A;--sx-perdu:#F07A93;--sx-attente:#3A4250;--sx-piste:#2A303C;
   --sx-ombre:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
   background:var(--sx-fond);
@@ -27,14 +27,14 @@
 
 /* ---------------------------------------------------------------- en-tête (héros) */
 .sx-hero{position:relative;overflow:hidden;border-radius:28px;padding:34px 26px 28px;color:#fff;
-  background:radial-gradient(120% 90% at 100% 0%,rgba(196,154,58,.38) 0%,rgba(196,154,58,0) 55%),linear-gradient(150deg,#0E5E58 0%,#0A4A46 55%,#073632 100%);
+  background:radial-gradient(120% 90% at 100% 0%,rgba(196,154,58,.38) 0%,rgba(196,154,58,0) 55%),linear-gradient(150deg,#1D3650 0%,#14283F 55%,#0B1828 100%);
   box-shadow:0 18px 40px rgba(10,74,70,.28)}
 .sx-hero-motif{position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;pointer-events:none;
   border:2px solid rgba(255,255,255,.10);box-shadow:0 0 0 46px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.07)}
 .sx-hero-motif::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:rgba(255,255,255,.14)}
 .sx-surtitre{position:relative;font-size:12.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.78)}
 .sx-surtitre span{color:var(--sx-or)}
-.sx-page.theme-nuit .sx-surtitre span{color:#E3B04B}
+.sx-page.theme-nuit .sx-surtitre span{color:#D6A84F}
 .sx-hero h1{position:relative;margin:12px 0 0;font-size:clamp(28px,7.2vw,40px);line-height:1.08;font-weight:850;letter-spacing:-.02em;max-width:16ch}
 .sx-accroche{position:relative;margin-top:14px !important;max-width:46ch;font-size:16px;line-height:1.5;color:rgba(255,255,255,.86)}
 .sx-accroche b{color:#fff}
@@ -59,7 +59,7 @@
 .sx-jour-auj .sx-jour-nom{color:var(--sx-vert)}
 .sx-jour[aria-pressed="true"]{background:var(--sx-vert-fonce);border-color:var(--sx-vert-fonce);color:#fff;box-shadow:0 8px 18px rgba(10,74,70,.25)}
 .sx-jour[aria-pressed="true"] .sx-jour-nom,.sx-jour[aria-pressed="true"] .sx-jour-sous{color:rgba(255,255,255,.82)}
-.sx-page.theme-nuit .sx-jour[aria-pressed="true"]{background:#15988D;border-color:#15988D}
+.sx-page.theme-nuit .sx-jour[aria-pressed="true"]{background:#0F766E;border-color:#0F766E}
 
 /* ---------------------------------------------------------------- blocs */
 .sx-bloc{display:flex;flex-direction:column;gap:16px}
@@ -156,7 +156,7 @@
 /* ---------------------------------------------------------------- méthode */
 .sx-etapes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .sx-etapes li{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:22px;background:var(--sx-surface);border:1px solid var(--sx-ligne)}
-.sx-etape-n{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,#0E5E58,#0A4A46);color:#F3D58E;font-weight:850;font-size:16px}
+.sx-etape-n{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,#1D3650,#14283F);color:#F3D58E;font-weight:850;font-size:16px}
 .sx-etapes h3{font-size:16.5px;font-weight:800;margin-bottom:5px}
 .sx-etapes p{font-size:14.5px;line-height:1.55;color:var(--sx-doux)}
 .sx-etapes p b{color:var(--sx-encre)}

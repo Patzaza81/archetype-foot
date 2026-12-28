@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#F8F3E8">
+<meta name="theme-color" content="#F8F6F0">
 <title>ARCHETYPE — Tickets</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="af-barre.css">
 <link rel="stylesheet" href="af-classement.css?v=20261223a">
 <style>
 :root{
- --tb-bg:#f8f3e8;--tb-card:#fffdf8;--tb-card2:#f4efe5;--tb-blue:#087F78;
- --tb-violet:#06645F;--tb-gold:#8f6b1c;--tb-text:#241b35;--tb-muted:#756b7d;
+ --tb-bg:#F8F6F0;--tb-card:#FFFFFF;--tb-card2:#f4efe5;--tb-blue:#0F766E;
+ --tb-violet:#0B5C56;--tb-gold:#8A6420;--tb-text:#14283F;--tb-muted:#56657A;
  --tb-border:rgba(64,38,91,.13);--tb-green:#2f855a;--tb-red:#c53030;
 }
 body{background:var(--tb-bg);color:var(--tb-text)}
-header{background:linear-gradient(135deg,rgba(8,127,120,.07),rgba(101,71,232,.06));border-bottom:1px solid var(--tb-border)}
+header{background:linear-gradient(135deg,rgba(15,118,110,.07),rgba(101,71,232,.06));border-bottom:1px solid var(--tb-border)}
 header h1{color:var(--tb-gold);margin-bottom:3px}
 main{max-width:720px;padding-bottom:40px}
 .nav-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
@@ -49,7 +50,7 @@ main{max-width:720px;padding-bottom:40px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
 .stat{background:var(--tb-card2);border-radius:10px;padding:9px;text-align:center}
 .stat b{display:block;font-size:15px}.stat span{display:block;font-size:10px;color:var(--tb-muted);margin-top:2px}
-.explain{background:rgba(8,127,120,.055);border-radius:10px;padding:9px;font-size:11px;color:var(--tb-muted);line-height:1.4}
+.explain{background:rgba(15,118,110,.055);border-radius:10px;padding:9px;font-size:11px;color:var(--tb-muted);line-height:1.4}
 .paris{padding:11px 0;border-bottom:1px solid var(--tb-border)}
 .paris:last-child{border-bottom:0}
 .paris-top{display:flex;justify-content:space-between;gap:8px}
@@ -86,12 +87,42 @@ footer-note{display:block;text-align:center;color:var(--tb-muted);font-size:10.5
 .tn-bilan td,.tn-bilan th{padding:5px 6px;font-size:12px;text-align:center}.tn-bilan{width:100%;border-collapse:collapse}
 .tn-bilan tr+tr td{border-top:1px solid var(--tb-border)}
 </style>
+<link rel="stylesheet" href="af-design.css?v=20261228c">
 </head>
-<body>
-<header>
- <div class="header-top"><h1>ARCHETYPE — Tickets</h1></div>
+<body class="af-fond af-ds">
+<script>try{if(localStorage.getItem("archetype_theme_nuit")==="1")document.body.classList.add("theme-nuit")}catch(e){}</script>
+<div class="af-barre">
+  <div class="af-barre-in">
+    <a class="af-logo" href="index.html" aria-label="Archetype Foot, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 18 4h6l12 32h-7l-3-8H14l-3 8z" fill="#0F766E"/><path d="M16 22h8l-4-11z" fill="#F8F6F0"/><path d="M27 4h9L22 30l-3-6z" fill="#D6A84F"/></svg><span><b>ARCHETYPE</b><i>FOOT</i></span></a>
+    <nav class="af-nav" aria-label="Navigation principale">
+      <a href="index.html" style="--c:#0F766E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path class="g" d="M10 19.5v-5h4v5"/></svg><span><b>Accueil</b></span></a>
+      <a href="selector.html" class="af-nav-selector" title="ARCHETYPE Selector : les pronostics les plus sûrs du jour" style="--c:#14283F"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="e" d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span><small>Top du jour</small><b>Selector</b></span></a>
+      <a href="pronostics_elites.html" style="--c:#8E6C1A"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18h16l1-10-5 4-4-7-4 7-5-4z"/><path class="g" d="M4 21h16"/></svg><span><small>Moteur</small><b>Élites</b></span></a>
+      <a href="pronostics_sigma.html" style="--c:#6D4AA8"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l6 7-6 7h12"/><path class="g" d="M18 5v2M18 17v2"/></svg><span><small>Moteur</small><b>Sigma</b></span></a>
+      <a href="pronostics_pat.html" style="--c:#B3541E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/><path class="g" d="M8 8.5h8"/></svg><span><small>Pat</small><b>sélection</b></span></a>
+      <a href="pronostics_trident.html" style="--c:#1F5FA8"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22V9"/><path d="M6 3v5a6 6 0 0 0 12 0V3"/><path class="g" d="M12 3v6"/></svg><span><small>Moteur</small><b>Trident</b></span></a>
+      <a href="pronostics_moteurs.html" style="--c:#0E7C66"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><path class="g" d="M14.5 16.5l2 2 4-4.5"/></svg><span><small>Pronostics</small><b>des moteurs</b></span></a>
+      <a href="pronostics_scenarios.html" style="--c:#8A5A12"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path class="g" d="M7.2 11.2 16.8 6.8M7.2 12.8l9.6 4.4"/></svg><span><small>Moteur</small><b>Scénarios</b></span></a>
+      <a href="pronostics_gemini.html" style="--c:#3B5BA9"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path class="g" d="M8 10.5h5M10.5 8v5"/></svg><span><small>Gemini</small><b>pronostics</b></span></a>
+      <a href="pronostics_verif.html" style="--c:#2B8A3E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path class="g" d="M8 12.5l2.7 2.7L16.3 9.5"/></svg><span><small>Analyse</small><b>Verdict</b></span></a>
+      <a href="pronostics_selections.html" style="--c:#C0392B"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4"/><path class="g" d="M5 5h11l-2 3.5 2 3.5H5"/></svg><span><small>Équipe</small><b class="af-long">nationale</b></span></a>
+      <a href="pronostics_v3.html" style="--c:#2F6FDE"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 6-7"/><path class="g" d="M15 7h5v5"/></svg><span><small>Moteur</small><b>V3</b></span></a>
+      <a href="pronostics_europe.html" style="--c:#7B4FD6"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5A2.5 2.5 0 0 0 8 10M16 6h2.5A2.5 2.5 0 0 1 16 10"/><path d="M12 13v3.5M9 20h6M10 16.5h4V20h-4z"/><path class="g" d="M12 5.8l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.8-1.4.8.3-1.5-1.1-1 1.5-.2z"/></svg><span><small>Moteur</small><b>Europe</b></span></a>
+      <a href="tickets.html" aria-current="page" style="--c:#D9672B"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path class="g" d="M14.5 7v10" stroke-dasharray="1.6 2"/></svg><span><b>Tickets</b></span></a>
+      <a href="journal.html" style="--c:#3C8D40"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path class="g" d="M12 6v13"/></svg><span><b>Journal</b></span></a>
+      <a href="corners_cartons.html" style="--c:#C2327D"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 21V3"/><path class="g" d="M6 4l9 3.5L6 11z"/><rect x="13.5" y="13" width="6" height="8" rx="1.2"/></svg><span><b>Corners</b><small>&amp; cartons</small></span></a>
+      <a href="systeme.html" style="--c:#55606E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6"/><circle class="g" cx="12" cy="12" r="2.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><span><b>Système</b></span></a>
+    </nav>
+    <div class="af-actions">
+      <button id="ax-bouton-theme" class="af-bouton-icone" type="button" aria-label="Activer le mode nuit">☾</button>
+      <a class="af-compte" href="compte.html" aria-label="Mon compte"><span aria-hidden="true">👤</span><span>Mon compte</span></a>
+    </div>
+  </div>
+</div>
+<div class="ds-entete">
+ <h1>Tickets</h1>
  <p id="maj">Chargement…</p>
-</header>
+</div>
 <main>
  <div class="nav-row">
   <a class="nav-bouton" href="index.html">← Accueil</a>
@@ -117,7 +148,9 @@ footer-note{display:block;text-align:center;color:var(--tb-muted);font-size:10.5
 <script src="theme.js"></script>
 <script src="af-marche-affichage.js?v=20261022a"></script>
 <script src="traduction_marches.js?v=20261022b"></script>
-<script src="tickets_note.js?v=20261215b"></script>
+<script src="tickets_note.js?v=20261228a"></script>
 <script src="af-classement.js?v=20261223b"></script>
+<script src="af-repli-carte.js?v=20261027a"></script>
+<script src="af-design.js?v=20261228c"></script>
 </body>
 </html>

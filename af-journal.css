@@ -20,16 +20,16 @@ body.af-journal .jr-chiffre b.pos{color:var(--ax-vert)}
 /* ══════════ Rubriques (barre collante) et filtres : pastilles de l'accueil ══════════
    Correctif : la barre des rubriques se colle SOUS la barre de navigation commune (93 px sur téléphone, 61 px
    au-delà de 520 px) au lieu de passer derrière elle. */
-body.af-journal .jr-onglets{--jo-fond:#F7F1E7;--jo-carte:#FFFFFF;--jo-texte:#17141B;--jo-ligne:rgba(8,127,120,.18);
-  top:calc(env(safe-area-inset-top,0px) + 93px);z-index:6;padding:10px 2px}
-body.af-journal.theme-nuit .jr-onglets{--jo-fond:#0E1018;--jo-carte:#171A25;--jo-texte:#F4F2F7;--jo-ligne:rgba(21,152,141,.30)}
-@media (min-width:521px){body.af-journal .jr-onglets{top:calc(env(safe-area-inset-top,0px) + 61px)}}
+body.af-journal .jr-onglets{--jo-fond:#F8F6F0;--jo-carte:#FFFFFF;--jo-texte:#14283F;--jo-ligne:rgba(15,118,110,.18);
+  top:calc(env(safe-area-inset-top,0px) + 52px);z-index:6;padding:10px 2px}
+body.af-journal.theme-nuit .jr-onglets{--jo-fond:#0B1828;--jo-carte:#14283F;--jo-texte:#EEF3F8;--jo-ligne:rgba(92,198,187,.30)}
+@media (min-width:900px){body.af-journal .jr-onglets{top:calc(env(safe-area-inset-top,0px) + 61px)}}
 body.af-journal .jr-onglets button{min-height:40px;font-size:14px;font-weight:700}
 body.af-journal .jr-onglets button.actif{font-weight:800}
 body.af-journal .jr-filtres{gap:6px}
 body.af-journal .jr-filtres button{min-height:38px;border-color:var(--ax-ligne);background:var(--ax-surface2);font-size:13.5px}
-body.af-journal .jr-filtres button.actif{background:linear-gradient(135deg,#087F78,#06645F);border-color:transparent;color:#fff}
-body.af-journal :is(.jr-onglets button,.jr-filtres button,.jr-plus,.jr-fiche summary,.jr-equipe summary,.jr-lien):focus-visible{outline:3px solid #C49A3A;outline-offset:2px}
+body.af-journal .jr-filtres button.actif{background:linear-gradient(135deg,#0F766E,#0B5C56);border-color:transparent;color:#fff}
+body.af-journal :is(.jr-onglets button,.jr-filtres button,.jr-plus,.jr-fiche summary,.jr-equipe summary,.jr-lien):focus-visible{outline:3px solid #D6A84F;outline-offset:2px}
 
 /* ══════════ Fiches championnats et équipes : lignes sur fond clair, comme les sélections de l'accueil ══════════ */
 body.af-journal .jr-fiche,
