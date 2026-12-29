@@ -45,6 +45,12 @@ def load_json(path: Path, default: Any = None) -> Any:
         return default
 
 
+def v3_du_jour() -> dict[str, Any]:
+    """Fichier V3 du jour ; vide si V3 est débranché (config/moteurs_desactives.json) : son dernier fichier ne propose plus rien. Ses anciens paris restent réglés."""
+    from megapower.actifs import actif
+    return (load_json(INPUTS[V3], {}) or {}) if actif("v3") else {}
+
+
 def norm(x: Any) -> str:
     return " ".join(str(x or "").split()).strip()
 
@@ -179,7 +185,7 @@ def score_history() -> dict[str, tuple[int, int]]:
 
 
 def sync_v3_history() -> list[dict[str, Any]]:
-    current = load_json(INPUTS[V3], {}) or {}
+    current = v3_du_jour()
     existing = load_json(V3_HISTORY, []) or []
     if not isinstance(existing, list):
         existing = []
@@ -903,7 +909,7 @@ def evolution(history: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> int:
     v2 = load_json(INPUTS[V2], {}) or {}
-    v3 = load_json(INPUTS[V3], {}) or {}
+    v3 = v3_du_jour()
     journal = load_json(JOURNAL, {}) or {}
     full = load_json(FULL_PRECALC, {}) or {}
     history = build_history()

@@ -8,6 +8,7 @@ import math
 import os
 from typing import Any
 
+from megapower.actifs import actif
 from moteur_v3.markets import gagne
 from moteur_v3.model import _latest
 from moteur_v3.performance import indice_performance
@@ -120,7 +121,8 @@ def selections_du_jour(jour: str, fichier_v2: str = FICHIER_V2, fichier_v3: str 
             if mk3 is None:
                 continue
             out.append(_ligne("V2", s, rang, c, mk3, ip))
-    for s in _charge(fichier_v3).get("signaux") or []:
+    # 29/12/2026 : V3 débranché (config/moteurs_desactives.json) = son dernier fichier n'est plus proposé ; l'historique reste compté.
+    for s in (_charge(fichier_v3).get("signaux") or []) if actif("v3") else []:
         if str(s.get("date") or "")[:10] < jour:
             continue
         sel = ((s.get("moteur_v3") or {}).get("selection")) or {}

@@ -13,6 +13,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from megapower.actifs import actif
+
 FICHIER_ETAT = "etat_systeme.json"
 FICHIER_BILAN = "bilan_archetype_model.json"
 FICHIER_COMPARAISON = "data/comparaison_moteurs.json"
@@ -32,7 +34,7 @@ def construit_etat() -> dict[str, Any]:
     return {
         "genere_le": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "bilan_comportemental": _charge_json_ou_vide(FICHIER_BILAN),
-        "comparaison_moteurs": _charge_json_ou_vide(FICHIER_COMPARAISON),
+        "comparaison_moteurs": _charge_json_ou_vide(FICHIER_COMPARAISON) if actif("v3") else {},   # V3 débranché : plus de comparaison V2 / V3
         "selection_intelligence": _charge_json_ou_vide(FICHIER_SELECTION),
         "contrat_moteur": _charge_json_ou_vide(FICHIER_CONTRAT),
     }
