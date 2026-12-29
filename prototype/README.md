@@ -8,3 +8,4 @@ Demande de Patrick : revoir le parcours et la navigation avant toute nouvelle pa
 - `donnees.js` = instantané des vrais fichiers, écrit par `construire_donnees.py` (lecture seule). La version finale lira les fichiers du site en direct.
 - Moteurs : tous les onglets et tous les paris du site, matchs à venir, commencés et terminés (avec score et résultat). Chaque carte se déplie : autres paris, classement, absents, et l'historique du site tel quel (`af-derniers-onglets.js`, À domicile / À l'extérieur / H2H).
 - `contenu.js` : contenu réel des cartes, sections, Tickets, Journal et Corners, relevé sur les pages du site par `capturer.py` (rien n'est réécrit). `fichier_unique.py` : le prototype en un seul fichier.
+- `sans_script.py` : le prototype en un fichier HTML sans aucun script (tout est déjà écrit dedans), pour les aperçus qui bloquent les scripts.
