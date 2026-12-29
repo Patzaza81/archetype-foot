@@ -60,40 +60,20 @@ def mesures(x: dict[str, Any], totaux: dict[str, Any]) -> dict[str, float] | Non
             "dom_marque": a["buts_marques"], "dom_encaisse": a["buts_encaisses"], "ext_marque": b["buts_marques"], "ext_encaisse": b["buts_encaisses"]}
 
 
-def _n(v: float) -> str:
-    return f"{v:.1f}".replace(".", ",")
+def _n(v: float, signe: bool = False) -> str:
+    t = f"{abs(v):.2f}".replace(".", ",")
+    return t if not signe else ("0,00" if t == "0,00" else ("+" if v > 0 else "−") + t)
 
 
-def constat(marche: str, dom: str, ext: str, f: dict[str, float]) -> str:
-    """Ce qui fait gagner ou perdre le pari. Buts attendus d'une équipe = moyenne de ce qu'elle marque et de ce que l'autre encaisse."""
-    bd, be = (f["dom_marque"] + f["ext_encaisse"]) / 2, (f["ext_marque"] + f["dom_encaisse"]) / 2
-    issues = {"1": f"{dom} doit gagner le match", "2": f"{ext} doit gagner le match",
-              "1N": f"seule une défaite de {dom} fait perdre ce pari", "N2": f"seule une défaite de {ext} fait perdre ce pari"}
-    L = []
-    for c in marche.split("&"):
-        if c in issues:
-            L.append(issues[c]); continue
-        qui, sens, ligne = c.split("_")
-        n = int(float(ligne)) + 1
-        b, nom = {"total": (bd + be, "dans le match"), "dom": (bd, f"pour {dom}"), "ext": (be, f"pour {ext}")}[qui]
-        L.append(f"on attend environ {_n(b)} but{'s' if b >= 2 else ''} {nom}, " + (f"il en faut {n} pour gagner" if sens == "plus" else f"il en faut {n} pour perdre"))
-    t = " ; ".join(L)
-    return t[0].upper() + t[1:] + "."
-
-
-def explication(marche: str, dom: str, ext: str, f: dict[str, float], v: dict[str, dict]) -> list[str]:
-    """Le pourquoi du pari, en phrases simples, avec les chiffres réels du match."""
+def explication(libelle: str, q: float, dom: str, ext: str, f: dict[str, float], cote_min: float) -> list[str]:
+    """Le VRAI calcul du pari, et rien d'autre (Patrick, 29/12/2026) : les deux notes, l'écart, les buts du championnat, la chance, le choix."""
     e = f["ecart"]
-    fort, faible = (dom, ext) if e >= 0 else (ext, dom)
-    L = [f"{dom} marque {_n(f['dom_marque'])} but par match et en encaisse {_n(f['dom_encaisse'])}.",
-         f"{ext} marque {_n(f['ext_marque'])} but par match et en encaisse {_n(f['ext_encaisse'])}."]
-    niveau = "Les deux équipes sont de force proche" if abs(e) < 0.3 else f"{fort} est {'nettement ' if abs(e) >= 1 else ''}plus fort que {faible}"
-    total = f"dans ce championnat, il y a {_n(f['championnat'])} buts par match"
-    L.append(f"{niveau} ; {total}.")
-    L.append(f"Ce pari est passé {v['dom']['passe']} fois sur {v['dom']['joues']} chez {dom} à domicile, "
-             f"et {v['ext']['passe']} fois sur {v['ext']['joues']} chez {ext} à l'extérieur.")
-    L.append(constat(marche, dom, ext, f))
-    return L
+    pour = f" pour {dom if e > 0 else ext}" if _n(e) != "0,00" else ""
+    return [f"Note de {dom} : marque {_n(f['dom_marque'])}, encaisse {_n(f['dom_encaisse'])} par match, soit {_n(f['note_dom'], True)}.",
+            f"Note de {ext} : marque {_n(f['ext_marque'])}, encaisse {_n(f['ext_encaisse'])} par match, soit {_n(f['note_ext'], True)}.",
+            f"Écart : {_n(e)}{pour}. Buts dans ce championnat : {_n(f['championnat'])} par match.",
+            f"D'après la saison 2025-26, avec cet écart et ce championnat, « {libelle} » passe environ {round(q * 100)} fois sur 100.",
+            f"C'est le plus fort des paris cotés {_n(cote_min)} ou plus sur ce match."]
 
 
 def evaluer(x: dict[str, Any], f: dict[str, float] | None, P: dict[str, Any], PM: dict[str, Any]) -> dict[str, Any]:
@@ -113,8 +93,8 @@ def evaluer(x: dict[str, Any], f: dict[str, float] | None, P: dict[str, Any], PM
         q = chance(P, mk, f["ecart"], f["championnat"])
         if q < P["chance_min"]:
             continue
-        v = MK.au_meme_lieu(mk, H, A)
-        L.append({"marche": mk, "libelle": MK.libelle(mk, dom, ext), "famille": MK.famille(mk), "cote": c, "source": SOURCE, "chance": round(q, 4),
-                  "meme_lieu": v, "explication": explication(mk, dom, ext, f, v)})
+        lib = MK.libelle(mk, dom, ext)
+        L.append({"marche": mk, "libelle": lib, "famille": MK.famille(mk), "cote": c, "source": SOURCE, "chance": round(q, 4),
+                  "explication": explication(lib, q, dom, ext, f, P["cote_min"])})
     L.sort(key=lambda p: (-p["chance"], p["marche"]))
     return {"pari": L[0] if L else None, "autres": L[1:3], "raison": None if L else (PAS_SUR if cotes else PAS_DE_COTE)}

@@ -47,7 +47,7 @@ def test_mesures_minimum_de_matchs(monkeypatch):
     tot[1] = 30; n["equipe_ext"] = 4; assert R.mesures({}, {}) is None
 
 
-F = {"ecart": 1.5, "championnat": 2.7, "dom_marque": 2.0, "dom_encaisse": 0.8, "ext_marque": 0.9, "ext_encaisse": 1.2}
+F = {"ecart": 1.5, "note_dom": 1.2, "note_ext": -0.3, "championnat": 2.7, "dom_marque": 2.0, "dom_encaisse": 0.8, "ext_marque": 0.9, "ext_encaisse": 1.2}
 COTES = {"double_chance": {"1N": 1.30, "N2": 1.60}, "over_under_1.5": {"plus": 1.28}}
 
 
@@ -66,11 +66,13 @@ def test_sans_pari_la_raison_est_donnee(x, f, raison):
     assert e["pari"] is None and e["raison"] == raison
 
 
-@pytest.mark.parametrize("mk, attendu", [
-    ("1N", "Seule une défaite de A fait perdre ce pari."), ("total_plus_1.5", "On attend environ 2,4 buts dans le match, il en faut 2 pour gagner."),
-    ("ext_moins_2.5", "On attend environ 0,8 but pour B, il en faut 3 pour perdre."), ("dom_plus_0.5", "On attend environ 1,6 but pour A, il en faut 1 pour gagner.")])
-def test_constat(mk, attendu):
-    assert R.constat(mk, "A", "B", {**F, "ext_marque": 0.8}) == attendu
+def test_explication_montre_seulement_le_vrai_calcul():
+    p = R.evaluer(_x(COTES), F, P, PM)["pari"]
+    e = p["explication"]
+    assert e[0] == "Note de Rec : marque 2,00, encaisse 0,80 par match, soit +1,20."
+    assert e[1] == "Note de Dep : marque 0,90, encaisse 1,20 par match, soit −0,30."
+    assert e[2] == "Écart : 1,50 pour Rec. Buts dans ce championnat : 2,70 par match."
+    assert f"environ {round(p['chance'] * 100)} fois sur 100" in e[3] and "meme_lieu" not in p
 
 
 def test_tous_les_matchs_au_journal_puis_regles(tmp_path):

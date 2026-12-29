@@ -7,7 +7,10 @@ Le moteur analyse TOUS les matchs, produit SES PROPRES pronostics (aucun pari d'
 1. Notes sur toute la saison avant le match, 5 matchs minimum par équipe, 4 au lieu du match ; championnat : 30 matchs joués minimum.
 2. Écart + moyenne de buts du championnat → une chance par marché (`parametres.json`, courbes figées, 10 598 matchs de 2025-26). Classement non utilisé.
 3. Un pari par match : la plus forte chance, 0,70 au moins, cote BetPawa ≥ 1,26. Marchés écartés par Patrick le 20/12 exclus.
-4. Match sans pari : gardé au journal avec la raison. La chance sert à classer, ce n'est pas une probabilité à afficher (elle est trop optimiste).
+4. Match sans pari : gardé au journal avec la raison.
+5. L'explication d'un pari montre SEULEMENT le vrai calcul (Patrick, 29/12/2026) : notes, écart, buts du championnat, chance, choix du plus fort. Aucune
+   donnée qui ne sert pas au choix (réussite au même lieu, buts attendus). La chance vient de tous les matchs 2025-26 ; à cote 1,26 ou plus, la réussite
+   réelle est plus basse (voir Mesures).
 
 ## Mesures (reconstitution, jamais bilan réel), 28/09 → 28/12/2026
 2988/4290 (69,7 %), décembre 994/1421 (70,0 %), cote moyenne 1,37. Essais sans gain : exiger le pari dans 60, 70 ou 80 % des matchs au même lieu,
