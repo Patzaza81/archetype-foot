@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FCEAF2">
+<meta name="theme-color" content="#F8F6F0">
 <title>Archetype Foot</title>
 <link rel="stylesheet" href="archetype.css?v=20261028a">
 <link rel="stylesheet" href="af-barre.css">
@@ -12,16 +12,16 @@
 <style>
 /* Accueil (08/12/2026) : même présentation que les pages moteurs (barre af-barre, ax-conteneur, en-tête, encadré d'intro, cartes).
    Jetons de couleur = ceux des cartes .ax-carte d'af-pronostics.css ; mode nuit = body.theme-nuit (clé archetype_theme_nuit). */
-.ac{--f:#FFFFFF;--t:#17141B;--d:#5B6763;--l:rgba(8,127,120,.16);--s2:#F1F6F4;--a:#087F78;--a2:#06645F;--or:#9A701B}
-.theme-nuit .ac{--f:#171A25;--t:#F4F2F7;--d:#A9B3B8;--l:rgba(21,152,141,.28);--s2:#1E2230;--a:#2BB3A6;--a2:#15988D;--or:#E3B04B}
+.ac{--f:#FFFFFF;--t:#14283F;--d:#56657A;--l:rgba(15,118,110,.16);--s2:#F1F6F4;--a:#0F766E;--a2:#0B5C56;--or:#8A6420}
+.theme-nuit .ac{--f:#14283F;--t:#EEF3F8;--d:#A3B3C6;--l:rgba(92,198,187,.28);--s2:#1D3650;--a:#5CC6BB;--a2:#0F766E;--or:#D6A84F}
 .ac{color:var(--t)}
 .ac a{color:inherit}
 .num{font-variant-numeric:tabular-nums}
-.om-intro{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 16px;border:1px solid rgba(8,127,120,.2);border-radius:18px;background:linear-gradient(135deg,#F1F8F6,#fff);box-shadow:0 4px 18px rgba(15,42,40,.05)}
-.om-intro-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#0A4A46;color:var(--afb-or,#C49A3A);font:800 20px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
-.om-intro p{margin:0;text-align:left;font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#17141B}
-.theme-nuit .om-intro{background:linear-gradient(135deg,#1B2326,#1B1D22);border-color:rgba(21,152,141,.3)}
-.theme-nuit .om-intro p{color:#F4F2F7}
+.om-intro{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 16px;border:1px solid rgba(15,118,110,.2);border-radius:18px;background:linear-gradient(135deg,#F1F8F6,#fff);box-shadow:0 4px 18px rgba(15,42,40,.05)}
+.om-intro-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#14283F;color:var(--afb-or,#D6A84F);font:800 20px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.om-intro p{margin:0;text-align:left;font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#14283F}
+.theme-nuit .om-intro{background:linear-gradient(135deg,#1B2326,#14283F);border-color:rgba(92,198,187,.3)}
+.theme-nuit .om-intro p{color:#EEF3F8}
 .om-titre{font-size:15px;margin:22px 4px 8px;opacity:.85}
 .ac-boutons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--a)}
@@ -77,10 +77,10 @@
 .etapes li::before{content:counter(e);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--a);color:#fff;font-weight:800;font-size:13px;margin-bottom:6px}
 .etapes h3{margin:0 0 4px;font-size:15px}
 .etapes p{margin:0;font-size:13px;color:var(--d)}
-.bandeau{border-radius:14px;padding:16px;background:#0F2A28;color:#EAF4F2}
-.theme-nuit .bandeau{background:#0A1716;border:1px solid rgba(21,152,141,.28)}
+.bandeau{border-radius:14px;padding:16px;background:#14283F;color:#EAF4F2}
+.theme-nuit .bandeau{background:#14283F;border:1px solid rgba(92,198,187,.28)}
 .citation{font-size:16px;font-weight:600;line-height:1.35;margin:0 0 14px;text-align:center}
-.citation small{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#E3B04B}
+.citation small{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#D6A84F}
 .piliers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .piliers div:last-child{grid-column:1/-1}
 .piliers b{display:block;font-size:14px;margin-bottom:2px}
@@ -88,20 +88,21 @@
 .pied{margin-top:22px;padding-top:14px;border-top:1px solid var(--l);font-size:12.5px;color:var(--d);text-align:center}
 .pied nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:8px 0}
 .pied a{text-decoration:none}
-.ac :focus-visible{outline:3px solid #C49A3A;outline-offset:2px}
+.ac :focus-visible{outline:3px solid #D6A84F;outline-offset:2px}
 @media (max-width:480px){.chiffre{padding:10px 4px}.chiffre b{font-size:17px}.chiffre small{font-size:11px}}
 @media (max-width:340px){.chiffres{grid-template-columns:1fr}}
 @media (max-width:420px){.etapes{grid-template-columns:1fr}.tete{grid-template-columns:48px minmax(0,1fr) auto}.sel{grid-template-columns:46px minmax(0,1fr) auto}}
 </style>
+<link rel="stylesheet" href="af-design.css?v=20261228c">
 </head>
-<body class="ax-page af-fond af-v3">
+<body class="ax-page af-fond af-v3 af-ds">
 <script>try{if(localStorage.getItem("archetype_theme_nuit")==="1")document.body.classList.add("theme-nuit")}catch(e){}</script>
 <div class="af-barre">
   <div class="af-barre-in">
-    <a class="af-logo" href="index.html" aria-label="Archetype Foot, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 18 4h6l12 32h-7l-3-8H14l-3 8z" fill="#087F78"/><path d="M16 22h8l-4-11z" fill="#F7F1E7"/><path d="M27 4h9L22 30l-3-6z" fill="#C49A3A"/></svg><span><b>ARCHETYPE</b><i>FOOT</i></span></a>
+    <a class="af-logo" href="index.html" aria-label="Archetype Foot, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 18 4h6l12 32h-7l-3-8H14l-3 8z" fill="#0F766E"/><path d="M16 22h8l-4-11z" fill="#F8F6F0"/><path d="M27 4h9L22 30l-3-6z" fill="#D6A84F"/></svg><span><b>ARCHETYPE</b><i>FOOT</i></span></a>
     <nav class="af-nav" aria-label="Navigation principale">
-      <a href="index.html" aria-current="page" style="--c:#087F78"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path class="g" d="M10 19.5v-5h4v5"/></svg><span><b>Accueil</b></span></a>
-      <a href="selector.html" class="af-nav-selector" title="ARCHETYPE Selector : les pronostics les plus sûrs du jour" style="--c:#0A4A46"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="e" d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span><small>Top du jour</small><b>Selector</b></span></a>
+      <a href="index.html" aria-current="page" style="--c:#0F766E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path class="g" d="M10 19.5v-5h4v5"/></svg><span><b>Accueil</b></span></a>
+      <a href="selector.html" class="af-nav-selector" title="ARCHETYPE Selector : les pronostics les plus sûrs du jour" style="--c:#14283F"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="e" d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span><small>Top du jour</small><b>Selector</b></span></a>
       <a href="pronostics_elites.html" style="--c:#8E6C1A"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18h16l1-10-5 4-4-7-4 7-5-4z"/><path class="g" d="M4 21h16"/></svg><span><small>Moteur</small><b>Élites</b></span></a>
       <a href="pronostics_sigma.html" style="--c:#6D4AA8"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l6 7-6 7h12"/><path class="g" d="M18 5v2M18 17v2"/></svg><span><small>Moteur</small><b>Sigma</b></span></a>
       <a href="pronostics_pat.html" style="--c:#B3541E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/><path class="g" d="M8 8.5h8"/></svg><span><small>Pat</small><b>sélection</b></span></a>
@@ -125,8 +126,9 @@
   </div>
 </div>
 <div class="ax-conteneur ac">
+  <section id="duels-accueil" class="du-zone"><p class="du-vide">Chargement des duels du jour…</p></section>
   <div class="ax-entete">
-    <h1>ARCHETYPE FOOT</h1>
+    <h1>Archetype Foot</h1>
     <div class="om-intro"><span class="om-intro-ico" aria-hidden="true">⚽</span><p>Des analyses chiffrées, des résultats vérifiables. ARCHETYPE Foot analyse chaque jour les matchs à l’aide de modèles statistiques, sans intelligence artificielle. Il propose des tickets, puis publie le résultat de chaque pari, gagné ou perdu. Vous décidez seul de jouer.</p></div>
     <div class="ac-boutons"><a class="btn plein" href="#titre-tickets">Voir les tickets</a><a class="btn vide" href="#methode">Découvrir la méthode</a></div>
   </div>
@@ -282,5 +284,7 @@
 })();
 </script>
 <script src="af-classement.js?v=20261223b"></script>
+<script src="af-duel.js?v=20261228a"></script>
+<script src="af-design.js?v=20261228c"></script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ARCHETYPE Foot, prototype du parcours</title>
+<link rel="stylesheet" href="../af-derniers-onglets.css">
+<link rel="stylesheet" href="parcours.css">
+</head>
+<body>
+<script>try{if(localStorage.getItem("archetype_theme_nuit")==="1")document.body.classList.add("nuit","theme-nuit")}catch(e){}</script>
+<header class="haut"><a href="#accueil" aria-label="ARCHETYPE Foot, accueil"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M4 36 18 4h6l12 32h-7l-3-8H14l-3 8z" fill="#0F766E"/><path d="M27 4h9L22 30l-3-6z" fill="#D6A84F"/></svg><b>ARCHETYPE <span>Foot</span></b></a><button type="button" id="theme" aria-label="Changer le mode jour ou nuit">☾</button></header>
+<main id="vue"></main>
+<nav id="nav" aria-label="Navigation principale"></nav>
+<script src="donnees.js"></script>
+<script src="contenu.js"></script>
+<script src="../drapeaux.js"></script>
+<script>/* le module d'historique du site, tel quel : seul son fichier vient de l'instantané */(function(){var f=window.fetch;window.fetch=function(u){return String(u).indexOf("data/derniers_onglets.json")===0?Promise.resolve(new Response(JSON.stringify({matchs:D.hist}))):f.apply(this,arguments)}})()</script>
+<script src="../af-derniers-onglets.js"></script>
+<script src="parcours.js"></script>
+</body>
+</html>

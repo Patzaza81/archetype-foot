@@ -188,7 +188,7 @@ function ptChips(f, fin) {
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
     const star = p.etoile ? `<span class="pt-etoile" title="Plus de 1,5 buts de l'onglet Catégories d'Analyse Verdict" aria-label="Étoile : onglet Catégories">★</span> ` : "";
     const taux = p.etoile && !p.epreuves ? "Catégories" : p.filtre_moins35 ? "Catégories" : ptDeux() ? "3 conditions sur 3" : ptPct(p.taux);   // plaque allégée (Patrick, 15/12/2026) : un seul chiffre ; le détail (pire épreuve, filtre) est dans le dépliage
-    return `<span class="vf-cat-chip${p.etoile ? " pt-chip-etoile" : ""}" role="listitem"><span class="vf-cat-nom">${star}${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote">Cote ${fr(p.cote)} · ${taux}${p.filtre_championnat && p.filtre_championnat.garde != null ? (p.filtre_championnat.garde ? " ✅" : " ⚠️") : ""}</span>${badge}</span>`;
+    return `<span class="vf-cat-chip${p.etoile ? " pt-chip-etoile" : ""}" role="listitem"><span class="vf-cat-nom">${star}${ptE(ptLibelle(p.marche))}</span><span class="vf-cat-cote"><span class="pm-cote">Cote <span class="pm-n">${fr(p.cote)}</span></span><span class="pm-sep"> · </span><span class="pm-source">${taux}${p.filtre_championnat && p.filtre_championnat.garde != null ? (p.filtre_championnat.garde ? " ✅" : " ⚠️") : ""}</span></span>${badge}</span>`;
   }).join("")}</div>`;
 }
 function ptCarte(f) {

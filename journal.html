@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6EFE2">
+<meta name="theme-color" content="#F8F6F0">
 <title>ARCHETYPE — Journal des marchés rentables</title>
 <link rel="stylesheet" href="archetype.css?v=20261010plie1">
 <link rel="stylesheet" href="af-barre.css">
@@ -11,15 +11,16 @@
 <link rel="stylesheet" href="af-pronostics.css">
 <link rel="stylesheet" href="af-journal.css">
 <link rel="stylesheet" href="af-classement.css?v=20261223a">
+<link rel="stylesheet" href="af-design.css?v=20261228c">
 </head>
-<body class="ax-page af-fond af-journal">
+<body class="ax-page af-fond af-journal af-ds">
 <script>try{if(localStorage.getItem("archetype_theme_nuit")==="1")document.body.classList.add("theme-nuit")}catch(e){}</script>
 <div class="af-barre">
   <div class="af-barre-in">
-    <a class="af-logo" href="index.html" aria-label="Archetype Foot, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 18 4h6l12 32h-7l-3-8H14l-3 8z" fill="#087F78"/><path d="M16 22h8l-4-11z" fill="#F7F1E7"/><path d="M27 4h9L22 30l-3-6z" fill="#C49A3A"/></svg><span><b>ARCHETYPE</b><i>FOOT</i></span></a>
+    <a class="af-logo" href="index.html" aria-label="Archetype Foot, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 18 4h6l12 32h-7l-3-8H14l-3 8z" fill="#0F766E"/><path d="M16 22h8l-4-11z" fill="#F8F6F0"/><path d="M27 4h9L22 30l-3-6z" fill="#D6A84F"/></svg><span><b>ARCHETYPE</b><i>FOOT</i></span></a>
     <nav class="af-nav" aria-label="Navigation principale">
-      <a href="index.html" style="--c:#087F78"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path class="g" d="M10 19.5v-5h4v5"/></svg><span><b>Accueil</b></span></a>
-      <a href="selector.html" class="af-nav-selector" title="ARCHETYPE Selector : les pronostics les plus sûrs du jour" style="--c:#0A4A46"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="e" d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span><small>Top du jour</small><b>Selector</b></span></a>
+      <a href="index.html" style="--c:#0F766E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path class="g" d="M10 19.5v-5h4v5"/></svg><span><b>Accueil</b></span></a>
+      <a href="selector.html" class="af-nav-selector" title="ARCHETYPE Selector : les pronostics les plus sûrs du jour" style="--c:#14283F"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="e" d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span><small>Top du jour</small><b>Selector</b></span></a>
       <a href="pronostics_elites.html" style="--c:#8E6C1A"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18h16l1-10-5 4-4-7-4 7-5-4z"/><path class="g" d="M4 21h16"/></svg><span><small>Moteur</small><b>Élites</b></span></a>
       <a href="pronostics_sigma.html" style="--c:#6D4AA8"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l6 7-6 7h12"/><path class="g" d="M18 5v2M18 17v2"/></svg><span><small>Moteur</small><b>Sigma</b></span></a>
       <a href="pronostics_pat.html" style="--c:#B3541E"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/><path class="g" d="M8 8.5h8"/></svg><span><small>Pat</small><b>sélection</b></span></a>
@@ -44,11 +45,12 @@
 </div>
 <div class="ax-conteneur">
   <div class="ax-entete">
-    <h1>JOURNAL</h1>
+    <h1>Journal</h1>
     <p class="ax-bandeau">Les marchés les plus performants, championnat par championnat — recalculés chaque nuit</p>
   </div>
   <p id="maj" class="ax-maj" role="status" aria-live="polite">Chargement…</p>
   <main class="ax-liste-matchs">
+    <section class="ax-carte jr-bloc" id="calendrier"><p class="jr-vide">Chargement des résultats…</p></section>
     <section class="ax-carte jr-bloc" id="resume"></section>
 
     <nav class="jr-onglets" id="onglets" aria-label="Rubriques du journal">
@@ -116,5 +118,7 @@
 <script src="af-drapeaux-cartes.js"></script>
 <script src="af-repli-carte.js?v=20261027a"></script>
 <script src="af-classement.js?v=20261223b"></script>
+<script src="af-duel.js?v=20261228a"></script>
+<script src="af-design.js?v=20261228c"></script>
 </body>
 </html>

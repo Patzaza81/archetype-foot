@@ -17,7 +17,7 @@
   applique(prefere);
 
   function installe(){
-    if (!document.body || document.getElementById("bouton-mode-nuit")) return;
+    if (!document.body || document.getElementById("bouton-mode-nuit") || document.getElementById("ax-bouton-theme")) return;   // barre commune : bouton géré par af-design.js
     const bouton = document.createElement("button");
     bouton.id = "bouton-mode-nuit";
     bouton.className = "bouton-mode-nuit";
