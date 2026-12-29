@@ -10,6 +10,8 @@ Le moteur analyse TOUS les matchs, produit SES PROPRES pronostics (aucun pari d'
    1,26 à 1,30. Un pari par match : la plus forte chance. « Aucun pronostic » est valide.
 4. Match sans pari : gardé au journal avec la raison.
 5. L'explication montre SEULEMENT le vrai calcul (notes, écart, buts du championnat, chance, cote, bilan du marché), rien qui ne serve pas au choix.
+6. ÉTOILE (Patrick, 29/12/2026) : écart en faveur de l'équipe du pari ≥ 1,60 ou chance ≥ 0,80 (les 10 % les plus hauts sur 4 saisons), avec le vrai
+   bilan de ces paris : 144/202 (71 %) et 184/238 (77 %), contre 77,7 % pour tous. L'étoile signale un chiffre élevé, elle ne rend PAS le pari plus sûr.
 
 ## Choix des marchés (reconstitution, jamais bilan réel)
 `etude_saisons.py`, Football-Data 2021-22 à 2024-25, 24 397 matchs jamais vus, cotes BetPawa estimées :

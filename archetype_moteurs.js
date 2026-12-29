@@ -144,9 +144,12 @@ function pmChips(f, fin) {
     return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(p.libelle)}</span><span class="vf-cat-cote"><span class="pm-cote">Cote <span class="pm-n">${fr(p.cote)}</span></span>${p.explication ? "" : `<span class="pm-sep"> · </span><span class="pm-source">${p.scenario ? `Scénario ${ptE(p.scenario)} ${ptPct((p.historique || [])[1] ? p.historique[0] / p.historique[1] : null)}` : `${ptE(p.source)} ${ptPct((p.bilan_source || {}).reussite)}`}</span>`}</span>${badge}</span>`;
   }).join("")}</div>`;
 }
+function pmEtoiles(p) {          // moteur Écart de force : étoile + petite précision (vrai résultat de ces paris sur 4 saisons)
+  return (p.etoiles || []).map((e) => `<div class="pm-etoile"><span class="pm-etoile-ico" aria-hidden="true">★</span><span><b>${ptE(e.texte)}</b><small>Ces paris ont gagné ${ptE(e.bilan[0])} fois sur ${ptE(e.bilan[1])} sur 4 saisons</small></span></div>`).join("");
+}
 function pmCle(f) {              // la phrase clé visible sans déplier : ce que disent les deux équipes à leur lieu
   const p = (f.paris || [])[0]; if (!p) return "";
-  if (p.explication) return `<div class="pt-cle">${ptE(p.explication[2])}</div>`;
+  if (p.explication) return pmEtoiles(p) + `<div class="pt-cle">${ptE(p.explication[2])}</div>`;
   const d = (p.meme_lieu || {}).dom || {}, x = (p.meme_lieu || {}).ext || {};
   return `<div class="pt-cle">Gagné ${ptE(d.passe)} fois sur ${ptE(d.joues)} chez ${ptE(f.domicile)} à domicile et ${ptE(x.passe)} fois sur ${ptE(x.joues)} chez ${ptE(f.exterieur)} à l'extérieur.</div>`;
 }
@@ -237,6 +240,7 @@ function pmMethodeEcart(D) {
     `<li><b>Le match</b> : on compare les deux notes, et on regarde s'il y a beaucoup de buts dans le championnat.</li>` +
     `<li><b>Trois marchés seulement</b> : ${Object.keys(P.marches || {}).map((m) => ptE((D.libelles || {})[m] || m)).join(" ; ")}. Ce sont les plus réguliers sur 4 saisons passées.</li>` +
     `<li><b>La règle</b> : ${ptPct(P.chance_min)} de chances ou plus, et une cote de ${fr(P.cote_min)} à ${fr(P.cote_max)}.</li>` +
+    (P.etoiles ? `<li><b>L'étoile ★</b> signale un écart de ${fr(P.etoiles.ecart.min)} ou plus, ou une chance de ${ptPct(P.etoiles.chance.min)} ou plus : les plus hauts chiffres du moteur. Elle ne veut pas dire que le pari est plus sûr que les autres.</li>` : "") +
     `<li><b>Un pari par match</b>, enregistré avant le match.</li>` +
     Object.entries(A.sans_pari || {}).map(([r, k]) => `<li>${ptE(r)} : ${ptE(k)} match${k > 1 ? "s" : ""} sans pari.</li>`).join("") + `</ul></details>`;
   return `<div class="mp-verdict${n ? " mp-ok" : ""}"><b class="mp-gros">${n ? `${n} pronostic${n > 1 ? "s" : ""} à venir` : "Aucun pronostic pour l'instant"}</b>${intro}</div>`;

@@ -80,6 +80,13 @@ def test_cote_de_126_a_130(cote, pris):
     assert (R.evaluer(_x({"double_chance": {"1N": cote}}), F, P, PM)["pari"] is not None) is pris
 
 
+@pytest.mark.parametrize("marche, chance, ecart, cles", [
+    ("1N", 0.75, 1.6, ["ecart"]), ("N2", 0.75, -1.7, ["ecart"]), ("1N", 0.80, 0.5, ["chance"]), ("1N&total_moins_4.5", 0.82, 2.0, ["ecart", "chance"]),
+    ("1N", 0.79, 1.59, []), ("N2", 0.75, 1.7, []), ("1N", 0.75, -1.7, [])])
+def test_etoiles(marche, chance, ecart, cles):
+    assert [e["cle"] for e in R.etoiles(marche, chance, {"ecart": ecart}, P)] == cles
+
+
 def test_trois_marches_seulement():
     assert set(P["marches"]) == {"N2", "1N", "1N&total_moins_4.5"} <= set(P["courbes"])
 
