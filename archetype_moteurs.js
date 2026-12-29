@@ -41,23 +41,14 @@ function pmPourquoiScenario(f, p) {   // moteur Scénarios : le profil du match,
     `<li><b>Ce match</b> : ${ptE(f.domicile)} marque ${fr(P.hM, 1)} et encaisse ${fr(P.hE, 1)} but par match chez lui (${fr(P.hP, 1)} point par match) ; ${ptE(f.exterieur)} marque ${fr(P.aM, 1)} et encaisse ${fr(P.aE, 1)} but dehors (${fr(P.aP, 1)} point par match). ` +
     `Le pari aurait gagné ${ptE(d.passe)} fois sur ${ptE(d.joues)} chez ${ptE(f.domicile)} et ${ptE(x.passe)} fois sur ${ptE(x.joues)} chez ${ptE(f.exterieur)}.</li></ul>${autres}</div>`;
 }
-const pmNote = (n) => (n == null ? "—" : (n >= 0 ? "+" : "−") + fr(Math.abs(n)));
-function pmPourquoiEcart(f, p) {   // moteur Écart de force : les notes des deux équipes, en mots simples
-  const M = f.mesures || {}, v = p.meme_lieu || {}, d = v.dom || {}, x = v.ext || {}, b = p.bilan_source || {};
-  const e = Number(M.ecart), fort = e >= 0 ? f.domicile : f.exterieur;
+function pmPourquoiEcart(f, p) {   // moteur Écart de force : l'explication écrite par le moteur, en phrases simples
   const autres = (f.autres || []).length ? `<div class="om-info">Autres paris possibles sur ce match : ${(f.autres || []).map((a) => `${ptE(a.libelle)} (cote ${fr(a.cote)})`).join(" ; ")}.</div>` : "";
-  return `<div class="om-bloc"><div class="om-bloc-titre">Pourquoi ce pari</div><ul class="el-regle">` +
-    `<li><b>Note de ${ptE(f.domicile)} : ${pmNote(M.note_dom)}</b> (marque ${fr(M.dom_marque)}, encaisse ${fr(M.dom_encaisse)} par match).</li>` +
-    `<li><b>Note de ${ptE(f.exterieur)} : ${pmNote(M.note_ext)}</b> (marque ${fr(M.ext_marque)}, encaisse ${fr(M.ext_encaisse)} par match).</li>` +
-    `<li><b>Écart : ${fr(Math.abs(e))}</b> en faveur de ${ptE(fort)}. Son championnat donne ${fr(M.championnat)} buts par match.</li>` +
-    (p.mode === "seul" ? `<li><b>Pari de la méthode</b> : dans l'étude, il a gagné ${pmBilan(b)}.</li>`
-      : `<li><b>Proposé par ${ptE(p.source)}, confirmé par l'écart</b> : les paris de ce moteur ainsi confirmés ont gagné ${pmBilan(b)}.</li>`) +
-    `<li><b>Au même lieu</b> : ce pari aurait gagné ${ptE(d.passe)} fois sur ${ptE(d.joues)} chez ${ptE(f.domicile)} et ${ptE(x.passe)} fois sur ${ptE(x.joues)} chez ${ptE(f.exterieur)}.</li></ul>${autres}</div>`;
+  return `<div class="om-bloc"><div class="om-bloc-titre">Pourquoi ce pari</div><ul class="el-regle">${p.explication.map((t) => `<li>${ptE(t)}</li>`).join("")}</ul>${autres}</div>`;
 }
 function pmPourquoi(f) {         // la justification du pari, en mots simples, avec les chiffres réels
   const p = (f.paris || [])[0]; if (!p) return "";
   if (p.scenario) return pmPourquoiScenario(f, p);
-  if (p.mode) return pmPourquoiEcart(f, p);
+  if (p.explication) return pmPourquoiEcart(f, p);
   const b = p.bilan_source || {}, v = p.meme_lieu || {}, d = v.dom || {}, x = v.ext || {};
   const regles = (p.regles || []).map((r) => r.regle === "avance au classement"
     ? `<li><b>Règle du classement</b> (Pat sélection) : l'équipe soutenue a <b>${fr(r.avance, 1).replace(/^(?!-)/, "+")}</b> point par match d'avance, il en faut ${fr(r.avance_min, 1).replace(/^(?!-)/, "+")}.</li>`
@@ -150,7 +141,7 @@ function pmChips(f, fin) {
   return `<div class="vf-cat-marches" role="list" aria-label="Pari du match">${(f.paris || []).map((p) => {
     const g = p.resultat ? p.resultat === "WIN" : null;
     const badge = fin && g != null ? `<span class="om-badge om-${g ? "WIN" : "LOSS"}">${g ? "GAGNÉ" : "PERDU"}</span>` : "";
-    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(p.libelle)}</span><span class="vf-cat-cote"><span class="pm-cote">Cote <span class="pm-n">${fr(p.cote)}</span></span><span class="pm-sep"> · </span><span class="pm-source">${p.scenario ? `Scénario ${ptE(p.scenario)} ${ptPct((p.historique || [])[1] ? p.historique[0] / p.historique[1] : null)}` : `${ptE(p.source)} ${ptPct((p.bilan_source || {}).reussite)}`}</span></span>${badge}</span>`;
+    return `<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">${ptE(p.libelle)}</span><span class="vf-cat-cote"><span class="pm-cote">Cote <span class="pm-n">${fr(p.cote)}</span></span>${p.explication ? "" : `<span class="pm-sep"> · </span><span class="pm-source">${p.scenario ? `Scénario ${ptE(p.scenario)} ${ptPct((p.historique || [])[1] ? p.historique[0] / p.historique[1] : null)}` : `${ptE(p.source)} ${ptPct((p.bilan_source || {}).reussite)}`}</span>`}</span>${badge}</span>`;
   }).join("")}</div>`;
 }
 function pmCle(f) {              // la phrase clé visible sans déplier : ce que disent les deux équipes à leur lieu
@@ -237,26 +228,21 @@ function pmChiffresScenarios(D) {
     (D.scenarios || []).map((s) => `<tr><td>${ptE(s.id)}</td><td style="text-align:left">${ptE(s.condition)}</td><td style="text-align:left">${ptE(s.libelle)}</td><td>${ptE(s.controle[0])}/${ptE(s.controle[1])} (${pc(s.controle)})</td><td>${ptPct(s.frequence_normale)}</td><td>${ptE(s.saison[0])}/${ptE(s.saison[1])} (${pc(s.saison)})</td></tr>`));
 }
 function pmMethodeEcart(D) {
-  const P = D.parametres || {}, R = ((D.etude || {}).rejeu) || {}, T = R.tout || [], n = (D.a_venir || []).length;
-  const intro = `<p>Chaque équipe a une note : <b>buts marqués par match moins buts encaissés par match</b>. L'écart entre les deux notes montre la force de chaque équipe. ` +
-    `La page garde les paris des meilleurs moteurs quand l'écart va dans leur sens.</p>` +
+  const P = D.parametres || {}, A = D.analyses || {}, n = (D.a_venir || []).length;
+  const intro = `<p>Le moteur regarde ce que chaque équipe marque et ce qu'elle encaisse. Il voit ainsi laquelle est la plus forte, et de combien. ` +
+    `Il choisit ensuite le pari le plus sûr du match, et explique pourquoi.</p><p>Matchs à venir analysés : <b>${ptE(A.a_venir)}</b>.</p>` +
     `<details class="mp-det"><summary>Comment ça marche</summary><ul class="el-regle">` +
-    `<li><b>1. La note</b> : toute la saison, 5 matchs au moins par équipe.</li>` +
-    `<li><b>2. Le championnat</b> : ses buts par match corrigent le calcul pour les paris sur les buts.</li>` +
-    `<li><b>3. La confirmation</b> : l'écart doit être assez favorable au pari proposé par le moteur.</li>` +
-    `<li><b>4. Les moteurs retenus</b> : ceux dont les paris confirmés ont gagné ${ptPct(P.reussite_min)} ou plus (${ptE(P.paris_min)} paris au moins). La liste est refaite à chaque passage.</li>` +
-    (D.seuls || []).map((s) => `<li><b>5. Un pari sans autre moteur</b> : ${ptE(s.libelle)}, ${ptE(s.etude[0])} sur ${ptE(s.etude[1])} dans l'étude.</li>`).join("") +
-    `<li><b>Un pari par match</b>, cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>` +
-    (T[1] ? `<p>Test jour par jour du ${ptE(ptJourLong(R.du))} au ${ptE(ptJourLong(R.au))} : <b>${ptE(T[0])} gagnés sur ${ptE(T[1])}</b> (${ptPct(T[0] / T[1], 1)}). Ce test n'est pas un résultat réel.</p>` : "");
+    `<li><b>Note de l'équipe</b> : buts marqués par match moins buts encaissés par match, sur la saison.</li>` +
+    `<li><b>Le match</b> : on compare les deux notes, et on regarde s'il y a beaucoup de buts dans le championnat.</li>` +
+    `<li><b>Un pari par match</b>, cote ${fr(P.cote_min)} ou plus, enregistré avant le match.</li>` +
+    Object.entries(A.sans_pari || {}).map(([r, k]) => `<li>${ptE(r)} : ${ptE(k)} match${k > 1 ? "s" : ""} sans pari.</li>`).join("") + `</ul></details>`;
   return `<div class="mp-verdict${n ? " mp-ok" : ""}"><b class="mp-gros">${n ? `${n} pronostic${n > 1 ? "s" : ""} à venir` : "Aucun pronostic pour l'instant"}</b>${intro}</div>`;
 }
 function pmChiffresEcart(D) {
-  const T = (D.bilan || {}).tout || {};
-  const reel = T.paris ? ptTable("Résultats réels de la page", `Pronostics enregistrés avant le coup d'envoi, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}).`,
-    ["Paris", "Gagnés", "Réussite", "Cote moyenne"], [`<tr class="el-fort"><td>${T.paris}</td><td>${T.gagnes}</td><td>${ptPct(T.reussite, 1)}</td><td>${fr(T.cote_moyenne)}</td></tr>`])
-    : `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels de la page</div><div class="om-info">Aucun match terminé avec un pronostic enregistré avant le coup d'envoi pour l'instant.</div></div>`;
-  return reel + ptTable("Les moteurs quand l'écart confirme leur pari", "Vrais paris enregistrés avant le match, matchs terminés.", ["Moteur ou onglet", "Gagnés", "Réussite", "Retenu"],
-    (D.sources || []).map((s) => `<tr${s.retenue ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(s.source)}</td><td>${ptE(s.gagnes)} / ${ptE(s.paris)}</td><td>${ptPct(s.reussite, 1)}</td><td>${s.retenue ? "oui" : "non"}</td></tr>`));
+  const B = D.bilan || {}, T = B.tout || {}, PMk = B.par_marche || {};
+  if (!T.paris) return `<div class="om-bloc"><div class="om-bloc-titre">Journal de suivi</div><div class="om-info">Aucun match terminé pour l'instant.</div></div>`;
+  return ptTable("Journal de suivi", `Pronostics enregistrés avant le match, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}).`, ["Pari", "Gagnés", "Joués", "Réussite"],
+    [["Tous", T], ...Object.entries(PMk)].map(([k, b], i) => `<tr${i ? "" : ' class="el-fort"'}><td style="text-align:left">${ptE(i ? (D.libelles || {})[k] || k : k)}</td><td>${b.gagnes}</td><td>${b.paris}</td><td>${ptPct(b.reussite, 1)}</td></tr>`));
 }
 function pmChiffres(d) {
   const B = d.bilan || {}, T = B.tout || {}, PS = B.par_source || {};

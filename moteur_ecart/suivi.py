@@ -1,9 +1,9 @@
 """Suivi du moteur Écart de force (Patrick, 29/12/2026), page `pronostics_ecart.html`.
 Usage : python -m moteur_ecart.suivi [pipeline|page]
 
-Configuré comme le moteur Scénarios : décision gelée AVANT le coup d'envoi (`data/ecart/journal_AAAA-MM.jsonl`, ajout seul, la dernière ligne avant le
+Configuré comme le moteur Scénarios : décision gelée AVANT le coup d'envoi (`data/ecart/propre/journal_AAAA-MM.jsonl`, ajout seul, la dernière ligne avant le
 coup d'envoi compte), résultats réels réglés ensuite, page `data/ecart/pronostics.json`. Bilan réel = paris gelés avant le coup d'envoi, matchs
-terminés. Autonome, hors tickets ; lit les journaux des autres moteurs, n'écrit que dans `data/ecart/`."""
+terminés. Chaque match analysé est au journal, avec son pari expliqué ou la raison de l'absence de pari. Autonome, hors tickets."""
 from __future__ import annotations
 
 import json
@@ -12,13 +12,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from pat_selection.suivi import _ajouter, _commit, _json, _ko, _lire, cartes_effectives, derniers_pronostics
+from pat_selection.suivi import _ajouter, _commit, _json, _ko, _lire, cartes_effectives, charger_archive, derniers_pronostics
 from moteur_moteurs import regle as RM
 from moteur_moteurs.suivi import bilan
 from . import regle as R
 
 DOSSIER = Path(RM.RACINE) / "data" / "ecart"
-JOURNAL = DOSSIER / "journal.jsonl"
+JOURNAL = DOSSIER / "propre" / "journal.jsonl"      # l'ancien data/ecart/journal_2026-12.jsonl (paris repris d'autres moteurs) n'est plus lu
 PAGE = DOSSIER / "pronostics.json"
 JOURS_REGLES_AFFICHES = 7
 
@@ -27,29 +27,24 @@ def fiche(x: dict[str, Any], e: dict[str, Any], S: dict[str, Any]) -> dict[str, 
     p = e["pari"]
     return {"match_id": str(x.get("match_id")), "jour": x["date"], "heure": x.get("heure_cameroun"), "coup_d_envoi_utc": x.get("coup_d_envoi_utc"),
             "competition": x.get("competition"), "domicile": x["domicile"], "exterieur": x["exterieur"], "statut": "retenu" if p else "ecarte",
-            "paris": [p] if p else [], "autres": e.get("autres") or [], "mesures": e.get("mesures"), "version": S.get("version")}
+            "paris": [p] if p else [], "autres": e.get("autres") or [], "mesures": e.get("mesures"), "raison": e.get("raison"), "version": S.get("version")}
 
 
 def _cle(f: dict[str, Any]) -> str:
-    return json.dumps([f["statut"], [(p["marche"], p["cote"], p["source"]) for p in f["paris"]], f.get("version")])
+    return json.dumps([f["statut"], [(p["marche"], p["cote"], p["source"]) for p in f["paris"]], f.get("raison"), f.get("version")])
 
 
-def preparer(S: dict[str, Any], C: dict | None = None) -> dict[str, Any]:
-    """Tout ce qu'il faut pour évaluer : mesures de chaque match, paris gelés des autres moteurs, moteurs retenus sur leurs vrais résultats."""
+def preparer(S: dict[str, Any]) -> dict[str, Any]:
+    """Les matchs du flux et la note des équipes de chacun."""
     import verif_pronostic as VP
-    C = C or RM.contexte()
+    archive = charger_archive()
     tx = VP.totaux_championnats(VP.FLUX)
-    F = {str(mid): R.mesures(x, tx) for mid, x in C["archive"].items()}
-    par: dict[str, list] = {}
-    for p in C["paris"]:
-        par.setdefault(p["match_id"], []).append(p)
-    B = R.sources(C["paris"], C["scores"], F, S, C["P"])
-    return {"archive": C["archive"], "F": F, "par": par, "bilans": B, "retenues": R.retenues(B, S), "PM": C["P"], "scores": C["scores"]}
+    return {"archive": archive, "F": {str(mid): R.mesures(x, tx) for mid, x in archive.items()}, "PM": RM.charger(), "scores": RM.scores()}
 
 
 def evaluer(x: dict[str, Any], K: dict[str, Any], S: dict[str, Any]) -> dict[str, Any]:
-    mid = str(x.get("match_id")); f = K["F"].get(mid)
-    e = R.evaluer(x, f, K["par"].get(mid, []), K["retenues"], S, K["PM"])
+    f = K["F"].get(str(x.get("match_id")))
+    e = R.evaluer(x, f, S, K["PM"])
     e["mesures"] = {k: round(v, 3) for k, v in f.items()} if f else None
     return e
 
@@ -71,8 +66,6 @@ def geler(maintenant: datetime | None = None, journal: Path = JOURNAL, archive: 
         if ko is None or ko <= maintenant or (x.get("score") or {}).get("buts_dom") is not None or x.get("absent_de_la_collecte"):
             continue
         f = fiche(x, evaluer(x, K, S), S)
-        if f["statut"] != "retenu" and mid not in dernier:
-            continue
         if mid in cartes and f["statut"] == "retenu":
             f["vf"] = cartes[mid]
         d = dernier.get(mid)
@@ -107,7 +100,7 @@ def resultats(journal: Path = JOURNAL, sc: dict | None = None) -> int:
     return len(nouveaux)
 
 
-def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Path = PAGE, S: dict | None = None, K: dict | None = None) -> dict[str, Any]:
+def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Path = PAGE, S: dict | None = None) -> dict[str, Any]:
     maintenant = maintenant or datetime.now(timezone.utc)
     S = S or R.charger()
     lignes = _lire(journal)
@@ -134,12 +127,12 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
             a_venir.append(f)
         elif ko > maintenant - timedelta(hours=6):
             en_cours.append(f)
+    futurs = [l["fiche"] for l in tous.values() if (_ko(l["fiche"].get("coup_d_envoi_utc")) or maintenant) > maintenant]
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
-           "etude": S.get("etude"), "parametres": {k: S[k] for k in ("version", "cote_min", "chance_min", "reussite_min", "paris_min", "n_min_lieu")},
-           "seuls": [{**s, "libelle": RM.MK.libelle(s["marche"], "L'équipe qui reçoit", "L'équipe qui se déplace")} for s in S["seuls"]],
-           "sources": sorted([{"source": k, "retenue": k in K["retenues"], **b} for k, b in K["bilans"].items() if b["paris"] >= S["paris_min"]],
-                             key=lambda b: -b["reussite"]) if K else [],
+           "etude": S.get("etude"), "parametres": {k: S[k] for k in ("version", "cote_min", "chance_min", "n_min_lieu")},
+           "analyses": {"a_venir": len(futurs), "sans_pari": {r: sum(f.get("raison") == r for f in futurs) for r in sorted({f["raison"] for f in futurs if f.get("raison")})}},
+           "libelles": {m: RM.MK.libelle(m, "L'équipe qui reçoit", "L'équipe qui se déplace") for m in S["courbes"]},
            "bilan": bilan(lignes),
            "a_venir": sorted(a_venir, key=tri), "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}
     sortie.parent.mkdir(parents=True, exist_ok=True)
@@ -159,10 +152,10 @@ def pipeline() -> None:
         cartes = {}
     n = geler(maintenant, JOURNAL, None, S, cartes, K)
     r = resultats(JOURNAL, K["scores"])
-    pg = page(maintenant, S=S, K=K)
+    pg = page(maintenant, S=S)
     print(f"écart de force : {n} ligne(s) gelée(s), {r} résultat(s) réglé(s), {len(pg['a_venir'])} match(s) à venir")
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "pipeline"
-    {"pipeline": pipeline, "page": lambda: print(len(page(K=preparer(R.charger()))["a_venir"]))}[cmd]()
+    {"pipeline": pipeline, "page": lambda: print(len(page()["a_venir"]))}[cmd]()
