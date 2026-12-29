@@ -14,6 +14,7 @@
 <main id="vue"></main>
 <nav id="nav" aria-label="Navigation principale"></nav>
 <script src="donnees.js"></script>
+<script src="contenu.js"></script>
 <script src="../drapeaux.js"></script>
 <script>/* le module d'historique du site, tel quel : seul son fichier vient de l'instantané */(function(){var f=window.fetch;window.fetch=function(u){return String(u).indexOf("data/derniers_onglets.json")===0?Promise.resolve(new Response(JSON.stringify({matchs:D.hist}))):f.apply(this,arguments)}})()</script>
 <script src="../af-derniers-onglets.js"></script>

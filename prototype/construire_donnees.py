@@ -101,7 +101,10 @@ def infos(i, *secours):
     if i in INFO:
         return
     k, a = C.get(i) or {}, F.get(i)
-    INFO[i] = {"cd": k.get("dom"), "ce": k.get("ext")}
+    INFO[i] = {"cd": k.get("dom"), "ce": k.get("ext"), "n": k.get("n"), "au": k.get("au")}
+    for z in ("div", "ch", "eu"):
+        if k.get(z):
+            INFO[i][z] = k[z]
     if a:
         INFO[i]["abs"] = [[(y["joueur"], {"injury": "blessé", "suspension": "suspendu"}.get(y.get("type"), y.get("type") or "absent")) for y in a["equipes"][z]["absents"]] for z in ("domicile", "exterieur")]
     if i in H0:
@@ -119,8 +122,13 @@ def passe(p):
     return f"Passé {a[0]} fois sur {a[1]} à domicile et {z[0]} fois sur {z[1]} à l'extérieur. {p['lecture_xg'][0].upper()}{p['lecture_xg'][1:]}."
 
 
+def filtre(p):
+    q = p.get("filtre_championnat") or {}
+    return "" if q.get("garde") is None else f" Championnat : {fr(q['moyenne'])} buts par match, {'gardé' if q['garde'] else 'écarté'} par le filtre."
+
+
 def avis(p):
-    return {"TIENT": "Tient. ", "TIENT AVEC RÉSERVE": "Tient avec réserve. "}.get(p["verdict"], "Ne tient pas. ") + passe(p)
+    return {"TIENT": "Tient. ", "TIENT AVEC RÉSERVE": "Tient avec réserve. "}.get(p["verdict"], "Ne tient pas. ") + passe(p) + f" Réussi à {round(p['taux'] * 100)} %." + (" Règle validée." if p.get("regle") else "") + filtre(p)
 
 
 def carte(m, P):
@@ -187,7 +195,7 @@ def best(statut="a_venir"):
 
 
 def sigma(L):
-    return [carte(m, [{"p": m.get("libelle") or nom(canon(m["marche"]), m["domicile"], m["exterieur"]), "cote": m["cote"], "r": f"Règle n° {m['regle'] + 1} remplie. Elle a réussi {m['etude'][0]} fois sur {m['etude'][1]} dans l'étude des saisons passées.", **fin(m)}]) for m in L]
+    return [carte(m, [{"p": m.get("libelle") or nom(canon(m["marche"]), m["domicile"], m["exterieur"]), "cote": m["cote"], "r": f"Règle n° {m['regle'] + 1} remplie. Elle a réussi {m['etude'][0]} fois sur {m['etude'][1]} dans l'étude des saisons passées" + (f" et {m['archive'][0]} sur {m['archive'][1]} avec les vraies cotes BetPawa." if m.get("archive") else "."), **fin(m)}]) for m in L]
 
 
 def elites(L):

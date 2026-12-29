@@ -84,3 +84,16 @@ nav svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stro
 .trois{grid-template-columns:repeat(3,auto)}.trois button{padding:0 4px;font-size:.9375rem}
 @media(max-width:350px){.trois button{font-size:.8125rem;letter-spacing:-.02em}}
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grille a{display:grid;align-content:center;min-height:62px;padding:9px 14px;border-radius:14px;background:var(--pan)}.grille b{line-height:1.2;letter-spacing:-.02em}.grille span{font-size:.8125rem;color:var(--doux)}
+/* contenu repris du site */
+.site{padding:12px 0;border-top:1px solid var(--fin);overflow-wrap:anywhere}.site h5{font-size:1rem;font-weight:750;line-height:1.3;letter-spacing:-.015em;margin:12px 0 4px}.site h5:first-child{margin-top:0}
+.site .l{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between}.site .l>:first-child{flex:1 1 60%;min-width:0}
+.site table{display:block;overflow-x:auto;width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}.site :is(td,th){padding:7px 8px 7px 0;border-bottom:1px solid var(--fin);text-align:left;vertical-align:top;font-weight:400}.site th{font-weight:700}
+.site :is(ul,ol){padding-left:18px;list-style:disc}.analyse .site li{padding:3px 0}.analyse .site li::before{content:none}.site p{margin:4px 0}.site summary{min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--accent);cursor:pointer}
+.plus{margin-top:14px;border-top:1px solid var(--fin)}.plus>summary{min-height:48px;display:flex;align-items:center;color:var(--accent);font-weight:650;cursor:pointer}
+.lignes .site{margin-bottom:10px;padding:14px 16px;border:0;border-radius:18px;background:var(--pan)}.tout .site{border:0;font-size:.9375rem}.tout{margin-top:22px}
+.filtres{display:grid;gap:8px;margin-bottom:14px}.filtres select{width:100%;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:var(--creux);color:var(--encre);font:600 1rem Inter,sans-serif}
+.site :is(td,th){overflow-wrap:normal;hyphens:none}.site td:not(:first-child){white-space:nowrap}
+.site .v{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:3px 0}.site .v>:last-child{text-align:right}
+.site .g{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px 10px;padding:5px 0;font-size:.9375rem}
+.ticket li span{display:block}
+.site .v>:last-child{white-space:nowrap}
