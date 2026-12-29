@@ -5,11 +5,10 @@ Note d'une équipe = buts marqués par match - buts encaissés par match, toute 
 Pour chaque marché, ces deux mesures donnent une chance de réussite (`parametres.json`, courbe apprise par `etude.py`, FIGÉE). Le classement des
 équipes n'entre pas (Patrick, 29/12/2026 : testé, il dit la même chose que la note).
 
-Deux façons de donner un pari, un seul par match (le plus sûr) :
-  1. CONFIRMÉ : un pari gelé d'un autre moteur ou onglet, auquel la méthode donne `chance_min` ou plus, si ce moteur a gagné 75 % ou plus de ses
-     vrais paris gelés, terminés et confirmés de la même façon (30 au moins). Appris chaque nuit sur les résultats réels ;
-  2. SEUL : le seul marché où la méthode sans aide a tenu avant ET pendant décembre 2026 (`seuls`).
-Marchés écartés par Patrick le 20/12 exclus. Autonome, hors tickets, lit les autres moteurs sans les modifier."""
+Le moteur analyse TOUS les matchs du flux et produit SES PROPRES pronostics (Patrick, 29/12/2026) : aucun pari d'un autre moteur n'est lu.
+Trois marchés seulement (`marches`, Patrick, 29/12/2026), choisis sur 4 saisons jamais vues (`etude_saisons.py`) : chance `chance_min` ou plus ET
+cote BetPawa de `cote_min` à `cote_max`. Un pari par match : la plus forte chance. Sinon le match est gardé au
+journal avec la raison. Chaque pari porte son explication en mots simples. Marchés écartés par Patrick le 20/12 exclus. Hors tickets."""
 from __future__ import annotations
 
 import json
@@ -25,6 +24,9 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 FICHIER = os.path.join(ICI, "parametres.json")
 N_MIN_EQUIPE, N_MIN_CHAMPIONNAT = 5, 30
 SOURCE = "Écart de force"
+TROP_PEU = "Trop peu de matchs joués pour noter les deux équipes"
+PAS_DE_COTE = "Aucun des trois marchés n'est coté entre 1,26 et 1,30"
+PAS_SUR = "L'écart de force n'est pas assez favorable"
 
 
 def charger() -> dict[str, Any]:
@@ -59,55 +61,42 @@ def mesures(x: dict[str, Any], totaux: dict[str, Any]) -> dict[str, float] | Non
             "dom_marque": a["buts_marques"], "dom_encaisse": a["buts_encaisses"], "ext_marque": b["buts_marques"], "ext_encaisse": b["buts_encaisses"]}
 
 
-def sources(paris: list[dict[str, Any]], sc: dict[str, tuple[int, int]], F: dict[str, dict | None], P: dict[str, Any], PM: dict[str, Any],
-            avant: str | None = None) -> dict[str, dict[str, Any]]:
-    """Bilan réel de chaque moteur sur ses paris gelés terminés CONFIRMÉS par la méthode. `avant` : jours strictement avant cette date."""
-    T: dict[str, list] = {}
-    for p in paris:
-        mk, mid, jour = p["marche"], p["match_id"], p["coup_d_envoi_utc"][:10]
-        if mid not in sc or not F.get(mid) or mk not in P["courbes"] or RM.exclu(mk, PM) or (p["cote"] or 0) < P["cote_min"] - 1e-9 or (avant and jour >= avant):
-            continue
-        if chance(P, mk, F[mid]["ecart"], F[mid]["championnat"]) < P["chance_min"]:
-            continue
-        T.setdefault(p["source"], []).append((bool(MK.gagne(mk, *sc[mid])), jour))
-    out = {}
-    for k, L in T.items():
-        g, n = sum(a for a, _ in L), len(L)
-        out[k] = {"gagnes": g, "paris": n, "reussite": g / n, "borne": RM.wilson(g, n), "du": min(j for _, j in L), "au": max(j for _, j in L)}
-    return out
+def _n(v: float, signe: bool = False) -> str:
+    t = f"{abs(v):.2f}".replace(".", ",")
+    return t if not signe else ("0,00" if t == "0,00" else ("+" if v > 0 else "−") + t)
 
 
-def retenues(B: dict[str, dict[str, Any]], P: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    return {k: b for k, b in B.items() if b["paris"] >= P["paris_min"] and b["reussite"] >= P["reussite_min"]}
+def explication(libelle: str, q: float, c: float, bilan: list[int], dom: str, ext: str, f: dict[str, float], P: dict[str, Any]) -> list[str]:
+    """Le VRAI calcul du pari, et rien d'autre (Patrick, 29/12/2026) : les deux notes, l'écart, les buts du championnat, la chance, le choix."""
+    e = f["ecart"]
+    pour = f" pour {dom if e > 0 else ext}" if _n(e) != "0,00" else ""
+    return [f"Note de {dom} : marque {_n(f['dom_marque'])}, encaisse {_n(f['dom_encaisse'])} par match, soit {_n(f['note_dom'], True)}.",
+            f"Note de {ext} : marque {_n(f['ext_marque'])}, encaisse {_n(f['ext_encaisse'])} par match, soit {_n(f['note_ext'], True)}.",
+            f"Écart : {_n(e)}{pour}. Buts dans ce championnat : {_n(f['championnat'])} par match.",
+            f"D'après la saison 2025-26, avec cet écart et ce championnat, « {libelle} » passe environ {round(q * 100)} fois sur 100.",
+            f"Il en faut {round(P['chance_min'] * 100)} ou plus, avec une cote de {_n(P['cote_min'])} à {_n(P['cote_max'])}. Ici la cote est {_n(c)}.",
+            f"Avec cette règle, ce marché a gagné {bilan[0]} fois sur {bilan[1]} sur 4 saisons passées."]
 
 
-def evaluer(x: dict[str, Any], f: dict[str, float] | None, candidats: list[dict[str, Any]], C: dict[str, dict[str, Any]],
-            P: dict[str, Any], PM: dict[str, Any]) -> dict[str, Any]:
-    """-> {"pari": le plus sûr ou None, "autres": les suivants (un par marché)}."""
+def evaluer(x: dict[str, Any], f: dict[str, float] | None, P: dict[str, Any], PM: dict[str, Any]) -> dict[str, Any]:
+    """-> {"pari": le plus sûr ou None, "autres": les deux suivants, "raison": pourquoi aucun pari}."""
     if f is None:
-        return {"pari": None, "autres": []}
+        return {"pari": None, "autres": [], "raison": TROP_PEU}
     dom, ext = x["domicile"], x["exterieur"]
     H, A = RM.matchs_au_lieu(x, "equipe_dom", True), RM.matchs_au_lieu(x, "equipe_ext", False)
-    L = []
-
-    def ajoute(mk: str, c: float | None, mode: str, source: str, b: dict[str, Any]) -> None:
-        if c is None or c < P["cote_min"] - 1e-9 or RM.exclu(mk, PM):
-            return
-        v = MK.au_meme_lieu(mk, H, A)
-        if not v["dom"]["joues"] or not v["ext"]["joues"] or min(v["dom"]["joues"], v["ext"]["joues"]) < P["n_min_lieu"]:
-            return
-        L.append({"marche": mk, "libelle": MK.libelle(mk, dom, ext), "famille": MK.famille(mk), "cote": c, "source": source, "mode": mode,
-                  "chance": round(chance(P, mk, f["ecart"], f["championnat"]), 4), "bilan_source": b, "meme_lieu": v})
-    for s in P["seuls"]:
-        if chance(P, s["marche"], f["ecart"], f["championnat"]) >= s["chance_min"]:
-            g, n = s["etude"]
-            ajoute(s["marche"], cote(x, s["marche"]), "seul", SOURCE, {"gagnes": g, "paris": n, "reussite": g / n, "borne": RM.wilson(g, n)})
-    for c in candidats:
-        b = C.get(c["source"])
-        if b and c["marche"] in P["courbes"] and chance(P, c["marche"], f["ecart"], f["championnat"]) >= P["chance_min"]:
-            ajoute(c["marche"], c["cote"], "confirme", c["source"], b)
-    par: dict[str, dict] = {}
-    for p in sorted(L, key=lambda p: (-p["bilan_source"]["borne"], -p["chance"], p["source"])):
-        par.setdefault(p["marche"], p)
-    L = list(par.values())
-    return {"pari": L[0] if L else None, "autres": L[1:3]}
+    if min(len(H), len(A)) < P["n_min_lieu"]:
+        return {"pari": None, "autres": [], "raison": TROP_PEU}
+    L, cotes = [], 0
+    for mk, bilan in P["marches"].items():
+        c = cote(x, mk)
+        if c is None or c < P["cote_min"] - 1e-9 or c > P["cote_max"] + 1e-9 or RM.exclu(mk, PM):
+            continue
+        cotes += 1
+        q = chance(P, mk, f["ecart"], f["championnat"])
+        if q < P["chance_min"]:
+            continue
+        lib = MK.libelle(mk, dom, ext)
+        L.append({"marche": mk, "libelle": lib, "famille": MK.famille(mk), "cote": c, "source": SOURCE, "chance": round(q, 4),
+                  "explication": explication(lib, q, c, bilan, dom, ext, f, P)})
+    L.sort(key=lambda p: (-p["chance"], p["marche"]))
+    return {"pari": L[0] if L else None, "autres": L[1:3], "raison": None if L else (PAS_SUR if cotes else PAS_DE_COTE)}

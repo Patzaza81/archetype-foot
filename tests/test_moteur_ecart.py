@@ -1,5 +1,4 @@
-"""Moteur Écart de force (Patrick, 29/12/2026) : note des équipes, confirmation des paris des autres moteurs, un pari par match."""
-import json
+"""Moteur Écart de force (Patrick, 29/12/2026) : note des équipes, ses propres pronostics sur tous les matchs, expliqués."""
 import os
 from datetime import datetime, timezone
 
@@ -48,49 +47,54 @@ def test_mesures_minimum_de_matchs(monkeypatch):
     tot[1] = 30; n["equipe_ext"] = 4; assert R.mesures({}, {}) is None
 
 
-F = {"ecart": 1.5, "championnat": 2.7}
-B = {"Sigma": {"gagnes": 80, "paris": 100, "reussite": 0.8, "borne": 0.71}}
+F = {"ecart": 1.5, "note_dom": 1.2, "note_ext": -0.3, "championnat": 2.7, "dom_marque": 2.0, "dom_encaisse": 0.8, "ext_marque": 0.9, "ext_encaisse": 1.2}
+COTES = {"double_chance": {"1N": 1.30, "N2": 1.28}, "over_under_1.5": {"plus": 1.28}}
 
 
-def _c(mk, cote, source="Sigma"):
-    return {"source": source, "marche": mk, "cote": cote}
+def test_propre_pronostic_le_plus_sur_et_explique():
+    p = R.evaluer(_x(COTES), F, P, PM)["pari"]
+    assert p["marche"] == "1N" and p["source"] == "Écart de force"
+    assert len(p["explication"]) == 6 and "Rec" in p["explication"][0]
 
 
-def test_confirme_le_pari_qui_va_dans_le_sens_de_l_ecart():
-    p = R.evaluer(_x({}), F, [_c("1N", 1.30)], B, P, PM)["pari"]
-    assert p["marche"] == "1N" and p["mode"] == "confirme" and p["source"] == "Sigma"
+@pytest.mark.parametrize("x, f, raison", [
+    (_x(COTES), None, R.TROP_PEU), (_x(COTES, n=3), F, R.TROP_PEU), (_x({}), F, R.PAS_DE_COTE),
+    (_x({"double_chance": {"1N": 1.25}}), F, R.PAS_DE_COTE), (_x({"double_chance": {"1N": 1.31}}), F, R.PAS_DE_COTE),
+    (_x({"over_under_1.5": {"plus": 1.28}}), F, R.PAS_DE_COTE), (_x({"double_chance": {"N2": 1.28}}), F, R.PAS_SUR)])
+def test_sans_pari_la_raison_est_donnee(x, f, raison):
+    e = R.evaluer(x, f, P, PM)
+    assert e["pari"] is None and e["raison"] == raison
 
 
-@pytest.mark.parametrize("cand, x, f", [
-    (_c("N2", 1.30), _x({}), F),                       # contre l'écart
-    (_c("1N", 1.25), _x({}), F),                       # cote trop basse
-    (_c("1N", 1.30, "Autre"), _x({}), F),              # moteur non retenu
-    (_c("1N", 1.30), _x({}, n=3), F),                  # moins de 4 matchs au même lieu
-    (_c("btts_oui", 1.30), _x({}), F),                 # marché écarté / non couvert
-    (_c("1N", 1.30), _x({}), None)])                   # notes non calculables
-def test_pari_refuse(cand, x, f):
-    assert R.evaluer(x, f, [cand], B, P, PM)["pari"] is None
+def test_explication_montre_seulement_le_vrai_calcul():
+    p = R.evaluer(_x(COTES), F, P, PM)["pari"]
+    e = p["explication"]
+    assert e[0] == "Note de Rec : marque 2,00, encaisse 0,80 par match, soit +1,20."
+    assert e[1] == "Note de Dep : marque 0,90, encaisse 1,20 par match, soit −0,30."
+    assert e[2] == "Écart : 1,50 pour Rec. Buts dans ce championnat : 2,70 par match."
+    assert f"environ {round(p['chance'] * 100)} fois sur 100" in e[3] and "Ici la cote est 1,30." in e[4] and "1133 fois sur 1466" in e[5] and "meme_lieu" not in p
 
 
-def test_sources_seulement_paris_termines_confirmes_et_avant():
-    paris = [{"source": "Sigma", "marche": "1N", "cote": 1.3, "match_id": str(i), "coup_d_envoi_utc": f"2026-12-{i:02d}T18:00:00+00:00"} for i in range(1, 6)]
-    fm = {str(i): F for i in range(1, 5)} | {"5": {"ecart": -2.0, "championnat": 2.7}}
-    sc = {"1": (1, 0), "2": (0, 1), "3": (2, 2), "5": (1, 0)}            # 4 : pas terminé ; 5 : non confirmé
-    b = R.sources(paris, sc, fm, P, PM)["Sigma"]
-    assert (b["gagnes"], b["paris"]) == (2, 3)
-    assert R.sources(paris, sc, fm, P, PM, "2026-12-03")["Sigma"]["paris"] == 2
-    assert R.retenues({"a": {"paris": 29, "reussite": 0.9}, "b": {"paris": 30, "reussite": 0.75}, "c": {"paris": 99, "reussite": 0.74}}, P).keys() == {"b"}
+@pytest.mark.parametrize("cote, pris", [(1.26, True), (1.28, True), (1.30, True), (1.25, False), (1.31, False), (1.45, False)])
+def test_cote_de_126_a_130(cote, pris):
+    assert (R.evaluer(_x({"double_chance": {"1N": cote}}), F, P, PM)["pari"] is not None) is pris
 
 
-def test_gel_avant_le_coup_d_envoi_et_reglement(tmp_path):
-    x = _x({}); j = tmp_path / "journal.jsonl"
-    K = {"archive": {"x": x}, "F": {"x": F}, "par": {"x": [_c("1N", 1.30)]}, "retenues": B, "bilans": B, "PM": PM, "scores": {}}
+def test_trois_marches_seulement():
+    assert set(P["marches"]) == {"N2", "1N", "1N&total_moins_4.5"} <= set(P["courbes"])
+
+
+def test_tous_les_matchs_au_journal_puis_regles(tmp_path):
+    x, y = _x(COTES), {**_x(COTES), "match_id": "y"}
+    j = tmp_path / "journal.jsonl"
+    K = {"archive": {"x": x, "y": y}, "F": {"x": F, "y": None}, "PM": PM, "scores": {}}
     assert S.geler(datetime(2026, 12, 30, 19, tzinfo=timezone.utc), j, None, P, {}, K) == 0       # coup d'envoi passé
     avant = datetime(2026, 12, 30, 8, tzinfo=timezone.utc)
-    assert S.geler(avant, j, None, P, {}, K) == 1 and S.geler(avant, j, None, P, {}, K) == 0     # rien de nouveau
-    assert S.resultats(j, {"x": (1, 1)}) == 1 and S.resultats(j, {"x": (1, 1)}) == 0
-    pg = S.page(datetime(2026, 12, 31, tzinfo=timezone.utc), j, tmp_path / "p.json", P, K)
-    assert pg["bilan"]["tout"]["gagnes"] == 1 and pg["reglees"][0]["paris"][0]["resultat"] == "WIN"
+    assert S.geler(avant, j, None, P, {}, K) == 2 and S.geler(avant, j, None, P, {}, K) == 0     # le match sans pari est aussi au journal
+    pg = S.page(avant, j, tmp_path / "p.json", P)
+    assert pg["analyses"] == {"a_venir": 2, "sans_pari": {R.TROP_PEU: 1}} and len(pg["a_venir"]) == 1
+    assert S.resultats(j, {"x": (2, 1), "y": (2, 1)}) == 1 and S.resultats(j, {"x": (2, 1)}) == 0
+    assert S.page(datetime(2026, 12, 31, tzinfo=timezone.utc), j, tmp_path / "p.json", P)["bilan"]["tout"]["gagnes"] == 1
 
 
 def test_page_branchee():
@@ -98,4 +102,3 @@ def test_page_branchee():
     assert 'data-pm-mode="ecart"' in lire("pronostics_ecart.html") and "pronostics_ecart.html" in lire("index.html")
     y = lire(".github/workflows/moteurs.yml")
     assert "python -m moteur_ecart.suivi pipeline" in y
-    assert [s["marche"] for s in json.loads(lire("moteur_ecart/parametres.json"))["seuls"]] == ["N2&total_plus_1.5"]

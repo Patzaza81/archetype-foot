@@ -1,7 +1,6 @@
-"""Étude du moteur Écart de force. Usage : python -m moteur_ecart.etude [ecrire]
-Apprend une courbe par marché (régression logistique, écart et moyenne du championnat) sur la saison 2025-26 de `data/bloc_saisons`, puis mesure sur
-l'archive BetPawa (matchs jamais vus). « seuls » : marchés où la méthode sans aide gagne 75 % ou plus, cote 1,26 ou plus, AVANT le 01/12/2026 ET
-depuis (10 paris au moins de chaque côté). Rejoue ensuite le moteur complet jour par jour (moteurs retenus sur les jours d'avant). RECONSTITUTION, jamais comptée comme bilan réel."""
+"""Courbes du moteur Écart de force. Usage : python -m moteur_ecart.etude [ecrire]
+Apprend une courbe par marché (écart et moyenne du championnat) sur la saison 2025-26 de `data/bloc_saisons`, puis rejoue la règle sur l'archive
+BetPawa (vraies cotes, matchs jamais vus). RECONSTITUTION, jamais comptée comme bilan réel. Choix des marchés : `etude_saisons.py`."""
 from __future__ import annotations
 
 import gzip
@@ -19,8 +18,8 @@ from . import regle as R
 MARCHES = ["1", "1N", "N2", "2", "total_plus_1.5", "total_moins_2.5", "total_moins_3.5", "total_moins_4.5", "dom_plus_0.5", "dom_plus_1.5", "ext_plus_0.5",
            "ext_plus_1.5", "dom_moins_1.5", "ext_moins_1.5", "dom_moins_2.5", "ext_moins_2.5", "1N&total_plus_1.5", "N2&total_plus_1.5",
            "1N&total_moins_3.5", "N2&total_moins_3.5", "1N&total_moins_4.5", "N2&total_moins_4.5"]
-COUPURE = "2026-12-01"
-BASE = {"version": "2026-12-29b", "cote_min": 1.26, "chance_min": 0.70, "reussite_min": 0.75, "paris_min": 30, "n_min_lieu": 4}
+BASE = {"version": "2026-12-29f", "cote_min": 1.26, "cote_max": 1.30, "chance_min": 0.70, "n_min_lieu": 4,
+        "marches": {"N2": [298, 373], "1N": [1133, 1466], "1N&total_moins_4.5": [342, 444]}}      # [gagnés, joués] sur 4 saisons, etude_saisons.py
 
 
 def bloc() -> list[tuple[float, float, int, int, str]]:
@@ -63,52 +62,27 @@ def etude() -> tuple[dict, dict]:
     P = dict(BASE); P["courbes"] = {m: courbe(X, np.array([float(MK.gagne(m, r[2], r[3])) for r in A])) for m in MARCHES}
     C = RM.contexte(); sc, arch, PM = C["scores"], C["archive"], C["P"]
     tx = VP.totaux_championnats(VP.FLUX); F = {mid: R.mesures(x, tx) for mid, x in arch.items()}
-    seuls = []
-    for m in MARCHES:
-        if RM.exclu(m, PM):
-            continue
-        L = [(R.chance(P, m, F[i]["ecart"], F[i]["championnat"]), bool(MK.gagne(m, *sc[i])), x["date"] < COUPURE)
-             for i, x in arch.items() if i in sc and F[i] and (R.cote(x, m) or 0) >= P["cote_min"]]
-        z = [t for t in L if t[0] >= P["chance_min"]]
-        ok = [[g for _, g, av in z if av is c] for c in (True, False)]
-        if all(len(o) >= 10 and sum(o) / len(o) >= P["reussite_min"] for o in ok):
-            seuls.append({"marche": m, "chance_min": P["chance_min"], "etude": [sum(g for _, g, _ in z), len(z)]})
-    P["seuls"] = seuls
     P["etude"] = {"fait_le": "2026-12-29", "matchs_appris": len(A), "matchs_verifies": sum(1 for i in arch if i in sc and F[i])}
     return P, {"C": C, "F": F}
 
 
-def rejeu(P: dict, K: dict, depuis: str = "2026-12-05") -> dict:
-    C, F = K["C"], K["F"]; sc, arch, PM = C["scores"], C["archive"], C["P"]
-    par = defaultdict(list)
-    for p in C["paris"]:
-        par[p["match_id"]].append(p)
-    jours = defaultdict(list)
-    for i, x in arch.items():
-        if i in sc and F[i] and x["date"] >= depuis:
-            jours[x["date"]].append(i)
-    out = []
-    for j in sorted(jours):
-        B = R.retenues(R.sources(C["paris"], sc, F, P, PM, j), P)
-        for i in jours[j]:
-            p = R.evaluer(arch[i], F[i], par[i], B, P, PM)["pari"]
+def rejeu(P: dict, K: dict) -> list[tuple]:
+    C, F = K["C"], K["F"]; out = []
+    for i, x in C["archive"].items():
+        if i in C["scores"] and F[i]:
+            p = R.evaluer(x, F[i], P, C["P"])["pari"]
             if p:
-                out.append((j, p["mode"], p["source"], p["marche"], p["cote"], bool(MK.gagne(p["marche"], *sc[i]))))
-    return out
+                out.append((x["date"], p["marche"], p["cote"], bool(MK.gagne(p["marche"], *C["scores"][i]))))
+    return sorted(out)
 
 
 if __name__ == "__main__":
     P, K = etude()
-    print("seuls :", P["seuls"], P["etude"])
-    B = R.retenues(R.sources(K["C"]["paris"], K["C"]["scores"], K["F"], P, K["C"]["P"]), P)
-    for k, b in sorted(B.items(), key=lambda t: -t[1]["borne"]):
-        print("moteur retenu :", k, b["gagnes"], b["paris"], round(b["reussite"], 3))
-    Z = rejeu(P, K)
-    st = lambda L: [sum(t[5] for t in L), len(L)]
-    P["etude"]["rejeu"] = {"du": Z[0][0], "au": Z[-1][0], "tout": st(Z), "moitie_1": st([t for t in Z if t[0] < "2026-12-17"]),
-                           "moitie_2": st([t for t in Z if t[0] >= "2026-12-17"]), "cote_moyenne": round(float(np.mean([t[4] for t in Z])), 2),
-                           "par_mode": {m: st([t for t in Z if t[1] == m]) for m in ("confirme", "seul")}}
-    print("rejeu jour par jour :", P["etude"]["rejeu"])
+    Z = rejeu(P, K); st = lambda L: [sum(t[3] for t in L), len(L)]
+    P["etude"]["rejeu"] = {"du": Z[0][0], "au": Z[-1][0], "tout": st(Z), "decembre": st([t for t in Z if t[0] >= "2026-12-01"]),
+                           "cote_moyenne": round(float(np.mean([t[2] for t in Z])), 3), "par_marche": {m: st([t for t in Z if t[1] == m]) for m in P["marches"]}}
+    P["etude"]["saisons"] = {"matchs": 24397, "du": "2021-22", "au": "2024-25", "tout": [1773, 2283]}
+    print(P["etude"])
     if "ecrire" in sys.argv:
         with open(R.FICHIER, "w", encoding="utf-8") as f:
             json.dump(P, f, ensure_ascii=False, indent=1)

@@ -1,27 +1,26 @@
 # Moteur Écart de force (Patrick, 29/12/2026)
 
-Idée de Patrick : note d'une équipe = moyenne de buts marqués − moyenne de buts encaissés. L'écart entre les deux notes dit les forces en présence.
+Idée de Patrick : note d'une équipe = buts marqués par match − buts encaissés par match. L'écart des deux notes dit les forces en présence.
+Le moteur analyse TOUS les matchs, produit SES PROPRES pronostics (aucun pari d'un autre moteur n'est lu), les explique et les suit au journal.
 
-## Règle
-1. Notes sur toute la saison avant le match (tous lieux), 5 matchs minimum par équipe. Championnat : 30 matchs joués minimum.
-2. Écart + moyenne de buts du championnat → une chance par marché (`moteur_ecart/parametres.json`, courbes figées, apprises sur 10 598 matchs de la
-   saison 2025-26). Cette chance sert à TRIER : à cote 1,26 ou plus elle est trop optimiste (77 % annoncés, 69 % réels). Ne pas l'afficher comme probabilité.
-3. Pari **confirmé** : pari gelé d'un autre moteur, chance ≥ 0,70, si ce moteur a gagné 75 % ou plus de ses paris confirmés (30 au moins). Refait à chaque passage.
-4. Pari **seul** : « extérieur ou nul + plus de 1,5 buts », le seul marché à 75 % ou plus avant ET depuis le 01/12/2026 (38 sur 46 en tout).
-5. Un pari par match, cote BetPawa ≥ 1,26, 4 matchs au même lieu, marchés écartés par Patrick le 20/12 exclus.
+## Règle (Patrick, 29/12/2026)
+1. Notes sur toute la saison avant le match, 5 matchs minimum par équipe, 4 au lieu du match ; championnat : 30 matchs joués minimum.
+2. Écart + moyenne de buts du championnat → une chance par marché (`parametres.json`, courbes figées, 10 598 matchs de 2025-26). Classement non utilisé.
+3. TROIS MARCHÉS SEULEMENT : extérieur ou nul (N2), domicile ou nul (1N), domicile ou nul + moins de 4,5 buts. Chance 0,70 ou plus ET cote BetPawa de
+   1,26 à 1,30. Un pari par match : la plus forte chance. « Aucun pronostic » est valide.
+4. Match sans pari : gardé au journal avec la raison.
+5. L'explication montre SEULEMENT le vrai calcul (notes, écart, buts du championnat, chance, cote, bilan du marché), rien qui ne serve pas au choix.
 
-Le classement n'est pas utilisé (Patrick, 29/12/2026) : corrélé à 0,92 avec la note, aucun gain mesuré.
-
-## Mesures du 29/12/2026
-- Méthode sans aide, un pari par match, chance ≥ 0,70, cote ≥ 1,26 (archive BetPawa) : 2443/3542 (69,0 %) avant décembre, 1061/1528 (69,4 %) en décembre.
-- Tri des vrais paris gelés de décembre, confirmés / non confirmés : Catégories 71,7 % / 65,8 % ; Selector 74,8 % / 69,2 % ; TIENT 69,6 % / 66,1 % ;
-  Sigma 76,0 % / 73,2 % ; Robustes 77,4 % / 75,9 %. Pas de gain sur Best sélection et Tickets de la note.
-- Moteur complet rejoué jour par jour (moteurs retenus sur les jours d'avant), 05/12 → 28/12 : 362/498 (72,7 %), cote moyenne 1,30 ; moitiés 207/286 et 155/212.
-- Version par couple « moteur + marché » essayée et rejetée : 71 %.
-
-Limites : le seuil de 75 % et le choix « par moteur » ont été faits après avoir vu ces résultats ; décembre seul. Seul le journal gelé `data/ecart/`
-dira la vraie réussite. Le moteur ne dépasse pas Sigma pris seul (269/359 = 74,9 % en décembre).
+## Choix des marchés (reconstitution, jamais bilan réel)
+`etude_saisons.py`, Football-Data 2021-22 à 2024-25, 24 397 matchs jamais vus, cotes BetPawa estimées :
+- la règle : 1773/2283 (77,7 %), par saison 77,4 / 78,5 / 77,6 / 77,0 % ; 2025-26 : 437/564 (77,5 %) ;
+- archive ARCHETYPE, vraies cotes BetPawa, 29/09 → 28/12/2026 : 350/445 (78,7 %), cote moyenne 1,28 (équilibre : 78,1 %) ;
+- N2 298/373 (79,9 %), 1N 1133/1466 (77,3 %), 1N −4,5 342/444 (77,0 %). Toutes cotes de 1,26 et plus : 5895/8378 (70,4 %).
+Les trois marchés et la borne 1,30 ont été choisis en regardant ces 4 saisons ; l'archive de fin 2026 sert de contrôle.
+Essayé et rejeté : monter la chance demandée (vers 70 % à tous les niveaux), réglage par marché sur 3 mois (83 % sur ces 3 mois, 67 % sur 4 saisons),
+force des adversaires, même lieu, forme, tirs cadrés (aucun gain sur 2024-26).
 
 ## Fichiers
-`moteur_ecart/regle.py` (règle), `etude.py` (étude, `ecrire` refait `parametres.json` : décision de Patrick), `suivi.py` (gel, résultats, page),
-`pronostics_ecart.html`, `archetype_moteurs.js` (mode « ecart »), `.github/workflows/moteurs.yml`, `tests/test_moteur_ecart.py`.
+`moteur_ecart/regle.py`, `etude.py` (`ecrire` refait `parametres.json` : décision de Patrick), `etude_saisons.py`, `suivi.py`, `pronostics_ecart.html`,
+`archetype_moteurs.js` (mode « ecart »), `moteurs.yml`, `tests/test_moteur_ecart.py`. Journal : `data/ecart/propre/`. L'ancien
+`data/ecart/journal_2026-12.jsonl` (version du 29/12 qui reprenait les paris d'autres moteurs, refusée par Patrick) n'est plus lu.
