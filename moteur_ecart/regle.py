@@ -78,17 +78,6 @@ def explication(libelle: str, q: float, c: float, bilan: list[int], dom: str, ex
             f"Avec cette règle, ce marché a gagné {bilan[0]} fois sur {bilan[1]} sur 4 saisons passées."]
 
 
-def etoiles(marche: str, q: float, f: dict[str, float], P: dict[str, Any]) -> list[dict[str, Any]]:
-    """Étoiles du pari (Patrick, 29/12/2026) : écart très élevé EN FAVEUR de l'équipe du pari, chance très élevée ; avec le vrai bilan de ces paris."""
-    e = f["ecart"] if marche.startswith("1") else -f["ecart"]
-    L = []
-    for cle, v, texte in (("ecart", e, f"Écart très élevé ({_n(e)})"), ("chance", q, f"Chance très élevée ({int(q * 100)} sur 100)")):
-        r = P["etoiles"][cle]
-        if v >= r["min"] - 1e-9:
-            L.append({"cle": cle, "texte": texte, "bilan": r["bilan"]})
-    return L
-
-
 def evaluer(x: dict[str, Any], f: dict[str, float] | None, P: dict[str, Any], PM: dict[str, Any]) -> dict[str, Any]:
     """-> {"pari": le plus sûr ou None, "autres": les deux suivants, "raison": pourquoi aucun pari}."""
     if f is None:
@@ -108,7 +97,6 @@ def evaluer(x: dict[str, Any], f: dict[str, float] | None, P: dict[str, Any], PM
             continue
         lib = MK.libelle(mk, dom, ext)
         L.append({"marche": mk, "libelle": lib, "famille": MK.famille(mk), "cote": c, "source": SOURCE, "chance": round(q, 4),
-                  "etoiles": etoiles(mk, q, f, P),
                   "explication": explication(lib, q, c, bilan, dom, ext, f, P)})
     L.sort(key=lambda p: (-p["chance"], p["marche"]))
     return {"pari": L[0] if L else None, "autres": L[1:3], "raison": None if L else (PAS_SUR if cotes else PAS_DE_COTE)}

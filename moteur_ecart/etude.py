@@ -18,10 +18,8 @@ from . import regle as R
 MARCHES = ["1", "1N", "N2", "2", "total_plus_1.5", "total_moins_2.5", "total_moins_3.5", "total_moins_4.5", "dom_plus_0.5", "dom_plus_1.5", "ext_plus_0.5",
            "ext_plus_1.5", "dom_moins_1.5", "ext_moins_1.5", "dom_moins_2.5", "ext_moins_2.5", "1N&total_plus_1.5", "N2&total_plus_1.5",
            "1N&total_moins_3.5", "N2&total_moins_3.5", "1N&total_moins_4.5", "N2&total_moins_4.5"]
-BASE = {"version": "2026-12-29g", "cote_min": 1.26, "cote_max": 1.30, "chance_min": 0.70, "n_min_lieu": 4,
-        "marches": {"N2": [298, 373], "1N": [1133, 1466], "1N&total_moins_4.5": [342, 444]},
-        # étoile : les 10 % les plus hauts sur 4 saisons ; bilan = [gagnés, joués] de ces paris (l'étoile signale, elle ne rend pas le pari plus sûr)
-        "etoiles": {"ecart": {"min": 1.6, "bilan": [144, 202]}, "chance": {"min": 0.80, "bilan": [184, 238]}}}      # [gagnés, joués] sur 4 saisons, etude_saisons.py
+BASE = {"version": "2026-12-29f", "cote_min": 1.26, "cote_max": 1.30, "chance_min": 0.70, "n_min_lieu": 4,
+        "marches": {"N2": [298, 373], "1N": [1133, 1466], "1N&total_moins_4.5": [342, 444]}}      # [gagnés, joués] sur 4 saisons, etude_saisons.py
 
 
 def bloc() -> list[tuple[float, float, int, int, str]]:

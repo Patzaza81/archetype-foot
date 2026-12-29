@@ -130,7 +130,7 @@ def page(maintenant: datetime | None = None, journal: Path = JOURNAL, sortie: Pa
     futurs = [l["fiche"] for l in tous.values() if (_ko(l["fiche"].get("coup_d_envoi_utc")) or maintenant) > maintenant]
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
     out = {"genere_le": maintenant.isoformat(timespec="seconds"),
-           "etude": S.get("etude"), "parametres": {k: S[k] for k in ("version", "cote_min", "cote_max", "chance_min", "n_min_lieu", "marches", "etoiles")},
+           "etude": S.get("etude"), "parametres": {k: S[k] for k in ("version", "cote_min", "cote_max", "chance_min", "n_min_lieu", "marches")},
            "analyses": {"a_venir": len(futurs), "sans_pari": {r: sum(f.get("raison") == r for f in futurs) for r in sorted({f["raison"] for f in futurs if f.get("raison")})}},
            "libelles": {m: RM.MK.libelle(m, "L'équipe qui reçoit", "L'équipe qui se déplace") for m in S["courbes"]},
            "bilan": bilan(lignes),
