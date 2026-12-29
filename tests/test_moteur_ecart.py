@@ -48,19 +48,19 @@ def test_mesures_minimum_de_matchs(monkeypatch):
 
 
 F = {"ecart": 1.5, "note_dom": 1.2, "note_ext": -0.3, "championnat": 2.7, "dom_marque": 2.0, "dom_encaisse": 0.8, "ext_marque": 0.9, "ext_encaisse": 1.2}
-COTES = {"double_chance": {"1N": 1.30, "N2": 1.60}, "over_under_1.5": {"plus": 1.28}}
+COTES = {"double_chance": {"1N": 1.30, "N2": 1.28}, "over_under_1.5": {"plus": 1.28}}
 
 
 def test_propre_pronostic_le_plus_sur_et_explique():
     p = R.evaluer(_x(COTES), F, P, PM)["pari"]
-    q = {m: R.reelle(P, m, R.chance(P, m, 1.5, 2.7)) for m in ("1N", "total_plus_1.5")}
-    assert p["marche"] == max(q, key=q.get) and p["source"] == "Écart de force"
+    assert p["marche"] == "1N" and p["source"] == "Écart de force"
     assert len(p["explication"]) == 6 and "Rec" in p["explication"][0]
 
 
 @pytest.mark.parametrize("x, f, raison", [
     (_x(COTES), None, R.TROP_PEU), (_x(COTES, n=3), F, R.TROP_PEU), (_x({}), F, R.PAS_DE_COTE),
-    (_x({"double_chance": {"1N": 1.25}}), F, R.PAS_DE_COTE), (_x({"double_chance": {"N2": 1.60}}), F, R.PAS_SUR)])
+    (_x({"double_chance": {"1N": 1.25}}), F, R.PAS_DE_COTE), (_x({"double_chance": {"1N": 1.31}}), F, R.PAS_DE_COTE),
+    (_x({"over_under_1.5": {"plus": 1.28}}), F, R.PAS_DE_COTE), (_x({"double_chance": {"N2": 1.28}}), F, R.PAS_SUR)])
 def test_sans_pari_la_raison_est_donnee(x, f, raison):
     e = R.evaluer(x, f, P, PM)
     assert e["pari"] is None and e["raison"] == raison
@@ -72,17 +72,16 @@ def test_explication_montre_seulement_le_vrai_calcul():
     assert e[0] == "Note de Rec : marque 2,00, encaisse 0,80 par match, soit +1,20."
     assert e[1] == "Note de Dep : marque 0,90, encaisse 1,20 par match, soit −0,30."
     assert e[2] == "Écart : 1,50 pour Rec. Buts dans ce championnat : 2,70 par match."
-    assert f"environ {round(p['chance_brute'] * 100)} fois sur 100" in e[3] and f"{round(p['chance'] * 100)} fois sur 100" in e[4] and "meme_lieu" not in p
+    assert f"environ {round(p['chance'] * 100)} fois sur 100" in e[3] and "Ici la cote est 1,30." in e[4] and "1133 fois sur 1466" in e[5] and "meme_lieu" not in p
 
 
-def test_reglage_propre_a_chaque_marche():
-    assert set(P["reglage"]) <= set(P["courbes"])
-    for m in P["reglage"]:
-        s = R.seuil(P, m)
-        assert R.reelle(P, m, s) == pytest.approx(P["chance_min"])
-        assert R.reelle(P, m, s + 0.01) > P["chance_min"] > R.reelle(P, m, s - 0.01)      # plus annoncé = plus réel
-    assert len({round(R.seuil(P, m), 3) for m in P["reglage"]}) > 10                       # les marchés n'ont pas le même seuil
-    assert R.reelle(P, "1N", 0.49) is None and R.reelle(P, "inconnu", 0.8) is None and R.reelle(P, "1N", None) is None
+@pytest.mark.parametrize("cote, pris", [(1.26, True), (1.28, True), (1.30, True), (1.25, False), (1.31, False), (1.45, False)])
+def test_cote_de_126_a_130(cote, pris):
+    assert (R.evaluer(_x({"double_chance": {"1N": cote}}), F, P, PM)["pari"] is not None) is pris
+
+
+def test_trois_marches_seulement():
+    assert set(P["marches"]) == {"N2", "1N", "1N&total_moins_4.5"} <= set(P["courbes"])
 
 
 def test_tous_les_matchs_au_journal_puis_regles(tmp_path):

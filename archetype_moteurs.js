@@ -235,8 +235,9 @@ function pmMethodeEcart(D) {
     `<details class="mp-det"><summary>Comment ça marche</summary><ul class="el-regle">` +
     `<li><b>Note de l'équipe</b> : buts marqués par match moins buts encaissés par match, sur la saison.</li>` +
     `<li><b>Le match</b> : on compare les deux notes, et on regarde s'il y a beaucoup de buts dans le championnat.</li>` +
-    `<li><b>Chaque marché a son réglage</b> : son pourcentage est corrigé d'après les vrais matchs. Il faut ${ptPct(P.chance_min)} ou plus après réglage.</li>` +
-    `<li><b>Un pari par match</b>, cote ${fr(P.cote_min)} ou plus, enregistré avant le match.</li>` +
+    `<li><b>Trois marchés seulement</b> : ${Object.keys(P.marches || {}).map((m) => ptE((D.libelles || {})[m] || m)).join(" ; ")}. Ce sont les plus réguliers sur 4 saisons passées.</li>` +
+    `<li><b>La règle</b> : ${ptPct(P.chance_min)} de chances ou plus, et une cote de ${fr(P.cote_min)} à ${fr(P.cote_max)}.</li>` +
+    `<li><b>Un pari par match</b>, enregistré avant le match.</li>` +
     Object.entries(A.sans_pari || {}).map(([r, k]) => `<li>${ptE(r)} : ${ptE(k)} match${k > 1 ? "s" : ""} sans pari.</li>`).join("") + `</ul></details>`;
   return `<div class="mp-verdict${n ? " mp-ok" : ""}"><b class="mp-gros">${n ? `${n} pronostic${n > 1 ? "s" : ""} à venir` : "Aucun pronostic pour l'instant"}</b>${intro}</div>`;
 }
