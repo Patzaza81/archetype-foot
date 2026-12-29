@@ -53,9 +53,9 @@ COTES = {"double_chance": {"1N": 1.30, "N2": 1.60}, "over_under_1.5": {"plus": 1
 
 def test_propre_pronostic_le_plus_sur_et_explique():
     p = R.evaluer(_x(COTES), F, P, PM)["pari"]
-    q = {m: R.chance(P, m, 1.5, 2.7) for m in ("1N", "total_plus_1.5")}
+    q = {m: R.reelle(P, m, R.chance(P, m, 1.5, 2.7)) for m in ("1N", "total_plus_1.5")}
     assert p["marche"] == max(q, key=q.get) and p["source"] == "Écart de force"
-    assert len(p["explication"]) == 5 and "Rec" in p["explication"][0]
+    assert len(p["explication"]) == 6 and "Rec" in p["explication"][0]
 
 
 @pytest.mark.parametrize("x, f, raison", [
@@ -72,7 +72,17 @@ def test_explication_montre_seulement_le_vrai_calcul():
     assert e[0] == "Note de Rec : marque 2,00, encaisse 0,80 par match, soit +1,20."
     assert e[1] == "Note de Dep : marque 0,90, encaisse 1,20 par match, soit −0,30."
     assert e[2] == "Écart : 1,50 pour Rec. Buts dans ce championnat : 2,70 par match."
-    assert f"environ {round(p['chance'] * 100)} fois sur 100" in e[3] and "meme_lieu" not in p
+    assert f"environ {round(p['chance_brute'] * 100)} fois sur 100" in e[3] and f"{round(p['chance'] * 100)} fois sur 100" in e[4] and "meme_lieu" not in p
+
+
+def test_reglage_propre_a_chaque_marche():
+    assert set(P["reglage"]) <= set(P["courbes"])
+    for m in P["reglage"]:
+        s = R.seuil(P, m)
+        assert R.reelle(P, m, s) == pytest.approx(P["chance_min"])
+        assert R.reelle(P, m, s + 0.01) > P["chance_min"] > R.reelle(P, m, s - 0.01)      # plus annoncé = plus réel
+    assert len({round(R.seuil(P, m), 3) for m in P["reglage"]}) > 10                       # les marchés n'ont pas le même seuil
+    assert R.reelle(P, "1N", 0.49) is None and R.reelle(P, "inconnu", 0.8) is None and R.reelle(P, "1N", None) is None
 
 
 def test_tous_les_matchs_au_journal_puis_regles(tmp_path):

@@ -6,7 +6,7 @@ Pour chaque marché, ces deux mesures donnent une chance de réussite (`parametr
 équipes n'entre pas (Patrick, 29/12/2026 : testé, il dit la même chose que la note).
 
 Le moteur analyse TOUS les matchs du flux et produit SES PROPRES pronostics (Patrick, 29/12/2026) : aucun pari d'un autre moteur n'est lu.
-Un pari par match : le marché à la plus forte chance, si elle atteint `chance_min`, coté 1,26 ou plus sur BetPawa. Sinon le match est gardé au
+Le pourcentage est ensuite réglé marché par marché sur les matchs réels (`reelle`). Un pari par match : la plus forte chance réglée, si elle atteint `chance_min`, coté 1,26 ou plus sur BetPawa. Sinon le match est gardé au
 journal avec la raison. Chaque pari porte son explication en mots simples. Marchés écartés par Patrick le 20/12 exclus. Hors tickets."""
 from __future__ import annotations
 
@@ -60,12 +60,27 @@ def mesures(x: dict[str, Any], totaux: dict[str, Any]) -> dict[str, float] | Non
             "dom_marque": a["buts_marques"], "dom_encaisse": a["buts_encaisses"], "ext_marque": b["buts_marques"], "ext_encaisse": b["buts_encaisses"]}
 
 
+def reelle(P: dict[str, Any], marche: str, q: float | None) -> float | None:
+    """Le pourcentage RÉGLÉ du marché (Patrick, 29/12/2026 : « tous les marchés ne se valent pas ») : ce que valent vraiment `q` % annoncés sur ce
+    marché, appris sur les matchs terminés cotés 1,26 ou plus chez BetPawa. None sous 50 % annoncés : pas réglé."""
+    r = P["reglage"].get(marche)
+    if q is None or r is None or q < 0.5:
+        return None
+    return 1 / (1 + math.exp(-(r[0] + r[1] * math.log(q / (1 - q)))))
+
+
+def seuil(P: dict[str, Any], marche: str) -> float:
+    """Pourcentage annoncé qu'il faut sur ce marché pour que le pourcentage réglé atteigne `chance_min`."""
+    a, b = P["reglage"][marche]
+    return 1 / (1 + math.exp(-(math.log(P["chance_min"] / (1 - P["chance_min"])) - a) / b))
+
+
 def _n(v: float, signe: bool = False) -> str:
     t = f"{abs(v):.2f}".replace(".", ",")
     return t if not signe else ("0,00" if t == "0,00" else ("+" if v > 0 else "−") + t)
 
 
-def explication(libelle: str, q: float, dom: str, ext: str, f: dict[str, float], cote_min: float) -> list[str]:
+def explication(libelle: str, q: float, r: float, dom: str, ext: str, f: dict[str, float], cote_min: float) -> list[str]:
     """Le VRAI calcul du pari, et rien d'autre (Patrick, 29/12/2026) : les deux notes, l'écart, les buts du championnat, la chance, le choix."""
     e = f["ecart"]
     pour = f" pour {dom if e > 0 else ext}" if _n(e) != "0,00" else ""
@@ -73,6 +88,7 @@ def explication(libelle: str, q: float, dom: str, ext: str, f: dict[str, float],
             f"Note de {ext} : marque {_n(f['ext_marque'])}, encaisse {_n(f['ext_encaisse'])} par match, soit {_n(f['note_ext'], True)}.",
             f"Écart : {_n(e)}{pour}. Buts dans ce championnat : {_n(f['championnat'])} par match.",
             f"D'après la saison 2025-26, avec cet écart et ce championnat, « {libelle} » passe environ {round(q * 100)} fois sur 100.",
+            f"Réglage de ce marché, d'après les vrais matchs cotés {_n(cote_min)} ou plus : {round(r * 100)} fois sur 100.",
             f"C'est le plus fort des paris cotés {_n(cote_min)} ou plus sur ce match."]
 
 
@@ -91,10 +107,11 @@ def evaluer(x: dict[str, Any], f: dict[str, float] | None, P: dict[str, Any], PM
             continue
         cotes += 1
         q = chance(P, mk, f["ecart"], f["championnat"])
-        if q < P["chance_min"]:
+        r = reelle(P, mk, q)
+        if r is None or r < P["chance_min"]:
             continue
         lib = MK.libelle(mk, dom, ext)
-        L.append({"marche": mk, "libelle": lib, "famille": MK.famille(mk), "cote": c, "source": SOURCE, "chance": round(q, 4),
-                  "explication": explication(lib, q, dom, ext, f, P["cote_min"])})
+        L.append({"marche": mk, "libelle": lib, "famille": MK.famille(mk), "cote": c, "source": SOURCE, "chance": round(r, 4), "chance_brute": round(q, 4),
+                  "explication": explication(lib, q, r, dom, ext, f, P["cote_min"])})
     L.sort(key=lambda p: (-p["chance"], p["marche"]))
     return {"pari": L[0] if L else None, "autres": L[1:3], "raison": None if L else (PAS_SUR if cotes else PAS_DE_COTE)}
