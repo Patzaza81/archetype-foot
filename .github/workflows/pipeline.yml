@@ -125,11 +125,12 @@ jobs:
 
       - name: Produire les pronostics V3 en production parallèle
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
-        run: python moteur_v3_pipeline.py
+        # 29/12/2026 (Patrick) : V3 débranché dans config/moteurs_desactives.json ; retirer sa ligne le relance.
+        run: if python -m megapower.actifs v3; then python moteur_v3_pipeline.py; fi
 
       - name: Comparer V2.6.10 et V3 et publier le diagnostic
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.panier_id == '')
-        run: python comparateur_moteurs.py
+        run: if python -m megapower.actifs v3; then python comparateur_moteurs.py; fi
 
       # REMPLACEMENT 03/11/2026 (ordre de Patrick) : le moteur Europe est refait sur la méthode Gamma avec trois échantillons (20 % saison européenne passée,
       # 30 % championnat en cours, 50 % Europe en cours), forces en présence et enjeu réel. Autonome, hors tickets, journal gelé (data/europe_gamma/).
