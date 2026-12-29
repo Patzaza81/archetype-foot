@@ -68,9 +68,9 @@ def test_sans_pari_la_raison_est_donnee(x, f, raison):
 
 @pytest.mark.parametrize("mk, attendu", [
     ("1N", "Seule une défaite de A fait perdre ce pari."), ("total_plus_1.5", "On attend environ 2,4 buts dans le match, il en faut 2 pour gagner."),
-    ("ext_moins_2.5", "On attend environ 0,9 but pour B, il en faut 3 pour perdre."), ("dom_plus_0.5", "On attend environ 1,6 but pour A, il en faut 1 pour gagner.")])
+    ("ext_moins_2.5", "On attend environ 0,8 but pour B, il en faut 3 pour perdre."), ("dom_plus_0.5", "On attend environ 1,6 but pour A, il en faut 1 pour gagner.")])
 def test_constat(mk, attendu):
-    assert R.constat(mk, "A", "B", {**F, "ext_encaisse": 1.2, "ext_marque": 0.9}) == attendu
+    assert R.constat(mk, "A", "B", {**F, "ext_marque": 0.8}) == attendu
 
 
 def test_tous_les_matchs_au_journal_puis_regles(tmp_path):
