@@ -155,3 +155,11 @@ def test_reconstitution_une_seule_fois(tmp_path):
     assert S.reconstituer(*a) == 1
     with pytest.raises(SystemExit):
         S.reconstituer(*a)
+
+
+def test_un_taux_est_toujours_montre_avec_son_nombre_et_sa_periode():
+    P, etude = R.charger(), json.loads((R.RACINE / "etudes" / "distributeur_2026_12" / "resultats.json").read_text(encoding="utf-8"))["specialistes"]
+    T = {(t["source"], t["marche"]): [t["periodes"][0][0], t["periodes"][1][1]] for t in etude}
+    assert all(s["saisons"] == T[(s["source"], s["marche"])] for s in P["specialistes"])
+    publies = json.loads((R.RACINE / "site" / "donnees" / "pronostics.json").read_text(encoding="utf-8"))["paris"]
+    assert all(len(p["histoire"]) == 4 for p in publies if not p.get("reserve"))

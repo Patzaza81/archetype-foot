@@ -151,7 +151,8 @@ def _lire_json(chemin: Path) -> dict[str, Any]:
 
 
 def _histoire(P: dict[str, Any]) -> dict[tuple[str, str], list[int]]:
-    return {(s["source"], s["marche"]): s["histoire"] for s in P["specialistes"]}
+    """(source, marché) -> [réussis, paris, première saison, dernière saison] : un taux n'est jamais montré sans son nombre ni sa période."""
+    return {(s["source"], s["marche"]): [*s["histoire"], *s["saisons"]] for s in P["specialistes"]}
 
 
 def fiche(l: dict[str, Any], x: dict[str, Any] | None, H: dict, classements: dict, absents: dict) -> dict[str, Any]:

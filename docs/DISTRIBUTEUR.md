@@ -24,8 +24,21 @@ de toute la période, il n'a donc pas de saisons vierges.
 - Vrais paris gelés des quatre sources réunis avec la même règle, 25/11 au 28/12/2026 : 382 sur 506, 75,5 %, solde −0,3 pour 100
   (`data/distribution/avant_ouverture.json`, réunis après coup, jamais publiés ensemble).
 
-**Ce que ces chiffres permettent de dire** : la réussite est stable, autour de 73 à 75 %. **Ce qu'ils interdisent de dire** : que suivre tous les
+**Ce que ces chiffres permettent de dire** : réussite entre 72,6 et 73,7 % sur chacune des quatre saisons 2017-2020, 75,5 % sur les vrais paris gelés d'un seul mois. **Ce qu'ils interdisent de dire** : que suivre tous les
 paris fait gagner de l'argent. Les pages ne doivent jamais le promettre.
+
+## Principe et contrôles (30/12/2026)
+Critère : la fiabilité. L'ordre des spécialistes ne lit ni cote ni gain ; la cote sert seulement de minimum (point 2) et d'information.
+Le parieur décide seul de jouer, de sa mise et de ses combinaisons. Un taux est toujours montré avec son nombre de paris et sa période.
+Script : `etudes/distributeur_2026_12/controle_fiabilite.py`.
+- Règlement : la même fonction (`moteur_moteurs.marches.gagne`) redonne les 71 264 paris anciens et les 506 paris gelés, aucun écart.
+- Matchs 2017-2020 avec plusieurs paris possibles (2 200) : le choisi 74,5 %, le moins bien classé 72,3 %, la plus grosse cote 72,4 %.
+  Le classement a été établi en partie sur ces saisons. Appris avant 2017 seulement : 91 matchs, trop peu pour conclure.
+  Vrais paris gelés : 51 matchs, choisi 38, plus grosse cote 39 : pas de différence visible.
+- Comparabilité : le moins de 3,5 buts fait 52 % des paris gelés contre 29 % en 2017-2020. Avec le mélange de marchés d'aujourd'hui, les anciennes
+  saisons donnent 72,8 %. Les paris gelés couvrent 94 compétitions, dont beaucoup sont absentes des anciennes saisons.
+- Cote minimale : elle écarte des paris fiables. Élites, victoire à domicile sous 1,26 : 1 287 sur 1 499 (85,9 %), saisons 2005-2006 à 2020-2021 ;
+  vrais paris gelés 18 sur 23. La changer = décision de Patrick.
 
 ## Fichiers
 | Fichier | Contenu |
