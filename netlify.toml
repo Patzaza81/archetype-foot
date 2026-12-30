@@ -1,17 +1,135 @@
+# Site du parieur : seul le dossier site/ est servi. Le code, les moteurs, les études et les journaux ne sont plus publiés (30/12/2026).
 [build]
-  # Site statique : aucune étape de build (ancienne validation BetPawa des tickets supprimée le 15/12/2026).
   command = "echo Site statique : aucune etape de build"
-  publish = "."
+  publish = "site"
 
+# Comptes, abonnements (/api) et anciennes pages des moteurs réservées à l'administrateur (/atelier). Voir docs/COMPTES.md.
 [functions]
   directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = [
+    "netlify/atelier.json", "config/commercial.json", "data/distribution/abonnes.json",
+    "*.html", "*.js", "*.css",
+    "controle_saisons.json",
+    "data/accueil/tickets_accueil.json",
+    "data/audit_status.json",
+    "data/audit_telemetry.json",
+    "data/classements_matchs.json",
+    "data/controles/contrat_moteur.json",
+    "data/controles/football_data.json",
+    "data/corners_cartons.json",
+    "data/derniers_onglets.json",
+    "data/ecart/pronostics.json",
+    "data/elites/pronostics.json",
+    "data/europe_gamma/pronostics.json",
+    "data/gemini_pronostics/pronostics.json",
+    "data/meilleures_selections/classement.json",
+    "data/moteurs/pronostics.json",
+    "data/pat_selection/btts/pronostics.json",
+    "data/pat_selection/buts/pronostics.json",
+    "data/pat_selection/classement/pronostics.json",
+    "data/pat_selection/points/pronostics.json",
+    "data/pat_selection/robustes/pronostics.json",
+    "data/renseignements/analyse_contextuelle.json",
+    "data/renseignements/fotmob/page.json",
+    "data/scenarios/pronostics.json",
+    "data/selections/page_selections.json",
+    "data/selector/bilan.json",
+    "data/selector/modele.json",
+    "data/sigma/pronostics.json",
+    "data/sigma_europe/pronostics.json",
+    "data/tickets_note/page.json",
+    "data/trident/pronostics.json",
+    "data/verif_pronostics/page_verif.json",
+    "etat_systeme.json",
+    "journal.json",
+    "data/selector/classements/*.json",
+  ]
 
-# ANTI-CACHE GLOBAL : le navigateur et le CDN doivent toujours revalider
-# les fichiers du site après chaque déploiement.
 [[headers]]
   for = "/*"
   [headers.values]
-    Cache-Control = "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
-    Netlify-CDN-Cache-Control = "no-store"
-    Pragma = "no-cache"
-    Expires = "0"
+    Cache-Control = "no-cache"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+# Anciennes adresses : elles mènent à l'atelier, qui demande le mot de passe administrateur.
+[[redirects]]
+  from = "/corners_cartons.html"
+  to = "/atelier/corners_cartons.html"
+  status = 302
+[[redirects]]
+  from = "/journal.html"
+  to = "/atelier/journal.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_ecart.html"
+  to = "/atelier/pronostics_ecart.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_elites.html"
+  to = "/atelier/pronostics_elites.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_europe.html"
+  to = "/atelier/pronostics_europe.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_gemini.html"
+  to = "/atelier/pronostics_gemini.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_moteurs.html"
+  to = "/atelier/pronostics_moteurs.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_pat.html"
+  to = "/atelier/pronostics_pat.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_scenarios.html"
+  to = "/atelier/pronostics_scenarios.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_selections.html"
+  to = "/atelier/pronostics_selections.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_sigma.html"
+  to = "/atelier/pronostics_sigma.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_trident.html"
+  to = "/atelier/pronostics_trident.html"
+  status = 302
+[[redirects]]
+  from = "/pronostics_verif.html"
+  to = "/atelier/pronostics_verif.html"
+  status = 302
+[[redirects]]
+  from = "/selector.html"
+  to = "/atelier/selector.html"
+  status = 302
+[[redirects]]
+  from = "/systeme.html"
+  to = "/atelier/systeme.html"
+  status = 302
+[[redirects]]
+  from = "/tickets.html"
+  to = "/atelier/tickets.html"
+  status = 302
+[[redirects]]
+  from = "/compte.html"
+  to = "/#compte"
+  status = 302
+[[redirects]]
+  from = "/inscription.html"
+  to = "/#compte"
+  status = 302
+[[redirects]]
+  from = "/abonnement.html"
+  to = "/#compte"
+  status = 302
