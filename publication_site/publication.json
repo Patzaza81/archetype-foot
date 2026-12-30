@@ -1,0 +1,51 @@
+{
+ "description": "Ce que l'hébergement publie en plus des pages et de ce qu'elles citent en toutes lettres. Chaque entrée a sa raison. Voir publication_site/README.md.",
+ "fichiers_toujours": [
+  {
+   "chemin": "_headers",
+   "raison": "règles anti-cache lues par Netlify et Cloudflare à la racine du dossier publié"
+  }
+ ],
+ "motifs_dynamiques": [
+  {
+   "motif": "data/selector/classements/*.json",
+   "raison": "af-selector.js : DOSSIER + \"classements/\" + jour + \".json\" (jours passés et à venir)"
+  },
+  {
+   "motif": "data/selector/bilan.json",
+   "raison": "af-selector.js : DOSSIER + \"bilan.json\""
+  },
+  {
+   "motif": "data/selector/modele.json",
+   "raison": "af-selector.js : DOSSIER + \"modele.json\""
+  }
+ ],
+ "jamais_publies": [
+  {
+   "motif": ".github/*",
+   "raison": "workflows"
+  },
+  {
+   "motif": "*.py",
+   "raison": "code Python des moteurs, jamais chargé par une page"
+  },
+  {
+   "motif": "data/archive_test/*",
+   "raison": "archive de test (anti-fuite)"
+  },
+  {
+   "motif": "historique_pronostics/*",
+   "raison": "historique complet, jamais chargé par une page"
+  }
+ ],
+ "references_relatives_connues": [
+  {
+   "reference": "bilan.json",
+   "raison": "af-selector.js : DOSSIER + \"bilan.json\" (DOSSIER = \"data/selector/\"), couvert par motifs_dynamiques"
+  },
+  {
+   "reference": "modele.json",
+   "raison": "af-selector.js : DOSSIER + \"modele.json\", couvert par motifs_dynamiques"
+  }
+ ]
+}
