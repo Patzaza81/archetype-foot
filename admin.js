@@ -8,64 +8,12 @@
 // appartient à l'audit passif de l'ancien modèle, déjà figé depuis le
 // 21/09/2026 (plus alimenté) -- hors périmètre de ce nettoyage.
 //
-// AUTHENTIFICATION -- LIMITE CONNUE, À GARDER EN TÊTE : cette vérification
-// est côté client uniquement (pas de backend sur un hébergement statique).
-// Elle empêche un visiteur occasionnel de tomber sur cette page par
-// hasard, PAS un accès délibéré : le mot de passe est visible en clair
-// dans ce fichier (donc dans le dépôt GitHub public), et les fichiers
-// JSON eux-mêmes (data/, config/) restent atteignables directement par
-// leur URL, gate ou pas. Une vraie protection nécessiterait une couche
-// serveur (ex. protection par mot de passe côté hébergeur, fonction
-// serverless) -- hors périmètre de ce chantier, signalé tel quel.
+// Cette page affiche uniquement des indicateurs techniques déjà publics dans le dépôt.
+// Elle ne contient aucune authentification : une protection côté navigateur serait
+// contournable et ne protégerait pas les fichiers JSON servis directement.
 
 (function () {
   "use strict";
-
-  const CLE_SESSION = "admin_auth";
-  const UTILISATEUR_ATTENDU = "admin";
-  const MOT_DE_PASSE_ATTENDU = "Patricia@2010";
-
-  function estAuthentifie() {
-    return sessionStorage.getItem(CLE_SESSION) === "true";
-  }
-
-  function afficheConnexion() {
-    document.getElementById("admin-login-overlay").hidden = false;
-    document.getElementById("admin-main").hidden = true;
-  }
-
-  function afficheTableauDeBord() {
-    document.getElementById("admin-login-overlay").hidden = true;
-    document.getElementById("admin-main").hidden = false;
-    chargeEtAffiche();
-  }
-
-  function installeAuthentification() {
-    const formulaire = document.getElementById("admin-login-form");
-    const erreur = document.getElementById("admin-login-erreur");
-
-    formulaire.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const utilisateur = document.getElementById("admin-user").value;
-      const motDePasse = document.getElementById("admin-pass").value;
-      if (utilisateur === UTILISATEUR_ATTENDU && motDePasse === MOT_DE_PASSE_ATTENDU) {
-        sessionStorage.setItem(CLE_SESSION, "true");
-        erreur.hidden = true;
-        formulaire.reset();
-        afficheTableauDeBord();
-      } else {
-        erreur.hidden = false;
-      }
-    });
-
-    document.getElementById("admin-logout").addEventListener("click", function () {
-      sessionStorage.removeItem(CLE_SESSION);
-      afficheConnexion();
-    });
-
-    if (estAuthentifie()) afficheTableauDeBord();
-    else afficheConnexion();
-  }
 
   // -------------------------------------------------------------------
   // Utilitaires de formatage/échappement (mêmes conventions que systeme.js)
@@ -291,6 +239,6 @@
     });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installeAuthentification);
-  else installeAuthentification();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chargeEtAffiche);
+  else chargeEtAffiche();
 })();
