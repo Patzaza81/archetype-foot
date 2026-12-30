@@ -210,6 +210,7 @@ def test_doublons_vus_et_page_refusee(tmp_path):
     assert not (tmp_path / "s").exists()
 
 
+@pytest.mark.donnees_du_jour
 def test_rien_en_double_dans_ce_qui_est_publie():
     d = R.RACINE / "data" / "distribution"
     assert R.doublons([l for l in S.effectifs(S.lire(d)).values() if l["type"] == "pari"]) == []
