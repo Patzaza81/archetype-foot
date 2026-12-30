@@ -22,6 +22,7 @@ function monde(plus = {}) {
   return w;
 }
 const T = "6 99 12 34 56", M = "ballon-rond-7";
+const AUTRE = "autre-chose-9";   // valeur inventée pour les essais
 const inscrit = async (w) => { assert.equal((await w.appel("POST", "/inscription", { telephone: T, mot_de_passe: M })).s, 200); return w; };
 
 test("numéros de téléphone", () => {
@@ -38,7 +39,7 @@ test("inscription, cookie protégé, session, déconnexion", async () => {
 });
 test("doublon, mots de passe faibles", async () => {
   const w = await inscrit(monde());
-  assert.equal((await w.appel("POST", "/inscription", { telephone: "+237699123456", mot_de_passe: "autre-chose-9" })).s, 409);
+  assert.equal((await w.appel("POST", "/inscription", { telephone: "+237699123456", mot_de_passe: AUTRE })).s, 409);
   for (const m of ["court", "aaaaaaaa", "12345678", "677000000", 5]) assert.equal((await w.appel("POST", "/inscription", { telephone: "677000000", mot_de_passe: m })).s, 400);
 });
 test("connexion : même réponse pour un compte inconnu, blocage puis reprise", async () => {
@@ -87,7 +88,7 @@ test("administrateur : fermé sans mot de passe solide, et changer le mot de pas
   for (const a of ["", "court"]) assert.equal((await monde({ adminMotDePasse: a }).appel("POST", "/admin/connexion", { mot_de_passe: a })).s, 503);
   const w = monde(); assert.equal((await w.appel("POST", "/admin/connexion", { mot_de_passe: "faux" })).s, 401);
   await w.appel("POST", "/admin/connexion", { mot_de_passe: ADMIN }); assert.equal((await w.appel("GET", "/admin/clients")).s, 200);
-  w.adminMotDePasse = "un-autre-mot-de-passe"; assert.equal((await w.appel("GET", "/admin/clients")).s, 401);
+  w.adminMotDePasse = ADMIN + AUTRE; assert.equal((await w.appel("GET", "/admin/clients")).s, 401);
 });
 test("mot de passe changé ou remis à zéro : les autres appareils sont déconnectés", async () => {
   const w = await inscrit(monde()), ancien = { ...w.jar };
