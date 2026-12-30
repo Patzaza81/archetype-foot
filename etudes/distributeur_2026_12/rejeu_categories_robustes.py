@@ -1,11 +1,11 @@
 """Rejeu chronologique : Catégories (3 marchés) et Robustes, avec le code de production, matchs passés seulement."""
 import sys,pickle,time,os,json
-RACINE=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')); sys.path.insert(0,RACINE); os.chdir(RACINE); D=os.environ['AUDIT_DONNEES']
+RACINE=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')); sys.path.insert(0,RACINE); os.chdir(RACINE); DONNEES=os.environ['AUDIT_DONNEES']
 import numpy as np, verif_categories as VC
 from collections import defaultdict
 from pat_selection import matrice as M, robuste as R, classement as CL
 part,nb=int(sys.argv[1]),int(sys.argv[2])
-B=pickle.load(open(os.path.join(D,'base.pkl'),'rb'))
+B=pickle.load(open(os.path.join(DONNEES,'base.pkl'),'rb'))
 Z=VC.charger(); P=M.charger(variante='robustes'); Pb,Pp=R.cas(P,'buts'),R.cas(P,'points'); Pc=R.cas(P,P['avance_classement'])
 H=M.Historique(M.lire_base(),P['n_min'])
 CATS={'total_moins_3.5':('over_under_3.5','moins'),'total_plus_1.5':('over_under_1.5','plus'),'1N&total_moins_4.5':('dc_total_4.5','1N|moins')}
@@ -71,4 +71,4 @@ for i,m in enumerate(B):
     if 'total_plus_1.5' in prises: rob['total_plus_1.5']=prises['total_plus_1.5']; rob.pop('plus15',None)
     for k,co in rob.items(): out.append(('Robustes',i,k,co,bool(G[k](h,a) if k in G else M.gagne(k,h,a))))
     if i%9000<nb: print(i,m['jour'],len(out),round(time.time()-t),flush=True)
-pickle.dump(out,open(os.path.join(D,f'p_cr{part}.pkl'),'wb')); print('fini',len(out),round(time.time()-t))
+pickle.dump(out,open(os.path.join(DONNEES,f'p_cr{part}.pkl'),'wb')); print('fini',len(out),round(time.time()-t))

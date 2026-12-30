@@ -16,7 +16,7 @@ SIG, CAT, ELI = "Sigma", "Analyse Verdict – onglet Catégories", "Élites"
 def match(mid="m1", dom=((2, 0),) * 6, ext=((0, 1),) * 6, ko=KO, **plus):
     def L(scores, domicile):
         return [{"date": f"2026-10-{i + 1:02d}", "adversaire": f"A{i}", "domicile": domicile, "buts_marques": m, "buts_encaisses": e, "saison": "2627"} for i, (m, e) in enumerate(scores)]
-    return {"match_id": mid, "date": ko[:10], "heure_cameroun": "18:00", "coup_d_envoi_utc": ko, "competition": "Test : D1", "domicile": "Alpha", "exterieur": "Beta",
+    return {"match_id": mid, "date": ko[:10], "heure_cameroun": "18:00", "coup_d_envoi_utc": ko, "competition": "Test : D1", "domicile": "Alpha" if mid == "m1" else f"Alpha {mid}", "exterieur": "Beta",
             "equipe_dom": {"matchs": L(dom, True)}, "equipe_ext": {"matchs": L(ext, False)}, **plus}
 
 
@@ -32,9 +32,10 @@ def commercial(tmp, acces="ouvert", gratuits=1):
 
 # ------------------------------------------------ règle
 def test_liste_fixe_sans_marche_ecarte_ni_doublon():
-    k = [(s["source"], s["marche"]) for s in P["specialistes"]]
-    assert len(k) == len(set(k)) and {s for s, _ in k} == set(S.SOURCES)
-    assert not any(R.exclu(m, P) for _, m in k)
+    k = [(s["source"], s["marche"], "cote_max_exclue" in s) for s in P["specialistes"]]
+    assert len(k) == len(set(k)) and {s for s, _, _ in k} == set(S.SOURCES)
+    assert not any(R.exclu(m, P) for _, m, _ in k)
+    assert [s["marche"] for s in P["specialistes"] if "cote_min" in s] == ["1"]        # seule la victoire à domicile d'Élites échappe à la cote minimale
     assert all(g / n > P["reussite_min"] for g, n in (s["histoire"] for s in P["specialistes"]))
 
 
@@ -53,7 +54,9 @@ def test_un_seul_pari_le_mieux_classe():
 @pytest.mark.parametrize("p,garde", [
     (pari(cote=1.26), True), (pari(CAT, "total_plus_1.5", 1.24), True), (pari(ELI, "1N", 1.27), True),
     (pari(cote=1.25), False), (pari(cote=None), False), (pari(SIG, "12", 1.3), False), (pari(SIG, "hcp_ext_+1.5", 1.3), False), (pari("Trident – palier Fort"), False),
-    (pari(CAT, "1N&total_moins_4.5", 1.3), False)])
+    (pari(CAT, "1N&total_moins_4.5", 1.3), False),
+    (pari(ELI, "1", 1.03), True), (pari(ELI, "1", 1.25), True), (pari(ELI, "1", 1.26), True), (pari(ELI, "1N", 1.25), False), (pari(SIG, "1", 1.25), False),
+    (pari(CAT, "1", 1.2), False), (pari(ELI, "1N&total_moins_4.5", 1.2), False), (pari(ELI, "1", None), False)])
 def test_admission(p, garde):
     assert bool(R.candidats([p], P)) is garde
 
@@ -71,11 +74,12 @@ def test_pari_refuse_laisse_la_place_au_suivant():
 
 
 def test_suspension_seulement_si_prouvee():
-    r = lambda g, n: [{"source": SIG, "marche": "N2", "gagne": i < g} for i in range(n)]
+    r = lambda g, n: [{"source": SIG, "marche": "N2", "cote": 1.3, "gagne": i < g} for i in range(n)]
     assert R.suspendus(r(2, 6), P) == set()                       # mauvaise série courte
-    assert R.suspendus(r(100, 200), P) == {(SIG, "N2")}
+    n2 = R.specialiste(pari(SIG, "N2", 1.3), P)
+    assert R.suspendus(r(100, 200), P) == {n2}
     assert R.suspendus(r(150, 200), P) == set()
-    assert R.candidats([pari(SIG, "N2", 1.3)], P, {(SIG, "N2")}) == {}
+    assert R.candidats([pari(SIG, "N2", 1.3)], P, {n2}) == {}
 
 
 # ------------------------------------------------ journal
@@ -155,3 +159,59 @@ def test_reconstitution_une_seule_fois(tmp_path):
     assert S.reconstituer(*a) == 1
     with pytest.raises(SystemExit):
         S.reconstituer(*a)
+
+
+def test_un_taux_est_toujours_montre_avec_son_nombre_et_sa_periode():
+    P, etude = R.charger(), json.loads((R.RACINE / "etudes" / "distributeur_2026_12" / "resultats.json").read_text(encoding="utf-8"))["specialistes"]
+    T = {(t["source"], t["marche"]): [t["periodes"][0][0], t["periodes"][1][1]] for t in etude}
+    assert all(s["saisons"] == T[(s["source"], s["marche"])] for s in P["specialistes"])
+    publies = json.loads((R.RACINE / "site" / "donnees" / "pronostics.json").read_text(encoding="utf-8"))["paris"]
+    assert all(len(p["histoire"]) == 4 for p in publies if not p.get("reserve"))
+
+
+# ------------------------------------------------ Élites sous 1,26 et doublons (Patrick, 30/12/2026)
+def test_elites_sous_la_cote_minimale_jugee_a_part():
+    bas, haut = R.specialiste(pari(ELI, "1", 1.12), P), R.specialiste(pari(ELI, "1", 1.3), P)
+    assert bas != haut and P["specialistes"][bas]["histoire"] != P["specialistes"][haut]["histoire"]
+    perdus = [{"source": ELI, "marche": "1", "cote": 1.12, "gagne": i < 100} for i in range(200)]
+    assert R.suspendus(perdus, P) == {bas}                        # la tranche basse suspendue ne touche pas l'autre
+
+
+def test_elites_garde_les_autres_controles():
+    C = R.candidats([pari(ELI, "1", 1.12)], P)["m1"]
+    assert R.choisir(match(), C, P)["cote"] == 1.12
+    assert R.choisir(match(dom=((2, 0),) * 3), C, P) is None                           # moins de 4 matchs
+    assert R.choisir(match(ext=((1, 0),) * 6), C, P) is None                           # l'équipe qui se déplace ne perd pas
+
+
+def test_elites_et_sigma_meme_victoire_un_seul_pari(tmp_path):
+    S.geler({"m1": match()}, [pari(SIG, "1", 1.27), pari(ELI, "1", 1.2), pari(CAT, "total_moins_3.5", 1.3)], P, T0, tmp_path / "j")
+    S.publier({"m1": match()}, P, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path))
+    L = json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"]
+    assert len(L) == 1 and L[0]["cote"] == 1.2 and L[0]["histoire"] == [1287, 1499, 2005, 2020]
+
+
+def test_meme_rencontre_sous_deux_identifiants(tmp_path):
+    A = {"m1": match("m1"), "m9": match("m9", domicile="ALPHA ")}
+    assert S.geler(A, [pari(mid="m1"), pari(mid="m9")], P, T0, tmp_path) == 1
+    assert S.geler(A, [pari(mid="m1"), pari(mid="m9")], P, T0 + timedelta(hours=1), tmp_path) == 0
+
+
+def test_doublons_vus_et_page_refusee(tmp_path):
+    l = {"match_id": "a", "coup_d_envoi_utc": KO, "domicile": "Alpha", "exterieur": "Beta"}
+    assert R.doublons([l, {**l, "match_id": "b", "domicile": "alpha"}]) and R.doublons([l, l])
+    assert R.doublons([{**l, "domicile": "Atlético"}, {**l, "match_id": "b", "domicile": "Atletico"}])
+    assert not R.doublons([l]) and not R.doublons([l, {**l, "match_id": "b", "exterieur": "Gamma"}])
+    assert not R.doublons([l, {**l, "match_id": "b", "domicile": "Beta", "exterieur": "Alpha"}]) and not R.doublons([l, {**l, "match_id": "b", "coup_d_envoi_utc": "2027-01-02T17:00:00Z"}])
+    c = S.pari(match(), R.choisir(match(), R.candidats([pari()], P)["m1"], P), T0)
+    S.ajouter([c, {**c, "match_id": "m9"}], T0, tmp_path / "j")
+    with pytest.raises(ValueError, match="deux fois"):
+        S.publier({}, P, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path))
+    assert not (tmp_path / "s").exists()
+
+
+@pytest.mark.donnees_du_jour
+def test_rien_en_double_dans_ce_qui_est_publie():
+    d = R.RACINE / "data" / "distribution"
+    assert R.doublons([l for l in S.effectifs(S.lire(d)).values() if l["type"] == "pari"]) == []
+    assert R.doublons(json.loads((d / "avant_ouverture.json").read_text(encoding="utf-8"))["paris"]) == []
