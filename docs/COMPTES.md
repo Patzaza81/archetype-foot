@@ -29,6 +29,9 @@ encaissé ni validé automatiquement : cela demande un contrat avec un prestatai
 ## Limites connues
 La page Journal de l'atelier n'affiche pas l'observatoire (`journal_intelligence.json`, 47 Mo). Les pages V3 et Panier ne sont plus servies.
 
+## Contrôle après une mise en ligne
+`/api/etat` doit répondre `stockage`, `pronostics` et `administration` à `true`.
+
 ## Tests
 `npm test` (comptes et atelier), `pytest tests/test_site_publie.py`, essai complet en local : `node netlify/tests/local.mjs`.
 

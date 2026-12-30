@@ -114,6 +114,10 @@ test("panne du stockage : message neutre", async () => {
   const w = monde(); w.stockage.lire = async () => { throw new Error("détail interne"); };
   const r = await w.appel("POST", "/connexion", { telephone: T, mot_de_passe: M }); assert.equal(r.s, 500); assert.ok(!JSON.stringify(r.c).includes("interne"));
 });
+test("état du service sans rien révéler", async () => {
+  const w = monde(); assert.deepEqual((await w.appel("GET", "/etat")).c, { stockage: true, pronostics: true, administration: true });
+  w.stockage.lire = async () => { throw new Error("panne"); }; assert.equal((await w.appel("GET", "/etat")).c.stockage, false);
+});
 test("tous les fichiers de l'atelier sont embarqués", async () => {
   const toml = await readFile(new URL("../../netlify.toml", import.meta.url), "utf8"), F = JSON.parse(await readFile(new URL("../atelier.json", import.meta.url), "utf8"));
   for (const f of F) assert.ok(toml.includes(`"${f}"`) || (!f.includes("/") && /\.(html|js|css)$/.test(f)), f);

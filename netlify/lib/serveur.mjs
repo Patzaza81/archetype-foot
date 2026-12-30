@@ -25,6 +25,10 @@ export async function api(req, options) {
   try {
     switch (route) {
       case "GET /moi": { const c = await C.session(jar.af_session); return json({ compte: c ? C.vue(c) : null }); }
+      case "GET /etat": {                                    // contrôle après une mise en ligne : aucune valeur, seulement ce qui répond
+        const essai = async (f) => { try { return !!(await f()); } catch (e) { console.error("etat", e?.message); return false; } };
+        return json({ stockage: await essai(() => C.secret()), pronostics: await essai(() => options.lireFichier("data/distribution/abonnes.json")), administration: C.adminPret() });
+      }
       case "POST /inscription": return entrer(await C.inscrire(await corps(req), options.reseau));
       case "POST /connexion": return entrer(await C.connecter(await corps(req), options.reseau));
       case "POST /deconnexion": await corps(req); return json({ ok: true }, 200, { "Set-Cookie": cookie("af_session", "", 0) });
