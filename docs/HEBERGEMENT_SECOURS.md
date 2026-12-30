@@ -14,3 +14,6 @@ Un nom de domaine personnel peut ensuite être ajouté (Custom domains) sur Clou
 ## Cloudflare Workers (assistant actuel de Cloudflare)
 `wrangler.jsonc` et `.assetsignore` permettent de garder la commande de déploiement par défaut `npx wrangler deploy`.
 Limite : Cloudflare refuse les fichiers de plus de 25 Mo. `data/journal_intelligence.json` (49 Mo) est donc exclu : la page Journal est vide sur le site de secours. `precalcul.json` et `historique_pronostics.json` (non utilisés par les pages) sont aussi exclus.
+
+## Depuis le 30/12/2026
+Le site de secours sert `site/` seulement (`wrangler.jsonc`). `.assetsignore` ne sert plus. Voir `docs/COMPTES.md`.

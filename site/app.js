@@ -1,0 +1,148 @@
+/* Interface du parieur : affiche des pronostics déjà calculés (site/donnees/). Aucun calcul de pronostic ici. */
+(function () {
+  "use strict";
+  var vue = document.getElementById("vue"), racine = document.documentElement, HEURE = "Africa/Douala";
+  var P = null, R = null, O = null, compte = null, service = true, jourChoisi = null, visibles = 30, ouvrir = null;
+  function e(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function fr(n, d) { return Number(n).toFixed(d).replace(".", ",").replace("-", "−"); }
+  function s(n) { return n > 1 ? "s" : ""; }
+  function maj(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function douala(x) { return new Intl.DateTimeFormat("en-CA", { timeZone: HEURE, year: "numeric", month: "2-digit", day: "2-digit" }).format(x); }
+  function heure(k) { return new Date(k).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: HEURE }); }
+  function date(j, o) { return new Date(j + "T12:00:00Z").toLocaleDateString("fr-FR", Object.assign({ timeZone: "UTC" }, o)).replace(/\b1 (?=[a-zéû]{3,})/, "1er "); }
+  function nomJour(j) {
+    var h = Date.now();
+    return j === douala(h) ? "Aujourd'hui" : j === douala(h + 864e5) ? "Demain" : j === douala(h - 864e5) ? "Hier" : maj(date(j, { weekday: "long", day: "numeric", month: "long" }));
+  }
+  function jour(x) { return douala(new Date(x.ko)); }
+  function drapeau(c) { try { return window.drapeauCompetition(c).symbole + " "; } catch (_) { return ""; } }
+  function avenir(x) { return new Date(x.ko) > Date.now(); }
+  function jours(L) { return L.map(jour).filter(function (j, i, T) { return T.indexOf(j) === i; }).sort(); }
+
+  /* ───── données ───── */
+  function lire(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function api(chemin, corps) {
+    return fetch("/api" + chemin, corps ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) } : {}).then(function (r) {
+      if (!/json/.test(r.headers.get("content-type") || "")) throw Object.assign(new Error("Les comptes ne sont pas disponibles sur ce site."), { absent: true });
+      return r.json().then(function (d) { if (!r.ok) throw Object.assign(new Error(d.erreur), { statut: r.status }); return d; });
+    }, function () { throw new Error("Pas de connexion. Réessayez."); });
+  }
+  function charger() {
+    return Promise.all([
+      lire("donnees/pronostics.json").then(function (d) { P = d; }, function () { P = P || false; }),
+      lire("donnees/offre.json").then(function (d) { O = d; }, function () {}),
+      api("/moi").then(function (d) { compte = d.compte; service = true; }, function (x) { if (x.absent) service = false; })
+    ]).then(function () {
+      if (P && P.acces === "abonnes" && compte && compte.abonne) return api("/pronostics").then(function (d) { P = { genere_le: d.genere_le, acces: P.acces, paris: d.paris }; }, function () {});
+    });
+  }
+
+  /* ───── cartes ───── */
+  function entete(x) { return '<div class="match"><span>' + e(x.domicile) + "</span><time>" + (avenir(x) ? heure(x.ko) : "En cours") + "</time><span>" + e(x.exterieur) + "</span></div>"; }
+  function rang(c) { return c[0] + (c[0] === 1 ? "er" : "e") + ", " + c[1] + " point" + s(c[1]); }
+  function scores(L) {
+    return '<ul class="scores">' + L.map(function (m) { return "<li><time>" + date(m[0], { day: "2-digit", month: "2-digit" }) + "</time><span>" + e(m[1] || "Adversaire non publié") + "</span><b>" + m[2] + " – " + m[3] + "</b></li>"; }).join("") + "</ul>";
+  }
+  function carte(x) {
+    if (x.reserve) return '<article class="carte reserve" id="m-' + e(x.id) + '">' + entete(x) + '<div class="corps"><p class="type">' + drapeau(x.competition) + e(x.competition) + "</p><p>Pronostic réservé aux abonnés.</p><a class=\"bouton\" href=\"#compte\">Voir l'abonnement</a></div></article>";
+    var h = x.histoire, a = x.absents, d = x.derniers;
+    return '<article class="carte" id="m-' + e(x.id) + '">' + entete(x) + '<div class="corps"><p class="type">' + drapeau(x.competition) + e(x.competition) + '</p><div class="pari"><h3>' + e(x.pari) + '</h3><span class="cote"><small>Cote</small>' + fr(x.cote, 2) + "</span></div>" +
+      '<p class="raison">' + e(x.raison) + "</p><details" + (ouvrir === x.id ? " open" : "") + "><summary>Voir l'analyse</summary><div class=\"analyse\"><p>" + e(x.explication) + "</p>" +
+      (h ? "<h4>Fiabilité de ce type de sélection</h4><p>" + Math.round(100 * h[0] / h[1]) + " réussies sur 100 dans les anciennes saisons (" + h[0].toLocaleString("fr-FR") + " sur " + h[1].toLocaleString("fr-FR") + ").</p>" : "") +
+      (x.classement ? '<h4>Classement avant le match</h4><div class="deux"><p><b>' + e(x.domicile) + "</b>" + rang(x.classement.dom) + "</p><p><b>" + e(x.exterieur) + "</b>" + rang(x.classement.ext) + "</p></div>" : "") +
+      "<h4>Absents</h4>" + (a ? '<div class="deux">' + [["dom", x.domicile], ["ext", x.exterieur]].map(function (k) { return "<p><b>" + e(k[1]) + "</b>" + (a[k[0]].length ? a[k[0]].map(e).join(", ") : "Aucun absent publié") + "</p>"; }).join("") + "</div>" : "<p>Pas encore publiés pour ce match.</p>") +
+      (d ? "<h4>" + e(x.domicile) + " à domicile</h4>" + scores(d.dom) + "<h4>" + e(x.exterieur) + " à l'extérieur</h4>" + scores(d.ext) + '<p class="note">Buts marqués, puis buts encaissés.</p>' : "") + "</div></details></div></article>";
+  }
+  var PIED = '<p class="pied">Réservé aux adultes. Un pari peut toujours perdre : ne misez que ce que vous pouvez perdre. Heures du Cameroun. Cotes BetPawa relevées avant le match, elles peuvent changer.</p>';
+
+  /* ───── pages ───── */
+  function pronostics() {
+    if (!P) return "<h1>Les pronostics du jour</h1><p class=\"vide\">Les pronostics ne se chargent pas. Vérifiez votre connexion.</p><button type=\"button\" class=\"bouton\" data-recharger>Réessayer</button>";
+    var L = P.paris.filter(function (x) { return avenir(x) || Date.now() - new Date(x.ko) < 3 * 36e5; }), J = jours(L), auj = douala(Date.now());
+    if (!J.length) return "<h1>Les pronostics du jour</h1><p class=\"vide\">Aucun pari n'est assez solide pour le moment. Nous préférons ne rien publier plutôt que de remplir la page.</p>" + PIED;
+    if (J.indexOf(jourChoisi) < 0) jourChoisi = J[0];
+    var T = L.filter(function (x) { return jour(x) === jourChoisi; });
+    return "<h1>" + (jourChoisi === auj ? "Les pronostics du jour" : "Les pronostics de " + (nomJour(jourChoisi) === "Demain" ? "demain" : date(jourChoisi, { weekday: "long" }))) + '</h1><p class="chapo">Un seul pari par match, avec sa cote et sa raison.</p>' +
+      (J.length > 1 || J[0] !== auj ? '<div class="jours">' + J.map(function (j) { return '<button type="button" data-jour="' + j + '" aria-pressed="' + (j === jourChoisi) + '">' + e(nomJour(j)) + " (" + L.filter(function (x) { return jour(x) === j; }).length + ")</button>"; }).join("") + "</div>" : "") +
+      T.map(carte).join("") + PIED;
+  }
+  function calendrier() {
+    if (!P) return "<h1>Calendrier</h1><p class=\"vide\">Le calendrier ne se charge pas.</p>";
+    var L = P.paris.filter(avenir).sort(function (a, b) { return a.ko < b.ko ? -1 : 1; });
+    return "<h1>Calendrier</h1><p class=\"chapo\">Les matchs à venir qui ont un pronostic, par heure.</p>" + (L.length ? jours(L).map(function (j) {
+      return "<h2>" + e(nomJour(j)) + "</h2>" + L.filter(function (x) { return jour(x) === j; }).map(function (x) {
+        return '<button type="button" class="ligne" data-match="' + e(x.id) + '" data-du="' + j + '"><time>' + heure(x.ko) + "</time><div><b>" + e(x.domicile) + " – " + e(x.exterieur) + "</b><span>" + (x.reserve ? "Réservé aux abonnés" : e(x.pari)) + "</span></div>" + (x.reserve ? "" : "<strong>" + fr(x.cote, 2) + "</strong>") + "</button>";
+      }).join("");
+    }).join("") : '<p class="vide">Aucun match à venir pour le moment.</p>');
+  }
+  function bilan(b, titre, phrase) {
+    return "<h2>" + titre + '</h2><div class="bilan"><b>' + b.gagnes + " sur " + b.paris + "</b><p>pari" + s(b.paris) + " gagné" + s(b.gagnes) + ", du " + date(b.du, { day: "numeric", month: "long" }) + " au " + date(b.au, { day: "numeric", month: "long", year: "numeric" }) + ".</p>" + (phrase ? '<p class="note">' + phrase + "</p>" : "") +
+      "<details><summary>Détail du bilan</summary><p>Réussite : " + fr(100 * b.gagnes / b.paris, 1) + " %. Cote moyenne : " + fr(b.cote_moyenne, 2) + ".</p><p>Avec la même mise sur chaque pari : " + (b.solde_pour_100 > 0 ? "+" : "") + fr(b.solde_pour_100, 1) + " pour 100 misés.</p></details></div>";
+  }
+  function resultats() {
+    if (R === null) { lire("donnees/resultats.json").then(function (d) { R = d; }, function () { R = false; }).then(function () { if (page() === "resultats") rendre(); }); return "<h1>Résultats</h1><p class=\"vide\">Chargement…</p>"; }
+    if (!R) return "<h1>Résultats</h1><p class=\"vide\">Les résultats ne se chargent pas.</p><button type=\"button\" class=\"bouton\" data-recharger>Réessayer</button>";
+    var L = R.depuis.paris.concat(R.avant.paris), T = L.slice(0, visibles);
+    return "<h1>Résultats</h1><p class=\"chapo\">Tous les paris terminés, gagnés et perdus.</p>" +
+      (R.depuis.bilan.paris ? bilan(R.depuis.bilan, "Depuis l'ouverture", "") : "<h2>Depuis l'ouverture</h2><p>Les premiers résultats arrivent après les prochains matchs.</p>") +
+      (R.avant.bilan.paris ? bilan(R.avant.bilan, "Avant l'ouverture", "Paris enregistrés avant chaque match par nos moteurs, puis réunis avec la règle d'aujourd'hui. Ils n'avaient pas été publiés ensemble.") : "") +
+      jours(T).reverse().map(function (j) {
+        return "<h2>" + e(nomJour(j)) + "</h2>" + T.filter(function (x) { return jour(x) === j; }).map(function (x) {
+          return '<div class="ligne"><time>' + x.score[0] + " – " + x.score[1] + "</time><div><b>" + e(x.domicile) + " – " + e(x.exterieur) + "</b><span>" + e(x.pari) + ", cote " + fr(x.cote, 2) + '</span></div><strong class="' + (x.gagne ? "g\">Gagné" : "p\">Perdu") + "</strong></div>";
+        }).join("");
+      }).join("") + (L.length > visibles ? '<button type="button" class="bouton second" data-plus>Voir plus de résultats</button>' : "");
+  }
+
+  /* ───── compte ───── */
+  function champ(nom, titre, type, auto, plus) { return "<label>" + titre + '<input name="' + nom + '" type="' + type + '" autocomplete="' + auto + '" required ' + (plus || "") + "></label>"; }
+  function formulaire(route, champs, bouton, bon) { return '<form data-route="' + route + '" data-bon="' + (bon || "") + '">' + champs + '<p class="message" role="status"></p><button class="bouton">' + bouton + "</button></form>"; }
+  var TEL = champ("telephone", "Numéro de téléphone", "tel", "username", 'inputmode="tel" placeholder="6 99 12 34 56"');
+  function offres() {
+    if (!O || O.acces === "ouvert") return '<section class="boite"><h2>Accès</h2><p>Tous les pronostics sont ouverts à tous en ce moment.</p></section>';
+    var liste = O.offres.map(function (o) { return '<div class="offre"><b>' + e(o.nom) + "</b><span>" + Number(o.prix_fcfa).toLocaleString("fr-FR") + " FCFA</span></div>"; }).join("");
+    if (!O.offres.length || !O.paiements.length) return '<section class="boite"><h2>Abonnement</h2><p>Les abonnements ouvrent bientôt.</p></section>';
+    if (!compte) return '<section class="boite"><h2>Abonnement</h2>' + liste + "<p>Créez votre compte pour vous abonner.</p></section>";
+    if (compte.demande) return '<section class="boite"><h2>Paiement en vérification</h2><p>' + e(compte.demande.offre) + ", référence " + e(compte.demande.reference) + ". Votre accès s'ouvre dès que le paiement est confirmé.</p>" + (O.contact ? "<p>Une question ? " + e(O.contact) + "</p>" : "") + "</section>";
+    return '<section class="boite"><h2>' + (compte.abonne ? "Prolonger" : "S'abonner") + "</h2>" + liste + "<h2>1. Payez</h2>" + O.paiements.map(function (p) { return "<p><b>" + e(p.moyen) + "</b><br>" + e(p.numero) + " (" + e(p.nom) + ")</p>"; }).join("") + "<h2>2. Envoyez la référence</h2>" +
+      formulaire("/demande", '<label>Offre<select name="offre">' + O.offres.map(function (o) { return "<option>" + e(o.nom) + "</option>"; }).join("") + '</select></label><label>Moyen de paiement<select name="moyen">' + O.paiements.map(function (p) { return "<option>" + e(p.moyen) + "</option>"; }).join("") + "</select></label>" + champ("reference", "Référence reçue par SMS", "text", "off", 'maxlength="60"'), "Envoyer") + "</section>";
+  }
+  function moncompte() {
+    if (!service) return '<h1>Mon compte</h1><p class="chapo">Les comptes se trouvent sur le site principal.</p><a class="bouton" href="https://archetype-foot.netlify.app/#compte">Ouvrir le site principal</a>';
+    if (!compte) return "<h1>Mon compte</h1>" + offres() + '<section class="boite"><h2>Se connecter</h2>' + formulaire("/connexion", TEL + champ("mot_de_passe", "Mot de passe", "password", "current-password"), "Se connecter") + "<p class=\"note\">Mot de passe oublié ? " + (O && O.contact ? "Écrivez à " + e(O.contact) + "." : "Contactez l'administrateur du site.") + '</p></section><section class="boite"><h2>Créer un compte</h2>' + formulaire("/inscription", TEL + champ("mot_de_passe", "Mot de passe, 8 caractères au moins", "password", "new-password", 'minlength="8"'), "Créer mon compte") +
+      '<p class="note">Nous gardons seulement votre numéro, votre mot de passe sous forme illisible et votre abonnement. Vous pouvez supprimer votre compte à tout moment.</p></section>';
+    return "<h1>Mon compte</h1>" + '<section class="boite"><h2>' + e(compte.telephone) + "</h2><p>" + (compte.abonne ? "Abonné jusqu'au " + new Date(compte.abonne_jusqu_au).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: HEURE }) + "." : "Pas d'abonnement en cours.") + "</p>" + (compte.provisoire ? "<p><b>Votre mot de passe est provisoire. Changez-le ci-dessous.</b></p>" : "") + '<button type="button" class="lien" data-sortir>Se déconnecter</button></section>' + offres() +
+      '<section class="boite"><details' + (compte.provisoire ? " open" : "") + "><summary>Changer mon mot de passe</summary>" + formulaire("/mot-de-passe", champ("ancien", "Mot de passe actuel", "password", "current-password") + champ("nouveau", "Nouveau mot de passe", "password", "new-password", 'minlength="8"'), "Changer", "Mot de passe changé.") + "</details><details><summary>Supprimer mon compte</summary><p>Votre numéro et votre abonnement sont effacés tout de suite, sans retour possible.</p>" + formulaire("/suppression", champ("mot_de_passe", "Mot de passe", "password", "current-password"), "Supprimer définitivement") + "</details></section>";
+  }
+
+  /* ───── navigation ───── */
+  var PAGES = { pronostics: pronostics, calendrier: calendrier, resultats: resultats, compte: moncompte };
+  function page() { var h = location.hash.slice(1); return PAGES[h] ? h : "pronostics"; }
+  function rendre() {
+    vue.innerHTML = PAGES[page()]();
+    document.querySelectorAll("#nav a").forEach(function (a) { if (a.hash === "#" + page()) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (ouvrir && page() === "pronostics") { var c = document.getElementById("m-" + ouvrir); ouvrir = null; if (c) c.scrollIntoView({ block: "center" }); }
+  }
+  addEventListener("hashchange", function () { if (!PAGES[location.hash.slice(1)] && location.hash) return; rendre(); if (page() !== "pronostics" || !location.hash) scrollTo(0, 0); });
+  vue.addEventListener("click", function (v) {
+    var b = v.target.closest("button"); if (!b) return;
+    if (b.dataset.jour) { jourChoisi = b.dataset.jour; rendre(); scrollTo(0, 0); }
+    else if (b.dataset.match) { jourChoisi = b.dataset.du; ouvrir = b.dataset.match; location.hash = "#pronostics"; }
+    else if ("plus" in b.dataset) { visibles += 60; rendre(); }
+    else if ("recharger" in b.dataset) { R = null; charger().then(rendre); }
+    else if ("sortir" in b.dataset) { b.disabled = true; api("/deconnexion", {}).then(charger, function () {}).then(function () { rendre(); }); }
+  });
+  vue.addEventListener("submit", function (v) {
+    var f = v.target; v.preventDefault(); if (!f.dataset.route) return;
+    var m = f.querySelector(".message"), b = f.querySelector("button"); m.textContent = ""; m.className = "message"; b.disabled = true;
+    api(f.dataset.route, Object.fromEntries(new FormData(f))).then(function (d) {
+      if (f.dataset.bon) { compte = d.compte; f.reset(); m.className = "message bon"; m.textContent = f.dataset.bon; b.disabled = false; return; }
+      return charger().then(function () { rendre(); scrollTo(0, 0); });
+    }).catch(function (x) { m.textContent = x.message; b.disabled = false; });
+  });
+  var theme = document.getElementById("theme"), garde = null; try { garde = localStorage.getItem("archetype_theme_nuit"); } catch (_) { /* stockage indisponible */ }
+  function nuit(oui) { racine.classList.toggle("nuit", oui); theme.textContent = oui ? "☀" : "☾"; theme.setAttribute("aria-label", oui ? "Passer en mode jour" : "Passer en mode nuit"); }
+  nuit(garde === "1");
+  theme.addEventListener("click", function () { var o = !racine.classList.contains("nuit"); nuit(o); try { localStorage.setItem("archetype_theme_nuit", o ? "1" : "0"); } catch (_) { /* ignoré */ } });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && page() !== "compte") charger().then(rendre); });
+  charger().then(rendre);
+})();
