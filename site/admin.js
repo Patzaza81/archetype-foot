@@ -19,7 +19,7 @@
   function rendre() {
     vue.innerHTML = clients === null
       ? '<h1>Administration</h1><form id="entree"><input type="text" name="compte" value="administrateur" autocomplete="username" hidden><label>Mot de passe<input name="mot_de_passe" type="password" autocomplete="current-password" required></label><p class="message" role="status">' + e(info) + '</p><button class="bouton">Entrer</button></form>'
-      : '<h1>Administration</h1><p class="message bon" role="status">' + e(info) + '</p><section class="boite"><h2>Mes moteurs</h2><p>Toutes les anciennes pages : Verdict, Pat sélection, Tickets, Journal.</p><p><a class="bouton" href="/atelier/">Ouvrir l\'atelier</a></p></section><h2>Clients (' + clients.length + ")</h2>" + (clients.map(client).join("") || '<p class="vide">Aucun compte pour le moment.</p>') + '<button type="button" class="bouton second" data-sortir>Se déconnecter</button>';
+      : '<h1>Administration</h1><p class="message bon" role="status">' + e(info) + '</p><section class="boite"><h2>Contrôle du système</h2><p>Page technique, réservée à l\'administrateur.</p><p><a class="bouton" href="/atelier/systeme.html">Ouvrir le contrôle</a></p></section><h2>Clients (' + clients.length + ")</h2>" + (clients.map(client).join("") || '<p class="vide">Aucun compte pour le moment.</p>') + '<button type="button" class="bouton second" data-sortir>Se déconnecter</button>';
   }
   function charger(message) {
     info = message || "";

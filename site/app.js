@@ -39,19 +39,20 @@
 
   /* ───── cartes ───── */
   function entete(x) { return '<div class="match"><span>' + e(x.domicile) + "</span><time>" + (avenir(x) ? heure(x.ko) : "En cours") + "</time><span>" + e(x.exterieur) + "</span></div>"; }
-  function rang(c) { return c[0] + (c[0] === 1 ? "er" : "e") + ", " + c[1] + " point" + s(c[1]); }
-  function scores(L) {
-    return '<ul class="scores">' + L.map(function (m) { return "<li><time>" + date(m[0], { day: "2-digit", month: "2-digit" }) + "</time><span>" + e(m[1] || "Adversaire non publié") + "</span><b>" + m[2] + " – " + m[3] + "</b></li>"; }).join("") + "</ul>";
-  }
   function carte(x) {
     if (x.reserve) return '<article class="carte reserve" id="m-' + e(x.id) + '">' + entete(x) + '<div class="corps"><p class="type">' + drapeau(x.competition) + e(x.competition) + "</p><p>Pronostic réservé aux abonnés.</p><a class=\"bouton\" href=\"#compte\">Voir l'abonnement</a></div></article>";
-    var h = x.histoire, a = x.absents, d = x.derniers;
-    return '<article class="carte" id="m-' + e(x.id) + '">' + entete(x) + '<div class="corps"><p class="type">' + drapeau(x.competition) + e(x.competition) + '</p><div class="pari"><h3>' + e(x.pari) + '</h3><span class="cote"><small>Cote</small>' + fr(x.cote, 2) + "</span></div>" +
-      '<p class="raison">' + e(x.raison) + "</p><details" + (ouvrir === x.id ? " open" : "") + "><summary>Voir l'analyse</summary><div class=\"analyse\"><p>" + e(x.explication) + "</p>" +
-      (h ? "<h4>Fiabilité de ce type de sélection</h4><p>" + Math.round(100 * h[0] / h[1]) + " réussies sur 100 : " + h[0].toLocaleString("fr-FR") + " sur " + h[1].toLocaleString("fr-FR") + ", saisons " + h[2] + "-" + (h[2] + 1) + " à " + h[3] + "-" + (h[3] + 1) + ".</p>" + (x.recents ? "<p>Récemment : " + x.recents[0] + " réussie" + s(x.recents[0]) + " sur " + x.recents[1] + ", du " + date(x.recents[2], { day: "numeric", month: "long" }) + " au " + date(x.recents[3], { day: "numeric", month: "long" }) + ".</p>" : "") : "") +
-      (x.classement ? '<h4>Classement avant le match</h4><div class="deux"><p><b>' + e(x.domicile) + "</b>" + rang(x.classement.dom) + "</p><p><b>" + e(x.exterieur) + "</b>" + rang(x.classement.ext) + "</p></div>" : "") +
-      "<h4>Absents</h4>" + (a ? '<div class="deux">' + [["dom", x.domicile], ["ext", x.exterieur]].map(function (k) { return "<p><b>" + e(k[1]) + "</b>" + (a[k[0]].length ? a[k[0]].map(e).join(", ") : "Aucun absent publié") + "</p>"; }).join("") + "</div>" : "<p>Pas encore publiés pour ce match.</p>") +
-      (d ? "<h4>" + e(x.domicile) + " à domicile</h4>" + scores(d.dom) + "<h4>" + e(x.exterieur) + " à l'extérieur</h4>" + scores(d.ext) + '<p class="note">Buts marqués, puis buts encaissés.</p>' : "") + "</div></details></div></article>";
+    var h = x.histoire, ouverte = ouvrir === x.id;
+    return '<article class="carte' + (ouverte ? "" : " repliee") + '" id="m-' + e(x.id) + '" data-carte>' + entete(x) + AF_EQUIPES.classement(x) + '<div class="corps"><p class="type">' + drapeau(x.competition) + e(x.competition) + '</p><div class="pari"><h3>' + e(x.pari) + '</h3><span class="cote"><small>Cote</small>' + fr(x.cote, 2) + "</span></div>" +
+      '<p class="raison">' + e(x.raison) + "</p>" + AF_EQUIPES.repli(x) + '<button type="button" class="deplier" data-deplier aria-expanded="' + ouverte + '">Voir l\'analyse</button></div><div class="analyse"><p>' + e(x.explication) + "</p>" +
+      (h || x.recents ? "<h4>Fiabilité de ce type de sélection</h4>" + (h ? "<p>" + Math.round(100 * h[0] / h[1]) + " réussies sur 100 : " + h[0].toLocaleString("fr-FR") + " sur " + h[1].toLocaleString("fr-FR") + ", saisons " + h[2] + "-" + (h[2] + 1) + " à " + h[3] + "-" + (h[3] + 1) + ".</p>" : "") +
+        (x.recents ? "<p>Récemment : " + x.recents[0] + " réussie" + s(x.recents[0]) + " sur " + x.recents[1] + ", du " + date(x.recents[2], { day: "numeric", month: "long" }) + " au " + date(x.recents[3], { day: "numeric", month: "long" }) + ".</p>" : "") : "") +
+      AF_EQUIPES.detail(x) + "</div></article>";
+  }
+  function basculer(c) {                                       // toucher n'importe où sur la carte ; l'écran ne saute pas
+    var avant = c.getBoundingClientRect().top, replie = !c.classList.contains("repliee"), haut = document.querySelector(".haut").getBoundingClientRect().bottom + 8;
+    c.classList.toggle("repliee", replie); c.querySelector("[data-deplier]").setAttribute("aria-expanded", String(!replie));
+    var apres = c.getBoundingClientRect().top;
+    if (replie && avant < haut) scrollBy(0, apres - haut); else if (Math.abs(apres - avant) > 1) scrollBy(0, apres - avant);
   }
   var PIED = '<p class="pied">Réservé aux adultes. Un pari peut toujours perdre : ne misez que ce que vous pouvez perdre. Heures du Cameroun. Cotes BetPawa relevées avant le match, elles peuvent changer.</p>';
 
@@ -64,7 +65,34 @@
     var T = L.filter(function (x) { return jour(x) === jourChoisi; });
     return "<h1>" + (jourChoisi === auj ? "Les pronostics du jour" : "Les pronostics de " + (nomJour(jourChoisi) === "Demain" ? "demain" : date(jourChoisi, { weekday: "long" }))) + '</h1><p class="chapo">Un seul pari par match, avec sa cote et sa raison.</p>' +
       (J.length > 1 || J[0] !== auj ? '<div class="jours">' + J.map(function (j) { return '<button type="button" data-jour="' + j + '" aria-pressed="' + (j === jourChoisi) + '">' + e(nomJour(j)) + " (" + L.filter(function (x) { return jour(x) === j; }).length + ")</button>"; }).join("") + "</div>" : "") +
-      T.map(carte).join("") + PIED;
+      T.filter(function (x) { return x.niveau !== 2; }).map(carte).join("") + plus(T.filter(function (x) { return x.niveau === 2; })) + PIED;
+  }
+  function plus(L) {
+    return L.length ? '<h2>Plus de pronostics (' + L.length + ')</h2><p class="chapo">Les autres choix de nos moteurs. Ils réussissent un peu moins souvent que ceux du haut de la page.</p>' + L.map(carte).join("") : "";
+  }
+  /* ───── moteurs : les pages d'origine, au choix ───── */
+  var MOTEURS = [
+    ["pronostics_verif.html", "Analyse Verdict", "Chaque pari vérifié sur les résultats réels des deux équipes."],
+    ["pronostics_elites.html", "Élites", "Les matchs les plus sûrs, marché par marché."],
+    ["pronostics_sigma.html", "Sigma", "Des règles testées sur plusieurs saisons."],
+    ["pronostics_pat.html", "Pat sélection", "Les matchs passés au même profil."],
+    ["pronostics_trident.html", "Trident", "Trois repères croisés, un pari par match."],
+    ["pronostics_moteurs.html", "Pronostics des moteurs", "La source la plus sûre de chaque marché."],
+    ["pronostics_scenarios.html", "Scénarios", "Les profils de match qui amènent un pari."],
+    ["pronostics_ecart.html", "Écart de force", "Les buts marqués moins les buts encaissés."],
+    ["pronostics_gemini.html", "Gemini pronostics", "Des paris vérifiés par une recherche sur Internet."],
+    ["selector.html", "Selector", "Le classement des pronostics du jour."],
+    ["pronostics_europe.html", "Europe", "Les coupes d'Europe."],
+    ["pronostics_selections.html", "Équipe nationale", "Les qualifications de la Coupe du monde."],
+    ["corners_cartons.html", "Corners et cartons", "Les marchés de corners et de cartons."],
+    ["tickets.html", "Tickets", "Les tickets du jour, prêts à recopier."],
+    ["accueil.html", "Ticket Accord", "L'ancien accueil et son ticket du jour."],
+    ["journal.html", "Journal", "Les paris suivis et leurs résultats."]
+  ];
+  function moteurs() {
+    return '<h1>Moteurs</h1><p class="chapo">Choisissez un moteur pour voir tous ses pronostics.</p>' + MOTEURS.map(function (m) {
+      return '<a class="ligne moteur" href="/atelier/' + m[0] + '"><div><b>' + m[1] + "</b><span>" + m[2] + '</span></div><i aria-hidden="true"></i></a>';
+    }).join("") + PIED;
   }
   function calendrier() {
     if (!P) return "<h1>Calendrier</h1><p class=\"vide\">Le calendrier ne se charge pas.</p>";
@@ -82,9 +110,10 @@
   function resultats() {
     if (R === null) { lire("donnees/resultats.json").then(function (d) { R = d; }, function () { R = false; }).then(function () { if (page() === "resultats") rendre(); }); return "<h1>Résultats</h1><p class=\"vide\">Chargement…</p>"; }
     if (!R) return "<h1>Résultats</h1><p class=\"vide\">Les résultats ne se chargent pas.</p><button type=\"button\" class=\"bouton\" data-recharger>Réessayer</button>";
-    var L = R.depuis.paris.concat(R.avant.paris), T = L.slice(0, visibles);
+    var A = R.autres || { bilan: { paris: 0 }, paris: [] }, L = R.depuis.paris.concat(A.paris).sort(function (a, b) { return a.ko < b.ko ? 1 : -1; }).concat(R.avant.paris), T = L.slice(0, visibles);
     return "<h1>Résultats</h1><p class=\"chapo\">Tous les paris terminés, gagnés et perdus.</p>" +
       (R.depuis.bilan.paris ? bilan(R.depuis.bilan, "Depuis l'ouverture", "") : "<h2>Depuis l'ouverture</h2><p>Les premiers résultats arrivent après les prochains matchs.</p>") +
+      (A.bilan.paris ? bilan(A.bilan, "Plus de pronostics", "La seconde liste, comptée à part.") : "") +
       (R.avant.bilan.paris ? bilan(R.avant.bilan, "Avant l'ouverture", "Paris enregistrés avant chaque match par nos moteurs, puis réunis avec la règle d'aujourd'hui. Ils n'avaient pas été publiés ensemble.") : "") +
       jours(T).reverse().map(function (j) {
         return "<h2>" + e(nomJour(j)) + "</h2>" + T.filter(function (x) { return jour(x) === j; }).map(function (x) {
@@ -115,7 +144,7 @@
   }
 
   /* ───── navigation ───── */
-  var PAGES = { pronostics: pronostics, calendrier: calendrier, resultats: resultats, compte: moncompte };
+  var PAGES = { pronostics: pronostics, calendrier: calendrier, moteurs: moteurs, resultats: resultats, compte: moncompte };
   function page() { var h = location.hash.slice(1); return PAGES[h] ? h : "pronostics"; }
   function rendre() {
     vue.innerHTML = PAGES[page()]();
@@ -124,7 +153,13 @@
   }
   addEventListener("hashchange", function () { if (!PAGES[location.hash.slice(1)] && location.hash) return; rendre(); if (page() !== "pronostics" || !location.hash) scrollTo(0, 0); });
   vue.addEventListener("click", function (v) {
-    var b = v.target.closest("button"); if (!b) return;
+    var b = v.target.closest("button"), c = v.target.closest("[data-carte]");
+    if (b && b.classList.contains("om-onglet")) return AF_EQUIPES.changerOnglet(b);
+    if (c && (!b || "deplier" in b.dataset)) {
+      if (v.target.closest("a") || (!b && String(getSelection()).length)) return;
+      return basculer(c);
+    }
+    if (!b) return;
     if (b.dataset.jour) { jourChoisi = b.dataset.jour; rendre(); scrollTo(0, 0); }
     else if (b.dataset.match) { jourChoisi = b.dataset.du; ouvrir = b.dataset.match; location.hash = "#pronostics"; }
     else if ("plus" in b.dataset) { visibles += 60; rendre(); }

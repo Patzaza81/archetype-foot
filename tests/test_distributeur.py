@@ -166,7 +166,7 @@ def test_un_taux_est_toujours_montre_avec_son_nombre_et_sa_periode():
     T = {(t["source"], t["marche"]): [t["periodes"][0][0], t["periodes"][1][1]] for t in etude}
     assert all(s["saisons"] == T[(s["source"], s["marche"])] for s in P["specialistes"])
     publies = json.loads((R.RACINE / "site" / "donnees" / "pronostics.json").read_text(encoding="utf-8"))["paris"]
-    assert all(len(p["histoire"]) == 4 for p in publies if not p.get("reserve"))
+    assert all(len(p.get("histoire") or p.get("recents")) == 4 for p in publies if not p.get("reserve"))
 
 
 # ------------------------------------------------ Élites sous 1,26 et doublons (Patrick, 30/12/2026)
@@ -215,3 +215,46 @@ def test_rien_en_double_dans_ce_qui_est_publie():
     d = R.RACINE / "data" / "distribution"
     assert R.doublons([l for l in S.effectifs(S.lire(d)).values() if l["type"] == "pari"]) == []
     assert R.doublons(json.loads((d / "avant_ouverture.json").read_text(encoding="utf-8"))["paris"]) == []
+
+
+# ------------------------------------------------ seconde liste (Patrick, 30/12/2026)
+TRI = "Trident – palier Bon"
+
+
+def _autres(g=30, n=40, marche="N2", ko="2026-12-01T17:00:00Z"):
+    """n paris passés du moteur Trident, g gagnés, et leurs scores."""
+    return [pari(TRI, marche, 1.3, f"v{i}", ko) for i in range(n)], {f"v{i}": (0, 1) if i < g else (1, 0) for i in range(n)}
+
+
+@pytest.mark.parametrize("g,n,cote,marche,garde", [
+    (30, 40, 1.3, "N2", True), (22, 30, 1.26, "N2", True), (30, 40, 1.24, "total_plus_1.5", False), (28, 40, 1.3, "N2", False),
+    (29, 29, 1.3, "N2", False), (30, 40, 1.25, "N2", False), (30, 40, 1.3, "12", False)])
+def test_second_choix_prouve_par_les_vrais_paris(g, n, cote, marche, garde):
+    B = R.bilans(*_autres(g, n), "2026-12-30T08:00:00Z")
+    assert B == {(TRI, "N2"): [g, n, "2026-12-01", "2026-12-01"]}
+    assert bool(R.second_choix(match(), [], [pari(TRI, marche, cote)], B, P)) is garde
+
+
+def test_second_choix_ne_lit_pas_le_futur_et_exige_quatre_matchs():
+    vieux, sc = _autres()
+    assert R.bilans(vieux, sc, "2026-12-01T16:00:00Z") == {}
+    B = R.bilans(vieux, sc, "2026-12-30T08:00:00Z")
+    assert R.second_choix(match(dom=((2, 0),) * 3), [], [pari(TRI, "N2")], B, P) is None
+
+
+def test_deux_listes_jamais_melangees(tmp_path):
+    vieux, sc = _autres()
+    A = {"m1": match(), "m2": match("m2", dom=((0, 0),) * 6), "m3": match("m3")}
+    premiers, autres = [pari(), pari(mid="m2")], vieux + [pari(TRI, "N2", 1.3, "m1"), pari(TRI, "N2", 1.3, "m3")]
+    assert S.geler(A, premiers, P, T0, tmp_path / "j", autres, sc) == 3
+    E = S.effectifs(S.lire(tmp_path / "j"))
+    assert {k: (l["source"], l.get("niveau", 1)) for k, l in E.items()} == {"m1": (SIG, 1), "m2": (SIG, 2), "m3": (TRI, 2)}
+    assert S.geler(A, premiers, P, T0 + timedelta(hours=1), tmp_path / "j", autres, sc) == 0
+    soir = T0 + timedelta(hours=14)
+    S.publier(A, P, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path))
+    L = json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"]
+    assert [p.get("niveau", 1) for p in L] == [1, 2, 2] and all(p.get("histoire") or p.get("recents") for p in L)
+    S.resultats({"m1": (1, 0), "m2": (1, 0), "m3": (1, 0)}, soir, tmp_path / "j")
+    S.publier(A, P, soir, tmp_path / "j", tmp_path / "s", commercial(tmp_path))
+    r = json.loads((tmp_path / "s" / "resultats.json").read_text())
+    assert (r["depuis"]["bilan"]["paris"], r["autres"]["bilan"]["paris"], r["autres"]["bilan"]["gagnes"]) == (1, 2, 1)

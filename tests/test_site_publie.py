@@ -21,11 +21,24 @@ def test_rien_d_interne_dans_site():
     assert {f.name for f in (SITE / "donnees").iterdir()} == {"pronostics.json", "resultats.json", "offre.json"}
 
 
-def test_aucun_moteur_nomme_au_parieur():
-    noms = re.compile(r"Sigma|Élites|Robustes|Trident|(?<!query)Selector|Best sélection|Verdict")
-    assert not [f for f in ("index.html", "app.js") if noms.search((SITE / f).read_text(encoding="utf-8"))]
-    # dans les données, « Sigma » peut être un club (Sigma Olomouc) : c'est la clé qui trahirait la source
-    assert not [f.name for f in (SITE / "donnees").iterdir() if '"source' in f.read_text(encoding="utf-8")]
+def test_la_source_d_un_pari_reste_interne():
+    # les moteurs se consultent au choix (Patrick, 30/12/2026) ; la source de chaque pari du distributeur n'est pas publiée
+    assert not [f.name for f in (SITE / "donnees").iterdir() if '"source"' in f.read_text(encoding="utf-8")]
+
+
+def test_chaque_moteur_du_menu_est_servi():
+    js, servis = (SITE / "app.js").read_text(encoding="utf-8"), json.loads((RACINE / "netlify" / "atelier.json").read_text(encoding="utf-8"))
+    liens = re.findall(r'^    \["([\w-]+\.html)", "', js, flags=re.M)
+    assert len(liens) == 16 and all(("index.html" if l == "accueil.html" else l) in servis and (RACINE / ("index.html" if l == "accueil.html" else l)).is_file() for l in liens)
+
+
+def test_affichage_des_equipes_identique_a_l_origine():
+    """Patrick, 30/12/2026 : « utilise exactement l'ancienne présentation ». Les fonctions sont celles d'archetype_verif.js, au caractère près."""
+    origine, copie = (RACINE / "archetype_verif.js").read_text(encoding="utf-8"), (SITE / "equipes.js").read_text(encoding="utf-8")
+    bloc = lambda t, a, b: t[t.index(a):t.index(b)]
+    for a, b in (("function tableau(m)", "const ONGLETS = "), ("function derniers(m)", "const MOIS = ")):
+        assert bloc(origine, a, b) == bloc(copie, a, b)
+    assert bloc(origine, "function blocRens(m)", "function carte(m, onglet)").replace("RENS[m.match_id]", "m.fotmob") in copie
 
 
 def test_aucune_promesse_de_gain():

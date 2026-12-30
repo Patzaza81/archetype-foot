@@ -27,9 +27,11 @@ h2{font-size:1.25rem;font-weight:800;line-height:1.2;letter-spacing:-.02em;margi
 .raison{margin-top:10px;font-size:.9375rem}
 details>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;color:var(--accent);font-weight:650;list-style:none}details>summary::-webkit-details-marker{display:none}
 details>summary::after{content:"";width:8px;height:8px;margin:0 4px 4px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}details[open]>summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
-.analyse{padding:0 0 14px;font-size:.9375rem}.analyse h4{margin:16px 0 4px;font-size:1rem;font-weight:750}.analyse>p+p{margin-top:8px}
-.deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}.deux b{display:block;overflow-wrap:anywhere}
-.scores{padding:0;list-style:none}.scores li{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--fin);font-variant-numeric:tabular-nums}.scores time{color:var(--doux)}.scores b{white-space:nowrap}
+.carte[data-carte]{cursor:pointer}.carte.repliee .analyse{display:none}
+.deplier{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0;border:0;background:none;color:var(--accent);font-weight:650;text-align:left}
+.deplier::after{content:"";width:8px;height:8px;margin:0 4px 4px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}.deplier[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(-135deg)}
+.ligne.moteur{grid-template-columns:minmax(0,1fr) auto}.ligne.moteur i{width:8px;height:8px;margin-right:4px;border:solid var(--doux);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.analyse{padding:0 16px 14px;font-size:.9375rem}.analyse h4{margin:16px 0 4px;font-size:1rem;font-weight:750}.analyse>p+p{margin-top:8px}
 .reserve .corps{padding-bottom:14px}.reserve p{margin-bottom:10px}
 .bouton{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:8px 16px;border:0;border-radius:14px;background:#0F766E;color:#fff;font-weight:700;text-align:center}.bouton:disabled{opacity:.6}.second{background:var(--creux);color:var(--encre)}
 .ligne{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid var(--fin);background:none;text-align:left}
@@ -42,8 +44,8 @@ form{display:grid;gap:12px;margin-top:8px}label{display:grid;gap:5px;font-weight
 .offre{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--fin)}
 .lien{min-height:44px;border:0;background:none;color:var(--accent);font-weight:650}
 .pied{margin-top:28px;padding-top:14px;border-top:1px solid var(--fin);color:var(--doux);font-size:.875rem}
-#nav{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);height:calc(66px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--pan);border-top:1px solid var(--fin)}
+#nav{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);height:calc(66px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--pan);border-top:1px solid var(--fin)}
 #nav a{display:grid;place-items:center;align-content:center;gap:3px;font-size:.75rem;font-weight:650;color:var(--doux)}#nav [aria-current]{color:var(--accent)}
 #nav svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#nav [aria-current] svg{stroke-width:2.5}
-@media(min-width:700px){#nav{inset:0 0 auto;left:50%;right:auto;transform:translateX(-50%);width:440px;height:54px;border:0;background:none}#nav a{font-size:.875rem}#nav svg{display:none}body{padding-bottom:40px}}
+@media(min-width:700px){#nav{inset:0 0 auto;left:50%;right:auto;transform:translateX(-50%);width:500px;height:54px;border:0;background:none}#nav a{font-size:.875rem}#nav svg{display:none}body{padding-bottom:40px}}
 @media(max-width:350px){.cote{min-width:70px;padding-inline:9px;font-size:1.375rem}h1{font-size:1.5rem}.pari h3{font-size:1.3125rem}.match{font-size:.9375rem;padding-inline:12px;gap:7px}}
