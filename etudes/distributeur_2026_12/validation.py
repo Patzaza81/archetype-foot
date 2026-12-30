@@ -26,6 +26,9 @@ CFG = json.load(open(os.path.join(ICI, "..", "..", "config", "distributeur.json"
 NOM = {"Catégories": "Analyse Verdict – onglet Catégories", "Robustes": "Pat sélection – Robustes"}
 PERIODES = {"Sigma": ((2005, 2012), (2013, 2020)), "Élites": ((2005, 2012), (2013, 2020)), "Catégories": ((2017, 2020), (2021, 2025)), "Robustes": ((2012, 2018), (2019, 2025))}
 
+# Victoire à domicile d'Élites : validée par le moteur à toute cote sous 1,40. Sous 1,26, elle est jugée à part (Patrick, 30/12/2026).
+SANS_COTE_MIN = {("Élites", "1")}
+
 
 def mesure(L):
     n, g = len(L), sum(bool(x["gagne"]) for x in L)
@@ -41,28 +44,32 @@ P = []
 for f in [os.path.join(D, "p_es.pkl"), *sorted(glob.glob(os.path.join(D, "p_cr*.pkl")))]:
     for s, i, mk, c, g in pickle.load(open(f, "rb")):
         m = MK.canon(mk)
-        if m and c and c >= RM.cote_min_de(CFG, m) - 1e-9 and not RM.exclu(m, CFG):
-            P.append({"source": s, "match": i, "marche": m, "cote": c, "gagne": g})
+        basse = bool(m and c and c < RM.cote_min_de(CFG, m) - 1e-9)
+        if m and c and (not basse or (s, m) in SANS_COTE_MIN) and not RM.exclu(m, CFG):
+            P.append({"source": s, "match": i, "marche": m, "cote": c, "gagne": g, "basse": basse})
 G = defaultdict(list)
 for x in P:
-    G[(x["source"], x["marche"])].append(x)
+    G[(x["source"], x["marche"], x["basse"])].append(x)
 T = []
-for (s, m), L in G.items():
+for (s, m, basse), L in G.items():
     a, b = PERIODES[s]
     e = [mesure([x for x in L if u <= saison[x["match"]] <= v]) for u, v in (a, b, (a[0], b[1]))]
     ok = all(x["paris"] and x["reussite"] > CFG["reussite_min"] for x in e[:2]) and e[2]["borne_basse"] > CFG["reussite_min"]
-    T.append({"source": NOM.get(s, s), "marche": m, "admis": ok, "periodes": [list(a), list(b)], "periode_1": e[0], "periode_2": e[1], "ensemble": e[2], "_k": (s, m)})
+    T.append({"source": NOM.get(s, s), "marche": m, "admis": ok, "periodes": [list(a), list(b)], "periode_1": e[0], "periode_2": e[1], "ensemble": e[2],
+              **({"cote_min": 1, "cote_max_exclue": RM.cote_min_de(CFG, m)} if basse else {}), "_k": (s, m, basse)})
 T.sort(key=lambda t: -t["ensemble"].get("borne_basse", 0))
 rang = {t["_k"]: i for i, t in enumerate(t for t in T if t["admis"])}
 par_match = {}
 for x in P:                                                    # un pari par match, 2017-2020 : saisons jamais vues par Sigma, Élites et Catégories
-    k = (x["source"], x["marche"])
-    if k in rang and 2017 <= saison[x["match"]] <= 2020 and (x["match"] not in par_match or rang[k] < rang[(par_match[x["match"]]["source"], par_match[x["match"]]["marche"])]):
+    k = (x["source"], x["marche"], x["basse"])
+    if k in rang and 2017 <= saison[x["match"]] <= 2020 and (x["match"] not in par_match or rang[k] < rang[tuple(par_match[x["match"]][c] for c in ("source", "marche", "basse"))]):
         par_match[x["match"]] = x
 un = list(par_match.values())
-attendu = [(t["source"], t["marche"], [t["ensemble"]["gagnes"], t["ensemble"]["paris"]]) for t in T if t["admis"]]
+attendu = [{"source": t["source"], "marche": t["marche"], **{k: t[k] for k in ("cote_min", "cote_max_exclue") if k in t},
+            "histoire": [t["ensemble"]["gagnes"], t["ensemble"]["paris"]], "saisons": [t["periodes"][0][0], t["periodes"][1][1]]} for t in T if t["admis"]]
 sortie = {"specialistes": [{k: v for k, v in t.items() if k != "_k"} for t in T],
           "un_pari_par_match_2017_2020": {"ensemble": mesure(un), **{str(y): mesure([x for x in un if saison[x["match"]] == y]) for y in range(2017, 2021)}}}
 json.dump(sortie, open(os.path.join(ICI, "resultats.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("liste identique à config/distributeur.json :", attendu == [(s["source"], s["marche"], s["histoire"]) for s in CFG["specialistes"]])
+json.dump(attendu, open(os.path.join(D, "attendu.json"), "w"), ensure_ascii=False)
+print("liste identique à config/distributeur.json :", attendu == CFG["specialistes"])
 print(sortie["un_pari_par_match_2017_2020"]["ensemble"])
