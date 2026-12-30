@@ -37,33 +37,22 @@ main{padding:18px 16px 36px}
   </nav>
 </header>
 <main>
-  <section class="intro-abonnement">
-    <h2>Votre compte Archetype Foot</h2>
-    <p>Créez votre espace membre et retrouvez vos informations au même endroit.</p>
-  </section>
-  <form id="form-compte" class="carte-abonnement">
-    <h3>Créer votre compte</h3>
-    <label class="champ"><span>Numéro de téléphone (méthode recommandée)</span><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+237 6XX XX XX XX" required></label>
-    <label class="champ"><span>Adresse Gmail (facultatif)</span><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@gmail.com"></label>
-    <label class="champ"><span>Nom d’affichage (facultatif)</span><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom"></label>
-    <button class="bouton-principal" type="submit">Continuer avec mon numéro</button>
-    <button class="option-connexion" id="continuer-gmail" type="button">Continuer avec Gmail</button>
-    <p class="note">La création réelle du compte nécessite l’activation d’un service d’authentification et l’envoi d’un code de vérification. Aucun mot de passe ni code secret ne vous sera demandé sur cette page.</p>
-    <p id="message-compte" class="note" role="status" aria-live="polite"></p>
-  </form>
-  <section class="carte-abonnement">
-    <h3>Modalités de paiement</h3>
-    <div class="moyen-paiement"><div class="pastille">M</div><div><strong>MTN Mobile Money</strong><div class="note">Paiement mobile à confirmer lors de l’activation du service.</div></div></div>
-    <div class="moyen-paiement"><div class="pastille">O</div><div><strong>Orange Money</strong><div class="note">Paiement mobile à confirmer lors de l’activation du service.</div></div></div>
-    <div class="moyen-paiement"><div class="pastille">G</div><div><strong>Autres moyens</strong><div class="note">Les moyens disponibles, tarifs, durée et conditions de renouvellement seront affichés clairement avant tout paiement.</div></div></div>
-    <p class="avertissement">Les paiements ne sont pas encore activés sur cette page. Aucun paiement ne sera demandé ou présenté comme effectué tant que le prestataire et les identifiants de paiement ne seront pas configurés.</p>
-  </section>
+ <section class="intro-abonnement">
+  <h2>Abonnements ARCHETYPE Foot</h2>
+  <p>Les offres commerciales sont en préparation. Aucun paiement n'est actuellement accepté.</p>
+ </section>
+ <section class="carte-abonnement">
+  <h3>Avant l'ouverture des abonnements</h3>
+  <p class="note">Les prix, la durée, le renouvellement, les conditions de résiliation et les fonctionnalités incluses seront publiés clairement avant toute souscription.</p>
+  <p class="note">L'accès payant sera activé uniquement après mise en place d'une authentification sécurisée et d'un prestataire de paiement agréé et testé.</p>
+ </section>
+ <section class="carte-abonnement">
+  <h3>Moyens de paiement envisagés</h3>
+  <div class="moyen-paiement"><div class="pastille">M</div><div><strong>MTN Mobile Money</strong><div class="note">En attente de sélection et de validation du prestataire.</div></div></div>
+  <div class="moyen-paiement"><div class="pastille">O</div><div><strong>Orange Money</strong><div class="note">En attente de sélection et de validation du prestataire.</div></div></div>
+  <p class="avertissement">Ne transférez aucun argent à un numéro communiqué hors du parcours officiel. Aucun abonnement n'est ouvert sur cette version.</p>
+  <a class="option-connexion" href="compte.html">Retour à l'espace membre</a>
+ </section>
 </main>
-<script src="theme.js"></script>
-<script>
-const form=document.getElementById("form-compte");
-form.addEventListener("submit",function(e){e.preventDefault();document.getElementById("message-compte").textContent="La page de compte est prête visuellement, mais la vérification par SMS doit être reliée au service d’authentification avant de pouvoir créer un compte.";});
-document.getElementById("continuer-gmail").addEventListener("click",function(){document.getElementById("message-compte").textContent="La connexion Google doit être activée avec les identifiants OAuth du projet avant de pouvoir continuer.";});
-</script>
-</body>
+<script src="theme.js"></script></body>
 </html>

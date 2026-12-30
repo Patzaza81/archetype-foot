@@ -95,25 +95,12 @@ header h1{color:var(--gold)}
 <body>
 <header><div class="header-top"><h1>Archetype Foot — Admin</h1></div></header>
 
-<div id="admin-login-overlay" class="admin-login-overlay">
-  <form id="admin-login-form" class="admin-login-box" autocomplete="on">
-    <h2>🔒 Connexion requise</h2>
-    <label>Nom d'utilisateur
-      <input type="text" id="admin-user" name="username" autocomplete="username" required>
-    </label>
-    <label>Mot de passe
-      <input type="password" id="admin-pass" name="password" autocomplete="current-password" required>
-    </label>
-    <button type="submit">Se connecter</button>
-    <p id="admin-login-erreur" class="admin-error" hidden>Identifiants incorrects.</p>
-  </form>
-</div>
 
-<main id="admin-main" hidden>
+<main id="admin-main">
   <div class="admin-topbar">
     <a href="index.html" class="nav-bouton">← Accueil</a>
-    <button id="admin-logout" class="admin-logout" type="button">Déconnexion</button>
   </div>
+  <p class="note-systeme" role="note">Tableau de diagnostic public : les fichiers de données de ce dépôt sont accessibles publiquement. Aucun mot de passe côté navigateur ne peut les protéger. Ne placez aucune donnée personnelle ou secrète dans ces fichiers.</p>
   <p id="maj-admin">Chargement…</p>
   <div id="contenu-admin"></div>
 </main>
