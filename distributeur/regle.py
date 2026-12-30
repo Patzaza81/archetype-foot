@@ -91,7 +91,8 @@ def bilans(paris: list[dict[str, Any]], scores: dict[str, tuple[int, int]], main
 def second_choix(x: dict[str, Any], cands: list[dict[str, Any]], paris: list[dict[str, Any]], B: dict[tuple[str, str], list], P: dict[str, Any]) -> dict[str, Any] | None:
     """Seconde liste (Patrick, 30/12/2026 : trop peu de pronostics) : un match sans pari dans la première liste. D'abord le pari du spécialiste
     écarté par la seule règle de la majorité au même lieu, sinon le pari du moteur dont les VRAIS paris gelés sur ce marché dépassent
-    `reussite_min` (`autres_paris_min` paris au moins), le mieux prouvé d'abord. Mêmes cotes minimales, mêmes marchés écartés, et toujours
+    `reussite_min` (`autres_paris_min` paris au moins), le mieux prouvé d'abord. Mêmes cotes minimales, mêmes marchés écartés, cote sous
+    `autres_cote_max_exclue` (au-dessus, ces paris passent moins de 70 % du temps ; Patrick, 30/12/2026), et toujours
     `n_min_lieu` matchs de chaque équipe à son lieu."""
     L = []
     for p in paris:
@@ -100,6 +101,8 @@ def second_choix(x: dict[str, Any], cands: list[dict[str, Any]], paris: list[dic
                 and p["cote"] >= RM.cote_min_de(P, p["marche"]) - 1e-9:
             L.append((-RM.wilson(b[0], b[1]), p["source"], p))
     for c in [*cands, *(t[2] for t in sorted(L, key=lambda t: t[:2]))]:
+        if c["cote"] >= P["autres_cote_max_exclue"] - 1e-9:
+            continue
         v = au_lieu(x, c["marche"])
         if all(v[k]["joues"] >= P["n_min_lieu"] for k in ("dom", "ext")):
             return {**c, "lieu": v, "niveau": 2, "bilan": B.get((c["source"], c["marche"]))}

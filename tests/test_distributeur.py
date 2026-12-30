@@ -258,3 +258,23 @@ def test_deux_listes_jamais_melangees(tmp_path):
     S.publier(A, P, soir, tmp_path / "j", tmp_path / "s", commercial(tmp_path))
     r = json.loads((tmp_path / "s" / "resultats.json").read_text())
     assert (r["depuis"]["bilan"]["paris"], r["autres"]["bilan"]["paris"], r["autres"]["bilan"]["gagnes"]) == (1, 2, 1)
+
+
+@pytest.mark.parametrize("cote,garde", [(1.26, True), (1.3, True), (1.39, True), (1.4, False), (1.43, False), (4.4, False)])
+def test_seconde_liste_sans_grosse_cote(cote, garde):
+    B = R.bilans(*_autres(), "2026-12-30T08:00:00Z")
+    assert bool(R.second_choix(match(), [], [pari(TRI, "N2", cote)], B, P)) is garde
+    assert bool(R.second_choix(match(), [{**pari(SIG, "N2", cote), "rang": 3}], [], B, P)) is garde
+    # un autre pari du même match, sous la limite, prend la place
+    c = R.second_choix(match(), [{**pari(SIG, "1N", cote), "rang": 3}], [pari(TRI, "N2", 1.3)], B, P)
+    assert c["marche"] == ("1N" if garde else "N2")
+
+
+def test_grosse_cote_gardee_dans_la_premiere_liste_et_retiree_de_la_seconde(tmp_path):
+    vieux, sc = _autres()
+    ancienne = {**P, "autres_cote_max_exclue": 9}
+    A, autres = {"m1": match(), "m3": match("m3")}, vieux + [pari(TRI, "N2", 1.5, "m3")]
+    assert S.geler(A, [pari(cote=1.5)], ancienne, T0, tmp_path, autres, sc) == 2
+    S.geler(A, [pari(cote=1.5)], P, T0 + timedelta(hours=1), tmp_path, autres, sc)
+    E = S.effectifs(S.lire(tmp_path))
+    assert E["m1"]["type"] == "pari" and E["m1"]["cote"] == 1.5 and E["m3"]["type"] != "pari"
