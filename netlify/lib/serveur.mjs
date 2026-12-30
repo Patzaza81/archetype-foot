@@ -52,17 +52,26 @@ export async function api(req, options) {
   }
 }
 
-/** Anciennes pages des moteurs, pour l'administrateur seulement. `fichiers` = liste de ce qui peut être servi (une étoile = un nom de fichier simple). */
+// Contrôle technique du système : administrateur seulement, quel que soit l'accès.
+const TECHNIQUE = /^(systeme\.(html|js)|etat_systeme\.json|controle_saisons\.json|data\/(audit_status|audit_telemetry)\.json|data\/controles\/.*)$/;
+
+/** Pages d'origine des moteurs, consultables au choix avec un compte (Patrick, 30/12/2026). Pronostics ouverts (`commercial.acces` « ouvert ») : un compte
+ *  suffit ; sinon il faut l'abonnement. L'administrateur entre toujours. `fichiers` = liste de ce qui peut être servi (une étoile = un nom de fichier simple). */
 export async function atelier(req, options) {
-  const C = new Comptes(options.stockage, options), url = new URL(req.url);
+  const C = new Comptes(options.stockage, options), url = new URL(req.url), jar = cookies(req), aller = (l) => new Response(null, { status: 302, headers: { ...COMMUNS, Location: l } });
   if (req.method !== "GET" && req.method !== "HEAD") return new Response("Méthode refusée", { status: 405, headers: COMMUNS });
-  let ok = false; try { ok = await C.estAdmin(cookies(req).af_admin); } catch (e) { console.error("atelier", e?.message); }
-  if (!ok) return /text\/html/.test(req.headers.get("accept") || "") ? new Response(null, { status: 302, headers: { ...COMMUNS, Location: "/admin.html" } }) : new Response("Réservé à l'administrateur", { status: 401, headers: COMMUNS });
-  if (url.pathname === "/atelier") return new Response(null, { status: 302, headers: { ...COMMUNS, Location: "/atelier/" } });
-  let chemin; try { chemin = decodeURIComponent(url.pathname.slice("/atelier/".length)) || "index.html"; } catch { chemin = ""; }
+  let chemin; try { chemin = decodeURIComponent(url.pathname.slice("/atelier/".length)); } catch { return new Response("Introuvable", { status: 404, headers: COMMUNS }); }
+  // dans les pages d'origine, « Accueil » ramène au nouveau site ; l'ancien accueil (Ticket Accord) reste sur accueil.html
+  if (!chemin || chemin === "index.html") return aller(chemin ? "/" : "/#moteurs");
+  if (/^(compte|inscription|abonnement)\.html$/.test(chemin)) return aller("/#compte");
+  const technique = TECHNIQUE.test(chemin);
+  let ok = false;
+  try { ok = await C.estAdmin(jar.af_admin); if (!ok && !technique) { const c = await C.session(jar.af_session); ok = !!c && (options.commercial?.acces === "ouvert" || C.vue(c).abonne); } } catch (e) { console.error("atelier", e?.message); }
+  if (!ok) return /text\/html/.test(req.headers.get("accept") || "") ? aller(technique ? "/admin.html" : "/#compte") : new Response("Accès réservé", { status: 401, headers: COMMUNS });
+  if (chemin === "accueil.html") chemin = "index.html";
   const permis = options.fichiers.some((f) => f === chemin || (f.includes("*") && f.split("*").length === 2 && chemin.startsWith(f.split("*")[0]) && chemin.endsWith(f.split("*")[1]) && /^[\w-]+$/.test(chemin.slice(f.split("*")[0].length, -f.split("*")[1].length))));
   if (!permis) return new Response("Introuvable", { status: 404, headers: COMMUNS });
-  const type = TYPES[chemin.split(".").pop()], entetes = { ...COMMUNS, "Content-Type": type };
+  const entetes = { ...COMMUNS, "Content-Type": TYPES[chemin.split(".").pop()] };
   let contenu = await options.lireFichier(chemin);
   if (contenu.length > 1024 && /\bgzip\b/.test(req.headers.get("accept-encoding") || "")) { contenu = gzipSync(contenu, { level: 6 }); entetes["Content-Encoding"] = "gzip"; }
   return new Response(contenu, { headers: entetes });

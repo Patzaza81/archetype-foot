@@ -3,7 +3,7 @@
   command = "echo Site statique : aucune etape de build"
   publish = "site"
 
-# Comptes, abonnements (/api) et anciennes pages des moteurs réservées à l'administrateur (/atelier). Voir docs/COMPTES.md.
+# Comptes, abonnements (/api) et pages d'origine des moteurs (/atelier, compte obligatoire). Voir docs/COMPTES.md.
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
@@ -56,7 +56,7 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 
-# Anciennes adresses : elles mènent à l'atelier, qui demande le mot de passe administrateur.
+# Anciennes adresses : elles mènent aux pages d'origine des moteurs.
 [[redirects]]
   from = "/corners_cartons.html"
   to = "/atelier/corners_cartons.html"

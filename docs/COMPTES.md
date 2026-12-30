@@ -3,7 +3,8 @@
 ## Ce qui est servi
 - `site/` seulement, sur Netlify et sur Cloudflare : une page, quatre rubriques (Pronostics, Calendrier, Résultats, Mon compte).
 - `/api` (Netlify) : comptes et abonnements. `netlify/lib/comptes.mjs` (règles), `serveur.mjs` (routes), `netlify.mjs` (stockage Netlify Blobs).
-- `/admin.html` puis `/atelier/` (Netlify) : toutes les anciennes pages des moteurs, pour l'administrateur. Le serveur contrôle chaque fichier.
+- `/atelier/` (Netlify), rubrique « Moteurs » : pages d'origine des moteurs, au choix (Patrick, 30/12/2026). Un compte est obligatoire :
+  un compte gratuit suffit si `acces` vaut « ouvert », sinon il faut l'abonnement. La page Système reste à l'administrateur. Le serveur contrôle chaque fichier.
   Les anciennes adresses (`/pronostics_verif.html`…) y mènent.
 - Cloudflare n'a pas les comptes : il montre la partie publique et renvoie vers le site principal.
 

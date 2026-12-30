@@ -12,7 +12,7 @@ function monde(plus = {}) {
   const w = { m, t: Date.parse("2026-12-30T08:00:00Z"), adminMotDePasse: ADMIN, reseau: "1.1.1.1", ...plus };
   w.stockage = { lire: async (k) => copie(m.get(k)), ecrire: async (k, v) => void m.set(k, copie(v)), creer: async (k, v) => !m.has(k) && !!m.set(k, copie(v)), effacer: async (k) => void m.delete(k), lister: async (p) => [...m.keys()].filter((k) => k.startsWith(p)) };
   w.opt = () => ({ stockage: w.stockage, adminMotDePasse: w.adminMotDePasse, reseau: w.reseau, maintenant: () => w.t, commercial: COMMERCIAL,
-    lireFichier: async (c) => (c === "data/distribution/abonnes.json" ? Buffer.from('{"paris":["secret"]}') : Buffer.from("contenu ".repeat(400) + c)), fichiers: ["index.html", "a.js", "data/x/*.json"] });
+    lireFichier: async (c) => (c === "data/distribution/abonnes.json" ? Buffer.from('{"paris":["secret"]}') : Buffer.from("contenu ".repeat(400) + c)), fichiers: ["index.html", "systeme.html", "a.js", "data/x/*.json"] });
   w.jar = {};
   w.appel = async (methode, chemin, corps, { origine = O, type = "application/json", jar = w.jar, entetes = {} } = {}) => {
     const r = await api(new Request(O + "/api" + chemin, { method: methode, body: corps === undefined ? undefined : JSON.stringify(corps), headers: { ...(methode === "POST" ? { origin: origine, "content-type": type } : {}), cookie: Object.entries(jar).map(([k, v]) => k + "=" + v).join("; "), ...entetes } }), w.opt());
@@ -103,13 +103,31 @@ test("suppression du compte", async () => {
   const w = await inscrit(monde()); assert.equal((await w.appel("POST", "/suppression", { mot_de_passe: "faux" })).s, 401);
   assert.equal((await w.appel("POST", "/suppression", { mot_de_passe: M })).s, 200); assert.ok(![...w.m.keys()].some((k) => k.startsWith("compte/")));
 });
-test("atelier : fermé au visiteur et au client, liste stricte", async () => {
-  const w = await inscrit(monde()), aller = async (c, h = {}) => atelier(new Request(O + c, { headers: { cookie: Object.entries(w.jar).map(([k, v]) => k + "=" + v).join("; "), ...h } }), w.opt());
-  assert.equal((await aller("/atelier/index.html")).status, 401); assert.equal((await aller("/atelier/", { accept: "text/html" })).headers.get("location"), "/admin.html");
-  await w.appel("POST", "/admin/connexion", { mot_de_passe: ADMIN });
-  const r = await aller("/atelier/", { "accept-encoding": "gzip" }); assert.equal(r.status, 200); assert.match(gunzipSync(Buffer.from(await r.arrayBuffer())).toString(), /index\.html$/);
-  assert.equal((await aller("/atelier/data/x/2026-12-30.json")).status, 200);
+const visite = (w) => async (c, h = {}, acces = "abonnes") => atelier(new Request(O + c, { headers: { cookie: Object.entries(w.jar).map(([k, v]) => k + "=" + v).join("; "), ...h } }), { ...w.opt(), commercial: { ...COMMERCIAL, acces } });
+const HTML = { accept: "text/html" };
+test("moteurs en accès abonnés : fermés au visiteur et au client sans abonnement, liste stricte", async () => {
+  const w = await inscrit(monde()), aller = visite(w);
+  assert.equal((await aller("/atelier/a.js")).status, 401); assert.equal((await aller("/atelier/accueil.html", HTML)).headers.get("location"), "/#compte");
+  const adm = {}; await w.appel("POST", "/admin/connexion", { mot_de_passe: ADMIN }, { jar: adm }); await w.appel("POST", "/admin/abonnement", { telephone: T, jours: 3 }, { jar: adm });
+  assert.equal((await aller("/atelier/a.js")).status, 200); assert.equal((await aller("/atelier/a.js")).headers.get("cache-control"), "private, no-store");
+  assert.equal((await aller("/atelier/systeme.html", HTML)).headers.get("location"), "/admin.html");
+  w.t += 4 * 864e5; assert.equal((await aller("/atelier/a.js")).status, 401);
+  w.t -= 4 * 864e5; await w.appel("POST", "/admin/connexion", { mot_de_passe: ADMIN });
+  const r = await aller("/atelier/accueil.html", { "accept-encoding": "gzip" }); assert.equal(r.status, 200); assert.match(gunzipSync(Buffer.from(await r.arrayBuffer())).toString(), /index\.html$/);
+  assert.equal((await aller("/atelier/systeme.html")).status, 200); assert.equal((await aller("/atelier/data/x/2026-12-30.json")).status, 200);
   for (const c of ["package.json", "data/x/../../package.json", "..%2Fpackage.json", "data/x/a%2Fb.json", "data/x/..%2F..%2Fa.json", "%E0%A4%A", "netlify/lib/comptes.mjs"]) assert.equal((await aller("/atelier/" + c)).status, 404, c);
+});
+test("moteurs en accès ouvert : un compte suffit, visiteur refusé, contrôle technique toujours fermé", async () => {
+  const w = monde(), aller = (c, h) => visite(w)(c, h, "ouvert");
+  assert.equal((await aller("/atelier/a.js")).status, 401); assert.equal((await aller("/atelier/data/x/2026-12-30.json")).status, 401);
+  assert.equal((await aller("/atelier/accueil.html", HTML)).headers.get("location"), "/#compte");
+  await inscrit(w);
+  const r = await aller("/atelier/a.js"); assert.equal(r.status, 200); assert.equal(r.headers.get("cache-control"), "private, no-store"); assert.equal(r.headers.get("netlify-cdn-cache-control"), null);
+  assert.equal((await aller("/atelier/accueil.html", HTML)).status, 200);
+  for (const c of ["systeme.html", "etat_systeme.json", "data/audit_status.json", "data/controles/x.json"]) assert.equal((await aller("/atelier/" + c)).status, 401, c);
+  for (const c of ["package.json", "netlify/lib/comptes.mjs", "data/distribution/abonnes.json", "config/commercial.json"]) assert.equal((await aller("/atelier/" + c)).status, 404, c);
+  assert.equal((await aller("/atelier/", HTML)).headers.get("location"), "/#moteurs"); assert.equal((await aller("/atelier/index.html", HTML)).headers.get("location"), "/"); assert.equal((await aller("/atelier/compte.html", HTML)).headers.get("location"), "/#compte");
+  await w.appel("POST", "/deconnexion", {}); assert.equal((await aller("/atelier/a.js")).status, 401);
 });
 test("panne du stockage : message neutre", async () => {
   const w = monde(); w.stockage.lire = async () => { throw new Error("détail interne"); };

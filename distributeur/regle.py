@@ -76,6 +76,36 @@ def choisir(x: dict[str, Any], cands: list[dict[str, Any]], P: dict[str, Any]) -
     return None
 
 
+def bilans(paris: list[dict[str, Any]], scores: dict[str, tuple[int, int]], maintenant: str) -> dict[tuple[str, str], list]:
+    """(source, marché) -> [réussis, paris, du, au] : paris gelés avant le match, matchs terminés avant `maintenant` (date ISO)."""
+    out: dict[tuple[str, str], list] = {}
+    for p in paris:
+        s, j = scores.get(str(p["match_id"])), str(p["coup_d_envoi_utc"])[:10]
+        if s is None or str(p["coup_d_envoi_utc"]) >= maintenant:
+            continue
+        b = out.setdefault((p["source"], p["marche"]), [0, 0, j, j])
+        b[0] += bool(MK.gagne(p["marche"], *s)); b[1] += 1; b[2] = min(b[2], j); b[3] = max(b[3], j)
+    return out
+
+
+def second_choix(x: dict[str, Any], cands: list[dict[str, Any]], paris: list[dict[str, Any]], B: dict[tuple[str, str], list], P: dict[str, Any]) -> dict[str, Any] | None:
+    """Seconde liste (Patrick, 30/12/2026 : trop peu de pronostics) : un match sans pari dans la première liste. D'abord le pari du spécialiste
+    écarté par la seule règle de la majorité au même lieu, sinon le pari du moteur dont les VRAIS paris gelés sur ce marché dépassent
+    `reussite_min` (`autres_paris_min` paris au moins), le mieux prouvé d'abord. Mêmes cotes minimales, mêmes marchés écartés, et toujours
+    `n_min_lieu` matchs de chaque équipe à son lieu."""
+    L = []
+    for p in paris:
+        b = B.get((p["source"], p["marche"]))
+        if b and b[1] >= P["autres_paris_min"] and b[0] / b[1] > P["reussite_min"] and p["cote"] is not None and not exclu(p["marche"], P) \
+                and p["cote"] >= RM.cote_min_de(P, p["marche"]) - 1e-9:
+            L.append((-RM.wilson(b[0], b[1]), p["source"], p))
+    for c in [*cands, *(t[2] for t in sorted(L, key=lambda t: t[:2]))]:
+        v = au_lieu(x, c["marche"])
+        if all(v[k]["joues"] >= P["n_min_lieu"] for k in ("dom", "ext")):
+            return {**c, "lieu": v, "niveau": 2, "bilan": B.get((c["source"], c["marche"]))}
+    return None
+
+
 def suspendus(regles: list[dict[str, Any]], P: dict[str, Any]) -> set[int]:
     """Rangs des spécialistes dont les VRAIS résultats prouvent qu'ils sont passés sous le seuil : borne HAUTE de Wilson à 95 % sous
     `reussite_min`. Une courte mauvaise série ne suffit donc pas. `regles` = paris terminés {source, marche, cote, gagne}."""

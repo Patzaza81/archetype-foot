@@ -53,6 +53,16 @@ cote sous 1,40). Restent aussi : majorité au même lieu, 4 matchs, suspension a
 - La tranche est jugée, classée (première), affichée et suspendue à part des victoires cotées 1,26 ou plus (615 sur 834, 73,7 %).
 - 2017-2020 : sur 134 matchs elle remplace un autre pari ; elle gagne 119 fois, le pari remplacé 103 fois.
 
+## Seconde liste, « Plus de pronostics » (Patrick, 30/12/2026 : trop peu de pronostics)
+La première liste et ses règles ne changent pas. Un match sans pari dans la première liste reçoit au plus un pari de la seconde
+(`regle.second_choix`), même cote minimale, mêmes marchés écartés, 4 matchs au même lieu :
+1. le pari du spécialiste écarté par la seule règle de la majorité au même lieu ;
+2. sinon le pari du moteur dont les vrais paris gelés sur ce marché dépassent 70 % (30 paris au moins ; 20 ou 50 donnent le même résultat),
+   le mieux prouvé d'abord.
+Ligne de journal `niveau: 2`, bilan à part (`resultats.json`, `autres`), affichée sous la première liste.
+Vraie réussite, jour par jour avec les seuls paris déjà terminés (`etudes/distributeur_2026_12/seconde_liste.py`), 25/11 au 29/12/2026 :
+première liste 411 sur 549 (74,9 %, 15,7 par jour), seconde 691 sur 965 (71,6 %, 27,6 par jour), les deux 1 102 sur 1 514 (72,8 %, 43,3 par jour).
+
 ## Fichiers
 | Fichier | Contenu |
 |---|---|
