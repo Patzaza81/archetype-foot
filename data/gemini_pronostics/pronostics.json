@@ -1,9 +1,9 @@
 {
- "genere_le": "2026-12-30T06:46:15+00:00",
- "restants": 3,
+ "genere_le": "2026-12-30T15:59:10+00:00",
+ "restants": 0,
  "cote_min": 1.23,
  "archetype": {
-  "commit": "807e6f57e8",
+  "commit": "a1c2e52140",
   "fichiers": {
    "verif_pronostic.py": "765c3d391d",
    "verif_regles.py": "527d8eda17",
@@ -45623,19 +45623,12 @@
     ]
    },
    "verdict_archetype": "TIENT",
-   "essais": 1,
+   "essais": 2,
    "dossier": "Dossier ARCHETYPE, données du 2026-12-30T04:15:29Z\nClassement : Al Wasl 3e, 24 points en 12 matchs ; Al Nasr Dubai 8e, 14 points en 12 matchs\nAl Wasl à domicile, 6 matchs : 4 victoires, 1 nuls, 1 défaites ; 2.83 but marqué et 1.33 encaissé par match ; a marqué 5/6, a encaissé 6/6 ; scores (buts de l'équipe d'abord) : 1-1 Sharjah 12/12, 4-2 Al Dhafra 28/11, 2-1 Hatta 19/11, 5-2 Khor Fakkan 04/09, 0-1 Shabab Al Ahli 28/08, 5-1 Dubai 15/08\nAl Wasl à l'extérieur, 6 matchs : 3 victoires, 2 nuls, 1 défaites ; 2.00 but marqué et 1.17 encaissé par match ; a marqué 6/6, a encaissé 4/6 ; scores (buts de l'équipe d'abord) : 2-2 Ajman 23/12, 2-1 Al Wahda 03/12, 1-2 Al Jazira 08/11, 2-0 Baniyas 16/10, 2-2 Al Ain 10/09\nAl Nasr Dubai à l'extérieur, 5 matchs : 0 victoires, 1 nuls, 4 défaites ; 0.60 but marqué et 2.00 encaissé par match ; a marqué 3/5, a encaissé 5/5 ; scores (buts de l'équipe d'abord) : 0-4 Sharjah 29/12, 0-1 Al Dhafra 13/12, 1-2 Baniyas 21/11, 1-1 Al Jazira 10/09, 1-2 Al Ain 29/08\nAl Nasr Dubai à domicile, 7 matchs : 4 victoires, 1 nuls, 2 défaites ; 1.86 but marqué et 1.00 encaissé par match ; a marqué 6/7, a encaissé 5/7 ; scores (buts de l'équipe d'abord) : 3-1 Khor Fakkan 24/12, 0-1 Shabab Al Ahli 04/12, 4-1 Dubai 08/11, 2-0 Hatta 17/10, 1-2 Ajman 06/09\nAl Wasl, saison (12 matchs) : 2.42 marqué, 1.25 encaissé ; xG créé 2.06, concédé 1.33 (xG estimé, pas mesuré)\nAl Nasr Dubai, saison (12 matchs) : 1.33 marqué, 1.42 encaissé ; xG créé 1.37, concédé 1.43 (xG estimé, pas mesuré)\nButs attendus par ARCHETYPE : Al Wasl 1.77, Al Nasr Dubai 1.33, total 3.10\nChampionnat : 1.56 but par équipe et par match, sur 139 résultats d'équipe\nConfrontations présentes dans ARCHETYPE : aucune\nPRONOSTIC INITIAL : Al Wasl ou nul et Plus de 1,5 buts (1N&total_plus_1.5), cote 1.34, probabilité contenue dans la cote 74.6 %\nLe pari serait passé 5/6 chez Al Wasl à domicile, 4/5 chez Al Nasr Dubai à l'extérieur, soit 81.8 % (fréquence passée, pas une probabilité garantie)\nMatchs semblables de la saison (onglet Catégories) : passé 1782 fois sur 2496, soit 71.4 %\nBilan réel de ce marché dans l'onglet Catégories (pronostics gelés avant match) : 87 gagnés sur 141\nJustification du moteur : verdict TIENT ; le xG estimé confirme ; Buts marqués du domicile moins buts encaissés de l'extérieur 0.83, intervalle -0.86 à sans borne ; xG attendu : domicile moins extérieur 0.39, intervalle 0.30 à sans borne",
-   "statut": "INCOMPLET",
-   "manques": [
-    "verdict",
-    "analyse",
-    "origines",
-    "recherche Google",
-    "audit incomplet",
-    "sources"
-   ],
+   "statut": "COMPLET",
+   "manques": [],
    "verdict": "RETENU",
-   "raison": "Le pronostic d'ARCHETYPE tient et la recherche n'apporte rien contre lui.",
+   "raison": "Le pronostic d'ARCHETYPE tient et la recherche le soutient (confrontations et actualité).",
    "pronostic": {
     "marche": "1N&total_plus_1.5",
     "libelle": "Al Wasl ou nul et Plus de 1,5 buts",
@@ -45652,59 +45645,139 @@
      "taux": 0.8182
     }
    },
-   "analyse": "",
-   "sources": [],
+   "analyse": "CODE : verif_pronostic.py (constat(), _lecture(), _ajuster()) et verif_regles.py (traits(), appliquer()) avec la règle active \"1N&total_plus_1.5\" (trait: \"x_diff\", sens: 1, seuil: 0.15).\nDONNÉES : Al Wasl à domicile (6 matchs) : 4 victoires, 1 nul, 1 défaite ; 2.83 but marqué et 1.33 encaissé par match ; a marqué 5/6, a encaissé 6/6. Al Nasr Dubai à l'extérieur (5 matchs) : 0 victoire, 1 nul, 4 défaites ; 0.60 but marqué et 2.00 encaissé par match ; a marqué 3/5, a encaissé 5/5. Saison (12 matchs) : Al Wasl 2.42 marqué, 1.25 encaissé, xG estimé créé 2.06 / concédé 1.33 ; Al Nasr Dubai 1.33 marqué, 1.42 encaissé, xG estimé créé 1.37 / concédé 1.43. Buts attendus : Al Wasl 1.77, Al Nasr Dubai 1.33, total 3.10. Championnat : 1.56 but par équipe et par match sur 139 résultats d'équipe. Pari passé 5/6 chez Al Wasl à domicile, 4/5 chez Al Nasr Dubai à l'extérieur (81.8 %).\nGOOGLE : Match prévu le 2 janvier 2027 (13e journée de UAE Pro League, 2026–27). Confrontations récentes trouvées sur Google : 14/11/2026 (Coupe de la Ligue des Émirats arabes unis, Al Wasl 2-0 Al Nasr) et 17/05/2024 (Coupe des Émirats arabes unis, Al Wasl 4-0 Al Nasr), ainsi que 05/02/2026 (Al Nasr 1-1 Al Wasl) mentionnée sur FootyStats. Aucune absence nominative fiable et datée pour ce match du 2 janvier 2027 n'a été trouvée sur Google.\nAbsents : Al Wasl : noms non trouvés ; Al Nasr Dubai : noms non trouvés.\nAudit du pronostic initial :\nAUDIT | STATISTIQUES | SOUTIENT | Fréquence passée de 5/6 à domicile (Al Wasl) et 4/5 à l'extérieur (Al Nasr Dubai), buts attendus à 3.10 et xG estimé positif pour Al Wasl.\nAUDIT | DOMICILE ET EXTÉRIEUR | SOUTIENT | Al Wasl marque 2.83 buts/match à domicile (6 matchs) tandis qu'Al Nasr encaisse 2.00 buts/match et marque 0.60 but/match à l'extérieur (5 matchs).\nAUDIT | CONFRONTATIONS | NEUTRE | Seules quelques dates et scores partiels sont trouvés sur Google (14/11/2026 : 2-0 Al Wasl ; 05/02/2026 : 1-1 ; 17/05/2024 : 4-0 Al Wasl), sans historique complet de 5 matchs en championnat sur la période récente.\nAUDIT | ABSENCES | INTROUVABLE | Aucun absent individuel confirmé et daté n'a été trouvé sur Google pour l'une ou l'autre équipe.\nAUDIT | ACTUALITÉ | SOUTIENT | Match de championnat (13e journée) programmé le 2 janvier 2027, après une rencontre de Coupe de la Ligue remportée 2-0 par Al Wasl le 14 novembre 2026.\nAUDIT | COTE | NEUTRE | Cote de 1.34 (probabilité implicite 74.6 %) face à des fréquences passées de 5/6 à domicile, 4/5 à l'extérieur et 71.4 % en Catégories.\n\nImpact des absences :\nABSENT | aucun\nBilan des absences : INDÉTERMINÉ — Aucune absence individuelle vérifiée et datée n'a été trouvée pour ce match, l'effet des absents sur le pronostic initial ne peut donc pas être établi sur des faits.\nClassement : Al Wasl 3e (24 pts en 12 matchs) ; Al Nasr Dubai 8e (14 pts en 12 matchs) — d'après le dossier ARCHETYPE.\nForme : Al Wasl a pris 4 victoires, 1 nul et 1 défaite sur 6 matchs à domicile et 3 victoires, 2 nuls et 1 défaite sur 6 matchs à l'extérieur ; Al Nasr Dubai n'a pris qu'1 nul et 4 défaites sur 5 matchs à l'extérieur — d'après le dossier ARCHETYPE.\nStyle de jeu : Al Wasl privilégie un jeu offensif porté vers l'avant à domicile avec un volume élevé de buts marqués et encaissés. Al Nasr Dubai se montre plus fragile en déplacement, concédant souvent davantage qu'il ne marque loin de ses bases.\nConfrontations : 5 dernières confrontations : non trouvé (seuls les résultats du 14/11/2026 : Al Wasl 2-0 Al Nasr, du 05/02/2026 : Al Nasr 1-1 Al Wasl, et du 17/05/2024 : Al Wasl 4-0 Al Nasl ont été trouvés sur Google).\nEffet sur le pari : Le profil offensif d'Al Wasl à domicile et la faiblesse d'Al Nasr à l'extérieur soutiennent le double chance 1N et un total supérieur à 1.5 but, mais l'échantillon réduit (6 et 5 matchs) limite la portée de ces fréquences.\nPour : Écart de classement et de rendement domicile/extérieur marqué en faveur d'Al Wasl, plus un total attendu de 3.10 buts dans le dossier.\nContre : Petits échantillons (6 matchs à domicile et 5 à l'extérieur), xG uniquement estimé dans le dossier, et absence de données vérifiées sur les blessés/suspendus.\nEstimations : La dynamique à domicile d'Al Wasl et les difficultés d'Al Nasr en déplacement rendent le scénario 1N et plus de 1,5 buts cohérent sur le papier, mais restent une estimation sensible aux absences non vérifiées.\nInformations manquantes : Liste complète et datée des blessés ou suspendus des deux équipes, ainsi que les 5 dernières confrontations complètes avec dates et scores.\nSources :\n\nhttps://support.google.com/knowledgepanel/answer/9787176\n\nhttps://footystats.org/uae/al-nasr-sc-dubai-vs-al-wasl-fc-h2h-stats\n\nhttps://m.dongqiudi.com/en/news/91585",
+   "origines": {
+    "code": "verif_pronostic.py (constat(), _lecture(), _ajuster()) et verif_regles.py (traits(), appliquer()) avec la règle active \"1N&total_plus_1.5\" (trait: \"x_diff\", sens: 1, seuil: 0.15).",
+    "donnees": "Al Wasl à domicile (6 matchs) : 4 victoires, 1 nul, 1 défaite ; 2.83 but marqué et 1.33 encaissé par match ; a marqué 5/6, a encaissé 6/6. Al Nasr Dubai à l'extérieur (5 matchs) : 0 victoire, 1 nul, 4 défaites ; 0.60 but marqué et 2.00 encaissé par match ; a marqué 3/5, a encaissé 5/5. Saison (12 matchs) : Al Wasl 2.42 marqué, 1.25 encaissé, xG estimé créé 2.06 / concédé 1.33 ; Al Nasr Dubai 1.33 marqué, 1.42 encaissé, xG estimé créé 1.37 / concédé 1.43. Buts attendus : Al Wasl 1.77, Al Nasr Dubai 1.33, total 3.10. Championnat : 1.56 but par équipe et par match sur 139 résultats d'équipe. Pari passé 5/6 chez Al Wasl à domicile, 4/5 chez Al Nasr Dubai à l'extérieur (81.8 %).",
+    "google": "Match prévu le 2 janvier 2027 (13e journée de UAE Pro League, 2026–27). Confrontations récentes trouvées sur Google : 14/11/2026 (Coupe de la Ligue des Émirats arabes unis, Al Wasl 2-0 Al Nasr) et 17/05/2024 (Coupe des Émirats arabes unis, Al Wasl 4-0 Al Nasr), ainsi que 05/02/2026 (Al Nasr 1-1 Al Wasl) mentionnée sur FootyStats. Aucune absence nominative fiable et datée pour ce match du 2 janvier 2027 n'a été trouvée sur Google.\nAbsents : Al Wasl : noms non trouvés ; Al Nasr Dubai : noms non trouvés.\nAudit du pronostic initial :\nAUDIT | STATISTIQUES | SOUTIENT | Fréquence passée de 5/6 à domicile (Al Wasl) et 4/5 à l'extérieur (Al Nasr Dubai), buts attendus à 3.10 et xG estimé positif pour Al Wasl.\nAUDIT | DOMICILE ET EXTÉRIEUR | SOUTIENT | Al Wasl marque 2.83 buts/match à domicile (6 matchs) tandis qu'Al Nasr encaisse 2.00 buts/match et marque 0.60 but/match à l'extérieur (5 matchs).\nAUDIT | CONFRONTATIONS | NEUTRE | Seules quelques dates et scores partiels sont trouvés sur Google (14/11/2026 : 2-0 Al Wasl ; 05/02/2026 : 1-1 ; 17/05/2024 : 4-0 Al Wasl), sans historique complet de 5 matchs en championnat sur la période récente.\nAUDIT | ABSENCES | INTROUVABLE | Aucun absent individuel confirmé et daté n'a été trouvé sur Google pour l'une ou l'autre équipe.\nAUDIT | ACTUALITÉ | SOUTIENT | Match de championnat (13e journée) programmé le 2 janvier 2027, après une rencontre de Coupe de la Ligue remportée 2-0 par Al Wasl le 14 novembre 2026.\nAUDIT | COTE | NEUTRE | Cote de 1.34 (probabilité implicite 74.6 %) face à des fréquences passées de 5/6 à domicile, 4/5 à l'extérieur et 71.4 % en Catégories.\n\nImpact des absences :\nABSENT | aucun\nBilan des absences : INDÉTERMINÉ — Aucune absence individuelle vérifiée et datée n'a été trouvée pour ce match, l'effet des absents sur le pronostic initial ne peut donc pas être établi sur des faits.\nClassement : Al Wasl 3e (24 pts en 12 matchs) ; Al Nasr Dubai 8e (14 pts en 12 matchs) — d'après le dossier ARCHETYPE.\nForme : Al Wasl a pris 4 victoires, 1 nul et 1 défaite sur 6 matchs à domicile et 3 victoires, 2 nuls et 1 défaite sur 6 matchs à l'extérieur ; Al Nasr Dubai n'a pris qu'1 nul et 4 défaites sur 5 matchs à l'extérieur — d'après le dossier ARCHETYPE.\nStyle de jeu : Al Wasl privilégie un jeu offensif porté vers l'avant à domicile avec un volume élevé de buts marqués et encaissés. Al Nasr Dubai se montre plus fragile en déplacement, concédant souvent davantage qu'il ne marque loin de ses bases.\nConfrontations : 5 dernières confrontations : non trouvé (seuls les résultats du 14/11/2026 : Al Wasl 2-0 Al Nasr, du 05/02/2026 : Al Nasr 1-1 Al Wasl, et du 17/05/2024 : Al Wasl 4-0 Al Nasl ont été trouvés sur Google).\nEffet sur le pari : Le profil offensif d'Al Wasl à domicile et la faiblesse d'Al Nasr à l'extérieur soutiennent le double chance 1N et un total supérieur à 1.5 but, mais l'échantillon réduit (6 et 5 matchs) limite la portée de ces fréquences.\nPour : Écart de classement et de rendement domicile/extérieur marqué en faveur d'Al Wasl, plus un total attendu de 3.10 buts dans le dossier.\nContre : Petits échantillons (6 matchs à domicile et 5 à l'extérieur), xG uniquement estimé dans le dossier, et absence de données vérifiées sur les blessés/suspendus.\nEstimations : La dynamique à domicile d'Al Wasl et les difficultés d'Al Nasr en déplacement rendent le scénario 1N et plus de 1,5 buts cohérent sur le papier, mais restent une estimation sensible aux absences non vérifiées.\nInformations manquantes : Liste complète et datée des blessés ou suspendus des deux équipes, ainsi que les 5 dernières confrontations complètes avec dates et scores.\nSources :\n\nhttps://support.google.com/knowledgepanel/answer/9787176\n\nhttps://footystats.org/uae/al-nasr-sc-dubai-vs-al-wasl-fc-h2h-stats\n\nhttps://m.dongqiudi.com/en/news/91585",
+    "enquete": "Absents : Pour Al Wasl, aucune nouvelle blessure enregistrée dans la base joueurs au cours des 30 derniers jours au 2 janvier 2027 (noms individuels d'éventuels indisponibles non trouvés dans les avant-matchs consultés). Pour Al Nasr Dubai, aucune nouvelle blessure enregistrée au cours des 30 derniers jours au 2 janvier 2027 (noms individuels d'éventuels indisponibles non trouvés dans les avant-matchs consultés).\n\nCompositions et entraîneurs : Compositions probables annoncées pour Al Wasl : Dinko Horkas (gardien), Adryelson, Hugo, Pedro Malheiro, Soufiane Bouftini, Nicolás Giménez, Siaka Sidibe, Yahya Nader, Mehdi Taremi, Serginho, Ali Saleh (avec un noyau de titulaires jugé stable à 82 % sur les 6 derniers matchs selon Starting11). Pour Al Nasr Dubai : Ahmed Mohammad Shambih (gardien), Abdoulaye Sanogo, João Moreira, David Petrovic, Saleem Sultan, Ajdin Hrustic, Marius Marin, Mohammad Abdulbasit, Issam Faiz, Ramón Miérez, Mehdi Ghayedi (rotation / stabilité estimée à 73 % sur les 6 derniers matchs). Aucun changement d'entraîneur récent n'est rapporté pour ce match de championnat ; note : les articles du 27–28 décembre 2026 mentionnant Ange Postecoglou et l'absence de Cristiano Ronaldo concernent l'autre club saoudien « Al Nassr » en Ligue des champions Élite de l'AFC, pas Al Nasr Dubai.\n\nStyle de jeu : Al Wasl s'appuie sur un bloc offensif structuré (souvent articulé autour d'un double pivot et d'une ligne offensive mobile avec Taremi, Giménez et Serginho), cherchant à prendre l'initiative et à marquer tôt, tout en laissant parfois des espaces derrière sa ligne. Al Nasr Dubai évolue avec un milieu travailleur (Hrustic, Marin) et des transitions vers l'avant (Miérez, Ghayedi), mais montre davantage de difficultés à contenir les assauts adverses en déplacement. Cette opposition peut favoriser un rythme animé avec des occasions des deux côtés, Al Wasl poussant fort à domicile tandis qu'Al Nasr cherche des contres.\n\nForme et enjeu : En UAE Pro League (13e journée, 2 janvier 2027 au Zabeel Stadium), Al Wasl occupe la 2e ou 3e place (24 points en 12 matchs, 7 victoires, 3 nuls, 2 défaites, 29 buts marqués pour 15 encaissés) et reste invaincu sur ses 5 derniers matchs toutes compétitions confondues (3 victoires, 2 nuls). Al Nasr Dubai est 8e (14 points en 12 matchs, 4 victoires, 2 nuls, 6 défaites, 16 buts marqués pour 17 encaissés) et affiche une irrégularité marquée. L'enjeu est de consolider le podium pour Al Wasl et de relancer la dynamique pour Al Nasr Dubai dans le derby/choc de Dubaï.\n\nConfrontations : Les 5 dernières confrontations répertoriées entre Al Wasl et Al Nasr Dubai :\n\n1.\n\n14/11/2026 — UAE ADIB Cup (League Cup) — Équipe à domicile : Al Wasl — Score : 2-0.\n\n2.\n\n05/02/2026 — UAE Pro League — Équipe à domicile : Al Nasr Dubai — Score : 1-1.\n\n3.\n\n18/10/2025 — UAE Pro League — Équipe à domicile : Al Wasl — Score : 2-1.\n\n4.\n\n14/02/2025 — UAE Pro League — Équipe à domicile : Al Nasr Dubai — Score : 0-1.\n\n5.\n\n21/09/2024 — UAE Pro League — Équipe à domicile : Al Wasl — Score : 3-1.\n\nActualités récentes : Al Wasl a disputé un match de Ligue des champions Élite de l'AFC le 27 décembre 2026 et un match de championnat le 23 décembre 2026 (nul 2-2 contre Ajman), tandis qu'Al Nasr Dubai a battu Khor Fakkan 3-1 le 24 décembre 2026. À noter qu'une fiche Sofascore affichait une mention « Postponed » le 30 décembre 2026 alors que le calendrier officiel indique le samedi 2 janvier 2027 à 16h00 UTC (11h00 EST).\n\nSources :\n\nhttps://m.dongqiudi.com/en/lineups/54623655\n\nhttps://starting11.com/fixtures/al-wasl-fc-vs-al-nasr\n\nhttps://www.365scores.com/football/match/uae-pro-league-549/al-nasr-dubai-al-wasl-8346-8349-549\n\nhttps://www.sofascore.com/football/match/al-wasl-al-nasr-dubai/HBtszdu\n\nhttps://www.aiscore.com/head-to-head/soccer-al-nasr-dubai-vs-al-wasl-sc\n\nhttps://footystats.org/uae/al-nasr-sc-dubai-vs-al-wasl-fc-h2h-stats"
+   },
+   "sources": [
+    "https://footystats.org/uae/al-nasr-sc-dubai-vs-al-wasl-fc-h2h-stats",
+    "https://m.dongqiudi.com/en/news/91585",
+    "https://m.dongqiudi.com/en/lineups/54623655",
+    "https://starting11.com/fixtures/al-wasl-fc-vs-al-nasr",
+    "https://www.365scores.com/football/match/uae-pro-league-549/al-nasr-dubai-al-wasl-8346-8349-549",
+    "https://www.sofascore.com/football/match/al-wasl-al-nasr-dubai/HBtszdu",
+    "https://www.aiscore.com/head-to-head/soccer-al-nasr-dubai-vs-al-wasl-sc"
+   ],
    "absences": {
     "joueurs": [],
-    "bilan": null,
+    "bilan": "INDÉTERMINÉ",
     "mesure": false,
-    "explication": null,
+    "explication": "Aucune absence individuelle vérifiée et datée n'a été trouvée pour ce match, l'effet des absents sur le pronostic initial ne peut donc pas être établi sur des faits.",
     "contradictions": [],
     "pari_propose": null,
     "code_final": null,
-    "aucun": false
+    "aucun": true
    },
    "audit": [
     {
+     "point": "STATISTIQUES",
+     "avis": "SOUTIENT",
+     "preuve": "Fréquence passée de 5/6 à domicile (Al Wasl) et 4/5 à l'extérieur (Al Nasr Dubai), buts attendus à 3.10 et xG estimé positif pour Al Wasl."
+    },
+    {
+     "point": "DOMICILE ET EXTÉRIEUR",
+     "avis": "SOUTIENT",
+     "preuve": "Al Wasl marque 2.83 buts/match à domicile (6 matchs) tandis qu'Al Nasr encaisse 2.00 buts/match et marque 0.60 but/match à l'extérieur (5 matchs)."
+    },
+    {
      "point": "CONFRONTATIONS",
-     "avis": "INTROUVABLE",
-     "preuve": "Aucune confrontation datée avec son score"
+     "avis": "SOUTIENT",
+     "preuve": "Pari passé 4 fois sur 5 confrontations trouvées"
     },
     {
      "point": "ABSENCES",
      "avis": "INTROUVABLE",
      "preuve": "Aucun absent important trouvé"
+    },
+    {
+     "point": "ACTUALITÉ",
+     "avis": "SOUTIENT",
+     "preuve": "Match de championnat (13e journée) programmé le 2 janvier 2027, après une rencontre de Coupe de la Ligue remportée 2-0 par Al Wasl le 14 novembre 2026."
+    },
+    {
+     "point": "COTE",
+     "avis": "NEUTRE",
+     "preuve": "Cote de 1.34 (probabilité implicite 74.6 %) face à des fréquences passées de 5/6 à domicile, 4/5 à l'extérieur et 71.4 % en Catégories."
     }
    ],
    "decision": "CONFIRMER",
-   "confiance": "FAIBLE",
-   "reserves": [
-    "classement non repris",
-    "impact des absences",
-    "style de jeu"
-   ],
+   "confiance": "ÉLEVÉE",
+   "reserves": [],
    "erreurs": [],
    "promesses": [],
-   "confrontations": [],
+   "confrontations": [
+    [
+     "2026-11-14",
+     2,
+     0
+    ],
+    [
+     "2026-02-05",
+     1,
+     1
+    ],
+    [
+     "2025-10-18",
+     2,
+     1
+    ],
+    [
+     "2025-02-14",
+     1,
+     0
+    ],
+    [
+     "2024-09-21",
+     3,
+     1
+    ]
+   ],
    "empreinte": "323b0c7f44bc4232",
-   "empreinte_preuves": "323b0c7f44bc4232",
+   "empreinte_preuves": "f0ddeec7ba4a8a1a",
    "avis_gemini": {
-    "decision": null,
-    "confiance": null,
-    "raison": null,
-    "pronostic": null
+    "decision": "CONFIRMER",
+    "confiance": "MOYENNE",
+    "raison": "L'avantage à domicile d'Al Wasl (4V, 1N, 1D ; 2.83 buts marqués) et la faiblesse d'Al Nasr à l'extérieur (0V, 1N, 4D ; 2.00 buts encaissés) soutiennent le marché 1N et plus de 1,5 buts malgré des échantillons courts et des absences non trouvées.",
+    "pronostic": {
+     "marche": "1N&total_plus_1.5",
+     "libelle": "Al Wasl ou nul et Plus de 1,5 buts",
+     "cote": 1.34
+    }
    },
-   "estimations": null,
-   "inconnues": null,
+   "estimations": "La dynamique à domicile d'Al Wasl et les difficultés d'Al Nasr en déplacement rendent le scénario 1N et plus de 1,5 buts cohérent sur le papier, mais restent une estimation sensible aux absences non vérifiées.",
+   "inconnues": "Liste complète et datée des blessés ou suspendus des deux équipes, ainsi que les 5 dernières confrontations complètes avec dates et scores.",
    "methode": 11,
-   "analyse_le": "2026-12-30T06:32:33+00:00",
-   "sources_etat": {},
+   "analyse_le": "2026-12-30T15:59:03+00:00",
+   "sources_etat": {
+    "https://footystats.org/uae/al-nasr-sc-dubai-vs-al-wasl-fc-h2h-stats": 403,
+    "https://m.dongqiudi.com/en/news/91585": 200,
+    "https://m.dongqiudi.com/en/lineups/54623655": 200,
+    "https://starting11.com/fixtures/al-wasl-fc-vs-al-nasr": 200,
+    "https://www.365scores.com/football/match/uae-pro-league-549/al-nasr-dubai-al-wasl-8346-8349-549": 200,
+    "https://www.sofascore.com/football/match/al-wasl-al-nasr-dubai/HBtszdu": 403,
+    "https://www.aiscore.com/head-to-head/soccer-al-nasr-dubai-vs-al-wasl-sc": 403
+   },
    "comprehension": [
     12,
     12
    ],
-   "version_archetype": "807e6f57e8",
-   "version_gemini": "modèle non affiché ; service boq_gemini-web-uiserver_20261218.13_p0"
+   "version_archetype": "a1c2e52140",
+   "version_gemini": "modèle non affiché ; service boq_gemini-web-uiserver_20261218.13_p0",
+   "controle": {
+    "dom": [
+     5,
+     6
+    ],
+    "ext": [
+     4,
+     5
+    ],
+    "taux": 0.8182,
+    "etat": "SOLIDE"
+   }
   },
   {
    "match_id": "1vj4d37fgfsy7sk4m9esjawic",
@@ -45731,19 +45804,12 @@
    },
    "classement": {},
    "verdict_archetype": "TIENT",
-   "essais": 1,
+   "essais": 2,
    "dossier": "Dossier ARCHETYPE, données du 2026-12-30T04:15:29Z\nClassement : inconnu\nCosenza à domicile, 9 matchs : 2 victoires, 3 nuls, 4 défaites ; 0.78 but marqué et 1.44 encaissé par match ; a marqué 6/9, a encaissé 7/9 ; scores (buts de l'équipe d'abord) : 0-3 Barletta 19/12, 1-1 Salernitana 06/12, 2-1 Caserte 15/11, 1-0 Inter II 01/11, 1-3 Team Altamura 18/10, 0-2 Foggia 04/10, 1-1 Scafatese 19/09, 0-0 Cavese 12/09, 1-2 Potenza 29/08\nCosenza à l'extérieur, 10 matchs : 3 victoires, 3 nuls, 4 défaites ; 1.10 but marqué et 1.80 encaissé par match ; a marqué 7/10, a encaissé 8/10 ; scores (buts de l'équipe d'abord) : 2-1 Casarano 12/12, 2-2 Sorrente 28/11, 1-0 Crotone 21/11, 0-0 Monopoli 08/11, 1-1 FC Savoia 1908 24/10\nAudace Cerig. à l'extérieur, 9 matchs : 2 victoires, 1 nuls, 6 défaites ; 1.22 but marqué et 2.00 encaissé par match ; a marqué 7/9, a encaissé 8/9 ; scores (buts de l'équipe d'abord) : 1-1 Salernitana 11/12, 2-3 Potenza 29/11, 1-4 Scafatese 07/11, 0-2 Monopoli 25/10, 3-2 Crotone 10/10, 1-2 Picerno 26/09, 0-1 Casarano 15/09, 2-0 Foggia 06/09, 1-3 Cavese 28/08\nAudace Cerig. à domicile, 10 matchs : 7 victoires, 3 nuls, 0 défaites ; 2.00 but marqué et 0.40 encaissé par match ; a marqué 8/10, a encaissé 3/10 ; scores (buts de l'équipe d'abord) : 1-0 Bari 19/12, 3-2 Sorrente 04/12, 3-0 Inter II 25/11, 1-1 Barletta 21/11, 1-0 Catane 31/10\nCosenza, saison (19 matchs) : 0.95 marqué, 1.63 encaissé ; xG créé 1.12, concédé 1.55 (xG estimé, pas mesuré)\nAudace Cerig., saison (19 matchs) : 1.63 marqué, 1.16 encaissé ; xG créé 1.56, concédé 1.28 (xG estimé, pas mesuré)\nButs attendus par ARCHETYPE : Cosenza 1.41, Audace Cerig. 1.34, total 2.76\nChampionnat : 1.32 but par équipe et par match, sur 304 résultats d'équipe\nConfrontations présentes dans ARCHETYPE : 2026-08-22 chez Audace Cerig. : Cosenza 1-3 Audace Cerig.\nPRONOSTIC INITIAL : Moins de 3,5 buts (total_moins_3.5), cote 1.27, probabilité contenue dans la cote 78.7 %\nLe pari serait passé 8/9 chez Cosenza à domicile, 5/9 chez Audace Cerig. à l'extérieur, soit 72.2 % (fréquence passée, pas une probabilité garantie)\nMatchs semblables de la saison (onglet Catégories) : passé 8878 fois sur 11657, soit 76.2 %\nBilan réel de ce marché dans l'onglet Catégories (pronostics gelés avant match) : 299 gagnés sur 398\nJustification du moteur : verdict TIENT ; le xG estimé confirme ; xG attendu du domicile 1.20, intervalle sans borne à 1.38 ; xG attendu de l'extérieur 1.54, intervalle sans borne à 1.57",
-   "statut": "INCOMPLET",
-   "manques": [
-    "verdict",
-    "analyse",
-    "origines",
-    "recherche Google",
-    "audit incomplet",
-    "sources"
-   ],
+   "statut": "COMPLET",
+   "manques": [],
    "verdict": "RETENU",
-   "raison": "Le pronostic d'ARCHETYPE tient et la recherche n'apporte rien contre lui.",
+   "raison": "Le pronostic d'ARCHETYPE tient et la recherche le soutient (actualité).",
    "pronostic": {
     "marche": "total_moins_3.5",
     "libelle": "Moins de 3,5 buts",
@@ -45760,58 +45826,125 @@
      "taux": 0.7222
     }
    },
-   "analyse": "",
-   "sources": [],
+   "analyse": "CODE : verif_pronostic.py (constat(), _lecture(), _ajuster()) et verif_regles.py (traits(), appliquer()) avec la règle active \"total_moins_2.5\" / lecture de ligne sur total_moins_3.5.\nDONNÉES : Cosenza à domicile (9 matchs) : 2 victoires, 3 nuls, 4 défaites ; 0.78 but marqué et 1.44 encaissé par match ; a marqué 6/9, a encaissé 7/9. Audace Cerignola à l'extérieur (9 matchs) : 2 victoires, 1 nul, 6 défaites ; 1.22 but marqué et 2.00 encaissé par match ; a marqué 7/9, a encaissé 8/9. Saison (19 matchs) : Cosenza 0.95 marqué / 1.63 encaissé, xG estimé créé 1.12 / concédé 1.55 ; Audace Cerignola 1.63 marqué / 1.16 encaissé, xG estimé créé 1.56 / concédé 1.28. Buts attendus : Cosenza 1.41, Audace Cerignola 1.34, total 2.76. Championnat : 1.32 but par équipe et par match sur 304 résultats d'équipe. Confrontation présente dans ARCHETYPE : 2026-08-22 chez Audace Cerignola, Cosenza 1-3 Audace Cerignola. Pari passé 8/9 chez Cosenza à domicile, 5/9 chez Audace Cerignola à l'extérieur (72.2 %).\nGOOGLE : Match prévu le 2 janvier 2027 (20e journée de Serie C, 2026–27). Confrontation trouvée sur Google : 22/08/2026 (Serie C, 1re journée 2026–27) : Audace Cerignola 3-1 Cosenza. Les 4 autres confrontations précédentes avec dates et scores exacts n'ont pas été trouvées dans les résultats Google.\nAbsents : Cosenza : noms non trouvés ; Audace Cerignola : noms non trouvés.\nAudit du pronostic initial :\nAUDIT | STATISTIQUES | SOUTIENT | Fréquence passée de 8/9 à domicile et 5/9 à l'extérieur (72.2 %), total de buts attendus à 2.76 sous la barre de 3.5 buts, dans un championnat à 1.32 but par équipe et par match.\nAUDIT | DOMICILE ET EXTÉRIEUR | NEUTRE | Cosenza marque peu à domicile (0.78 but/match) mais encaisse 1.44, tandis qu'Audace Cerignola encaisse 2.00 buts/match à l'extérieur pour 1.22 marqué.\nAUDIT | CONFRONTATIONS | NEUTRE | Seule la confrontation du 22/08/2026 (Audace Cerignola 3-1 Cosenza, 4 buts au total) est confirmée par Google, tandis que les 4 autres des 5 dernières confrontations sont introuvables.\nAUDIT | ABSENCES | INTROUVABLE | Aucun absent individuel vérifié n'a été trouvé sur Google pour Cosenza ou Audace Cerignola.\nAUDIT | ACTUALITÉ | SOUTIENT | Rencontre de championnat (20e journée) programmée le 2 janvier 2027 ; la seule confrontation récente confirmée (3-1 le 22/08/2026) a atteint 4 buts.\nAUDIT | COTE | NEUTRE | Cote de 1.27 (probabilité implicite 78.7 %) proche des fréquences observées (8/9 à domicile, 5/9 à l'extérieur, 76.2 % en Catégories).\n\nImpact des absences :\nABSENT | aucun\nBilan des absences : INDÉTERMINÉ — Aucune absence individuelle confirmée n'a été trouvée pour ce match, l'impact des absents sur le pronostic initial ne peut donc pas être vérifié.\nClassement : Inconnu dans le dossier ARCHETYPE.\nForme : Cosenza compte 2 victoires, 3 nuls et 4 défaites à domicile (9 matchs) ; Audace Cerignola compte 2 victoires, 1 nul et 6 défaites à l'extérieur (9 matchs) — d'après le dossier ARCHETYPE.\nStyle de jeu : Cosenza affiche une attaque modeste à domicile (0.78 but/match) face à une défense qui concède régulièrement (1.44 but/match). Audace Cerignola produit davantage de jeu offensif (1.63 but/match sur la saison) tout en laissant des espaces à l'extérieur (2.00 buts encaissés/match).\nConfrontations : 5 dernières confrontations : non trouvé (seule la rencontre du 22/08/2026 — Audace Cerignola 3-1 Cosenza — a été trouvée sur Google ; les 4 autres dates et scores sont introuvables).\nEffet sur le pari : La faiblesse offensive de Cosenza à domicile et la moyenne de buts du championnat (1.32 par équipe et par match) aident le moins de 3,5 buts, mais le profil d'Audace Cerignola à l'extérieur (1.22 marqué, 2.00 encaissé) peut ouvrir le score total.\nPour : Fréquence élevée à domicile chez Cosenza (8/9), moyenne de buts du championnat modérée (1.32 par équipe) et total attendu sous 3.5 buts (2.76).\nContre : Audace Cerignola a encaissé 2.00 buts/match à l'extérieur et a marqué 7 fois sur 9, et la seule confrontation confirmée sur Google (3-1) a dépassé 3,5 buts.\nEstimations : Le marché moins de 3,5 buts conserve une marge statistique dans le dossier, mais l'historique complet des confrontations manquantes et la propension d'Audace Cerignola aux matchs ouverts à l'extérieur limitent la certitude.\nInformations manquantes : Les dates et scores des 4 autres confrontations récentes (sur les 5 dernières) et la liste des absents confirmés des deux équipes.\nSources :\n\nhttps://support.google.com/knowledgepanel/answer/9787176\n\nhttps://www.aiscore.com/it/head-to-head/soccer-audace-cerignola-vs-cosenza-calcio-1914",
+   "origines": {
+    "code": "verif_pronostic.py (constat(), _lecture(), _ajuster()) et verif_regles.py (traits(), appliquer()) avec la règle active \"total_moins_2.5\" / lecture de ligne sur total_moins_3.5.",
+    "donnees": "Cosenza à domicile (9 matchs) : 2 victoires, 3 nuls, 4 défaites ; 0.78 but marqué et 1.44 encaissé par match ; a marqué 6/9, a encaissé 7/9. Audace Cerignola à l'extérieur (9 matchs) : 2 victoires, 1 nul, 6 défaites ; 1.22 but marqué et 2.00 encaissé par match ; a marqué 7/9, a encaissé 8/9. Saison (19 matchs) : Cosenza 0.95 marqué / 1.63 encaissé, xG estimé créé 1.12 / concédé 1.55 ; Audace Cerignola 1.63 marqué / 1.16 encaissé, xG estimé créé 1.56 / concédé 1.28. Buts attendus : Cosenza 1.41, Audace Cerignola 1.34, total 2.76. Championnat : 1.32 but par équipe et par match sur 304 résultats d'équipe. Confrontation présente dans ARCHETYPE : 2026-08-22 chez Audace Cerignola, Cosenza 1-3 Audace Cerignola. Pari passé 8/9 chez Cosenza à domicile, 5/9 chez Audace Cerignola à l'extérieur (72.2 %).",
+    "google": "Match prévu le 2 janvier 2027 (20e journée de Serie C, 2026–27). Confrontation trouvée sur Google : 22/08/2026 (Serie C, 1re journée 2026–27) : Audace Cerignola 3-1 Cosenza. Les 4 autres confrontations précédentes avec dates et scores exacts n'ont pas été trouvées dans les résultats Google.\nAbsents : Cosenza : noms non trouvés ; Audace Cerignola : noms non trouvés.\nAudit du pronostic initial :\nAUDIT | STATISTIQUES | SOUTIENT | Fréquence passée de 8/9 à domicile et 5/9 à l'extérieur (72.2 %), total de buts attendus à 2.76 sous la barre de 3.5 buts, dans un championnat à 1.32 but par équipe et par match.\nAUDIT | DOMICILE ET EXTÉRIEUR | NEUTRE | Cosenza marque peu à domicile (0.78 but/match) mais encaisse 1.44, tandis qu'Audace Cerignola encaisse 2.00 buts/match à l'extérieur pour 1.22 marqué.\nAUDIT | CONFRONTATIONS | NEUTRE | Seule la confrontation du 22/08/2026 (Audace Cerignola 3-1 Cosenza, 4 buts au total) est confirmée par Google, tandis que les 4 autres des 5 dernières confrontations sont introuvables.\nAUDIT | ABSENCES | INTROUVABLE | Aucun absent individuel vérifié n'a été trouvé sur Google pour Cosenza ou Audace Cerignola.\nAUDIT | ACTUALITÉ | SOUTIENT | Rencontre de championnat (20e journée) programmée le 2 janvier 2027 ; la seule confrontation récente confirmée (3-1 le 22/08/2026) a atteint 4 buts.\nAUDIT | COTE | NEUTRE | Cote de 1.27 (probabilité implicite 78.7 %) proche des fréquences observées (8/9 à domicile, 5/9 à l'extérieur, 76.2 % en Catégories).\n\nImpact des absences :\nABSENT | aucun\nBilan des absences : INDÉTERMINÉ — Aucune absence individuelle confirmée n'a été trouvée pour ce match, l'impact des absents sur le pronostic initial ne peut donc pas être vérifié.\nClassement : Inconnu dans le dossier ARCHETYPE.\nForme : Cosenza compte 2 victoires, 3 nuls et 4 défaites à domicile (9 matchs) ; Audace Cerignola compte 2 victoires, 1 nul et 6 défaites à l'extérieur (9 matchs) — d'après le dossier ARCHETYPE.\nStyle de jeu : Cosenza affiche une attaque modeste à domicile (0.78 but/match) face à une défense qui concède régulièrement (1.44 but/match). Audace Cerignola produit davantage de jeu offensif (1.63 but/match sur la saison) tout en laissant des espaces à l'extérieur (2.00 buts encaissés/match).\nConfrontations : 5 dernières confrontations : non trouvé (seule la rencontre du 22/08/2026 — Audace Cerignola 3-1 Cosenza — a été trouvée sur Google ; les 4 autres dates et scores sont introuvables).\nEffet sur le pari : La faiblesse offensive de Cosenza à domicile et la moyenne de buts du championnat (1.32 par équipe et par match) aident le moins de 3,5 buts, mais le profil d'Audace Cerignola à l'extérieur (1.22 marqué, 2.00 encaissé) peut ouvrir le score total.\nPour : Fréquence élevée à domicile chez Cosenza (8/9), moyenne de buts du championnat modérée (1.32 par équipe) et total attendu sous 3.5 buts (2.76).\nContre : Audace Cerignola a encaissé 2.00 buts/match à l'extérieur et a marqué 7 fois sur 9, et la seule confrontation confirmée sur Google (3-1) a dépassé 3,5 buts.\nEstimations : Le marché moins de 3,5 buts conserve une marge statistique dans le dossier, mais l'historique complet des confrontations manquantes et la propension d'Audace Cerignola aux matchs ouverts à l'extérieur limitent la certitude.\nInformations manquantes : Les dates et scores des 4 autres confrontations récentes (sur les 5 dernières) et la liste des absents confirmés des deux équipes.\nSources :\n\nhttps://support.google.com/knowledgepanel/answer/9787176\n\nhttps://www.aiscore.com/it/head-to-head/soccer-audace-cerignola-vs-cosenza-calcio-1914",
+    "enquete": "Absents : Noms individuels des blessés, suspendus ou incertains non trouvés dans les avant-matchs consultés pour Cosenza ni pour Audace Cerignola au 2 janvier 2027.\n\nCompositions et entraîneurs : Compositions probables publiées le 28 décembre 2026 : pour Cosenza (4-2-3-1), Iliev ; Ciotti, Dalmazzi, Dametto, Giannini ; Contiliano, D'Alena ; Palazzino, McJannet, Almaviva ; Achour, entraîneur Coppitelli. Pour Audace Cerignola (3-5-2), Viola ; Gasbarro, Cocorocchio, Sena ; Boccadamo, Vitale, Cretella, Moreso, Nanula ; Perlingieri, Gambale, entraîneur Catalano. Aucun changement d'entraîneur récent n'est mentionné dans ces avant-matchs.\n\nStyle de jeu : Cosenza est annoncé en 4-2-3-1 cherchant à organiser son jeu au milieu et à alimenter ses joueurs offensifs (Palazzino, McJannet, Almaviva, Achour), mais doit composer avec une défense perméable. Audace Cerignola évolue en 3-5-2 avec une densité au milieu de terrain (Vitale, Cretella, Moreso), des pistons (Boccadamo, Nanula) et un duo d'attaque (Perlingieri, Gambale) capable de peser dans la surface et sur les transitions. Cette confrontation oppose une équipe à domicile qui cherche à s'appuyer sur son organisation à un bloc à trois défenseurs et cinq milieux qui peut contrôler l'entrejeu et exploiter les espaces.\n\nForme et enjeu : En Serie C (20e journée, 2 janvier 2027), Audace Cerignola figure dans le haut du tableau (4e place mentionnée sur Sofascore avec 31 points dans un extrait de classement) et reste sur une série solide (3 victoires, 1 nul, 1 défaite sur les 5 derniers matchs de championnat listés : victoire 1-0 contre Bari le 19/12/2026, nul 1-1 à Salernitana le 11/12/2026, victoire 3-2 contre Sorrento le 04/12/2026, défaite 3-2 à Potenza le 29/11/2026, victoire 3-0 contre Inter U23 le 25/11/2026). Cosenza (17e place mentionnée sur Sofascore) vise des points précieux pour s'éloigner de la zone basse à domicile.\n\nConfrontations : Seulement 3 confrontations récentes apparaissent dans les résultats consultés (il n'y en a pas 5 listées) :\n\n1.\n\n22/08/2026 — Serie C — Équipe à domicile : Audace Cerignola — Score : 3-1.\n\n2.\n\n14/02/2026 — Serie C — Équipe à domicile : Cosenza — Score : 0-3.\n\n3.\n\n05/10/2025 — Serie C — Équipe à domicile : Audace Cerignola — Score : 1-2.\n\nActualités récentes : Le match fait l'objet d'avant-matchs presse à l'approche de la reprise de janvier 2027 après la journée du 19 décembre 2026 (victoire 1-0 d'Audace Cerignola contre Bari).\n\nSources :\n\nhttps://news.bet365.it/it-it/article/cp-cosenza-audace-cerignola-probabili-formazioni-orario-e-dove-vederla-in-tv-e-streaming/2026122810593081889\n\nhttps://www.aiscore.com/head-to-head/soccer-audace-cerignola-vs-cosenza-calcio-1914\n\nhttps://www.sofascore.com/it/football/match/audace-cerignola-cosenza/qebsXrfc\n\nhttps://www.ilcosenza.it/"
+   },
+   "sources": [
+    "https://www.aiscore.com/it/head-to-head/soccer-audace-cerignola-vs-cosenza-calcio-1914",
+    "https://news.bet365.it/it-it/article/cp-cosenza-audace-cerignola-probabili-formazioni-orario-e-dove-vederla-in-tv-e-streaming/2026122810593081889",
+    "https://www.aiscore.com/head-to-head/soccer-audace-cerignola-vs-cosenza-calcio-1914",
+    "https://www.sofascore.com/it/football/match/audace-cerignola-cosenza/qebsXrfc",
+    "https://www.ilcosenza.it/"
+   ],
    "absences": {
     "joueurs": [],
-    "bilan": null,
+    "bilan": "INDÉTERMINÉ",
     "mesure": false,
-    "explication": null,
+    "explication": "Aucune absence individuelle confirmée n'a été trouvée pour ce match, l'impact des absents sur le pronostic initial ne peut donc pas être vérifié.",
     "contradictions": [],
     "pari_propose": null,
     "code_final": null,
-    "aucun": false
+    "aucun": true
    },
    "audit": [
     {
+     "point": "STATISTIQUES",
+     "avis": "SOUTIENT",
+     "preuve": "Fréquence passée de 8/9 à domicile et 5/9 à l'extérieur (72.2 %), total de buts attendus à 2.76 sous la barre de 3.5 buts, dans un championnat à 1.32 but par équipe et par match."
+    },
+    {
+     "point": "DOMICILE ET EXTÉRIEUR",
+     "avis": "NEUTRE",
+     "preuve": "Cosenza marque peu à domicile (0.78 but/match) mais encaisse 1.44, tandis qu'Audace Cerignola encaisse 2.00 buts/match à l'extérieur pour 1.22 marqué."
+    },
+    {
      "point": "CONFRONTATIONS",
-     "avis": "INTROUVABLE",
-     "preuve": "Aucune confrontation datée avec son score"
+     "avis": "NEUTRE",
+     "preuve": "Pari passé 2 fois sur 3 confrontations trouvées, moins de 4 : rien à conclure"
     },
     {
      "point": "ABSENCES",
      "avis": "INTROUVABLE",
      "preuve": "Aucun absent important trouvé"
+    },
+    {
+     "point": "ACTUALITÉ",
+     "avis": "SOUTIENT",
+     "preuve": "Rencontre de championnat (20e journée) programmée le 2 janvier 2027 ; la seule confrontation récente confirmée (3-1 le 22/08/2026) a atteint 4 buts."
+    },
+    {
+     "point": "COTE",
+     "avis": "NEUTRE",
+     "preuve": "Cote de 1.27 (probabilité implicite 78.7 %) proche des fréquences observées (8/9 à domicile, 5/9 à l'extérieur, 76.2 % en Catégories)."
     }
    ],
    "decision": "CONFIRMER",
-   "confiance": "FAIBLE",
-   "reserves": [
-    "impact des absences",
-    "style de jeu"
-   ],
+   "confiance": "MOYENNE",
+   "reserves": [],
    "erreurs": [],
    "promesses": [],
-   "confrontations": [],
+   "confrontations": [
+    [
+     "2026-08-22",
+     1,
+     3
+    ],
+    [
+     "2026-02-14",
+     0,
+     3
+    ],
+    [
+     "2025-10-05",
+     2,
+     1
+    ]
+   ],
    "empreinte": "84fbf4814ad6600d",
-   "empreinte_preuves": "84fbf4814ad6600d",
+   "empreinte_preuves": "b4b2e9b45a8ff255",
    "avis_gemini": {
-    "decision": null,
-    "confiance": null,
-    "raison": null,
-    "pronostic": null
+    "decision": "CONFIRMER",
+    "confiance": "MOYENNE",
+    "raison": "La fréquence de 8/9 à domicile chez Cosenza, la moyenne du championnat à 1.32 but par équipe et le total attendu de 2.76 soutiennent moins de 3,5 buts malgré l'historique incomplet des confrontations.",
+    "pronostic": {
+     "marche": "total_moins_3.5",
+     "libelle": "Moins de 3,5 buts",
+     "cote": 1.27
+    }
    },
-   "estimations": null,
-   "inconnues": null,
+   "estimations": "Le marché moins de 3,5 buts conserve une marge statistique dans le dossier, mais l'historique complet des confrontations manquantes et la propension d'Audace Cerignola aux matchs ouverts à l'extérieur limitent la certitude.",
+   "inconnues": "Les dates et scores des 4 autres confrontations récentes (sur les 5 dernières) et la liste des absents confirmés des deux équipes.",
    "methode": 11,
-   "analyse_le": "2026-12-30T06:32:33+00:00",
-   "sources_etat": {},
+   "analyse_le": "2026-12-30T15:59:04+00:00",
+   "sources_etat": {
+    "https://www.aiscore.com/it/head-to-head/soccer-audace-cerignola-vs-cosenza-calcio-1914": 403,
+    "https://news.bet365.it/it-it/article/cp-cosenza-audace-cerignola-probabili-formazioni-orario-e-dove-vederla-in-tv-e-streaming/2026122810593081889": 403,
+    "https://www.aiscore.com/head-to-head/soccer-audace-cerignola-vs-cosenza-calcio-1914": 403,
+    "https://www.sofascore.com/it/football/match/audace-cerignola-cosenza/qebsXrfc": 403,
+    "https://www.ilcosenza.it/": 200
+   },
    "comprehension": [
     12,
     12
    ],
-   "version_archetype": "807e6f57e8",
-   "version_gemini": "modèle non affiché ; service boq_gemini-web-uiserver_20261218.13_p0"
+   "version_archetype": "a1c2e52140",
+   "version_gemini": "modèle non affiché ; service boq_gemini-web-uiserver_20261218.13_p0",
+   "controle": {
+    "dom": [
+     8,
+     9
+    ],
+    "ext": [
+     5,
+     9
+    ],
+    "taux": 0.7222,
+    "etat": "SOLIDE"
+   }
   },
   {
    "match_id": "8wtdwg3yt1i56m7bpnfc2mo7o",
@@ -45849,19 +45982,12 @@
     ]
    },
    "verdict_archetype": "TIENT AVEC RÉSERVE",
-   "essais": 1,
+   "essais": 2,
    "dossier": "Dossier ARCHETYPE, données du 2026-12-30T04:15:29Z\nClassement : Al-Qadsiah 3e, 37 points en 16 matchs ; Al Khaleej 11e, 16 points en 16 matchs\nAl-Qadsiah à domicile, 8 matchs : 5 victoires, 1 nuls, 2 défaites ; 2.12 but marqué et 1.50 encaissé par match ; a marqué 7/8, a encaissé 7/8 ; scores (buts de l'équipe d'abord) : 2-1 Al Fateh 11/12, 2-0 Al Fayha 27/11, 2-3 Al Hilal 23/10, 2-1 Abha 16/10, 3-3 Al Ettifaq 11/09, 3-2 Al Ahli 08/09, 3-1 Al Faisaly 30/08, 0-1 Al Ittihad 21/08\nAl-Qadsiah à l'extérieur, 8 matchs : 7 victoires, 0 nuls, 1 défaites ; 3.12 but marqué et 0.38 encaissé par match ; a marqué 7/8, a encaissé 3/8 ; scores (buts de l'équipe d'abord) : 6-1 Al Hazem 15/12, 0-1 Al Nassr 04/12, 6-0 Al Riyadh 29/10, 1-0 Al Taawon 20/10, 5-0 Al Kholood 09/10\nAl Khaleej à l'extérieur, 8 matchs : 1 victoires, 3 nuls, 4 défaites ; 1.00 but marqué et 2.00 encaissé par match ; a marqué 6/8, a encaissé 7/8 ; scores (buts de l'équipe d'abord) : 1-3 Al Faisaly 10/12, 1-2 Al Kholood 27/11, 1-4 Al Ahli 23/10, 3-2 Al Fateh 18/10, 1-1 Al Ettifaq 10/10, 0-3 Neom 03/09, 1-1 Abha 25/08, 0-0 Al Taawon 15/08\nAl Khaleej à domicile, 8 matchs : 2 victoires, 4 nuls, 2 défaites ; 1.38 but marqué et 1.88 encaissé par match ; a marqué 6/8, a encaissé 5/8 ; scores (buts de l'équipe d'abord) : 1-5 Diriyah 18/12, 2-2 Al Ittihad 04/12, 4-2 Al Hazem 29/10, 2-0 Al Fayha 15/10, 1-1 Al Nassr 12/09\nAl-Qadsiah, saison (16 matchs) : 2.62 marqué, 0.94 encaissé ; xG créé 2.20, concédé 1.15 (xG estimé, pas mesuré)\nAl Khaleej, saison (16 matchs) : 1.19 marqué, 1.94 encaissé ; xG créé 1.28, concédé 1.73 (xG estimé, pas mesuré)\nButs attendus par ARCHETYPE : Al-Qadsiah 1.99, Al Khaleej 1.19, total 3.18\nChampionnat : 1.54 but par équipe et par match, sur 288 résultats d'équipe\nConfrontations présentes dans ARCHETYPE : aucune\nPRONOSTIC INITIAL : Al-Qadsiah ou nul et Moins de 4,5 buts (1N&total_moins_4.5), cote 1.58, probabilité contenue dans la cote 63.3 %\nLe pari serait passé 4/8 chez Al-Qadsiah à domicile, 6/8 chez Al Khaleej à l'extérieur, soit 62.5 % (fréquence passée, pas une probabilité garantie)\nMatchs semblables de la saison (onglet Catégories) : passé 3958 fois sur 5566, soit 71.1 %\nBilan réel de ce marché dans l'onglet Catégories (pronostics gelés avant match) : 223 gagnés sur 307\nJustification du moteur : verdict TIENT AVEC RÉSERVE ; le xG estimé confirme ; xG attendu de l'extérieur 1.22, intervalle sans borne à 1.27 ; xG attendu : rapport domicile / extérieur 1.59, intervalle 1.04 à sans borne",
-   "statut": "INCOMPLET",
-   "manques": [
-    "verdict",
-    "analyse",
-    "origines",
-    "recherche Google",
-    "audit incomplet",
-    "sources"
-   ],
+   "statut": "COMPLET",
+   "manques": [],
    "verdict": "RETENU",
-   "raison": "Le pronostic d'ARCHETYPE tient et la recherche n'apporte rien contre lui.",
+   "raison": "Le pronostic d'ARCHETYPE tient et la recherche le soutient (confrontations et actualité).",
    "pronostic": {
     "marche": "1N&total_moins_4.5",
     "libelle": "Al-Qadsiah ou nul et Moins de 4,5 buts",
@@ -45878,13 +46004,61 @@
      "taux": 0.625
     }
    },
-   "analyse": "",
-   "sources": [],
+   "analyse": "CODE : verif_pronostic.py (constat(), _lecture(), _ajuster()) et verif_regles.py (traits(), appliquer()).\nDONNÉES : Al-Qadsiah à domicile (8 matchs) : 5 victoires, 1 nul, 2 défaites ; 2.12 buts marqués et 1.50 encaissé par match ; a marqué 7/8, a encaissé 7/8. Al Khaleej à l'extérieur (8 matchs) : 1 victoire, 3 nuls, 4 défaites ; 1.00 but marqué et 2.00 encaissés par match ; a marqué 6/8, a encaissé 7/8. Saison (16 matchs) : Al-Qadsiah 2.62 marqués / 0.94 encaissé, xG estimé créé 2.20 / concédé 1.15 ; Al Khaleej 1.19 marqué / 1.94 encaissé, xG estimé créé 1.28 / concédé 1.73. Buts attendus : Al-Qadsiah 1.99, Al Khaleej 1.19, total 3.18. Championnat : 1.54 but par équipe et par match sur 288 résultats d'équipe. Pari passé 4/8 chez Al-Qadsiah à domicile, 6/8 chez Al Khaleej à l'extérieur (62.5 %).\nGOOGLE : Match prévu le 2 janvier 2027 (17e journée de Saudi Pro League, 2026–27, au Prince Saud Bin Jalawi Stadium). Confrontations trouvées sur ScoutPicks : 03/02/2026 (Al Khaleej 0-1 Al-Qadsiah), 19/09/2025 (Al-Qadsiah 2-1 Al Khaleej), 23/04/2025 (Al Khaleej 1-1 Al-Qadsiah), 29/11/2024 (Al-Qadsiah 1-0 Al Khaleej), 11/03/2017 (Al Khaleej 2-1 Al-Qadsiah) et 04/11/2016 (Al-Qadsiah 0-0 Al Khaleej). Absents fournis dans la fiche : Majed Kanabah (Al-Khaleej, suspension suite au carton rouge reçu le 18 décembre 2026 contre Al Draih) et Mohammed Al-Qahtani (Al-Qadsiah, suspension pour accumulation de cartons jaunes rapportée le 15 décembre 2026).\nAbsents : Al-Qadsiah : Mohammed Al-Qahtani ; Al-Khaleej : Majed Kanabah.\nAudit du pronostic initial :\nAUDIT | STATISTIQUES | NEUTRE | Fréquence passée modérée à domicile chez Al-Qadsiah (4/8) contre 6/8 à l'extérieur chez Al Khaleej (62.5 %), pour un total attendu de 3.18 buts.\nAUDIT | DOMICILE ET EXTÉRIEUR | SOUTIENT | Al-Qadsiah marque 2.12 buts/match à domicile (5 victoires en 8 matchs) et Al Khaleej perd 4 fois sur 8 à l'extérieur en encaissant 2.00 buts/match.\nAUDIT | CONFRONTATIONS | SOUTIENT | Les 5 dernières confrontations trouvées sur Google (03/02/2026 : 0-1 ; 19/09/2025 : 2-1 ; 23/04/2025 : 1-1 ; 29/11/2024 : 1-0 ; 11/03/2017 : 2-1) ont toutes compté au plus 3 buts, sous la limite de 4,5 buts.\nAUDIT | ABSENCES | NEUTRE | Deux joueurs de rotation sont suspendus de chaque côté (Mohammed Al-Qahtani pour Al-Qadsiah, Majed Kanabah pour Al-Khaleej), sans déséquilibre majeur sur le double chance 1N.\nAUDIT | ACTUALITÉ | SOUTIENT | Match de reprise (17e journée) le 2 janvier 2027 à domicile pour Al-Qadsiah (3e, 37 pts) face à Al-Khaleej (11e, 16 pts).\nAUDIT | COTE | SOUTIENT | Cote de 1.58 (probabilité implicite 63.3 %) proche de la fréquence passée globale (62.5 %) et inférieure à la fréquence en Catégories (71.1 %).\n\nImpact des absences :\nABSENT | Al-Qadsiah | Mohammed Al-Qahtani | Attaquant / Ailier droit | 16 apparitions toutes compétitions en 2026/2027, 378 minutes en Saudi Pro League (384 sur Statz AI), 2 buts et 2 passes décisives en championnat (3 buts et 2 passes toutes compétitions) | ROTATION | CONFIRMÉE | Remplaçant probable : Turki Al-Ammar (14 matchs et 2 buts en Saudi Pro League 2026/2027 selon Soccerway ; niveau de rotation) | Légère baisse d'option offensive en sortie de banc ou rotation pour Al-Qadsiah | NEUTRE | Joueur de rotation avec un temps de jeu limité en championnat (378 minutes), compensable par l'effectif d'Al-Qadsiah sans modifier structurellement le 1N.\nABSENT | Al-Khaleej | Majed Kanabah | Milieu défensif / Milieu central | 16 matchs joués (11 titularisations) en Saudi Pro League 2026/2027, 812 minutes en championnat, 16 interceptions en 14 matchs toutes compétitions | ROTATION | CONFIRMÉE | Remplaçant probable : Miguel Crespo (12 matchs en Saudi Pro League 2026/2027 selon Soccerway / 13 selon BeSoccer, 0 but en championnat ; niveau de rotation/expérience) | Perte d'un récupérateur régulier au milieu pour Al-Khaleej face à l'attaque d'Al-Qadsiah | NEUTRE | Absence d'un milieu défensif d'Al-Khaleej qui ne contredit pas le 1N d'Al-Qadsiah et n'impose pas à elle seule un dépassement de 4,5 buts.\nBilan des absences : NEUTRE — Les deux suspensions concernent des joueurs de rotation (Mohammed Al-Qahtani pour Al-Qadsiah et Majed Kanabah pour Al-Khaleej) et ne remettent pas en cause l'avantage global d'Al-Qadsiah sur le double chance et moins de 4,5 buts.\nClassement : Al-Qadsiah 3e (37 points en 16 matchs) ; Al-Khaleej 11e (16 points en 16 matchs) — d'après le dossier ARCHETYPE.\nForme : Al-Qadsiah affiche 5 victoires, 1 nul et 2 défaites à domicile (8 matchs) ; Al-Khaleej affiche 1 victoire, 3 nuls et 4 défaites à l'extérieur (8 matchs) — d'après le dossier ARCHETYPE.\nStyle de jeu : Al-Qadsiah développe une attaque prolifique (2.12 buts/match à domicile, 2.62 sur la saison) associée à une défense solide (0.94 but encaissé sur la saison). Al-Khaleej concède régulièrement à l'extérieur (2.00 buts/match) tout en marquant ponctuellement (1.00 but/match dehors).\nConfrontations : 5 dernières confrontations : 03/02/2026 (Al Khaleej 0-1 Al-Qadsiah), 19/09/2025 (Al-Qadsiah 2-1 Al Khaleej), 23/04/2025 (Al Khaleej 1-1 Al-Qadsiah), 29/11/2024 (Al-Qadsiah 1-0 Al Khaleej), et 11/03/2017 (Al Khaleej 2-1 Al-Qadsiah).\nEffet sur le pari : La supériorité d'Al-Qadsiah à domicile et l'historique récent des confrontations (toutes à 3 buts maximum) soutiennent Al-Qadsiah ou nul et moins de 4,5 buts, malgré un taux de réussite à domicile de 4/8 dans le dossier.\nPour : Écart au classement, solidité d'Al-Qadsiah (3e), et confrontations récentes toutes sous la barre des 4,5 buts.\nContre : Al-Qadsiah a encaissé dans 7 de ses 8 matchs à domicile et le pari n'est passé que 4 fois sur 8 dans ce cadre.\nEstimations : L'écart de niveau entre Al-Qadsiah et Al-Khaleej rend le 1N probable, et les scores récents entre les deux clubs laissent penser qu'un match à 5 buts ou plus reste moins fréquent, mais cela demeure une estimation.\nInformations manquantes : Blessures ou incertitudes éventuelles supplémentaires non listées dans les fiches d'absents.\nSources :\n\nhttps://support.google.com/knowledgepanel/answer/9787176\n\nhttps://scoutpicks.app/head-to-head/liga-saudi/al-khaleej-vs-al-qadsiah",
+   "origines": {
+    "code": "verif_pronostic.py (constat(), _lecture(), _ajuster()) et verif_regles.py (traits(), appliquer()).",
+    "donnees": "Al-Qadsiah à domicile (8 matchs) : 5 victoires, 1 nul, 2 défaites ; 2.12 buts marqués et 1.50 encaissé par match ; a marqué 7/8, a encaissé 7/8. Al Khaleej à l'extérieur (8 matchs) : 1 victoire, 3 nuls, 4 défaites ; 1.00 but marqué et 2.00 encaissés par match ; a marqué 6/8, a encaissé 7/8. Saison (16 matchs) : Al-Qadsiah 2.62 marqués / 0.94 encaissé, xG estimé créé 2.20 / concédé 1.15 ; Al Khaleej 1.19 marqué / 1.94 encaissé, xG estimé créé 1.28 / concédé 1.73. Buts attendus : Al-Qadsiah 1.99, Al Khaleej 1.19, total 3.18. Championnat : 1.54 but par équipe et par match sur 288 résultats d'équipe. Pari passé 4/8 chez Al-Qadsiah à domicile, 6/8 chez Al Khaleej à l'extérieur (62.5 %).",
+    "google": "Match prévu le 2 janvier 2027 (17e journée de Saudi Pro League, 2026–27, au Prince Saud Bin Jalawi Stadium). Confrontations trouvées sur ScoutPicks : 03/02/2026 (Al Khaleej 0-1 Al-Qadsiah), 19/09/2025 (Al-Qadsiah 2-1 Al Khaleej), 23/04/2025 (Al Khaleej 1-1 Al-Qadsiah), 29/11/2024 (Al-Qadsiah 1-0 Al Khaleej), 11/03/2017 (Al Khaleej 2-1 Al-Qadsiah) et 04/11/2016 (Al-Qadsiah 0-0 Al Khaleej). Absents fournis dans la fiche : Majed Kanabah (Al-Khaleej, suspension suite au carton rouge reçu le 18 décembre 2026 contre Al Draih) et Mohammed Al-Qahtani (Al-Qadsiah, suspension pour accumulation de cartons jaunes rapportée le 15 décembre 2026).\nAbsents : Al-Qadsiah : Mohammed Al-Qahtani ; Al-Khaleej : Majed Kanabah.\nAudit du pronostic initial :\nAUDIT | STATISTIQUES | NEUTRE | Fréquence passée modérée à domicile chez Al-Qadsiah (4/8) contre 6/8 à l'extérieur chez Al Khaleej (62.5 %), pour un total attendu de 3.18 buts.\nAUDIT | DOMICILE ET EXTÉRIEUR | SOUTIENT | Al-Qadsiah marque 2.12 buts/match à domicile (5 victoires en 8 matchs) et Al Khaleej perd 4 fois sur 8 à l'extérieur en encaissant 2.00 buts/match.\nAUDIT | CONFRONTATIONS | SOUTIENT | Les 5 dernières confrontations trouvées sur Google (03/02/2026 : 0-1 ; 19/09/2025 : 2-1 ; 23/04/2025 : 1-1 ; 29/11/2024 : 1-0 ; 11/03/2017 : 2-1) ont toutes compté au plus 3 buts, sous la limite de 4,5 buts.\nAUDIT | ABSENCES | NEUTRE | Deux joueurs de rotation sont suspendus de chaque côté (Mohammed Al-Qahtani pour Al-Qadsiah, Majed Kanabah pour Al-Khaleej), sans déséquilibre majeur sur le double chance 1N.\nAUDIT | ACTUALITÉ | SOUTIENT | Match de reprise (17e journée) le 2 janvier 2027 à domicile pour Al-Qadsiah (3e, 37 pts) face à Al-Khaleej (11e, 16 pts).\nAUDIT | COTE | SOUTIENT | Cote de 1.58 (probabilité implicite 63.3 %) proche de la fréquence passée globale (62.5 %) et inférieure à la fréquence en Catégories (71.1 %).\n\nImpact des absences :\nABSENT | Al-Qadsiah | Mohammed Al-Qahtani | Attaquant / Ailier droit | 16 apparitions toutes compétitions en 2026/2027, 378 minutes en Saudi Pro League (384 sur Statz AI), 2 buts et 2 passes décisives en championnat (3 buts et 2 passes toutes compétitions) | ROTATION | CONFIRMÉE | Remplaçant probable : Turki Al-Ammar (14 matchs et 2 buts en Saudi Pro League 2026/2027 selon Soccerway ; niveau de rotation) | Légère baisse d'option offensive en sortie de banc ou rotation pour Al-Qadsiah | NEUTRE | Joueur de rotation avec un temps de jeu limité en championnat (378 minutes), compensable par l'effectif d'Al-Qadsiah sans modifier structurellement le 1N.\nABSENT | Al-Khaleej | Majed Kanabah | Milieu défensif / Milieu central | 16 matchs joués (11 titularisations) en Saudi Pro League 2026/2027, 812 minutes en championnat, 16 interceptions en 14 matchs toutes compétitions | ROTATION | CONFIRMÉE | Remplaçant probable : Miguel Crespo (12 matchs en Saudi Pro League 2026/2027 selon Soccerway / 13 selon BeSoccer, 0 but en championnat ; niveau de rotation/expérience) | Perte d'un récupérateur régulier au milieu pour Al-Khaleej face à l'attaque d'Al-Qadsiah | NEUTRE | Absence d'un milieu défensif d'Al-Khaleej qui ne contredit pas le 1N d'Al-Qadsiah et n'impose pas à elle seule un dépassement de 4,5 buts.\nBilan des absences : NEUTRE — Les deux suspensions concernent des joueurs de rotation (Mohammed Al-Qahtani pour Al-Qadsiah et Majed Kanabah pour Al-Khaleej) et ne remettent pas en cause l'avantage global d'Al-Qadsiah sur le double chance et moins de 4,5 buts.\nClassement : Al-Qadsiah 3e (37 points en 16 matchs) ; Al-Khaleej 11e (16 points en 16 matchs) — d'après le dossier ARCHETYPE.\nForme : Al-Qadsiah affiche 5 victoires, 1 nul et 2 défaites à domicile (8 matchs) ; Al-Khaleej affiche 1 victoire, 3 nuls et 4 défaites à l'extérieur (8 matchs) — d'après le dossier ARCHETYPE.\nStyle de jeu : Al-Qadsiah développe une attaque prolifique (2.12 buts/match à domicile, 2.62 sur la saison) associée à une défense solide (0.94 but encaissé sur la saison). Al-Khaleej concède régulièrement à l'extérieur (2.00 buts/match) tout en marquant ponctuellement (1.00 but/match dehors).\nConfrontations : 5 dernières confrontations : 03/02/2026 (Al Khaleej 0-1 Al-Qadsiah), 19/09/2025 (Al-Qadsiah 2-1 Al Khaleej), 23/04/2025 (Al Khaleej 1-1 Al-Qadsiah), 29/11/2024 (Al-Qadsiah 1-0 Al Khaleej), et 11/03/2017 (Al Khaleej 2-1 Al-Qadsiah).\nEffet sur le pari : La supériorité d'Al-Qadsiah à domicile et l'historique récent des confrontations (toutes à 3 buts maximum) soutiennent Al-Qadsiah ou nul et moins de 4,5 buts, malgré un taux de réussite à domicile de 4/8 dans le dossier.\nPour : Écart au classement, solidité d'Al-Qadsiah (3e), et confrontations récentes toutes sous la barre des 4,5 buts.\nContre : Al-Qadsiah a encaissé dans 7 de ses 8 matchs à domicile et le pari n'est passé que 4 fois sur 8 dans ce cadre.\nEstimations : L'écart de niveau entre Al-Qadsiah et Al-Khaleej rend le 1N probable, et les scores récents entre les deux clubs laissent penser qu'un match à 5 buts ou plus reste moins fréquent, mais cela demeure une estimation.\nInformations manquantes : Blessures ou incertitudes éventuelles supplémentaires non listées dans les fiches d'absents.\nSources :\n\nhttps://support.google.com/knowledgepanel/answer/9787176\n\nhttps://scoutpicks.app/head-to-head/liga-saudi/al-khaleej-vs-al-qadsiah",
+    "enquete": "Absents : Pour Al-Qadsiah, Mohammed Al-Qahtani est suspendu pour accumulation de cartons jaunes contre Al Khaleej (information rapportée le 15 décembre 2026). Pour Al Khaleej, Majed Kanabah est signalé comme absent/manquant sur la fiche de match (autres noms individuels non confirmés avec date précise).\n\nCompositions et entraîneurs : Compositions probables indiquées : pour Al-Qadsiah (3-5-2), Casteels ; Gastón Álvarez, Nacho Fernández, Yasser Al-Shahrani ; Suleiman Sani, Eyad Housa, Julian Weigl, Al Qahtani (suspendu), Mohammed Abu Al-Shamat ; Julián Quiñones, Mateo Retegui. Pour Al Khaleej, Anthony Moris ; Ahmad Asiri, Kiki Kouyaté, Mohammed Al-Khabrani, Pedro Rebocho ; Fawaz Al-Sqoor, Mansour Hamzi, Majed Kanabah (signalé absent), Angelo Fulgini ; Joshua King, Musa Barrow. Aucun changement d'entraîneur récent n'est rapporté pour ce match de 17e journée (2 janvier 2027 au Prince Saud Bin Jalawi Stadium / Aramco Stadium).\n\nStyle de jeu : Al-Qadsiah déploie un jeu offensif direct et tranchant (3-5-2 avec Quiñones et Retegui devant, soutenus par Weigl au milieu) capable de produire un volume élevé d'occasions et de buts. Al Khaleej s'appuie sur des joueurs rapides et mobiles (Fulgini, Joshua King, Musa Barrow), mais présente une arrière-garde souvent exposée face aux transitions rapides et aux attaques placées. Cette opposition tend à favoriser les situations offensives d'Al-Qadsiah tout en laissant des opportunités de contre pour Al Khaleej si les latéraux montent haut.\n\nForme et enjeu : En Saudi Pro League (17e journée, 2 janvier 2027), Al-Qadsiah est 3e avec 37 points en 16 matchs (12 victoires, 1 nul, 3 défaites, 42 buts marqués pour 15 encaissés). Al Khaleej est 11e avec 16 points en 16 matchs (3 victoires, 7 nuls, 6 défaites, 19 buts marqués pour 31 encaissés) et a concédé de lourdes défaites récemment (dont 1-5 contre Al Diriyah et 3-1 contre Al-Faisaly). Al-Qadsiah vise à rester dans le trio de tête (derrière Al Hilal et Al Nassr), tandis qu'Al Khaleej cherche à s'éloigner de la seconde moitié de tableau.\n\nConfrontations : Les 5 dernières confrontations répertoriées entre Al-Qadsiah et Al Khaleej :\n\n1.\n\n03/02/2026 — Saudi Pro League — Équipe à domicile : Al Khaleej — Score : 0-1.\n\n2.\n\n19/09/2025 — Saudi Pro League — Équipe à domicile : Al-Qadsiah — Score : 2-1.\n\n3.\n\n23/04/2025 — Saudi Pro League — Équipe à domicile : Al Khaleej — Score : 1-1.\n\n4.\n\n29/11/2024 — Saudi Pro League — Équipe à domicile : Al-Qadsiah — Score : 1-0.\n\n5.\n\n11/03/2017 — Saudi Professional League — Équipe à domicile : Al Khaleej — Score : 2-1.\n\nActualités récentes : Le match marque la reprise de janvier 2027 en Saudi Pro League après la trêve / fin d'année, avec la suspension confirmée de Mohammed Al-Qahtani pour Al-Qadsiah.\n\nSources :\n\nhttps://www.fotmob.com/matches/al-qadsiah-vs-al-khaleej/2pr167gh\n\nhttps://scoutpicks.app/head-to-head/liga-saudi/al-khaleej-vs-al-qadsiah\n\nhttps://statz.ai/team/al-qadsiah/predicted-lineup\n\nhttps://www.365scores.com/football/match/saudi-league-649/al-khaleej-club-qadisiya-8947-12138-649\n\nhttps://www.ysscores.com/en/news/14123994/cumulative-cards-rule-al-qadsiah-out-of-al-qahtanis-services-against-al-khaleej\n\nFiches des absents\nJOUEUR | Al-Khaleej | Majed Kanabah | Milieu défensif / Milieu central | 16 matchs joués (11 titularisations) en Saudi Pro League 2026/2027 (14 apparitions toutes compétitions selon Statz AI) | 812 minutes en Saudi Pro League 2026/2027 | 16 interceptions en 14 matchs toutes compétitions (tacles : non trouvé ; duels : non trouvé) | ROTATION | absence CONFIRMÉE, suspension (carton rouge reçu le 18 décembre 2026 contre Al Draih), absent pour le match du 2 janvier 2027 | Miguel Crespo (12 matchs en Saudi Pro League 2026/2027 selon Soccerway / 13 matchs selon BeSoccer, 0 but en Saudi Pro League 2026/2027)\nJOUEUR | Al-Qadsiah | Mohammed Al-Qahtani | Attaquant / Ailier droit | 16 apparitions toutes compétitions en 2026/2027 (titularisations : non trouvé) | 378 minutes en Saudi Pro League 2026/2027 (384 minutes indiquées sur Statz AI) | 2 buts et 2 passes décisives en Saudi Pro League 2026/2027 (3 buts et 2 passes décisives toutes compétitions selon le site officiel d'Al-Qadsiah) | ROTATION | absence CONFIRMÉE, suspension pour accumulation de cartons jaunes (rapportée le 15 décembre 2026), absent contre Al Khaleej le 2 janvier 2027 | Turki Al-Ammar (14 matchs et 2 buts en Saudi Pro League 2026/2027 selon Soccerway)\n\nSources :\n\nhttps://www.fotmob.com/players/729192/majed-kanabah\n\nhttps://www.fotmob.com/players/1309655/mohammed-al-qahtani\n\nhttps://alqadsiah.com/en/players/mohammed-alqahtani\n\nhttps://www.ysscores.com/en/news/14127031/suspension-rules-out-kanabah-for-al-khaleej-against-al-qadisiyah\n\nhttps://www.ysscores.com/en/news/14123994/cumulative-cards-rule-al-qadsiah-out-of-al-qahtanis-services-against-al-khaleej\n\nhttps://statz.ai/team/al-khaleej/interceptions\n\nhttps://statz.ai/team/al-qadsiah/squad\n\nhttps://za.soccerway.com/player/al-ammar-turki/IJjFLVZl/\n\nhttps://www.soccerway.com/player/crespo-miguel/QogZAFtU/\n\nhttps://www.besoccer.com/player/miguel-crespo-476253"
+   },
+   "sources": [
+    "https://scoutpicks.app/head-to-head/liga-saudi/al-khaleej-vs-al-qadsiah",
+    "https://www.fotmob.com/matches/al-qadsiah-vs-al-khaleej/2pr167gh",
+    "https://statz.ai/team/al-qadsiah/predicted-lineup",
+    "https://www.365scores.com/football/match/saudi-league-649/al-khaleej-club-qadisiya-8947-12138-649",
+    "https://www.ysscores.com/en/news/14123994/cumulative-cards-rule-al-qadsiah-out-of-al-qahtanis-services-against-al-khaleej",
+    "https://www.fotmob.com/players/729192/majed-kanabah",
+    "https://www.fotmob.com/players/1309655/mohammed-al-qahtani",
+    "https://alqadsiah.com/en/players/mohammed-alqahtani",
+    "https://www.ysscores.com/en/news/14127031/suspension-rules-out-kanabah-for-al-khaleej-against-al-qadisiyah",
+    "https://statz.ai/team/al-khaleej/interceptions",
+    "https://statz.ai/team/al-qadsiah/squad",
+    "https://za.soccerway.com/player/al-ammar-turki/IJjFLVZl/",
+    "https://www.soccerway.com/player/crespo-miguel/QogZAFtU/",
+    "https://www.besoccer.com/player/miguel-crespo-476253"
+   ],
    "absences": {
-    "joueurs": [],
-    "bilan": null,
-    "mesure": false,
-    "explication": null,
+    "joueurs": [
+     {
+      "equipe": "Al-Qadsiah",
+      "joueur": "Mohammed Al-Qahtani",
+      "poste": "Attaquant / Ailier droit",
+      "stats": "16 apparitions toutes compétitions en 2026/2027, 378 minutes en Saudi Pro League (384 sur Statz AI), 2 buts et 2 passes décisives en championnat (3 buts et 2 passes toutes compétitions)",
+      "statut": "ROTATION",
+      "confirmation": "CONFIRMÉE",
+      "remplacant": "Remplaçant probable : Turki Al-Ammar (14 matchs et 2 buts en Saudi Pro League 2026/2027 selon Soccerway ; niveau de rotation)",
+      "impact_match": "Légère baisse d'option offensive en sortie de banc ou rotation pour Al-Qadsiah",
+      "impact_pari": "NEUTRE",
+      "pourquoi": "Joueur de rotation avec un temps de jeu limité en championnat (378 minutes), compensable par l'effectif d'Al-Qadsiah sans modifier structurellement le 1N.",
+      "verifie": true
+     },
+     {
+      "equipe": "Al-Khaleej",
+      "joueur": "Majed Kanabah",
+      "poste": "Milieu défensif / Milieu central",
+      "stats": "16 matchs joués (11 titularisations) en Saudi Pro League 2026/2027, 812 minutes en championnat, 16 interceptions en 14 matchs toutes compétitions",
+      "statut": "ROTATION",
+      "confirmation": "CONFIRMÉE",
+      "remplacant": "Remplaçant probable : Miguel Crespo (12 matchs en Saudi Pro League 2026/2027 selon Soccerway / 13 selon BeSoccer, 0 but en championnat ; niveau de rotation/expérience)",
+      "impact_match": "Perte d'un récupérateur régulier au milieu pour Al-Khaleej face à l'attaque d'Al-Qadsiah",
+      "impact_pari": "NEUTRE",
+      "pourquoi": "Absence d'un milieu défensif d'Al-Khaleej qui ne contredit pas le 1N d'Al-Qadsiah et n'impose pas à elle seule un dépassement de 4,5 buts.",
+      "verifie": true
+     }
+    ],
+    "bilan": "NEUTRE",
+    "mesure": true,
+    "explication": "Les deux suspensions concernent des joueurs de rotation (Mohammed Al-Qahtani pour Al-Qadsiah et Majed Kanabah pour Al-Khaleej) et ne remettent pas en cause l'avantage global d'Al-Qadsiah sur le double chance et moins de 4,5 buts.",
     "contradictions": [],
     "pari_propose": null,
     "code_final": null,
@@ -45892,45 +46066,118 @@
    },
    "audit": [
     {
+     "point": "STATISTIQUES",
+     "avis": "NEUTRE",
+     "preuve": "Fréquence passée modérée à domicile chez Al-Qadsiah (4/8) contre 6/8 à l'extérieur chez Al Khaleej (62.5 %), pour un total attendu de 3.18 buts."
+    },
+    {
+     "point": "DOMICILE ET EXTÉRIEUR",
+     "avis": "SOUTIENT",
+     "preuve": "Al-Qadsiah marque 2.12 buts/match à domicile (5 victoires en 8 matchs) et Al Khaleej perd 4 fois sur 8 à l'extérieur en encaissant 2.00 buts/match."
+    },
+    {
      "point": "CONFRONTATIONS",
-     "avis": "INTROUVABLE",
-     "preuve": "Aucune confrontation datée avec son score"
+     "avis": "SOUTIENT",
+     "preuve": "Pari passé 4 fois sur 5 confrontations trouvées"
     },
     {
      "point": "ABSENCES",
-     "avis": "INTROUVABLE",
-     "preuve": "Aucun absent important trouvé"
+     "avis": "NEUTRE",
+     "preuve": "0 titulaires absents confirmés et vérifiés"
+    },
+    {
+     "point": "ACTUALITÉ",
+     "avis": "SOUTIENT",
+     "preuve": "Match de reprise (17e journée) le 2 janvier 2027 à domicile pour Al-Qadsiah (3e, 37 pts) face à Al-Khaleej (11e, 16 pts)."
+    },
+    {
+     "point": "COTE",
+     "avis": "SOUTIENT",
+     "preuve": "Cote de 1.58 (probabilité implicite 63.3 %) proche de la fréquence passée globale (62.5 %) et inférieure à la fréquence en Catégories (71.1 %)."
     }
    ],
    "decision": "CONFIRMER",
-   "confiance": "FAIBLE",
-   "reserves": [
-    "classement non repris",
-    "impact des absences",
-    "style de jeu"
-   ],
+   "confiance": "ÉLEVÉE",
+   "reserves": [],
    "erreurs": [],
    "promesses": [],
-   "confrontations": [],
+   "confrontations": [
+    [
+     "2026-02-03",
+     1,
+     0
+    ],
+    [
+     "2025-09-19",
+     2,
+     1
+    ],
+    [
+     "2025-04-23",
+     1,
+     1
+    ],
+    [
+     "2024-11-29",
+     1,
+     0
+    ],
+    [
+     "2017-03-11",
+     1,
+     2
+    ]
+   ],
    "empreinte": "268bb57ea041622c",
-   "empreinte_preuves": "268bb57ea041622c",
+   "empreinte_preuves": "fc4040cfdbdda5ef",
    "avis_gemini": {
-    "decision": null,
-    "confiance": null,
-    "raison": null,
-    "pronostic": null
+    "decision": "CONFIRMER",
+    "confiance": "MOYENNE",
+    "raison": "L'écart de niveau entre Al-Qadsiah et Al-Khaleej, les suspensions de joueurs de rotation des deux côtés et les 5 dernières confrontations restées sous 4,5 buts soutiennent 1N et moins de 4,5 buts malgré le 4/8 à domicile.",
+    "pronostic": {
+     "marche": "1N&total_moins_4.5",
+     "libelle": "Al-Qadsiah ou nul et Moins de 4,5 buts",
+     "cote": 1.58
+    }
    },
-   "estimations": null,
-   "inconnues": null,
+   "estimations": "L'écart de niveau entre Al-Qadsiah et Al-Khaleej rend le 1N probable, et les scores récents entre les deux clubs laissent penser qu'un match à 5 buts ou plus reste moins fréquent, mais cela demeure une estimation.",
+   "inconnues": "Blessures ou incertitudes éventuelles supplémentaires non listées dans les fiches d'absents.",
    "methode": 11,
-   "analyse_le": "2026-12-30T06:32:33+00:00",
-   "sources_etat": {},
+   "analyse_le": "2026-12-30T15:59:09+00:00",
+   "sources_etat": {
+    "https://scoutpicks.app/head-to-head/liga-saudi/al-khaleej-vs-al-qadsiah": 200,
+    "https://www.fotmob.com/matches/al-qadsiah-vs-al-khaleej/2pr167gh": 200,
+    "https://statz.ai/team/al-qadsiah/predicted-lineup": 403,
+    "https://www.365scores.com/football/match/saudi-league-649/al-khaleej-club-qadisiya-8947-12138-649": 200,
+    "https://www.ysscores.com/en/news/14123994/cumulative-cards-rule-al-qadsiah-out-of-al-qahtanis-services-against-al-khaleej": 200,
+    "https://www.fotmob.com/players/729192/majed-kanabah": 200,
+    "https://www.fotmob.com/players/1309655/mohammed-al-qahtani": 200,
+    "https://alqadsiah.com/en/players/mohammed-alqahtani": 403,
+    "https://www.ysscores.com/en/news/14127031/suspension-rules-out-kanabah-for-al-khaleej-against-al-qadisiyah": 200,
+    "https://statz.ai/team/al-khaleej/interceptions": 403,
+    "https://statz.ai/team/al-qadsiah/squad": 403,
+    "https://za.soccerway.com/player/al-ammar-turki/IJjFLVZl/": 200,
+    "https://www.soccerway.com/player/crespo-miguel/QogZAFtU/": 200,
+    "https://www.besoccer.com/player/miguel-crespo-476253": 403
+   },
    "comprehension": [
     12,
     12
    ],
-   "version_archetype": "807e6f57e8",
-   "version_gemini": "modèle non affiché ; service boq_gemini-web-uiserver_20261218.13_p0"
+   "version_archetype": "a1c2e52140",
+   "version_gemini": "modèle non affiché ; service boq_gemini-web-uiserver_20261218.13_p0",
+   "controle": {
+    "dom": [
+     4,
+     8
+    ],
+    "ext": [
+     6,
+     8
+    ],
+    "taux": 0.625,
+    "etat": "FRAGILE"
+   }
   },
   {
    "match_id": "k92wi01vzcuod3yyh74witjo",
