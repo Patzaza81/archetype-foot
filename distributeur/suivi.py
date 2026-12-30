@@ -1,0 +1,266 @@
+"""Suivi du distributeur. Usage : python -m distributeur.suivi [pipeline|reconstituer|verifier]
+
+- geler()      : un pari par match à venir ; une ligne au journal `data/distribution/journal_AAAA-MM.jsonl` quand le pari change (ou est retiré).
+                 La DERNIÈRE ligne avant le coup d'envoi compte. Ajout seulement ; chaque ligne porte l'empreinte de la précédente.
+- resultats()  : une ligne par pari dont le score est connu.
+- publier()    : `data/distribution/abonnes.json` (complet, hors du site) et `site/donnees/*.json` (ce que tout visiteur peut lire).
+                 Accès « ouvert » : tout est public. Accès « abonnes » : les paris à venir réservés sont publiés SANS le pari.
+- reconstituer(): une seule fois, paris déjà gelés par les quatre sources avant l'ouverture, réunis avec la même règle. Compté à part."""
+from __future__ import annotations
+
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from archetype_selector.sources import empreinte_chainee, rupture_chaine
+from moteur_moteurs import marches as MK
+from moteur_moteurs import regle as RM
+from moteur_moteurs import sources as SRC
+from . import regle as R
+
+DOSSIER = R.RACINE / "data" / "distribution"
+SITE = R.RACINE / "site" / "donnees"
+COMMERCIAL = R.RACINE / "config" / "commercial.json"
+SOURCES = {"Élites": SRC.elites, "Sigma": SRC.sigma, "Pat sélection – Robustes": SRC.pat, "Analyse Verdict – onglet Catégories": SRC.verdict_onglets}
+EN_COURS = timedelta(hours=3)
+
+
+def _json(o: Any) -> str:
+    return json.dumps(o, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _ecrire(chemin: Path, o: Any) -> None:
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(_json(o), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- journal
+def fichiers(dossier: Path = DOSSIER) -> list[Path]:
+    return sorted(dossier.glob("journal_*.jsonl"))
+
+
+def lire(dossier: Path = DOSSIER) -> list[dict[str, Any]]:
+    return [json.loads(l) for f in fichiers(dossier) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def ajouter(corps: list[dict[str, Any]], maintenant: datetime, dossier: Path = DOSSIER) -> None:
+    if not corps:
+        return
+    if verifier(dossier) is not None:
+        raise ValueError("journal du distributeur altéré : rien n'est ajouté")
+    f = dossier / f"journal_{maintenant:%Y-%m}.jsonl"
+    lignes = lire(dossier)
+    prec = lignes[-1]["empreinte"] if lignes else ""
+    dossier.mkdir(parents=True, exist_ok=True)
+    with f.open("a", encoding="utf-8") as h:
+        for c in corps:
+            prec = empreinte_chainee(prec, c)
+            h.write(_json({**c, "empreinte": prec}) + "\n")
+
+
+def verifier(dossier: Path = DOSSIER) -> int | None:
+    """None si la chaîne d'empreintes est intacte, sinon le numéro de la première ligne fausse (tous mois à la suite)."""
+    return rupture_chaine([(i, "", l) for i, l in enumerate(lire(dossier), 1)])
+
+
+def effectifs(lignes: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """match_id -> dernière décision écrite avant le coup d'envoi (pari ou retrait)."""
+    out = {}
+    for l in lignes:
+        if l["type"] in ("pari", "retrait") and SRC._t(l["gele_le"]) < SRC._t(l["coup_d_envoi_utc"]):
+            out[l["match_id"]] = l
+    return out
+
+
+# ---------------------------------------------------------------- décision
+def lire_sources(P: dict[str, Any]) -> list[dict[str, Any]]:
+    """Paris gelés des seules sources publiées. Une source illisible arrête tout : mieux vaut garder la page d'avant qu'une page amputée."""
+    noms = {s["source"] for s in P["specialistes"]}
+    return [p for n in SOURCES if n in noms for p in SOURCES[n]() if p["source"] == n]
+
+
+def pari(x: dict[str, Any], c: dict[str, Any], maintenant: datetime) -> dict[str, Any]:
+    return {"type": "pari", "match_id": str(x["match_id"]), "gele_le": maintenant.isoformat(timespec="seconds"), "jour": x["date"],
+            "heure": x.get("heure_cameroun"), "coup_d_envoi_utc": x["coup_d_envoi_utc"], "competition": x.get("competition"), "domicile": x["domicile"],
+            "exterieur": x["exterieur"], "marche": c["marche"], "cote": c["cote"], "source": c["source"], "source_gelee_le": c["gele_le"], "lieu": c["lieu"]}
+
+
+def geler(archive: dict[str, Any], paris: list[dict[str, Any]], P: dict[str, Any], maintenant: datetime, dossier: Path = DOSSIER) -> int:
+    lignes = lire(dossier)
+    regles = [l for l in lignes if l["type"] == "resultat"]
+    C = R.candidats(paris, P, R.suspendus(regles, P))
+    dernier = {l["match_id"]: l for l in lignes if l["type"] in ("pari", "retrait")}
+    nouveaux = []
+    for x in archive.values():
+        mid, ko = str(x.get("match_id")), SRC._t(x.get("coup_d_envoi_utc"))
+        if ko is None or ko <= maintenant or (x.get("score") or {}).get("buts_dom") is not None:
+            continue
+        c = None if x.get("absent_de_la_collecte") else R.choisir(x, C.get(mid) or [], P)
+        d = dernier.get(mid)
+        actif = d is not None and d["type"] == "pari"
+        if c is None:
+            if actif:
+                nouveaux.append({"type": "retrait", "match_id": mid, "gele_le": maintenant.isoformat(timespec="seconds"), "coup_d_envoi_utc": x["coup_d_envoi_utc"]})
+            continue
+        n = pari(x, c, maintenant)
+        if actif and all(d.get(k) == n[k] for k in ("marche", "cote", "source", "coup_d_envoi_utc")):
+            continue
+        nouveaux.append(n)
+    ajouter(nouveaux, maintenant, dossier)
+    return len(nouveaux)
+
+
+def resultats(scores: dict[str, tuple[int, int]], maintenant: datetime, dossier: Path = DOSSIER) -> int:
+    lignes = lire(dossier)
+    faits = {l["match_id"] for l in lignes if l["type"] == "resultat"}
+    out = []
+    for mid, l in effectifs(lignes).items():
+        if l["type"] != "pari" or mid in faits or mid not in scores or SRC._t(l["coup_d_envoi_utc"]) > maintenant:
+            continue
+        h, a = scores[mid]
+        out.append({"type": "resultat", "match_id": mid, "regle_le": maintenant.isoformat(timespec="seconds"), "score": [h, a], "marche": l["marche"],
+                    "cote": l["cote"], "source": l["source"], "gagne": bool(MK.gagne(l["marche"], h, a))})
+    ajouter(out, maintenant, dossier)
+    return len(out)
+
+
+# ---------------------------------------------------------------- publication
+def _n(v: float | None) -> str:
+    return "—" if v is None else f"{v:.1f}".replace(".", ",")
+
+
+def raison(l: dict[str, Any]) -> str:
+    d, e = l["lieu"]["dom"], l["lieu"]["ext"]
+    return f"Passé {d['passe']} fois sur {d['joues']} chez {l['domicile']} et {e['passe']} fois sur {e['joues']} quand {l['exterieur']} se déplace."
+
+
+def explication(l: dict[str, Any]) -> str:
+    d, e = l["lieu"]["dom"], l["lieu"]["ext"]
+    b = lambda v: "but" if (v or 0) < 2 else "buts"
+    return (f"À domicile, {l['domicile']} marque {_n(d['marques'])} {b(d['marques'])} par match et en encaisse {_n(d['encaisses'])}. "
+            f"À l'extérieur, {l['exterieur']} marque {_n(e['marques'])} {b(e['marques'])} par match et en encaisse {_n(e['encaisses'])}.")
+
+
+def _lire_json(chemin: Path) -> dict[str, Any]:
+    try:
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _histoire(P: dict[str, Any]) -> dict[tuple[str, str], list[int]]:
+    return {(s["source"], s["marche"]): s["histoire"] for s in P["specialistes"]}
+
+
+def fiche(l: dict[str, Any], x: dict[str, Any] | None, H: dict, classements: dict, absents: dict) -> dict[str, Any]:
+    """Un pari prêt à afficher : phrases et nombres déjà prêts, aucun calcul dans le navigateur. La source reste interne."""
+    f = {"id": l["match_id"], "jour": l["jour"], "heure": l["heure"], "ko": l["coup_d_envoi_utc"], "competition": l["competition"], "domicile": l["domicile"],
+         "exterieur": l["exterieur"], "pari": MK.libelle(l["marche"], l["domicile"], l["exterieur"]), "type": MK.famille(l["marche"]), "cote": l["cote"],
+         "raison": raison(l), "explication": explication(l), "histoire": H.get((l["source"], l["marche"]))}
+    c = classements.get(l["match_id"])
+    if c and c.get("dom") and c.get("ext"):
+        f["classement"] = {"dom": c["dom"][:2], "ext": c["ext"][:2]}
+    a = absents.get(l["match_id"])
+    if a:
+        f["absents"] = {k: [n for y in (a["equipes"][eq].get("absents") or []) if (n := y.get("joueur"))] for k, eq in (("dom", "domicile"), ("ext", "exterieur"))}
+    if x:
+        lieu = lambda eq, dom: [[m["date"], m.get("adversaire"), m["buts_marques"], m["buts_encaisses"]] for m in RM.matchs_au_lieu(x, eq, dom)[::-1][:10]]
+        f["derniers"] = {"dom": lieu("equipe_dom", True), "ext": lieu("equipe_ext", False)}
+    return f
+
+
+def masquer(f: dict[str, Any]) -> dict[str, Any]:
+    """Pari réservé : le match reste visible, rien ne permet de deviner le pari."""
+    return {**{k: f[k] for k in ("id", "jour", "heure", "ko", "competition", "domicile", "exterieur")}, "reserve": True}
+
+
+def bilan(L: list[dict[str, Any]]) -> dict[str, Any]:
+    n, g = len(L), sum(bool(p["gagne"]) for p in L)
+    if not n:
+        return {"paris": 0, "gagnes": 0}
+    jours = sorted(p["jour"] for p in L)
+    return {"paris": n, "gagnes": g, "du": jours[0], "au": jours[-1], "cote_moyenne": round(sum(p["cote"] for p in L) / n, 2),
+            "solde_pour_100": round(100 * sum((p["cote"] if p["gagne"] else 0) - 1 for p in L) / n, 1)}
+
+
+def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, dossier: Path = DOSSIER, site: Path = SITE, commercial: Path = COMMERCIAL) -> dict[str, Any]:
+    lignes = lire(dossier)
+    E = {k: l for k, l in effectifs(lignes).items() if l["type"] == "pari"}
+    res = {l["match_id"]: l for l in lignes if l["type"] == "resultat"}
+    A = {str(x.get("match_id")): x for x in archive.values()}
+    H = _histoire(P)
+    classements = _lire_json(R.RACINE / "data" / "classements_matchs.json").get("matchs") or {}
+    absents = _lire_json(R.RACINE / "data" / "renseignements" / "fotmob" / "page.json").get("matchs") or {}
+    com = json.loads(commercial.read_text(encoding="utf-8"))
+    rang = R.rangs(P)
+    # dans un jour : d'abord les paris passés le plus souvent chez l'équipe la MOINS favorable, puis le rang du spécialiste
+    part = lambda l: min(l["lieu"][c]["passe"] / l["lieu"][c]["joues"] for c in ("dom", "ext"))
+    tri = lambda l: (l["jour"], -part(l), rang.get((l["source"], l["marche"]), 99), l["coup_d_envoi_utc"], l["match_id"])
+    ouverts = sorted((l for k, l in E.items() if k not in res and SRC._t(l["coup_d_envoi_utc"]) > maintenant - EN_COURS), key=tri)
+    fiches = [fiche(l, A.get(l["match_id"]), H, classements, absents) for l in ouverts]
+    genere = maintenant.isoformat(timespec="seconds")
+    _ecrire(dossier / "abonnes.json", {"genere_le": genere, "paris": fiches})
+    if com["acces"] == "abonnes":
+        vus: dict[str, int] = {}
+        publics = []
+        for f in fiches:
+            vus[f["jour"]] = vus.get(f["jour"], 0) + 1
+            libre = vus[f["jour"]] <= com["gratuits_par_jour"] or SRC._t(f["ko"]) <= maintenant
+            publics.append(f if libre else masquer(f))
+    elif com["acces"] == "ouvert":
+        publics = fiches
+    else:
+        raise ValueError("config/commercial.json : acces doit valoir « ouvert » ou « abonnes »")
+    _ecrire(site / "pronostics.json", {"genere_le": genere, "acces": com["acces"], "paris": publics})
+
+    finis = [{**{k: E[m][k] for k in ("jour", "coup_d_envoi_utc", "competition", "domicile", "exterieur", "marche", "cote")}, "match_id": m, "score": r["score"], "gagne": r["gagne"]}
+             for m, r in res.items() if m in E]
+    avant = _lire_json(dossier / "avant_ouverture.json").get("paris") or []
+    leger = lambda p: {"id": p["match_id"], "jour": p["jour"], "ko": p["coup_d_envoi_utc"], "competition": p["competition"], "domicile": p["domicile"], "exterieur": p["exterieur"],
+                       "pari": MK.libelle(p["marche"], p["domicile"], p["exterieur"]), "cote": p["cote"], "score": p["score"], "gagne": p["gagne"]}
+    recents = lambda L: [leger(p) for p in sorted(L, key=lambda p: (p["coup_d_envoi_utc"], p["match_id"]), reverse=True)]
+    _ecrire(site / "resultats.json", {"genere_le": genere, "ouverture": P["ouverture"], "depuis": {"bilan": bilan(finis), "paris": recents(finis)},
+                                      "avant": {"bilan": bilan(avant), "paris": recents(avant)}})
+    # l'offre est publique : prix, durée, moyens de paiement et contact, rien d'autre
+    _ecrire(site / "offre.json", {k: com[k] for k in ("acces", "offres", "paiements", "contact", "gratuits_par_jour")})
+    return {"a_venir": len(fiches), "termines": len(finis), "avant_ouverture": len(avant)}
+
+
+def reconstituer(archive: dict[str, Any], paris: list[dict[str, Any]], scores: dict, P: dict[str, Any], dossier: Path = DOSSIER) -> int:
+    f = dossier / "avant_ouverture.json"
+    if f.exists():
+        raise SystemExit("déjà fait : ce fichier ne se réécrit pas")
+    A = {str(x.get("match_id")): x for x in archive.values()}
+    L = []
+    for mid, C in R.candidats(paris, P).items():
+        x = A.get(mid)
+        if not x or mid not in scores or str(x["date"]) >= P["ouverture"] or str(x["date"]) < P["avant_ouverture_depuis"]:
+            continue
+        c = R.choisir(x, C, P)
+        if c:
+            h, a = scores[mid]
+            L.append({**{k: x.get(k) for k in ("competition", "domicile", "exterieur")}, "coup_d_envoi_utc": c["coup_d_envoi_utc"], "match_id": mid, "jour": x["date"], "marche": c["marche"],
+                      "cote": c["cote"], "source": c["source"], "gele_le": c["gele_le"], "score": [h, a], "gagne": bool(MK.gagne(c["marche"], h, a))})
+    _ecrire(f, {"note": "Paris gelés avant le coup d'envoi par les quatre sources, réunis après coup avec la règle du distributeur : jamais publiés ensemble.", "paris": sorted(L, key=lambda p: (p["coup_d_envoi_utc"], p["match_id"]))})
+    return len(L)
+
+
+def main(cmd: str) -> None:
+    if cmd == "verifier":
+        r = verifier()
+        print("journal intact" if r is None else f"journal altéré à la ligne {r}")
+        sys.exit(0 if r is None else 1)
+    from pat_selection.suivi import charger_archive
+    maintenant, P, archive = datetime.now(timezone.utc), R.charger(), charger_archive()
+    paris, scores = lire_sources(P), RM.scores()
+    if cmd == "reconstituer":
+        print(reconstituer(archive, paris, scores, P), "paris réunis"); return
+    r = resultats(scores, maintenant)
+    g = geler(archive, paris, P, maintenant)
+    print(f"distributeur : {g} ligne(s) gelée(s), {r} résultat(s) ; {publier(archive, P, maintenant)}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "pipeline")
