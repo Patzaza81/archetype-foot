@@ -1,0 +1,48 @@
+name: Distributeur central
+
+# 30/12/2026 : lit les journaux gelés d'Élites, Sigma, Catégories et Robustes, choisit un pari par match, écrit data/distribution/ et site/donnees/
+# seulement. Aucun moteur n'est lancé ni modifié. Part après la calibration (dernier gel de l'onglet Catégories), puis toutes les 6 heures pour
+# les résultats. Voir docs/DISTRIBUTEUR.md.
+on:
+  workflow_run:
+    workflows: ["Calibration P1 (mode parallèle)"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "37 5,11,17,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: distributeur
+  cancel-in-progress: false
+
+jobs:
+  distribution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy pytest
+      - run: python -m pytest tests/test_distributeur.py -q
+      - run: python -m distributeur.suivi verifier
+      - run: python -m distributeur.suivi pipeline
+      - name: Publier (data/distribution et site/donnees seulement)
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add data/distribution site/donnees
+          if git diff --cached --quiet; then echo "rien à publier"; exit 0; fi
+          git commit -m "Distributeur : pronostics et résultats"
+          git stash --include-untracked -q || true
+          for i in 1 2 3 4; do
+            git pull --rebase origin main || { git rebase --abort 2>/dev/null; echo "conflit de rebase : rien n'est publié"; exit 1; }
+            git push origin HEAD:main && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
