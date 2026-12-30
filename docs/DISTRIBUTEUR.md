@@ -59,9 +59,12 @@ La première liste et ses règles ne changent pas. Un match sans pari dans la pr
 1. le pari du spécialiste écarté par la seule règle de la majorité au même lieu ;
 2. sinon le pari du moteur dont les vrais paris gelés sur ce marché dépassent 70 % (30 paris au moins ; 20 ou 50 donnent le même résultat),
    le mieux prouvé d'abord.
+Cote sous 1,40 (`autres_cote_max_exclue`, Patrick, 30/12/2026) : au-dessus, les paris de cette liste ne passaient que 167 fois sur 258 (64,7 %),
+contre 524 sur 707 (74,1 %) en dessous. Un autre pari du match, sous 1,40, prend la place s'il existe. La première liste n'est pas concernée
+(54 sur 72 à 1,40 et plus). La limite a été choisie sur ces mêmes jours : à revérifier sur les résultats suivants.
 Ligne de journal `niveau: 2`, bilan à part (`resultats.json`, `autres`), affichée sous la première liste.
 Vraie réussite, jour par jour avec les seuls paris déjà terminés (`etudes/distributeur_2026_12/seconde_liste.py`), 25/11 au 29/12/2026 :
-première liste 411 sur 549 (74,9 %, 15,7 par jour), seconde 691 sur 965 (71,6 %, 27,6 par jour), les deux 1 102 sur 1 514 (72,8 %, 43,3 par jour).
+première liste 411 sur 549 (74,9 %, 15,7 par jour), seconde 570 sur 772 (73,8 %, 22,1 par jour), les deux 981 sur 1 321 (74,3 %, 37,7 par jour).
 
 ## Fichiers
 | Fichier | Contenu |
