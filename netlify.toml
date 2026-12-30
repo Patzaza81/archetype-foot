@@ -3,7 +3,7 @@
   command = "echo Site statique : aucune etape de build"
   publish = "site"
 
-# Comptes, abonnements (/api) et pages d'origine des moteurs (/atelier, même accès que les pronostics). Voir docs/COMPTES.md.
+# Comptes, abonnements (/api) et pages d'origine des moteurs (/atelier, compte obligatoire). Voir docs/COMPTES.md.
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"

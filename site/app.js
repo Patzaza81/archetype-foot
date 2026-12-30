@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var vue = document.getElementById("vue"), racine = document.documentElement, HEURE = "Africa/Douala";
-  var P = null, R = null, O = null, compte = null, service = true, jourChoisi = null, visibles = 30, ouvrir = null;
+  var P = null, R = null, O = null, compte = null, service = true, jourChoisi = null, visibles = 30, ouvrir = null, retour = false;
   function e(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function fr(n, d) { return Number(n).toFixed(d).replace(".", ",").replace("-", "−"); }
   function s(n) { return n > 1 ? "s" : ""; }
@@ -89,10 +89,14 @@
     ["accueil.html", "Ticket Accord", "L'ancien accueil et son ticket du jour."],
     ["journal.html", "Journal", "Les paris suivis et leurs résultats."]
   ];
-  function moteurs() {
-    return '<h1>Moteurs</h1><p class="chapo">Choisissez un moteur pour voir tous ses pronostics.</p>' + MOTEURS.map(function (m) {
-      return '<a class="ligne moteur" href="/atelier/' + m[0] + '"><div><b>' + m[1] + "</b><span>" + m[2] + '</span></div><i aria-hidden="true"></i></a>';
-    }).join("") + PIED;
+  function moteurs() {                                         // compte obligatoire (Patrick, 30/12/2026) ; le serveur le vérifie pour chaque fichier
+    var ok = compte && (!P || P.acces !== "abonnes" || compte.abonne);
+    return '<h1>Moteurs</h1><p class="chapo">Choisissez un moteur pour voir tous ses pronostics.</p>' +
+      (ok ? "" : '<section class="boite"><h2>' + (compte ? "Réservé aux abonnés" : "Un compte est nécessaire") + "</h2><p>" + (compte ? "Votre abonnement ouvre tous les moteurs." : "Créez votre compte ou connectez-vous pour ouvrir les moteurs.") + '</p><button type="button" class="bouton" data-vers-moteurs>' + (compte ? "Voir l'abonnement" : "Créer un compte ou se connecter") + "</button></section>") +
+      MOTEURS.map(function (m) {
+        var dedans = "<div><b>" + m[1] + "</b><span>" + m[2] + '</span></div><i aria-hidden="true"></i>';
+        return ok ? '<a class="ligne moteur" href="/atelier/' + m[0] + '">' + dedans + "</a>" : '<button type="button" class="ligne moteur" data-vers-moteurs>' + dedans + "</button>";
+      }).join("") + PIED;
   }
   function calendrier() {
     if (!P) return "<h1>Calendrier</h1><p class=\"vide\">Le calendrier ne se charge pas.</p>";
@@ -162,6 +166,7 @@
     if (!b) return;
     if (b.dataset.jour) { jourChoisi = b.dataset.jour; rendre(); scrollTo(0, 0); }
     else if (b.dataset.match) { jourChoisi = b.dataset.du; ouvrir = b.dataset.match; location.hash = "#pronostics"; }
+    else if ("versMoteurs" in b.dataset) { retour = !compte; location.hash = "#compte"; }
     else if ("plus" in b.dataset) { visibles += 60; rendre(); }
     else if ("recharger" in b.dataset) { R = null; charger().then(rendre); }
     else if ("sortir" in b.dataset) { b.disabled = true; api("/deconnexion", {}).then(charger, function () {}).then(function () { rendre(); }); }
@@ -171,7 +176,10 @@
     var m = f.querySelector(".message"), b = f.querySelector("button"); m.textContent = ""; m.className = "message"; b.disabled = true;
     api(f.dataset.route, Object.fromEntries(new FormData(f))).then(function (d) {
       if (f.dataset.bon) { compte = d.compte; f.reset(); m.className = "message bon"; m.textContent = f.dataset.bon; b.disabled = false; return; }
-      return charger().then(function () { rendre(); scrollTo(0, 0); });
+      return charger().then(function () {
+        if (retour && compte && !compte.provisoire) { retour = false; location.hash = "#moteurs"; return; }      // venu des moteurs : il y retourne
+        rendre(); scrollTo(0, 0);
+      });
     }).catch(function (x) { m.textContent = x.message; b.disabled = false; });
   });
   var theme = document.getElementById("theme"), garde = null; try { garde = localStorage.getItem("archetype_theme_nuit"); } catch (_) { /* stockage indisponible */ }

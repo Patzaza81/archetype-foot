@@ -117,13 +117,17 @@ test("moteurs en accès abonnés : fermés au visiteur et au client sans abonnem
   assert.equal((await aller("/atelier/systeme.html")).status, 200); assert.equal((await aller("/atelier/data/x/2026-12-30.json")).status, 200);
   for (const c of ["package.json", "data/x/../../package.json", "..%2Fpackage.json", "data/x/a%2Fb.json", "data/x/..%2F..%2Fa.json", "%E0%A4%A", "netlify/lib/comptes.mjs"]) assert.equal((await aller("/atelier/" + c)).status, 404, c);
 });
-test("moteurs en accès ouvert : visibles par tous, contrôle technique toujours fermé", async () => {
+test("moteurs en accès ouvert : un compte suffit, visiteur refusé, contrôle technique toujours fermé", async () => {
   const w = monde(), aller = (c, h) => visite(w)(c, h, "ouvert");
-  const r = await aller("/atelier/a.js"); assert.equal(r.status, 200); assert.match(r.headers.get("netlify-cdn-cache-control"), /max-age=300/);
+  assert.equal((await aller("/atelier/a.js")).status, 401); assert.equal((await aller("/atelier/data/x/2026-12-30.json")).status, 401);
+  assert.equal((await aller("/atelier/accueil.html", HTML)).headers.get("location"), "/#compte");
+  await inscrit(w);
+  const r = await aller("/atelier/a.js"); assert.equal(r.status, 200); assert.equal(r.headers.get("cache-control"), "private, no-store"); assert.equal(r.headers.get("netlify-cdn-cache-control"), null);
+  assert.equal((await aller("/atelier/accueil.html", HTML)).status, 200);
   for (const c of ["systeme.html", "etat_systeme.json", "data/audit_status.json", "data/controles/x.json"]) assert.equal((await aller("/atelier/" + c)).status, 401, c);
   for (const c of ["package.json", "netlify/lib/comptes.mjs", "data/distribution/abonnes.json", "config/commercial.json"]) assert.equal((await aller("/atelier/" + c)).status, 404, c);
   assert.equal((await aller("/atelier/", HTML)).headers.get("location"), "/#moteurs"); assert.equal((await aller("/atelier/index.html", HTML)).headers.get("location"), "/"); assert.equal((await aller("/atelier/compte.html", HTML)).headers.get("location"), "/#compte");
-  w.stockage.lire = async () => { throw new Error("panne"); }; assert.equal((await aller("/atelier/a.js")).status, 200);
+  await w.appel("POST", "/deconnexion", {}); assert.equal((await aller("/atelier/a.js")).status, 401);
 });
 test("panne du stockage : message neutre", async () => {
   const w = monde(); w.stockage.lire = async () => { throw new Error("détail interne"); };
