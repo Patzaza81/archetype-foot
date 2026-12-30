@@ -1,0 +1,4 @@
+# 30/12/2026 : ces fichiers sont reconstruits en entier à chaque passage. Quand deux passages se croisent, Git ne doit jamais mélanger leurs lignes
+# (Angers et APOEL mêlés dans la nuit du 30/12) : le fichier du dernier passage est pris entier.
+data/assemblage/*.json -merge
+data/correspondances/*.json -merge
