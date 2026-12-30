@@ -1,10 +1,12 @@
 {
  "version": "1.0.0",
  "version_contrat": 1,
- "genere_le": "2026-12-30 02:46 UTC",
+ "genere_le": "2026-12-30 03:57 UTC",
  "saison_football_data": "2627",
  "regle": "Football-Data en base ; jours manquants complétés par Matchendirect (provisoire) ; même équipe à ± 1 jour = même match ; reconstruit à chaque run, jamais cumulé",
  "bilan": {
+  "equipes_matchendirect_seul": 252,
+  "matchs_matchendirect_seul": 3598,
   "statistiques_football_data_effacees": 1,
   "mi_temps_football_data_effacees": 0,
   "doublons_evites": 3562,
@@ -12,11 +14,167 @@
   "matchs_football_data": 3576,
   "matchs_provisoires": 7,
   "matchs_sans_date_ignores": 0,
-  "equipes_matchendirect_seul": 250,
-  "matchs_matchendirect_seul": 3568,
   "equipes_couvertes_non_reliees": 31
  },
  "equipes": [
+  {
+   "cle_cache": "https://www.matchendirect.fr/equipe/a-famagouste_9jwzj3xdnav8glojgp3xhj71t.html||chypre : 1. division",
+   "competition": "chypre : 1. division",
+   "couverte_par_football_data": false,
+   "raison": "championnat non couvert par Football-Data",
+   "matchs": [
+    {
+     "date": "2026-08-30",
+     "domicile": false,
+     "adversaire": "AEL Limassol",
+     "buts_marques": 0,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/ael-limassol-a-famagouste_7pek6l82u86ic1061h5f62kgk.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-05",
+     "domicile": false,
+     "adversaire": "Apollon Limassol",
+     "buts_marques": 1,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/apollon-limassol-a-famagouste_7rppaxc5zehyaon9nd70einmc.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-12",
+     "domicile": true,
+     "adversaire": "APOEL",
+     "buts_marques": 2,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/a-famagouste-apoel_7u03a1r0fm8v6vqcsx8gkh4pg.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-19",
+     "domicile": false,
+     "adversaire": "Nea Salamis",
+     "buts_marques": 0,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/nea-salamis-a-famagouste_7uzt8r3mprbrvletrvc19qnf8.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-11",
+     "domicile": true,
+     "adversaire": "Pafos",
+     "buts_marques": 1,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/a-famagouste-pafos_7y9fwjj9rqblmsjyomh60br4k.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-18",
+     "domicile": false,
+     "adversaire": "ALS Omonia",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/als-omonia-a-famagouste_807zfprc4mbb9lr2vwq346m8k.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-24",
+     "domicile": true,
+     "adversaire": "Omonia Arad.",
+     "buts_marques": 2,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/a-famagouste-omonia-arad_82igls1kvahay3vlebwbmbfo4.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-01",
+     "domicile": false,
+     "adversaire": "Aris",
+     "buts_marques": 1,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/aris-a-famagouste_83hnptymfpnlofhaw9twdqql0.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-08",
+     "domicile": true,
+     "adversaire": "Omónia Nicosie",
+     "buts_marques": 0,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/a-famagouste-omonia-nicosie_86scsvthv5p9it2coy50b026s.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-23",
+     "domicile": false,
+     "adversaire": "Ypsonas",
+     "buts_marques": 2,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/ypsonas-a-famagouste_88ruh780tkcghumf10ki4ojro.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-28",
+     "domicile": true,
+     "adversaire": "Karmiotissa P.",
+     "buts_marques": 3,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/a-famagouste-karmiotissa-p_8b2hkk8sfq3c337mqg1xuhudw.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-02",
+     "domicile": false,
+     "adversaire": "Oly Nicosia",
+     "buts_marques": 3,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/oly-nicosia-a-famagouste_8e0pioftvtxes3fizolg29rmc.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-07",
+     "domicile": true,
+     "adversaire": "AEK Larnaca",
+     "buts_marques": 2,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/a-famagouste-aek-larnaca_8fbnnhvkm3mvakeamcqb1py50.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-13",
+     "domicile": true,
+     "adversaire": "2 AEL Limassol",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/a-famagouste-ael-limassol_8j9oeavb9mrgfwcovscjrnp5g.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-19",
+     "domicile": true,
+     "adversaire": "Apollon Limassol",
+     "buts_marques": 1,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/a-famagouste-apollon-limassol_8lkni9ia6gj4yv5368bwu3thw.html",
+     "source": "matchendirect",
+     "provisoire": false
+    }
+   ]
+  },
   {
    "cle_cache": "https://www.matchendirect.fr/equipe/aberdeen_841zp0njrq63yv4fvw6lgf60q.html||écosse : premier ligue",
    "competition": "écosse : premier ligue",
@@ -9335,6 +9493,379 @@
      "source": "football-data",
      "provisoire": false,
      "saison": "2627"
+    }
+   ]
+  },
+  {
+   "cle_cache": "https://www.matchendirect.fr/equipe/apoel_eu0or974evp0gojv63d3imktn.html||chypre : 1. division",
+   "competition": "chypre : 1. division",
+   "couverte_par_football_data": false,
+   "raison": "championnat non couvert par Football-Data",
+   "matchs": [
+    {
+     "date": "2026-08-29",
+     "domicile": false,
+     "adversaire": "AEK Larnaca",
+     "buts_marques": 1,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/aek-larnaca-apoel_7ozubawm7fcuox7mrkutzy590.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-08-31",
+     "domicile": true,
+     "adversaire": "Cardiff MU",
+     "buts_marques": 0,
+     "buts_encaisses": 5,
+     "url_match": "/live-score/ammanford-cardiff-mu_osjobhk9n7af24jjtxdg03kk.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-04",
+     "domicile": false,
+     "adversaire": "Llandudno",
+     "buts_marques": 0,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/llandudno-ammanford_t17hx6e9pwtqaiazqcnbnp5g.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-11",
+     "domicile": true,
+     "adversaire": "Caernarfon",
+     "buts_marques": 0,
+     "buts_encaisses": 5,
+     "url_match": "/live-score/ammanford-caernarfon_ubzq8986c8o5av2zgto8onpw.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-15",
+     "domicile": false,
+     "adversaire": "Barry Town",
+     "buts_marques": 2,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/barry-town-ammanford_wlx8nio4348b2k197rms3p5g.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-18",
+     "domicile": true,
+     "adversaire": "Penybont",
+     "buts_marques": 1,
+     "buts_encaisses": 5,
+     "url_match": "/live-score/ammanford-penybont_zitanufqb9uq3pzbbdo7afx0.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-26",
+     "domicile": false,
+     "adversaire": "Flint Town Utd",
+     "buts_marques": 0,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/flint-town-utd-ammanford_133h8wiijwzmk3bpwn78o0il0.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-03",
+     "domicile": true,
+     "adversaire": "Holywell",
+     "buts_marques": 2,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/ammanford-holywell_14pnd8rs1grfk2tjyd23cz0no.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-09",
+     "domicile": false,
+     "adversaire": "Cambrian",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/cambrian-ammanford_17bv37ysjb2f2odrs7jw203ys.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-23",
+     "domicile": false,
+     "adversaire": "The New Saints",
+     "buts_marques": 0,
+     "buts_encaisses": 9,
+     "url_match": "/live-score/the-new-saints-ammanford_1bj9alwu4c27x0bol3kk4zqqc.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-30",
+     "domicile": true,
+     "adversaire": "Haverfordwest",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/ammanford-haverfordwest_1cim7x9fvo5p7ohcwbj1wxt78.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-06",
+     "domicile": true,
+     "adversaire": "Briton Ferry",
+     "buts_marques": 3,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/ammanford-briton-ferry_1esanbfy3k1w84vrokalvmr6c.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-20",
+     "domicile": false,
+     "adversaire": "Cardiff MU",
+     "buts_marques": 2,
+     "buts_encaisses": 4,
+     "url_match": "/live-score/cardiff-mu-ammanford_1icz1yahrtq95ytalvzmva6fo.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-27",
+     "domicile": false,
+     "adversaire": "Colwyn Bay",
+     "buts_marques": 0,
+     "buts_encaisses": 3,
+     "url_match": "/live-score/colwyn-bay-ammanford_1ll1d2npzy4dxhowb0jz1esr8.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-05",
+     "domicile": true,
+     "adversaire": "Flint Town Utd",
+     "buts_marques": 0,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/ammanford-flint-town-utd_1n7ki8uyhy6zonxbryfuek3ro.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-18",
+     "domicile": true,
+     "adversaire": "Barry Town",
+     "buts_marques": 0,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/ammanford-barry-town_1ptfnx74y412gbi28s9xdkx78.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-26",
+     "domicile": false,
+     "adversaire": "Haverfordwest",
+     "buts_marques": 0,
+     "buts_encaisses": 4,
+     "url_match": "/live-score/haverfordwest-ammanford_1tfrzlwoaodsm60rcp64pma6s.html",
+     "source": "matchendirect",
+     "provisoire": false
+    }
+   ]
+  },
+  {
+   "cle_cache": "https://www.matchendirect.fr/equipe/angers_75qj99fhg5c0ztj2tva5u4uii.html||france : ligue 1 mcdonald's",
+   "competition": "france : ligue 1 mcdonald's",
+   "couverte_par_football_data": true,
+   "division_football_data": "F1",
+   "nom_football_data": "Angers",
+   "nom_matchendirect": "Angers",
+   "matchs_sans_date_ignores": 0,
+   "matchs": [
+    {
+     "date": "2026-08-23",
+     "domicile": true,
+     "adversaire": "Lille",
+     "buts_marques": 0,
+     "buts_encaisses": 2,
+     "buts_marques_mi_temps": 0,
+     "buts_encaisses_mi_temps": 2,
+     "tirs": 20,
+     "tirs_concedes": 11,
+     "tirs_cadres": 2,
+     "tirs_cadres_concedes": 8,
+     "corners": 8,
+     "corners_concedes": 3,
+     "cartons_jaunes": 2,
+     "cartons_rouges": 0,
+     "xg": 1.99,
+     "xg_concede": 1.24,
+     "source": "football-data",
+     "provisoire": false,
+     "saison": "2627"
+    },
+    {
+     "date": "2026-08-29",
+     "domicile": false,
+     "adversaire": "Auxerre",
+     "buts_marques": 3,
+     "buts_encaisses": 1,
+     "buts_marques_mi_temps": 1,
+     "buts_encaisses_mi_temps": 1,
+     "tirs": 15,
+     "tirs_concedes": 20,
+     "tirs_cadres": 6,
+     "tirs_cadres_concedes": 7,
+     "corners": 10,
+     "corners_concedes": 7,
+     "cartons_jaunes": 2,
+     "cartons_rouges": 0,
+     "xg": 1.74,
+     "xg_concede": 1.29,
+     "source": "football-data",
+     "provisoire": false,
+     "saison": "2627"
+    },
+    {
+     "date": "2026-09-06",
+     "domicile": true,
+     "adversaire": "AEL Limassol",
+     "buts_marques": 6,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/apoel-ael-limassol_7q2kdoi4cwk0qcxnnsg5azifo.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-12",
+     "domicile": false,
+     "adversaire": "A. Famagouste",
+     "buts_marques": 1,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/a-famagouste-apoel_7u03a1r0fm8v6vqcsx8gkh4pg.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-09-19",
+     "domicile": false,
+     "adversaire": "Apollon Limassol",
+     "buts_marques": 2,
+     "buts_encaisses": 2,
+     "url_match": "/live-score/apollon-limassol-apoel_7waydnzo3i015db3mdgvq1udw.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-10",
+     "domicile": true,
+     "adversaire": "Nea Salamis",
+     "buts_marques": 2,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/apoel-nea-salamis_7yl5bwcxbfz5yd2iu6smzu32s.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-19",
+     "domicile": false,
+     "adversaire": "Pafos",
+     "buts_marques": 0,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/pafos-apoel_7zw4f51n4c1fhbsrvcmk474es.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-10-25",
+     "domicile": true,
+     "adversaire": "ALS Omonia",
+     "buts_marques": 4,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/apoel-als-omonia_82u4f3cag0qfg3qm8ddhhh1ck.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-01",
+     "domicile": false,
+     "adversaire": "Omonia Arad.",
+     "buts_marques": 2,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/omonia-arad-apoel_854uy4j06h5gxx5k1ts4xu51w.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-08",
+     "domicile": true,
+     "adversaire": "Aris",
+     "buts_marques": 3,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/apoel-aris_874qym9pfd1hlkyek7pafkjdg.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-21",
+     "domicile": false,
+     "adversaire": "Omónia Nicosie",
+     "buts_marques": 1,
+     "buts_encaisses": 1,
+     "url_match": "/live-score/omonia-nicosie-apoel_88fzliyre6rrldge24923tk44.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-11-28",
+     "domicile": true,
+     "adversaire": "Ypsonas",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/apoel-ypsonas_8belkc7awxsos7ggj0bizyh3o.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-02",
+     "domicile": false,
+     "adversaire": "Karmiotissa P.",
+     "buts_marques": 3,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/karmiotissa-p-apoel_8dovtbfckfbyjh3j5uj1wy5uc.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-05",
+     "domicile": true,
+     "adversaire": "Oly Nicosia",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/apoel-oly-nicosia_8fndd7ggb0rqhyq5xwnnyjz10.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-12",
+     "domicile": true,
+     "adversaire": "AEK Larnaca",
+     "buts_marques": 1,
+     "buts_encaisses": 0,
+     "url_match": "/live-score/apoel-aek-larnaca_8ixw3bhuwduy1a4qsn1fm4xsk.html",
+     "source": "matchendirect",
+     "provisoire": false
+    },
+    {
+     "date": "2026-12-20",
+     "domicile": false,
+     "adversaire": "AEL Limassol",
+     "buts_marques": 2,
+     "buts_encaisses": 4,
+     "url_match": "/live-score/ael-limassol-apoel_8jxfrsjd1pkbv2iwwaxjonswk.html",
+     "source": "matchendirect",
+     "provisoire": false
     }
    ]
   },
