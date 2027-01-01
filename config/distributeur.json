@@ -1,6 +1,6 @@
 {
- "version": "2027-01-01",
- "regle": "Patrick, 01/01/2027 : les marchés les plus réussis en vrai, chacun chez son meilleur moteur, et seulement si sa règle a été testée sur d'anciennes saisons à plus de 70 %. Ordre = celui du classement validé le 01/01/2027. Les paris d'Analyse Verdict hors Catégories (test sur 20 saisons : pas mieux que les paris refusés) ne sont plus publiés, même dans la seconde liste. Liste du 30/12/2026 : tests/fixtures/distributeur_2026_12_30.json. Voir docs/DISTRIBUTEUR.md.",
+ "version": "2027-01-01b",
+ "regle": "Patrick, 01/01/2027 : la page affiche chaque jour TOUS les pronostics des dix marchés du classement, chacun pris chez son meilleur moteur, rien n'est exclu (ni majorité au même lieu, ni un seul pari par match, ni suspension, ni seconde liste). La cote minimale est celle du moteur. Liste du 30/12/2026 et son ancienne règle : tests/fixtures/distributeur_2026_12_30.json. Voir docs/DISTRIBUTEUR.md.",
  "ouverture": "2026-12-30",
  "avant_ouverture_depuis": "2026-11-25",
  "cote_min": 1.26,
@@ -30,8 +30,7 @@
    "saisons": [
     2017,
     2025
-   ],
-   "tel_quel": true
+   ]
   },
   {
    "source": "Pat sélection – Robustes",
@@ -156,14 +155,5 @@
    ]
   }
  ],
- "autres_sources_exclues": [
-  "Analyse Verdict – onglet +1,5 buts",
-  "Analyse Verdict – onglet +2,5 buts",
-  "Analyse Verdict – onglet Règles",
-  "Analyse Verdict – onglet Étude",
-  "Analyse Verdict – onglet −3,5 buts",
-  "Analyse Verdict – règle +1,5 buts",
-  "Analyse Verdict – verdict TIENT",
-  "Analyse Verdict – verdict TIENT AVEC RÉSERVE"
- ]
+ "tous_les_paris": true
 }

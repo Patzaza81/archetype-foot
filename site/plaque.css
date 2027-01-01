@@ -1,0 +1,161 @@
+/* Plaque d'un match : règles de la page Opportunités (archetype.css, af-pronostics.css, af-verif.css, af-classement.css et style de la page), copiées telles quelles
+   pour la plaque seule (Patrick, 01/01/2027 : « la même configuration et structure que dans les moteurs »). Ne pas les redessiner. Seuls les préfixes changent. */
+.plaques{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17141B}html.nuit .plaques{color:#F4F2F7}
+.plaques p,.plaques ul{margin-block:0}
+/* archetype.css */
+.plaques *{box-sizing:border-box}
+.ax-carte{--ax-fond:#FFFFFF;--ax-texte:#1A2340;--ax-doux:#5D6478;--ax-ligne:#F0D7E4;--ax-vert:#1F7A44;--ax-or:#9E6B0C;--ax-or-texte:#8A5E0A;--ax-bleu:#D94F91;--ax-bleu-texte:#B83272;--ax-violet:#D94F91;--ax-violet-texte:#B83272;--ax-vide-fond:#DDD6C8;--ax-vide-texte:#5B5548;--ax-piste:#DDE9DF;--ax-anneau:#3FA36A;--ax-centre:#17403F;--ax-etoile:#E0A82E;--ax-etoile-vide:#D9D2C2;--ax-bouton:#D94F91;position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--ax-ligne);background:var(--ax-fond);color:var(--ax-texte);box-shadow:rgba(52, 42, 24, 0.13) 0px 10px 26px;font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;line-height:1.4;text-align:left}
+html.nuit .ax-carte{--ax-fond:#1A1E29;--ax-texte:#F1EFF7;--ax-doux:#A9AEC2;--ax-ligne:#2E3342;--ax-vert:#5FD08A;--ax-or-texte:#E3B04B;--ax-bleu-texte:#F29AC4;--ax-violet-texte:#F29AC4;--ax-vide-fond:#2A2E3B;--ax-vide-texte:#A9AEC2;--ax-piste:#2E3B36;--ax-etoile-vide:#3A3F50;box-shadow:rgba(0, 0, 0, 0.45) 0px 10px 26px}
+.ax-carte *,.ax-carte ::before,.ax-carte ::after{box-sizing:border-box}
+.ax-carte [hidden]{display:none}
+.ax-match{padding:16px 16px 12px}
+.ax-ligne-match{display:grid;grid-template-columns:minmax(0px, 1fr) auto minmax(0px, 1fr);align-items:center;gap:10px}
+.ax-equipe{font-size:17px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.ax-dom{text-align:left}
+.ax-ext{text-align:right}
+.ax-horaire{display:grid;justify-items:center;text-align:center;min-width:84px}
+.ax-horaire strong{font-size:20px;font-weight:900;line-height:1.1}
+.ax-horaire span{font-size:12px;font-weight:600;color:var(--ax-doux)}
+.ax-match-bas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;min-height:32px}
+.ax-competition{margin:0px;min-width:0px;flex:1 1 auto;font-size:12.5px;font-weight:600;line-height:1.25;color:var(--ax-doux)}
+.ax-actions-tete{flex:0 0 auto;display:flex;align-items:center;gap:12px}
+.ax-details{margin:4px 16px 0px;border-top:1px solid var(--ax-ligne)}
+.ax-details summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-size:15px;font-weight:700}
+.ax-details summary::-webkit-details-marker{display:none}
+.ax-details summary:focus-visible{outline:3px solid var(--ax-texte);outline-offset:2px}
+.ax-details-corps{display:grid;gap:14px;padding:2px 0px 14px}
+.ax-carte.ax-replie{cursor:pointer}
+.ax-carte.ax-replie .ax-details{display:none}
+.ax-carte.ax-replie .ax-match{padding:8px 12px 4px}
+.ax-carte.ax-replie .ax-equipe{font-size:15.5px}
+.ax-carte.ax-replie .ax-horaire strong{font-size:18px}
+.ax-carte.ax-replie .ax-match-bas{margin-top:2px}
+.ax-carte.ax-replie .ax-horaire{min-width:70px}
+@media (max-width:359px){
+.ax-equipe{font-size:15.5px}
+}
+@media (min-width:600px){
+.ax-equipe{font-size:19px}
+.ax-match{padding:20px 22px 14px}
+.ax-details{margin:4px 22px 0px}
+}
+.ax-details .ax-summary-cache{display:none}
+.ax-carte{cursor:pointer}
+.ax-carte{overflow-anchor:none}
+/* af-barre.css */
+.plaques{--afb-fond:#F7F1E7;--afb-surface:#FFFFFF;--afb-texte:#17141B;--afb-doux:#5B6763;--afb-ligne:rgba(8,127,120,.16);--afb-accent:#087F78;--afb-or:#C49A3A}
+html.nuit .plaques{--afb-fond:#0E1018;--afb-surface:#171A25;--afb-texte:#F4F2F7;--afb-doux:#A9B3B8;--afb-ligne:rgba(21,152,141,.28);--afb-accent:#2BB3A6}
+/* af-pronostics.css */
+main .plaques .ax-carte{--ax-fond:#FFFFFF;--ax-texte:#17141B;--ax-doux:#5B6763;--ax-ligne:rgba(8,127,120,.16);--ax-surface2:#F1F6F4;--ax-accent:#087F78;--ax-accent-2:#06645F;--ax-accent-texte:#087F78;--ax-vert:#1F7A44;--ax-or:#9A701B;--ax-or-texte:#7D5A12;--ax-bleu:#087F78;--ax-bleu-texte:#06645F;--ax-violet:#06645F;--ax-violet-texte:#06645F;--ax-vide-fond:transparent;--ax-vide-texte:#5B6763;--ax-piste:#DCEDEA;--ax-anneau:#15988D;--ax-centre:#0F3B37;--ax-etoile:#C49A3A;--ax-etoile-vide:#DDD8CC;--ax-bouton:#087F78;border-radius:14px;box-shadow:rgba(15, 42, 40, 0.06) 0px 2px 10px;font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif}
+html.nuit .plaques .ax-carte{--ax-fond:#171A25;--ax-texte:#F4F2F7;--ax-doux:#A9B3B8;--ax-ligne:rgba(21,152,141,.28);--ax-surface2:#1E2230;--ax-accent:#2BB3A6;--ax-accent-2:#15988D;--ax-accent-texte:#2BB3A6;--ax-vert:#5FD08A;--ax-or-texte:#E3B04B;--ax-bleu-texte:#2BB3A6;--ax-violet-texte:#5CC9BE;--ax-vide-texte:#A9B3B8;--ax-piste:#22302E;--ax-centre:#0F3B37;--ax-etoile-vide:#3A3F50;box-shadow:rgba(0, 0, 0, 0.35) 0px 2px 12px}
+main .plaques .ax-carte .ax-match{display:grid;grid-template-columns:74px minmax(0px, 1fr);grid-template-areas:"heure compet" "heure dom" "heure ext" "heure actions";gap:2px 12px;align-items:start;padding:14px 14px 12px}
+main .plaques .ax-carte.ax-replie .ax-match{padding:14px 14px 12px}
+main .plaques .ax-carte .ax-ligne-match,main .plaques .ax-carte .ax-match-bas{display:contents}
+main .plaques .ax-carte .ax-horaire{grid-area:heure;display:grid;justify-items:start;align-content:start;text-align:left;min-width:0px;gap:1px}
+main .plaques .ax-carte .ax-horaire strong{font-size:17px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+main .plaques .ax-carte .ax-horaire span{font-size:12.5px;font-weight:700;line-height:1.25;color:var(--ax-texte);white-space:nowrap}
+main .plaques .ax-carte .ax-competition{grid-area:compet;margin:0px 0px 2px;font-size:13.5px;font-weight:500;line-height:1.3;color:var(--ax-doux)}
+main .plaques .ax-carte .ax-equipe{font-size:16.5px;font-weight:700;line-height:1.25;text-align:left;overflow-wrap:break-word}
+main .plaques .ax-carte.ax-replie .ax-equipe{font-size:16px}
+main .plaques .ax-carte .ax-dom{grid-area:dom}
+main .plaques .ax-carte .ax-ext{grid-area:ext}
+main .plaques .ax-carte .ax-actions-tete{grid-area:actions;justify-self:start}
+main .plaques .ax-carte .af-drapeau{display:inline-block;margin-right:6px;font-size:14px;line-height:1;vertical-align:-1px}
+main .plaques .ax-carte .ax-details{margin:4px 14px 0px}
+main .plaques .ax-carte :is(.ax-bouton-details, .ax-details summary, .ax-retirer):focus-visible{outline-color:rgb(196, 154, 58)}
+@media (min-width:600px){
+main .plaques .ax-carte .ax-match,main .plaques .ax-carte.ax-replie .ax-match{grid-template-columns:86px minmax(0px, 1fr);column-gap:18px;padding:18px 20px 14px}
+main .plaques .ax-carte .ax-equipe,main .plaques .ax-carte.ax-replie .ax-equipe{font-size:18px}
+main .plaques .ax-carte .ax-horaire strong{font-size:19px}
+main .plaques .ax-carte .ax-details{margin:4px 20px 0px}
+}
+main .plaques .ax-carte .ax-actions-tete{margin-top:6px}
+/* af-p1.css */
+.om-table td{white-space:nowrap}
+.om-table td:first-child{white-space:normal}
+/* af-verif.css */
+.vf-cat-marches{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:10px 0px 6px}
+.vf-cat-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:5px 11px;border-radius:8px;background:rgb(230, 243, 241);color:rgb(11, 79, 74)}
+.vf-cat-nom{font:700 14.5px / 1.3 system-ui, -apple-system, "Segoe UI", sans-serif}
+.vf-cat-cote{font:600 12px / 1.3 system-ui, -apple-system, "Segoe UI", sans-serif;color:rgb(8, 127, 120);white-space:nowrap}
+.nuit .vf-cat-chip{background:rgb(22, 48, 46);color:rgb(207, 241, 236)}
+.nuit .vf-cat-cote{color:rgb(127, 227, 214)}
+/* af-classement.css */
+.afc{display:grid;grid-template-columns:minmax(0px, 1fr) auto minmax(0px, 1fr);align-items:center;gap:8px;margin:8px 12px;padding:8px 10px;border-radius:12px;background:rgb(238, 245, 243);color:rgb(23, 71, 67);font-style:normal;font-variant:tabular-nums;font-size-adjust:none;font-language-override:normal;font-kerning:auto;font-optical-sizing:auto;font-feature-settings:normal;font-variation-settings:normal;font-weight:600;font-stretch:normal;font-size:12px;line-height:1.25;font-family:system-ui, -apple-system, "Segoe UI", sans-serif}
+.afc sup{font-size:0.62em;line-height:0}
+.afc-eq,.afc-ecart{display:flex;flex-direction:column;min-width:0px}
+.afc-ext{text-align:right}
+.afc-eq b{font-size:17px;font-weight:800;line-height:1.15}
+.afc-nom{font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.afc-j{font-size:11px;font-weight:500;opacity:0.8}
+.afc-eq small{font-size:11px;font-weight:600}
+.afc-tete b{color:rgb(8, 127, 120)}
+.afc-ecart{align-items:center;padding:6px 12px;border-radius:14px;background:rgb(8, 127, 120);color:rgb(255, 255, 255);white-space:nowrap}
+.afc-ecart b{font-size:14px;font-weight:800}
+.afc-ecart span{font-size:11px}
+.afc-ecart .afc-au{font-size:10px;opacity:0.85}
+.nuit .afc:not(.afc-court){background:rgb(32, 38, 43);color:rgb(207, 233, 229)}
+.nuit .afc-tete b{color:rgb(79, 196, 185)}
+.nuit .afc-ecart{background:rgb(11, 111, 105)}
+/* style de la page */
+.om-table{width:calc(100% - 28px);margin:8px 14px;border-collapse:collapse;font-size:12px}
+.om-table th,.om-table td{border:1px solid var(--ax-ligne);padding:5px 6px;text-align:center}
+.om-table th{font-size:11px;opacity:0.8}
+.om-corps{padding:6px 14px 10px}
+.om-info{font-size:12px;opacity:0.8;margin-top:4px}
+.om-vide{margin:6px 18px;font-size:13px;opacity:0.7}
+.om-bloc{font-size:12px}
+.om-bloc-titre{font-weight:800;font-size:12px;margin-bottom:4px}
+.om-dm-grille{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){
+.om-dm-grille{grid-template-columns:1fr 1fr}
+}
+.om-dm-eq{border:1px solid rgba(8, 127, 120, 0.2);border-radius:16px;background:rgb(255, 255, 255);padding:12px 12px 6px;box-shadow:rgba(15, 42, 40, 0.05) 0px 4px 14px}
+.om-dm-tete{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.om-dm-nom{font:800 15px / 1.2 system-ui, -apple-system, "Segoe UI", sans-serif;color:rgb(23, 20, 27);min-width:0px;overflow:hidden;text-overflow:ellipsis}
+.om-dm-puces{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0px 4px}
+.om-dm-puces span{padding:3px 10px;border-radius:999px;background:rgb(238, 245, 243);color:rgb(23, 71, 67);font-size:12px;font-weight:600}
+.om-dm-puces b{font-weight:800}
+.om-dm-liste{list-style:none;margin:0px;padding:0px}
+.om-dm{display:flex;align-items:center;gap:10px;min-height:42px;border-top:1px solid rgba(23, 20, 27, 0.07);font-size:13px}
+.om-dm:first-child{border-top:0px}
+.om-dm-date{flex:0 0 52px;color:rgb(91, 103, 99);font-weight:600;font-variant-numeric:tabular-nums}
+.om-dm-adv{flex:1 1 auto;min-width:0px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:rgb(23, 20, 27)}
+.om-dm-score{flex:0 0 auto;font-variant-numeric:tabular-nums;font-weight:500;color:rgb(138, 148, 155);font-size:15px}
+.om-dm-score b{font-weight:800;color:rgb(23, 20, 27)}
+.om-dm-res{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:800;color:rgb(255, 255, 255)}
+.om-v{background:rgb(46, 158, 107)}
+.om-n{background:rgb(138, 148, 155)}
+.om-d{background:rgb(217, 79, 107)}
+.nuit .om-dm-eq{background:rgb(27, 29, 34);border-color:rgba(21, 152, 141, 0.3)}
+.nuit .om-dm-nom,.nuit .om-dm-adv,.nuit .om-dm-score b{color:rgb(244, 242, 247)}
+.nuit .om-dm-date{color:rgb(169, 179, 184)}
+.nuit .om-dm-puces span{background:rgb(36, 39, 46);color:rgb(207, 233, 229)}
+.nuit .om-dm{border-top-color:rgba(255, 255, 255, 0.08)}
+/* style de la page */
+.om-onglets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0px 2px}
+.om-onglet{appearance:none;cursor:pointer;min-height:32px;padding:6px 12px;border-radius:999px;border:1px solid rgba(8, 127, 120, 0.35);background:rgb(255, 255, 255);color:rgb(23, 71, 67);font:700 12px / 1 system-ui, -apple-system, "Segoe UI", sans-serif}
+.om-onglet-actif{background:rgb(8, 127, 120);border-color:rgb(8, 127, 120);color:rgb(255, 255, 255)}
+.om-dm-panneau[hidden]{display:none}
+.nuit .om-onglet{background:rgb(36, 39, 46);border-color:rgba(21, 152, 141, 0.4);color:rgb(207, 233, 229)}
+.nuit .om-onglet-actif{background:rgb(21, 152, 141);border-color:rgb(21, 152, 141);color:rgb(255, 255, 255)}
+.ax-carte .ax-details-corps{grid-template-columns:minmax(0px, 1fr)}
+.ax-carte .ax-details-corps > *{min-width:0px}
+.pt-cle{margin:6px 2px 2px;font-size:14px}
+.pt-voir{display:none;margin:4px 2px 0px;font-size:12px;opacity:0.65}
+.ax-carte.ax-replie .pt-detail{display:none}
+.ax-carte.ax-replie .pt-voir{display:block}
+.el-regle{margin:6px 0px 0px;padding-left:18px;font-size:13px;line-height:1.45}
+/* absents (FotMob), archetype_verif.js */
+.om-rens{margin-top:10px}
+.om-rens-liste{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.om-rens-liste li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:13px}
+.om-rens-joueur{font-weight:700}
+.om-rens-type{padding:1px 8px;border-radius:999px;background:#FCEDEA;color:#8A2D1E;font-size:11px;font-weight:700}
+.om-rens-retour{opacity:.75;font-size:12px}
+.om-rens-compo{font-size:12px;margin:6px 0;line-height:1.5}
+.om-rens-source{font-size:11px;opacity:.7;margin:8px 2px 0}
+.nuit .om-rens-type{background:#3A2421;color:#F5C9C0}
+/* page publique : espace entre les plaques et dans le détail */
+.plaques{display:grid;gap:14px}.plaques>*{min-width:0}.pt-detail{display:grid;gap:12px;margin-top:12px}.ax-carte.ax-replie .pt-detail{display:none}
+.plaques .ax-carte{scroll-margin:70px 0 90px}.plaques .ax-carte .bouton{margin-top:10px}
