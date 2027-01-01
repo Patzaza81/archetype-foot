@@ -320,7 +320,7 @@ function pmChiffresConfirmes(d) {
 function pmRendu() {
   const d = PT_DONNEES;
   if (PM_FAMILLE !== "tout" && !(PM_FAMILLE === PM_CONFIRMES && d.filtre) && !(d.familles || []).includes(PM_FAMILLE) && !pmScen()) PM_FAMILLE = "tout";
-  pmCartesSources(d);
+  if (!PM_PAGE_SCN && !PM_PAGE_ECART && !PM_PAGE_OPP) pmCartesSources(d);
   document.getElementById("pt-onglets").innerHTML = pmBarre(d);
   if (pmScen()) {
     document.getElementById("pt-verdict").innerHTML = PM_PAGE_OPP ? pmMethodeOpp(SCN) : PM_PAGE_ECART ? pmMethodeEcart(SCN) : pmMethodeScenarios(SCN);
