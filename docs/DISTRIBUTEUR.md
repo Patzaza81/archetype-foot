@@ -16,6 +16,11 @@ match doit avoir la même configuration et structure que dans les moteurs. » R�
   Opportunités copiés dans `site/plaque.css`. Le nom court du moteur et le rang sont montrés ;
 - mesure sur les vrais paris gelés, du 25/11 au 31/12/2026 : 339 sur 421 (80,5 %, cote moyenne 1,28, il faut 78,1 % à ces cotes) ; depuis le 16/12 : 198 sur 251
   (78,9 %). Marchés choisis sur ces mêmes paris : attendre moins, environ 75 % (voir plus bas).
+- **Point orange « Prudence »** (Patrick, 01/01/2027 ; `regle.prudence`) : chez une des deux équipes, pari passé dans moins de la moitié de ses matchs au même lieu
+  (ou moins de 4 matchs). Vrais paris du 25/11 au 31/12 : 39 sur 54 (72,2 %) contre 300 sur 367 (81,7 %) pour les autres. Le pari reste affiché.
+- **Étoile en or** (Patrick, 01/01/2027 ; `regle.etoiles`) : les 10 meilleurs de chaque jour, jamais un pari orange ; d'abord le plus de 1,5 buts de Catégories, puis le
+  mieux prouvé chez la moins favorable des deux équipes. Mesure : 156 sur 188 (83,0 %), ni étoile ni orange 144 sur 179 (80,4 %) ; écart faible, ordre choisi sur ces
+  mêmes paris : à suivre. Script `etudes/distributeur_2026_12/etoiles_prudence.py`. Étoile et prudence se recalculent depuis le journal gelé (`lieu`).
 - Le 1er passage a retiré les matchs à venir de la seconde liste ; ses résultats passés restent comptés à part.
 
 ## Liste du 01/01/2027 (Patrick) : les dix marchés, en vigueur (le choix d'un seul pari par match et la seconde liste ne le sont plus)

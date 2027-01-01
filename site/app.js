@@ -41,8 +41,9 @@
   function paris(x) { return x.paris || [x]; }                  // tous les pronostics du match, le mieux classé d'abord
   function ligneRang(p) { return (P.classement || []).filter(function (l) { return l.rang === p.rang; })[0]; }
   function jourMatch(x) { return maj(new Date(x.ko).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: HEURE }).replace(/\./g, "")); }
+  function marque(p) { return p.etoile ? '<span class="marque-or" role="img" aria-label="Un des 10 meilleurs du jour">★</span> ' : p.prudence ? '<span class="marque-prudence" role="img" aria-label="Prudence"></span> ' : ""; }
   function pastille(p) {
-    return '<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">' + e(p.pari) + '</span><span class="vf-cat-cote">Cote ' + fr(p.cote, 2) + (p.moteur ? " · " + e(p.moteur) + ", rang " + p.rang : "") + "</span></span>";
+    return '<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">' + marque(p) + e(p.pari) + '</span><span class="vf-cat-cote">Cote ' + fr(p.cote, 2) + (p.moteur ? " · " + e(p.moteur) + ", rang " + p.rang : "") + "</span>" + (p.prudence ? '<span class="mot-prudence">Prudence</span>' : "") + "</span>";
   }
   function pourquoi(p) {
     var l = ligneRang(p), h = p.histoire, r = l && l.paris ? [l.gagnes, l.paris, l.du, l.au] : p.recents, J = { day: "numeric", month: "long" };
@@ -74,7 +75,7 @@
     if (!J.length) return "<h1>Les pronostics du jour</h1><p class=\"vide\">Nos moteurs n'ont pas de pronostic pour le moment.</p>" + PIED;
     if (J.indexOf(jourChoisi) < 0) jourChoisi = J[0];
     var T = L.filter(function (x) { return jour(x) === jourChoisi; });
-    return "<h1>" + (jourChoisi === auj ? "Les pronostics du jour" : "Les pronostics de " + (nomJour(jourChoisi) === "Demain" ? "demain" : date(jourChoisi, { weekday: "long" }))) + '</h1><p class="chapo">Tous les pronostics de nos meilleurs moteurs, par heure.</p>' +
+    return "<h1>" + (jourChoisi === auj ? "Les pronostics du jour" : "Les pronostics de " + (nomJour(jourChoisi) === "Demain" ? "demain" : date(jourChoisi, { weekday: "long" }))) + '</h1><p class="chapo">Tous les pronostics de nos meilleurs moteurs, par heure.</p><p class="legende"><span><span class="marque-or" aria-hidden="true">★</span> Les 10 meilleurs du jour</span><span><span class="marque-prudence" aria-hidden="true"></span> Prudence : faible chez une équipe</span></p>' +
       (J.length > 1 || J[0] !== auj ? '<div class="jours">' + J.map(function (j) { return '<button type="button" data-jour="' + j + '" aria-pressed="' + (j === jourChoisi) + '">' + e(nomJour(j)) + " (" + L.filter(function (x) { return jour(x) === j; }).reduce(function (n, x) { return n + (x.reserve ? 1 : paris(x).length); }, 0) + ")</button>"; }).join("") + "</div>" : "") + classement() +
       '<div class="plaques">' + T.map(carte).join("") + "</div>" + PIED;
   }
@@ -121,7 +122,7 @@
     var L = P.paris.filter(avenir).sort(function (a, b) { return a.ko < b.ko ? -1 : 1; });
     return "<h1>Calendrier</h1><p class=\"chapo\">Les matchs à venir qui ont un pronostic, par heure.</p>" + (L.length ? jours(L).map(function (j) {
       return "<h2>" + e(nomJour(j)) + "</h2>" + L.filter(function (x) { return jour(x) === j; }).map(function (x) {
-        return '<button type="button" class="ligne" data-match="' + e(x.id) + '" data-du="' + j + '"><time>' + heure(x.ko) + "</time><div><b>" + e(x.domicile) + " – " + e(x.exterieur) + "</b><span>" + (x.reserve ? "Réservé aux abonnés" : paris(x).map(function (p) { return e(p.pari) + (paris(x).length > 1 ? ", cote " + fr(p.cote, 2) : ""); }).join("<br>")) + "</span></div>" + (x.reserve || paris(x).length > 1 ? "" : "<strong>" + fr(paris(x)[0].cote, 2) + "</strong>") + "</button>";
+        return '<button type="button" class="ligne" data-match="' + e(x.id) + '" data-du="' + j + '"><time>' + heure(x.ko) + "</time><div><b>" + e(x.domicile) + " – " + e(x.exterieur) + "</b><span>" + (x.reserve ? "Réservé aux abonnés" : paris(x).map(function (p) { return marque(p) + e(p.pari) + (paris(x).length > 1 ? ", cote " + fr(p.cote, 2) : ""); }).join("<br>")) + "</span></div>" + (x.reserve || paris(x).length > 1 ? "" : "<strong>" + fr(paris(x)[0].cote, 2) + "</strong>") + "</button>";
       }).join("");
     }).join("") : '<p class="vide">Aucun match à venir pour le moment.</p>');
   }
