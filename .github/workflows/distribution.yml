@@ -1,11 +1,11 @@
 name: Distributeur central
 
-# 30/12/2026 : lit les journaux gelés d'Élites, Sigma, Catégories et Robustes, choisit un pari par match, écrit data/distribution/ et site/donnees/
+# 30/12/2026 : lit les journaux gelés d'Élites, Sigma, Catégories, Robustes et du Selector, choisit un pari par match, écrit data/distribution/ et site/donnees/
 # seulement. Aucun moteur n'est lancé ni modifié. Part après la calibration (dernier gel de l'onglet Catégories), puis toutes les 6 heures pour
 # les résultats. Voir docs/DISTRIBUTEUR.md.
 on:
   workflow_run:
-    workflows: ["Calibration P1 (mode parallèle)"]
+    workflows: ["Calibration P1 (mode parallèle)", "ARCHETYPE Selector (classement quotidien gelé)"]
     types: [completed]
     branches: [main]
   schedule:

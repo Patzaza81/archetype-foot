@@ -1,8 +1,8 @@
 """Distributeur central : choix du pari de chaque match parmi les spécialistes de `config/distributeur.json`.
 
-Il LIT les pronostics gelés d'Élites, de Sigma, de l'onglet Catégories et de Robustes (`moteur_moteurs.sources`, lecture seule) et ne change
-aucun calcul. Un spécialiste = une source sur UN marché (et une tranche de cote). La liste et l'ordre viennent des anciennes saisons (`distributeur.etude`), jamais
-des résultats du jour. Pour un match :
+Il LIT les pronostics gelés d'Élites, de Sigma, de l'onglet Catégories, de Robustes et du Selector (`moteur_moteurs.sources`, lecture seule) et ne change
+aucun calcul. Un spécialiste = une source sur UN marché (et une tranche de cote). La liste et l'ordre sont FIXES, validés par Patrick le 01/01/2027, jamais
+tirés des résultats du jour. Pour un match :
 1. seuls les paris des spécialistes, à la cote minimale du marché (aucune pour la victoire à domicile d'Élites), hors marchés écartés ;
 2. le pari doit être passé dans la majorité des matchs de CHAQUE équipe à son lieu, 4 matchs au moins (règle de Patrick du 20/12/2026) : la
    raison montrée au parieur ne peut donc jamais contredire le pari ;
@@ -62,6 +62,11 @@ def au_lieu(x: dict[str, Any], marche: str) -> dict[str, dict]:
     return MK.au_meme_lieu(marche, RM.matchs_au_lieu(x, "equipe_dom", True), RM.matchs_au_lieu(x, "equipe_ext", False))
 
 
+def assez(v: dict[str, dict], P: dict[str, Any]) -> bool:
+    """Assez de matchs de chaque équipe à son lieu. Suffit à un spécialiste « tel_quel » : sa règle vérifie déjà les deux équipes (Patrick, 20/12/2026)."""
+    return all(v[c]["joues"] >= P["n_min_lieu"] for c in ("dom", "ext"))
+
+
 def soutenu(v: dict[str, dict], P: dict[str, Any]) -> bool:
     """Le pari est passé dans plus de la moitié des matchs de chaque équipe à son lieu, avec assez de matchs."""
     return all(v[c]["joues"] >= P["n_min_lieu"] and 2 * v[c]["passe"] > v[c]["joues"] for c in ("dom", "ext"))
@@ -71,7 +76,7 @@ def choisir(x: dict[str, Any], cands: list[dict[str, Any]], P: dict[str, Any]) -
     """Le pari publié pour un match, ou None."""
     for c in cands:
         v = au_lieu(x, c["marche"])
-        if soutenu(v, P):
+        if soutenu(v, P) or (P["specialistes"][c["rang"]].get("tel_quel") and assez(v, P)):
             return {**c, "lieu": v}
     return None
 
@@ -96,6 +101,8 @@ def second_choix(x: dict[str, Any], cands: list[dict[str, Any]], paris: list[dic
     `n_min_lieu` matchs de chaque équipe à son lieu."""
     L = []
     for p in paris:
+        if p["source"] in P.get("autres_sources_exclues", ()):        # moteurs dont la règle n'a pas passé le test des anciennes saisons (Patrick, 01/01/2027)
+            continue
         b = B.get((p["source"], p["marche"]))
         if b and b[1] >= P["autres_paris_min"] and b[0] / b[1] > P["reussite_min"] and p["cote"] is not None and not exclu(p["marche"], P) \
                 and p["cote"] >= RM.cote_min_de(P, p["marche"]) - 1e-9:

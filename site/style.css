@@ -49,3 +49,6 @@ form{display:grid;gap:12px;margin-top:8px}label{display:grid;gap:5px;font-weight
 #nav svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#nav [aria-current] svg{stroke-width:2.5}
 @media(min-width:700px){#nav{inset:0 0 auto;left:50%;right:auto;transform:translateX(-50%);width:500px;height:54px;border:0;background:none}#nav a{font-size:.875rem}#nav svg{display:none}body{padding-bottom:40px}}
 @media(max-width:350px){.cote{min-width:70px;padding-inline:9px;font-size:1.375rem}h1{font-size:1.5rem}.pari h3{font-size:1.3125rem}.match{font-size:.9375rem;padding-inline:12px;gap:7px}}
+.rangs{padding:4px 18px;margin-bottom:14px}.rangs table{width:100%;border-collapse:collapse;margin:6px 0 10px}.rangs th{padding:6px 0;text-align:left;font-size:.8125rem;font-weight:600;color:var(--doux)}
+.rangs td{padding:10px 8px 10px 0;border-top:1px solid var(--creux);vertical-align:top}.rangs td:first-child{width:46px;font-weight:800;color:var(--accent)}.rangs td:last-child,.rangs th:last-child{padding-right:0;text-align:right;white-space:nowrap}
+.rangs td span{display:block;color:var(--doux);font-size:.875rem}

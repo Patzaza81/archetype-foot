@@ -23,7 +23,8 @@ from . import regle as R
 DOSSIER = R.RACINE / "data" / "distribution"
 SITE = R.RACINE / "site" / "donnees"
 COMMERCIAL = R.RACINE / "config" / "commercial.json"
-SOURCES = {"Élites": SRC.elites, "Sigma": SRC.sigma, "Pat sélection – Robustes": SRC.pat, "Analyse Verdict – onglet Catégories": SRC.verdict_onglets}
+SOURCES = {"Élites": SRC.elites, "Sigma": SRC.sigma, "Pat sélection – Robustes": SRC.pat, "Analyse Verdict – onglet Catégories": SRC.verdict_onglets, "Selector": SRC.selector}
+NOMS = {"Pat sélection – Robustes": "Robustes", "Analyse Verdict – onglet Catégories": "Catégories"}      # noms montrés dans le classement
 EN_COURS = timedelta(hours=3)
 
 
@@ -81,11 +82,11 @@ def lire_sources(P: dict[str, Any]) -> list[dict[str, Any]]:
     return [p for n in SOURCES if n in noms for p in SOURCES[n]() if p["source"] == n]
 
 
-def pari(x: dict[str, Any], c: dict[str, Any], maintenant: datetime) -> dict[str, Any]:
+def pari(x: dict[str, Any], c: dict[str, Any], maintenant: datetime, version: str | None = None) -> dict[str, Any]:
     return {"type": "pari", "match_id": str(x["match_id"]), "gele_le": maintenant.isoformat(timespec="seconds"), "jour": x["date"],
             "heure": x.get("heure_cameroun"), "coup_d_envoi_utc": x["coup_d_envoi_utc"], "competition": x.get("competition"), "domicile": x["domicile"],
             "exterieur": x["exterieur"], "marche": c["marche"], "cote": c["cote"], "source": c["source"], "source_gelee_le": c["gele_le"], "lieu": c["lieu"],
-            **({"niveau": 2, "bilan": c["bilan"]} if c.get("niveau") == 2 else {})}
+            **({"niveau": 2, "bilan": c["bilan"]} if c.get("niveau") == 2 else {}), **({"config": version} if version else {})}
 
 
 def geler(archive: dict[str, Any], paris: list[dict[str, Any]], P: dict[str, Any], maintenant: datetime, dossier: Path = DOSSIER,
@@ -114,7 +115,7 @@ def geler(archive: dict[str, Any], paris: list[dict[str, Any]], P: dict[str, Any
             if actif:
                 nouveaux.append({"type": "retrait", "match_id": mid, "gele_le": maintenant.isoformat(timespec="seconds"), "coup_d_envoi_utc": x["coup_d_envoi_utc"]})
             continue
-        n = pari(x, c, maintenant)
+        n = pari(x, c, maintenant, P.get("version"))
         if pris.setdefault(R.rencontre(n), mid) != mid:
             continue
         if actif and all(d.get(k) == n[k] for k in ("marche", "cote", "source", "coup_d_envoi_utc")) and d.get("niveau", 1) == n.get("niveau", 1):
@@ -150,6 +151,9 @@ def raison(l: dict[str, Any], P: dict[str, Any] | None = None) -> str:
         g, n = P["specialistes"][r]["histoire"] if r is not None else l["bilan"][:2]
         return f"Ce type de pari a réussi {g} fois sur {n} " + ("dans les anciennes saisons." if r is not None else "ces dernières semaines.")
     d, e = l["lieu"]["dom"], l["lieu"]["ext"]
+    if P and (r := R.specialiste(l, P)) is not None and P["specialistes"][r].get("tel_quel") and not R.soutenu(l["lieu"], P):
+        g, n = P["specialistes"][r]["histoire"]                # « tel quel » : la raison ne doit jamais contredire le pari
+        return f"Ce type de pari a réussi {g} fois sur {n} dans les anciennes saisons."
     return f"Passé {d['passe']} fois sur {d['joues']} chez {l['domicile']} et {e['passe']} fois sur {e['joues']} quand {l['exterieur']} se déplace."
 
 
@@ -180,6 +184,30 @@ def _preuves(P: dict[str, Any], finis: list[dict[str, Any]]) -> dict[int, dict[s
         j = sorted(p["jour"] for p in L)
         out[r]["recents"] = [sum(bool(p["gagne"]) for p in L), len(L), j[0], j[-1]]
     return out
+
+
+def reels(tous: list[dict[str, Any]], scores: dict[str, tuple[int, int]], maintenant: datetime) -> list[dict[str, Any]]:
+    """Tous les vrais paris gelés avant le match et terminés, avec leur résultat."""
+    return [{**p, "jour": str(p["coup_d_envoi_utc"])[:10], "gagne": bool(MK.gagne(p["marche"], *scores[str(p["match_id"])]))}
+            for p in tous if str(p["match_id"]) in scores and SRC._t(p["coup_d_envoi_utc"]) <= maintenant]
+
+
+def classement(P: dict[str, Any], finis: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[int, int]]:
+    """Tableau de la page (Patrick, 01/01/2027) : un marché chez un moteur par ligne, de la meilleure VRAIE réussite à la moins bonne. Recalculé à
+    chaque passage ; il ne change ni la liste ni l'ordre de choix. -> (lignes, rang du spécialiste -> rang affiché). Personne n'est écarté pour
+    un petit nombre de paris : le nombre est montré."""
+    G: dict[tuple[str, str], list] = {(s["source"], s["marche"]): [] for s in P["specialistes"]}
+    for p in finis:
+        if R.specialiste(p, P) is not None:
+            G[(p["source"], p["marche"])].append(p)
+    L = []
+    for (s, m), v in G.items():
+        h = [t for t in P["specialistes"] if (t["source"], t["marche"]) == (s, m)]; b = bilan(v)
+        L.append({"cle": (s, m), "moteur": NOMS.get(s, s), "pari": MK.libelle(m, "L'équipe à domicile", "L'équipe à l'extérieur"), **{k: b.get(k) for k in ("gagnes", "paris", "cote_moyenne", "du", "au")},
+                  "histoire": [sum(t["histoire"][0] for t in h), sum(t["histoire"][1] for t in h), min(t["saisons"][0] for t in h), max(t["saisons"][1] for t in h)]})
+    L.sort(key=lambda l: (-(l["gagnes"] / l["paris"] if l["paris"] else 0), -l["paris"], l["pari"]))
+    rang = {l["cle"]: i for i, l in enumerate(L, 1)}
+    return [{"rang": i, **{k: v for k, v in l.items() if k != "cle"}} for i, l in enumerate(L, 1)], {i: rang[(s["source"], s["marche"])] for i, s in enumerate(P["specialistes"])}
 
 
 def fiche(l: dict[str, Any], x: dict[str, Any] | None, P: dict, H: dict, classements: dict, absents: dict, verif: dict | None = None) -> dict[str, Any]:
@@ -221,7 +249,8 @@ def bilan(L: list[dict[str, Any]]) -> dict[str, Any]:
             "solde_pour_100": round(100 * sum((p["cote"] if p["gagne"] else 0) - 1 for p in L) / n, 1)}
 
 
-def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, dossier: Path = DOSSIER, site: Path = SITE, commercial: Path = COMMERCIAL) -> dict[str, Any]:
+def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, dossier: Path = DOSSIER, site: Path = SITE, commercial: Path = COMMERCIAL,
+            vrais: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     lignes = lire(dossier)
     E = {k: l for k, l in effectifs(lignes).items() if l["type"] == "pari"}
     res = {l["match_id"]: l for l in lignes if l["type"] == "resultat"}
@@ -230,9 +259,10 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
     absents = _lire_json(R.RACINE / "data" / "renseignements" / "fotmob" / "page.json").get("matchs") or {}
     verif = {str(m["match_id"]): m for m in _lire_json(R.RACINE / "data" / "verif_pronostics" / "page_verif.json").get("matchs") or []}
     com = json.loads(commercial.read_text(encoding="utf-8"))
-    # dans un jour : d'abord les paris passés le plus souvent chez l'équipe la MOINS favorable, puis le rang du spécialiste
-    part = lambda l: min(l["lieu"][c]["passe"] / max(1, l["lieu"][c]["joues"]) for c in ("dom", "ext"))
-    tri = lambda l: (l["jour"], l.get("niveau", 1), -part(l), 99 if (r := R.specialiste(l, P)) is None else r, l["coup_d_envoi_utc"], l["match_id"])
+    tableau, rangs = classement(P, vrais or [])
+    # dans un jour : la première liste par rang du classement (Patrick, 01/01/2027), puis par heure ; la seconde par heure
+    rang = lambda l: None if l.get("niveau") == 2 else rangs.get(R.specialiste(l, P))
+    tri = lambda l: (l["jour"], l.get("niveau", 1), rang(l) or 99, l["coup_d_envoi_utc"], l["match_id"])
     ouverts = sorted((l for k, l in E.items() if k not in res and SRC._t(l["coup_d_envoi_utc"]) > maintenant - EN_COURS), key=tri)
     if (d := R.doublons(ouverts)):
         raise ValueError(f"match publié deux fois, page d'avant gardée : {d}")
@@ -240,8 +270,8 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
              for m, r in res.items() if m in E]
     seconds, finis = [p for p in finis if p["niveau"] == 2], [p for p in finis if p["niveau"] == 1]      # deux listes, deux bilans, jamais mélangés
     avant = _lire_json(dossier / "avant_ouverture.json").get("paris") or []
-    H = _preuves(P, avant + finis)
-    fiches = [fiche(l, A.get(l["match_id"]), P, H, classements, absents, verif) for l in ouverts]
+    H = _preuves(P, vrais if vrais is not None else avant + finis)
+    fiches = [{**fiche(l, A.get(l["match_id"]), P, H, classements, absents, verif), **({"rang": r} if (r := rang(l)) else {})} for l in ouverts]
     genere = maintenant.isoformat(timespec="seconds")
     _ecrire(dossier / "abonnes.json", {"genere_le": genere, "paris": fiches})
     if com["acces"] == "abonnes":
@@ -255,7 +285,7 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
         publics = fiches
     else:
         raise ValueError("config/commercial.json : acces doit valoir « ouvert » ou « abonnes »")
-    _ecrire(site / "pronostics.json", {"genere_le": genere, "acces": com["acces"], "paris": publics})
+    _ecrire(site / "pronostics.json", {"genere_le": genere, "acces": com["acces"], "classement": tableau, "paris": publics})
 
     leger = lambda p: {"id": p["match_id"], "jour": p["jour"], "ko": p["coup_d_envoi_utc"], "competition": p["competition"], "domicile": p["domicile"], "exterieur": p["exterieur"],
                        "pari": MK.libelle(p["marche"], p["domicile"], p["exterieur"]), "cote": p["cote"], "score": p["score"], "gagne": p["gagne"]}
@@ -298,8 +328,9 @@ def main(cmd: str) -> None:
     if cmd == "reconstituer":
         print(reconstituer(archive, paris, scores, P), "paris réunis"); return
     r = resultats(scores, maintenant)
-    g = geler(archive, paris, P, maintenant, autres=SRC.tous(), scores=scores)
-    print(f"distributeur : {g} ligne(s) gelée(s), {r} résultat(s) ; {publier(archive, P, maintenant)}")
+    tous = SRC.tous()
+    g = geler(archive, paris, P, maintenant, autres=tous, scores=scores)
+    print(f"distributeur : {g} ligne(s) gelée(s), {r} résultat(s) ; {publier(archive, P, maintenant, vrais=reels(tous, scores, maintenant))}")
 
 
 if __name__ == "__main__":

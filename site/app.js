@@ -33,7 +33,7 @@
       lire("donnees/offre.json").then(function (d) { O = d; }, function () {}),
       api("/moi").then(function (d) { compte = d.compte; service = true; }, function (x) { if (x.absent) service = false; })
     ]).then(function () {
-      if (P && P.acces === "abonnes" && compte && compte.abonne) return api("/pronostics").then(function (d) { P = { genere_le: d.genere_le, acces: P.acces, paris: d.paris }; }, function () {});
+      if (P && P.acces === "abonnes" && compte && compte.abonne) return api("/pronostics").then(function (d) { P = { genere_le: d.genere_le, acces: P.acces, classement: P.classement, paris: d.paris }; }, function () {});
     });
   }
 
@@ -43,7 +43,7 @@
     if (x.reserve) return '<article class="carte reserve" id="m-' + e(x.id) + '">' + entete(x) + '<div class="corps"><p class="type">' + drapeau(x.competition) + e(x.competition) + "</p><p>Pronostic réservé aux abonnés.</p><a class=\"bouton\" href=\"#compte\">Voir l'abonnement</a></div></article>";
     var h = x.histoire, ouverte = ouvrir === x.id;
     return '<article class="carte' + (ouverte ? "" : " repliee") + '" id="m-' + e(x.id) + '" data-carte>' + entete(x) + AF_EQUIPES.classement(x) + '<div class="corps"><p class="type">' + drapeau(x.competition) + e(x.competition) + '</p><div class="pari"><h3>' + e(x.pari) + '</h3><span class="cote"><small>Cote</small>' + fr(x.cote, 2) + "</span></div>" +
-      '<p class="raison">' + e(x.raison) + "</p>" + AF_EQUIPES.repli(x) + '<button type="button" class="deplier" data-deplier aria-expanded="' + ouverte + '">Voir l\'analyse</button></div><div class="analyse"><p>' + e(x.explication) + "</p>" +
+      '<p class="raison">' + (x.rang ? "<b>Rang " + x.rang + "</b> du classement. " : "") + e(x.raison) + "</p>" + AF_EQUIPES.repli(x) + '<button type="button" class="deplier" data-deplier aria-expanded="' + ouverte + '">Voir l\'analyse</button></div><div class="analyse"><p>' + e(x.explication) + "</p>" +
       (h || x.recents ? "<h4>Fiabilité de ce type de sélection</h4>" + (h ? "<p>" + Math.round(100 * h[0] / h[1]) + " réussies sur 100 : " + h[0].toLocaleString("fr-FR") + " sur " + h[1].toLocaleString("fr-FR") + ", saisons " + h[2] + "-" + (h[2] + 1) + " à " + h[3] + "-" + (h[3] + 1) + ".</p>" : "") +
         (x.recents ? "<p>Récemment : " + x.recents[0] + " réussie" + s(x.recents[0]) + " sur " + x.recents[1] + ", du " + date(x.recents[2], { day: "numeric", month: "long" }) + " au " + date(x.recents[3], { day: "numeric", month: "long" }) + ".</p>" : "") : "") +
       AF_EQUIPES.detail(x) + "</div></article>";
@@ -64,8 +64,16 @@
     if (J.indexOf(jourChoisi) < 0) jourChoisi = J[0];
     var T = L.filter(function (x) { return jour(x) === jourChoisi; });
     return "<h1>" + (jourChoisi === auj ? "Les pronostics du jour" : "Les pronostics de " + (nomJour(jourChoisi) === "Demain" ? "demain" : date(jourChoisi, { weekday: "long" }))) + '</h1><p class="chapo">Un seul pari par match, avec sa cote et sa raison.</p>' +
-      (J.length > 1 || J[0] !== auj ? '<div class="jours">' + J.map(function (j) { return '<button type="button" data-jour="' + j + '" aria-pressed="' + (j === jourChoisi) + '">' + e(nomJour(j)) + " (" + L.filter(function (x) { return jour(x) === j; }).length + ")</button>"; }).join("") + "</div>" : "") +
+      (J.length > 1 || J[0] !== auj ? '<div class="jours">' + J.map(function (j) { return '<button type="button" data-jour="' + j + '" aria-pressed="' + (j === jourChoisi) + '">' + e(nomJour(j)) + " (" + L.filter(function (x) { return jour(x) === j; }).length + ")</button>"; }).join("") + "</div>" : "") + classement() +
       T.filter(function (x) { return x.niveau !== 2; }).map(carte).join("") + plus(T.filter(function (x) { return x.niveau === 2; })) + PIED;
+  }
+  function classement() {      // vrais résultats de chaque marché chez son meilleur moteur (Patrick, 01/01/2027)
+    var C = P.classement || []; if (!C.length) return "";
+    return '<details class="boite rangs"><summary>Classement de nos pronostics</summary><p class="note">Vrais paris, enregistrés avant chaque match et terminés. Un bon passé ne promet pas la suite.</p>' +
+      '<table><thead><tr><th scope="col">Rang</th><th scope="col">Pari et moteur</th><th scope="col">Réussite</th></tr></thead><tbody>' + C.map(function (l) {
+        return "<tr><td>" + l.rang + "</td><td><b>" + e(l.pari) + "</b><span>" + e(l.moteur) + (l.cote_moyenne ? ", cote moyenne " + fr(l.cote_moyenne, 2) : "") + "</span></td><td><b>" +
+          (l.paris ? Math.round(100 * l.gagnes / l.paris) + " %</b><span>" + l.gagnes + " sur " + l.paris : "—</b><span>pas encore de résultat") + "</span></td></tr>";
+      }).join("") + "</tbody></table></details>";
   }
   function plus(L) {
     return L.length ? '<h2>Plus de pronostics (' + L.length + ')</h2><p class="chapo">Les autres choix de nos moteurs. Ils réussissent un peu moins souvent que ceux du haut de la page.</p>' + L.map(carte).join("") : "";
