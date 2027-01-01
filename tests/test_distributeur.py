@@ -101,6 +101,14 @@ def test_etoile_et_prudence_publiees(tmp_path):
     assert F["m1"].get("prudence") and "etoile" not in F["m1"] and F["m2"].get("etoile") and "prudence" not in F["m2"]
 
 
+def test_point_vert_a_partir_du_onzieme(tmp_path):
+    A = {f"m{i}": match(f"m{i}", ext=((1, 0),) * 6 if i == 13 else ((0, 1),) * 6) for i in range(1, 14)}
+    S.geler_tous(A, [pari(SIG, "dom_plus_0.5", mid=m) for m in A], NOUVELLE, T0, tmp_path / "j")
+    S.publier(A, NOUVELLE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=[])
+    F = [[k for k in ("etoile", "vert", "prudence") if p.get(k)] for x in json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"] for p in x["paris"]]
+    assert all(len(k) == 1 for k in F) and [F.count([k]) for k in ("etoile", "vert", "prudence")] == [10, 2, 1]
+
+
 def test_passage_de_l_ancien_journal_au_nouveau(tmp_path):
     A = {"m1": match(), "m2": match("m2"), "m9": match("m9", domicile="ALPHA ")}
     S.geler(A, [pari(), pari(CAT, "total_moins_3.5", 1.3, "m2")], P, T0, tmp_path)

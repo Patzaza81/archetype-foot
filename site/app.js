@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var vue = document.getElementById("vue"), racine = document.documentElement, HEURE = "Africa/Douala";
-  var P = null, R = null, O = null, compte = null, service = true, jourChoisi = null, visibles = 30, ouvrir = null, retour = false;
+  var P = null, R = null, O = null, compte = null, service = true, jourChoisi = null, visibles = 30, ouvrir = null, symbole = "", retour = false;
   function e(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function fr(n, d) { return Number(n).toFixed(d).replace(".", ",").replace("-", "−"); }
   function s(n) { return n > 1 ? "s" : ""; }
@@ -41,9 +41,12 @@
   function paris(x) { return x.paris || [x]; }                  // tous les pronostics du match, le mieux classé d'abord
   function ligneRang(p) { return (P.classement || []).filter(function (l) { return l.rang === p.rang; })[0]; }
   function jourMatch(x) { return maj(new Date(x.ko).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: HEURE }).replace(/\./g, "")); }
-  function marque(p) { return p.etoile ? '<span class="marque-or" role="img" aria-label="Un des 10 meilleurs du jour">★</span> ' : p.prudence ? '<span class="marque-prudence" role="img" aria-label="Prudence"></span> ' : ""; }
+  var SYMBOLES = [["", "Tout"], ["etoile", "Top 10"], ["vert", "Réguliers"], ["prudence", "Prudence"]];
+  function signe(k) { return k === "etoile" ? '<span class="marque marque-or" aria-hidden="true">★</span>' : k ? '<span class="marque marque-' + k + '" aria-hidden="true"></span>' : ""; }
+  function genre(p) { return p.etoile ? "etoile" : p.prudence ? "prudence" : p.vert ? "vert" : ""; }
+  function marque(p) { var k = genre(p); return k ? signe(k) + '<span class="lu">' + { etoile: "Top 10", vert: "Régulier", prudence: "Prudence" }[k] + " : </span>" : ""; }
   function pastille(p) {
-    return '<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">' + marque(p) + e(p.pari) + '</span><span class="vf-cat-cote">Cote ' + fr(p.cote, 2) + (p.moteur ? " · " + e(p.moteur) + ", rang " + p.rang : "") + "</span>" + (p.prudence ? '<span class="mot-prudence">Prudence</span>' : "") + "</span>";
+    return '<span class="vf-cat-chip' + (genre(p) ? " puce-" + genre(p) : "") + '" role="listitem"><span class="vf-cat-nom">' + marque(p) + e(p.pari) + '</span><span class="vf-cat-cote">Cote ' + fr(p.cote, 2) + (p.moteur ? " · " + e(p.moteur) + ", rang " + p.rang : "") + "</span></span>";
   }
   function pourquoi(p) {
     var l = ligneRang(p), h = p.histoire, r = l && l.paris ? [l.gagnes, l.paris, l.du, l.au] : p.recents, J = { day: "numeric", month: "long" };
@@ -75,9 +78,13 @@
     if (!J.length) return "<h1>Les pronostics du jour</h1><p class=\"vide\">Nos moteurs n'ont pas de pronostic pour le moment.</p>" + PIED;
     if (J.indexOf(jourChoisi) < 0) jourChoisi = J[0];
     var T = L.filter(function (x) { return jour(x) === jourChoisi; });
-    return "<h1>" + (jourChoisi === auj ? "Les pronostics du jour" : "Les pronostics de " + (nomJour(jourChoisi) === "Demain" ? "demain" : date(jourChoisi, { weekday: "long" }))) + '</h1><p class="chapo">Tous les pronostics de nos meilleurs moteurs, par heure.</p><p class="legende"><span><span class="marque-or" aria-hidden="true">★</span> Les 10 meilleurs du jour</span><span><span class="marque-prudence" aria-hidden="true"></span> Prudence : faible chez une équipe</span></p>' +
-      (J.length > 1 || J[0] !== auj ? '<div class="jours">' + J.map(function (j) { return '<button type="button" data-jour="' + j + '" aria-pressed="' + (j === jourChoisi) + '">' + e(nomJour(j)) + " (" + L.filter(function (x) { return jour(x) === j; }).reduce(function (n, x) { return n + (x.reserve ? 1 : paris(x).length); }, 0) + ")</button>"; }).join("") + "</div>" : "") + classement() +
-      '<div class="plaques">' + T.map(carte).join("") + "</div>" + PIED;
+    var nb = function (k) { return T.reduce(function (n, x) { return n + (x.reserve ? (k ? 0 : 1) : paris(x).filter(function (p) { return !k || genre(p) === k; }).length); }, 0); };
+    var V = symbole ? T.filter(function (x) { return !x.reserve; }).map(function (x) { return Object.assign({}, x, { paris: paris(x).filter(function (p) { return genre(p) === symbole; }) }); }).filter(function (x) { return x.paris.length; }) : T;
+    return "<h1>" + (jourChoisi === auj ? "Les pronostics du jour" : "Les pronostics de " + (nomJour(jourChoisi) === "Demain" ? "demain" : date(jourChoisi, { weekday: "long" }))) + '</h1><p class="chapo">Tous les pronostics de nos meilleurs moteurs, par heure.</p>' +
+      (J.length > 1 || J[0] !== auj ? '<div class="jours">' + J.map(function (j) { return '<button type="button" data-jour="' + j + '" aria-pressed="' + (j === jourChoisi) + '">' + e(nomJour(j)) + " (" + L.filter(function (x) { return jour(x) === j; }).reduce(function (n, x) { return n + (x.reserve ? 1 : paris(x).length); }, 0) + ")</button>"; }).join("") + "</div>" : "") +
+      '<div class="symboles" role="group" aria-label="Trier par symbole">' + SYMBOLES.map(function (k) { return '<button type="button" data-symbole="' + k[0] + '" aria-pressed="' + (k[0] === symbole) + '"><b>' + signe(k[0]) + nb(k[0]) + "</b><span>" + k[1] + "</span></button>"; }).join("") + "</div>" +
+      '<p class="legende">' + { "": "★ les 10 meilleurs du jour. Point vert : bons à partir du 11e. Point orange : faible chez une des deux équipes.", etoile: "Les 10 meilleurs du jour.", vert: "Ils suivent la même règle que le Top 10, à partir du 11e.", prudence: "Passé moins d'une fois sur deux chez une des deux équipes." }[symbole] + "</p>" + classement() +
+      '<div class="plaques">' + (V.length ? V.map(carte).join("") : '<p class="vide">Aucun pronostic de ce type ce jour-là.</p>') + "</div>" + PIED;
   }
   function classement() {      // vrais résultats de chaque marché chez son meilleur moteur (Patrick, 01/01/2027)
     var C = P.classement || []; if (!C.length) return "";
@@ -183,8 +190,9 @@
       return basculer(c);
     }
     if (!b) return;
-    if (b.dataset.jour) { jourChoisi = b.dataset.jour; rendre(); scrollTo(0, 0); }
-    else if (b.dataset.match) { jourChoisi = b.dataset.du; ouvrir = b.dataset.match; location.hash = "#pronostics"; }
+    if ("symbole" in b.dataset) { symbole = b.dataset.symbole; rendre(); document.querySelector('[data-symbole="' + symbole + '"]').focus({ preventScroll: true }); }
+    else if (b.dataset.jour) { jourChoisi = b.dataset.jour; rendre(); scrollTo(0, 0); }
+    else if (b.dataset.match) { jourChoisi = b.dataset.du; symbole = ""; ouvrir = b.dataset.match; location.hash = "#pronostics"; }
     else if ("versMoteurs" in b.dataset) { retour = !compte; location.hash = "#compte"; }
     else if ("plus" in b.dataset) { visibles += 60; rendre(); }
     else if ("recharger" in b.dataset) { R = null; charger().then(rendre); }
