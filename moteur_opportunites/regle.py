@@ -1,10 +1,8 @@
-"""Moteur Opportunités (Patrick, 01/01/2027) : les paris au meilleur taux de réussite pour une cote qui vaut le coup (1,26 à 1,50).
+"""Moteur Opportunités (Patrick, 01/01/2027) : moteur AUTONOME, les scénarios de l'étude du 01/01/2027 et rien d'autre.
 
-Une bibliothèque FIGÉE de scénarios (`scenarios.json`) : un scénario = deux ou trois conditions sur les cotes et les deux équipes, un marché, une
-bande de cote. Chacun a été trouvé sur 2005-2018 puis revérifié sur 2019-2026 (Football-Data). Les matchs BetPawa de fin 2026 n'ont servi qu'au contrôle.
-La chance d'un pari est calculée sur les cotes BetPawa du match sans la marge (`chances.json`, appris sur 121 847 matchs) : mesuré sur des matchs
-jamais vus, c'est elle qui dit le vrai taux, pas le taux passé du scénario (docs/MOTEUR_OPPORTUNITES.md).
-Le plus de 1,5 buts de l'onglet Catégories est pris tel quel et prioritaire (Patrick). Autonome, hors tickets de la note."""
+Huit scénarios FIGÉS (`scenarios.json`) : des conditions sur les cotes et les deux équipes, un marché, une bande de cote. Aucun pari, aucune sélection
+ni aucune donnée d'un autre moteur n'est lu. Un pari par match : la plus forte chance, calculée sur les cotes BetPawa du match sans leur marge
+(`chances.json`). Hors tickets. Voir docs/MOTEUR_OPPORTUNITES.md."""
 from __future__ import annotations
 
 import json
@@ -18,11 +16,10 @@ from moteur_moteurs import marches as MK
 from moteur_scenarios.regle import cote
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-CATEGORIES = "Onglet Catégories"
 SOURCE = "Opportunités"
 TROP_PEU = "Trop peu de matchs joués par les deux équipes ou dans le championnat"
 PAS_DE_COTE = "Cotes BetPawa manquantes"
-AUCUN = "Aucun scénario rempli à une cote de 1,26 à 1,50"
+AUCUN = "Aucun des huit scénarios n'est rempli"
 
 
 def charger() -> dict[str, Any]:
@@ -158,76 +155,37 @@ def rempli(s: dict[str, Any], f: dict[str, float]) -> bool:
     return all(f[v] <= k if sens == "<=" else f[v] > k for v, sens, k in s["conditions"])
 
 
-def explication(s: dict[str, Any], q: float, c: float, x: dict[str, Any], f: dict[str, float], lieu: dict[str, Any], attendus: list | None) -> list[str]:
-    dom, ext = x["domicile"], x["exterieur"]; d, e = lieu["dom"], lieu["ext"]
-    L = [f"Scénario {s['id']} : " + " ; ".join(phrase(k, dom, ext, f) for k in s["conditions"]) + ".",
-         f"Au même lieu cette saison, ce pari est passé {d['passe']} fois sur {d['joues']} pour {dom} à domicile et {e['passe']} fois sur {e['joues']} pour {ext} à l'extérieur.",
-         f"Chance estimée : {round(q * 100)} sur 100, cote {_fr(c, 2)}.",
-         f"Matchs passés qui remplissent ce scénario : gagné {s['recent'][0]} fois sur {s['recent'][1]} de 2019 à 2026, {s['avant'][0]} sur {s['avant'][1]} avant."]
-    if attendus and attendus[1]:
-        L.append(f"Depuis le lancement du moteur : gagné {attendus[0]} fois sur {attendus[1]}.")
-    return L
+def explication(s: dict[str, Any], q: float, c: float, x: dict[str, Any], f: dict[str, float], lieu: dict[str, Any]) -> list[str]:
+    dom, ext = x["domicile"], x["exterieur"]; d, e = lieu["dom"], lieu["ext"]; pc = lambda g: f"{g[0]} fois sur {g[1]}"
+    return [f"Scénario {s['id']} : " + " ; ".join(phrase(k, dom, ext, f) for k in s["conditions"]) + ".",
+            f"Au même lieu cette saison, ce pari est passé {d['passe']} fois sur {d['joues']} pour {dom} à domicile et {e['passe']} fois sur {e['joues']} pour {ext} à l'extérieur.",
+            f"Chance estimée : {round(q * 100)} sur 100, cote {_fr(c, 2)}.",
+            f"Dans l'étude, ce scénario a gagné {pc(s['recent'])} de 2019 à 2026, et {pc(s['betpawa'])} sur BetPawa fin 2026."]
 
 
-def evaluer(x: dict[str, Any], C: dict[str, Any], S: dict[str, Any], statuts: dict[str, dict] | None = None,
-            categories: dict[str, dict] | None = None) -> dict[str, Any]:
-    """-> pari retenu (un par match), autres paris possibles, et TOUS les scénarios remplis (suivis au journal, même ceux qui sont écartés)."""
-    statuts = statuts or {}
+def evaluer(x: dict[str, Any], C: dict[str, Any], S: dict[str, Any]) -> dict[str, Any]:
+    """-> pari retenu (un par match), autres paris possibles, et tous les scénarios remplis (suivis au journal)."""
     f, raison = mesures(x, C, S)
-    R, T = [], []
-    if f is not None:
-        lieu = {}
-        for s in S["scenarios"]:
-            c = cote(x, s["marche"])
-            if c is None or not s["cote_de"] - 1e-9 <= c < s["cote_a"] - 1e-9 or not rempli(s, f):
-                continue
-            m = s["marche"]; q = chance(S, m, f); st = statuts.get(str(s["id"])) or {}
-            T.append({"id": s["id"], "marche": m, "cote": c, "chance": round(q, 4)})
-            if st.get("statut") == "ecarte":
-                continue
-            if m not in lieu:
-                G = lambda eq, dom: [z for z in x["assemblage"][eq]["matchs"] if z["date"] < x["date"] and bool(z.get("domicile")) == dom and z.get("buts_marques") is not None]
-                lieu[m] = MK.au_meme_lieu(m, G("equipe_dom", True), G("equipe_ext", False))
-            R.append({"marche": m, "libelle": MK.libelle(m, x["domicile"], x["exterieur"]), "famille": MK.famille(m), "cote": c, "source": SOURCE,
-                      "scenario_id": s["id"], "chance": round(q, 4), "plancher": s["plancher"],
-                      "explication": explication(s, q, c, x, f, lieu[m], [st.get("gagnes"), st.get("paris")])})
-    R.sort(key=lambda p: (-p["chance"], -p["plancher"], p["scenario_id"]))
-    cat = (categories or {}).get(str(x.get("match_id")))
-    if cat:                                                   # pris tel quel ; sa chance vient de ses cotes, comme les autres (jamais d'un bilan court)
-        m = [cote(x, "total_plus_1.5"), cote(x, "total_moins_1.5")]
-        q = chance(S, "total_plus_1.5", f) if f is not None else (1 / m[0]) / (1 / m[0] + 1 / m[1]) if all(m) else 1 / cat["cote"]
-        E = cat["explication"]
-        cat = {**cat, "chance": round(q, 4), "explication": [*E[:2], f"Chance estimée : {round(q * 100)} sur 100, cote {_fr(cat['cote'], 2)}.", *E[2:]]}
-        R = [cat] + [p for p in R if p["marche"] != cat["marche"]]
-    vus, U = set(), []
-    for p in R:                                               # le même marché n'est montré qu'une fois
-        if p["marche"] not in vus:
-            vus.add(p["marche"]); U.append(p)
-    return {"pari": U[0] if U else None, "autres": U[1:4], "scenarios": T, "raison": None if U else (raison or AUCUN)}
+    if f is None:
+        return {"pari": None, "autres": [], "scenarios": [], "raison": raison}
+    R = []
+    for s in S["scenarios"]:
+        m = s["marche"]; c = cote(x, m)
+        if c is None or not s["cote_de"] - 1e-9 <= c < s["cote_a"] - 1e-9 or not rempli(s, f):
+            continue
+        G = lambda eq, dom: [z for z in x["assemblage"][eq]["matchs"] if z["date"] < x["date"] and bool(z.get("domicile")) == dom and z.get("buts_marques") is not None]
+        q = chance(S, m, f); lieu = MK.au_meme_lieu(m, G("equipe_dom", True), G("equipe_ext", False))
+        R.append({"marche": m, "libelle": MK.libelle(m, x["domicile"], x["exterieur"]), "famille": MK.famille(m), "cote": c, "source": SOURCE,
+                  "scenario_id": s["id"], "chance": round(q, 4), "explication": explication(s, q, c, x, f, lieu)})
+    R.sort(key=lambda p: (-p["chance"], p["scenario_id"]))
+    return {"pari": R[0] if R else None, "autres": R[1:], "scenarios": [{"id": p["scenario_id"], "marche": p["marche"], "cote": p["cote"], "chance": p["chance"]} for p in R],
+            "raison": None if R else AUCUN}
 
 
-# ---------- le juge des scénarios ----------
-def juger(paris: list[dict[str, Any]], S: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    """Statut de chaque scénario sur ses VRAIS résultats, face à ce que la cote promettait (somme des chances) :
-    « confirme » s'il gagne nettement plus que prévu, « ecarte » s'il gagne nettement moins, « test » sinon.
-    Nettement = écart de plus de 1,645 écart-type (95 %), lu seulement quand le calcul est valable (5 pertes et 5 gains attendus au moins).
-    Refait à chaque passage : un scénario écarté reste suivi et peut revenir."""
+def bilan_scenarios(paris: list[dict[str, Any]], S: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Vrais résultats de chaque scénario, et ce que les cotes promettaient (somme des chances)."""
     out = {}
     for s in S["scenarios"]:
         L = [p for p in paris if p["id"] == s["id"] and p.get("gagne") is not None]
-        n, k, att = len(L), sum(bool(p["gagne"]) for p in L), sum(p["chance"] for p in L)
-        var = sum(p["chance"] * (1 - p["chance"]) for p in L); st = "test"
-        if min(att, n - att) >= 5:
-            z = (k - att) / math.sqrt(var); st = "confirme" if z > 1.645 else "ecarte" if z < -1.645 else "test"
-        out[str(s["id"])] = {"paris": n, "gagnes": k, "attendus": round(att, 1), "statut": st}
+        out[str(s["id"])] = {"paris": len(L), "gagnes": sum(bool(p["gagne"]) for p in L), "attendus": round(sum(p["chance"] for p in L), 1)}
     return out
-
-
-def tickets(fiches: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
-    """Tickets d'un jour : les 3 et les 5 paris aux plus fortes chances, 2 du même championnat au plus, le plus de 1,5 de Catégories d'abord."""
-    F = sorted((f for f in fiches if f["paris"]), key=lambda f: (-bool(f["paris"][0].get("tel_quel")), -f["paris"][0]["chance"], f["match_id"]))
-    L, vus = [], {}
-    for f in F:
-        if vus.get(f["competition"], 0) < 2:
-            vus[f["competition"]] = vus.get(f["competition"], 0) + 1; L.append(f)
-    return {nom: L[:n] for nom, n in (("trois", 3), ("cinq", 5)) if len(L) >= n}

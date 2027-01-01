@@ -80,7 +80,7 @@
     ["pronostics_moteurs.html", "Pronostics des moteurs", "La source la plus sûre de chaque marché."],
     ["pronostics_scenarios.html", "Scénarios", "Les profils de match qui amènent un pari."],
     ["pronostics_ecart.html", "Écart de force", "Les buts marqués moins les buts encaissés."],
-    ["pronostics_opportunites.html", "Opportunités", "Les paris au meilleur taux de réussite, et les tickets du jour."],
+    ["pronostics_opportunites.html", "Opportunités", "Des scénarios étudiés sur 20 saisons."],
     ["pronostics_gemini.html", "Gemini pronostics", "Des paris vérifiés par une recherche sur Internet."],
     ["selector.html", "Selector", "Le classement des pronostics du jour."],
     ["pronostics_europe.html", "Europe", "Les coupes d'Europe."],

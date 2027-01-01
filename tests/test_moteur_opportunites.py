@@ -1,4 +1,4 @@
-"""Moteur Opportunités (Patrick, 01/01/2027) : scénarios figés, chance tirée des cotes, juge des scénarios, tickets du jour, journal gelé."""
+"""Moteur Opportunités (Patrick, 01/01/2027) : moteur autonome, les huit scénarios de l'étude, journal gelé."""
 import json
 import os
 from datetime import datetime, timezone
@@ -12,7 +12,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = R.charger()
 AVANT, APRES = datetime(2027, 1, 9, 8, tzinfo=timezone.utc), datetime(2027, 1, 10, 8, tzinfo=timezone.utc)
 T = {**S, "scenarios": [{"id": 1, "marche": "1N", "cote_de": 1.26, "cote_a": 1.36, "conditions": [["h_vM", ">", 1.5], ["p2", "<=", 0.35]],
-                         "avant": [80, 100], "recent": [78, 100], "plancher": 0.75, "normal": 0.73}]}
+                         "avant": [80, 100], "recent": [78, 100], "betpawa": [8, 10]}]}
 
 
 def _matchs(dom, n=8, m=2, e=1):          # une équipe : n matchs, un sur deux à domicile
@@ -48,7 +48,7 @@ def test_la_chance_suit_la_cote():
     f = lambda p1, po=0.5: {"p1": p1, "pN": 0.27, "p2": 0.73 - p1, "po": po}
     for a, b in ((0.3, 0.4), (0.4, 0.5), (0.5, 0.6)):
         assert R.chance(S, "1N", f(a)) < R.chance(S, "1N", f(b)) and R.chance(S, "N2", f(a)) > R.chance(S, "N2", f(b))
-        assert R.chance(S, "total_plus_1.5", f(0.4, a)) < R.chance(S, "total_plus_1.5", f(0.4, b)) and R.chance(S, "total_moins_3.5", f(0.4, a)) > R.chance(S, "total_moins_3.5", f(0.4, b))
+        assert R.chance(S, "total_moins_3.5", f(0.4, a)) > R.chance(S, "total_moins_3.5", f(0.4, b))
     assert abs(R.chance(S, "1N", f(0.45)) - 0.72) < 0.03         # proche de la somme des deux chances
 
 
@@ -58,64 +58,32 @@ def test_bande_de_cote_du_scenario(cote, pris):
     assert (e["pari"] is not None) is pris and len(e["scenarios"]) == int(pris)
 
 
-def test_scenario_ecarte_suivi_mais_plus_propose_et_categories_prioritaire():
-    e = R.evaluer(_x(), _champ(), T, {"1": {"statut": "ecarte"}})
-    assert e["pari"] is None and e["scenarios"][0]["id"] == 1 and e["raison"] == R.AUCUN
-    cat = {"x": {"marche": "total_plus_1.5", "libelle": "Plus de 1,5 buts", "cote": 1.28, "source": R.CATEGORIES, "tel_quel": True, "chance": 0.5, "plancher": 0, "scenario_id": None, "explication": ["", "", ""]}}
-    e = R.evaluer(_x(), _champ(), T, None, cat)
-    assert e["pari"]["source"] == R.CATEGORIES and e["autres"][0]["marche"] == "1N" and 0.7 < e["pari"]["chance"] < 0.8 and "sur 100" in e["pari"]["explication"][2]
-
-
-@pytest.mark.parametrize("n, k, statut", [(40, 30, "test"), (40, 38, "confirme"), (40, 20, "ecarte"), (10, 0, "test"), (10, 10, "test"), (40, 26, "test")])
-def test_juge_des_scenarios(n, k, statut):
-    j = R.juger([{"id": 1, "chance": 0.75, "gagne": i < k} for i in range(n)], T)["1"]
-    assert j["statut"] == statut and j["gagnes"] == k and j["attendus"] == round(0.75 * n, 1)
-
-
-def _f(mid, q, comp, cat=False, h="15"):
-    return {"match_id": mid, "coup_d_envoi_utc": f"2027-01-09T{h}:00:00Z", "competition": comp, "domicile": mid, "exterieur": "E",
-            "paris": [{"marche": "1N", "libelle": mid, "cote": 1.3, "chance": q, **({"tel_quel": True} if cat else {})}]}
-
-
-def test_tickets_les_plus_surs_deux_par_championnat_categories_d_abord():
-    F = [_f("a", .80, "L1"), _f("b", .79, "L1"), _f("c", .78, "L1"), _f("d", .70, "L2"), _f("e", .60, "L3", True), _f("g", .50, "L4")]
-    t = R.tickets(F)
-    assert [f["match_id"] for f in t["trois"]] == ["e", "a", "b"] and [f["match_id"] for f in t["cinq"]] == ["e", "a", "b", "d", "g"]
-    assert R.tickets(F[:3]) == {} and "cinq" not in R.tickets(F[:5])
-
-
-def test_bibliotheque_figee_et_lisible():
-    L = S["scenarios"]
-    assert len({s["id"] for s in L}) == len(L) >= 50 and {s["marche"] for s in L} <= set(S["chances"]["marches"])
+def test_les_huit_scenarios_de_l_etude():
+    """Ceux montrés à Patrick le 01/01/2027, avec leurs chiffres : rien d'ajouté."""
+    assert [(s["marche"], s["cote_de"], s["cote_a"], s["betpawa"]) for s in S["scenarios"]] == [
+        ("1N", 1.26, 1.36, [26, 32]), ("total_moins_3.5", 1.26, 1.36, [23, 25]), ("dom_moins_2.5", 1.26, 1.36, [29, 32]), ("12", 1.26, 1.36, [50, 57]),
+        ("N2", 1.26, 1.36, [44, 55]), ("ext_moins_1.5", 1.36, 1.5, [48, 62]), ("1", 1.36, 1.5, [58, 76]), ("N2", 1.5, 1.8, [17, 20])]
     f = R.mesures(_x(), _champ(), S)[0]
-    for s in L:
-        assert 1.26 <= s["cote_de"] < s["cote_a"] <= 1.5 and "btts" not in s["marche"] and "plus_2.5" not in s["marche"]
-        assert s["recent"][0] / s["recent"][1] >= s["normal"] + S["gain_min"] - 1e-3
-        for c in s["conditions"]:
-            assert c[0] in f and "{" not in R.phrase(c, "Rec", "Dep", f)
+    for s in S["scenarios"]:
+        assert s["marche"] in S["chances"]["marches"] and all(c[0] in f and "{" not in R.phrase(c, "Rec", "Dep", f) for c in s["conditions"])
 
 
-def test_journal_gele_regle_et_tickets(tmp_path):
-    j = tmp_path / "journal.jsonl"; A = {m: _x(m, comp=c) for m, c in (("x", "L"), ("y", "M"), ("z", "N"))}; C = {**_champ("L"), **_champ("M"), **_champ("N")}
-    A["sans"] = _x("sans", x1=None)
+def test_moteur_autonome():
+    """Aucune donnée d'un autre moteur n'est lue, aucun ticket n'est fabriqué."""
+    for n in ("regle.py", "suivi.py"):
+        t = open(os.path.join(RACINE, "moteur_opportunites", n), encoding="utf-8").read().lower()
+        assert not [m for m in ("categories", "data/moteurs", '"moteurs"', "ticket(", "sigma", "robustes") if m in t], n
+
+
+def test_journal_gele_puis_regle(tmp_path):
+    j = tmp_path / "journal.jsonl"; A = {m: _x(m) for m in ("x", "y")}; A["sans"] = _x("sans", x1=None); C = _champ()
     assert V.geler(datetime(2027, 1, 9, 16, tzinfo=timezone.utc), j, A, T, C) == 0            # coup d'envoi passé
-    assert V.geler(AVANT, j, A, T, C) == 4 and V.geler(AVANT, j, A, T, C) == 0 and V.geler_tickets(AVANT, j) == 1 and V.geler_tickets(AVANT, j) == 0
+    assert V.geler(AVANT, j, A, T, C) == 3 and V.geler(AVANT, j, A, T, C) == 0
     pg = V.page(AVANT, j, tmp_path / "p.json", T)
-    assert len(pg["a_venir"]) == 3 and pg["analyses"] == 4 and pg["tickets"][0]["etat"] == "a_venir" and pg["tickets"][0]["cote"] == 2.2
-    assert V.resultats(j, {"x": (1, 0), "y": (1, 1)}) == 2 and V.resultats(j, {"x": (0, 5)}) == 0
-    assert V.page(APRES, j, tmp_path / "p.json", T)["tickets"][0]["etat"] == "en_cours"
-    V.resultats(j, {"z": (0, 1)}); pg = V.page(APRES, j, tmp_path / "p.json", T)
-    assert pg["tickets"][0]["etat"] == "perdu" and pg["bilan_tickets"]["trois"]["retour"] == 0
-    assert pg["bilan"]["tout"]["gagnes"] == 2 and pg["bilan"]["tout"]["paris"] == 3 and pg["scenarios"][0]["paris"] == 3
-
-
-def test_un_ticket_commence_ne_change_plus(tmp_path):
-    j = tmp_path / "journal.jsonl"; A = {m: _x(m, comp=c, x1=1.30) for m, c in (("x", "L"), ("y", "M"), ("z", "N"), ("w", "O"))}; C = {k: v for c in "LMNO" for k, v in _champ(c).items()}
-    for m in ("y", "z", "w"):
-        A[m]["coup_d_envoi_utc"] = "2027-01-09T20:00:00Z"
-    V.geler(AVANT, j, {k: A[k] for k in "xyz"}, T, C); V.geler_tickets(AVANT, j)
-    V.geler(datetime(2027, 1, 9, 17, tzinfo=timezone.utc), j, A, T, C)
-    assert V.geler_tickets(datetime(2027, 1, 9, 17, tzinfo=timezone.utc), j) == 0
+    assert len(pg["a_venir"]) == 2 and pg["analyses"] == 3 and "tickets" not in pg
+    assert V.resultats(j, {"x": (1, 0), "y": (0, 1)}) == 2 and V.resultats(j, {"x": (0, 5)}) == 0
+    pg = V.page(APRES, j, tmp_path / "p.json", T)
+    assert (pg["bilan"]["tout"]["gagnes"], pg["bilan"]["tout"]["paris"]) == (1, 2) == (pg["scenarios"][0]["gagnes"], pg["scenarios"][0]["paris"])
 
 
 def test_page_branchee_et_servie():

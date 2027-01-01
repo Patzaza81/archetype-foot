@@ -9,7 +9,7 @@ Scripts bruts de l'étude, gardés pour mémoire (chemins de travail `/tmp/w`, n
 | `mk.py` | marchés, cotes BetPawa, chance tirée des cotes, prix BetPawa moyen |
 | `ml.py` | modèle à 109 variables contre la cote, années jamais vues |
 | `ex2.py` | énumération des croisements de 2 à 8 critères, avec témoin au hasard |
-| `op.py`, `exp.py` | recherche des scénarios par niveau de cote, écriture de `moteur_opportunites/scenarios.json` et `chances.json` |
+| `op.py`, `exp.py` | recherche des scénarios par niveau de cote ; `exp.py` : bibliothèque large essayée (non retenue) et `chances.json` |
 | `rkx.py` | comparaison des façons de classer les paris d'un jour |
 | `bo.py` | coût moyen de chaque marché et effet du bonus combiné |
 | `h2.py` | apport des moyennes de buts à cote égale, 20 saisons |

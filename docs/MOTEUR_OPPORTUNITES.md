@@ -1,29 +1,29 @@
 # Moteur Opportunités (Patrick, 01/01/2027)
 
-Demande de Patrick : « détecter les meilleures opportunités avec un taux de réussite élevé et une cote conséquente », puis « implémente d'abord la
-méthodologie complète », à tester sur les futurs matchs. Page `pronostics_opportunites.html`, code `moteur_opportunites/`, données `data/opportunites/`.
+Moteur AUTONOME fondé sur l'étude du 01/01/2027 : détecter les paris à fort taux de réussite avec une cote conséquente. Il ne lit aucun autre moteur et
+ne fabrique aucun ticket (une première version ajoutait 95 scénarios, le plus de 1,5 de Catégories et des tickets : refusée par Patrick le jour même).
 
 ## Règle
-1. Variables du match : cotes BetPawa sans marge (victoire, nul, plus de 2,5 buts), buts, points, séries et forme des deux équipes (au même lieu, sur la
-   saison, sur 5 matchs), buts et nuls du championnat. Minimum : 4 matchs au même lieu, 6 sur la saison, 30 dans le championnat.
-2. 95 scénarios figés (`scenarios.json`) : 2 ou 3 conditions, un marché, une bande de cote (1,26 à 1,35 ou 1,36 à 1,49), 3 au plus par marché et par bande.
-   Trouvés sur 2005-2018, gardés s'ils font au moins 3 points de mieux que le marché sur 2005-2018 ET sur 2019-2026, et s'ils ne se recouvrent pas.
-   Marchés exclus : plus de 2,5 buts, les deux marquent, handicaps. « Pas de match nul » est présent ici (il reste écarté de Pronostics des moteurs).
-3. Chance affichée = cotes du match sans marge (`chances.json`, appris sur 121 847 matchs), jamais le taux passé du scénario.
-4. Un pari par match : la plus forte chance. Le plus de 1,5 buts de l'onglet Catégories (gelé par Pronostics des moteurs) est pris tel quel, en priorité ;
-   sa chance vient aussi de ses cotes, et son vrai bilan est affiché à côté.
-5. Tickets du jour : les 3 et les 5 paris aux plus fortes chances, 2 du même championnat au plus. Gelés ; un ticket commencé ne change plus.
-6. Juge des scénarios (`regle.juger`) : vrais gagnés contre attendus (somme des chances). Plus de 1,645 écart-type au-dessus : « confirmé » ; au-dessous :
-   « écarté », plus proposé mais toujours suivi, il peut revenir. Lu seulement si 5 gains et 5 pertes sont attendus.
+1. Huit scénarios figés (`scenarios.json`) : trois conditions, un marché, une bande de cote.
+2. Minimum : 4 matchs au même lieu, 6 sur la saison, 30 dans le championnat.
+3. Un pari par match : la plus forte chance, calculée sur les cotes BetPawa sans leur marge (`chances.json`, appris sur 121 847 matchs).
 
-## Ce que l'étude a montré (à lire avant toute promesse)
-- Contrôle sur BetPawa, matchs jamais utilisés (reconstitution, 28/09 → 31/12/2026) : 938/1344 (69,8 %), 949 attendus d'après les cotes. Cote 1,26 à 1,35 :
-  538/744 (72,3 %) ; 1,36 à 1,49 : 400/600 (66,7 %). Tickets de 3 : 26/73, 30 attendus, retour 0,76 ; tickets de 5 : 10/54, 12,5 attendus, retour 0,69.
-- La chance calculée est donc juste, mais le taux passé d'un scénario est trop beau : une fois la cote connue, il n'ajoute rien de mesurable
-  (coefficient −0,006, non significatif). Un modèle à 109 variables et environ 40 millions de croisements donnent la même réponse.
-- Le moteur sert à trouver les paris à fort taux, à suivre chaque scénario en réel et à garder ceux qui font vraiment mieux que la cote. Aucun gain n'est prouvé.
+| N° | Pari | Cote | 2005-2018 | 2019-2026 | BetPawa fin 2026 |
+|---|---|---|---|---|---|
+| 1 | domicile ou nul | 1,26-1,35 | 518/638 | 191/237 | 26/32 |
+| 2 | moins de 3,5 buts | 1,26-1,35 | 530/666 | 264/336 | 23/25 |
+| 3 | domicile moins de 2,5 | 1,26-1,35 | 320/409 | 160/204 | 29/32 |
+| 4 | pas de match nul | 1,26-1,35 | 421/525 | 340/434 | 50/57 |
+| 5 | extérieur ou nul | 1,26-1,35 | 1042/1320 | 802/1025 | 44/55 |
+| 6 | extérieur moins de 1,5 | 1,36-1,49 | 347/470 | 270/370 | 48/62 |
+| 7 | victoire domicile | 1,36-1,49 | 531/743 | 293/408 | 58/76 |
+| 8 | extérieur ou nul | 1,50-1,79 | 270/388 | 121/172 | 17/20 |
+
+## Limite à connaître
+Les scénarios ont été retenus en regardant ces trois périodes, BetPawa compris : ces taux sont donc plus beaux que ce qui est attendu. Une sélection plus
+large, choisie sans BetPawa, a fait 72,3 % à 1,26-1,35 et 66,7 % à 1,36-1,49, soit ce que les cotes promettaient. Seuls les vrais résultats, comptés à part
+et comparés aux « attendus », diront si les scénarios font mieux.
 
 ## Fichiers
-`regle.py` (mesures, chance, choix, juge, tickets), `suivi.py` (gel, résultats, page), `controle.py` (reconstitution ; `ecrire` range le résultat dans
-`scenarios.json`), `archetype_moteurs.js` (mode « opportunites »), `moteurs.yml`, `tests/test_moteur_opportunites.py`, étude `etudes/opportunites_2027_01/`.
-Changer les scénarios = décision de Patrick et nouvelle `version`.
+`moteur_opportunites/regle.py`, `suivi.py`, `scenarios.json`, `chances.json`, `pronostics_opportunites.html`, `archetype_moteurs.js` (mode
+« opportunites »), `moteurs.yml`, `tests/test_moteur_opportunites.py`, étude `etudes/opportunites_2027_01/`. Changer un scénario = décision de Patrick.

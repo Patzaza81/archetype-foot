@@ -252,42 +252,21 @@ function pmChiffresEcart(D) {
   return ptTable("Journal de suivi", `Pronostics enregistrés avant le match, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}).`, ["Pari", "Gagnés", "Joués", "Réussite"],
     [["Tous", T], ...Object.entries(PMk)].map(([k, b], i) => `<tr${i ? "" : ' class="el-fort"'}><td style="text-align:left">${ptE(i ? (D.libelles || {})[k] || k : k)}</td><td>${b.gagnes}</td><td>${b.paris}</td><td>${ptPct(b.reussite, 1)}</td></tr>`));
 }
-const OPP_TICKETS = { trois: "Ticket de 3", cinq: "Ticket de 5" };
-const OPP_ETATS = { a_venir: "", en_cours: "En cours", gagne: "GAGNÉ", perdu: "PERDU" };
-const OPP_STATUTS = { confirme: "Confirmé", test: "En test", ecarte: "Écarté pour l'instant" };
-function oppTicket(t) {          // un ticket gelé : ses paris, sa cote et sa chance
-  const classe = t.etat === "gagne" ? "WIN" : t.etat === "perdu" ? "LOSS" : "";
-  const lignes = (t.paris || []).map((p) => { const h = horaire(p.coup_d_envoi_utc), m = p.gagne == null ? "" : p.gagne ? " ✓" : " ✗";
-    return `<li><b>${ptE(h.heure)}</b> ${ptE(p.domicile)} – ${ptE(p.exterieur)} : <b>${ptE(p.libelle)}</b>, cote ${fr(p.cote)}${m}</li>`; }).join("");
-  return `<div class="om-bloc opp-ticket"><div class="om-bloc-titre">${ptE(OPP_TICKETS[t.nom] || t.nom)} · ${ptE(jourFr(t.jour))}${OPP_ETATS[t.etat] ? ` <span class="om-badge om-${classe}">${OPP_ETATS[t.etat]}</span>` : ""}</div>` +
-    `<ul class="el-regle">${lignes}</ul><div class="om-info">Cote totale <b>${fr(t.cote)}</b> · il passe environ <b>${ptE(Math.round(Number(t.chance) * 100))} fois sur 100</b>.</div></div>`;
-}
 function pmMethodeOpp(D) {
-  const n = (D.a_venir || []).length, T = (D.tickets || []).filter((t) => t.etat === "a_venir" || t.etat === "en_cours"), S = D.scenarios || [];
-  const intro = `<p>Le moteur cherche les paris qui passent le plus souvent avec une cote de 1,26 à 1,49. Matchs à venir analysés : <b>${ptE(D.analyses)}</b>.</p>` +
-    `<details class="mp-det"><summary>Comment ça marche</summary><ul class="el-regle">` +
-    `<li><b>${S.length} scénarios</b> : des conditions sur les cotes, les buts, les points et la forme. Chacun a été trouvé sur les saisons 2005 à 2018, puis vérifié sur 2019 à 2026 (${ptE(Number(D.matchs_historiques || 0).toLocaleString("fr-FR"))} matchs).</li>` +
-    `<li><b>La chance affichée</b> est calculée avec les cotes BetPawa du match, sans leur marge.</li>` +
-    `<li><b>Un pari par match</b> : celui qui a le plus de chances de passer.</li>` +
-    `<li><b>Le plus de 1,5 buts de l'onglet Catégories</b> est pris tel quel, en priorité.</li>` +
-    `<li><b>Les scénarios sont jugés sur les vrais résultats</b> : celui qui gagne nettement moins que prévu est écarté, et il revient s'il remonte.</li></ul></details>`;
-  return `<div class="mp-verdict${n ? " mp-ok" : ""}"><b class="mp-gros">${n ? `${n} pronostic${n > 1 ? "s" : ""} à venir` : "Aucun pronostic pour l'instant"}</b>${intro}</div>` +
-    (T.length ? `<h2 class="om-titre">Tickets du jour</h2>${T.map(oppTicket).join("")}` : "");
+  const n = (D.a_venir || []).length, S = D.scenarios || [];
+  const intro = `<p>Le moteur cherche les matchs qui remplissent l'un de ses ${S.length} scénarios. Matchs à venir analysés : <b>${ptE(D.analyses)}</b>.</p>` +
+    `<details class="mp-det"><summary>Les ${S.length} scénarios</summary><ul class="el-regle">` +
+    S.map((s) => `<li><b>${ptE(s.id)}. ${ptE(s.libelle)}</b>, cote ${fr(s.cote[0])} à ${fr(s.cote[1] - 0.01)}. ${(s.conditions || []).map(ptE).join(" ; ")}.</li>`).join("") +
+    `<li><b>Un pari par match</b> : celui qui a le plus de chances de passer, d'après les cotes sans leur marge. Il est enregistré avant le match.</li></ul></details>`;
+  return `<div class="mp-verdict${n ? " mp-ok" : ""}"><b class="mp-gros">${n ? `${n} pronostic${n > 1 ? "s" : ""} à venir` : "Aucun pronostic pour l'instant"}</b>${intro}</div>`;
 }
 function pmChiffresOpp(D) {
-  const B = D.bilan || {}, T = B.tout || {}, BT = D.bilan_tickets || {}, K = D.controle || {}, nom = (m) => ptE((D.libelles || {})[m] || m);
+  const T = (D.bilan || {}).tout || {}, pc = (g) => `${ptE(g[0])} / ${ptE(g[1])} (${ptPct(g[1] ? g[0] / g[1] : null)})`;
   const reel = T.paris ? ptTable("Résultats réels", `Pronostics enregistrés avant le match, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}). Attendus : ce que les cotes promettaient.`,
-    ["Pari", "Gagnés", "Attendus", "Réussite", "Cote moyenne"], [["Tous", T], ...Object.entries(B.par_marche || {})].map(([k, b], i) => `<tr${i ? "" : ' class="el-fort"'}><td style="text-align:left">${i ? nom(k) : "Tous"}</td><td>${ptE(b.gagnes)} / ${ptE(b.paris)}</td><td>${b.attendus == null ? "—" : fr(b.attendus, 1)}</td><td>${ptPct(b.reussite, 1)}</td><td>${fr(b.cote_moyenne)}</td></tr>`))
+    ["Gagnés", "Attendus", "Réussite", "Cote moyenne"], [`<tr class="el-fort"><td>${ptE(T.gagnes)} / ${ptE(T.paris)}</td><td>${fr(T.attendus, 1)}</td><td>${ptPct(T.reussite, 1)}</td><td>${fr(T.cote_moyenne)}</td></tr>`])
     : `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels</div><div class="om-info">Aucun match terminé pour l'instant.</div></div>`;
-  const tk = Object.keys(OPP_TICKETS).filter((k) => (BT[k] || {}).tickets);
-  const tic = tk.length ? ptTable("Tickets réels", "Tickets enregistrés avant leur premier match. Retour : ce que rend 1 F joué, en moyenne, sans le bonus BetPawa.", ["Ticket", "Gagnés", "Attendus", "Retour"],
-    tk.map((k) => `<tr><td style="text-align:left">${ptE(OPP_TICKETS[k])}</td><td>${ptE(BT[k].gagnes)} / ${ptE(BT[k].tickets)}</td><td>${fr(BT[k].attendus, 1)}</td><td>${fr(BT[k].retour)}</td></tr>`)) : "";
-  const P = K.par_cote || {}, ctl = Object.keys(P).length ? ptTable("Contrôle avant le lancement", `Matchs BetPawa du ${ptE(ptJourLong(K.du))} au ${ptE(ptJourLong(K.au))}, rejoués après coup. Ils n'ont pas servi à choisir les scénarios et ne comptent pas dans les résultats réels.`, ["Cote", "Gagnés", "Attendus", "Réussite"],
-    Object.entries(P).map(([k, b]) => `<tr><td>${ptE(k)}</td><td>${ptE(b.gagnes)} / ${ptE(b.paris)}</td><td>${fr(b.attendus, 1)}</td><td>${ptPct(b.reussite, 1)}</td></tr>`)) : "";
-  const ordre = ["confirme", "test", "ecarte"], S = [...(D.scenarios || [])].sort((a, b) => ordre.indexOf(a.statut) - ordre.indexOf(b.statut) || b.paris - a.paris || a.id - b.id);
-  const sc = `<details class="mp-det"><summary>Les ${S.length} scénarios et leurs vrais résultats</summary>` + ptTable("", "", ["N°", "Si…", "Pari", "2019-2026", "Vrais résultats", "Statut"],
-    S.map((s) => `<tr><td>${ptE(s.id)}</td><td style="text-align:left">${(s.conditions || []).map(ptE).join("<br>")}</td><td style="text-align:left">${ptE(s.libelle)}<br>cote ${fr((s.cote || [])[0])} à ${fr((s.cote || [])[1] - 0.01)}</td><td>${ptPct(s.recent[1] ? s.recent[0] / s.recent[1] : null)}</td><td>${ptE(s.gagnes)} / ${ptE(s.paris)}</td><td>${ptE(OPP_STATUTS[s.statut] || s.statut)}</td></tr>`)) + `</details>`;
-  return reel + tic + ctl + sc;
+  return reel + ptTable("Scénario par scénario", "Étude : matchs de 2019 à 2026, puis matchs BetPawa de fin 2026. Réel : depuis le lancement du moteur.", ["N°", "Pari", "2019-2026", "BetPawa 2026", "Réel"],
+    (D.scenarios || []).map((s) => `<tr><td>${ptE(s.id)}</td><td style="text-align:left">${ptE(s.libelle)}</td><td>${pc(s.recent)}</td><td>${pc(s.betpawa)}</td><td>${s.paris ? pc([s.gagnes, s.paris]) : "—"}</td></tr>`));
 }
 function pmChiffres(d) {
   const B = d.bilan || {}, T = B.tout || {}, PS = B.par_source || {};
