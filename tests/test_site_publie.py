@@ -22,7 +22,7 @@ def test_rien_d_interne_dans_site():
 
 
 def test_la_source_d_un_pari_reste_interne():
-    # les moteurs se consultent au choix (Patrick, 30/12/2026) ; la source de chaque pari du distributeur n'est pas publiée
+    # le nom court du moteur est montré sur la plaque (Patrick, 01/01/2027) ; la source technique du journal n'est pas publiée
     assert not [f.name for f in (SITE / "donnees").iterdir() if '"source"' in f.read_text(encoding="utf-8")]
 
 
@@ -55,8 +55,17 @@ def test_politique_de_contenu_respectee():
         assert not re.search(r"\sstyle=\\?[\"']|\beval\(|new Function", f.read_text(encoding="utf-8")), f.name
 
 
+def test_plaque_identique_aux_moteurs():
+    """Patrick, 01/01/2027 : même configuration et même structure que dans les moteurs, donc mêmes classes que `pmCarte`."""
+    js, moteur = (SITE / "app.js").read_text(encoding="utf-8"), (RACINE / "archetype_moteurs.js").read_text(encoding="utf-8")
+    css = (SITE / "plaque.css").read_text(encoding="utf-8")
+    for c in ("ax-carte", "ax-replie", "ax-match", "ax-ligne-match", "ax-equipe ax-dom", "ax-horaire", "ax-equipe ax-ext", "ax-match-bas", "ax-competition", "om-corps", "vf-cat-marches", "vf-cat-chip",
+              "vf-cat-nom", "vf-cat-cote", "pt-cle", "pt-voir", "pt-detail", "ax-details", "ax-details-corps", "el-regle"):
+        assert c in js and c in moteur and "." + c.split()[0] in css, c
+
+
 def test_acces_et_reserve_coherents():
     P, O = (json.loads((SITE / "donnees" / f).read_text(encoding="utf-8")) for f in ("pronostics.json", "offre.json"))
     assert P["acces"] == O["acces"] and P["acces"] in ("ouvert", "abonnes")
-    assert all("pari" not in p for p in P["paris"] if p.get("reserve"))
+    assert all("pari" not in p and "paris" not in p for p in P["paris"] if p.get("reserve"))
     assert P["acces"] == "abonnes" or not any(p.get("reserve") for p in P["paris"])

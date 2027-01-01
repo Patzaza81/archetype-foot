@@ -4,7 +4,21 @@ Un seul arbitre pour le parieur : `distributeur/`, réglages `config/distributeu
 tests `tests/test_distributeur.py`. Il réunit le rôle du Selector et de « Pronostics des moteurs ». Ces deux moteurs continuent de calculer
 et de remplir leur journal, sans être publiés. Aucun moteur n'est modifié : le distributeur lit leurs journaux gelés.
 
-## Configuration du 01/01/2027 (Patrick) — EN VIGUEUR
+## Tous les pronostics du tableau (Patrick, 01/01/2027, soir) — EN VIGUEUR
+« Je veux qu'elle affiche chaque jour tous les meilleurs pronostics tirés des meilleurs moteurs comme sur ton tableau, rien n'est exclu. Et chaque plaque de
+match doit avoir la même configuration et structure que dans les moteurs. » Réglage `tous_les_paris` :
+- tous les paris des dix lignes du tableau ci-dessous sont publiés, plusieurs par match s'il y en a. Ne s'appliquent plus : un pari par match, majorité au
+  même lieu, 4 matchs, suspension automatique, seconde liste. Restent : la cote minimale du marché, les marchés écartés par Patrick, et une même rencontre
+  sous deux identifiants comptée une fois ;
+- journal : une ligne `pari` par match ET par marché (`multi: true`), un `retrait` porte son marché, un résultat par pari (`suivi.geler_tous`,
+  `suivi.paris_en_vigueur`). L'historique d'avant est lu comme avant ;
+- page : une plaque par match, tous ses paris dedans, par jour et par heure. Structure de `pmCarte` (`archetype_moteurs.js`), styles de la page
+  Opportunités copiés dans `site/plaque.css`. Le nom court du moteur et le rang sont montrés ;
+- mesure sur les vrais paris gelés, du 25/11 au 31/12/2026 : 339 sur 421 (80,5 %, cote moyenne 1,28, il faut 78,1 % à ces cotes) ; depuis le 16/12 : 198 sur 251
+  (78,9 %). Marchés choisis sur ces mêmes paris : attendre moins, environ 75 % (voir plus bas).
+- Le 1er passage a retiré les matchs à venir de la seconde liste ; ses résultats passés restent comptés à part.
+
+## Liste du 01/01/2027 (Patrick) : les dix marchés, en vigueur (le choix d'un seul pari par match et la seconde liste ne le sont plus)
 « La page les pronostics du jour doit entrer cette nouvelle configuration, avec un tableau de classement par moteur et par rang de réussite. »
 Dix marchés, chacun chez son meilleur moteur en vrais résultats, et seulement si la règle a passé 70 % sur d'anciennes saisons. Ordre de choix fixe :
 
@@ -24,7 +38,7 @@ Dix marchés, chacun chez son meilleur moteur en vrais résultats, et seulement 
 Selector : `data/selector/modele.json`, `controle_marches`, paris retenus hors échantillon (2011-2025 ; « l'extérieur marque » = `cage_dom_non`). Les lignes 3 et 4
 n'étaient pas admises par la règle du 30/12 (borne basse 69,6 % et 68,7 %, sous 70 %) : ajoutées sur décision de Patrick, à surveiller en premier.
 
-- **Seconde liste** : les paris d'Analyse Verdict hors Catégories n'y entrent plus (`autres_sources_exclues`) : rejouée sur 20 saisons, sa règle ne fait
+- **Seconde liste** : les paris d'Analyse Verdict hors Catégories n'y entrent plus (réglage retiré le soir même avec la seconde liste) : rejouée sur 20 saisons, sa règle ne fait
   pas mieux que les paris qu'elle refuse (`docs/ETUDE_REJEU_20_SAISONS.md`).
 - **Tableau** (`suivi.classement`, clé `classement` de `site/donnees/pronostics.json`) : vrais paris gelés et terminés de chaque ligne, du meilleur au moins
   bon, recalculé à chaque passage ; le nombre est toujours montré, personne n'est écarté pour un petit nombre. Le moteur est nommé là, pas sur les cartes.

@@ -38,19 +38,30 @@
   }
 
   /* ───── cartes ───── */
-  function entete(x) { return '<div class="match"><span>' + e(x.domicile) + "</span><time>" + (avenir(x) ? heure(x.ko) : "En cours") + "</time><span>" + e(x.exterieur) + "</span></div>"; }
-  function carte(x) {
-    if (x.reserve) return '<article class="carte reserve" id="m-' + e(x.id) + '">' + entete(x) + '<div class="corps"><p class="type">' + drapeau(x.competition) + e(x.competition) + "</p><p>Pronostic réservé aux abonnés.</p><a class=\"bouton\" href=\"#compte\">Voir l'abonnement</a></div></article>";
-    var h = x.histoire, ouverte = ouvrir === x.id;
-    return '<article class="carte' + (ouverte ? "" : " repliee") + '" id="m-' + e(x.id) + '" data-carte>' + entete(x) + AF_EQUIPES.classement(x) + '<div class="corps"><p class="type">' + drapeau(x.competition) + e(x.competition) + '</p><div class="pari"><h3>' + e(x.pari) + '</h3><span class="cote"><small>Cote</small>' + fr(x.cote, 2) + "</span></div>" +
-      '<p class="raison">' + (x.rang ? "<b>Rang " + x.rang + "</b> du classement. " : "") + e(x.raison) + "</p>" + AF_EQUIPES.repli(x) + '<button type="button" class="deplier" data-deplier aria-expanded="' + ouverte + '">Voir l\'analyse</button></div><div class="analyse"><p>' + e(x.explication) + "</p>" +
-      (h || x.recents ? "<h4>Fiabilité de ce type de sélection</h4>" + (h ? "<p>" + Math.round(100 * h[0] / h[1]) + " réussies sur 100 : " + h[0].toLocaleString("fr-FR") + " sur " + h[1].toLocaleString("fr-FR") + ", saisons " + h[2] + "-" + (h[2] + 1) + " à " + h[3] + "-" + (h[3] + 1) + ".</p>" : "") +
-        (x.recents ? "<p>Récemment : " + x.recents[0] + " réussie" + s(x.recents[0]) + " sur " + x.recents[1] + ", du " + date(x.recents[2], { day: "numeric", month: "long" }) + " au " + date(x.recents[3], { day: "numeric", month: "long" }) + ".</p>" : "") : "") +
-      AF_EQUIPES.detail(x) + "</div></article>";
+  function paris(x) { return x.paris || [x]; }                  // tous les pronostics du match, le mieux classé d'abord
+  function ligneRang(p) { return (P.classement || []).filter(function (l) { return l.rang === p.rang; })[0]; }
+  function jourMatch(x) { return maj(new Date(x.ko).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: HEURE }).replace(/\./g, "")); }
+  function pastille(p) {
+    return '<span class="vf-cat-chip" role="listitem"><span class="vf-cat-nom">' + e(p.pari) + '</span><span class="vf-cat-cote">Cote ' + fr(p.cote, 2) + (p.moteur ? " · " + e(p.moteur) + ", rang " + p.rang : "") + "</span></span>";
   }
-  function basculer(c) {                                       // toucher n'importe où sur la carte ; l'écran ne saute pas
-    var avant = c.getBoundingClientRect().top, replie = !c.classList.contains("repliee"), haut = document.querySelector(".haut").getBoundingClientRect().bottom + 8;
-    c.classList.toggle("repliee", replie); c.querySelector("[data-deplier]").setAttribute("aria-expanded", String(!replie));
+  function pourquoi(p) {
+    var l = ligneRang(p), h = p.histoire, r = l && l.paris ? [l.gagnes, l.paris, l.du, l.au] : p.recents, J = { day: "numeric", month: "long" };
+    return '<div class="om-bloc"><div class="om-bloc-titre">Pourquoi ce pari : ' + e(p.pari) + '</div><ul class="el-regle">' +
+      (r ? "<li>" + (p.moteur ? "<b>" + e(p.moteur) + "</b> est notre meilleur moteur sur ce type de pari" : "Ce type de pari") + " : " + r[0] + " réussi" + s(r[0]) + " sur " + r[1] + " (" + Math.round(100 * r[0] / r[1]) + " %), vrais paris du " + date(r[2], J) + " au " + date(r[3], J) + ".</li>" : "") +
+      (h ? "<li>Sur les anciennes saisons (" + h[2] + "-" + (h[2] + 1) + " à " + h[3] + "-" + (h[3] + 1) + ") : " + h[0].toLocaleString("fr-FR") + " réussis sur " + h[1].toLocaleString("fr-FR") + " (" + Math.round(100 * h[0] / h[1]) + " %).</li>" : "") + "</ul></div>";
+  }
+  function carte(x) {                                          // plaque des moteurs (pmCarte d'archetype_moteurs.js) : même structure, mêmes classes
+    var L = x.reserve ? [] : paris(x), ouverte = !x.reserve && ouvrir === x.id, d = drapeau(x.competition).trim();
+    return '<section class="ax-carte' + (ouverte ? "" : " ax-replie") + '" id="m-' + e(x.id) + '"' + (x.reserve ? "" : ' data-carte tabindex="0" role="group" aria-expanded="' + ouverte + '"') + '><div class="ax-match"><div class="ax-ligne-match"><span class="ax-equipe ax-dom">' + e(x.domicile) + '</span><div class="ax-horaire"><strong>' + heure(x.ko).replace(":", "h") + "</strong><span>" + e(jourMatch(x)) + '</span></div><span class="ax-equipe ax-ext">' + e(x.exterieur) + "</span></div>" +
+      '<div class="ax-match-bas"><p class="ax-competition">' + (d ? '<span class="af-drapeau" aria-hidden="true">' + d + "</span>" : "") + e(x.competition) + "</p></div></div>" +
+      (x.reserve ? '<div class="om-corps"><p class="pt-cle">Pronostic réservé aux abonnés.</p><a class="bouton" href="#compte">Voir l\'abonnement</a></div></section>' :
+        AF_EQUIPES.classement(x) + '<div class="om-corps"><div class="vf-cat-marches" role="list" aria-label="Pronostics du match">' + L.map(pastille).join("") + "</div>" +
+        L.map(function (p) { return '<div class="pt-cle">' + (L.length > 1 ? "<b>" + e(p.pari) + "</b> : " : "") + e(p.raison) + "</div>"; }).join("") + AF_EQUIPES.repli(x) + (avenir(x) ? "" : '<div class="om-info">Match commencé.</div>') +
+        '<span class="pt-voir" aria-hidden="true">Toucher la plaque pour le détail ▾</span><div class="pt-detail">' + L.map(pourquoi).join("") + '<div class="om-info">' + e(x.explication) + '</div></div></div><div class="ax-details"><div class="ax-details-corps">' + AF_EQUIPES.detail(x) + "</div></div></section>");
+  }
+  function basculer(c) {                                       // toucher n'importe où sur la plaque ; l'écran ne saute pas
+    var avant = c.getBoundingClientRect().top, replie = !c.classList.contains("ax-replie"), haut = document.querySelector(".haut").getBoundingClientRect().bottom + 8;
+    c.classList.toggle("ax-replie", replie); c.setAttribute("aria-expanded", String(!replie));
     var apres = c.getBoundingClientRect().top;
     if (replie && avant < haut) scrollBy(0, apres - haut); else if (Math.abs(apres - avant) > 1) scrollBy(0, apres - avant);
   }
@@ -60,12 +71,12 @@
   function pronostics() {
     if (!P) return "<h1>Les pronostics du jour</h1><p class=\"vide\">Les pronostics ne se chargent pas. Vérifiez votre connexion.</p><button type=\"button\" class=\"bouton\" data-recharger>Réessayer</button>";
     var L = P.paris.filter(function (x) { return avenir(x) || Date.now() - new Date(x.ko) < 3 * 36e5; }), J = jours(L), auj = douala(Date.now());
-    if (!J.length) return "<h1>Les pronostics du jour</h1><p class=\"vide\">Aucun pari n'est assez solide pour le moment. Nous préférons ne rien publier plutôt que de remplir la page.</p>" + PIED;
+    if (!J.length) return "<h1>Les pronostics du jour</h1><p class=\"vide\">Nos moteurs n'ont pas de pronostic pour le moment.</p>" + PIED;
     if (J.indexOf(jourChoisi) < 0) jourChoisi = J[0];
     var T = L.filter(function (x) { return jour(x) === jourChoisi; });
-    return "<h1>" + (jourChoisi === auj ? "Les pronostics du jour" : "Les pronostics de " + (nomJour(jourChoisi) === "Demain" ? "demain" : date(jourChoisi, { weekday: "long" }))) + '</h1><p class="chapo">Un seul pari par match, avec sa cote et sa raison.</p>' +
-      (J.length > 1 || J[0] !== auj ? '<div class="jours">' + J.map(function (j) { return '<button type="button" data-jour="' + j + '" aria-pressed="' + (j === jourChoisi) + '">' + e(nomJour(j)) + " (" + L.filter(function (x) { return jour(x) === j; }).length + ")</button>"; }).join("") + "</div>" : "") + classement() +
-      T.filter(function (x) { return x.niveau !== 2; }).map(carte).join("") + plus(T.filter(function (x) { return x.niveau === 2; })) + PIED;
+    return "<h1>" + (jourChoisi === auj ? "Les pronostics du jour" : "Les pronostics de " + (nomJour(jourChoisi) === "Demain" ? "demain" : date(jourChoisi, { weekday: "long" }))) + '</h1><p class="chapo">Tous les pronostics de nos meilleurs moteurs, par heure.</p>' +
+      (J.length > 1 || J[0] !== auj ? '<div class="jours">' + J.map(function (j) { return '<button type="button" data-jour="' + j + '" aria-pressed="' + (j === jourChoisi) + '">' + e(nomJour(j)) + " (" + L.filter(function (x) { return jour(x) === j; }).reduce(function (n, x) { return n + (x.reserve ? 1 : paris(x).length); }, 0) + ")</button>"; }).join("") + "</div>" : "") + classement() +
+      '<div class="plaques">' + T.map(carte).join("") + "</div>" + PIED;
   }
   function classement() {      // vrais résultats de chaque marché chez son meilleur moteur (Patrick, 01/01/2027)
     var C = P.classement || []; if (!C.length) return "";
@@ -74,9 +85,6 @@
         return "<tr><td>" + l.rang + "</td><td><b>" + e(l.pari) + "</b><span>" + e(l.moteur) + (l.cote_moyenne ? ", cote moyenne " + fr(l.cote_moyenne, 2) : "") + "</span></td><td><b>" +
           (l.paris ? Math.round(100 * l.gagnes / l.paris) + " %</b><span>" + l.gagnes + " sur " + l.paris : "—</b><span>pas encore de résultat") + "</span></td></tr>";
       }).join("") + "</tbody></table></details>";
-  }
-  function plus(L) {
-    return L.length ? '<h2>Plus de pronostics (' + L.length + ')</h2><p class="chapo">Les autres choix de nos moteurs. Ils réussissent un peu moins souvent que ceux du haut de la page.</p>' + L.map(carte).join("") : "";
   }
   /* ───── moteurs : les pages d'origine, au choix ───── */
   var MOTEURS = [
@@ -113,7 +121,7 @@
     var L = P.paris.filter(avenir).sort(function (a, b) { return a.ko < b.ko ? -1 : 1; });
     return "<h1>Calendrier</h1><p class=\"chapo\">Les matchs à venir qui ont un pronostic, par heure.</p>" + (L.length ? jours(L).map(function (j) {
       return "<h2>" + e(nomJour(j)) + "</h2>" + L.filter(function (x) { return jour(x) === j; }).map(function (x) {
-        return '<button type="button" class="ligne" data-match="' + e(x.id) + '" data-du="' + j + '"><time>' + heure(x.ko) + "</time><div><b>" + e(x.domicile) + " – " + e(x.exterieur) + "</b><span>" + (x.reserve ? "Réservé aux abonnés" : e(x.pari)) + "</span></div>" + (x.reserve ? "" : "<strong>" + fr(x.cote, 2) + "</strong>") + "</button>";
+        return '<button type="button" class="ligne" data-match="' + e(x.id) + '" data-du="' + j + '"><time>' + heure(x.ko) + "</time><div><b>" + e(x.domicile) + " – " + e(x.exterieur) + "</b><span>" + (x.reserve ? "Réservé aux abonnés" : paris(x).map(function (p) { return e(p.pari) + (paris(x).length > 1 ? ", cote " + fr(p.cote, 2) : ""); }).join("<br>")) + "</span></div>" + (x.reserve || paris(x).length > 1 ? "" : "<strong>" + fr(paris(x)[0].cote, 2) + "</strong>") + "</button>";
       }).join("");
     }).join("") : '<p class="vide">Aucun match à venir pour le moment.</p>');
   }
@@ -127,7 +135,7 @@
     var A = R.autres || { bilan: { paris: 0 }, paris: [] }, L = R.depuis.paris.concat(A.paris).sort(function (a, b) { return a.ko < b.ko ? 1 : -1; }).concat(R.avant.paris), T = L.slice(0, visibles);
     return "<h1>Résultats</h1><p class=\"chapo\">Tous les paris terminés, gagnés et perdus.</p>" +
       (R.depuis.bilan.paris ? bilan(R.depuis.bilan, "Depuis l'ouverture", "") : "<h2>Depuis l'ouverture</h2><p>Les premiers résultats arrivent après les prochains matchs.</p>") +
-      (A.bilan.paris ? bilan(A.bilan, "Plus de pronostics", "La seconde liste, comptée à part.") : "") +
+      (A.bilan.paris ? bilan(A.bilan, "Plus de pronostics", "L'ancienne seconde liste, arrêtée le 1er janvier 2027.") : "") +
       (R.avant.bilan.paris ? bilan(R.avant.bilan, "Avant l'ouverture", "Paris enregistrés avant chaque match par nos moteurs, puis réunis avec la règle d'aujourd'hui. Ils n'avaient pas été publiés ensemble.") : "") +
       jours(T).reverse().map(function (j) {
         return "<h2>" + e(nomJour(j)) + "</h2>" + T.filter(function (x) { return jour(x) === j; }).map(function (x) {
@@ -169,8 +177,8 @@
   vue.addEventListener("click", function (v) {
     var b = v.target.closest("button"), c = v.target.closest("[data-carte]");
     if (b && b.classList.contains("om-onglet")) return AF_EQUIPES.changerOnglet(b);
-    if (c && (!b || "deplier" in b.dataset)) {
-      if (v.target.closest("a") || (!b && String(getSelection()).length)) return;
+    if (c && !b) {
+      if (v.target.closest("a") || String(getSelection()).length) return;
       return basculer(c);
     }
     if (!b) return;
@@ -181,6 +189,7 @@
     else if ("recharger" in b.dataset) { R = null; charger().then(rendre); }
     else if ("sortir" in b.dataset) { b.disabled = true; api("/deconnexion", {}).then(charger, function () {}).then(function () { rendre(); }); }
   });
+  vue.addEventListener("keydown", function (v) { if ((v.key === "Enter" || v.key === " ") && "carte" in v.target.dataset) { v.preventDefault(); basculer(v.target); } });
   vue.addEventListener("submit", function (v) {
     var f = v.target; v.preventDefault(); if (!f.dataset.route) return;
     var m = f.querySelector(".message"), b = f.querySelector("button"); m.textContent = ""; m.className = "message"; b.disabled = true;

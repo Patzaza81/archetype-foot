@@ -2,7 +2,7 @@ import sys,json,copy;sys.path[:0]=[__import__('os').getcwd(),__import__('os').pa
 from distributeur import regle as R, suivi as S
 from moteur_moteurs import marches as MK, regle as RM, sources as SRC
 from pat_selection.suivi import charger_archive
-P0=R.charger();A={str(x.get('match_id')):x for x in charger_archive().values()};sc=RM.scores();tous=SRC.tous()
+P0=R.charger(R.RACINE/'tests'/'fixtures'/'distributeur_2026_12_30.json');A={str(x.get('match_id')):x for x in charger_archive().values()};sc=RM.scores();tous=SRC.tous()
 CAT,ROB='Analyse Verdict – onglet Catégories','Pat sélection – Robustes'
 N=[(CAT,'total_plus_1.5'),(ROB,'total_moins_3.5'),(ROB,'1N&total_moins_4.5'),('Sigma','N2&total_moins_4.5'),('Élites','1b'),('Élites','1'),('Sigma','N2'),('Selector','ext_plus_0.5'),('Sigma','dom_moins_2.5'),('Selector','total_moins_4.5'),('Sigma','dom_plus_0.5')]
 def conf(L):

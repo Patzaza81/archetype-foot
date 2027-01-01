@@ -7,7 +7,10 @@ tirés des résultats du jour. Pour un match :
 2. le pari doit être passé dans la majorité des matchs de CHAQUE équipe à son lieu, 4 matchs au moins (règle de Patrick du 20/12/2026) : la
    raison montrée au parieur ne peut donc jamais contredire le pari ;
 3. le spécialiste le mieux classé l'emporte. Un pari trouvé par plusieurs moteurs compte une fois, sans bonus.
-Aucun pari admis : le match n'est pas publié."""
+Aucun pari admis : le match n'est pas publié.
+
+Depuis le 01/01/2027 (Patrick, réglage `tous_les_paris`) : seule l'étape 1 sert. Tous les paris des spécialistes sont publiés, plusieurs par match
+s'il y en a. Les étapes 2 et 3 et la seconde liste restent pour l'ancienne configuration (retour arrière)."""
 from __future__ import annotations
 
 import json
@@ -62,11 +65,6 @@ def au_lieu(x: dict[str, Any], marche: str) -> dict[str, dict]:
     return MK.au_meme_lieu(marche, RM.matchs_au_lieu(x, "equipe_dom", True), RM.matchs_au_lieu(x, "equipe_ext", False))
 
 
-def assez(v: dict[str, dict], P: dict[str, Any]) -> bool:
-    """Assez de matchs de chaque équipe à son lieu. Suffit à un spécialiste « tel_quel » : sa règle vérifie déjà les deux équipes (Patrick, 20/12/2026)."""
-    return all(v[c]["joues"] >= P["n_min_lieu"] for c in ("dom", "ext"))
-
-
 def soutenu(v: dict[str, dict], P: dict[str, Any]) -> bool:
     """Le pari est passé dans plus de la moitié des matchs de chaque équipe à son lieu, avec assez de matchs."""
     return all(v[c]["joues"] >= P["n_min_lieu"] and 2 * v[c]["passe"] > v[c]["joues"] for c in ("dom", "ext"))
@@ -76,7 +74,7 @@ def choisir(x: dict[str, Any], cands: list[dict[str, Any]], P: dict[str, Any]) -
     """Le pari publié pour un match, ou None."""
     for c in cands:
         v = au_lieu(x, c["marche"])
-        if soutenu(v, P) or (P["specialistes"][c["rang"]].get("tel_quel") and assez(v, P)):
+        if soutenu(v, P):
             return {**c, "lieu": v}
     return None
 
@@ -101,8 +99,6 @@ def second_choix(x: dict[str, Any], cands: list[dict[str, Any]], paris: list[dic
     `n_min_lieu` matchs de chaque équipe à son lieu."""
     L = []
     for p in paris:
-        if p["source"] in P.get("autres_sources_exclues", ()):        # moteurs dont la règle n'a pas passé le test des anciennes saisons (Patrick, 01/01/2027)
-            continue
         b = B.get((p["source"], p["marche"]))
         if b and b[1] >= P["autres_paris_min"] and b[0] / b[1] > P["reussite_min"] and p["cote"] is not None and not exclu(p["marche"], P) \
                 and p["cote"] >= RM.cote_min_de(P, p["marche"]) - 1e-9:
@@ -138,6 +134,9 @@ def rencontre(x: dict[str, Any]) -> tuple[str, str, str]:
 
 
 def doublons(paris: list[dict[str, Any]]) -> list[tuple[str, ...]]:
-    """Matchs publiés plus d'une fois, par identifiant ou par rencontre. Doit toujours être vide."""
-    n = Counter(("id", str(p["match_id"])) for p in paris) + Counter(("match", *rencontre(p)) for p in paris)
-    return sorted(k for k, v in n.items() if v > 1)
+    """Un pari publié deux fois, ou une même rencontre sous deux identifiants. Doit toujours être vide."""
+    n = Counter(("pari", str(p["match_id"]), str(p.get("marche"))) for p in paris)
+    ids: dict[tuple, set] = {}
+    for p in paris:
+        ids.setdefault(rencontre(p), set()).add(str(p["match_id"]))
+    return sorted([k for k, v in n.items() if v > 1] + [("match", *k) for k, v in ids.items() if len(v) > 1])
