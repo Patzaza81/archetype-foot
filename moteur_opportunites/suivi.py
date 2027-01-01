@@ -128,7 +128,7 @@ def page(maintenant: datetime, journal: Path = JOURNAL, sortie: Path = PAGE, S: 
            "scenarios": [{"id": s["id"], "libelle": nom(s["marche"]), "cote": [s["cote_de"], s["cote_a"]],
                           "conditions": [R.phrase(c) for c in s["conditions"]], "recent": s["recent"], "betpawa": s["betpawa"], "honnete": s["honnete"], **J[str(s["id"])]} for s in S["scenarios"]],
            "libelles": noms, **listes(maintenant, lignes),
-           "leger": {**{k: LG.get(k) for k in ("etude", "recent", "betpawa")}, "marches": [nom(m) for m in LG["marches"]], **listes(maintenant, vue_legere(lignes))}}
+           "leger": {**{k: LG.get(k) for k in ("note_min", "etude", "recent", "betpawa")}, "marches": [nom(m) for m in LG["marches"]], **listes(maintenant, vue_legere(lignes))}}
     sortie.parent.mkdir(parents=True, exist_ok=True)
     sortie.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     return out

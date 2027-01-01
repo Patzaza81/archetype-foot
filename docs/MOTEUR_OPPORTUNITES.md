@@ -30,9 +30,14 @@ X2 + moins de 4,5 (70,9 %), X2 + plus de 1,5 (67,9 %), 12 + moins de 4,5 (64,6 %
 « **Filtre resserré** » = les sept scénarios, trois conditions sur trois (inchangé). « **Filtre léger** » = deux conditions sur trois AU MOINS, même bande de
 cote, un pari par match : un pari qui remplit les trois conditions est donc dans les DEUX onglets (Patrick). À deux conditions, quatre marchés seulement
 (`scenarios.json`, `leger`) : X1, X2, moins de 3,5, X1 + moins de 4,5 ; écartés : 12 (73 %), X1 + plus de 1,5 (71-72 %), domicile moins de 2,5 (61-71 %).
-Étude de l'onglet (`large2.py`) : 24212/31910 (75,9 %) de 2005 à 2026, 7821/10254 (76,3 %) depuis 2019, 748/955 (78,3 %) sur BetPawa fin 2026 ; paris à deux
-conditions seuls : 19679/26212 (75,1 %), 6246/8238 (75,8 %), 554/729 (76,0 %). Choix faits sur ces mêmes matchs : environ 75 % à attendre. Journal : champ
-`leger` gelé seulement pour les matchs sans pari resserré (`suivi.vue_legere`) ; chaque onglet a son bilan réel.
+**Note minimum 72** pour les paris à deux conditions (`note_min`, note affichée ; Patrick, 01/01/2027) ; les paris à trois conditions ne sont pas concernés.
+Étude de l'onglet, note minimum comprise : 23748/31267 (76,0 %) de 2005 à 2026, 7674/10045 (76,4 %) depuis 2019, 667/846 (78,8 %) sur BetPawa fin 2026 ; choix
+faits sur ces mêmes matchs : environ 75 % à attendre. Journal : champ `leger` gelé seulement pour les matchs sans pari resserré (`suivi.vue_legere`) ; chaque
+onglet a son bilan réel.
+
+**Une limite par marché ? Testé, non retenu** (`marche.py`, limites apprises sur les saisons d'avant, jouées sur la suivante, 2013-2026) : à nombre de paris
+égal, 11418/15168 (75,3 %) par marché contre 11425/15168 (75,3 %) avec une note unique ; plus sévère, 7981/10507 (76,0 %) contre 7977 (75,9 %), puis 6743/8851
+(76,2 %) contre 6753 (76,3 %). La note est déjà calculée avec une formule propre à chaque marché.
 
 ## Ordre de la page et note (Patrick, 01/01/2027)
 Les matchs sont rangés par jour et par heure, pour valider vite un ticket ; la note est affichée sur la carte et ne change pas l'ordre. Note = chance
