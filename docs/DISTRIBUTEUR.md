@@ -4,6 +4,38 @@ Un seul arbitre pour le parieur : `distributeur/`, réglages `config/distributeu
 tests `tests/test_distributeur.py`. Il réunit le rôle du Selector et de « Pronostics des moteurs ». Ces deux moteurs continuent de calculer
 et de remplir leur journal, sans être publiés. Aucun moteur n'est modifié : le distributeur lit leurs journaux gelés.
 
+## Configuration du 01/01/2027 (Patrick) — EN VIGUEUR
+« La page les pronostics du jour doit entrer cette nouvelle configuration, avec un tableau de classement par moteur et par rang de réussite. »
+Dix marchés, chacun chez son meilleur moteur en vrais résultats, et seulement si la règle a passé 70 % sur d'anciennes saisons. Ordre de choix fixe :
+
+| Ordre | Marché | Moteur | Anciennes saisons |
+|---|---|---|---|
+| 1 | plus de 1,5 buts (pris tel quel, 4 matchs au même lieu) | Catégories | 764/1017 |
+| 2 | moins de 3,5 buts | Robustes | 3092/4232 |
+| 3 | domicile ou nul + moins de 4,5 | Robustes | 176/233 |
+| 4 | extérieur ou nul + moins de 4,5 | Sigma | 725/1013 |
+| 5 | victoire à domicile (toute cote) | Élites | 1287/1499 sous 1,26 ; 615/834 au-dessus |
+| 6 | extérieur ou nul | Sigma | 2226/3038 |
+| 7 | l'extérieur marque | Selector | 4172/5610 |
+| 8 | domicile moins de 2,5 | Sigma | 1765/2398 |
+| 9 | moins de 4,5 buts | Selector | 937/1276 |
+| 10 | le domicile marque | Sigma | 6988/9405 |
+
+Selector : `data/selector/modele.json`, `controle_marches`, paris retenus hors échantillon (2011-2025 ; « l'extérieur marque » = `cage_dom_non`). Les lignes 3 et 4
+n'étaient pas admises par la règle du 30/12 (borne basse 69,6 % et 68,7 %, sous 70 %) : ajoutées sur décision de Patrick, à surveiller en premier.
+
+- **Seconde liste** : les paris d'Analyse Verdict hors Catégories n'y entrent plus (`autres_sources_exclues`) : rejouée sur 20 saisons, sa règle ne fait
+  pas mieux que les paris qu'elle refuse (`docs/ETUDE_REJEU_20_SAISONS.md`).
+- **Tableau** (`suivi.classement`, clé `classement` de `site/donnees/pronostics.json`) : vrais paris gelés et terminés de chaque ligne, du meilleur au moins
+  bon, recalculé à chaque passage ; le nombre est toujours montré, personne n'est écarté pour un petit nombre. Le moteur est nommé là, pas sur les cartes.
+- **Cartes** : première liste par rang du tableau puis par heure ; seconde liste par heure. Le journal porte la configuration (`config`).
+- **Mesure** (scripts `configuration_2027_01_01*.py`), vrais paris gelés du 25/11 au 31/12/2026 : première liste 251/307 (81,8 %) contre 417/555 (75,1 %) avant ;
+  les deux listes 612/807 (75,8 %) contre 1002/1349 (74,3 %). **Ces marchés ont été choisis sur ces mêmes paris.** Choisir chaque jour les
+  meilleurs marchés avec le passé seulement donne 72 à 74 % du 16 au 31/12, comme avant (73,9 %) : attendre environ 75 %, pas 82 %.
+- Retour arrière : remettre `tests/fixtures/distributeur_2026_12_30.json` à la place de `config/distributeur.json`.
+
+Le reste de ce document décrit la mécanique (inchangée) et la liste du 30/12/2026.
+
 ## Choix du pari
 1. Liste fixe de spécialistes (une source sur UN marché), dans l'ordre de `config/distributeur.json`.
 2. Cote de 1,26 ou plus (1,24 pour plus de 1,5 buts), sauf la victoire à domicile validée par Élites : aucune cote minimale (Patrick, 30/12/2026). Marchés écartés par Patrick bloqués : pas de match nul, plus de 2,5 buts, les deux
