@@ -22,7 +22,14 @@ Réglages FIGÉS dans config/tickets_note.json (`apprendre` les refait : décisi
 Registre en ajout seulement (empreintes chaînées) : data/tickets_note/journal.jsonl, une ligne par jour quand les tickets changent,
 seulement AVANT le premier coup d'envoi du jour ; bilan réel = la dernière version gelée avant ce premier coup d'envoi.
 
-Commandes : python tickets_note.py apprendre [AAAA-MM-JJ] | page | bilan
+TICKETS DES MARCHÉS CONFIRMÉS (Patrick, 01/01/2027 : « j'aimerais que le générateur de tickets utilise ce filtre ») : candidats = les pronostics
+de la page Pronostics des moteurs dont le marché est RETENU par le filtre (moteur_moteurs/filtre.py : réussite réelle du marché sur la page).
+Rangés comme sur cette page : plus de 1,5 buts de Catégories d'abord, puis la part de l'équipe la moins favorable au même lieu. Mêmes tickets
+de 2 à 5 matchs (`tickets`). Fichiers à part, écrits par le passage de Pronostics des moteurs (data/tickets_note/filtres.json et
+journal_filtres.jsonl) : les tickets de la note et les coriaces ne changent pas, chacun garde son bilan. Les tickets d'un jour sont figés avant
+son premier match, et plus refaits ensuite.
+
+Commandes : python tickets_note.py apprendre [AAAA-MM-JJ] | page | filtres | bilan
 """
 import collections, datetime, hashlib, json, os, sys
 
@@ -35,6 +42,9 @@ PAGE_VERDICT = os.path.join(RACINE, "data", "verif_pronostics", "page_verif.json
 JOURNAL_VERDICT = os.path.join(RACINE, "data", "verif_pronostics", "journal_selections.jsonl")
 CRITERES = ("marche", "verdict", "taux", "championnat", "nb_onglets", "onglets")
 TAILLES = (2, 3, 4, 5)
+PAGE_MOTEURS = os.path.join(RACINE, "data", "moteurs", "pronostics.json")
+JOURNAL_FILTRES = os.path.join(DOSSIER, "journal_filtres.jsonl")
+PAGE_FILTRES = os.path.join(DOSSIER, "filtres.json")
 
 
 def config(chemin=None):
@@ -277,11 +287,67 @@ def page(maintenant=None, page_verdict=PAGE_VERDICT, chemin=PAGE):
     return out
 
 
+# ---------------------------------------------------------------- tickets des marchés confirmés (Patrick, 01/01/2027)
+def pronostics_filtres(d):
+    """Pronostics à venir de la page Pronostics des moteurs dont le marché est retenu par le filtre, les plus fiables d'abord."""
+    from moteur_moteurs import filtre as FI
+    out = []
+    for f in d.get("a_venir") or []:
+        if not FI.est_retenu(f): continue
+        p, s = f["paris"][0], f["filtre"]
+        out.append({"match_id": f["match_id"], "jour": jour_douala(f["coup_d_envoi_utc"]), "coup_d_envoi_utc": f["coup_d_envoi_utc"], "competition": f.get("competition"),
+                    "domicile": f.get("domicile"), "exterieur": f.get("exterieur"), "marche": p["marche"], "libelle": p["libelle"], "cote": p["cote"],
+                    "source": p.get("source"), "tel_quel": bool(p.get("tel_quel")), "meme_lieu_min": p.get("meme_lieu_min"),
+                    "bilan_marche": {k: s[k] for k in ("gagnes", "paris", "reussite")}})
+    return sorted([p for p in out if p["jour"]], key=lambda x: (not x["tel_quel"], -(x["meme_lieu_min"] or 0), -(x["bilan_marche"]["reussite"] or 0), x["coup_d_envoi_utc"], x["match_id"]))
+
+
+def geler_filtres(pronos, cfg, maintenant, chemin=None):
+    """Une ligne par jour quand ses tickets changent. Dès que le premier match figé du jour a commencé, ce jour n'est plus refait. -> nb de lignes."""
+    chemin = chemin or JOURNAL_FILTRES; ex = lire_journal(chemin); prec = ex[-1]["empreinte"] if ex else ""
+    dernier = {r["jour"]: r for r in ex}; n = 0
+    J = {}
+    for p in pronos:
+        if p["coup_d_envoi_utc"] > maintenant: J.setdefault(p["jour"], []).append(p)
+    for j, r in dernier.items():                                   # jour à venir dont plus aucun pronostic n'est retenu : ses tickets sont retirés
+        if r["pronostics"] and r["premier_coup_d_envoi"] > maintenant: J.setdefault(j, [])
+    os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    with open(chemin, "a", encoding="utf-8") as fh:
+        for j, P in sorted(J.items()):
+            d = dernier.get(j)
+            if d and d["premier_coup_d_envoi"] <= maintenant: continue
+            T = {str(k): tickets(P, k, cfg["meme_championnat_max"]) for k in cfg["tailles"]}
+            if d and (d["pronostics"], d["tickets"]) == (P, T): continue
+            premier = min((p["coup_d_envoi_utc"] for p in P), default=d["premier_coup_d_envoi"] if d else "")
+            rec = {"jour": j, "gele_le": maintenant, "premier_coup_d_envoi": premier, "pronostics": P, "tickets": T}
+            rec["empreinte"] = prec = _empreinte(prec, rec)
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n"); n += 1
+    return n
+
+
+def page_filtres(maintenant=None, page_moteurs=PAGE_MOTEURS, chemin=None, journal=None):
+    maintenant = maintenant or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    chemin, journal = chemin or PAGE_FILTRES, journal or JOURNAL_FILTRES
+    cfg = config(); d = json.load(open(page_moteurs, encoding="utf-8")); F = d.get("filtre")
+    if not F: raise SystemExit("tickets des marchés confirmés : la page Pronostics des moteurs n'a pas encore le filtre")
+    n = geler_filtres(pronostics_filtres(d), cfg, maintenant, journal)
+    aujourdhui = jour_douala(maintenant)
+    J = {r["jour"]: {k: r[k] for k in ("pronostics", "tickets", "gele_le", "premier_coup_d_envoi")} for r in lire_journal(journal) if r["jour"] >= aujourdhui}
+    b = bilan(journal); b.pop("coriaces", None)
+    out = {"genere_le": maintenant, "moteurs_genere_le": d.get("genere_le"), "tailles": cfg["tailles"], "filtre": {k: F[k] for k in ("paris_min", "reussite_min", "regle")},
+           "jours": {j: v for j, v in sorted(J.items()) if v["pronostics"]}, "bilan": b, "lignes_gelees": n}
+    os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    json.dump(out, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return out
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "page"
     if cmd == "apprendre":
         c = apprendre(sys.argv[2] if len(sys.argv) > 2 else None)
         json.dump(c, open(CONFIG, "w", encoding="utf-8"), ensure_ascii=False, indent=1); print("réglages figés :", c["appris_sur"], "seuil", c["seuil"])
+    elif cmd == "filtres":
+        o = page_filtres(); print(f"tickets des marchés confirmés : {sum(len(v['pronostics']) for v in o['jours'].values())} pronostics sur {len(o['jours'])} jours, {o['lignes_gelees']} lignes gelées")
     elif cmd == "bilan":
         print(json.dumps(bilan(), ensure_ascii=False, indent=1))
     else:

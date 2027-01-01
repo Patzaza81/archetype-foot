@@ -19,5 +19,15 @@
   },
   "prefixes_exclus": [
     "hcp_"
-  ]
+  ],
+  "filtre": {
+    "libelle": "Marchés confirmés",
+    "paris_min": 10,
+    "reussite_min": 0.7,
+    "toujours": [
+      "total_plus_1.5"
+    ],
+    "depuis": "2027-01-01",
+    "regle": "Patrick, 01/01/2027 : un marché est RETENU s'il a déjà 10 paris réglés sur la page et plus de 70 % de réussite sur tout son bilan ; moins de 10 paris = EN OBSERVATION ; sinon ÉCARTÉ. Statuts refaits à chaque passage : aucun marché n'est éliminé à vie (la liste complète de la page continue de compter ses résultats). Le plus de 1,5 buts de l'onglet Catégories est toujours retenu, quel que soit son nombre de matchs."
+  }
 }
