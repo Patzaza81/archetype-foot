@@ -225,6 +225,7 @@ function pmCartesSources(d) {
     const taux = assez ? `<strong>${ptPct(b.reussite,1)}</strong><small>réussite réelle</small>` : `<strong>—</strong><small>${b.paris} pari${b.paris>1?"s":""} réglé${b.paris>1?"s":""} · échantillon insuffisant</small>`;
     return `<article class="om-source-carte" style="--om-source:${colors[i%colors.length]}"><div class="om-source-tete"><span class="om-source-icone" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[i%icons.length]}</svg></span><b>${ptE(nom)}</b></div><div class="om-source-mesure">${taux}<span><strong>${b.gagnes}/${b.paris}</strong><small>paris gagnés</small></span></div><div class="om-source-point"><small>Marché observé</small><b>${point ? ptE(point.libelle) : "Pas de spécialité isolée"}</b></div></article>`;
   }).join("");
+  if (!document.getElementById("pm-style-sources")) { const style = document.createElement("style"); style.id = "pm-style-sources"; style.textContent = PM_STYLE_SOURCES; document.head.appendChild(style); }
   let section = document.getElementById("pt-sources");
   if (!section) { section = document.createElement("section"); section.id = "pt-sources"; section.setAttribute("aria-label","Résultats réels par source"); const anchor = document.getElementById("pt-onglets"); anchor.parentNode.insertBefore(section,anchor); }
   section.innerHTML = `<div class="om-sources-entete"><h2>Résultats réels par moteur et onglet</h2><p>Chiffres des paris réglés de cette page. En dessous de 10 paris, le taux n'est pas mis en avant.</p></div><div class="om-sources-grille">${cartes || '<p class="om-vide">Aucun résultat réel disponible.</p>'}</div>`;
@@ -384,7 +385,7 @@ if (typeof document !== "undefined") {
 }
 if (typeof module !== "undefined") module.exports = { pmCarte, pmMethode, pmChiffres, pmFiltre, pmPourquoi, horaire, pmMethodeScenarios, pmChiffresScenarios, pmMethodeEcart, pmChiffresEcart, pmMethodeOpp, pmChiffresOpp, pmMethodeConfirmes, pmChiffresConfirmes };
 
-/* Cartes de résultats réels par source — page Pronostics des moteurs */
+const PM_STYLE_SOURCES = `/* Cartes de résultats réels par source — page Pronostics des moteurs */
 .om-sources-entete{margin:18px 0 9px}.om-sources-entete h2{margin:0;font-size:17px}.om-sources-entete p{margin:4px 0 0;font-size:12px;opacity:.72}
 .om-sources-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 14px}
 .om-source-carte{min-width:0;padding:11px;border:1px solid var(--ax-ligne);border-top:3px solid var(--om-source);border-radius:13px;background:var(--ax-surface);box-shadow:0 3px 12px rgba(0,0,0,.045)}
@@ -393,4 +394,4 @@ if (typeof module !== "undefined") module.exports = { pmCarte, pmMethode, pmChif
 .om-source-mesure{display:flex;justify-content:space-between;gap:8px;margin:10px 0 8px}.om-source-mesure span{display:grid;align-content:start;min-width:0}.om-source-mesure strong{font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}.om-source-mesure small,.om-source-point small{font-size:10px;line-height:1.3;opacity:.68}.om-source-point{border-top:1px solid var(--ax-ligne);padding-top:7px;display:grid;gap:3px}.om-source-point b{font-size:11px;line-height:1.3;font-weight:650}
 .om-etapes{display:grid;gap:8px;margin:12px 0}.om-etapes>div{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--ax-ligne);border-radius:11px;background:var(--ax-surface)}.om-etape-ico{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:rgba(8,127,120,.13);color:#087F78;font-size:13px;font-weight:800}.om-etapes b,.om-etapes small{display:block}.om-etapes b{font-size:13px}.om-etapes small{font-size:11px;line-height:1.35;opacity:.72;margin-top:2px}
 .theme-nuit .om-source-carte,.theme-nuit .om-etapes>div{background:var(--ax-surface)}
-@media(max-width:360px){.om-sources-grille{gap:7px}.om-source-carte{padding:8px}.om-source-tete{font-size:11px}.om-source-mesure strong{font-size:17px}}
+@media(max-width:360px){.om-sources-grille{gap:7px}.om-source-carte{padding:8px}.om-source-tete{font-size:11px}.om-source-mesure strong{font-size:17px}}`;
