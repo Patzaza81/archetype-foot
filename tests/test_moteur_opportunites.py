@@ -95,6 +95,19 @@ def test_journal_gele_puis_regle(tmp_path):
     assert (pg["bilan"]["tout"]["gagnes"], pg["bilan"]["tout"]["paris"]) == (1, 2) == (pg["scenarios"][0]["gagnes"], pg["scenarios"][0]["paris"])
 
 
+def test_page_rangee_par_jour_et_par_heure(tmp_path):
+    """Patrick, 01/01/2027 : l'ordre suit le coup d'envoi ; la note est affichée mais ne change pas l'ordre."""
+    def y(mid, v1, ko):
+        x = _x(mid, coup_d_envoi_utc=ko); x["cotes_betpawa"] = {**x["cotes_betpawa"], "1x2": {"1": v1, "N": 3.5, "2": 3.8}}
+        return x
+    j = tmp_path / "journal.jsonl"
+    A = {m: y(m, v, k) for m, v, k in (("tot", 2.1, "2027-01-09T12:00:00Z"), ("tard", 1.7, "2027-01-09T20:00:00Z"), ("milieu", 1.9, "2027-01-09T15:00:00Z"))}
+    V.geler(AVANT, j, A, T, _champ()); L = V.page(AVANT, j, tmp_path / "p.json", T)["a_venir"]
+    assert [f["match_id"] for f in L] == ["tot", "milieu", "tard"]
+    c = [f["paris"][0]["chance"] for f in L]
+    assert c == sorted(c) and c[0] < c[2]                       # le mieux noté est le dernier à jouer : il reste à sa place
+
+
 def test_page_branchee_et_servie():
     lire = lambda p: open(os.path.join(RACINE, p), encoding="utf-8").read()
     h = lire("pronostics_opportunites.html"); servis = json.loads(lire("netlify/atelier.json"))

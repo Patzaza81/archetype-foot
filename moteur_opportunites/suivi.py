@@ -103,7 +103,7 @@ def page(maintenant: datetime, journal: Path = JOURNAL, sortie: Path = PAGE, S: 
             a_venir.append(f)
         elif ko > maintenant - timedelta(hours=6):
             en_cours.append(f)
-    tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
+    tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])   # par jour et par heure ; la note ne change pas l'ordre (Patrick, 01/01/2027)
     J = R.bilan_scenarios(paris_scenarios(lignes), S); B = bilan(lignes)
     regles = [p for l in lignes if l["type"] == "resultat" and l["match_id"] in gels for p in l["paris"] if p.get("gagne") is not None]
     if regles:
