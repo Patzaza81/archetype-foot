@@ -116,6 +116,11 @@ def chance(S: dict[str, Any], marche: str, f: dict[str, float]) -> float:
 
 
 # ---------- phrases ----------
+def note(q: float) -> int:
+    """La note affichée sur la carte : la chance sur 100, arrondie."""
+    return math.floor(100 * round(q, 4) + 0.5)
+
+
 def _fr(v: float, d: int = 1) -> str:
     return f"{v:.{d}f}".replace(".", ",")
 
@@ -167,31 +172,39 @@ def cote_sure(x: dict[str, Any], s: dict[str, Any], q: float) -> float | None:
     return c if ok else None
 
 
-def explication(s: dict[str, Any], q: float, c: float, x: dict[str, Any], f: dict[str, float], lieu: dict[str, Any]) -> list[str]:
+def explication(s: dict[str, Any], q: float, c: float, x: dict[str, Any], f: dict[str, float], lieu: dict[str, Any], leger: dict[str, Any] | None = None) -> list[str]:
+    """`leger` : étude du marché à deux conditions sur trois (filtre léger)."""
     dom, ext = x["domicile"], x["exterieur"]; d, e = lieu["dom"], lieu["ext"]; pc = lambda g: f"{g[0]} fois sur {g[1]}"
-    return [f"Scénario {s['id']} : " + " ; ".join(phrase(k, dom, ext, f) for k in s["conditions"]) + ".",
+    dit = lambda K: " ; ".join(phrase(k, dom, ext, f) for k in K)
+    oui = [k for k in s["conditions"] if rempli({"conditions": [k]}, f)]; non = [k for k in s["conditions"] if k not in oui]
+    return [f"Scénario {s['id']}" + (f", {len(oui)} conditions sur {len(s['conditions'])} : {dit(oui)}. Il manque : {dit(non)}." if leger else f" : {dit(oui)}."),
             f"Au même lieu cette saison, ce pari est passé {d['passe']} fois sur {d['joues']} pour {dom} à domicile et {e['passe']} fois sur {e['joues']} pour {ext} à l'extérieur.",
             f"Chance estimée : {round(q * 100)} sur 100, cote {_fr(c, 2)}.",
-            f"Dans l'étude, ce scénario a gagné {pc(s['recent'])} de 2019 à 2026, et {pc(s['betpawa'])} sur BetPawa fin 2026."]
+            f"Dans l'étude, {'ce pari avec deux conditions' if leger else 'ce scénario'} a gagné {pc((leger or s)['recent'])} de 2019 à 2026, et {pc((leger or s)['betpawa'])} sur BetPawa fin 2026."]
 
 
 def evaluer(x: dict[str, Any], C: dict[str, Any], S: dict[str, Any]) -> dict[str, Any]:
-    """-> pari retenu (un par match), autres paris possibles, et tous les scénarios remplis (suivis au journal)."""
+    """-> pari retenu (un par match), autres paris possibles, et tous les scénarios remplis (suivis au journal) ; `leger` : sans pari retenu, le
+    pari du filtre léger (deux conditions sur trois, quatre marchés, note de 72 ou plus ; Patrick, 01/01/2027), jamais mélangé aux sept scénarios."""
     f, raison = mesures(x, C, S)
     if f is None:
-        return {"pari": None, "autres": [], "scenarios": [], "raison": raison}
-    R = []
+        return {"pari": None, "autres": [], "scenarios": [], "leger": None, "raison": raison}
+    R, L, leger = [], [], S.get("leger") or {"conditions": 0, "marches": {}}
     for s in S["scenarios"]:
         m = s["marche"]; q = chance(S, m, f); c = cote_sure(x, s, q)
-        if c is None or not s["cote_de"] - 1e-9 <= c < s["cote_a"] - 1e-9 or not rempli(s, f):
+        if c is None or not s["cote_de"] - 1e-9 <= c < s["cote_a"] - 1e-9:
+            continue
+        plein = rempli(s, f); etude = None if plein else leger["marches"].get(m)
+        if not plein and (etude is None or sum(rempli({"conditions": [k]}, f) for k in s["conditions"]) != leger["conditions"] or note(q) < leger.get("note_min", 0)):
             continue
         G = lambda eq, dom: [z for z in x["assemblage"][eq]["matchs"] if z["date"] < x["date"] and bool(z.get("domicile")) == dom and z.get("buts_marques") is not None]
         lieu = MK.au_meme_lieu(m, G("equipe_dom", True), G("equipe_ext", False))
-        R.append({"marche": m, "libelle": MK.libelle(m, x["domicile"], x["exterieur"]), "famille": MK.famille(m), "cote": c, "source": SOURCE,
-                  "scenario_id": s["id"], "chance": round(q, 4), "explication": explication(s, q, c, x, f, lieu)})
-    R.sort(key=lambda p: (-p["chance"], p["scenario_id"]))
+        (R if plein else L).append({"marche": m, "libelle": MK.libelle(m, x["domicile"], x["exterieur"]), "famille": MK.famille(m), "cote": c, "source": SOURCE,
+                  "scenario_id": s["id"], "chance": round(q, 4), "explication": explication(s, q, c, x, f, lieu, etude)})
+    for P in (R, L):
+        P.sort(key=lambda p: (-p["chance"], p["scenario_id"]))
     return {"pari": R[0] if R else None, "autres": R[1:], "scenarios": [{"id": p["scenario_id"], "marche": p["marche"], "cote": p["cote"], "chance": p["chance"]} for p in R],
-            "raison": None if R else AUCUN}
+            "leger": L[0] if L and not R else None, "raison": None if R else AUCUN}
 
 
 def bilan_scenarios(paris: list[dict[str, Any]], S: dict[str, Any]) -> dict[str, dict[str, Any]]:

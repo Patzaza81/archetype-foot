@@ -95,6 +95,59 @@ def test_journal_gele_puis_regle(tmp_path):
     assert (pg["bilan"]["tout"]["gagnes"], pg["bilan"]["tout"]["paris"]) == (1, 2) == (pg["scenarios"][0]["gagnes"], pg["scenarios"][0]["paris"])
 
 
+def test_page_rangee_par_jour_et_par_heure(tmp_path):
+    """Patrick, 01/01/2027 : l'ordre suit le coup d'envoi ; la note est affichée mais ne change pas l'ordre."""
+    def y(mid, v1, ko):
+        x = _x(mid, coup_d_envoi_utc=ko); x["cotes_betpawa"] = {**x["cotes_betpawa"], "1x2": {"1": v1, "N": 3.5, "2": 3.8}}
+        return x
+    j = tmp_path / "journal.jsonl"
+    A = {m: y(m, v, k) for m, v, k in (("tot", 2.1, "2027-01-09T12:00:00Z"), ("tard", 1.7, "2027-01-09T20:00:00Z"), ("milieu", 1.9, "2027-01-09T15:00:00Z"))}
+    V.geler(AVANT, j, A, T, _champ()); L = V.page(AVANT, j, tmp_path / "p.json", T)["a_venir"]
+    assert [f["match_id"] for f in L] == ["tot", "milieu", "tard"]
+    c = [f["paris"][0]["chance"] for f in L]
+    assert c == sorted(c) and c[0] < c[2]                       # le mieux noté est le dernier à jouer : il reste à sa place
+
+
+def _leger(mid="l", ko="2027-01-09T15:00:00Z"):
+    """Un scénario dont une condition sur trois manque (l'équipe qui se déplace marque 1 but, il en faut plus de 1,11)."""
+    return _x(mid, coup_d_envoi_utc=ko)
+
+
+TL = {**T, "leger": S["leger"], "scenarios": [{**T["scenarios"][0], "conditions": [["h_vM", ">", 1.5], ["p2", "<=", 0.35], ["a_vM", ">", 1.11]]}]}
+
+
+def test_filtre_leger_deux_conditions_sur_trois():
+    e = R.evaluer(_leger(), _champ(), TL)
+    assert e["pari"] is None and e["scenarios"] == [] and e["leger"]["marche"] == "1N" and "2 conditions sur 3" in e["leger"]["explication"][0] and "Il manque" in e["leger"]["explication"][0]
+    sc = TL["scenarios"][0]; avec = lambda **k: {**TL, "scenarios": [{**sc, **k}]}
+    une = [["h_vM", ">", 1.5], ["p2", "<=", 0.01], ["a_vM", ">", 1.11]]; trois = [["h_vM", ">", 1.5], ["p2", "<=", 0.35], ["a_vM", ">", 0.5]]
+    assert R.evaluer(_leger(), _champ(), avec(conditions=une))["leger"] is None                 # une seule condition
+    assert R.evaluer(_leger(), _champ(), avec(cote_de=1.31))["leger"] is None                    # cote hors de la bande
+    assert R.evaluer(_leger(), _champ(), {**TL, "leger": {"conditions": 2, "marches": {}}})["leger"] is None     # marché non admis
+    e = R.evaluer(_leger(), _champ(), avec(conditions=trois))
+    assert e["pari"] and e["leger"] is None                                                       # trois conditions : filtre resserré seulement
+    assert set(S["leger"]["marches"]) == {"1N", "N2", "total_moins_3.5", "1N&total_moins_4.5"}
+
+
+@pytest.mark.parametrize("q, n, admis", [(0.7150, 72, True), (0.7198, 72, True), (0.78, 78, True), (0.7149, 71, False), (0.7049, 70, False), (0.6949, 69, False)])
+def test_filtre_leger_note_minimum(monkeypatch, q, n, admis):
+    """Patrick, 01/01/2027 : note affichée sous 72 = refusé au filtre léger ; un pari à trois conditions n'est pas concerné."""
+    monkeypatch.setattr(R, "chance", lambda *a: q)
+    assert S["leger"]["note_min"] == 72 and R.note(q) == n and (R.evaluer(_leger(), _champ(), TL)["leger"] is not None) is admis
+    assert R.evaluer(_x(), _champ(), T)["pari"] is not None
+
+
+def test_deux_onglets_le_leger_contient_le_resserre(tmp_path):
+    j = tmp_path / "journal.jsonl"; A = {m: _leger(m) for m in ("l", "m")}
+    fort = _x("f"); [z.update(buts_marques=2) for z in fort["assemblage"]["equipe_ext"]["matchs"]]; A["f"] = fort
+    V.geler(AVANT, j, A, TL, _champ()); assert V.geler(AVANT, j, A, TL, _champ()) == 0
+    p = V.page(AVANT, j, tmp_path / "p.json", TL); ids = lambda L: [f["match_id"] for f in L]
+    assert ids(p["a_venir"]) == ["f"] and sorted(ids(p["leger"]["a_venir"])) == ["f", "l", "m"] and all("leger" not in f for f in p["a_venir"] + p["leger"]["a_venir"])
+    V.resultats(j, {"l": (1, 0), "m": (0, 1), "f": (2, 0)}); p = V.page(APRES, j, tmp_path / "p.json", TL); t = lambda b: (b["tout"]["gagnes"], b["tout"]["paris"])
+    assert t(p["bilan"]) == (1, 1) == (p["scenarios"][0]["gagnes"], p["scenarios"][0]["paris"]) and t(p["leger"]["bilan"]) == (2, 3)
+    assert {f["match_id"]: f["paris"][0]["resultat"] for f in p["leger"]["reglees"]} == {"f": "WIN", "l": "WIN", "m": "LOSS"}
+
+
 def test_page_branchee_et_servie():
     lire = lambda p: open(os.path.join(RACINE, p), encoding="utf-8").read()
     h = lire("pronostics_opportunites.html"); servis = json.loads(lire("netlify/atelier.json"))

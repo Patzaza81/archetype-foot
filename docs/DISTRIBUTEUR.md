@@ -4,6 +4,62 @@ Un seul arbitre pour le parieur : `distributeur/`, réglages `config/distributeu
 tests `tests/test_distributeur.py`. Il réunit le rôle du Selector et de « Pronostics des moteurs ». Ces deux moteurs continuent de calculer
 et de remplir leur journal, sans être publiés. Aucun moteur n'est modifié : le distributeur lit leurs journaux gelés.
 
+## Tous les pronostics du tableau (Patrick, 01/01/2027, soir) — EN VIGUEUR
+« Je veux qu'elle affiche chaque jour tous les meilleurs pronostics tirés des meilleurs moteurs comme sur ton tableau, rien n'est exclu. Et chaque plaque de
+match doit avoir la même configuration et structure que dans les moteurs. » Réglage `tous_les_paris` :
+- tous les paris des dix lignes du tableau ci-dessous sont publiés, plusieurs par match s'il y en a. Ne s'appliquent plus : un pari par match, majorité au
+  même lieu, 4 matchs, suspension automatique, seconde liste. Restent : la cote minimale du marché, les marchés écartés par Patrick, et une même rencontre
+  sous deux identifiants comptée une fois ;
+- journal : une ligne `pari` par match ET par marché (`multi: true`), un `retrait` porte son marché, un résultat par pari (`suivi.geler_tous`,
+  `suivi.paris_en_vigueur`). L'historique d'avant est lu comme avant ;
+- page : une plaque par match, tous ses paris dedans, par jour et par heure. Structure de `pmCarte` (`archetype_moteurs.js`), styles de la page
+  Opportunités copiés dans `site/plaque.css`. Le nom court du moteur et le rang sont montrés ;
+- mesure sur les vrais paris gelés, du 25/11 au 31/12/2026 : 339 sur 421 (80,5 %, cote moyenne 1,28, il faut 78,1 % à ces cotes) ; depuis le 16/12 : 198 sur 251
+  (78,9 %). Marchés choisis sur ces mêmes paris : attendre moins, environ 75 % (voir plus bas).
+- **Point orange « Prudence »** (Patrick, 01/01/2027 ; `regle.prudence`) : chez une des deux équipes, pari passé dans moins de la moitié de ses matchs au même lieu
+  (ou moins de 4 matchs). Vrais paris du 25/11 au 31/12 : 39 sur 54 (72,2 %) contre 300 sur 367 (81,7 %) pour les autres. Le pari reste affiché.
+- **Étoile en or** (Patrick, 01/01/2027 ; `regle.etoiles`) : les 10 meilleurs de chaque jour, jamais un pari orange ; d'abord le plus de 1,5 buts de Catégories, puis le
+  mieux prouvé chez la moins favorable des deux équipes. Mesure : 156 sur 188 (83,0 %), ni étoile ni orange 144 sur 179 (80,4 %) ; écart faible, ordre choisi sur ces
+  mêmes paris : à suivre. Script `etudes/distributeur_2026_12/etoiles_prudence.py`. Étoile et prudence se recalculent depuis le journal gelé (`lieu`).
+- **Point vert** (Patrick, 01/01/2027) : même règle que l'étoile, à partir du 11e du jour ; donc tout pari qui n'est ni étoilé ni orange. **Onglets** de la page : Tout,
+  Top 10 (étoile), Réguliers (vert), Prudence (orange) ; un onglet ne montre que les paris de son symbole.
+- **Limite connue des trois symboles** : sur 23 669 paris rejoués des anciennes saisons (2005-2025, sans Selector), le passage au même lieu ne sépare pas les paris : orange 76 %,
+  50-60 % 74 %, 60-70 % 75 %, 70-80 % 74 %, 80-90 % 74 %. Seule exception trouvée : victoire à domicile d'Élites sous 1,26 (1 287/1 499, 86 %). Patrick informé, symboles
+  gardés sur sa décision ; à juger sur les vrais résultats, symbole par symbole.
+- Le 1er passage a retiré les matchs à venir de la seconde liste ; ses résultats passés restent comptés à part.
+
+## Liste du 01/01/2027 (Patrick) : les dix marchés, en vigueur (le choix d'un seul pari par match et la seconde liste ne le sont plus)
+« La page les pronostics du jour doit entrer cette nouvelle configuration, avec un tableau de classement par moteur et par rang de réussite. »
+Dix marchés, chacun chez son meilleur moteur en vrais résultats, et seulement si la règle a passé 70 % sur d'anciennes saisons. Ordre de choix fixe :
+
+| Ordre | Marché | Moteur | Anciennes saisons |
+|---|---|---|---|
+| 1 | plus de 1,5 buts (pris tel quel, 4 matchs au même lieu) | Catégories | 764/1017 |
+| 2 | moins de 3,5 buts | Robustes | 3092/4232 |
+| 3 | domicile ou nul + moins de 4,5 | Robustes | 176/233 |
+| 4 | extérieur ou nul + moins de 4,5 | Sigma | 725/1013 |
+| 5 | victoire à domicile (toute cote) | Élites | 1287/1499 sous 1,26 ; 615/834 au-dessus |
+| 6 | extérieur ou nul | Sigma | 2226/3038 |
+| 7 | l'extérieur marque | Selector | 4172/5610 |
+| 8 | domicile moins de 2,5 | Sigma | 1765/2398 |
+| 9 | moins de 4,5 buts | Selector | 937/1276 |
+| 10 | le domicile marque | Sigma | 6988/9405 |
+
+Selector : `data/selector/modele.json`, `controle_marches`, paris retenus hors échantillon (2011-2025 ; « l'extérieur marque » = `cage_dom_non`). Les lignes 3 et 4
+n'étaient pas admises par la règle du 30/12 (borne basse 69,6 % et 68,7 %, sous 70 %) : ajoutées sur décision de Patrick, à surveiller en premier.
+
+- **Seconde liste** : les paris d'Analyse Verdict hors Catégories n'y entrent plus (réglage retiré le soir même avec la seconde liste) : rejouée sur 20 saisons, sa règle ne fait
+  pas mieux que les paris qu'elle refuse (`docs/ETUDE_REJEU_20_SAISONS.md`).
+- **Tableau** (`suivi.classement`, clé `classement` de `site/donnees/pronostics.json`) : vrais paris gelés et terminés de chaque ligne, du meilleur au moins
+  bon, recalculé à chaque passage ; le nombre est toujours montré, personne n'est écarté pour un petit nombre. Le moteur est nommé là, pas sur les cartes.
+- **Cartes** : première liste par rang du tableau puis par heure ; seconde liste par heure. Le journal porte la configuration (`config`).
+- **Mesure** (scripts `configuration_2027_01_01*.py`), vrais paris gelés du 25/11 au 31/12/2026 : première liste 251/307 (81,8 %) contre 417/555 (75,1 %) avant ;
+  les deux listes 612/807 (75,8 %) contre 1002/1349 (74,3 %). **Ces marchés ont été choisis sur ces mêmes paris.** Choisir chaque jour les
+  meilleurs marchés avec le passé seulement donne 72 à 74 % du 16 au 31/12, comme avant (73,9 %) : attendre environ 75 %, pas 82 %.
+- Retour arrière : remettre `tests/fixtures/distributeur_2026_12_30.json` à la place de `config/distributeur.json`.
+
+Le reste de ce document décrit la mécanique (inchangée) et la liste du 30/12/2026.
+
 ## Choix du pari
 1. Liste fixe de spécialistes (une source sur UN marché), dans l'ordre de `config/distributeur.json`.
 2. Cote de 1,26 ou plus (1,24 pour plus de 1,5 buts), sauf la victoire à domicile validée par Élites : aucune cote minimale (Patrick, 30/12/2026). Marchés écartés par Patrick bloqués : pas de match nul, plus de 2,5 buts, les deux

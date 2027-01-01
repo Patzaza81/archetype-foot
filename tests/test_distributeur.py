@@ -1,4 +1,4 @@
-"""Distributeur central : un pari par match, liste fixe, gel avant le coup d'envoi, rien de réservé dans le fichier public."""
+"""Distributeur central : liste fixe, tous les paris des spécialistes depuis le 01/01/2027 (un par match avant), gel avant le coup d'envoi, rien de réservé dans le fichier public."""
 import json
 from datetime import datetime, timedelta, timezone
 
@@ -9,8 +9,9 @@ from distributeur import suivi as S
 
 T0 = datetime(2026, 12, 30, 8, 0, tzinfo=timezone.utc)
 KO = "2026-12-30T17:00:00Z"
-P = R.charger()
-SIG, CAT, ELI = "Sigma", "Analyse Verdict – onglet Catégories", "Élites"
+NOUVELLE = R.charger()                                                            # configuration publiée (Patrick, 01/01/2027)
+P = R.charger(R.RACINE / "tests" / "fixtures" / "distributeur_2026_12_30.json")      # mécanique : liste figée du 30/12/2026
+SIG, CAT, ELI, ROB, SEL = "Sigma", "Analyse Verdict – onglet Catégories", "Élites", "Pat sélection – Robustes", "Selector"
 
 
 def match(mid="m1", dom=((2, 0),) * 6, ext=((0, 1),) * 6, ko=KO, **plus):
@@ -32,17 +33,103 @@ def commercial(tmp, acces="ouvert", gratuits=1):
 
 # ------------------------------------------------ règle
 def test_liste_fixe_sans_marche_ecarte_ni_doublon():
-    k = [(s["source"], s["marche"], "cote_max_exclue" in s) for s in P["specialistes"]]
-    assert len(k) == len(set(k)) and {s for s, _, _ in k} == set(S.SOURCES)
-    assert not any(R.exclu(m, P) for _, m, _ in k)
-    assert [s["marche"] for s in P["specialistes"] if "cote_min" in s] == ["1"]        # seule la victoire à domicile d'Élites échappe à la cote minimale
-    assert all(g / n > P["reussite_min"] for g, n in (s["histoire"] for s in P["specialistes"]))
+    for Q in (P, NOUVELLE):
+        k = [(s["source"], s["marche"], "cote_max_exclue" in s) for s in Q["specialistes"]]
+        assert len(k) == len(set(k)) and {s for s, _, _ in k} <= set(S.SOURCES)
+        assert not any(R.exclu(m, Q) for _, m, _ in k)
+        assert [s["marche"] for s in Q["specialistes"] if "cote_min" in s] == ["1"]        # seule la victoire à domicile d'Élites échappe à la cote minimale
+        assert all(g / n > Q["reussite_min"] for g, n in (s["histoire"] for s in Q["specialistes"]))
 
 
-def test_liste_egale_a_l_etude():
-    E = json.loads((R.RACINE / "etudes" / "distributeur_2026_12" / "resultats.json").read_text(encoding="utf-8"))
-    assert [(s["source"], s["marche"], s["histoire"]) for s in P["specialistes"]] == [
-        (t["source"], t["marche"], [t["ensemble"]["gagnes"], t["ensemble"]["paris"]]) for t in E["specialistes"] if t["admis"]]
+def test_configuration_validee_le_01_01_2027():
+    """L'ordre validé par Patrick, chaque marché avec le résultat de son moteur sur les anciennes saisons."""
+    assert [(s["source"], s["marche"]) for s in NOUVELLE["specialistes"]] == [
+        (CAT, "total_plus_1.5"), (ROB, "total_moins_3.5"), (ROB, "1N&total_moins_4.5"), (SIG, "N2&total_moins_4.5"), (ELI, "1"), (ELI, "1"), (SIG, "N2"),
+        (SEL, "ext_plus_0.5"), (SIG, "dom_moins_2.5"), (SEL, "total_moins_4.5"), (SIG, "dom_plus_0.5")]
+    E = {(t["source"], t["marche"], "cote_max_exclue" in t): t for t in json.loads((R.RACINE / "etudes" / "distributeur_2026_12" / "resultats.json").read_text(encoding="utf-8"))["specialistes"]}
+    for s in NOUVELLE["specialistes"]:
+        if s["source"] != SEL:
+            e = E[(s["source"], s["marche"], "cote_max_exclue" in s)]
+            assert s["histoire"] == [e["ensemble"]["gagnes"], e["ensemble"]["paris"]] and s["saisons"] == [e["periodes"][0][0], e["periodes"][1][1]]
+
+
+# ------------------------------------------------ tous les paris du tableau (Patrick, 01/01/2027 : « rien n'est exclu »)
+def test_rien_n_est_exclu(tmp_path):
+    """Plusieurs paris par match, même sans majorité au même lieu, même sans 4 matchs ; une seule plaque par match."""
+    A = {"m1": match(dom=((0, 0),) * 6), "m2": match("m2", dom=((2, 0),) * 2, ko="2026-12-30T12:00:00Z"), "m3": match("m3")}
+    L = [pari(CAT, "total_plus_1.5", 1.24), pari(SIG, "dom_plus_0.5", 1.3), pari(ELI, "1", 1.1, "m2", "2026-12-30T12:00:00Z"), pari("Trident – palier Bon", "N2", 1.3, "m3"), pari(SIG, "N2", 1.2, "m3")]
+    assert S.geler_tous(A, L, NOUVELLE, T0, tmp_path / "j") == 3 and S.geler_tous(A, L, NOUVELLE, T0 + timedelta(hours=1), tmp_path / "j") == 0
+    S.publier(A, NOUVELLE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=[])
+    d = json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"]
+    assert [(x["id"], len(x["paris"])) for x in d] == [("m2", 1), ("m1", 2)]                      # par heure
+    assert [p["rang"] for p in d[1]["paris"]] == sorted(p["rang"] for p in d[1]["paris"]) and {p["moteur"] for p in d[1]["paris"]} == {"Catégories", "Sigma"}
+    assert all({"pari", "cote", "raison", "histoire"} <= set(p) for x in d for p in x["paris"])
+
+
+def test_plusieurs_paris_retires_et_regles_un_par_un(tmp_path):
+    A = {"m1": match()}; a, b = pari(SIG, "dom_plus_0.5"), pari(ROB, "total_moins_3.5", 1.3)
+    assert S.geler_tous(A, [a, b], NOUVELLE, T0, tmp_path) == 2
+    assert S.geler_tous(A, [a], NOUVELLE, T0 + timedelta(hours=1), tmp_path) == 1                   # un seul est retiré
+    assert set(S.paris_en_vigueur(S.lire(tmp_path))) == {("m1", "dom_plus_0.5")}
+    S.geler_tous(A, [a, b], NOUVELLE, T0 + timedelta(hours=2), tmp_path)
+    soir = T0 + timedelta(hours=14)
+    assert S.geler_tous(A, [], NOUVELLE, soir, tmp_path) == 0                                        # jamais après le coup d'envoi
+    assert S.resultats({"m1": (4, 0)}, soir, tmp_path) == 2 and S.resultats({"m1": (4, 0)}, soir, tmp_path) == 0
+    assert {l["marche"]: l["gagne"] for l in S.lire(tmp_path) if l["type"] == "resultat"} == {"dom_plus_0.5": True, "total_moins_3.5": False}
+    assert S.verifier(tmp_path) is None
+
+
+@pytest.mark.parametrize("dom,ext,orange", [((8, 9), (2, 8), True), ((3, 6), (2, 6), True), ((2, 3), (9, 9), True), ((4, 8), (4, 8), False), ((8, 9), (5, 9), False), ((4, 4), (4, 4), False)])
+def test_point_orange(dom, ext, orange):
+    v = {c: {"passe": g, "joues": n} for c, (g, n) in (("dom", dom), ("ext", ext))}
+    assert R.prudence(v, NOUVELLE) is orange
+
+
+def test_dix_etoiles_par_jour_jamais_sur_un_pari_orange():
+    l = lambda i, d, e, m="N2", j="2027-01-02": {"match_id": f"m{i}", "marche": m, "jour": j, "coup_d_envoi_utc": KO, "lieu": {"dom": {"passe": d[0], "joues": d[1]}, "ext": {"passe": e[0], "joues": e[1]}}}
+    L = [l(i, (9, 9), (9, 9)) for i in range(10)] + [l(20, (4, 4), (4, 4)), l(21, (9, 9), (2, 9)), l(22, (5, 9), (5, 9), "total_plus_1.5"), l(23, (4, 8), (4, 8), j="2027-01-03"),
+                                                    l(24, (2, 9), (9, 9), "total_plus_1.5"), {**l(25, (9, 9), (9, 9), j="2027-01-03"), "niveau": 2}]
+    O = {m for m, _ in R.etoiles(L, NOUVELLE)}
+    assert len(O) == 11 and {"m22", "m23"} <= O and not O & {"m20", "m21", "m24", "m25"}      # 10 le 2, 1 le 3
+
+
+def test_etoile_et_prudence_publiees(tmp_path):
+    A = {"m1": match(ext=((1, 0),) * 6), "m2": match("m2")}
+    S.geler_tous(A, [pari(SIG, "dom_plus_0.5"), pari(SIG, "dom_plus_0.5", mid="m2")], NOUVELLE, T0, tmp_path / "j")
+    S.publier(A, NOUVELLE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=[])
+    F = {x["id"]: x["paris"][0] for x in json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"]}
+    assert F["m1"].get("prudence") and "etoile" not in F["m1"] and F["m2"].get("etoile") and "prudence" not in F["m2"]
+
+
+def test_point_vert_a_partir_du_onzieme(tmp_path):
+    A = {f"m{i}": match(f"m{i}", ext=((1, 0),) * 6 if i == 13 else ((0, 1),) * 6) for i in range(1, 14)}
+    S.geler_tous(A, [pari(SIG, "dom_plus_0.5", mid=m) for m in A], NOUVELLE, T0, tmp_path / "j")
+    S.publier(A, NOUVELLE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=[])
+    F = [[k for k in ("etoile", "vert", "prudence") if p.get(k)] for x in json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"] for p in x["paris"]]
+    assert all(len(k) == 1 for k in F) and [F.count([k]) for k in ("etoile", "vert", "prudence")] == [10, 2, 1]
+
+
+def test_passage_de_l_ancien_journal_au_nouveau(tmp_path):
+    A = {"m1": match(), "m2": match("m2"), "m9": match("m9", domicile="ALPHA ")}
+    S.geler(A, [pari(), pari(CAT, "total_moins_3.5", 1.3, "m2")], P, T0, tmp_path)
+    S.geler_tous(A, [pari(), pari(SIG, "N2", 1.3), pari(SIG, "N2", 1.3, "m9")], NOUVELLE, T0 + timedelta(hours=1), tmp_path)
+    E = S.paris_en_vigueur(S.lire(tmp_path))
+    assert set(E) == {("m1", "dom_plus_0.5"), ("m1", "N2")} and all(l["multi"] for l in E.values())      # m2 retiré, m9 = même rencontre que m1
+    S.geler_tous({"m1": match(absent_de_la_collecte=True)}, [pari()], NOUVELLE, T0 + timedelta(hours=2), tmp_path)
+    assert S.paris_en_vigueur(S.lire(tmp_path)) == {}
+
+
+def test_tableau_de_classement(tmp_path):
+    f = lambda s, m, c, n, g: [{**pari(s, m, c, f"{s}{m}{c}{i}", "2026-12-01T17:00:00Z"), "jour": "2026-12-01", "gagne": i < g} for i in range(n)]
+    V = f(CAT, "total_plus_1.5", 1.28, 4, 4) + f(ELI, "1", 1.15, 10, 9) + f(ELI, "1", 1.3, 10, 7) + f(SIG, "N2", 1.3, 20, 17) + f("Trident – palier Bon", "N2", 1.3, 9, 9) + f(SIG, "N2", 1.2, 9, 0)
+    L, rangs = S.classement(NOUVELLE, V)
+    assert [(l["rang"], l["moteur"], l["gagnes"], l["paris"]) for l in L[:3]] == [(1, "Catégories", 4, 4), (2, "Sigma", 17, 20), (3, "Élites", 16, 20)]   # petit nombre gardé, deux tranches d'Élites réunies
+    assert len(L) == 10 and sorted(set(rangs.values())) == list(range(1, 11)) and rangs[4] == rangs[5] == 3
+    A = {"m1": match(), "m2": match("m2")}
+    S.geler_tous(A, [pari(SIG, "dom_plus_0.5", 1.3, "m1"), pari(ELI, "1", 1.2, "m2")], NOUVELLE, T0, tmp_path / "j")
+    S.publier(A, NOUVELLE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=V)
+    d = json.loads((tmp_path / "s" / "pronostics.json").read_text())
+    assert [(x["id"], x["paris"][0]["rang"]) for x in d["paris"]] == [("m1", [l["pari"] for l in L].index("L'équipe à domicile marque") + 1), ("m2", 3)] and d["classement"] == L
 
 
 def test_un_seul_pari_le_mieux_classe():
@@ -128,7 +215,7 @@ def test_acces_abonnes_ne_laisse_rien_fuir(tmp_path):
     for p in pub[1:]:
         assert set(p) == {"id", "jour", "heure", "ko", "competition", "domicile", "exterieur", "reserve"}
     prive = json.loads((tmp_path / "j" / "abonnes.json").read_text())["paris"]
-    assert len(prive) == 3 and all("pari" in p for p in prive)
+    assert len(prive) == 3 and all(p["paris"][0]["pari"] for p in prive)
 
 
 def test_acces_inconnu_refuse(tmp_path):
@@ -136,11 +223,11 @@ def test_acces_inconnu_refuse(tmp_path):
         S.publier({}, P, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path, "autre"))
 
 
-def test_la_source_reste_interne(tmp_path):
+def test_le_moteur_n_est_pas_nomme_dans_les_resultats(tmp_path):
     S.geler({"m1": match()}, [pari()], P, T0, tmp_path / "j")
     S.publier({"m1": match()}, P, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path))
-    for f in (tmp_path / "s").glob("*.json"):
-        assert not any(n in f.read_text(encoding="utf-8") for n in ("Sigma", "Élites", "Verdict", "Robustes"))
+    for f in ("resultats.json", "offre.json"):
+        assert not any(n in (tmp_path / "s" / f).read_text(encoding="utf-8") for n in ("Sigma", "Élites", "Verdict", "Robustes"))
 
 
 def test_resultats_perdus_comptes(tmp_path):
@@ -162,11 +249,11 @@ def test_reconstitution_une_seule_fois(tmp_path):
 
 
 def test_un_taux_est_toujours_montre_avec_son_nombre_et_sa_periode():
-    P, etude = R.charger(), json.loads((R.RACINE / "etudes" / "distributeur_2026_12" / "resultats.json").read_text(encoding="utf-8"))["specialistes"]
+    etude = json.loads((R.RACINE / "etudes" / "distributeur_2026_12" / "resultats.json").read_text(encoding="utf-8"))["specialistes"]
     T = {(t["source"], t["marche"]): [t["periodes"][0][0], t["periodes"][1][1]] for t in etude}
     assert all(s["saisons"] == T[(s["source"], s["marche"])] for s in P["specialistes"])
     publies = json.loads((R.RACINE / "site" / "donnees" / "pronostics.json").read_text(encoding="utf-8"))["paris"]
-    assert all(len(p.get("histoire") or p.get("recents")) == 4 for p in publies if not p.get("reserve"))
+    assert all(len(p.get("histoire") or p.get("recents")) == 4 for x in publies if not x.get("reserve") for p in x.get("paris", [x]))
 
 
 # ------------------------------------------------ Élites sous 1,26 et doublons (Patrick, 30/12/2026)
@@ -188,7 +275,7 @@ def test_elites_et_sigma_meme_victoire_un_seul_pari(tmp_path):
     S.geler({"m1": match()}, [pari(SIG, "1", 1.27), pari(ELI, "1", 1.2), pari(CAT, "total_moins_3.5", 1.3)], P, T0, tmp_path / "j")
     S.publier({"m1": match()}, P, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path))
     L = json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"]
-    assert len(L) == 1 and L[0]["cote"] == 1.2 and L[0]["histoire"] == [1287, 1499, 2005, 2020]
+    assert len(L) == 1 and [p["cote"] for p in L[0]["paris"]] == [1.2] and L[0]["paris"][0]["histoire"] == [1287, 1499, 2005, 2020]
 
 
 def test_meme_rencontre_sous_deux_identifiants(tmp_path):
@@ -213,7 +300,7 @@ def test_doublons_vus_et_page_refusee(tmp_path):
 @pytest.mark.donnees_du_jour
 def test_rien_en_double_dans_ce_qui_est_publie():
     d = R.RACINE / "data" / "distribution"
-    assert R.doublons([l for l in S.effectifs(S.lire(d)).values() if l["type"] == "pari"]) == []
+    assert R.doublons(list(S.paris_en_vigueur(S.lire(d)).values())) == []
     assert R.doublons(json.loads((d / "avant_ouverture.json").read_text(encoding="utf-8"))["paris"]) == []
 
 
@@ -253,7 +340,7 @@ def test_deux_listes_jamais_melangees(tmp_path):
     soir = T0 + timedelta(hours=14)
     S.publier(A, P, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path))
     L = json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"]
-    assert [p.get("niveau", 1) for p in L] == [1, 2, 2] and all(p.get("histoire") or p.get("recents") for p in L)
+    assert [p.get("niveau", 1) for x in L for p in x["paris"]] == [1, 2, 2] and all(p.get("histoire") or p.get("recents") for x in L for p in x["paris"])
     S.resultats({"m1": (1, 0), "m2": (1, 0), "m3": (1, 0)}, soir, tmp_path / "j")
     S.publier(A, P, soir, tmp_path / "j", tmp_path / "s", commercial(tmp_path))
     r = json.loads((tmp_path / "s" / "resultats.json").read_text())

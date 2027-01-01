@@ -12,6 +12,9 @@ const PM_PAGE_SCN = typeof document !== "undefined" && document.body && document
 const PM_PAGE_ECART = typeof document !== "undefined" && document.body && document.body.dataset.pmMode === "ecart";
 // Page du moteur Opportunités (pronostics_opportunites.html, <body data-pm-mode="opportunites">, Patrick, 01/01/2027) : data/opportunites/pronostics.json, rien de mélangé.
 const PM_PAGE_OPP = typeof document !== "undefined" && document.body && document.body.dataset.pmMode === "opportunites";
+// Deux onglets (Patrick, 01/01/2027) : « Filtre resserré » (les trois conditions) et « Filtre léger » (deux sur trois) ; listes et bilans séparés.
+let PM_VUE = "resserre";
+const pmVue = (d) => (PM_PAGE_OPP && PM_VUE === "leger" && d.leger ? { ...d, ...d.leger, leger: d.leger } : d);
 let RENS = {};               // absents et compositions lus sur FotMob (data/renseignements/fotmob/page.json), par match
 function ptE(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function ptPct(x, d = 0) { const n = Number(x); return x != null && Number.isFinite(n) ? (n * 100).toFixed(d).replace(".", ",") + " %" : "—"; }
@@ -106,7 +109,7 @@ function derniers(m) {
 function ptMatch(f) {            // le « match » d'Analyse Verdict, reconstruit à partir de la fiche gelée (vf = carte d'Analyse Verdict)
   const vf = f.vf || {};
   return { domicile: f.domicile, exterieur: f.exterieur, competition: f.competition, coup_d_envoi_utc: f.coup_d_envoi_utc,
-    statut: f.score ? "termine" : PT_DONNEES && (PT_DONNEES.en_cours || []).includes(f) ? "en_cours_ou_resultat_attendu" : "a_venir",
+    statut: f.score ? "termine" : PT_DONNEES && [...(PT_DONNEES.en_cours || []), ...((PT_DONNEES.leger || {}).en_cours || [])].includes(f) ? "en_cours_ou_resultat_attendu" : "a_venir",
     resultat: f.score ? { buts_dom: f.score[0], buts_ext: f.score[1] } : null,
     equipes: vf.equipes, buts_attendus: vf.buts_attendus, xg_source: vf.xg_source, derniers_matchs: vf.derniers_matchs || {} };
 }
@@ -148,7 +151,7 @@ function pmChips(f, fin) {
 }
 function pmCle(f) {              // la phrase clé visible sans déplier : ce que disent les deux équipes à leur lieu
   const p = (f.paris || [])[0]; if (!p) return "";
-  if (p.explication) return `<div class="pt-cle">${ptE(p.explication[2])}</div>`;
+  if (p.explication) return `<div class="pt-cle">${PM_PAGE_OPP ? `<b>Note : ${ptE(Math.round(100 * p.chance))} sur 100</b>` : ptE(p.explication[2])}</div>`;
   const d = (p.meme_lieu || {}).dom || {}, x = (p.meme_lieu || {}).ext || {};
   return `<div class="pt-cle">Gagné ${ptE(d.passe)} fois sur ${ptE(d.joues)} chez ${ptE(f.domicile)} à domicile et ${ptE(x.passe)} fois sur ${ptE(x.joues)} chez ${ptE(f.exterieur)} à l'extérieur.</div>`;
 }
@@ -184,6 +187,8 @@ const pmConfirme = (f) => ((f || {}).filtre || {}).statut === "retenu";
 function pmFiltre(liste, fam = PM_FAMILLE) { return (liste || []).filter((f) => fam === "tout" || (fam === PM_CONFIRMES && pmConfirme(f)) || (f.paris || []).some((p) => p.famille === fam)); }
 const pmScen = () => PM_FAMILLE === "scenarios" && SCN;
 function pmBarre(d) {
+  if (PM_PAGE_OPP && d.leger) return `<div class="om-onglets el-onglets" role="tablist">${[["resserre", "Filtre resserré", d], ["leger", "Filtre léger", d.leger]].map(([k, t, l]) =>
+    `<button type="button" class="om-onglet${k === PM_VUE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PM_VUE}" data-pm="${k}">${t} <small>${(l.a_venir || []).length}</small></button>`).join("")}</div>`;
   if (PM_PAGE_SCN || PM_PAGE_ECART || PM_PAGE_OPP) return "";
   const onglets = ["tout", ...(d.filtre ? [PM_CONFIRMES] : []), ...(d.familles || []), ...(SCN ? ["scenarios"] : [])];
   const nb = (k) => (k === "scenarios" ? (SCN.a_venir || []).length : pmFiltre(d.a_venir, k).length);
@@ -291,18 +296,25 @@ function pmChiffresEcart(D) {
     [["Tous", T], ...Object.entries(PMk)].map(([k, b], i) => `<tr${i ? "" : ' class="el-fort"'}><td style="text-align:left">${ptE(i ? (D.libelles || {})[k] || k : k)}</td><td>${b.gagnes}</td><td>${b.paris}</td><td>${ptPct(b.reussite, 1)}</td></tr>`));
 }
 function pmMethodeOpp(D) {
-  const n = (D.a_venir || []).length, S = D.scenarios || [];
+  const n = (D.a_venir || []).length, S = D.scenarios || [], leger = PM_VUE === "leger" && D.leger;
+  const ordre = n > 1 ? `<p>Les matchs sont rangés <b>par jour et par heure</b>. La note est la chance estimée du pari, sur 100.</p>` : "";
+  const tete = `<b class="mp-gros">${n ? `${n} pronostic${n > 1 ? "s" : ""} à venir` : "Aucun pronostic pour l'instant"}</b>`;
+  if (leger) return `<div class="mp-verdict${n ? " mp-ok" : ""}">${tete}<p>Ici, le match remplit <b>au moins deux conditions sur trois</b> d'un scénario. Ceux qui remplissent les trois sont aussi dans le filtre resserré.</p>${ordre}` +
+    `<details class="mp-det"><summary>Les paris de cet onglet</summary><ul class="el-regle"><li><b>Trois conditions</b> : tous les paris du filtre resserré.</li><li><b>Deux conditions</b> : ${(leger.marches || []).map(ptE).join(" ; ")}. La note doit être de ${ptE(leger.note_min)} ou plus.</li><li>Cote 1,26 à 1,35, un pari par match, enregistré avant le match.</li></ul></details></div>`;
   const intro = `<p>Le moteur cherche les matchs qui remplissent l'un de ses ${S.length} scénarios. Matchs à venir analysés : <b>${ptE(D.analyses)}</b>.</p>` +
+    ordre +
     `<details class="mp-det"><summary>Les ${S.length} scénarios</summary><ul class="el-regle">` +
     S.map((s) => `<li><b>${ptE(s.id)}. ${ptE(s.libelle)}</b>, cote ${fr(s.cote[0])} à ${fr(s.cote[1] - 0.01)}. ${(s.conditions || []).map(ptE).join(" ; ")}.</li>`).join("") +
     `<li><b>Un pari par match</b> : celui qui a le plus de chances de passer, d'après les cotes sans leur marge. Il est enregistré avant le match.</li></ul></details>`;
-  return `<div class="mp-verdict${n ? " mp-ok" : ""}"><b class="mp-gros">${n ? `${n} pronostic${n > 1 ? "s" : ""} à venir` : "Aucun pronostic pour l'instant"}</b>${intro}</div>`;
+  return `<div class="mp-verdict${n ? " mp-ok" : ""}">${tete}${intro}</div>`;
 }
 function pmChiffresOpp(D) {
   const T = (D.bilan || {}).tout || {}, pc = (g) => `${ptE(g[0])} / ${ptE(g[1])} (${ptPct(g[1] ? g[0] / g[1] : null)})`;
   const reel = T.paris ? ptTable("Résultats réels", `Pronostics enregistrés avant le match, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}). Attendus : ce que les cotes promettaient.`,
     ["Gagnés", "Attendus", "Réussite", "Cote moyenne"], [`<tr class="el-fort"><td>${ptE(T.gagnes)} / ${ptE(T.paris)}</td><td>${fr(T.attendus, 1)}</td><td>${ptPct(T.reussite, 1)}</td><td>${fr(T.cote_moyenne)}</td></tr>`])
     : `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels</div><div class="om-info">Aucun match terminé pour l'instant.</div></div>`;
+  if (PM_VUE === "leger" && D.leger) return reel + ptTable("Étude du filtre léger", "Matchs à deux ou trois conditions. Les paris ont été choisis sur ces mêmes matchs : le vrai taux peut être un peu plus bas.", ["Période", "Gagnés"],
+    [["Saisons 2005 à 2026", D.etude], ["Depuis 2019", D.recent], ["BetPawa, fin 2026", D.betpawa]].map(([t, g]) => `<tr><td style="text-align:left">${t}</td><td>${pc(g || [])}</td></tr>`));
   return reel + ptTable("Scénario par scénario", "Attendu : scénarios choisis avec les saisons d'avant, joués sur la suivante (2013-2026). Étude : 2019-2026. Réel : depuis le lancement du moteur.", ["N°", "Pari", "Attendu", "Étude", "Réel"],
     (D.scenarios || []).map((s) => `<tr><td>${ptE(s.id)}</td><td style="text-align:left">${ptE(s.libelle)}</td><td>${pc(s.honnete)}</td><td>${pc(s.recent)}</td><td>${s.paris ? pc([s.gagnes, s.paris]) : "—"}</td></tr>`));
 }
@@ -343,11 +355,12 @@ function pmRendu() {
   if (PM_FAMILLE !== "tout" && !(PM_FAMILLE === PM_CONFIRMES && d.filtre) && !(d.familles || []).includes(PM_FAMILLE) && !pmScen()) PM_FAMILLE = "tout";
   document.getElementById("pt-onglets").innerHTML = pmBarre(d);
   if (pmScen()) {
-    document.getElementById("pt-verdict").innerHTML = PM_PAGE_OPP ? pmMethodeOpp(SCN) : PM_PAGE_ECART ? pmMethodeEcart(SCN) : pmMethodeScenarios(SCN);
-    pmListe("pt-avenir", SCN.a_venir, PM_PAGE_ECART || PM_PAGE_OPP ? "Aucun pronostic à venir." : "Aucun match à venir ne remplit un scénario.");
-    pmListe("pt-encours", SCN.en_cours, "Aucun match en cours.");
-    pmListe("pt-regles", SCN.reglees, "Aucun pari réglé ces 7 derniers jours.");
-    document.getElementById("pt-chiffres").innerHTML = PM_PAGE_OPP ? pmChiffresOpp(SCN) : PM_PAGE_ECART ? pmChiffresEcart(SCN) : pmChiffresScenarios(SCN);
+    const V = pmVue(SCN);
+    document.getElementById("pt-verdict").innerHTML = PM_PAGE_OPP ? pmMethodeOpp(V) : PM_PAGE_ECART ? pmMethodeEcart(SCN) : pmMethodeScenarios(SCN);
+    pmListe("pt-avenir", V.a_venir, PM_PAGE_ECART || PM_PAGE_OPP ? "Aucun pronostic à venir." : "Aucun match à venir ne remplit un scénario.");
+    pmListe("pt-encours", V.en_cours, "Aucun match en cours.");
+    pmListe("pt-regles", V.reglees, "Aucun pari réglé ces 7 derniers jours.");
+    document.getElementById("pt-chiffres").innerHTML = PM_PAGE_OPP ? pmChiffresOpp(V) : PM_PAGE_ECART ? pmChiffresEcart(SCN) : pmChiffresScenarios(SCN);
     return;
   }
   const conf = PM_FAMILLE === PM_CONFIRMES;
@@ -362,10 +375,11 @@ function pmAffiche(d) {
   PT_DONNEES = d;
   const h = decodeURIComponent((location.hash || "").slice(1));
   if ((d.familles || []).includes(h) || (h === "scenarios" && SCN) || (h === PM_CONFIRMES && d.filtre)) PM_FAMILLE = h;
+  if (PM_PAGE_OPP && h === "leger" && d.leger) PM_VUE = h;
   document.getElementById("pt-onglets").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-pm]"); if (!b) return;
-    PM_FAMILLE = b.getAttribute("data-pm");
-    try { history.replaceState(null, "", `#${encodeURIComponent(PM_FAMILLE)}`); } catch (e) { /* ignoré */ }
+    const k = b.getAttribute("data-pm"); if (PM_PAGE_OPP) PM_VUE = k; else PM_FAMILLE = k;
+    try { history.replaceState(null, "", `#${encodeURIComponent(k)}`); } catch (e) { /* ignoré */ }
     pmRendu();
   });
   pmRendu();

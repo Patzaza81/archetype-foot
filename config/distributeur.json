@@ -1,6 +1,6 @@
 {
- "version": "2026-12-30",
- "regle": "Liste fixe choisie sur les anciennes saisons (python etudes/distributeur_2026_12/validation.py). Admis : plus de 70 % de réussite sur DEUX périodes que les règles de la source n'avaient jamais vues, et borne basse de Wilson à 95 % au-dessus de 70 % sur les deux réunies. Ordre = cette borne basse. Victoire à domicile d'Élites sous 1,26 publiée sans cote minimale (Patrick, 30/12/2026), jugée à part. Voir docs/DISTRIBUTEUR.md.",
+ "version": "2027-01-01b",
+ "regle": "Patrick, 01/01/2027 : la page affiche chaque jour TOUS les pronostics des dix marchés du classement, chacun pris chez son meilleur moteur, rien n'est exclu (ni majorité au même lieu, ni un seul pari par match, ni suspension, ni seconde liste). La cote minimale est celle du moteur. Liste du 30/12/2026 et son ancienne règle : tests/fixtures/distributeur_2026_12_30.json. Voir docs/DISTRIBUTEUR.md.",
  "ouverture": "2026-12-30",
  "avant_ouverture_depuis": "2026-11-25",
  "cote_min": 1.26,
@@ -21,68 +21,6 @@
  "autres_cote_max_exclue": 1.4,
  "specialistes": [
   {
-   "source": "Élites",
-   "marche": "1",
-   "cote_min": 1,
-   "cote_max_exclue": 1.26,
-   "histoire": [
-    1287,
-    1499
-   ],
-   "saisons": [
-    2005,
-    2020
-   ]
-  },
-  {
-   "source": "Sigma",
-   "marche": "1N&total_moins_4.5",
-   "histoire": [
-    2909,
-    3836
-   ],
-   "saisons": [
-    2005,
-    2020
-   ]
-  },
-  {
-   "source": "Sigma",
-   "marche": "1",
-   "histoire": [
-    1606,
-    2116
-   ],
-   "saisons": [
-    2005,
-    2020
-   ]
-  },
-  {
-   "source": "Sigma",
-   "marche": "dom_plus_0.5",
-   "histoire": [
-    6988,
-    9405
-   ],
-   "saisons": [
-    2005,
-    2020
-   ]
-  },
-  {
-   "source": "Élites",
-   "marche": "1N",
-   "histoire": [
-    749,
-    993
-   ],
-   "saisons": [
-    2005,
-    2020
-   ]
-  },
-  {
    "source": "Analyse Verdict – onglet Catégories",
    "marche": "total_plus_1.5",
    "histoire": [
@@ -92,78 +30,6 @@
    "saisons": [
     2017,
     2025
-   ]
-  },
-  {
-   "source": "Sigma",
-   "marche": "ext_moins_1.5",
-   "histoire": [
-    1778,
-    2399
-   ],
-   "saisons": [
-    2005,
-    2020
-   ]
-  },
-  {
-   "source": "Sigma",
-   "marche": "1N",
-   "histoire": [
-    2342,
-    3175
-   ],
-   "saisons": [
-    2005,
-    2020
-   ]
-  },
-  {
-   "source": "Sigma",
-   "marche": "dom_plus_1.5",
-   "histoire": [
-    502,
-    664
-   ],
-   "saisons": [
-    2005,
-    2020
-   ]
-  },
-  {
-   "source": "Pat sélection – Robustes",
-   "marche": "total_plus_1.5",
-   "histoire": [
-    1411,
-    1903
-   ],
-   "saisons": [
-    2012,
-    2025
-   ]
-  },
-  {
-   "source": "Analyse Verdict – onglet Catégories",
-   "marche": "total_moins_3.5",
-   "histoire": [
-    6802,
-    9352
-   ],
-   "saisons": [
-    2017,
-    2025
-   ]
-  },
-  {
-   "source": "Sigma",
-   "marche": "dom_moins_2.5",
-   "histoire": [
-    1765,
-    2398
-   ],
-   "saisons": [
-    2005,
-    2020
    ]
   },
   {
@@ -179,11 +45,23 @@
    ]
   },
   {
-   "source": "Sigma",
-   "marche": "N2",
+   "source": "Pat sélection – Robustes",
+   "marche": "1N&total_moins_4.5",
    "histoire": [
-    2226,
-    3038
+    176,
+    233
+   ],
+   "saisons": [
+    2012,
+    2025
+   ]
+  },
+  {
+   "source": "Sigma",
+   "marche": "N2&total_moins_4.5",
+   "histoire": [
+    725,
+    1013
    ],
    "saisons": [
     2005,
@@ -191,11 +69,13 @@
    ]
   },
   {
-   "source": "Sigma",
-   "marche": "total_plus_1.5",
+   "source": "Élites",
+   "marche": "1",
+   "cote_min": 1,
+   "cote_max_exclue": 1.26,
    "histoire": [
-    3257,
-    4465
+    1287,
+    1499
    ],
    "saisons": [
     2005,
@@ -215,11 +95,11 @@
    ]
   },
   {
-   "source": "Élites",
-   "marche": "1N&total_moins_4.5",
+   "source": "Sigma",
+   "marche": "N2",
    "histoire": [
-    425,
-    572
+    2226,
+    3038
    ],
    "saisons": [
     2005,
@@ -227,16 +107,54 @@
    ]
   },
   {
-   "source": "Sigma",
-   "marche": "dom_moins_1.5",
+   "source": "Selector",
+   "marche": "ext_plus_0.5",
    "histoire": [
-    1367,
-    1884
+    4172,
+    5610
+   ],
+   "saisons": [
+    2011,
+    2025
+   ]
+  },
+  {
+   "source": "Sigma",
+   "marche": "dom_moins_2.5",
+   "histoire": [
+    1765,
+    2398
+   ],
+   "saisons": [
+    2005,
+    2020
+   ]
+  },
+  {
+   "source": "Selector",
+   "marche": "total_moins_4.5",
+   "histoire": [
+    937,
+    1276
+   ],
+   "saisons": [
+    2011,
+    2025
+   ]
+  },
+  {
+   "source": "Sigma",
+   "marche": "dom_plus_0.5",
+   "histoire": [
+    6988,
+    9405
    ],
    "saisons": [
     2005,
     2020
    ]
   }
- ]
+ ],
+ "tous_les_paris": true,
+ "etoiles_par_jour": 10
 }

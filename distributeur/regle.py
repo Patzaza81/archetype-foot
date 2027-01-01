@@ -1,13 +1,16 @@
 """Distributeur central : choix du pari de chaque match parmi les spécialistes de `config/distributeur.json`.
 
-Il LIT les pronostics gelés d'Élites, de Sigma, de l'onglet Catégories et de Robustes (`moteur_moteurs.sources`, lecture seule) et ne change
-aucun calcul. Un spécialiste = une source sur UN marché (et une tranche de cote). La liste et l'ordre viennent des anciennes saisons (`distributeur.etude`), jamais
-des résultats du jour. Pour un match :
+Il LIT les pronostics gelés d'Élites, de Sigma, de l'onglet Catégories, de Robustes et du Selector (`moteur_moteurs.sources`, lecture seule) et ne change
+aucun calcul. Un spécialiste = une source sur UN marché (et une tranche de cote). La liste et l'ordre sont FIXES, validés par Patrick le 01/01/2027, jamais
+tirés des résultats du jour. Pour un match :
 1. seuls les paris des spécialistes, à la cote minimale du marché (aucune pour la victoire à domicile d'Élites), hors marchés écartés ;
 2. le pari doit être passé dans la majorité des matchs de CHAQUE équipe à son lieu, 4 matchs au moins (règle de Patrick du 20/12/2026) : la
    raison montrée au parieur ne peut donc jamais contredire le pari ;
 3. le spécialiste le mieux classé l'emporte. Un pari trouvé par plusieurs moteurs compte une fois, sans bonus.
-Aucun pari admis : le match n'est pas publié."""
+Aucun pari admis : le match n'est pas publié.
+
+Depuis le 01/01/2027 (Patrick, réglage `tous_les_paris`) : seule l'étape 1 sert. Tous les paris des spécialistes sont publiés, plusieurs par match
+s'il y en a. Les étapes 2 et 3 et la seconde liste restent pour l'ancienne configuration (retour arrière)."""
 from __future__ import annotations
 
 import json
@@ -65,6 +68,25 @@ def au_lieu(x: dict[str, Any], marche: str) -> dict[str, dict]:
 def soutenu(v: dict[str, dict], P: dict[str, Any]) -> bool:
     """Le pari est passé dans plus de la moitié des matchs de chaque équipe à son lieu, avec assez de matchs."""
     return all(v[c]["joues"] >= P["n_min_lieu"] and 2 * v[c]["passe"] > v[c]["joues"] for c in ("dom", "ext"))
+
+
+def prudence(v: dict[str, dict], P: dict[str, Any]) -> bool:
+    """Point orange (Patrick, 01/01/2027) : chez l'une des deux équipes, le pari est passé dans moins de la moitié des matchs au même lieu, ou elle
+    n'a pas assez de matchs."""
+    return any(v[c]["joues"] < P["n_min_lieu"] or 2 * v[c]["passe"] < v[c]["joues"] for c in ("dom", "ext"))
+
+
+def etoiles(paris: list[dict[str, Any]], P: dict[str, Any]) -> set[tuple[str, str]]:
+    """Étoile en or (Patrick, 01/01/2027) : les `etoiles_par_jour` meilleurs paris de chaque jour, {(match_id, marché)}, jamais un pari à prendre avec
+    prudence. D'abord le plus de 1,5 buts de Catégories, puis les paris les mieux prouvés chez la MOINS favorable des deux équipes (borne basse
+    de Wilson : 9 sur 9 passe avant 4 sur 4)."""
+    solide = lambda p: min(RM.wilson(p["lieu"][c]["passe"], p["lieu"][c]["joues"]) for c in ("dom", "ext"))
+    J: dict[str, list] = {}
+    for p in paris:
+        if p.get("niveau") != 2 and not prudence(p["lieu"], P):
+            J.setdefault(p["jour"], []).append(p)
+    return {(p["match_id"], p["marche"]) for L in J.values()
+            for p in sorted(L, key=lambda p: (p["marche"] != "total_plus_1.5", -solide(p), p["coup_d_envoi_utc"], p["match_id"], p["marche"]))[:P.get("etoiles_par_jour", 0)]}
 
 
 def choisir(x: dict[str, Any], cands: list[dict[str, Any]], P: dict[str, Any]) -> dict[str, Any] | None:
@@ -131,6 +153,9 @@ def rencontre(x: dict[str, Any]) -> tuple[str, str, str]:
 
 
 def doublons(paris: list[dict[str, Any]]) -> list[tuple[str, ...]]:
-    """Matchs publiés plus d'une fois, par identifiant ou par rencontre. Doit toujours être vide."""
-    n = Counter(("id", str(p["match_id"])) for p in paris) + Counter(("match", *rencontre(p)) for p in paris)
-    return sorted(k for k, v in n.items() if v > 1)
+    """Un pari publié deux fois, ou une même rencontre sous deux identifiants. Doit toujours être vide."""
+    n = Counter(("pari", str(p["match_id"]), str(p.get("marche"))) for p in paris)
+    ids: dict[tuple, set] = {}
+    for p in paris:
+        ids.setdefault(rencontre(p), set()).add(str(p["match_id"]))
+    return sorted([k for k, v in n.items() if v > 1] + [("match", *k) for k, v in ids.items() if len(v) > 1])

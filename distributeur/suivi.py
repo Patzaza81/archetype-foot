@@ -1,6 +1,7 @@
 """Suivi du distributeur. Usage : python -m distributeur.suivi [pipeline|reconstituer|verifier]
 
-- geler()      : un pari par match à venir ; une ligne au journal `data/distribution/journal_AAAA-MM.jsonl` quand le pari change (ou est retiré).
+- geler_tous() : tous les paris des spécialistes sur les matchs à venir (configuration en vigueur depuis le 01/01/2027), une ligne par pari.
+- geler()      : ancienne configuration, un pari par match à venir ; une ligne au journal `data/distribution/journal_AAAA-MM.jsonl` quand le pari change (ou est retiré).
                  La DERNIÈRE ligne avant le coup d'envoi compte. Ajout seulement ; chaque ligne porte l'empreinte de la précédente.
 - resultats()  : une ligne par pari dont le score est connu.
 - publier()    : `data/distribution/abonnes.json` (complet, hors du site) et `site/donnees/*.json` (ce que tout visiteur peut lire).
@@ -23,7 +24,8 @@ from . import regle as R
 DOSSIER = R.RACINE / "data" / "distribution"
 SITE = R.RACINE / "site" / "donnees"
 COMMERCIAL = R.RACINE / "config" / "commercial.json"
-SOURCES = {"Élites": SRC.elites, "Sigma": SRC.sigma, "Pat sélection – Robustes": SRC.pat, "Analyse Verdict – onglet Catégories": SRC.verdict_onglets}
+SOURCES = {"Élites": SRC.elites, "Sigma": SRC.sigma, "Pat sélection – Robustes": SRC.pat, "Analyse Verdict – onglet Catégories": SRC.verdict_onglets, "Selector": SRC.selector}
+NOMS = {"Pat sélection – Robustes": "Robustes", "Analyse Verdict – onglet Catégories": "Catégories"}      # noms montrés dans le classement
 EN_COURS = timedelta(hours=3)
 
 
@@ -74,6 +76,24 @@ def effectifs(lignes: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return out
 
 
+def paris_en_vigueur(lignes: list[dict[str, Any]]) -> dict[tuple[str, str], dict[str, Any]]:
+    """(match_id, marché) -> dernier pari écrit avant le coup d'envoi et non retiré. Une ligne `multi` (depuis le 01/01/2027) est un pari parmi
+    plusieurs ; une ligne d'avant remplaçait tout le match ; un retrait sans marché retire tout le match."""
+    E: dict[str, dict[str, dict]] = {}
+    for l in lignes:
+        if l["type"] not in ("pari", "retrait") or SRC._t(l["gele_le"]) >= SRC._t(l["coup_d_envoi_utc"]):
+            continue
+        m = E.setdefault(l["match_id"], {})
+        if l["type"] == "retrait" and "marche" in l:
+            m.pop(l["marche"], None)
+            continue
+        if l["type"] == "retrait" or not l.get("multi"):
+            m.clear()
+        if l["type"] == "pari":
+            m[l["marche"]] = l
+    return {(mid, k): l for mid, m in E.items() for k, l in m.items()}
+
+
 # ---------------------------------------------------------------- décision
 def lire_sources(P: dict[str, Any]) -> list[dict[str, Any]]:
     """Paris gelés des seules sources publiées. Une source illisible arrête tout : mieux vaut garder la page d'avant qu'une page amputée."""
@@ -81,11 +101,11 @@ def lire_sources(P: dict[str, Any]) -> list[dict[str, Any]]:
     return [p for n in SOURCES if n in noms for p in SOURCES[n]() if p["source"] == n]
 
 
-def pari(x: dict[str, Any], c: dict[str, Any], maintenant: datetime) -> dict[str, Any]:
+def pari(x: dict[str, Any], c: dict[str, Any], maintenant: datetime, version: str | None = None) -> dict[str, Any]:
     return {"type": "pari", "match_id": str(x["match_id"]), "gele_le": maintenant.isoformat(timespec="seconds"), "jour": x["date"],
             "heure": x.get("heure_cameroun"), "coup_d_envoi_utc": x["coup_d_envoi_utc"], "competition": x.get("competition"), "domicile": x["domicile"],
             "exterieur": x["exterieur"], "marche": c["marche"], "cote": c["cote"], "source": c["source"], "source_gelee_le": c["gele_le"], "lieu": c["lieu"],
-            **({"niveau": 2, "bilan": c["bilan"]} if c.get("niveau") == 2 else {})}
+            **({"niveau": 2, "bilan": c["bilan"]} if c.get("niveau") == 2 else {}), **({"config": version} if version else {})}
 
 
 def geler(archive: dict[str, Any], paris: list[dict[str, Any]], P: dict[str, Any], maintenant: datetime, dossier: Path = DOSSIER,
@@ -114,7 +134,7 @@ def geler(archive: dict[str, Any], paris: list[dict[str, Any]], P: dict[str, Any
             if actif:
                 nouveaux.append({"type": "retrait", "match_id": mid, "gele_le": maintenant.isoformat(timespec="seconds"), "coup_d_envoi_utc": x["coup_d_envoi_utc"]})
             continue
-        n = pari(x, c, maintenant)
+        n = pari(x, c, maintenant, P.get("version"))
         if pris.setdefault(R.rencontre(n), mid) != mid:
             continue
         if actif and all(d.get(k) == n[k] for k in ("marche", "cote", "source", "coup_d_envoi_utc")) and d.get("niveau", 1) == n.get("niveau", 1):
@@ -124,12 +144,35 @@ def geler(archive: dict[str, Any], paris: list[dict[str, Any]], P: dict[str, Any
     return len(nouveaux)
 
 
+def geler_tous(archive: dict[str, Any], paris: list[dict[str, Any]], P: dict[str, Any], maintenant: datetime, dossier: Path = DOSSIER) -> int:
+    """Tous les paris des spécialistes sur les matchs à venir (Patrick, 01/01/2027 : « rien n'est exclu »), une ligne par pari. Un pari que son moteur
+    ne donne plus, ou un match qui n'est plus au calendrier, est retiré."""
+    lignes = lire(dossier); E = paris_en_vigueur(lignes); C = R.candidats(paris, P)
+    instant = maintenant.isoformat(timespec="seconds"); nouveaux = []
+    pris = {R.rencontre(l): mid for (mid, _), l in E.items()}
+    for x in archive.values():
+        mid, ko = str(x.get("match_id")), SRC._t(x.get("coup_d_envoi_utc"))
+        if ko is None or ko <= maintenant or (x.get("score") or {}).get("buts_dom") is not None:
+            continue
+        L = {} if x.get("absent_de_la_collecte") else {c["marche"]: c for c in C.get(mid) or []}
+        if L and pris.setdefault(R.rencontre(x), mid) != mid:
+            continue
+        nouveaux += [{"type": "retrait", "match_id": mid, "marche": k, "gele_le": instant, "coup_d_envoi_utc": x["coup_d_envoi_utc"]} for (m, k) in E if m == mid and k not in L]
+        for k, c in L.items():
+            n = {**pari(x, {**c, "lieu": R.au_lieu(x, k)}, maintenant, P.get("version")), "multi": True}
+            d = E.get((mid, k))
+            if not (d and d.get("multi") and all(d.get(z) == n[z] for z in ("cote", "source", "coup_d_envoi_utc"))):
+                nouveaux.append(n)
+    ajouter(nouveaux, maintenant, dossier)
+    return len(nouveaux)
+
+
 def resultats(scores: dict[str, tuple[int, int]], maintenant: datetime, dossier: Path = DOSSIER) -> int:
     lignes = lire(dossier)
-    faits = {l["match_id"] for l in lignes if l["type"] == "resultat"}
+    faits = {(l["match_id"], l["marche"]) for l in lignes if l["type"] == "resultat"}
     out = []
-    for mid, l in effectifs(lignes).items():
-        if l["type"] != "pari" or mid in faits or mid not in scores or SRC._t(l["coup_d_envoi_utc"]) > maintenant:
+    for (mid, k), l in paris_en_vigueur(lignes).items():
+        if (mid, k) in faits or mid not in scores or SRC._t(l["coup_d_envoi_utc"]) > maintenant:
             continue
         h, a = scores[mid]
         out.append({"type": "resultat", "match_id": mid, "regle_le": maintenant.isoformat(timespec="seconds"), "score": [h, a], "marche": l["marche"],
@@ -150,6 +193,8 @@ def raison(l: dict[str, Any], P: dict[str, Any] | None = None) -> str:
         g, n = P["specialistes"][r]["histoire"] if r is not None else l["bilan"][:2]
         return f"Ce type de pari a réussi {g} fois sur {n} " + ("dans les anciennes saisons." if r is not None else "ces dernières semaines.")
     d, e = l["lieu"]["dom"], l["lieu"]["ext"]
+    if not d["joues"] or not e["joues"]:
+        return "Trop peu de matchs au même lieu pour le vérifier chez les deux équipes."
     return f"Passé {d['passe']} fois sur {d['joues']} chez {l['domicile']} et {e['passe']} fois sur {e['joues']} quand {l['exterieur']} se déplace."
 
 
@@ -180,6 +225,30 @@ def _preuves(P: dict[str, Any], finis: list[dict[str, Any]]) -> dict[int, dict[s
         j = sorted(p["jour"] for p in L)
         out[r]["recents"] = [sum(bool(p["gagne"]) for p in L), len(L), j[0], j[-1]]
     return out
+
+
+def reels(tous: list[dict[str, Any]], scores: dict[str, tuple[int, int]], maintenant: datetime) -> list[dict[str, Any]]:
+    """Tous les vrais paris gelés avant le match et terminés, avec leur résultat."""
+    return [{**p, "jour": str(p["coup_d_envoi_utc"])[:10], "gagne": bool(MK.gagne(p["marche"], *scores[str(p["match_id"])]))}
+            for p in tous if str(p["match_id"]) in scores and SRC._t(p["coup_d_envoi_utc"]) <= maintenant]
+
+
+def classement(P: dict[str, Any], finis: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[int, int]]:
+    """Tableau de la page (Patrick, 01/01/2027) : un marché chez un moteur par ligne, de la meilleure VRAIE réussite à la moins bonne. Recalculé à
+    chaque passage ; il ne change ni la liste ni l'ordre de choix. -> (lignes, rang du spécialiste -> rang affiché). Personne n'est écarté pour
+    un petit nombre de paris : le nombre est montré."""
+    G: dict[tuple[str, str], list] = {(s["source"], s["marche"]): [] for s in P["specialistes"]}
+    for p in finis:
+        if R.specialiste(p, P) is not None:
+            G[(p["source"], p["marche"])].append(p)
+    L = []
+    for (s, m), v in G.items():
+        h = [t for t in P["specialistes"] if (t["source"], t["marche"]) == (s, m)]; b = bilan(v)
+        L.append({"cle": (s, m), "moteur": NOMS.get(s, s), "pari": MK.libelle(m, "L'équipe à domicile", "L'équipe à l'extérieur"), **{k: b.get(k) for k in ("gagnes", "paris", "cote_moyenne", "du", "au")},
+                  "histoire": [sum(t["histoire"][0] for t in h), sum(t["histoire"][1] for t in h), min(t["saisons"][0] for t in h), max(t["saisons"][1] for t in h)]})
+    L.sort(key=lambda l: (-(l["gagnes"] / l["paris"] if l["paris"] else 0), -l["paris"], l["pari"]))
+    rang = {l["cle"]: i for i, l in enumerate(L, 1)}
+    return [{"rang": i, **{k: v for k, v in l.items() if k != "cle"}} for i, l in enumerate(L, 1)], {i: rang[(s["source"], s["marche"])] for i, s in enumerate(P["specialistes"])}
 
 
 def fiche(l: dict[str, Any], x: dict[str, Any] | None, P: dict, H: dict, classements: dict, absents: dict, verif: dict | None = None) -> dict[str, Any]:
@@ -221,27 +290,43 @@ def bilan(L: list[dict[str, Any]]) -> dict[str, Any]:
             "solde_pour_100": round(100 * sum((p["cote"] if p["gagne"] else 0) - 1 for p in L) / n, 1)}
 
 
-def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, dossier: Path = DOSSIER, site: Path = SITE, commercial: Path = COMMERCIAL) -> dict[str, Any]:
+def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, dossier: Path = DOSSIER, site: Path = SITE, commercial: Path = COMMERCIAL,
+            vrais: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     lignes = lire(dossier)
-    E = {k: l for k, l in effectifs(lignes).items() if l["type"] == "pari"}
-    res = {l["match_id"]: l for l in lignes if l["type"] == "resultat"}
+    E = paris_en_vigueur(lignes)
+    res = {(l["match_id"], l["marche"]): l for l in lignes if l["type"] == "resultat"}
     A = {str(x.get("match_id")): x for x in archive.values()}
     classements = _lire_json(R.RACINE / "data" / "classements_matchs.json").get("matchs") or {}
     absents = _lire_json(R.RACINE / "data" / "renseignements" / "fotmob" / "page.json").get("matchs") or {}
     verif = {str(m["match_id"]): m for m in _lire_json(R.RACINE / "data" / "verif_pronostics" / "page_verif.json").get("matchs") or []}
     com = json.loads(commercial.read_text(encoding="utf-8"))
-    # dans un jour : d'abord les paris passés le plus souvent chez l'équipe la MOINS favorable, puis le rang du spécialiste
-    part = lambda l: min(l["lieu"][c]["passe"] / max(1, l["lieu"][c]["joues"]) for c in ("dom", "ext"))
-    tri = lambda l: (l["jour"], l.get("niveau", 1), -part(l), 99 if (r := R.specialiste(l, P)) is None else r, l["coup_d_envoi_utc"], l["match_id"])
+    tableau, rangs = classement(P, vrais or [])
+    # par jour et par heure, pour valider vite un ticket (Patrick, 01/01/2027) ; dans un match, par rang du classement
+    rang = lambda l: None if l.get("niveau") == 2 else rangs.get(R.specialiste(l, P))
+    tri = lambda l: (l["jour"], l["coup_d_envoi_utc"], l["domicile"], l["match_id"], rang(l) or 99)
     ouverts = sorted((l for k, l in E.items() if k not in res and SRC._t(l["coup_d_envoi_utc"]) > maintenant - EN_COURS), key=tri)
     if (d := R.doublons(ouverts)):
         raise ValueError(f"match publié deux fois, page d'avant gardée : {d}")
-    finis = [{**{k: E[m][k] for k in ("jour", "coup_d_envoi_utc", "competition", "domicile", "exterieur", "marche", "cote", "source")}, "match_id": m, "score": r["score"], "gagne": r["gagne"], "niveau": E[m].get("niveau", 1)}
+    finis = [{**{k: E[m][k] for k in ("jour", "coup_d_envoi_utc", "competition", "domicile", "exterieur", "marche", "cote", "source")}, "match_id": m[0], "score": r["score"], "gagne": r["gagne"], "niveau": E[m].get("niveau", 1)}
              for m, r in res.items() if m in E]
     seconds, finis = [p for p in finis if p["niveau"] == 2], [p for p in finis if p["niveau"] == 1]      # deux listes, deux bilans, jamais mélangés
     avant = _lire_json(dossier / "avant_ouverture.json").get("paris") or []
-    H = _preuves(P, avant + finis)
-    fiches = [fiche(l, A.get(l["match_id"]), P, H, classements, absents, verif) for l in ouverts]
+    H = _preuves(P, vrais if vrais is not None else avant + finis)
+    or_ = R.etoiles(list(E.values()), P)                       # tous les paris du jour, matchs déjà joués compris : l'étoile ne glisse pas dans la journée
+    fiches: list[dict[str, Any]] = []                          # une plaque par match, tous ses paris dedans
+    for l in ouverts:
+        f = {**fiche(l, A.get(l["match_id"]), P, H, classements, absents, verif), **({"rang": r, "moteur": NOMS.get(l["source"], l["source"])} if (r := rang(l)) else {})}
+        if (l["match_id"], l["marche"]) in or_:
+            f["etoile"] = True
+        elif R.prudence(l["lieu"], P):
+            f["prudence"] = True
+        elif l.get("niveau") != 2:
+            f["vert"] = True                                    # même règle que l'étoile, à partir du 11e (Patrick, 01/01/2027)
+        p = {k: f.pop(k) for k in ("pari", "type", "cote", "raison", "histoire", "recents", "niveau", "rang", "moteur", "etoile", "prudence", "vert") if k in f}
+        if fiches and fiches[-1]["id"] == f["id"]:
+            fiches[-1]["paris"].append(p)
+        else:
+            fiches.append({**f, "paris": [p]})
     genere = maintenant.isoformat(timespec="seconds")
     _ecrire(dossier / "abonnes.json", {"genere_le": genere, "paris": fiches})
     if com["acces"] == "abonnes":
@@ -255,7 +340,7 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
         publics = fiches
     else:
         raise ValueError("config/commercial.json : acces doit valoir « ouvert » ou « abonnes »")
-    _ecrire(site / "pronostics.json", {"genere_le": genere, "acces": com["acces"], "paris": publics})
+    _ecrire(site / "pronostics.json", {"genere_le": genere, "acces": com["acces"], "classement": tableau, "paris": publics})
 
     leger = lambda p: {"id": p["match_id"], "jour": p["jour"], "ko": p["coup_d_envoi_utc"], "competition": p["competition"], "domicile": p["domicile"], "exterieur": p["exterieur"],
                        "pari": MK.libelle(p["marche"], p["domicile"], p["exterieur"]), "cote": p["cote"], "score": p["score"], "gagne": p["gagne"]}
@@ -265,7 +350,7 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
                                       "avant": {"bilan": bilan(avant), "paris": recents(avant)}})
     # l'offre est publique : prix, durée, moyens de paiement et contact, rien d'autre
     _ecrire(site / "offre.json", {k: com[k] for k in ("acces", "offres", "paiements", "contact", "gratuits_par_jour")})
-    return {"a_venir": len(fiches), "dont_seconde_liste": sum(f.get("niveau") == 2 for f in fiches), "termines": len(finis) + len(seconds), "avant_ouverture": len(avant)}
+    return {"matchs": len(fiches), "pronostics": len(ouverts), "termines": len(finis) + len(seconds), "avant_ouverture": len(avant)}
 
 
 def reconstituer(archive: dict[str, Any], paris: list[dict[str, Any]], scores: dict, P: dict[str, Any], dossier: Path = DOSSIER) -> int:
@@ -289,7 +374,7 @@ def reconstituer(archive: dict[str, Any], paris: list[dict[str, Any]], scores: d
 
 def main(cmd: str) -> None:
     if cmd == "verifier":
-        r, d = verifier(), R.doublons([l for l in effectifs(lire()).values() if l["type"] == "pari"])
+        r, d = verifier(), R.doublons(list(paris_en_vigueur(lire()).values()))
         print("journal intact" if r is None else f"journal altéré à la ligne {r}", "; aucun match en double" if not d else f"; matchs en double : {d}")
         sys.exit(0 if r is None and not d else 1)
     from pat_selection.suivi import charger_archive
@@ -298,8 +383,9 @@ def main(cmd: str) -> None:
     if cmd == "reconstituer":
         print(reconstituer(archive, paris, scores, P), "paris réunis"); return
     r = resultats(scores, maintenant)
-    g = geler(archive, paris, P, maintenant, autres=SRC.tous(), scores=scores)
-    print(f"distributeur : {g} ligne(s) gelée(s), {r} résultat(s) ; {publier(archive, P, maintenant)}")
+    tous = SRC.tous()
+    g = geler_tous(archive, paris, P, maintenant) if P.get("tous_les_paris") else geler(archive, paris, P, maintenant, autres=tous, scores=scores)
+    print(f"distributeur : {g} ligne(s) gelée(s), {r} résultat(s) ; {publier(archive, P, maintenant, vrais=reels(tous, scores, maintenant))}")
 
 
 if __name__ == "__main__":
