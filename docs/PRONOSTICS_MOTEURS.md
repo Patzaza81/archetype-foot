@@ -59,8 +59,23 @@ l'équipe qui se déplace marque (33/53), l'équipe qui reçoit marque (60/90), 
 - `data/moteurs/journal_AAAA-MM.jsonl` (outils de `pat_selection/suivi.py`) : ligne « pronostic » gelée avant le coup d'envoi (la dernière
   compte), ligne « resultat » une fois le score connu, jamais modifiée.
 - Bilan réel de la page : paris gelés avant le coup d'envoi, matchs terminés, au total, par marché et par source.
-- Autonome, hors tickets ; aucun autre moteur n'est modifié.
+- Autonome ; aucun autre moteur n'est modifié. Depuis le 01/01/2027, les pronostics des marchés confirmés alimentent des tickets (voir plus bas).
+
+## Marchés confirmés (Patrick, 01/01/2027)
+Patrick : « un marché peut avoir 70 % sur un moteur et avoir un taux de réussite supérieur à un marché qui a 74 % ». Onglet « Marchés
+confirmés » (`#confirmes`), code `filtre.py`, réglages `parametres.json` (`filtre`). La liste « Tout » et son bilan ne changent pas.
+- **Retenu** : 10 paris réglés ou plus sur la page et plus de 70 % de réussite sur tout son bilan. **En observation** : moins de 10 paris.
+  **Écarté** : les autres. Statuts refaits à chaque passage : un marché écarté reste suivi dans « Tout » et revient si son bilan remonte.
+- **Plus de 1,5 buts de Catégories** : toujours retenu, quel que soit son nombre de matchs (Patrick).
+- Bilan d'un marché = `historique_filtre.jsonl` (reconstitution jour par jour du 08/11 au 31/12/2026, 460/652, figée) puis les paris du
+  journal gelé à partir du 01/01/2027. Le statut est gelé avec le pari (`fiche.filtre`) ; bilan réel de l'onglet à part (`page_filtre`).
+
+Étude (reconstitution, résultats connus avant chaque jour seulement, 08/11 -> 31/12/2026) : liste actuelle 460/652 (70,5 %) ; filtre
+119/150 (79,3 %), 70/89 avant le 14/12 et 49/61 depuis. Minimum de 5 / 10 / 15 paris : 76,8 / 79,3 / 79,3 %. Bilan sur les 20 derniers
+paris au lieu de tout : 74,1 % (non retenu). Plus de 70 % sur deux périodes dans chaque moteur : 71,4 % (non retenu).
+LIMITE : la règle a été choisie en regardant ces mêmes résultats ; seul le bilan réel à partir du 01/01/2027 la confirmera.
 
 ## Tests
+`tests/test_filtre_marches.py` : statuts, retour d'un marché écarté, statut gelé, tickets.
 `tests/test_moteur_moteurs.py` : codes de marché reconnus et inconnus, règlement, choix de la meilleure source (seuils), pronostics retenus et
 écartés (majorité au même lieu, moins de 4 matchs, cote sous 1,26, autre source que la meilleure).

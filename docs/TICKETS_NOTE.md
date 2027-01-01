@@ -68,3 +68,21 @@ pronostics « plus de 1,5 buts » et « moins de 3,5 buts » recommandés par An
 | Ticket des 3 meilleurs du jour | 6 jours sur 14 | 8 jours sur 14 |
 
 Mieux sur chacune des deux semaines du test. Sur la 1re moitié (apprentissage), les deux règles font à peu près pareil.
+
+
+## Tickets des marchés confirmés (Patrick, 01/01/2027)
+
+« J'aimerais que le générateur de tickets utilise ce filtre. » En tête de la page, les tickets de 2 à 5 matchs faits avec les pronostics de
+Pronostics des moteurs dont le marché est **retenu** par le filtre (`moteur_moteurs/filtre.py`, docs/PRONOSTICS_MOTEURS.md).
+
+- Ordre : plus de 1,5 buts de Catégories d'abord, puis la part de l'équipe la moins favorable au même lieu. Un pari par match, 2 matchs du
+  même championnat au plus (`tickets`, inchangé).
+- `python tickets_note.py filtres`, lancé par le workflow « Pronostics des moteurs » après la page ; écrit seulement
+  `data/tickets_note/filtres.json` et `journal_filtres.jsonl` (ajout seulement, empreintes chaînées). Les tickets d'un jour ne sont plus
+  refaits dès que leur premier match a commencé.
+- Les tickets de la note et les coriaces restent, avec leurs réglages figés et leur bilan : comparaison sur les mêmes jours.
+
+Pourquoi ces pronostics et pas le filtre posé sur ceux de la note : sur les jours du 15/12 au 31/12/2026, la note passe de 99/133
+(74,4 %) à 58/77 (75,3 %) avec le filtre, les coriaces de 99/132 (75,0 %) à 55/72 (76,4 %) ; les pronostics filtrés de Pronostics des moteurs
+font 46/57 (80,7 %, reconstitution). Tickets de 2 : 17/24 contre 33/60 pour la note ; de 3 : 8/13 contre 15/39 ; de 4 : 5/10 contre 8/25 ;
+de 5 : 2/7 contre 4/19. Petit nombre de tickets, règle choisie sur ces résultats : rien n'est prouvé avant le bilan réel.

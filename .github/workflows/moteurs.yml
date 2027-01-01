@@ -33,17 +33,20 @@ jobs:
           python-version: "3.12"
       - run: pip install pandas numpy pytest
       - name: Tests de la page
-        run: python -m pytest tests/test_moteur_moteurs.py tests/test_moteur_scenarios.py tests/test_moteur_ecart.py -q
+        run: python -m pytest tests/test_moteur_moteurs.py tests/test_filtre_marches.py tests/test_moteur_scenarios.py tests/test_moteur_ecart.py -q
       - name: Gel, résultats et page
         run: python -m moteur_moteurs.suivi pipeline
+      # Tickets des marchés confirmés (Patrick, 01/01/2027) : n'écrit que filtres.json et journal_filtres.jsonl ; les autres tickets restent à Calibration P1.
+      - name: Tickets des marchés confirmés (page tickets.html)
+        run: python tickets_note.py filtres
       - name: Moteur Scénarios (onglet « Scénarios » de la page)
         run: python -m moteur_scenarios.suivi pipeline
       - name: Moteur Écart de force (page pronostics_ecart.html)
         run: python -m moteur_ecart.suivi pipeline
-      - name: Commit et push (dossiers data/moteurs, data/scenarios et data/ecart seulement)
+      - name: Commit et push (data/moteurs, data/scenarios, data/ecart et les tickets des marchés confirmés seulement)
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add data/moteurs data/scenarios data/ecart
+          git add data/moteurs data/scenarios data/ecart data/tickets_note/filtres.json data/tickets_note/journal_filtres.jsonl
           AUTRES=$(git diff --name-only)
           if [ -n "$AUTRES" ]; then echo "::warning::fichiers modifiés hors data/moteurs, NON publiés : $AUTRES"; fi
           if git diff --cached --quiet; then echo "rien à publier"; exit 0; fi

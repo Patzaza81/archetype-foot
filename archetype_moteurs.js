@@ -176,13 +176,16 @@ function pmCarte(f) {
   return section;
 }
 // ---------- Onglets (famille de marchés), méthode, chiffres ----------
-function pmFiltre(liste, fam = PM_FAMILLE) { return (liste || []).filter((f) => fam === "tout" || (f.paris || []).some((p) => p.famille === fam)); }
+// Onglet « Marchés confirmés » (Patrick, 01/01/2027) : paris dont le marché est retenu par le filtre (statut gelé avec le pari). La liste « Tout » ne change pas.
+const PM_CONFIRMES = "confirmes";
+const pmConfirme = (f) => ((f || {}).filtre || {}).statut === "retenu";
+function pmFiltre(liste, fam = PM_FAMILLE) { return (liste || []).filter((f) => fam === "tout" || (fam === PM_CONFIRMES && pmConfirme(f)) || (f.paris || []).some((p) => p.famille === fam)); }
 const pmScen = () => PM_FAMILLE === "scenarios" && SCN;
 function pmBarre(d) {
   if (PM_PAGE_SCN || PM_PAGE_ECART) return "";
-  const onglets = ["tout", ...(d.familles || []), ...(SCN ? ["scenarios"] : [])];
+  const onglets = ["tout", ...(d.filtre ? [PM_CONFIRMES] : []), ...(d.familles || []), ...(SCN ? ["scenarios"] : [])];
   const nb = (k) => (k === "scenarios" ? (SCN.a_venir || []).length : pmFiltre(d.a_venir, k).length);
-  return `<div class="om-onglets el-onglets" role="tablist">${onglets.map((k) => `<button type="button" class="om-onglet${k === PM_FAMILLE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PM_FAMILLE}" data-pm="${ptE(k)}">${k === "tout" ? "Tout" : k === "scenarios" ? "Scénarios" : ptE(k)} <small>${nb(k)}</small></button>`).join("")}</div>`;
+  return `<div class="om-onglets el-onglets" role="tablist">${onglets.map((k) => `<button type="button" class="om-onglet${k === PM_FAMILLE ? " om-onglet-actif" : ""}" role="tab" aria-selected="${k === PM_FAMILLE}" data-pm="${ptE(k)}">${k === "tout" ? "Tout" : k === PM_CONFIRMES ? "Marchés confirmés" : k === "scenarios" ? "Scénarios" : ptE(k)} <small>${nb(k)}</small></button>`).join("")}</div>`;
 }
 function pmListe(id, liste, vide) {
   const el = document.getElementById(id); if (!el) return;
@@ -259,9 +262,29 @@ function pmChiffres(d) {
     ["Paris", "Matchs", "Paris joués", "Gagnés", "Réussite", "Cote moyenne", "Rendement"],
     lignes.map(([t, b], i) => `<tr${i === 0 ? ' class="el-fort"' : ""}><td style="text-align:left">${ptE(t)}</td><td>${b.matchs}</td><td>${b.paris}</td><td>${b.gagnes}</td><td>${ptPct(b.reussite, 1)}</td><td>${fr(b.cote_moyenne)}</td><td>${rd(b.rendement)}</td></tr>`)) + spec;
 }
+const PM_STATUTS = { retenu: ["Retenus", "à prendre pour les tickets", "el-ok"], observation: ["En observation", "pas encore assez de paris", ""], ecarte: ["Écartés pour l'instant", "ils reviennent si leur réussite remonte", "el-non"] };
+function pmMethodeConfirmes(d) {
+  const F = d.filtre || {}, n = pmFiltre(d.a_venir, PM_CONFIRMES).length;
+  const intro = `<p>Ici, seulement les marchés qui <b>gagnent vraiment</b> sur cette page : plus de ${ptPct(F.reussite_min)} de paris gagnés, sur ${ptE(F.paris_min)} paris ou plus. ` +
+    `Le plus de 1,5 buts de l'onglet Catégories est toujours gardé.</p><p>Aucun marché n'est éliminé pour toujours : la liste « Tout » continue de les suivre.</p>`;
+  return `<div class="mp-verdict${n ? " mp-ok" : ""}"><b class="mp-gros">${n ? `${n} pronostic${n > 1 ? "s" : ""} à venir` : "Aucun pronostic pour l'instant"}</b>${intro}</div>`;
+}
+function pmChiffresConfirmes(d) {
+  const F = d.filtre || {}, B = F.bilan || {}, C = F.liste_complete || {};
+  const ligne = (t, b, fort) => `<tr${fort ? ' class="el-fort"' : ""}><td style="text-align:left">${t}</td><td>${ptE(b.gagnes)}</td><td>${ptE(b.paris)}</td><td>${ptPct(b.reussite, 1)}</td><td>${fr(b.cote_moyenne)}</td></tr>`;
+  const reel = B.paris ? ptTable("Résultats réels des marchés confirmés", `Pronostics enregistrés avant le match, matchs terminés (${ptE(ptJourLong(B.du))} → ${ptE(ptJourLong(B.au))}).`,
+    ["", "Gagnés", "Joués", "Réussite", "Cote moyenne"], [ligne("Marchés confirmés", B, true), ligne("Toute la page, mêmes jours", C)])
+    : `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels des marchés confirmés</div><div class="om-info">Le suivi a commencé le ${ptE(ptJourLong(F.depuis))} : aucun match terminé pour l'instant.</div></div>`;
+  const marches = Object.keys(PM_STATUTS).map((s) => {
+    const L = (F.marches || []).filter((m) => m.statut === s); if (!L.length) return "";
+    return ptTable(`<span class="${PM_STATUTS[s][2]}">${ptE(PM_STATUTS[s][0])}</span>`, ptE(PM_STATUTS[s][1]), ["Marché", "Gagnés", "Réussite"],
+      L.map((m) => `<tr><td style="text-align:left">${ptE(m.libelle)}</td><td>${ptE(m.gagnes)} / ${ptE(m.paris)}</td><td>${ptPct(m.reussite)}</td></tr>`));
+  }).join("");
+  return reel + marches + `<div class="om-info">Le bilan des marchés reprend les matchs joués depuis le 8 novembre 2026, rejoués jour par jour jusqu'au 31 décembre, puis les vrais paris de la page.</div>`;
+}
 function pmRendu() {
   const d = PT_DONNEES;
-  if (PM_FAMILLE !== "tout" && !(d.familles || []).includes(PM_FAMILLE) && !pmScen()) PM_FAMILLE = "tout";
+  if (PM_FAMILLE !== "tout" && !(PM_FAMILLE === PM_CONFIRMES && d.filtre) && !(d.familles || []).includes(PM_FAMILLE) && !pmScen()) PM_FAMILLE = "tout";
   document.getElementById("pt-onglets").innerHTML = pmBarre(d);
   if (pmScen()) {
     document.getElementById("pt-verdict").innerHTML = PM_PAGE_ECART ? pmMethodeEcart(SCN) : pmMethodeScenarios(SCN);
@@ -271,16 +294,17 @@ function pmRendu() {
     document.getElementById("pt-chiffres").innerHTML = PM_PAGE_ECART ? pmChiffresEcart(SCN) : pmChiffresScenarios(SCN);
     return;
   }
-  document.getElementById("pt-verdict").innerHTML = pmMethode(d);
+  const conf = PM_FAMILLE === PM_CONFIRMES;
+  document.getElementById("pt-verdict").innerHTML = conf ? pmMethodeConfirmes(d) : pmMethode(d);
   pmListe("pt-avenir", pmFiltre(d.a_venir), "Aucun pronostic à venir pour cet onglet.");
   pmListe("pt-encours", pmFiltre(d.en_cours), "Aucun match en cours.");
   pmListe("pt-regles", pmFiltre(d.reglees), "Aucun pari réglé ces 7 derniers jours.");
-  document.getElementById("pt-chiffres").innerHTML = pmChiffres(d);
+  document.getElementById("pt-chiffres").innerHTML = conf ? pmChiffresConfirmes(d) : pmChiffres(d);
 }
 function pmAffiche(d) {
   PT_DONNEES = d;
   const h = decodeURIComponent((location.hash || "").slice(1));
-  if ((d.familles || []).includes(h) || (h === "scenarios" && SCN)) PM_FAMILLE = h;
+  if ((d.familles || []).includes(h) || (h === "scenarios" && SCN) || (h === PM_CONFIRMES && d.filtre)) PM_FAMILLE = h;
   document.getElementById("pt-onglets").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-pm]"); if (!b) return;
     PM_FAMILLE = b.getAttribute("data-pm");
@@ -322,4 +346,4 @@ if (typeof document !== "undefined") {
       .catch((e) => { document.getElementById("maj").textContent = "Erreur de chargement : " + e.message; console.error(e); });
   }
 }
-if (typeof module !== "undefined") module.exports = { pmCarte, pmMethode, pmChiffres, pmFiltre, pmPourquoi, horaire, pmMethodeScenarios, pmChiffresScenarios, pmMethodeEcart, pmChiffresEcart };
+if (typeof module !== "undefined") module.exports = { pmCarte, pmMethode, pmChiffres, pmFiltre, pmPourquoi, horaire, pmMethodeScenarios, pmChiffresScenarios, pmMethodeEcart, pmChiffresEcart, pmMethodeConfirmes, pmChiffresConfirmes };
