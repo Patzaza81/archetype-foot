@@ -198,19 +198,37 @@ function pmListe(id, liste, vide) {
 function pmMethode(d) {
   const P = d.parametres || {}, S = d.seuil || {}, n = pmFiltre(d.a_venir).length;
   const sur = (a, b) => `${ptE(a)} sur ${ptE(b)}`;
-  const intro = `<p>Chaque moteur et chaque onglet d'ARCHETYPE a des marchés où il excelle. La page prend leurs pronostics, les vérifie match par match ` +
-    `comme pour vos tickets, et ne garde que <b>les plus fiables</b> : un pari par match, avec sa justification.</p>` +
-    `<details class="mp-det"><summary>La procédure, étape par étape</summary><ul class="el-regle">` +
-    `<li><b>1. Le meilleur moteur du marché</b> : pour chaque marché, le moteur ou l'onglet le plus sûr sur ses paris gelés avant le match (matchs terminés), s'il en gagne plus de ${ptPct(P.reussite_min)}. Seuls ses pronostics sont pris.</li>` +
-    `<li><b>2. Règles d'ARCHETYPE</b> : un moins de 3,5 buts doit passer le filtre de l'onglet Robustes ; une double chance X1 ou X2 (et les combinés X1) demande +1,0 point par match d'avance au classement.</li>` +
-    `<li><b>3. Au même lieu</b> : le pari est rejoué sur les matchs de la saison de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur (${ptE(P.n_min_lieu)} matchs au moins chacune) ; il doit avoir gagné dans la majorité des matchs de <b>chaque</b> équipe.</li>` +
-    `<li><b>4. Absents</b> : blessés et suspendus lus sur FotMob, sur la carte de chaque match.</li>` +
-    `<li><b>5. Les plus fiables seulement</b> : c'est l'équipe la moins favorable qui classe le pari. Il doit avoir gagné dans au moins ${ptPct(S.seuil)} de ses matchs. ` +
-    (S.paris ? `Ce seuil est appris sur les vrais paris gelés de la procédure : au-dessus, ${sur(S.gagnes, S.paris)} ont gagné (${ptPct(S.reussite, 1)}, ${ptE(S.matchs)} matchs) contre ${ptPct(S.tous_reussite, 1)} pour tous (${sur(S.tous_gagnes, S.tous_paris)}), du ${ptE(ptJourLong(S.du))} au ${ptE(ptJourLong(S.au))}.` : "") + `</li>` +
-    `<li><b>Plus de 1,5 buts</b> : celui de l'onglet Catégories, pris tel quel (cote 1,24 ou plus), prioritaire sur son match.</li>` +
-    `<li><b>Marchés écartés</b> : plus de 2,5 buts, les deux équipes marquent, pas de match nul, handicaps (seuls ou combinés).</li>` +
-    `<li><b>Cote</b> : cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
+  const intro = `<p>La page compare les résultats réels des moteurs et onglets, puis retient la meilleure source pour chaque marché. Chaque match ne conserve qu'un seul pari, avec ses éléments de vérification.</p>` +
+    `<div class="om-etapes" aria-label="Les étapes de sélection">` +
+    `<div><span class="om-etape-ico">①</span><span><b>Comparer les résultats réels</b><small>Pronostics gelés avant match, matchs terminés et cote propre à chaque source.</small></span></div>` +
+    `<div><span class="om-etape-ico">②</span><span><b>Retenir la meilleure source du marché</b><small>Réussite réelle supérieure à ${ptPct(P.reussite_min)}.</small></span></div>` +
+    `<div><span class="om-etape-ico">③</span><span><b>Vérifier les deux équipes à leur lieu</b><small>${ptE(P.n_min_lieu)} matchs minimum chacune, avec une majorité de résultats favorables.</small></span></div>` +
+    `<div><span class="om-etape-ico">④</span><span><b>Contrôler les règles et les absents</b><small>Filtres ARCHETYPE applicables et renseignements FotMob affichés sur chaque match.</small></span></div>` +
+    `<div><span class="om-etape-ico">⑤</span><span><b>Ne garder que les paris solides</b><small>Seuil appris sur les résultats gelés : ${ptPct(S.seuil)} minimum pour l'équipe la moins favorable.</small></span></div></div>` +
+    `<details class="mp-det"><summary>Règles complémentaires</summary><ul class="el-regle">` +
+    `<li>Plus de 1,5 buts : sélection de l'onglet Catégories, prise telle quelle, cote 1,24 ou plus et prioritaire sur son match.</li>` +
+    `<li>Marchés écartés : plus de 2,5 buts, les deux équipes marquent, pas de match nul et handicaps, seuls ou combinés.</li>` +
+    `<li>Cote BetPawa minimale : ${fr(P.cote_min)}, figée avant le match.</li>` +
+    (S.paris ? `<li>Seuil appris sur les paris gelés : ${sur(S.gagnes, S.paris)} gagnés (${ptPct(S.reussite, 1)}) contre ${ptPct(S.tous_reussite, 1)} pour l'ensemble, du ${ptE(ptJourLong(S.du))} au ${ptE(ptJourLong(S.au))}.</li>` : "") +
+    `</ul></details>`;
   return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun pronostic pour l'instant</b>${intro}</div>`;
+}
+function pmCartesSources(d) {
+  const PS = (d.bilan || {}).par_source || {};
+  const colors = ["#087F78","#6D4AA8","#B3541E","#8E6C1A","#1F5FA8","#2B8A3E","#9A3B5C","#A8660B"];
+  const entries = Object.entries(PS).filter(([,b]) => b && b.paris > 0);
+  const icons = ["<path d='M4 12h16M12 4v16'/>","<path d='M5 5h14v14H5z'/><path d='M8 9h8M8 13h5'/>","<path d='M4 6h16l-6 6v6l-4 2v-8z'/>","<path d='M4 18h16l1-10-5 4-4-7-4 7-5-4z'/>","<path d='M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5'/>","<circle cx='12' cy='12' r='8'/><path d='m8 12 3 3 5-6'/>","<path d='M4 4h16v16H4z'/><path d='m7 15 3-3 2 2 5-6'/>","<circle cx='12' cy='12' r='8'/><path d='M12 7v5l3 2'/>"];
+  const cartes = entries.map(([nom,b],i) => {
+    const points = (d.specialites || []).filter(s => s.source === nom).sort((a,b) => (b.borne || 0) - (a.borne || 0));
+    const point = points[0];
+    const assez = b.paris >= 10;
+    const taux = assez ? `<strong>${ptPct(b.reussite,1)}</strong><small>réussite réelle</small>` : `<strong>—</strong><small>${b.paris} pari${b.paris>1?"s":""} réglé${b.paris>1?"s":""} · échantillon insuffisant</small>`;
+    return `<article class="om-source-carte" style="--om-source:${colors[i%colors.length]}"><div class="om-source-tete"><span class="om-source-icone" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[i%icons.length]}</svg></span><b>${ptE(nom)}</b></div><div class="om-source-mesure">${taux}<span><strong>${b.gagnes}/${b.paris}</strong><small>paris gagnés</small></span></div><div class="om-source-point"><small>Marché observé</small><b>${point ? ptE(point.libelle) : "Pas de spécialité isolée"}</b></div></article>`;
+  }).join("");
+  if (!document.getElementById("pm-style-sources")) { const style = document.createElement("style"); style.id = "pm-style-sources"; style.textContent = PM_STYLE_SOURCES; document.head.appendChild(style); }
+  let section = document.getElementById("pt-sources");
+  if (!section) { section = document.createElement("section"); section.id = "pt-sources"; section.setAttribute("aria-label","Résultats réels par source"); const anchor = document.getElementById("pt-onglets"); anchor.parentNode.insertBefore(section,anchor); }
+  section.innerHTML = `<div class="om-sources-entete"><h2>Résultats réels par moteur et onglet</h2><p>Chiffres des paris réglés de cette page. En dessous de 10 paris, le taux n'est pas mis en avant.</p></div><div class="om-sources-grille">${cartes || '<p class="om-vide">Aucun résultat réel disponible.</p>'}</div>`;
 }
 function pmMethodeScenarios(D) {
   const E = D.etude || {}, P = E.parametres || {}, n = (D.a_venir || []).length;
@@ -303,6 +321,7 @@ function pmChiffresConfirmes(d) {
 function pmRendu() {
   const d = PT_DONNEES;
   if (PM_FAMILLE !== "tout" && !(PM_FAMILLE === PM_CONFIRMES && d.filtre) && !(d.familles || []).includes(PM_FAMILLE) && !pmScen()) PM_FAMILLE = "tout";
+  if (!PM_PAGE_SCN && !PM_PAGE_ECART && !PM_PAGE_OPP) pmCartesSources(d);
   document.getElementById("pt-onglets").innerHTML = pmBarre(d);
   if (pmScen()) {
     document.getElementById("pt-verdict").innerHTML = PM_PAGE_OPP ? pmMethodeOpp(SCN) : PM_PAGE_ECART ? pmMethodeEcart(SCN) : pmMethodeScenarios(SCN);
@@ -365,3 +384,14 @@ if (typeof document !== "undefined") {
   }
 }
 if (typeof module !== "undefined") module.exports = { pmCarte, pmMethode, pmChiffres, pmFiltre, pmPourquoi, horaire, pmMethodeScenarios, pmChiffresScenarios, pmMethodeEcart, pmChiffresEcart, pmMethodeOpp, pmChiffresOpp, pmMethodeConfirmes, pmChiffresConfirmes };
+
+const PM_STYLE_SOURCES = `/* Cartes de résultats réels par source — page Pronostics des moteurs */
+.om-sources-entete{margin:18px 0 9px}.om-sources-entete h2{margin:0;font-size:17px}.om-sources-entete p{margin:4px 0 0;font-size:12px;opacity:.72}
+.om-sources-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 14px}
+.om-source-carte{min-width:0;padding:11px;border:1px solid var(--ax-ligne);border-top:3px solid var(--om-source);border-radius:13px;background:var(--ax-surface);box-shadow:0 3px 12px rgba(0,0,0,.045)}
+.om-source-tete{display:flex;align-items:center;gap:8px;min-height:38px;font-size:12px;line-height:1.25}.om-source-tete b{overflow-wrap:anywhere}
+.om-source-icone{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--om-source) 14%,transparent);color:var(--om-source)}.om-source-icone svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.om-source-mesure{display:flex;justify-content:space-between;gap:8px;margin:10px 0 8px}.om-source-mesure span{display:grid;align-content:start;min-width:0}.om-source-mesure strong{font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}.om-source-mesure small,.om-source-point small{font-size:10px;line-height:1.3;opacity:.68}.om-source-point{border-top:1px solid var(--ax-ligne);padding-top:7px;display:grid;gap:3px}.om-source-point b{font-size:11px;line-height:1.3;font-weight:650}
+.om-etapes{display:grid;gap:8px;margin:12px 0}.om-etapes>div{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--ax-ligne);border-radius:11px;background:var(--ax-surface)}.om-etape-ico{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:rgba(8,127,120,.13);color:#087F78;font-size:13px;font-weight:800}.om-etapes b,.om-etapes small{display:block}.om-etapes b{font-size:13px}.om-etapes small{font-size:11px;line-height:1.35;opacity:.72;margin-top:2px}
+.theme-nuit .om-source-carte,.theme-nuit .om-etapes>div{background:var(--ax-surface)}
+@media(max-width:360px){.om-sources-grille{gap:7px}.om-source-carte{padding:8px}.om-source-tete{font-size:11px}.om-source-mesure strong{font-size:17px}}`;
