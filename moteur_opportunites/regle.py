@@ -116,6 +116,11 @@ def chance(S: dict[str, Any], marche: str, f: dict[str, float]) -> float:
 
 
 # ---------- phrases ----------
+def note(q: float) -> int:
+    """La note affichée sur la carte : la chance sur 100, arrondie."""
+    return math.floor(100 * round(q, 4) + 0.5)
+
+
 def _fr(v: float, d: int = 1) -> str:
     return f"{v:.{d}f}".replace(".", ",")
 
@@ -180,7 +185,7 @@ def explication(s: dict[str, Any], q: float, c: float, x: dict[str, Any], f: dic
 
 def evaluer(x: dict[str, Any], C: dict[str, Any], S: dict[str, Any]) -> dict[str, Any]:
     """-> pari retenu (un par match), autres paris possibles, et tous les scénarios remplis (suivis au journal) ; `leger` : sans pari retenu, le
-    pari du filtre léger (deux conditions sur trois, quatre marchés ; Patrick, 01/01/2027), jamais mélangé aux sept scénarios."""
+    pari du filtre léger (deux conditions sur trois, quatre marchés, note de 72 ou plus ; Patrick, 01/01/2027), jamais mélangé aux sept scénarios."""
     f, raison = mesures(x, C, S)
     if f is None:
         return {"pari": None, "autres": [], "scenarios": [], "leger": None, "raison": raison}
@@ -190,7 +195,7 @@ def evaluer(x: dict[str, Any], C: dict[str, Any], S: dict[str, Any]) -> dict[str
         if c is None or not s["cote_de"] - 1e-9 <= c < s["cote_a"] - 1e-9:
             continue
         plein = rempli(s, f); etude = None if plein else leger["marches"].get(m)
-        if not plein and (etude is None or sum(rempli({"conditions": [k]}, f) for k in s["conditions"]) != leger["conditions"]):
+        if not plein and (etude is None or sum(rempli({"conditions": [k]}, f) for k in s["conditions"]) != leger["conditions"] or note(q) < leger.get("note_min", 0)):
             continue
         G = lambda eq, dom: [z for z in x["assemblage"][eq]["matchs"] if z["date"] < x["date"] and bool(z.get("domicile")) == dom and z.get("buts_marques") is not None]
         lieu = MK.au_meme_lieu(m, G("equipe_dom", True), G("equipe_ext", False))

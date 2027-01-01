@@ -13,6 +13,7 @@ Scripts bruts de l'étude, gardés pour mémoire (chemins de travail `/tmp/w`, n
 | `rkx.py` | comparaison des façons de classer les paris d'un jour |
 | `bo.py` | coût moyen de chaque marché et effet du bonus combiné |
 | `h2.py` | apport des moyennes de buts à cote égale, 20 saisons |
+| `dump.py`, `marche.py` | note minimum du filtre léger : unique ou par marché |
 | `large.py`, `large2.py` | filtre léger : deux conditions sur trois |
 | `note.py`, `note_bilan.py` | choix de la note affichée sur la page |
 | `sais5.py`, `comb.py` | test saison par saison et test honnête (2013-2026) ; combinés double chance |

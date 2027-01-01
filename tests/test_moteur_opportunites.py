@@ -129,6 +129,14 @@ def test_filtre_leger_deux_conditions_sur_trois():
     assert set(S["leger"]["marches"]) == {"1N", "N2", "total_moins_3.5", "1N&total_moins_4.5"}
 
 
+@pytest.mark.parametrize("q, n, admis", [(0.7150, 72, True), (0.7198, 72, True), (0.78, 78, True), (0.7149, 71, False), (0.7049, 70, False), (0.6949, 69, False)])
+def test_filtre_leger_note_minimum(monkeypatch, q, n, admis):
+    """Patrick, 01/01/2027 : note affichée sous 72 = refusé au filtre léger ; un pari à trois conditions n'est pas concerné."""
+    monkeypatch.setattr(R, "chance", lambda *a: q)
+    assert S["leger"]["note_min"] == 72 and R.note(q) == n and (R.evaluer(_leger(), _champ(), TL)["leger"] is not None) is admis
+    assert R.evaluer(_x(), _champ(), T)["pari"] is not None
+
+
 def test_deux_onglets_le_leger_contient_le_resserre(tmp_path):
     j = tmp_path / "journal.jsonl"; A = {m: _leger(m) for m in ("l", "m")}
     fort = _x("f"); [z.update(buts_marques=2) for z in fort["assemblage"]["equipe_ext"]["matchs"]]; A["f"] = fort

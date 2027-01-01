@@ -262,7 +262,7 @@ function pmMethodeOpp(D) {
   const ordre = n > 1 ? `<p>Les matchs sont rangés <b>par jour et par heure</b>. La note est la chance estimée du pari, sur 100.</p>` : "";
   const tete = `<b class="mp-gros">${n ? `${n} pronostic${n > 1 ? "s" : ""} à venir` : "Aucun pronostic pour l'instant"}</b>`;
   if (leger) return `<div class="mp-verdict${n ? " mp-ok" : ""}">${tete}<p>Ici, le match remplit <b>au moins deux conditions sur trois</b> d'un scénario. Ceux qui remplissent les trois sont aussi dans le filtre resserré.</p>${ordre}` +
-    `<details class="mp-det"><summary>Les paris de cet onglet</summary><ul class="el-regle"><li><b>Trois conditions</b> : tous les paris du filtre resserré.</li><li><b>Deux conditions</b> : ${(leger.marches || []).map(ptE).join(" ; ")}.</li><li>Cote 1,26 à 1,35, un pari par match, enregistré avant le match.</li></ul></details></div>`;
+    `<details class="mp-det"><summary>Les paris de cet onglet</summary><ul class="el-regle"><li><b>Trois conditions</b> : tous les paris du filtre resserré.</li><li><b>Deux conditions</b> : ${(leger.marches || []).map(ptE).join(" ; ")}. La note doit être de ${ptE(leger.note_min)} ou plus.</li><li>Cote 1,26 à 1,35, un pari par match, enregistré avant le match.</li></ul></details></div>`;
   const intro = `<p>Le moteur cherche les matchs qui remplissent l'un de ses ${S.length} scénarios. Matchs à venir analysés : <b>${ptE(D.analyses)}</b>.</p>` +
     ordre +
     `<details class="mp-det"><summary>Les ${S.length} scénarios</summary><ul class="el-regle">` +
