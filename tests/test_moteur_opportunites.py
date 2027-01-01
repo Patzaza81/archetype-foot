@@ -95,6 +95,19 @@ def test_journal_gele_puis_regle(tmp_path):
     assert (pg["bilan"]["tout"]["gagnes"], pg["bilan"]["tout"]["paris"]) == (1, 2) == (pg["scenarios"][0]["gagnes"], pg["scenarios"][0]["paris"])
 
 
+def test_page_classee_du_mieux_note_au_moins_bien_note(tmp_path):
+    """Patrick, 01/01/2027 : le numéro 1 a la plus forte chance, quelle que soit l'heure du match."""
+    def y(mid, v1, ko):
+        x = _x(mid, coup_d_envoi_utc=ko); x["cotes_betpawa"] = {**x["cotes_betpawa"], "1x2": {"1": v1, "N": 3.5, "2": 3.8}}
+        return x
+    j = tmp_path / "journal.jsonl"
+    A = {m: y(m, v, k) for m, v, k in (("tot", 2.1, "2027-01-09T12:00:00Z"), ("tard", 1.7, "2027-01-09T20:00:00Z"), ("milieu", 1.9, "2027-01-09T15:00:00Z"))}
+    V.geler(AVANT, j, A, T, _champ()); L = V.page(AVANT, j, tmp_path / "p.json", T)["a_venir"]
+    assert [(f["match_id"], f["rang"]) for f in L] == [("tard", 1), ("milieu", 2), ("tot", 3)]
+    c = [f["paris"][0]["chance"] for f in L]
+    assert c == sorted(c, reverse=True) and all("rang" not in l["fiche"] for l in V._lire(j))
+
+
 def test_page_branchee_et_servie():
     lire = lambda p: open(os.path.join(RACINE, p), encoding="utf-8").read()
     h = lire("pronostics_opportunites.html"); servis = json.loads(lire("netlify/atelier.json"))

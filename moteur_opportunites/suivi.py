@@ -104,6 +104,8 @@ def page(maintenant: datetime, journal: Path = JOURNAL, sortie: Path = PAGE, S: 
         elif ko > maintenant - timedelta(hours=6):
             en_cours.append(f)
     tri = lambda f: (str(f.get("coup_d_envoi_utc")), f["domicile"])
+    a_venir.sort(key=lambda f: (-f["paris"][0]["chance"], *tri(f)))               # du mieux noté au moins bien noté (Patrick, 01/01/2027)
+    a_venir = [{**f, "rang": i} for i, f in enumerate(a_venir, 1)]
     J = R.bilan_scenarios(paris_scenarios(lignes), S); B = bilan(lignes)
     regles = [p for l in lignes if l["type"] == "resultat" and l["match_id"] in gels for p in l["paris"] if p.get("gagne") is not None]
     if regles:
@@ -114,7 +116,7 @@ def page(maintenant: datetime, journal: Path = JOURNAL, sortie: Path = PAGE, S: 
                           "conditions": [R.phrase(c) for c in s["conditions"]], "recent": s["recent"], "betpawa": s["betpawa"], "honnete": s["honnete"], **J[str(s["id"])]} for s in S["scenarios"]],
            "libelles": {m: MK.libelle(m, "L'équipe qui reçoit", "L'équipe qui se déplace") for m in {s["marche"] for s in S["scenarios"]}},
            "bilan": B,
-           "a_venir": sorted(a_venir, key=tri), "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}
+           "a_venir": a_venir, "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}
     sortie.parent.mkdir(parents=True, exist_ok=True)
     sortie.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     return out
