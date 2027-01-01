@@ -320,7 +320,9 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
             f["etoile"] = True
         elif R.prudence(l["lieu"], P):
             f["prudence"] = True
-        p = {k: f.pop(k) for k in ("pari", "type", "cote", "raison", "histoire", "recents", "niveau", "rang", "moteur", "etoile", "prudence") if k in f}
+        elif l.get("niveau") != 2:
+            f["vert"] = True                                    # même règle que l'étoile, à partir du 11e (Patrick, 01/01/2027)
+        p = {k: f.pop(k) for k in ("pari", "type", "cote", "raison", "histoire", "recents", "niveau", "rang", "moteur", "etoile", "prudence", "vert") if k in f}
         if fiches and fiches[-1]["id"] == f["id"]:
             fiches[-1]["paris"].append(p)
         else:

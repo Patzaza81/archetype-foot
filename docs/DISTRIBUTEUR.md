@@ -21,6 +21,11 @@ match doit avoir la même configuration et structure que dans les moteurs. » R�
 - **Étoile en or** (Patrick, 01/01/2027 ; `regle.etoiles`) : les 10 meilleurs de chaque jour, jamais un pari orange ; d'abord le plus de 1,5 buts de Catégories, puis le
   mieux prouvé chez la moins favorable des deux équipes. Mesure : 156 sur 188 (83,0 %), ni étoile ni orange 144 sur 179 (80,4 %) ; écart faible, ordre choisi sur ces
   mêmes paris : à suivre. Script `etudes/distributeur_2026_12/etoiles_prudence.py`. Étoile et prudence se recalculent depuis le journal gelé (`lieu`).
+- **Point vert** (Patrick, 01/01/2027) : même règle que l'étoile, à partir du 11e du jour ; donc tout pari qui n'est ni étoilé ni orange. **Onglets** de la page : Tout,
+  Top 10 (étoile), Réguliers (vert), Prudence (orange) ; un onglet ne montre que les paris de son symbole.
+- **Limite connue des trois symboles** : sur 23 669 paris rejoués des anciennes saisons (2005-2025, sans Selector), le passage au même lieu ne sépare pas les paris : orange 76 %,
+  50-60 % 74 %, 60-70 % 75 %, 70-80 % 74 %, 80-90 % 74 %. Seule exception trouvée : victoire à domicile d'Élites sous 1,26 (1 287/1 499, 86 %). Patrick informé, symboles
+  gardés sur sa décision ; à juger sur les vrais résultats, symbole par symbole.
 - Le 1er passage a retiré les matchs à venir de la seconde liste ; ses résultats passés restent comptés à part.
 
 ## Liste du 01/01/2027 (Patrick) : les dix marchés, en vigueur (le choix d'un seul pari par match et la seconde liste ne le sont plus)
