@@ -37,8 +37,9 @@ def _cle(f: dict[str, Any]) -> str:
 
 
 def vue_legere(lignes: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Le journal vu par l'onglet « Filtre léger » : ses paris à la place de ceux du filtre resserré (jamais les deux sur un même match)."""
-    return [{**l, "paris": l.get("leger") or []} if l["type"] == "resultat" else {**l, "fiche": {**l["fiche"], "paris": l["fiche"].get("leger") or []}}
+    """Le journal vu par l'onglet « Filtre léger » : deux conditions sur trois AU MOINS. Un pari qui remplit les trois est donc dans les deux onglets
+    (Patrick, 01/01/2027) ; `leger` n'est gelé que pour les matchs sans pari au filtre resserré."""
+    return [{**l, "paris": l.get("leger") or l["paris"]} if l["type"] == "resultat" else {**l, "fiche": {**l["fiche"], "paris": l["fiche"].get("leger") or l["fiche"]["paris"]}}
             for l in lignes]
 
 

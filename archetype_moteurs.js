@@ -261,8 +261,8 @@ function pmMethodeOpp(D) {
   const n = (D.a_venir || []).length, S = D.scenarios || [], leger = PM_VUE === "leger" && D.leger;
   const ordre = n > 1 ? `<p>Les matchs sont rangés <b>par jour et par heure</b>. La note est la chance estimée du pari, sur 100.</p>` : "";
   const tete = `<b class="mp-gros">${n ? `${n} pronostic${n > 1 ? "s" : ""} à venir` : "Aucun pronostic pour l'instant"}</b>`;
-  if (leger) return `<div class="mp-verdict${n ? " mp-ok" : ""}">${tete}<p>Ici, le match remplit <b>deux conditions sur trois</b> d'un scénario. Il y a plus de choix qu'au filtre resserré. Un match n'est jamais dans les deux onglets.</p>${ordre}` +
-    `<details class="mp-det"><summary>Les paris de cet onglet</summary><ul class="el-regle">${(leger.marches || []).map((m) => `<li>${ptE(m)}</li>`).join("")}<li>Cote 1,26 à 1,35, un pari par match, enregistré avant le match.</li></ul></details></div>`;
+  if (leger) return `<div class="mp-verdict${n ? " mp-ok" : ""}">${tete}<p>Ici, le match remplit <b>au moins deux conditions sur trois</b> d'un scénario. Ceux qui remplissent les trois sont aussi dans le filtre resserré.</p>${ordre}` +
+    `<details class="mp-det"><summary>Les paris de cet onglet</summary><ul class="el-regle"><li><b>Trois conditions</b> : tous les paris du filtre resserré.</li><li><b>Deux conditions</b> : ${(leger.marches || []).map(ptE).join(" ; ")}.</li><li>Cote 1,26 à 1,35, un pari par match, enregistré avant le match.</li></ul></details></div>`;
   const intro = `<p>Le moteur cherche les matchs qui remplissent l'un de ses ${S.length} scénarios. Matchs à venir analysés : <b>${ptE(D.analyses)}</b>.</p>` +
     ordre +
     `<details class="mp-det"><summary>Les ${S.length} scénarios</summary><ul class="el-regle">` +
@@ -275,7 +275,7 @@ function pmChiffresOpp(D) {
   const reel = T.paris ? ptTable("Résultats réels", `Pronostics enregistrés avant le match, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}). Attendus : ce que les cotes promettaient.`,
     ["Gagnés", "Attendus", "Réussite", "Cote moyenne"], [`<tr class="el-fort"><td>${ptE(T.gagnes)} / ${ptE(T.paris)}</td><td>${fr(T.attendus, 1)}</td><td>${ptPct(T.reussite, 1)}</td><td>${fr(T.cote_moyenne)}</td></tr>`])
     : `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels</div><div class="om-info">Aucun match terminé pour l'instant.</div></div>`;
-  if (PM_VUE === "leger" && D.leger) return reel + ptTable("Étude du filtre léger", "Matchs à deux conditions sur trois. Les quatre paris ont été choisis sur ces mêmes matchs : le vrai taux peut être un peu plus bas.", ["Période", "Gagnés"],
+  if (PM_VUE === "leger" && D.leger) return reel + ptTable("Étude du filtre léger", "Matchs à deux ou trois conditions. Les paris ont été choisis sur ces mêmes matchs : le vrai taux peut être un peu plus bas.", ["Période", "Gagnés"],
     [["Saisons 2005 à 2026", D.etude], ["Depuis 2019", D.recent], ["BetPawa, fin 2026", D.betpawa]].map(([t, g]) => `<tr><td style="text-align:left">${t}</td><td>${pc(g || [])}</td></tr>`));
   return reel + ptTable("Scénario par scénario", "Attendu : scénarios choisis avec les saisons d'avant, joués sur la suivante (2013-2026). Étude : 2019-2026. Réel : depuis le lancement du moteur.", ["N°", "Pari", "Attendu", "Étude", "Réel"],
     (D.scenarios || []).map((s) => `<tr><td>${ptE(s.id)}</td><td style="text-align:left">${ptE(s.libelle)}</td><td>${pc(s.honnete)}</td><td>${pc(s.recent)}</td><td>${s.paris ? pc([s.gagnes, s.paris]) : "—"}</td></tr>`));
