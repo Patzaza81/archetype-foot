@@ -265,8 +265,8 @@ function pmChiffresOpp(D) {
   const reel = T.paris ? ptTable("Résultats réels", `Pronostics enregistrés avant le match, matchs terminés (${ptE(ptJourLong(T.du))} → ${ptE(ptJourLong(T.au))}). Attendus : ce que les cotes promettaient.`,
     ["Gagnés", "Attendus", "Réussite", "Cote moyenne"], [`<tr class="el-fort"><td>${ptE(T.gagnes)} / ${ptE(T.paris)}</td><td>${fr(T.attendus, 1)}</td><td>${ptPct(T.reussite, 1)}</td><td>${fr(T.cote_moyenne)}</td></tr>`])
     : `<div class="om-bloc"><div class="om-bloc-titre">Résultats réels</div><div class="om-info">Aucun match terminé pour l'instant.</div></div>`;
-  return reel + ptTable("Scénario par scénario", "Étude : matchs de 2019 à 2026, puis matchs BetPawa de fin 2026. Réel : depuis le lancement du moteur.", ["N°", "Pari", "2019-2026", "BetPawa 2026", "Réel"],
-    (D.scenarios || []).map((s) => `<tr><td>${ptE(s.id)}</td><td style="text-align:left">${ptE(s.libelle)}</td><td>${pc(s.recent)}</td><td>${pc(s.betpawa)}</td><td>${s.paris ? pc([s.gagnes, s.paris]) : "—"}</td></tr>`));
+  return reel + ptTable("Scénario par scénario", "Attendu : scénarios choisis avec les saisons d'avant, joués sur la suivante (2013-2026). Étude : 2019-2026. Réel : depuis le lancement du moteur.", ["N°", "Pari", "Attendu", "Étude", "Réel"],
+    (D.scenarios || []).map((s) => `<tr><td>${ptE(s.id)}</td><td style="text-align:left">${ptE(s.libelle)}</td><td>${pc(s.honnete)}</td><td>${pc(s.recent)}</td><td>${s.paris ? pc([s.gagnes, s.paris]) : "—"}</td></tr>`));
 }
 function pmChiffres(d) {
   const B = d.bilan || {}, T = B.tout || {}, PS = B.par_source || {};

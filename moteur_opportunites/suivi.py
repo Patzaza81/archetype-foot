@@ -111,7 +111,7 @@ def page(maintenant: datetime, journal: Path = JOURNAL, sortie: Path = PAGE, S: 
     out = {"genere_le": maintenant.isoformat(timespec="seconds"), "version": S["version"], "matchs_historiques": S["matchs_historiques"],
            "analyses": sum((_ko(l["fiche"].get("coup_d_envoi_utc")) or maintenant) > maintenant for l in tous.values()),
            "scenarios": [{"id": s["id"], "libelle": MK.libelle(s["marche"], "L'équipe qui reçoit", "L'équipe qui se déplace"), "cote": [s["cote_de"], s["cote_a"]],
-                          "conditions": [R.phrase(c) for c in s["conditions"]], "recent": s["recent"], "betpawa": s["betpawa"], **J[str(s["id"])]} for s in S["scenarios"]],
+                          "conditions": [R.phrase(c) for c in s["conditions"]], "recent": s["recent"], "betpawa": s["betpawa"], "honnete": s["honnete"], **J[str(s["id"])]} for s in S["scenarios"]],
            "libelles": {m: MK.libelle(m, "L'équipe qui reçoit", "L'équipe qui se déplace") for m in {s["marche"] for s in S["scenarios"]}},
            "bilan": B,
            "a_venir": sorted(a_venir, key=tri), "en_cours": sorted(en_cours, key=tri), "reglees": sorted(reglees, key=tri, reverse=True)}

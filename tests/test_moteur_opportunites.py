@@ -1,4 +1,4 @@
-"""Moteur Opportunités (Patrick, 01/01/2027) : moteur autonome, les huit scénarios de l'étude, journal gelé."""
+"""Moteur Opportunités (Patrick, 01/01/2027) : moteur autonome, les sept scénarios validés, journal gelé."""
 import json
 import os
 from datetime import datetime, timezone
@@ -12,7 +12,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = R.charger()
 AVANT, APRES = datetime(2027, 1, 9, 8, tzinfo=timezone.utc), datetime(2027, 1, 10, 8, tzinfo=timezone.utc)
 T = {**S, "scenarios": [{"id": 1, "marche": "1N", "cote_de": 1.26, "cote_a": 1.36, "conditions": [["h_vM", ">", 1.5], ["p2", "<=", 0.35]],
-                         "avant": [80, 100], "recent": [78, 100], "betpawa": [8, 10]}]}
+                         "avant": [80, 100], "recent": [78, 100], "betpawa": [8, 10], "honnete": [75, 100]}]}
 
 
 def _matchs(dom, n=8, m=2, e=1):          # une équipe : n matchs, un sur deux à domicile
@@ -58,14 +58,23 @@ def test_bande_de_cote_du_scenario(cote, pris):
     assert (e["pari"] is not None) is pris and len(e["scenarios"]) == int(pris)
 
 
-def test_les_huit_scenarios_de_l_etude():
-    """Ceux montrés à Patrick le 01/01/2027, avec leurs chiffres : rien d'ajouté."""
-    assert [(s["marche"], s["cote_de"], s["cote_a"], s["betpawa"]) for s in S["scenarios"]] == [
-        ("1N", 1.26, 1.36, [26, 32]), ("total_moins_3.5", 1.26, 1.36, [23, 25]), ("dom_moins_2.5", 1.26, 1.36, [29, 32]), ("12", 1.26, 1.36, [50, 57]),
-        ("N2", 1.26, 1.36, [44, 55]), ("ext_moins_1.5", 1.36, 1.5, [48, 62]), ("1", 1.36, 1.5, [58, 76]), ("N2", 1.5, 1.8, [17, 20])]
+def test_les_sept_scenarios_valides():
+    """Ceux validés par Patrick le 01/01/2027 au soir, avec leurs chiffres : rien d'ajouté."""
+    assert all((s["cote_de"], s["cote_a"]) == (1.26, 1.36) for s in S["scenarios"])
+    assert [(s["marche"], s["honnete"]) for s in S["scenarios"]] == [
+        ("1N", [361, 486]), ("total_moins_3.5", [377, 482]), ("dom_moins_2.5", [374, 512]), ("12", [507, 683]), ("N2", [510, 668]),
+        ("1N&total_moins_4.5", [315, 407]), ("1N&total_plus_1.5", [258, 336])]
     f = R.mesures(_x(), _champ(), S)[0]
     for s in S["scenarios"]:
         assert s["marche"] in S["chances"]["marches"] and all(c[0] in f and "{" not in R.phrase(c, "Rec", "Dep", f) for c in s["conditions"])
+
+
+@pytest.mark.parametrize("c, parts, attendu", [
+    (1.30, {"1|moins": 2.0, "N|moins": 3.7}, 1.30), (1.35, {"1|moins": 2.1, "N|moins": 3.8}, 1.35), (1.30, {}, 1.30),      # cohérent, ou non vérifiable mais plausible
+    (1.30, {"1|moins": 3.0, "N|moins": 4.5}, None), (1.30, {"1|moins": 1.5, "N|moins": 3.0}, None), (1.60, {}, None), (1.05, {}, None)])
+def test_cote_d_un_combine_verifiee(c, parts, attendu):
+    x = {"cotes_betpawa": {"dc_total_4.5": {"1N|moins": c}, **({"1x2_total_4.5": parts} if parts else {})}}
+    assert R.cote_sure(x, S["scenarios"][5], 0.72) == attendu
 
 
 def test_moteur_autonome():

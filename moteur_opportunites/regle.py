@@ -1,6 +1,6 @@
 """Moteur Opportunités (Patrick, 01/01/2027) : moteur AUTONOME, les scénarios de l'étude du 01/01/2027 et rien d'autre.
 
-Huit scénarios FIGÉS (`scenarios.json`) : des conditions sur les cotes et les deux équipes, un marché, une bande de cote. Aucun pari, aucune sélection
+Sept scénarios FIGÉS (`scenarios.json`) : des conditions sur les cotes et les deux équipes, un marché, une bande de cote. Aucun pari, aucune sélection
 ni aucune donnée d'un autre moteur n'est lu. Un pari par match : la plus forte chance, calculée sur les cotes BetPawa du match sans leur marge
 (`chances.json`). Hors tickets. Voir docs/MOTEUR_OPPORTUNITES.md."""
 from __future__ import annotations
@@ -19,7 +19,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 SOURCE = "Opportunités"
 TROP_PEU = "Trop peu de matchs joués par les deux équipes ou dans le championnat"
 PAS_DE_COTE = "Cotes BetPawa manquantes"
-AUCUN = "Aucun des huit scénarios n'est rempli"
+AUCUN = "Aucun des sept scénarios n'est rempli"
 
 
 def charger() -> dict[str, Any]:
@@ -155,6 +155,18 @@ def rempli(s: dict[str, Any], f: dict[str, float]) -> bool:
     return all(f[v] <= k if sens == "<=" else f[v] > k for v, sens, k in s["conditions"])
 
 
+def cote_sure(x: dict[str, Any], s: dict[str, Any], q: float) -> float | None:
+    """Cote BetPawa du pari. Pour un combiné, le relevé est parfois celui d'une autre ligne : il doit être cohérent avec les cotes « 1 et total » et
+    « nul et total » du match (à 10 % près) ; si elles manquent, cote x chance doit rester dans la plage vue sur les relevés vérifiés (`plage_cote`)."""
+    c = cote(x, s["marche"])
+    if c is None or "&" not in s["marche"]:
+        return c
+    dc, t = s["marche"].split("&"); _, sens, ligne = t.split("_")
+    k = (x["cotes_betpawa"].get(f"1x2_total_{ligne}") or {}); P = [k.get(f"{i}|{sens}") for i in dc]
+    ok = 0.9 <= c * sum(1 / v for v in P) <= 1.1 if all(P) else s["plage_cote"][0] <= c * q <= s["plage_cote"][1]
+    return c if ok else None
+
+
 def explication(s: dict[str, Any], q: float, c: float, x: dict[str, Any], f: dict[str, float], lieu: dict[str, Any]) -> list[str]:
     dom, ext = x["domicile"], x["exterieur"]; d, e = lieu["dom"], lieu["ext"]; pc = lambda g: f"{g[0]} fois sur {g[1]}"
     return [f"Scénario {s['id']} : " + " ; ".join(phrase(k, dom, ext, f) for k in s["conditions"]) + ".",
@@ -170,11 +182,11 @@ def evaluer(x: dict[str, Any], C: dict[str, Any], S: dict[str, Any]) -> dict[str
         return {"pari": None, "autres": [], "scenarios": [], "raison": raison}
     R = []
     for s in S["scenarios"]:
-        m = s["marche"]; c = cote(x, m)
+        m = s["marche"]; q = chance(S, m, f); c = cote_sure(x, s, q)
         if c is None or not s["cote_de"] - 1e-9 <= c < s["cote_a"] - 1e-9 or not rempli(s, f):
             continue
         G = lambda eq, dom: [z for z in x["assemblage"][eq]["matchs"] if z["date"] < x["date"] and bool(z.get("domicile")) == dom and z.get("buts_marques") is not None]
-        q = chance(S, m, f); lieu = MK.au_meme_lieu(m, G("equipe_dom", True), G("equipe_ext", False))
+        lieu = MK.au_meme_lieu(m, G("equipe_dom", True), G("equipe_ext", False))
         R.append({"marche": m, "libelle": MK.libelle(m, x["domicile"], x["exterieur"]), "famille": MK.famille(m), "cote": c, "source": SOURCE,
                   "scenario_id": s["id"], "chance": round(q, 4), "explication": explication(s, q, c, x, f, lieu)})
     R.sort(key=lambda p: (-p["chance"], p["scenario_id"]))
