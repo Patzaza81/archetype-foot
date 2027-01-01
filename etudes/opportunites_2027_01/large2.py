@@ -25,6 +25,6 @@ for q in S:
         i=np.where(w)[0];L.append(pd.DataFrame(dict(i=i,m=m,nc=nc[i],p=PP[i],c=CC[i],y=YY[i],s=(s[i] if D is F else 2026))))
 LF=pd.concat(LF);LB=pd.concat(LB);print('matchs betpawa',len(B),B.d.nunique() if 'd' in B else '')
 
+
 for nom,L in(('hist 2005-25',LF),('2019+',LF[LF.s>=2019]),('betpawa',LB)):
-    st=set(L[L.nc==3].i) if nom=='betpawa' else set(L[L.nc==3].i)
-    z=L[(L.nc==2)&L.m.isin(['X1','X2','-3.5','X1-4.5'])&~L.i.isin(st)].sort_values('p').drop_duplicates('i',keep='last');print(nom,len(z),int(z.y.sum()),round(z.y.mean(),3),round(z.p.mean(),3),round(z.c.mean(),3))
+    f=L[L.nc==3].sort_values('p').drop_duplicates('i',keep='last');z=L[(L.nc==2)&L.m.isin(['X1','X2','-3.5','X1-4.5'])&~L.i.isin(set(f.i))].sort_values('p').drop_duplicates('i',keep='last');u=pd.concat([f,z]);print(nom,int(u.y.sum()),len(u),round(u.y.mean(),4))

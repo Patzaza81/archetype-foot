@@ -129,15 +129,15 @@ def test_filtre_leger_deux_conditions_sur_trois():
     assert set(S["leger"]["marches"]) == {"1N", "N2", "total_moins_3.5", "1N&total_moins_4.5"}
 
 
-def test_deux_onglets_listes_et_bilans_separes(tmp_path):
+def test_deux_onglets_le_leger_contient_le_resserre(tmp_path):
     j = tmp_path / "journal.jsonl"; A = {m: _leger(m) for m in ("l", "m")}
     fort = _x("f"); [z.update(buts_marques=2) for z in fort["assemblage"]["equipe_ext"]["matchs"]]; A["f"] = fort
     V.geler(AVANT, j, A, TL, _champ()); assert V.geler(AVANT, j, A, TL, _champ()) == 0
     p = V.page(AVANT, j, tmp_path / "p.json", TL); ids = lambda L: [f["match_id"] for f in L]
-    assert ids(p["a_venir"]) == ["f"] and sorted(ids(p["leger"]["a_venir"])) == ["l", "m"] and all("leger" not in f for f in p["a_venir"] + p["leger"]["a_venir"])
+    assert ids(p["a_venir"]) == ["f"] and sorted(ids(p["leger"]["a_venir"])) == ["f", "l", "m"] and all("leger" not in f for f in p["a_venir"] + p["leger"]["a_venir"])
     V.resultats(j, {"l": (1, 0), "m": (0, 1), "f": (2, 0)}); p = V.page(APRES, j, tmp_path / "p.json", TL); t = lambda b: (b["tout"]["gagnes"], b["tout"]["paris"])
-    assert t(p["bilan"]) == (1, 1) == (p["scenarios"][0]["gagnes"], p["scenarios"][0]["paris"]) and t(p["leger"]["bilan"]) == (1, 2)
-    assert {f["match_id"]: f["paris"][0]["resultat"] for f in p["leger"]["reglees"]} == {"l": "WIN", "m": "LOSS"}
+    assert t(p["bilan"]) == (1, 1) == (p["scenarios"][0]["gagnes"], p["scenarios"][0]["paris"]) and t(p["leger"]["bilan"]) == (2, 3)
+    assert {f["match_id"]: f["paris"][0]["resultat"] for f in p["leger"]["reglees"]} == {"f": "WIN", "l": "WIN", "m": "LOSS"}
 
 
 def test_page_branchee_et_servie():
