@@ -72,6 +72,7 @@
   }
   /* ───── moteurs : les pages d'origine, au choix ───── */
   var MOTEURS = [
+    ["classement_moteurs.html", "Classement des moteurs", "Les vrais résultats de chaque moteur, du meilleur au moins bon."],
     ["pronostics_verif.html", "Analyse Verdict", "Chaque pari vérifié sur les résultats réels des deux équipes."],
     ["pronostics_elites.html", "Élites", "Les matchs les plus sûrs, marché par marché."],
     ["pronostics_sigma.html", "Sigma", "Des règles testées sur plusieurs saisons."],
