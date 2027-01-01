@@ -148,7 +148,7 @@ function pmChips(f, fin) {
 }
 function pmCle(f) {              // la phrase clé visible sans déplier : ce que disent les deux équipes à leur lieu
   const p = (f.paris || [])[0]; if (!p) return "";
-  if (p.explication) return `<div class="pt-cle">${f.rang ? `<b>N° ${ptE(f.rang)}</b> · ` : ""}${ptE(p.explication[2])}</div>`;
+  if (p.explication) return `<div class="pt-cle">${PM_PAGE_OPP ? `<b>Note : ${ptE(Math.round(100 * p.chance))} sur 100</b>` : ptE(p.explication[2])}</div>`;
   const d = (p.meme_lieu || {}).dom || {}, x = (p.meme_lieu || {}).ext || {};
   return `<div class="pt-cle">Gagné ${ptE(d.passe)} fois sur ${ptE(d.joues)} chez ${ptE(f.domicile)} à domicile et ${ptE(x.passe)} fois sur ${ptE(x.joues)} chez ${ptE(f.exterieur)} à l'extérieur.</div>`;
 }
@@ -255,7 +255,7 @@ function pmChiffresEcart(D) {
 function pmMethodeOpp(D) {
   const n = (D.a_venir || []).length, S = D.scenarios || [];
   const intro = `<p>Le moteur cherche les matchs qui remplissent l'un de ses ${S.length} scénarios. Matchs à venir analysés : <b>${ptE(D.analyses)}</b>.</p>` +
-    (n > 1 ? `<p>Les pronostics sont classés <b>du mieux noté au moins bien noté</b>. La note est la chance estimée du pari, sur 100.</p>` : "") +
+    (n > 1 ? `<p>Les matchs sont rangés <b>par jour et par heure</b>. La note est la chance estimée du pari, sur 100.</p>` : "") +
     `<details class="mp-det"><summary>Les ${S.length} scénarios</summary><ul class="el-regle">` +
     S.map((s) => `<li><b>${ptE(s.id)}. ${ptE(s.libelle)}</b>, cote ${fr(s.cote[0])} à ${fr(s.cote[1] - 0.01)}. ${(s.conditions || []).map(ptE).join(" ; ")}.</li>`).join("") +
     `<li><b>Un pari par match</b> : celui qui a le plus de chances de passer, d'après les cotes sans leur marge. Il est enregistré avant le match.</li></ul></details>`;
