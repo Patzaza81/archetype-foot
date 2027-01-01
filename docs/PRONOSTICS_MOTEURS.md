@@ -79,3 +79,7 @@ LIMITE : la règle a été choisie en regardant ces mêmes résultats ; seul le 
 `tests/test_filtre_marches.py` : statuts, retour d'un marché écarté, statut gelé, tickets.
 `tests/test_moteur_moteurs.py` : codes de marché reconnus et inconnus, règlement, choix de la meilleure source (seuils), pronostics retenus et
 écartés (majorité au même lieu, moins de 4 matchs, cote sous 1,26, autre source que la meilleure).
+
+## Affichage (01/01/2027)
+
+En haut de la page : une carte avec icône par source (`pmMoteurs`), chiffres lus dans `data/moteurs/pronostics.json` ; « Trop peu de paris pour juger » sous 10 paris. La procédure s'affiche en étapes avec icônes. Aucun calcul ni moteur modifié.

@@ -195,21 +195,59 @@ function pmListe(id, liste, vide) {
   if (liste && liste.length) liste.forEach((f) => el.appendChild(pmCarte(f)));
   else el.innerHTML = `<p class="om-vide">${ptE(vide)}</p>`;
 }
+// ---------- Cartes « Nos moteurs » (affichage seul : chiffres lus dans pronostics.json) ----------
+const PM_SVG = {
+  absent: '<circle cx="10" cy="8" r="4"/><path d="M3 20c.8-4 3.5-6 7-6s6.2 2 7 6"/><path d="M17 8h5"/>',
+  lieu: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',
+  etoile: '<path class="plein" d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.6l-5.6 3.2 1.3-6.2L3 9.3l6.3-.7z"/>',
+  sigma: '<path d="M17.5 5h-11l6 7-6 7h11"/>',
+  verdict: '<path d="M12 3l7.5 3v5.5c0 5-3.3 8-7.5 9.5-4.2-1.5-7.5-4.5-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  categories: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  couronne: '<path d="M4 17l-1-9 5 3.5L12 5l4 6.5L21 8l-1 9z"/><path d="M5 20.5h14"/>',
+  filtre: '<path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/>',
+};
+const PM_MOTEURS = {   // nom de la source dans les données -> nom court, icône, deux couleurs
+  "Selector": ["Selector", "etoile", "#0A4A46", "#12857C"],
+  "Sigma": ["Sigma", "sigma", "#5B3A99", "#8F66D6"],
+  "Analyse Verdict – verdict TIENT": ["Analyse Verdict", "verdict", "#1F6E33", "#37A855"],
+  "Analyse Verdict – onglet Catégories": ["Catégories", "categories", "#1F5FA8", "#3F8CE0"],
+  "Élites": ["Élites", "couronne", "#8E6C1A", "#D2A534"],
+  "Pat sélection – Robustes": ["Pat sélection", "filtre", "#A44A17", "#E67A35"],
+};
+const pmIcone = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${PM_SVG[k]}</svg>`;
+function pmMoteurs(d) {
+  const el = document.getElementById("pt-moteurs"); if (!el) return;
+  const PS = (d.bilan || {}).par_source || {}, T = (d.bilan || {}).tout || {}, spec = d.specialites || [];
+  const noms = [...new Set([...Object.keys(PM_MOTEURS), ...spec.map((s) => s.source)])].filter((k) => PS[k] || spec.some((s) => s.source === k));
+  if (!noms.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<h2 class="om-titre">Nos moteurs</h2>` +
+    (T.paris ? `<p class="om-mot-periode">Résultats réels de la page, du ${ptE(ptJourLong(T.du))} au ${ptE(ptJourLong(T.au))}.</p>` : "") +
+    `<div class="om-mot">` + noms.map((k) => {
+      const [nom, ico, c1, c2] = PM_MOTEURS[k] || [k, "categories", "#55606E", "#7E8A99"];
+      const b = PS[k] || {}, n = b.paris || 0, L = spec.filter((s) => s.source === k).sort((x, y) => y.borne - x.borne);
+      return `<article class="om-mot-carte" style="--c1:${c1};--c2:${c2}"><div class="om-mot-ico">${pmIcone(ico)}</div><h3>${ptE(nom)}</h3>` +
+        `<div class="om-mot-pct">${n ? ptPct(b.reussite) : "—"}</div><div class="om-mot-info">${n ? `${ptE(b.gagnes)} gagné${b.gagnes > 1 ? "s" : ""} sur ${ptE(n)}` : "Pas encore de pari réglé"}</div>` +
+        `<div class="om-mot-jauge"><i style="width:${n ? Math.round(b.reussite * 100) : 0}%"></i></div>` +
+        (n && n < 10 ? `<div class="om-mot-peu">Trop peu de paris pour juger</div>` : "") +
+        (L.length ? `<div class="om-mot-fort"><b>Point fort</b>${ptE(L[0].libelle)}</div><div class="om-mot-info">Meilleur sur ${L.length} marché${L.length > 1 ? "s" : ""}</div>` : "") +
+        `</article>`;
+    }).join("") + `</div>`;
+}
 function pmMethode(d) {
   const P = d.parametres || {}, S = d.seuil || {}, n = pmFiltre(d.a_venir).length;
   const sur = (a, b) => `${ptE(a)} sur ${ptE(b)}`;
   const intro = `<p>Chaque moteur et chaque onglet d'ARCHETYPE a des marchés où il excelle. La page prend leurs pronostics, les vérifie match par match ` +
     `comme pour vos tickets, et ne garde que <b>les plus fiables</b> : un pari par match, avec sa justification.</p>` +
-    `<details class="mp-det"><summary>La procédure, étape par étape</summary><ul class="el-regle">` +
-    `<li><b>1. Le meilleur moteur du marché</b> : pour chaque marché, le moteur ou l'onglet le plus sûr sur ses paris gelés avant le match (matchs terminés), s'il en gagne plus de ${ptPct(P.reussite_min)}. Seuls ses pronostics sont pris.</li>` +
-    `<li><b>2. Règles d'ARCHETYPE</b> : un moins de 3,5 buts doit passer le filtre de l'onglet Robustes ; une double chance X1 ou X2 (et les combinés X1) demande +1,0 point par match d'avance au classement.</li>` +
-    `<li><b>3. Au même lieu</b> : le pari est rejoué sur les matchs de la saison de l'équipe qui reçoit à domicile et de celle qui se déplace à l'extérieur (${ptE(P.n_min_lieu)} matchs au moins chacune) ; il doit avoir gagné dans la majorité des matchs de <b>chaque</b> équipe.</li>` +
-    `<li><b>4. Absents</b> : blessés et suspendus lus sur FotMob, sur la carte de chaque match.</li>` +
-    `<li><b>5. Les plus fiables seulement</b> : c'est l'équipe la moins favorable qui classe le pari. Il doit avoir gagné dans au moins ${ptPct(S.seuil)} de ses matchs. ` +
-    (S.paris ? `Ce seuil est appris sur les vrais paris gelés de la procédure : au-dessus, ${sur(S.gagnes, S.paris)} ont gagné (${ptPct(S.reussite, 1)}, ${ptE(S.matchs)} matchs) contre ${ptPct(S.tous_reussite, 1)} pour tous (${sur(S.tous_gagnes, S.tous_paris)}), du ${ptE(ptJourLong(S.du))} au ${ptE(ptJourLong(S.au))}.` : "") + `</li>` +
-    `<li><b>Plus de 1,5 buts</b> : celui de l'onglet Catégories, pris tel quel (cote 1,24 ou plus), prioritaire sur son match.</li>` +
-    `<li><b>Marchés écartés</b> : plus de 2,5 buts, les deux équipes marquent, pas de match nul, handicaps (seuls ou combinés).</li>` +
-    `<li><b>Cote</b> : cote BetPawa ${fr(P.cote_min)} ou plus, figée avant le match.</li></ul></details>`;
+    `<details class="mp-det"><summary>La procédure, étape par étape</summary><ol class="om-etapes">` +
+    [["etoile", "Le meilleur moteur", `Pour chaque marché, le plus sûr, s'il gagne plus de ${ptPct(P.reussite_min)}.`],
+     ["verdict", "Les règles", "Moins de 3,5 buts : filtre Robustes. X1 ou X2 : +1,0 point par match d'avance au classement."],
+     ["lieu", "Au même lieu", `Le pari doit avoir gagné le plus souvent chez les deux équipes (${ptE(P.n_min_lieu)} matchs au moins).`],
+     ["absent", "Les absents", "Blessés et suspendus lus sur FotMob, sur chaque carte."],
+     ["filtre", "Les plus fiables", `L'équipe la moins favorable doit passer au moins ${ptPct(S.seuil)}.` +
+       (S.paris ? ` Au-dessus : ${sur(S.gagnes, S.paris)} gagnés (${ptPct(S.reussite, 1)}, ${ptE(S.matchs)} matchs) contre ${ptPct(S.tous_reussite, 1)} pour tous (${sur(S.tous_gagnes, S.tous_paris)}), du ${ptE(ptJourLong(S.du))} au ${ptE(ptJourLong(S.au))}.` : "")],
+     ["couronne", "Plus de 1,5 buts", "Celui de Catégories, pris tel quel (cote 1,24 ou plus), prioritaire."]]
+      .map(([i, t, x]) => `<li><span class="om-etape-ico">${pmIcone(i)}</span><span><b>${t}</b>${x}</span></li>`).join("") +
+    `</ol><p><b>Marchés écartés</b> : plus de 2,5 buts, les deux équipes marquent, pas de match nul, handicaps. <b>Cote</b> : ${fr(P.cote_min)} ou plus, figée avant le match.</p></details>`;
   return n ? `<div class="mp-verdict mp-ok"><b class="mp-gros">${n} pronostic${n > 1 ? "s" : ""} à venir</b>${intro}</div>` : `<div class="mp-verdict"><b class="mp-gros">Aucun pronostic pour l'instant</b>${intro}</div>`;
 }
 function pmMethodeScenarios(D) {
@@ -313,6 +351,7 @@ function pmRendu() {
     return;
   }
   const conf = PM_FAMILLE === PM_CONFIRMES;
+  pmMoteurs(d);
   document.getElementById("pt-verdict").innerHTML = conf ? pmMethodeConfirmes(d) : pmMethode(d);
   pmListe("pt-avenir", pmFiltre(d.a_venir), "Aucun pronostic à venir pour cet onglet.");
   pmListe("pt-encours", pmFiltre(d.en_cours), "Aucun match en cours.");

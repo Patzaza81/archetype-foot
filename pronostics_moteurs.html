@@ -51,6 +51,7 @@
     <section id="adm-une" aria-label="Les deux équipes marquent, à la une"></section>
     <div class="om-intro"><span class="om-intro-ico" aria-hidden="true">M</span><p>Le meilleur de chaque moteur d'ARCHETYPE : sur chaque marché, la source qui gagne le plus de paris en réel, ses pronostics seulement, vérifiés par les règles d'ARCHETYPE et sur les matchs des deux équipes à leur lieu. Un pari par match, avec sa justification. Cotes BetPawa de 1,26 ou plus.</p></div>
   </div>
+  <section id="pt-moteurs" class="ax-conteneur-moteurs"></section>
   <p id="maj" class="ax-maj" role="status" aria-live="polite">Chargement…</p>
   <section id="pt-onglets"></section>
   <section id="pt-verdict"></section>
@@ -199,6 +200,29 @@
 .pt-detail .om-table{display:block;overflow-x:auto}
 .pt-cat{border-color:#B3541E;color:#B3541E}.pt-cat.om-onglet-actif{background:#B3541E;border-color:#B3541E;color:#fff}
 .el-regle{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45}
+/* Cartes « Nos moteurs » et étapes de la procédure */
+.om-mot-periode{margin:0 4px 10px;font-size:13px;opacity:.7}
+.om-mot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:720px){.om-mot{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.om-mot-carte{background:#fff;color:#17141B;border-radius:22px;padding:16px 10px;text-align:center;box-shadow:0 6px 20px rgba(15,42,40,.07)}
+.om-mot-ico{width:68px;height:68px;margin:0 auto;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,var(--c2),var(--c1))}
+.om-mot-ico svg,.om-etape-ico svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.om-mot-ico .plein,.om-etape-ico .plein{fill:#fff;stroke:none}
+.om-mot-carte h3{margin:10px 0 2px;font-size:15px}
+.om-mot-pct{font-size:30px;font-weight:800;color:var(--c1)}
+.om-mot-info{font-size:12px;color:#5B6763}
+.om-mot-peu{font-size:11px;font-weight:700;color:#8A5A12}
+.om-mot-jauge{height:6px;margin:8px 0;border-radius:9px;background:rgba(128,128,128,.18);overflow:hidden}
+.om-mot-jauge i{display:block;height:100%;background:var(--c2)}
+.om-mot-fort{margin:8px 0 6px;font-size:12px;line-height:1.35}
+.om-mot-fort b{display:block;font-size:11px;text-transform:uppercase;color:var(--c1)}
+.om-etapes{list-style:none;margin:10px 0;padding:0}
+.om-etapes li{display:flex;gap:12px;align-items:center;margin:10px 0;font-weight:400}
+.om-etapes li b{display:block;font-size:13.5px}
+.om-etape-ico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#12857C,#0A4A46)}
+.theme-nuit .om-mot-carte{background:#1B1D22;color:#F4F2F7}
+.theme-nuit .om-mot-pct,.theme-nuit .om-mot-fort b{color:var(--c2)}
+.theme-nuit .om-mot-info{color:#A9B3B8}.theme-nuit .om-mot-peu{color:#F0CF80}
 </style>
 <link rel="stylesheet" href="af-apple.css?v=20261227a">
 <script src="archetype_moteurs.js?v=20270101d"></script>
