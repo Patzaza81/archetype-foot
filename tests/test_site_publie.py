@@ -29,7 +29,7 @@ def test_la_source_d_un_pari_reste_interne():
 def test_chaque_moteur_du_menu_est_servi():
     js, servis = (SITE / "app.js").read_text(encoding="utf-8"), json.loads((RACINE / "netlify" / "atelier.json").read_text(encoding="utf-8"))
     liens = re.findall(r'^    \["([\w-]+\.html)", "', js, flags=re.M)
-    assert len(liens) == 16 and all(("index.html" if l == "accueil.html" else l) in servis and (RACINE / ("index.html" if l == "accueil.html" else l)).is_file() for l in liens)
+    assert len(liens) == 17 and all(("index.html" if l == "accueil.html" else l) in servis and (RACINE / ("index.html" if l == "accueil.html" else l)).is_file() for l in liens)
 
 
 def test_affichage_des_equipes_identique_a_l_origine():
