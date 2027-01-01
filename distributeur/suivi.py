@@ -312,10 +312,15 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
     seconds, finis = [p for p in finis if p["niveau"] == 2], [p for p in finis if p["niveau"] == 1]      # deux listes, deux bilans, jamais mélangés
     avant = _lire_json(dossier / "avant_ouverture.json").get("paris") or []
     H = _preuves(P, vrais if vrais is not None else avant + finis)
+    or_ = R.etoiles(list(E.values()), P)                       # tous les paris du jour, matchs déjà joués compris : l'étoile ne glisse pas dans la journée
     fiches: list[dict[str, Any]] = []                          # une plaque par match, tous ses paris dedans
     for l in ouverts:
         f = {**fiche(l, A.get(l["match_id"]), P, H, classements, absents, verif), **({"rang": r, "moteur": NOMS.get(l["source"], l["source"])} if (r := rang(l)) else {})}
-        p = {k: f.pop(k) for k in ("pari", "type", "cote", "raison", "histoire", "recents", "niveau", "rang", "moteur") if k in f}
+        if (l["match_id"], l["marche"]) in or_:
+            f["etoile"] = True
+        elif R.prudence(l["lieu"], P):
+            f["prudence"] = True
+        p = {k: f.pop(k) for k in ("pari", "type", "cote", "raison", "histoire", "recents", "niveau", "rang", "moteur", "etoile", "prudence") if k in f}
         if fiches and fiches[-1]["id"] == f["id"]:
             fiches[-1]["paris"].append(p)
         else:

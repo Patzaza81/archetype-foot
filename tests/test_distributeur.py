@@ -79,6 +79,28 @@ def test_plusieurs_paris_retires_et_regles_un_par_un(tmp_path):
     assert S.verifier(tmp_path) is None
 
 
+@pytest.mark.parametrize("dom,ext,orange", [((8, 9), (2, 8), True), ((3, 6), (2, 6), True), ((2, 3), (9, 9), True), ((4, 8), (4, 8), False), ((8, 9), (5, 9), False), ((4, 4), (4, 4), False)])
+def test_point_orange(dom, ext, orange):
+    v = {c: {"passe": g, "joues": n} for c, (g, n) in (("dom", dom), ("ext", ext))}
+    assert R.prudence(v, NOUVELLE) is orange
+
+
+def test_dix_etoiles_par_jour_jamais_sur_un_pari_orange():
+    l = lambda i, d, e, m="N2", j="2027-01-02": {"match_id": f"m{i}", "marche": m, "jour": j, "coup_d_envoi_utc": KO, "lieu": {"dom": {"passe": d[0], "joues": d[1]}, "ext": {"passe": e[0], "joues": e[1]}}}
+    L = [l(i, (9, 9), (9, 9)) for i in range(10)] + [l(20, (4, 4), (4, 4)), l(21, (9, 9), (2, 9)), l(22, (5, 9), (5, 9), "total_plus_1.5"), l(23, (4, 8), (4, 8), j="2027-01-03"),
+                                                    l(24, (2, 9), (9, 9), "total_plus_1.5"), {**l(25, (9, 9), (9, 9), j="2027-01-03"), "niveau": 2}]
+    O = {m for m, _ in R.etoiles(L, NOUVELLE)}
+    assert len(O) == 11 and {"m22", "m23"} <= O and not O & {"m20", "m21", "m24", "m25"}      # 10 le 2, 1 le 3
+
+
+def test_etoile_et_prudence_publiees(tmp_path):
+    A = {"m1": match(ext=((1, 0),) * 6), "m2": match("m2")}
+    S.geler_tous(A, [pari(SIG, "dom_plus_0.5"), pari(SIG, "dom_plus_0.5", mid="m2")], NOUVELLE, T0, tmp_path / "j")
+    S.publier(A, NOUVELLE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=[])
+    F = {x["id"]: x["paris"][0] for x in json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"]}
+    assert F["m1"].get("prudence") and "etoile" not in F["m1"] and F["m2"].get("etoile") and "prudence" not in F["m2"]
+
+
 def test_passage_de_l_ancien_journal_au_nouveau(tmp_path):
     A = {"m1": match(), "m2": match("m2"), "m9": match("m9", domicile="ALPHA ")}
     S.geler(A, [pari(), pari(CAT, "total_moins_3.5", 1.3, "m2")], P, T0, tmp_path)
