@@ -53,3 +53,6 @@ test_archetype_selector.py::test_etape_de_publication_du_workflow
 test_fusion_fichiers_reconstruits.py::test_le_fichier_du_dernier_passage_est_pris_entier
 test_fusion_fichiers_reconstruits.py::test_seuls_les_fichiers_reconstruits_sont_proteges
 test_filtre_marches.py::test_fichier_servi_et_ecrit_par_le_passage
+# 01/01/2027 : ne lit PAS data/ ; n'en cite que le chemin (netlify, workflow).
+test_moteur_opportunites.py::test_page_branchee_et_servie
+test_moteur_opportunites.py::test_moteur_autonome
