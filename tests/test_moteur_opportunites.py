@@ -108,6 +108,38 @@ def test_page_rangee_par_jour_et_par_heure(tmp_path):
     assert c == sorted(c) and c[0] < c[2]                       # le mieux noté est le dernier à jouer : il reste à sa place
 
 
+def _leger(mid="l", ko="2027-01-09T15:00:00Z"):
+    """Un scénario dont une condition sur trois manque (l'équipe qui se déplace marque 1 but, il en faut plus de 1,11)."""
+    return _x(mid, coup_d_envoi_utc=ko)
+
+
+TL = {**T, "leger": S["leger"], "scenarios": [{**T["scenarios"][0], "conditions": [["h_vM", ">", 1.5], ["p2", "<=", 0.35], ["a_vM", ">", 1.11]]}]}
+
+
+def test_filtre_leger_deux_conditions_sur_trois():
+    e = R.evaluer(_leger(), _champ(), TL)
+    assert e["pari"] is None and e["scenarios"] == [] and e["leger"]["marche"] == "1N" and "2 conditions sur 3" in e["leger"]["explication"][0] and "Il manque" in e["leger"]["explication"][0]
+    sc = TL["scenarios"][0]; avec = lambda **k: {**TL, "scenarios": [{**sc, **k}]}
+    une = [["h_vM", ">", 1.5], ["p2", "<=", 0.01], ["a_vM", ">", 1.11]]; trois = [["h_vM", ">", 1.5], ["p2", "<=", 0.35], ["a_vM", ">", 0.5]]
+    assert R.evaluer(_leger(), _champ(), avec(conditions=une))["leger"] is None                 # une seule condition
+    assert R.evaluer(_leger(), _champ(), avec(cote_de=1.31))["leger"] is None                    # cote hors de la bande
+    assert R.evaluer(_leger(), _champ(), {**TL, "leger": {"conditions": 2, "marches": {}}})["leger"] is None     # marché non admis
+    e = R.evaluer(_leger(), _champ(), avec(conditions=trois))
+    assert e["pari"] and e["leger"] is None                                                       # trois conditions : filtre resserré seulement
+    assert set(S["leger"]["marches"]) == {"1N", "N2", "total_moins_3.5", "1N&total_moins_4.5"}
+
+
+def test_deux_onglets_listes_et_bilans_separes(tmp_path):
+    j = tmp_path / "journal.jsonl"; A = {m: _leger(m) for m in ("l", "m")}
+    fort = _x("f"); [z.update(buts_marques=2) for z in fort["assemblage"]["equipe_ext"]["matchs"]]; A["f"] = fort
+    V.geler(AVANT, j, A, TL, _champ()); assert V.geler(AVANT, j, A, TL, _champ()) == 0
+    p = V.page(AVANT, j, tmp_path / "p.json", TL); ids = lambda L: [f["match_id"] for f in L]
+    assert ids(p["a_venir"]) == ["f"] and sorted(ids(p["leger"]["a_venir"])) == ["l", "m"] and all("leger" not in f for f in p["a_venir"] + p["leger"]["a_venir"])
+    V.resultats(j, {"l": (1, 0), "m": (0, 1), "f": (2, 0)}); p = V.page(APRES, j, tmp_path / "p.json", TL); t = lambda b: (b["tout"]["gagnes"], b["tout"]["paris"])
+    assert t(p["bilan"]) == (1, 1) == (p["scenarios"][0]["gagnes"], p["scenarios"][0]["paris"]) and t(p["leger"]["bilan"]) == (1, 2)
+    assert {f["match_id"]: f["paris"][0]["resultat"] for f in p["leger"]["reglees"]} == {"l": "WIN", "m": "LOSS"}
+
+
 def test_page_branchee_et_servie():
     lire = lambda p: open(os.path.join(RACINE, p), encoding="utf-8").read()
     h = lire("pronostics_opportunites.html"); servis = json.loads(lire("netlify/atelier.json"))

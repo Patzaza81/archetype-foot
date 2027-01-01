@@ -26,6 +26,13 @@ de 2,5 buts sont réelles ; les autres sont calculées au prix habituel de BetPa
 Testés et non retenus : extérieur moins de 1,5 et victoire domicile à 1,36-1,49, extérieur ou nul à 1,50 et plus, 12 + plus de 1,5 (75,4 %),
 X2 + moins de 4,5 (70,9 %), X2 + plus de 1,5 (67,9 %), 12 + moins de 4,5 (64,6 %), double chance + moins de 3,5 (coté vers 1,45, environ 70 %).
 
+## Deux onglets (Patrick, 01/01/2027)
+« **Filtre resserré** » = les sept scénarios, trois conditions sur trois (inchangé). « **Filtre léger** » = deux conditions sur trois, même bande de cote,
+un pari par match, jamais un match déjà au filtre resserré. Quatre marchés seulement (`scenarios.json`, `leger`) : X1, X2, moins de 3,5, X1 + moins de 4,5.
+Étude (`large.py`) : 19679/26212 (75,1 %) de 2005 à 2026, 6246/8238 (75,8 %) depuis 2019, 554/729 (76,0 %) sur BetPawa fin 2026 ; marchés choisis sur ces
+mêmes matchs. Écartés à deux conditions : 12 (73 %), X1 + plus de 1,5 (71-72 %), domicile moins de 2,5 (61-71 %). Journal : champ `leger` de la fiche et du
+résultat ; bilan réel séparé, jamais mélangé à celui des sept scénarios.
+
 ## Ordre de la page et note (Patrick, 01/01/2027)
 Les matchs sont rangés par jour et par heure, pour valider vite un ticket ; la note est affichée sur la carte et ne change pas l'ordre. Note = chance
 estimée du pari. Choisie sur le
