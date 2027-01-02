@@ -1,0 +1,20 @@
+name: Diagnostic H2H
+on:
+  push:
+    branches: ["confrontations-h2h"]
+    paths: ["diagnostic/h2h_pages.txt", "diagnostic_h2h.py"]
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: confrontations-h2h}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests beautifulsoup4 lxml pandas
+      - run: python diagnostic_h2h.py
+      - run: |
+          git config user.name "archetype-foot-bot"; git config user.email "bot@users.noreply.github.com"
+          git add diagnostic/h2h && git commit -m "diag h2h" && git push
