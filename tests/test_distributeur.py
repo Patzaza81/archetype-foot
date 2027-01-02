@@ -4,12 +4,14 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from distributeur import filtres as FI
 from distributeur import regle as R
 from distributeur import suivi as S
 
 T0 = datetime(2026, 12, 30, 8, 0, tzinfo=timezone.utc)
 KO = "2026-12-30T17:00:00Z"
 NOUVELLE = R.charger()                                                            # configuration publiée (Patrick, 01/01/2027)
+ANCIENNE_ETOILE = {**NOUVELLE, "filtres": False}                                       # étoile du 01/01/2027, avant les filtres par marché
 P = R.charger(R.RACINE / "tests" / "fixtures" / "distributeur_2026_12_30.json")      # mécanique : liste figée du 30/12/2026
 SIG, CAT, ELI, ROB, SEL = "Sigma", "Analyse Verdict – onglet Catégories", "Élites", "Pat sélection – Robustes", "Selector"
 
@@ -95,16 +97,16 @@ def test_dix_etoiles_par_jour_jamais_sur_un_pari_orange():
 
 def test_etoile_et_prudence_publiees(tmp_path):
     A = {"m1": match(ext=((1, 0),) * 6), "m2": match("m2")}
-    S.geler_tous(A, [pari(SIG, "dom_plus_0.5"), pari(SIG, "dom_plus_0.5", mid="m2")], NOUVELLE, T0, tmp_path / "j")
-    S.publier(A, NOUVELLE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=[])
+    S.geler_tous(A, [pari(SIG, "dom_plus_0.5"), pari(SIG, "dom_plus_0.5", mid="m2")], ANCIENNE_ETOILE, T0, tmp_path / "j")
+    S.publier(A, ANCIENNE_ETOILE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=[])
     F = {x["id"]: x["paris"][0] for x in json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"]}
     assert F["m1"].get("prudence") and "etoile" not in F["m1"] and F["m2"].get("etoile") and "prudence" not in F["m2"]
 
 
 def test_point_vert_a_partir_du_onzieme(tmp_path):
     A = {f"m{i}": match(f"m{i}", ext=((1, 0),) * 6 if i == 13 else ((0, 1),) * 6) for i in range(1, 14)}
-    S.geler_tous(A, [pari(SIG, "dom_plus_0.5", mid=m) for m in A], NOUVELLE, T0, tmp_path / "j")
-    S.publier(A, NOUVELLE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=[])
+    S.geler_tous(A, [pari(SIG, "dom_plus_0.5", mid=m) for m in A], ANCIENNE_ETOILE, T0, tmp_path / "j")
+    S.publier(A, ANCIENNE_ETOILE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=[])
     F = [[k for k in ("etoile", "vert", "prudence") if p.get(k)] for x in json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"] for p in x["paris"]]
     assert all(len(k) == 1 for k in F) and [F.count([k]) for k in ("etoile", "vert", "prudence")] == [10, 2, 1]
 
@@ -365,3 +367,50 @@ def test_grosse_cote_gardee_dans_la_premiere_liste_et_retiree_de_la_seconde(tmp_
     S.geler(A, [pari(cote=1.5)], P, T0 + timedelta(hours=1), tmp_path, autres, sc)
     E = S.effectifs(S.lire(tmp_path))
     assert E["m1"]["type"] == "pari" and E["m1"]["cote"] == 1.5 and E["m3"]["type"] != "pari"
+
+
+# --- Étoiles par marché (Patrick, 02/01/2027) : un filtre propre à chaque marché, chez son seul moteur autorisé ; le +1,5 de Catégories passe directement
+FILTRES = FI.charger()
+BASE = {"p1": 0.45, "pN": 0.27, "p2": 0.28, "po": 0.45, "a_sSsV": 1, "a_P5": 1.0, "a_vP": 1.0, "F25": 0.5, "h_vC": 1.0, "h_vM": 1.5, "h_P5": 1.5, "lX": 0.27, "dVP": 0.5, "FH": 0.9, "a_P": 1.0}
+
+
+def test_un_filtre_par_marche_du_tableau_chez_son_moteur():
+    assert {(M["source"], m) for m, M in FILTRES["marches"].items()} == {(s["source"], s["marche"]) for s in NOUVELLE["specialistes"]}
+    assert [m for m, M in FILTRES["marches"].items() if M.get("directe")] == ["total_plus_1.5"]
+    c = [json.dumps(M["conditions"]) for M in FILTRES["marches"].values() if not M.get("directe")]
+    assert len(c) == len(set(c)) == 9                                                    # aucune règle commune
+
+
+@pytest.mark.parametrize("source,marche,cote,change,attendu", [
+    (CAT, "total_plus_1.5", 1.24, None, True), (ROB, "total_moins_3.5", 1.3, {}, True), (SIG, "dom_plus_0.5", 1.28, {}, True), (SIG, "N2", 1.3, {}, True),
+    (SIG, "dom_moins_2.5", 1.27, {}, True), (SEL, "total_moins_4.5", 1.27, {}, True),
+    (ROB, "total_plus_1.5", 1.3, None, False), (ROB, "total_moins_3.5", 1.3, {"po": 0.55}, False), (ROB, "total_moins_3.5", 1.3, {"a_sSsV": 3}, False), (SIG, "dom_plus_0.5", 1.28, {"p2": 0.35}, False),
+    (SIG, "N2", 1.3, {"h_vM": 0.9}, False), (SIG, "dom_moins_2.5", 1.27, {"a_P": 1.5}, False), (SEL, "total_moins_4.5", 1.27, {"po": 0.7}, False),
+    (CAT, "total_moins_3.5", 1.3, {}, False), (ROB, "total_moins_3.5", 1.25, {}, False), (ROB, "total_moins_3.5", 1.3, None, False), (SIG, "btts_oui", 1.3, {}, False)])
+def test_filtre(source, marche, cote, change, attendu):
+    assert FI.passe(FILTRES, source, marche, cote, None if change is None else {**BASE, **change}) is attendu
+
+
+def test_victoire_a_domicile():
+    fort = {**BASE, "p1": 0.74, "pN": 0.16, "p2": 0.10, "po": 0.55, "h_vC": 0.5}
+    assert FI.note(FILTRES, "1", fort) > 0.756 > FI.note(FILTRES, "1", {**fort, "p1": 0.60, "pN": 0.22, "p2": 0.18})
+    assert FI.passe(FILTRES, ELI, "1", 1.27, fort) and not FI.passe(FILTRES, ELI, "1", 1.27, {**fort, "h_vC": 0.9})
+    assert not FI.passe(FILTRES, ELI, "1", 1.15, fort)                                          # pas d'étoile sous 1,26
+
+
+def test_dix_etoiles_puis_vert_jamais_orange():
+    l = lambda i, m, j="2027-01-02", ok=True, e=(9, 9): {"match_id": f"m{i}", "marche": m, "jour": j, "coup_d_envoi_utc": KO, "filtre": ok, "lieu": {"dom": {"passe": 9, "joues": 9}, "ext": {"passe": e[0], "joues": e[1]}}}
+    L = [l(i, "dom_plus_0.5") for i in range(11)] + [l(20, "total_plus_1.5"), l(21, "1"), l(22, "N2", ok=False), l(23, "N2", e=(2, 9)), l(24, "N2", j="2027-01-03")]
+    O = R.rang_filtre(L, NOUVELLE)
+    assert O[("m20", "total_plus_1.5")] == 1 and O[("m21", "1")] == 2 and O[("m24", "N2")] == 1
+    assert len(O) == 14 and not {"m22", "m23"} & {m for m, _ in O} and sorted(O.values())[-1] == 13
+
+
+def test_symboles_publies(tmp_path):
+    """Catégories +1,5 : 10 étoiles puis vert ; orange reste orange ; un pari hors filtre reste affiché, sans symbole."""
+    A = {f"m{i}": match(f"m{i}", ext=((1, 0),) * 6 if i == 13 else ((1, 2),) * 6) for i in range(1, 14)}
+    L = [pari(CAT, "total_plus_1.5", mid=m) for m in A] + [pari(SIG, "dom_plus_0.5", mid="m1")]
+    assert S.geler_tous(A, L, NOUVELLE, T0, tmp_path / "j") == 14 and S.geler_tous(A, L, NOUVELLE, T0, tmp_path / "j") == 0
+    S.publier(A, NOUVELLE, T0, tmp_path / "j", tmp_path / "s", commercial(tmp_path), vrais=[])
+    G = [[k for k in ("etoile", "vert", "prudence") if p.get(k)] for x in json.loads((tmp_path / "s" / "pronostics.json").read_text())["paris"] for p in x["paris"]]
+    assert [G.count(k) for k in (["etoile"], ["vert"], ["prudence"], [])] == [10, 2, 1, 1]
