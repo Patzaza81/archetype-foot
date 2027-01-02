@@ -253,7 +253,8 @@ def classement(P: dict[str, Any], finis: list[dict[str, Any]]) -> tuple[list[dic
     return [{"rang": i, **{k: v for k, v in l.items() if k != "cle"}} for i, l in enumerate(L, 1)], {i: rang[(s["source"], s["marche"])] for i, s in enumerate(P["specialistes"])}
 
 
-def fiche(l: dict[str, Any], x: dict[str, Any] | None, P: dict, H: dict, classements: dict, absents: dict, verif: dict | None = None) -> dict[str, Any]:
+def fiche(l: dict[str, Any], x: dict[str, Any] | None, P: dict, H: dict, classements: dict, absents: dict, verif: dict | None = None,
+          confrontations: dict | None = None) -> dict[str, Any]:
     """Un pari prêt à afficher : phrases et nombres déjà prêts, aucun calcul dans le navigateur. La source reste interne."""
     f = {"id": l["match_id"], "jour": l["jour"], "heure": l["heure"], "ko": l["coup_d_envoi_utc"], "competition": l["competition"], "domicile": l["domicile"],
          "exterieur": l["exterieur"], "pari": MK.libelle(l["marche"], l["domicile"], l["exterieur"]), "type": MK.famille(l["marche"]), "cote": l["cote"],
@@ -275,6 +276,9 @@ def fiche(l: dict[str, Any], x: dict[str, Any] | None, P: dict, H: dict, classem
     elif x:
         lieu = lambda eq, dom: [{"date": m["date"], "adversaire": m.get("adversaire"), "marques": m["buts_marques"], "encaisses": m["buts_encaisses"]} for m in RM.matchs_au_lieu(x, eq, dom)[::-1][:10]]
         f["equipes"] = {"derniers_matchs": {"dom": lieu("equipe_dom", True), "dom_ext": lieu("equipe_dom", False), "ext": lieu("equipe_ext", False), "ext_dom": lieu("equipe_ext", True)}}
+    h = ((confrontations or {}).get(l["match_id"]) or {}).get("h")
+    if h and f.get("equipes"):                                 # affichage seulement (confrontations.py, 02/01/2027) ; copie : la fiche d'Analyse Verdict n'est pas modifiée
+        f["equipes"]["derniers_matchs"] = {**(f["equipes"].get("derniers_matchs") or {}), "h2h": [{"date": d, "domicile": bool(dom), "marques": a, "encaisses": b} for d, dom, a, b in h]}
     return f
 
 
@@ -299,6 +303,7 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
     res = {(l["match_id"], l["marche"]): l for l in lignes if l["type"] == "resultat"}
     A = {str(x.get("match_id")): x for x in archive.values()}
     classements = _lire_json(R.RACINE / "data" / "classements_matchs.json").get("matchs") or {}
+    confrontations = _lire_json(R.RACINE / "data" / "confrontations.json").get("matchs") or {}
     absents = _lire_json(R.RACINE / "data" / "renseignements" / "fotmob" / "page.json").get("matchs") or {}
     verif = {str(m["match_id"]): m for m in _lire_json(R.RACINE / "data" / "verif_pronostics" / "page_verif.json").get("matchs") or []}
     com = json.loads(commercial.read_text(encoding="utf-8"))
@@ -319,7 +324,7 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
     or_ = {k for k, i in places.items() if i <= P["etoiles_par_jour"]} if filtres else R.etoiles(list(E.values()), P)
     fiches: list[dict[str, Any]] = []                          # une plaque par match, tous ses paris dedans
     for l in ouverts:
-        f = {**fiche(l, A.get(l["match_id"]), P, H, classements, absents, verif), **({"rang": r, "moteur": NOMS.get(l["source"], l["source"])} if (r := rang(l)) else {})}
+        f = {**fiche(l, A.get(l["match_id"]), P, H, classements, absents, verif, confrontations), **({"rang": r, "moteur": NOMS.get(l["source"], l["source"])} if (r := rang(l)) else {})}
         if (l["match_id"], l["marche"]) in or_:
             f["etoile"] = True
         elif R.prudence(l["lieu"], P):
