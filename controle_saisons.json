@@ -1,50 +1,15 @@
 {
  "version": "1.0.0",
- "genere_le": "2027-01-01 14:00 UTC",
+ "genere_le": "2027-01-02 03:21 UTC",
  "resume": {
-  "equipes_en_cache": 536,
-  "verifiables": 449,
-  "coherentes": 447,
-  "incoherentes": 2,
-  "non_verifiables": 74,
-  "sans_donnees": 13,
-  "taux_incoherence": 0.0045
+  "equipes_en_cache": 473,
+  "verifiables": 382,
+  "coherentes": 382,
+  "incoherentes": 0,
+  "non_verifiables": 77,
+  "sans_donnees": 14,
+  "taux_incoherence": 0.0
  },
  "methode": "Chaque match connu par les pages de match (même compétition, joué avant l'enregistrement) doit figurer dans la saison enregistrée de l'équipe (même lieu, mêmes buts). Sinon : INCOHERENTE.",
- "incoherentes": [
-  {
-   "equipe": "dayrout",
-   "competition": "égypte : 2. ligue",
-   "url": "https://www.matchendirect.fr/equipe/dayrout_c7dqcl3g58mfnjtkphwdvozya.html",
-   "enregistre_le": "2026-12-31",
-   "matchs_enregistres": 18,
-   "matchs_connus": 1,
-   "manquants": [
-    {
-     "date": "2026-12-30",
-     "adversaire": "Team",
-     "lieu": "extérieur",
-     "score_equipe": "2-3"
-    }
-   ],
-   "statut": "INCOHERENTE"
-  },
-  {
-   "equipe": "team",
-   "competition": "égypte : 2. ligue",
-   "url": "https://www.matchendirect.fr/equipe/team_79rawo241qh3jq39axfncr47o.html",
-   "enregistre_le": "2026-12-31",
-   "matchs_enregistres": 18,
-   "matchs_connus": 2,
-   "manquants": [
-    {
-     "date": "2026-12-30",
-     "adversaire": "Dayrout",
-     "lieu": "domicile",
-     "score_equipe": "3-2"
-    }
-   ],
-   "statut": "INCOHERENTE"
-  }
- ]
+ "incoherentes": []
 }
