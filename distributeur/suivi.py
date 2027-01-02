@@ -19,6 +19,7 @@ from archetype_selector.sources import empreinte_chainee, rupture_chaine
 from moteur_moteurs import marches as MK
 from moteur_moteurs import regle as RM
 from moteur_moteurs import sources as SRC
+from . import filtres as FI
 from . import regle as R
 
 DOSSIER = R.RACINE / "data" / "distribution"
@@ -148,6 +149,7 @@ def geler_tous(archive: dict[str, Any], paris: list[dict[str, Any]], P: dict[str
     """Tous les paris des spécialistes sur les matchs à venir (Patrick, 01/01/2027 : « rien n'est exclu »), une ligne par pari. Un pari que son moteur
     ne donne plus, ou un match qui n'est plus au calendrier, est retiré."""
     lignes = lire(dossier); E = paris_en_vigueur(lignes); C = R.candidats(paris, P)
+    juge = FI.evaluateur(archive, FI.charger()) if P.get("filtres") else None      # étoile : le filtre du marché, gelé avec le pari
     instant = maintenant.isoformat(timespec="seconds"); nouveaux = []
     pris = {R.rencontre(l): mid for (mid, _), l in E.items()}
     for x in archive.values():
@@ -159,9 +161,9 @@ def geler_tous(archive: dict[str, Any], paris: list[dict[str, Any]], P: dict[str
             continue
         nouveaux += [{"type": "retrait", "match_id": mid, "marche": k, "gele_le": instant, "coup_d_envoi_utc": x["coup_d_envoi_utc"]} for (m, k) in E if m == mid and k not in L]
         for k, c in L.items():
-            n = {**pari(x, {**c, "lieu": R.au_lieu(x, k)}, maintenant, P.get("version")), "multi": True}
+            n = {**pari(x, {**c, "lieu": R.au_lieu(x, k)}, maintenant, P.get("version")), "multi": True, **({"filtre": juge(x, c)} if juge else {})}
             d = E.get((mid, k))
-            if not (d and d.get("multi") and all(d.get(z) == n[z] for z in ("cote", "source", "coup_d_envoi_utc"))):
+            if not (d and d.get("multi") and all(d.get(z) == n[z] for z in ("cote", "source", "coup_d_envoi_utc")) and d.get("filtre") == n.get("filtre")):
                 nouveaux.append(n)
     ajouter(nouveaux, maintenant, dossier)
     return len(nouveaux)
@@ -312,7 +314,9 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
     seconds, finis = [p for p in finis if p["niveau"] == 2], [p for p in finis if p["niveau"] == 1]      # deux listes, deux bilans, jamais mélangés
     avant = _lire_json(dossier / "avant_ouverture.json").get("paris") or []
     H = _preuves(P, vrais if vrais is not None else avant + finis)
-    or_ = R.etoiles(list(E.values()), P)                       # tous les paris du jour, matchs déjà joués compris : l'étoile ne glisse pas dans la journée
+    filtres = P.get("filtres"); places = R.rang_filtre(list(E.values()), P) if filtres else {}
+    # tous les paris du jour, matchs déjà joués compris : l'étoile ne glisse pas dans la journée
+    or_ = {k for k, i in places.items() if i <= P["etoiles_par_jour"]} if filtres else R.etoiles(list(E.values()), P)
     fiches: list[dict[str, Any]] = []                          # une plaque par match, tous ses paris dedans
     for l in ouverts:
         f = {**fiche(l, A.get(l["match_id"]), P, H, classements, absents, verif), **({"rang": r, "moteur": NOMS.get(l["source"], l["source"])} if (r := rang(l)) else {})}
@@ -320,7 +324,7 @@ def publier(archive: dict[str, Any], P: dict[str, Any], maintenant: datetime, do
             f["etoile"] = True
         elif R.prudence(l["lieu"], P):
             f["prudence"] = True
-        elif l.get("niveau") != 2:
+        elif (l["match_id"], l["marche"]) in places if filtres else l.get("niveau") != 2:
             f["vert"] = True                                    # même règle que l'étoile, à partir du 11e (Patrick, 01/01/2027)
         p = {k: f.pop(k) for k in ("pari", "type", "cote", "raison", "histoire", "recents", "niveau", "rang", "moteur", "etoile", "prudence", "vert") if k in f}
         if fiches and fiches[-1]["id"] == f["id"]:

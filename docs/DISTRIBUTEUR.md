@@ -18,15 +18,43 @@ match doit avoir la même configuration et structure que dans les moteurs. » R�
   (78,9 %). Marchés choisis sur ces mêmes paris : attendre moins, environ 75 % (voir plus bas).
 - **Point orange « Prudence »** (Patrick, 01/01/2027 ; `regle.prudence`) : chez une des deux équipes, pari passé dans moins de la moitié de ses matchs au même lieu
   (ou moins de 4 matchs). Vrais paris du 25/11 au 31/12 : 39 sur 54 (72,2 %) contre 300 sur 367 (81,7 %) pour les autres. Le pari reste affiché.
-- **Étoile en or** (Patrick, 01/01/2027 ; `regle.etoiles`) : les 10 meilleurs de chaque jour, jamais un pari orange ; d'abord le plus de 1,5 buts de Catégories, puis le
+- *(remplacée le 02/01/2027, voir « Étoiles par marché »)* **Étoile en or** (Patrick, 01/01/2027 ; `regle.etoiles`) : les 10 meilleurs de chaque jour, jamais un pari orange ; d'abord le plus de 1,5 buts de Catégories, puis le
   mieux prouvé chez la moins favorable des deux équipes. Mesure : 156 sur 188 (83,0 %), ni étoile ni orange 144 sur 179 (80,4 %) ; écart faible, ordre choisi sur ces
   mêmes paris : à suivre. Script `etudes/distributeur_2026_12/etoiles_prudence.py`. Étoile et prudence se recalculent depuis le journal gelé (`lieu`).
-- **Point vert** (Patrick, 01/01/2027) : même règle que l'étoile, à partir du 11e du jour ; donc tout pari qui n'est ni étoilé ni orange. **Onglets** de la page : Tout,
+- *(remplacé le 02/01/2027)* **Point vert** (Patrick, 01/01/2027) : même règle que l'étoile, à partir du 11e du jour ; donc tout pari qui n'est ni étoilé ni orange. **Onglets** de la page : Tout,
   Top 10 (étoile), Réguliers (vert), Prudence (orange) ; un onglet ne montre que les paris de son symbole.
 - **Limite connue des trois symboles** : sur 23 669 paris rejoués des anciennes saisons (2005-2025, sans Selector), le passage au même lieu ne sépare pas les paris : orange 76 %,
   50-60 % 74 %, 60-70 % 75 %, 70-80 % 74 %, 80-90 % 74 %. Seule exception trouvée : victoire à domicile d'Élites sous 1,26 (1 287/1 499, 86 %). Patrick informé, symboles
   gardés sur sa décision ; à juger sur les vrais résultats, symbole par symbole.
 - Le 1er passage a retiré les matchs à venir de la seconde liste ; ses résultats passés restent comptés à part.
+
+## Étoiles par marché (Patrick, 02/01/2027), en vigueur
+« +1,5 buts de Catégories est pris directement en étoile. Chaque marché doit avoir un filtre pour choisir le meilleur avec un bon seuil. Pas de règle généralisée. »
+Code `distributeur/filtres.py`, filtres et notes figés `distributeur/filtres.json`, réglage `filtres` de `config/distributeur.json`, tests `tests/test_distributeur.py`.
+
+- **Étoile** : le pari passe le filtre de SON marché (chez le seul moteur autorisé, cote de 1,26 ou plus), jamais un pari orange ; 10 au plus par jour, rangées +1,5 de
+  Catégories d'abord, puis par réussite du filtre au test. **Point vert** : même filtre, à partir du 11e. **Point orange** : inchangé. **Sans symbole** : le pari reste affiché
+  dans « Tout ». Donnée manquante (coupe, cotes absentes, trop peu de matchs) : pas d'étoile. Le résultat du filtre (`filtre`) est gelé au journal avec le pari.
+- **Note** : chance du pari d'après les cotes BetPawa sans marge, même formule que le moteur Opportunités, apprise pour chaque marché sur 2005-2026.
+
+| Marché (moteur) | Filtre | Test 2014-2025, avec étoile | Sans |
+|---|---|---|---|
+| +1,5 buts (Catégories) | aucun, étoile directe | - | - |
+| Domicile gagne (Élites) | note > 75,6 ; domicile encaisse ≤ 0,737 par match chez lui | 67/69 | 355/490 |
+| Domicile ou nul + moins de 4,5 (Robustes) | note > 75,5 | 38/44 | 118/165 |
+| Extérieur ou nul + moins de 4,5 (Sigma) | extérieur > 1,7 point par match dehors ; matchs à 3 buts ou plus ≤ 60 % ; note > 72 | 172/224 | 565/785 |
+| Moins de 3,5 (Robustes) | chance de 3 buts ou plus ≤ 48 % ; extérieur : 2 matchs de suite au plus sans victoire, ≤ 1,8 point sur ses 5 derniers | 722/935 | 1898/2633 |
+| Extérieur ou nul (Sigma) | domicile > 1 but par match chez lui et > 1 point sur ses 5 derniers ; nuls du championnat > 26,3 % | 287/369 | 1700/2334 |
+| Domicile moins de 2,5 (Sigma) | matchs où le domicile marquerait > 87,5 % ; extérieur ≤ 1,125 point par match | 321/417 | 944/1282 |
+| Domicile marque (Sigma) | chance de victoire de l'extérieur ≤ 28,6 % | 1290/1695 | 3428/4684 |
+| Extérieur marque (Selector) | domicile encaisse > 1,083 chez lui ; domicile +0,41 point par match sur l'extérieur, chacun à son lieu ; note > 72,1 | 574/735 | 2751/3740 |
+| Moins de 4,5 (Selector) | chance de 3 buts ou plus ≤ 64,8 % | 238/305 | 529/743 |
+
+**Méthode** : filtres cherchés avec les saisons d'avant seulement, joués sur la suivante ; famille de filtre choisie sur 2014-2019 puis jugée depuis 2020. Deux exceptions choisies en
+voyant toutes les saisons, donc moins sûres : extérieur ou nul, domicile ou nul + moins de 4,5.
+**Vrais paris gelés, 27/11 au 31/12/2026** (cote 1,26 ou plus, mesures connues) : filtre passé 77/93 (82,8 %), dont 70/82 hors paris orange ; filtre non passé 222/279 (79,6 %).
+L'écart vient surtout du +1,5 buts (20/23). Échantillon petit : à suivre, marché par marché. Ancienne étoile, jours de plus de 10 paris : 63/80, les autres 144/179.
+**Retour arrière** : `"filtres": false` remet l'étoile du 01/01/2027.
 
 ## Liste du 01/01/2027 (Patrick) : les dix marchés, en vigueur (le choix d'un seul pari par match et la seconde liste ne le sont plus)
 « La page les pronostics du jour doit entrer cette nouvelle configuration, avec un tableau de classement par moteur et par rang de réussite. »

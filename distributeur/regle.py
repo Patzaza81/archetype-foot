@@ -76,10 +76,22 @@ def prudence(v: dict[str, dict], P: dict[str, Any]) -> bool:
     return any(v[c]["joues"] < P["n_min_lieu"] or 2 * v[c]["passe"] < v[c]["joues"] for c in ("dom", "ext"))
 
 
+def rang_filtre(paris: list[dict[str, Any]], P: dict[str, Any]) -> dict[tuple[str, str], int]:
+    """Étoiles par marché (Patrick, 02/01/2027, réglage `filtres`) : {(match_id, marché): place du jour} des paris qui passent le filtre de LEUR
+    marché (`filtres.py`, champ `filtre` gelé avec le pari), jamais un pari orange. Les `etoiles_par_jour` premiers ont l'étoile, les suivants le point vert."""
+    from . import filtres as FI
+    F = FI.charger(); J: dict[str, list] = {}
+    for p in paris:
+        if p.get("filtre") and p.get("niveau") != 2 and not prudence(p["lieu"], P):
+            J.setdefault(p["jour"], []).append(p)
+    return {(p["match_id"], p["marche"]): i for L in J.values()
+            for i, p in enumerate(sorted(L, key=lambda p: (FI.ordre(F, p["marche"]), p["coup_d_envoi_utc"], p["match_id"], p["marche"])), 1)}
+
+
 def etoiles(paris: list[dict[str, Any]], P: dict[str, Any]) -> set[tuple[str, str]]:
     """Étoile en or (Patrick, 01/01/2027) : les `etoiles_par_jour` meilleurs paris de chaque jour, {(match_id, marché)}, jamais un pari à prendre avec
     prudence. D'abord le plus de 1,5 buts de Catégories, puis les paris les mieux prouvés chez la MOINS favorable des deux équipes (borne basse
-    de Wilson : 9 sur 9 passe avant 4 sur 4)."""
+    de Wilson : 9 sur 9 passe avant 4 sur 4). Ancienne règle, remplacée le 02/01/2027 par `rang_filtre` (réglage `filtres`)."""
     solide = lambda p: min(RM.wilson(p["lieu"][c]["passe"], p["lieu"][c]["joues"]) for c in ("dom", "ext"))
     J: dict[str, list] = {}
     for p in paris:
