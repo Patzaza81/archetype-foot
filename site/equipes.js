@@ -7,7 +7,8 @@ const num = (x) => (x != null && Number.isFinite(Number(x)) ? Number(x) : null);
 const fr = (x, d) => (num(x) == null ? "—" : Number(x).toFixed(d == null ? 2 : d).replace(".", ","));
 function jourCourt(iso) {
   const d = new Date(`${iso}T12:00:00`); if (Number.isNaN(d.getTime())) return e(iso || "");
-  return e(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }).replace(/\./g, ""));
+  const annee = Date.now() - d.getTime() > 300 * 864e5 ? { year: "2-digit" } : {};      // confrontations d'une autre saison : l'année est écrite
+  return e(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short", ...annee }).replace(/\./g, ""));
 }
 function tableau(m) {
   const q = m.equipes || {}, d = q.dom || {}, x = q.ext || {}, c = q.championnat || {};

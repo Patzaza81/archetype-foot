@@ -1,0 +1,45 @@
+name: Confrontations directes (H2H)
+
+# 02/01/2027 (Patrick : « tous les historiques H2H des matchs doivent être affichés ») : lit l'onglet « FàF » de Matchendirect pour chaque match, en plusieurs
+# passages (la page n'est prête qu'à partir de la deuxième visite). N'écrit que data/confrontations.json. Affichage seulement, aucun moteur. Voir docs/CONFRONTATIONS.md.
+on:
+  push:
+    branches: [main]
+    paths: ["confrontations.py"]
+  schedule:
+    - cron: "23 4,10,16 * * *"    # après le pipeline de la nuit et avant le distributeur, puis deux reprises des pages encore vides
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: confrontations
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest tests/test_confrontations.py -q
+      - run: python confrontations.py
+      - name: Publier (data/confrontations.json seulement)
+        run: |
+          git config user.name "archetype-foot-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/confrontations.json
+          if git diff --cached --quiet; then echo "rien à publier"; exit 0; fi
+          git commit -m "Confrontations directes (H2H)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main || { git rebase --abort 2>/dev/null; echo "conflit de rebase : rien n'est publié"; exit 1; }
+            git push origin HEAD:main && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
